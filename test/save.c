@@ -4,7 +4,8 @@
 
 // If you would like to ensure save compatibility, update the values below with those for your hack. You can find these through the debug menu.
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
-#define T_SAVEBLOCK1_SIZE 15568
+// Project Jade: 15564 = Gen 1-3 species pool (smaller dexSeen/dexCaught arrays). Vanilla expansion: 15568.
+#define T_SAVEBLOCK1_SIZE 15564
 #define T_SAVEBLOCK2_SIZE 3884
 #define T_SAVEBLOCK3_SIZE 4
 #define T_POKEMONSTORAGE_SIZE 34144
