@@ -588,7 +588,6 @@ static const struct LevelUpMove sCleffaLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 4, MOVE_ENCORE),
     LEVEL_UP_MOVE( 8, MOVE_SING),
-    LEVEL_UP_MOVE(12, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(13, MOVE_SWEET_KISS),
     LEVEL_UP_END
 };
@@ -597,7 +596,6 @@ static const struct LevelUpMove sCleffaLevelUpLearnset[] = {
 static const struct LevelUpMove sClefairyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 5, MOVE_ENCORE),
     LEVEL_UP_MOVE( 9, MOVE_SING),
     LEVEL_UP_MOVE(13, MOVE_DOUBLE_SLAP),
@@ -608,7 +606,6 @@ static const struct LevelUpMove sClefairyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(37, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(41, MOVE_LIGHT_SCREEN),
-    LEVEL_UP_MOVE(44, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(45, MOVE_METEOR_MASH),
     LEVEL_UP_END
 };
@@ -618,8 +615,6 @@ static const struct LevelUpMove sClefableLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_MINIMIZE),
     LEVEL_UP_MOVE( 1, MOVE_METRONOME),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
-    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_CLEFAIRY
@@ -695,7 +690,6 @@ static const struct LevelUpMove sIgglybuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 9, MOVE_POUND),
-    LEVEL_UP_MOVE(12, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(14, MOVE_SWEET_KISS),
     LEVEL_UP_END
 };
@@ -703,7 +697,6 @@ static const struct LevelUpMove sIgglybuffLevelUpLearnset[] = {
 
 static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SING),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 9, MOVE_POUND),
     LEVEL_UP_MOVE(14, MOVE_DISABLE),
@@ -712,7 +705,6 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_REST),
     LEVEL_UP_MOVE(34, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(39, MOVE_MIMIC),
-    LEVEL_UP_MOVE(40, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(44, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(49, MOVE_DOUBLE_EDGE),
     LEVEL_UP_END
@@ -723,8 +715,6 @@ static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
-    LEVEL_UP_MOVE( 5, MOVE_PLAY_ROUGH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_JIGGLYPUFF
@@ -2780,7 +2770,6 @@ static const struct LevelUpMove sMimeJrLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_TRICK),
     LEVEL_UP_MOVE(39, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(43, MOVE_ROLE_PLAY),
-    LEVEL_UP_MOVE(44, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(46, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(50, MOVE_SAFEGUARD),
     LEVEL_UP_END
@@ -2800,7 +2789,6 @@ static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_RECYCLE),
     LEVEL_UP_MOVE(37, MOVE_TRICK),
     LEVEL_UP_MOVE(41, MOVE_ROLE_PLAY),
-    LEVEL_UP_MOVE(44, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(45, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(49, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(53, MOVE_SAFEGUARD),
@@ -4034,7 +4022,6 @@ static const struct LevelUpMove sTogepiLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sTogeticLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 6, MOVE_METRONOME),
@@ -4054,7 +4041,6 @@ static const struct LevelUpMove sTogekissLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_EXTREME_SPEED),
     LEVEL_UP_MOVE( 1, MOVE_AURA_SPHERE),
     LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_FAIRY_WIND),
     LEVEL_UP_END
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -4145,7 +4131,6 @@ static const struct LevelUpMove sMarillLevelUpLearnset[] = {
     LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(15, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(21, MOVE_BUBBLE_BEAM),
-    LEVEL_UP_MOVE(21, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(28, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(36, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(45, MOVE_HYDRO_PUMP),
@@ -4162,7 +4147,6 @@ static const struct LevelUpMove sAzumarillLevelUpLearnset[] = {
     LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(15, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(24, MOVE_BUBBLE_BEAM),
-    LEVEL_UP_MOVE(25, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(34, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(45, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(57, MOVE_HYDRO_PUMP),
@@ -4666,7 +4650,6 @@ static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
     LEVEL_UP_MOVE(19, MOVE_LICK),
     LEVEL_UP_MOVE(26, MOVE_ROAR),
     LEVEL_UP_MOVE(34, MOVE_RAGE),
-    LEVEL_UP_MOVE(37, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(43, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(53, MOVE_CRUNCH),
     LEVEL_UP_END
@@ -4681,7 +4664,6 @@ static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
     LEVEL_UP_MOVE(19, MOVE_LICK),
     LEVEL_UP_MOVE(28, MOVE_ROAR),
     LEVEL_UP_MOVE(38, MOVE_RAGE),
-    LEVEL_UP_MOVE(43, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(49, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(61, MOVE_CRUNCH),
     LEVEL_UP_END
@@ -5865,10 +5847,8 @@ static const struct LevelUpMove sPelipperLevelUpLearnset[] = {
 #if P_FAMILY_RALTS
 static const struct LevelUpMove sRaltsLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 6, MOVE_CONFUSION),
     LEVEL_UP_MOVE(11, MOVE_DOUBLE_TEAM),
-    LEVEL_UP_MOVE(12, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(16, MOVE_TELEPORT),
     LEVEL_UP_MOVE(21, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(26, MOVE_PSYCHIC),
@@ -5884,10 +5864,8 @@ static const struct LevelUpMove sKirliaLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 6, MOVE_CONFUSION),
     LEVEL_UP_MOVE(11, MOVE_DOUBLE_TEAM),
-    LEVEL_UP_MOVE(12, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(16, MOVE_TELEPORT),
     LEVEL_UP_MOVE(21, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(26, MOVE_PSYCHIC),
@@ -5899,21 +5877,17 @@ static const struct LevelUpMove sKirliaLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sGardevoirLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
-    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 6, MOVE_CONFUSION),
     LEVEL_UP_MOVE(11, MOVE_DOUBLE_TEAM),
-    LEVEL_UP_MOVE(12, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(16, MOVE_TELEPORT),
     LEVEL_UP_MOVE(21, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(26, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(33, MOVE_IMPRISON),
     LEVEL_UP_MOVE(42, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE(49, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(51, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(60, MOVE_DREAM_EATER),
     LEVEL_UP_END
@@ -6285,7 +6259,6 @@ static const struct LevelUpMove sSableyeLevelUpLearnset[] = {
 #if P_FAMILY_MAWILE
 static const struct LevelUpMove sMawileLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 4, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE( 6, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE(11, MOVE_BITE),
     LEVEL_UP_MOVE(16, MOVE_SWEET_SCENT),
@@ -6297,7 +6270,6 @@ static const struct LevelUpMove sMawileLevelUpLearnset[] = {
     LEVEL_UP_MOVE(46, MOVE_STOCKPILE),
     LEVEL_UP_MOVE(46, MOVE_SWALLOW),
     LEVEL_UP_MOVE(46, MOVE_SPIT_UP),
-    LEVEL_UP_MOVE(48, MOVE_PLAY_ROUGH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_MAWILE
