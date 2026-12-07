@@ -1,0 +1,955 @@
+#!/usr/bin/env python3
+"""Project Jade command-line toolkit.
+
+Run from anywhere with the Windows Python (stdlib only):
+
+    py jade/tools/jade.py <command> [options]
+
+Commands
+    build      Build the ROM inside WSL (incremental) and copy it to out/.
+    sync       Copy changed files into the WSL build copy (build/check do this).
+    check      Run the expansion's headless test suite (make check).
+    dump       Regenerate jade/data/gamedata.json from the built ELF.
+    learnset   Show what a species can learn, sorted for its better attack stat.
+    validate   Check a .party / Showdown file: names, levels, move legality.
+    pss-audit  Report trainer moves that no longer suit the mon after the
+               physical/special split (Gen 3 type-based -> per-move category).
+    apply      Insert/replace one trainer variant in trainers.party from a
+               Showdown paste (header fields are copied from the Normal team).
+    where      List every wild encounter slot for a species.
+    route      List the encounter table of one map.
+
+All game facts come from gamedata.json, which is dumped from the compiled ELF,
+so they always match the build (configs, learnsets and move data included).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]          # project-jade/ (repo root = decomp root)
+JADE = ROOT / "jade"
+SRC = ROOT                                          # decomp source (Windows view)
+DATA_JSON = JADE / "data" / "gamedata.json"
+PARTY_FILE = SRC / "src" / "data" / "trainers.party"
+ENCOUNTERS = SRC / "src" / "data" / "wild_encounters.json"
+OUT_DIR = ROOT / "out"
+WSL_DISTRO = os.environ.get("JADE_WSL_DISTRO", "Ubuntu-24.04")
+WSL_SRC = os.environ.get("JADE_WSL_SRC", "/root/jade-build/pokeemerald")  # Linux-fs build copy
+
+# Gen 1-3: the TYPE decided physical vs special.
+GEN3_PHYSICAL_TYPES = {"NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND",
+                       "ROCK", "BUG", "GHOST", "STEEL"}
+# Damaging moves whose damage does not depend on the user's Atk/SpA, or that
+# use a different stat on purpose. They are never "mismatched".
+STAT_INDEPENDENT_EFFECTS = {
+    "EFFECT_FIXED_HP_DAMAGE", "EFFECT_LEVEL_DAMAGE", "EFFECT_PSYWAVE",
+    "EFFECT_SUPER_FANG", "EFFECT_ENDEAVOR", "EFFECT_COUNTER", "EFFECT_MIRROR_COAT",
+    "EFFECT_METAL_BURST", "EFFECT_OHKO", "EFFECT_SHEER_COLD", "EFFECT_FINAL_GAMBIT",
+    "EFFECT_FOUL_PLAY", "EFFECT_BODY_PRESS", "EFFECT_BIDE", "EFFECT_PSYSHOCK",
+    "EFFECT_PAIN_SPLIT", "EFFECT_GUARDIAN_OF_ALOLA", "EFFECT_RUINATION",
+    "EFFECT_FIXED_PERCENT_DAMAGE", "EFFECT_SEISMIC_TOSS", "EFFECT_DRAGON_RAGE",
+    "EFFECT_SONICBOOM", "EFFECT_PRESENT", "EFFECT_BEAT_UP", "EFFECT_SPIT_UP",
+    "EFFECT_PHOTON_GEYSER", "EFFECT_SHELL_SIDE_ARM", "EFFECT_TERA_BLAST",
+}
+STAT_LABEL = {"hp": "HP", "atk": "Atk", "def": "Def", "spa": "SpA", "spd": "SpD", "spe": "Spe"}
+NATURE_MODS = {  # nature: (boosted, lowered)
+    "LONELY": ("atk", "def"), "BRAVE": ("atk", "spe"), "ADAMANT": ("atk", "spa"),
+    "NAUGHTY": ("atk", "spd"), "BOLD": ("def", "atk"), "RELAXED": ("def", "spe"),
+    "IMPISH": ("def", "spa"), "LAX": ("def", "spd"), "TIMID": ("spe", "atk"),
+    "HASTY": ("spe", "def"), "JOLLY": ("spe", "spa"), "NAIVE": ("spe", "spd"),
+    "MODEST": ("spa", "atk"), "MILD": ("spa", "def"), "QUIET": ("spa", "spe"),
+    "RASH": ("spa", "spd"), "CALM": ("spd", "atk"), "GENTLE": ("spd", "def"),
+    "SASSY": ("spd", "spe"), "CAREFUL": ("spd", "spa"),
+}
+
+
+# ----------------------------------------------------------------- name rules
+def to_const(prefix: str, s: str) -> str:
+    """Mirror of trainerproc's fprint_constant (moves, items, abilities...)."""
+    s = s.strip()
+    if s.startswith(prefix + "_"):
+        return s
+    out = []
+    for c in s:
+        if c.isascii() and c.isalnum():
+            out.append(c.upper())
+        elif c in "'’":
+            continue
+        else:
+            out.append("_")
+    return f"{prefix}_{''.join(out) or 'NONE'}"
+
+
+def species_const(s: str) -> str:
+    """Mirror of trainerproc's fprint_species."""
+    s = s.strip()
+    if s.startswith("SPECIES_"):
+        return s
+    out, underscore = [], False
+    for c in s:
+        if c.isascii() and c.isalnum():
+            if underscore:
+                out.append("_")
+            underscore = False
+            out.append(c.upper())
+        elif c in "'%’":
+            continue
+        elif c == "♂":
+            underscore = False
+            out.append("_M")
+        elif c == "♀":
+            underscore = False
+            out.append("_F")
+        elif c == "é":
+            if underscore:
+                out.append("_")
+            underscore = False
+            out.append("E")
+        else:
+            underscore = True
+    return "SPECIES_" + ("".join(out) or "NONE")
+
+
+# ------------------------------------------------------------------ game data
+class GameData:
+    def __init__(self, path: Path = DATA_JSON):
+        if not path.exists():
+            sys.exit(f"{path} is missing: run `py jade/tools/jade.py dump` after a build.")
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        self.moves = {m["id"]: m for m in raw["moves"]}
+        self.move_by_const = {m["const"]: m for m in raw["moves"]}
+        self.species = {s["id"]: s for s in raw["species"]}
+        self.species_by_const = {s["const"]: s for s in raw["species"]}
+        self.abilities = {a["const"]: a for a in raw["abilities"]}
+        self.ability_by_id = {a["id"]: a for a in raw["abilities"]}
+        self.items = {i["const"]: i for i in raw["items"]}
+        # Aliases (e.g. MOVE_THUNDERPUNCH) resolve through the constant headers.
+        self.aliases = self._load_aliases()
+
+    def _load_aliases(self) -> dict[str, str]:
+        aliases: dict[str, str] = {}
+        pat = re.compile(r"^\s*((?:MOVE|SPECIES|ITEM|ABILITY)_\w+)\s*=\s*((?:MOVE|SPECIES|ITEM|ABILITY)_\w+)\s*,")
+        for hdr in ("moves.h", "species.h", "items.h", "abilities.h"):
+            p = SRC / "include" / "constants" / hdr
+            if p.exists():
+                for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                    m = pat.match(line)
+                    if m:
+                        aliases[m.group(1)] = m.group(2)
+        return aliases
+
+    def resolve(self, const: str) -> str:
+        seen = 0
+        while const in self.aliases and seen < 5:
+            const, seen = self.aliases[const], seen + 1
+        return const
+
+    def move(self, name: str) -> dict | None:
+        return self.move_by_const.get(self.resolve(to_const("MOVE", name)))
+
+    def spec(self, name: str) -> dict | None:
+        return self.species_by_const.get(self.resolve(species_const(name)))
+
+    def ability_ok(self, sp: dict, name: str) -> bool:
+        c = self.resolve(to_const("ABILITY", name))
+        return c in sp["abilities"]
+
+    def item(self, name: str) -> dict | None:
+        return self.items.get(self.resolve(to_const("ITEM", name)))
+
+    # ---- learnsets
+    def base_form_chain(self, sp: dict) -> list[dict]:
+        """The species itself; egg moves come from the base of the family."""
+        return [sp]
+
+    def legal_moves(self, sp: dict, level: int) -> dict[int, str]:
+        """move id -> how it is learned (level-up <= level, TM/tutor, egg)."""
+        how: dict[int, str] = {}
+        for lv, mv in sp["levelUp"]:
+            if lv <= level and mv not in how:
+                how[mv] = f"Lv{lv}" if lv else "Evo"
+        for mv in sp["teachable"]:
+            how.setdefault(mv, "TM/Tutor")
+        for mv in sp["eggMoves"]:
+            how.setdefault(mv, "Egg")
+        return how
+
+    def default_moves(self, sp: dict, level: int) -> list[int]:
+        """Replicates GiveBoxMonInitialMoveset (no moves listed in .party)."""
+        moves: list[int] = []
+        for lv, mv in sp["levelUp"]:
+            if lv > level:
+                break
+            if lv == 0 or mv in moves:
+                continue
+            if len(moves) < 4:
+                moves.append(mv)
+            else:
+                moves = moves[1:] + [mv]
+        return moves
+
+
+def offense_profile(sp: dict, nature: str | None = None, evs: dict | None = None) -> tuple[str, float]:
+    """Return ('atk'|'spa'|'mixed', ratio of better to worse)."""
+    atk, spa = float(sp["base"]["atk"]), float(sp["base"]["spa"])
+    if nature and nature.upper() in NATURE_MODS:
+        up, down = NATURE_MODS[nature.upper()]
+        atk *= 1.1 if up == "atk" else 0.9 if down == "atk" else 1.0
+        spa *= 1.1 if up == "spa" else 0.9 if down == "spa" else 1.0
+    if evs:
+        atk += evs.get("atk", 0) / 8
+        spa += evs.get("spa", 0) / 8
+    hi, lo = max(atk, spa), max(1.0, min(atk, spa))
+    ratio = hi / lo
+    if ratio < 1.15:
+        return "mixed", ratio
+    return ("atk" if atk > spa else "spa"), ratio
+
+
+def move_side(mv: dict) -> str | None:
+    cat = mv["category"]
+    if cat.endswith("PHYSICAL"):
+        return "atk"
+    if cat.endswith("SPECIAL"):
+        return "spa"
+    return None
+
+
+def gen3_side(mv: dict) -> str | None:
+    if move_side(mv) is None:
+        return None
+    t = mv["type"].replace("TYPE_", "")
+    return "atk" if t in GEN3_PHYSICAL_TYPES else "spa"
+
+
+# --------------------------------------------------------------- party parser
+@dataclass
+class Mon:
+    species: str
+    nickname: str | None = None
+    gender: str | None = None
+    item: str | None = None
+    attrs: dict[str, str] = field(default_factory=dict)
+    moves: list[str] = field(default_factory=list)
+    line: int = 0
+
+    @property
+    def level(self) -> int | None:
+        v = self.attrs.get("Level")
+        return int(v) if v and v.strip().isdigit() else None
+
+    def evs(self) -> dict[str, int]:
+        return parse_stat_spread(self.attrs.get("EVs", ""))
+
+
+@dataclass
+class Trainer:
+    tid: str
+    header: dict[str, str]
+    mons: list[Mon]
+    line: int
+    header_lines: list[str] = field(default_factory=list)
+
+    @property
+    def difficulty(self) -> str:
+        return self.header.get("Difficulty", "Normal").strip()
+
+
+STAT_KEYS = {"hp": "hp", "atk": "atk", "def": "def", "spa": "spa", "spd": "spd", "spe": "spe"}
+
+
+def parse_stat_spread(s: str) -> dict[str, int]:
+    out = {}
+    for part in s.split("/"):
+        m = re.match(r"\s*(\d+)\s+(\w+)", part)
+        if m and m.group(2).lower() in STAT_KEYS:
+            out[STAT_KEYS[m.group(2).lower()]] = int(m.group(1))
+    return out
+
+
+SPECIES_LINE = re.compile(
+    r"^(?P<a>[^@()]+?)\s*(?:\((?P<b>[^()]+)\))?\s*(?:\((?P<g>[MF])\))?\s*(?:@\s*(?P<item>.+))?\s*$")
+
+
+def parse_species_line(line: str) -> tuple[str, str | None, str | None, str | None]:
+    m = SPECIES_LINE.match(line.strip())
+    if not m:
+        return line.strip(), None, None, None
+    a, b, g, item = m.group("a"), m.group("b"), m.group("g"), m.group("item")
+    if b and b not in ("M", "F"):
+        species, nick = b.strip(), a.strip()
+    else:
+        species, nick = a.strip(), None
+        if b in ("M", "F"):
+            g = b
+    return species, nick, g, (item.strip() if item else None)
+
+
+def strip_comments(text: str) -> str:
+    # Keep line numbers stable: replace comment bodies with equal newlines.
+    return re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+
+
+def parse_party(text: str, default_tid: str | None = None) -> list[Trainer]:
+    """Parse .party text. A bare Showdown paste becomes one Trainer(default_tid)."""
+    lines = strip_comments(text).splitlines()
+    trainers: list[Trainer] = []
+    cur: Trainer | None = None
+    block: list[tuple[int, str]] = []
+
+    def flush_block():
+        nonlocal block
+        if not block or cur is None:
+            block = []
+            return
+        first_no, first = block[0]
+        is_header = cur.mons == [] and not cur.header_lines_done  # type: ignore[attr-defined]
+        if is_header and all(":" in l and not l.startswith("- ") for _, l in block) \
+                and not SPECIES_LINE_HINT.search(first):
+            for _, l in block:
+                k, v = l.split(":", 1)
+                cur.header[k.strip()] = v.strip()
+                cur.header_lines.append(l)
+        else:
+            sp, nick, g, item = parse_species_line(first)
+            mon = Mon(sp, nick, g, item, line=first_no)
+            for no, l in block[1:]:
+                if l.startswith("-"):
+                    mon.moves.append(l[1:].strip())
+                elif re.match(r"^\w+\s+Nature\s*$", l):
+                    mon.attrs["Nature"] = l.split()[0]
+                elif ":" in l:
+                    k, v = l.split(":", 1)
+                    mon.attrs[k.strip()] = v.strip()
+            cur.mons.append(mon)
+        cur.header_lines_done = True  # type: ignore[attr-defined]
+        block = []
+
+    for no, raw in enumerate(lines, 1):
+        line = raw.strip()
+        m = re.match(r"^===\s*(\S+)\s*===\s*$", line)
+        if m:
+            flush_block()
+            cur = Trainer(m.group(1), {}, [], no)
+            cur.header_lines_done = False  # type: ignore[attr-defined]
+            trainers.append(cur)
+            continue
+        if not line:
+            flush_block()
+            continue
+        if cur is None:
+            cur = Trainer(default_tid or "TRAINER_PASTE", {}, [], no)
+            cur.header_lines_done = True  # type: ignore[attr-defined]
+            trainers.append(cur)
+        block.append((no, line))
+    flush_block()
+    return trainers
+
+
+# A header block never has these; a species line can ("Abra @ Twisted Spoon").
+SPECIES_LINE_HINT = re.compile(r"@|\((?:M|F)\)")
+
+
+# ------------------------------------------------------------------- checking
+@dataclass
+class Issue:
+    level: str  # ERROR / WARN / INFO
+    where: str
+    msg: str
+
+    def __str__(self):
+        return f"[{self.level}] {self.where}: {self.msg}"
+
+
+def check_mon(gd: GameData, mon: Mon, where: str) -> list[Issue]:
+    issues: list[Issue] = []
+    sp = gd.spec(mon.species)
+    if not sp:
+        return [Issue("ERROR", where, f"unknown species '{mon.species}' -> {species_const(mon.species)}")]
+    lvl = mon.level
+    if lvl is None:
+        issues.append(Issue("ERROR", where, "no 'Level:' line (trainerproc would default to 100)"))
+        lvl = 100
+    if mon.item and not gd.item(mon.item):
+        issues.append(Issue("ERROR", where, f"unknown item '{mon.item}'"))
+    ab = mon.attrs.get("Ability")
+    if ab and not gd.ability_ok(sp, ab):
+        names = ", ".join(sorted({a for a in sp["abilities"] if a != "ABILITY_NONE"}))
+        issues.append(Issue("WARN", where, f"{sp['name']} cannot normally have '{ab}' (has: {names})"))
+    nat = mon.attrs.get("Nature")
+    if nat and nat.upper() not in NATURE_MODS and nat.upper() not in (
+            "HARDY", "DOCILE", "SERIOUS", "BASHFUL", "QUIRKY"):
+        issues.append(Issue("ERROR", where, f"unknown nature '{nat}'"))
+    if "Tera Type" in mon.attrs:
+        issues.append(Issue("WARN", where, "has 'Tera Type' (makes the trainer Terastallize)"))
+    if len(mon.moves) > 4:
+        issues.append(Issue("ERROR", where, f"{len(mon.moves)} moves (max 4)"))
+    legal = gd.legal_moves(sp, lvl)
+    for mname in mon.moves:
+        if "[" in mname:
+            issues.append(Issue("ERROR", where, f"'{mname}': drop the [Type]; Hidden Power type comes from IVs"))
+            continue
+        mv = gd.move(mname)
+        if not mv:
+            issues.append(Issue("ERROR", where, f"unknown move '{mname}' -> {to_const('MOVE', mname)}"))
+            continue
+        if mv["id"] not in legal:
+            later = [lv for lv, m in sp["levelUp"] if m == mv["id"]]
+            hint = f" (learns it at Lv{later[0]})" if later else ""
+            issues.append(Issue("WARN", where, f"{sp['name']} Lv{lvl} can't learn {mv['name']} legally{hint}"))
+    return issues
+
+
+# ------------------------------------------------------------------- commands
+def wsl(cmd: str, check=True) -> int:
+    full = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--", "bash", "-lc", cmd]
+    print(f"$ {cmd}", flush=True)
+    rc = subprocess.call(full)
+    if check and rc != 0:
+        sys.exit(rc)
+    return rc
+
+
+def win_to_wsl(p: Path) -> str:
+    s = str(p.resolve()).replace("\\", "/")
+    return f"/mnt/{s[0].lower()}{s[2:]}"
+
+
+def wsl_out(cmd: str, data: bytes | None = None) -> tuple[int, bytes]:
+    full = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--", "bash", "-c", cmd]
+    r = subprocess.run(full, input=data, capture_output=True)
+    if r.returncode != 0 and r.stderr:
+        return r.returncode, r.stdout + r.stderr
+    return r.returncode, r.stdout
+
+
+def git_win(*args: str) -> bytes:
+    return subprocess.check_output(["git", "-C", str(SRC), *args])
+
+
+SYNC_STATE = JADE / "data" / "sync_state.json"
+
+
+def dirty_paths() -> set[str]:
+    """Paths that differ from HEAD on Windows (modified, staged, untracked, deleted)."""
+    out = git_win("status", "--porcelain=v1", "-z", "-uall").decode("utf-8", "replace")
+    parts = out.split("\0")
+    paths: set[str] = set()
+    i = 0
+    while i < len(parts):
+        entry = parts[i]
+        i += 1
+        if len(entry) < 4:
+            continue
+        status, path = entry[:2], entry[3:]
+        paths.add(path)
+        if "R" in status or "C" in status:  # rename/copy: next field is the old path
+            if i < len(parts):
+                paths.add(parts[i])
+            i += 1
+    return paths
+
+
+def sync() -> None:
+    """Make the Linux-fs build copy match the Windows tree, touching only changed files.
+
+    The WSL copy is a git clone. HEAD is moved to the Windows HEAD, then every path that is
+    (or was, at the last sync) dirty on Windows is compared by SHA-1 and copied only if its
+    content differs. Unchanged files keep their mtimes, so make stays incremental.
+    """
+    import hashlib
+    import io
+    import tarfile
+
+    win_src = win_to_wsl(SRC)
+    head = git_win("rev-parse", "HEAD").decode().strip()
+    rc, _ = wsl_out(f"test -d {WSL_SRC}/.git")
+    if rc != 0:
+        print(f"creating build copy at {WSL_DISTRO}:{WSL_SRC} (one-time git clone)...", flush=True)
+        rc, out = wsl_out(f"mkdir -p $(dirname {WSL_SRC}) && git clone -q --no-checkout {win_src} {WSL_SRC} "
+                          f"&& cd {WSL_SRC} && git config core.autocrlf false && git checkout -q --detach {head}")
+        if rc != 0:
+            sys.exit(f"clone failed: {out.decode(errors='replace')}")
+    state = json.loads(SYNC_STATE.read_text()) if SYNC_STATE.exists() else {}
+
+    rc, out = wsl_out(f"git -C {WSL_SRC} rev-parse HEAD")
+    rc_files, _ = wsl_out(f"test -f {WSL_SRC}/Makefile")
+    if out.decode().strip() != head or rc_files != 0:
+        print(f"moving build copy to {head[:10]}...", flush=True)
+        rc, out = wsl_out(f"cd {WSL_SRC} && git fetch -q {win_src} {head} && git checkout -q -f --detach {head}")
+        if rc != 0:
+            sys.exit(f"git fetch/checkout in WSL failed: {out.decode(errors='replace')}")
+
+    now_dirty = dirty_paths()
+    candidates = sorted(now_dirty | set(state.get("dirty", [])))
+    to_check, to_delete = [], []
+    local_hash = {}
+    for rel in candidates:
+        p = SRC / rel
+        if p.is_file():
+            local_hash[rel] = hashlib.sha1(p.read_bytes()).hexdigest()
+            to_check.append(rel)
+        elif not p.exists():
+            to_delete.append(rel)
+
+    remote_hash: dict[str, str] = {}
+    if to_check:
+        listing = "\0".join(to_check).encode()
+        _, out = wsl_out(f"cd {WSL_SRC} && xargs -0 sha1sum -- 2>/dev/null", listing)
+        for line in out.decode("utf-8", "replace").splitlines():
+            h, _, rel = line.partition("  ")
+            remote_hash[rel] = h
+    to_copy = [r for r in to_check if remote_hash.get(r) != local_hash[r]]
+
+    if to_copy:
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tar:
+            for rel in to_copy:
+                tar.add(str(SRC / rel), arcname=rel)
+        rc, out = wsl_out(f"tar -x -m -C {WSL_SRC} -f -", buf.getvalue())
+        if rc != 0:
+            sys.exit(f"copy into WSL failed: {out.decode(errors='replace')}")
+    if to_delete:
+        wsl_out(f"cd {WSL_SRC} && xargs -0 rm -f --", "\0".join(to_delete).encode())
+
+    SYNC_STATE.parent.mkdir(parents=True, exist_ok=True)
+    SYNC_STATE.write_text(json.dumps({"head": head, "dirty": sorted(now_dirty)}, indent=1))
+    print(f"synced: {len(to_copy)} file(s) copied, {len(to_delete)} deleted "
+          f"({len(candidates)} dirty path(s) checked)", flush=True)
+
+
+def cmd_sync(a):
+    sync()
+
+
+def cmd_build(a):
+    jobs = a.jobs or os.cpu_count() or 4
+    flags = "DINFO=1" + (" RELEASE=1" if a.release else "")
+    sync()
+    if a.clean:
+        wsl(f"cd {WSL_SRC} && make clean", check=False)
+    wsl(f"cd {WSL_SRC} && make -j{jobs} {flags}")
+    OUT_DIR.mkdir(exist_ok=True)
+    out_win = win_to_wsl(OUT_DIR)
+    wsl(f"cp {WSL_SRC}/pokeemerald.gba {out_win}/project-jade.gba && "
+        f"cp {WSL_SRC}/pokeemerald.elf {out_win}/project-jade.elf && "
+        f"(cp {WSL_SRC}/pokeemerald.map {out_win}/project-jade.map 2>/dev/null || true)")
+    print(f"ROM: {OUT_DIR / 'project-jade.gba'}")
+    if not a.no_dump:
+        cmd_dump(a)
+
+
+def cmd_check(a):
+    jobs = a.jobs or os.cpu_count() or 4
+    filt = f" TESTS='{a.filter}'" if a.filter else ""
+    sync()
+    wsl(f"cd {WSL_SRC} && make check -j{jobs}{filt}")
+
+
+def cmd_dump(a):
+    DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
+    script = win_to_wsl(JADE / "tools" / "gdb_dump_gamedata.py")
+    out = win_to_wsl(DATA_JSON)
+    elf = f"{WSL_SRC}/pokeemerald.elf"
+    charmap = f"{WSL_SRC}/charmap.txt"
+    # Symbol byte sizes (for arrays whose DWARF type has no length).
+    syms = ("gSpeciesInfo", "gMovesInfo", "gAbilitiesInfo", "gItemsInfo", "gTypesInfo")
+    rc, out_nm = wsl_out(f"arm-none-eabi-nm -S {elf}")
+    sizes = {}
+    for line in out_nm.decode(errors="replace").splitlines():
+        parts = line.split()
+        if len(parts) == 4 and parts[3] in syms:
+            sizes[parts[3]] = int(parts[1], 16)
+    missing = [s for s in syms if s not in sizes]
+    if missing:
+        sys.exit(f"symbols not found in {elf}: {missing} (build first)")
+    rc, res = wsl_out(f"gdb-multiarch -nx -batch -ex 'set pagination off' "
+                      f"-ex \"python OUT='/tmp/gamedata.json'; CHARMAP='{charmap}'; SIZES={sizes!r}\" "
+                      f"-x {script} {elf} && cp /tmp/gamedata.json {out}")
+    text = res.decode(errors="replace").strip()
+    print(text)
+    if rc != 0 or "Error occurred" in text:
+        sys.exit("dump failed")
+
+
+def fmt_move(mv: dict, how: str = "", side: str | None = None) -> str:
+    s = move_side(mv)
+    cat = {"atk": "Phys", "spa": "Spec", None: "Status"}[s]
+    mark = ""
+    if side in ("atk", "spa") and s:
+        mark = "  <- fits" if s == side else ""
+    pw = mv["power"] or "-"
+    return f"  {mv['name']:<16} {mv['type'][5:]:<9} {cat:<6} pow {pw!s:<4} acc {mv['accuracy'] or '-'!s:<4} {how}{mark}"
+
+
+def cmd_learnset(a):
+    gd = GameData()
+    sp = gd.spec(a.species)
+    if not sp:
+        sys.exit(f"unknown species {a.species}")
+    side, ratio = offense_profile(sp)
+    b = sp["base"]
+    print(f"{sp['name']} ({sp['const']})  {'/'.join(t[5:] for t in dict.fromkeys(sp['types']))}")
+    print("  " + "  ".join(f"{STAT_LABEL[k]} {v}" for k, v in b.items()) + f"   -> {side} attacker (x{ratio:.2f})")
+    print("  abilities: " + ", ".join(dict.fromkeys(x for x in sp["abilities"] if x != "ABILITY_NONE")))
+    lvl = a.level or 100
+    legal = gd.legal_moves(sp, lvl)
+    groups = {"Level-up": [], "TM/Tutor": [], "Egg": []}
+    for mid, how in legal.items():
+        mv = gd.moves[mid]
+        key = "TM/Tutor" if how == "TM/Tutor" else "Egg" if how == "Egg" else "Level-up"
+        groups[key].append((mv, how))
+    for g, lst in groups.items():
+        if not lst:
+            continue
+        if g != "Level-up":
+            lst.sort(key=lambda t: (move_side(t[0]) != side, -(t[0]["power"] or 0)))
+        print(f"\n{g}{' (<= Lv%d)' % lvl if g == 'Level-up' and a.level else ''}:")
+        for mv, how in lst:
+            if a.damaging and not move_side(mv):
+                continue
+            print(fmt_move(mv, how if g == "Level-up" else "", side))
+    if a.level:
+        print("\nDefault trainer moveset at Lv%d: %s" % (lvl, ", ".join(gd.moves[m]["name"] for m in gd.default_moves(sp, lvl))))
+
+
+def load_party_text(path: str) -> str:
+    return Path(path).read_text(encoding="utf-8")
+
+
+def cmd_validate(a):
+    gd = GameData()
+    trainers = parse_party(load_party_text(a.file), default_tid=a.trainer)
+    issues: list[Issue] = []
+    for t in trainers:
+        if a.trainer and t.tid != a.trainer:
+            continue
+        if len(t.mons) > 6:
+            issues.append(Issue("ERROR", t.tid, f"{len(t.mons)} Pokemon (max 6)"))
+        for i, mon in enumerate(t.mons, 1):
+            issues += check_mon(gd, mon, f"{t.tid}[{t.difficulty}] #{i} {mon.species} (line {mon.line})")
+    shown = [x for x in issues if a.all or x.level != "INFO"]
+    for x in shown:
+        print(x)
+    errs = sum(x.level == "ERROR" for x in issues)
+    warns = sum(x.level == "WARN" for x in issues)
+    print(f"\n{len(trainers)} trainer block(s); {errs} error(s), {warns} warning(s).")
+    sys.exit(1 if errs else 0)
+
+
+def audit_trainers(gd: GameData, trainers: list[Trainer], difficulty: str | None,
+                   explicit_only: bool = False):
+    rows = []
+    for t in trainers:
+        if difficulty and t.difficulty.lower() != difficulty.lower():
+            continue
+        for i, mon in enumerate(t.mons, 1):
+            sp = gd.spec(mon.species)
+            if not sp:
+                continue
+            lvl = mon.level or 100
+            explicit = bool(mon.moves)
+            if explicit_only and not explicit:
+                continue
+            mids = [gd.move(m)["id"] for m in mon.moves if gd.move(m)] if explicit else gd.default_moves(sp, lvl)
+            side, ratio = offense_profile(sp, mon.attrs.get("Nature"), mon.evs())
+            flipped, mismatched = [], []
+            for mid in mids:
+                mv = gd.moves[mid]
+                ms = move_side(mv)
+                if not ms or mv["effect"] in STAT_INDEPENDENT_EFFECTS:
+                    continue
+                if gen3_side(mv) != ms:
+                    flipped.append(mv["name"])
+                if side != "mixed" and ms != side:
+                    mismatched.append(mv["name"])
+            if flipped or mismatched:
+                rows.append(dict(trainer=t.tid, diff=t.difficulty, slot=i, mon=sp["name"], level=lvl,
+                                 side=side, ratio=ratio, explicit=explicit,
+                                 moves=[gd.moves[m]["name"] for m in mids],
+                                 flipped=flipped, mismatched=mismatched, sp=sp))
+    return rows
+
+
+def suggest(gd: GameData, sp: dict, level: int, side: str, current: list[str], n=3) -> list[str]:
+    """Strongest same-side damaging moves it knows by level-up at this level."""
+    stab = set(sp["types"])
+    cands = []
+    for lv, mid in sp["levelUp"]:
+        if lv > level:
+            continue
+        mv = gd.moves[mid]
+        if move_side(mv) != side or mv["name"] in current or mv["effect"] in STAT_INDEPENDENT_EFFECTS:
+            continue
+        score = (mv["power"] or 0) * (1.5 if mv["type"] in stab else 1.0) * ((mv["accuracy"] or 100) / 100)
+        cands.append((score, mv["name"]))
+    seen, out = set(), []
+    for _, name in sorted(cands, reverse=True):
+        if name not in seen:
+            seen.add(name)
+            out.append(name)
+    return out[:n]
+
+
+def cmd_pss_audit(a):
+    gd = GameData()
+    path = a.file or str(PARTY_FILE)
+    trainers = parse_party(load_party_text(path))
+    if a.trainer:
+        trainers = [t for t in trainers if re.search(a.trainer, t.tid)]
+    rows = audit_trainers(gd, trainers, a.difficulty, a.explicit_only)
+    n_mismatch = sum(bool(r["mismatched"]) for r in rows)
+    n_flip = sum(bool(r["flipped"]) for r in rows)
+    lines = [f"# PSS audit of {Path(path).name}",
+             "",
+             f"Trainer Pokemon checked: {sum(len(t.mons) for t in trainers)}. "
+             f"With moves whose category changed under the split: {n_flip}. "
+             f"With a damaging move on their weaker attack stat: {n_mismatch}.",
+             "",
+             "Side = the stronger of base Atk/SpA (nature/EVs applied); 'mixed' when within 15%.",
+             "'Default' = no moves listed, so the game picks the last 4 level-up moves.",
+             "Suggestions are strongest same-side level-up moves at that level (STAB x1.5, accuracy weighted).",
+             "",
+             "| Trainer | Diff | # | Pokemon | Lv | Side | Moves | Changed by split | On weaker stat | Level-up options |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if a.mismatch_only and not r["mismatched"]:
+            continue
+        opts = suggest(gd, r["sp"], r["level"], r["side"], r["moves"]) if r["mismatched"] and r["side"] != "mixed" else []
+        lines.append("| {trainer} | {diff} | {slot} | {mon} | {level} | {side} x{ratio:.2f} | {mv} | {fl} | {mm} | {op} |".format(
+            mv=("" if r["explicit"] else "Default: ") + ", ".join(r["moves"]),
+            fl=", ".join(r["flipped"]) or "-", mm=", ".join(r["mismatched"]) or "-",
+            op=", ".join(opts) or "-", **r))
+    text = "\n".join(lines) + "\n"
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {a.out}: {len(rows)} flagged Pokemon ({n_mismatch} mismatched)")
+    else:
+        sys.stdout.write(text)
+
+
+def render_trainer(tid: str, header: dict[str, str], mons_text: str) -> str:
+    order = ["Name", "Class", "Pic", "Gender", "Music", "Items", "Double Battle", "Battle Type",
+             "AI", "Mugshot", "Starting Status", "Difficulty", "Party Size"]
+    keys = [k for k in order if k in header] + [k for k in header if k not in order]
+    head = "\n".join(f"{k}: {header[k]}" for k in keys)
+    return f"=== {tid} ===\n{head}\n\n{mons_text.strip()}\n"
+
+
+def cmd_apply(a):
+    """Put a Showdown team into trainers.party as TRAINER x DIFFICULTY."""
+    gd = GameData()
+    paste = load_party_text(a.paste)
+    blocks = parse_party(paste, default_tid=a.trainer)
+    if len(blocks) != 1:
+        sys.exit("the paste must hold exactly one team")
+    team = blocks[0]
+    tid = a.trainer or team.tid
+    diff = a.difficulty or team.header.get("Difficulty", "Normal")
+    issues = []
+    for i, mon in enumerate(team.mons, 1):
+        issues += check_mon(gd, mon, f"#{i} {mon.species}")
+    for x in issues:
+        print(x)
+    if any(x.level == "ERROR" for x in issues) and not a.force:
+        sys.exit("errors found: fix the paste (or use --force)")
+
+    text = PARTY_FILE.read_text(encoding="utf-8")
+    all_t = parse_party(text)
+    normal = next((t for t in all_t if t.tid == tid and t.difficulty.lower() == "normal"), None)
+    if not normal:
+        sys.exit(f"{tid} has no Normal entry in trainers.party")
+    header = dict(normal.header)
+    header.update(team.header)
+    if diff.lower() == "normal":
+        header.pop("Difficulty", None)
+    else:
+        header["Difficulty"] = diff
+    # Mon text: drop any "=== ... ===" / header lines from the paste.
+    mon_lines = []
+    started = False
+    for line in strip_comments(paste).splitlines():
+        if re.match(r"^\s*===", line):
+            continue
+        if not started:
+            if not line.strip():
+                continue
+            if ":" in line and not SPECIES_LINE_HINT.search(line) and not team.mons:
+                continue
+            k = line.split(":", 1)[0].strip()
+            if k in team.header:
+                continue
+            started = True
+        mon_lines.append(line.rstrip())
+    block = render_trainer(tid, header, "\n".join(mon_lines))
+
+    # Replace an existing block for (tid, diff) or insert after the last variant of tid.
+    pat = re.compile(r"^=== (\S+) ===\s*$", re.M)
+    spans = []
+    marks = list(pat.finditer(text))
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        body = text[m.start():end]
+        dm = re.search(r"^Difficulty:\s*(\S+)", body, re.M)
+        spans.append((m.group(1), (dm.group(1) if dm else "Normal"), m.start(), end))
+    target = next((s for s in spans if s[0] == tid and s[1].lower() == diff.lower()), None)
+    if target:
+        new = text[:target[2]] + block + "\n" + text[target[3]:].lstrip("\n")
+        action = "replaced"
+    else:
+        last = [s for s in spans if s[0] == tid][-1]
+        new = text[:last[3]].rstrip("\n") + "\n\n" + block + "\n" + text[last[3]:].lstrip("\n")
+        action = "added"
+    if a.dry_run:
+        print(block)
+        return
+    PARTY_FILE.write_text(new, encoding="utf-8", newline="\n")
+    print(f"{action} {tid} [{diff}] in {PARTY_FILE.relative_to(ROOT)}")
+
+
+def load_encounters():
+    return json.loads(ENCOUNTERS.read_text(encoding="utf-8"))
+
+
+METHOD_LABEL = {"land_mons": "grass", "water_mons": "surf", "rock_smash_mons": "rock smash",
+                "old_rod": "old rod", "good_rod": "good rod", "super_rod": "super rod"}
+
+
+def encounter_tables():
+    """Yield (map or label, method, [(species, pct, min_lv, max_lv)]) for every table.
+
+    Fishing is split per rod (each rod's slots sum to 100%). Groups without their own
+    'fields' (Battle Pyramid / Pike) use the main group's slot rates.
+    """
+    enc = load_encounters()
+    groups = enc["wild_encounter_groups"]
+    default_fields = next((g["fields"] for g in groups if "fields" in g), [])
+    for g in groups:
+        for e in g["encounters"]:
+            where = e.get("map") or e["base_label"]
+            for f in g.get("fields", default_fields):
+                tbl = e.get(f["type"])
+                if not tbl:
+                    continue
+                rates, mons = f["encounter_rates"], tbl["mons"]
+                parts = f.get("groups") or {f["type"]: list(range(len(rates)))}
+                for method, slots in parts.items():
+                    agg: dict[str, list] = {}
+                    for i in slots:
+                        if i >= len(mons):
+                            continue
+                        m = mons[i]
+                        row = agg.setdefault(m["species"], [0, m["min_level"], m["max_level"]])
+                        row[0] += rates[i]
+                        row[1] = min(row[1], m["min_level"])
+                        row[2] = max(row[2], m["max_level"])
+                    rows = sorted(((sp, *v) for sp, v in agg.items()), key=lambda r: -r[1])
+                    yield where, METHOD_LABEL.get(method, method), rows
+
+
+def cmd_where(a):
+    const = species_const(a.species)
+    hits = []
+    for where, method, rows in encounter_tables():
+        for sp, pct, lo, hi in rows:
+            if sp == const:
+                hits.append(f"  {where:<40} {method:<11} {pct:>3}%  Lv{lo}-{hi}")
+    print(f"{const}: found in {len(hits)} table(s)")
+    print("\n".join(hits) if hits else "  (not in any wild encounter table; may still be a gift/static/evolution)")
+
+
+def cmd_route(a):
+    key = a.map.upper()
+    if not key.startswith("MAP_"):
+        key = "MAP_" + key
+    found = False
+    for where, method, rows in encounter_tables():
+        if where != key:
+            continue
+        found = True
+        print(f"{key}  {method}:")
+        for sp, pct, lo, hi in rows:
+            print(f"    {sp:<26} {pct:>3}%  Lv{lo}-{hi}")
+    if not found:
+        sys.exit(f"no encounter table for {key}")
+
+
+def main():
+    # Windows consoles default to cp1252, which can't print ♀/♂/é in species names.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("build", help="build the ROM in WSL")
+    p.add_argument("--clean", action="store_true")
+    p.add_argument("--release", action="store_true", help="optimized release build (LTO)")
+    p.add_argument("--no-dump", action="store_true", help="skip refreshing gamedata.json")
+    p.add_argument("-j", "--jobs", type=int)
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("check", help="run the test suite in WSL")
+    p.add_argument("--filter", help="only tests whose name matches, e.g. 'Thunder Punch'")
+    p.add_argument("-j", "--jobs", type=int)
+    p.set_defaults(fn=cmd_check)
+
+    p = sub.add_parser("sync", help="copy changed source files into the WSL build copy")
+    p.set_defaults(fn=cmd_sync)
+
+    p = sub.add_parser("dump", help="refresh jade/data/gamedata.json from the ELF")
+    p.set_defaults(fn=cmd_dump)
+
+    p = sub.add_parser("learnset", help="moves a species can learn")
+    p.add_argument("species")
+    p.add_argument("--level", type=int)
+    p.add_argument("--damaging", action="store_true", help="hide status moves")
+    p.set_defaults(fn=cmd_learnset)
+
+    p = sub.add_parser("validate", help="check a .party or Showdown file")
+    p.add_argument("file")
+    p.add_argument("--trainer", help="trainer id for a bare Showdown paste / filter")
+    p.add_argument("--all", action="store_true")
+    p.set_defaults(fn=cmd_validate)
+
+    p = sub.add_parser("pss-audit", help="trainer moves vs. physical/special split")
+    p.add_argument("--file", help="party file (default: trainers.party)")
+    p.add_argument("--trainer", help="regex on trainer id, e.g. 'ROXANNE|BRAWLY'")
+    p.add_argument("--difficulty", default="Normal")
+    p.add_argument("--mismatch-only", action="store_true")
+    p.add_argument("--explicit-only", action="store_true",
+                   help="skip mons with no moves listed (their moves depend on P_LVL_UP_LEARNSETS)")
+    p.add_argument("--out", help="write a Markdown report here")
+    p.set_defaults(fn=cmd_pss_audit)
+
+    p = sub.add_parser("apply", help="insert a Showdown team as a trainer variant")
+    p.add_argument("paste", help="text file with the Showdown team")
+    p.add_argument("--trainer", help="TRAINER_XXX (or put '=== TRAINER_XXX ===' in the paste)")
+    p.add_argument("--difficulty", help="Easy / Normal / Hard / ... (default: from paste or Normal)")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_apply)
+
+    p = sub.add_parser("where", help="where a species appears in the wild")
+    p.add_argument("species")
+    p.set_defaults(fn=cmd_where)
+
+    p = sub.add_parser("route", help="show one map's encounter table")
+    p.add_argument("map", help="e.g. ROUTE101 or MAP_ROUTE101")
+    p.set_defaults(fn=cmd_route)
+
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

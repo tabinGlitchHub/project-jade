@@ -1,0 +1,29 @@
+=== TRAINER_ROXANNE_1 ===
+Difficulty: Hard
+
+Geodude @ Oran Berry
+Ability: Sturdy
+Level: 14
+Adamant Nature
+- Rock Tomb
+- Magnitude
+- Defense Curl
+- Rollout
+
+Aron
+Ability: Sturdy
+Level: 14
+Impish Nature
+- Headbutt
+- Metal Claw
+- Roar
+- Thunder Punch
+
+Nosepass @ Sitrus Berry
+Ability: Sturdy
+Level: 16
+Modest Nature
+- Rock Tomb
+- Thunder Wave
+- Block
+- Power Gem

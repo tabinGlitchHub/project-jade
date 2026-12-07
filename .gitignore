@@ -71,3 +71,13 @@ tools/aif2pcm/aif2pcm
 __pycache__
 .map_version
 memory
+
+# ---- Project Jade ----
+# Never commit or share the original game or saves
+Pokemon - Emerald Version*/
+*.sav
+# Build outputs, downloaded tools, generated data
+/out/
+/external/
+/jade/data/
+__pycache__/
