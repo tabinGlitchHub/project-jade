@@ -52,6 +52,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "jade_run_settings.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -105,6 +106,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsSound = OPTIONS_SOUND_MONO;
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+    gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X1;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 
@@ -234,6 +236,7 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    JadeRunSettings_ApplyPending(); // Project Jade, goal 5: the settings screen's choices, after the wipe
 }
 
 static void ResetMiniGamesRecords(void)

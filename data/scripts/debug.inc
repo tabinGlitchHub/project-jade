@@ -204,9 +204,40 @@ Debug_EventScript_Text_OffensiveIVs:
 Debug_EventScript_Text_DefensiveIVs:
 	.string "HP IVs: {STR_VAR_1}, DEF IVs: {STR_VAR_2}, SPDEF IVs: {STR_VAR_3}$"
 
+@ Project Jade: quick battle test. Debug menu (R+Start) > Scripts > Jade battle test.
+@ First run (empty party, e.g. right after Quickstart): gives a Lv50 test party with flashy moves,
+@ 20 Ultra Balls, and sets Text Speed INSTANT + Battle Scene x8. Every run: heals the party and
+@ starts a wild battle. Change the speed in Options to compare; later runs keep your choice.
 Debug_EventScript_Script_1::
+	call Debug_EventScript_JadeBattleTest_Setup
+	special HealPlayerParty
+	setwildbattle SPECIES_SNORLAX, 40
+	dowildbattle
 	release
 	end
+
+@ Test party, balls and fast options, only when the party is empty. test/jade_debug_battle_test.c
+Debug_EventScript_JadeBattleTest_Setup::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeBattleTest_SetupDone
+	givemon SPECIES_ALAKAZAM, 50, move1=MOVE_PSYCHIC, move2=MOVE_THUNDER_PUNCH, move3=MOVE_CALM_MIND, move4=MOVE_RECOVER
+	givemon SPECIES_GYARADOS, 50, move1=MOVE_SURF, move2=MOVE_EARTHQUAKE, move3=MOVE_DRAGON_DANCE, move4=MOVE_HYPER_BEAM
+	givemon SPECIES_GARDEVOIR, 50, move1=MOVE_MOONBLAST, move2=MOVE_THUNDERBOLT, move3=MOVE_WILL_O_WISP, move4=MOVE_TOXIC
+	setflag FLAG_SYS_POKEMON_GET
+	@ All 8 badges: with B_OBEDIENCE_MECHANICS GEN_LATEST even the player's own Pokemon disobey above
+	@ the badge level cap (by met level), so a Lv50 test party needs every badge to obey.
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	additem ITEM_ULTRA_BALL, 20
+	callnative Debug_JadeSetFastOptions
+Debug_EventScript_JadeBattleTest_SetupDone:
+	return
 
 Debug_EventScript_Script_2::
 	release

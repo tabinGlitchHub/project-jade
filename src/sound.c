@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
 #include "sound.h"
+#include "battle_anim_speed.h"
 #include "battle.h"
 #include "m4a.h"
 #include "main.h"
@@ -558,14 +559,20 @@ void PlayBGM(u16 songNum)
     m4aSongNumStart(songNum);
 }
 
+// Project Jade: the PlaySE* functions skip sound effects while a battle animation plays at x2/x4/x8
+// (battle_anim_speed.c: BattleAnimSpeed_MuteSfx), so they don't pile up on a sped-up animation.
 void PlaySE(u16 songNum)
 {
+    if (BattleAnimSpeed_MuteSfx(songNum))
+        return;
     if (gDisableMapMusicChangeOnMapLoad == MUSIC_DISABLE_OFF)
         m4aSongNumStart(songNum);
 }
 
 void PlaySE12WithPanning(u16 songNum, s8 pan)
 {
+    if (BattleAnimSpeed_MuteSfx(songNum))
+        return;
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE1);
     m4aMPlayImmInit(&gMPlayInfo_SE2);
@@ -575,6 +582,8 @@ void PlaySE12WithPanning(u16 songNum, s8 pan)
 
 void PlaySE1WithPanning(u16 songNum, s8 pan)
 {
+    if (BattleAnimSpeed_MuteSfx(songNum))
+        return;
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE1);
     m4aMPlayPanpotControl(&gMPlayInfo_SE1, TRACKS_ALL, pan);
@@ -582,6 +591,8 @@ void PlaySE1WithPanning(u16 songNum, s8 pan)
 
 void PlaySE2WithPanning(u16 songNum, s8 pan)
 {
+    if (BattleAnimSpeed_MuteSfx(songNum))
+        return;
     m4aSongNumStart(songNum);
     m4aMPlayImmInit(&gMPlayInfo_SE2);
     m4aMPlayPanpotControl(&gMPlayInfo_SE2, TRACKS_ALL, pan);

@@ -9,6 +9,7 @@
 #include "field_effect.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
+#include "link.h"
 #include "main.h"
 #include "malloc.h"
 #include "overworld.h"
@@ -1029,6 +1030,15 @@ bool8 IsBattleTransitionDone(void)
     {
         return FALSE;
     }
+}
+
+// Project Jade: a battle transition started on the field (wild and trainer encounters) runs at the
+// battle animation speed (battle_anim_speed.c). Never during a link session.
+bool32 IsFieldBattleTransitionRunning(void)
+{
+    return gMain.callback2 == CB2_OverworldBasic
+        && !gReceivedRemoteLinkPlayers
+        && FuncIsActiveTask(Task_BattleTransition);
 }
 
 static void LaunchBattleTransitionTask(u8 transitionId)

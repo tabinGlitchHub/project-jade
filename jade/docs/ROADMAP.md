@@ -25,11 +25,11 @@ with 9 overworld encounters at medium priority.
 | Setting | File | Effect |
 |---|---|---|
 | `P_GEN_4..9_POKEMON FALSE` (cross-gen evos and regional forms stay on) | `include/config/species_enabled.h` | 386 Gen 1–3 species plus 44 later evolutions/pre-evolutions (Magnezone, Togekiss, Gallade, Sylveon, Kleavor, Annihilape…). ROM use fell from 80.7% to 50.7%. |
-| `P_LVL_UP_LEARNSETS GEN_3` | `include/config/pokemon.h` | Emerald's own level-up learnsets again |
+| `P_LVL_UP_LEARNSETS GEN_6` (was `GEN_3` until 2026-12-07, D6) | `include/config/pokemon.h` | Omega Ruby/Alpha Sapphire level-up learnsets |
 | `I_REUSABLE_TMS TRUE` | `include/config/item.h` | Every TM is a reusable key item |
 | `OW_FOLLOWERS_ENABLED TRUE` | `include/config/overworld.h` | HGSS-style following Pokémon, with talk-to-follower messages |
 | `WE_OW_ENCOUNTERS TRUE`, `WE_VANILLA_RANDOM FALSE` | `include/config/wild_encounter.h` | Visible wild Pokémon only: no random battles in grass, caves or surf water. Fishing, Rock Smash and Sweet Scent unchanged. |
-| Fairy pass (`jade/tools/fairy_pass.py`) | `src/data/pokemon/level_up_learnsets/gen_3.h` | 28 Fairy attacks added to 18 Fairy-type learnsets, from their Gen 6–9 level-up sets |
+| Fairy pass (retired with the switch to ORAS learnsets; tool and edits are in git history) | was `gen_3.h` | 28 Fairy attacks added to 18 Fairy-type Emerald learnsets. ORAS already has 19 of them; the other 9 come from Gen 7–9 games and were left out. |
 | `T_SAVEBLOCK1_SIZE 15564` | `test/save.c` | The save-size guard test now checks our layout (smaller Pokédex arrays) |
 
 PSS audits after these changes: `jade/reports/pss_audit_explicit_moves.md` (hand-picked movesets:
@@ -38,33 +38,64 @@ PSS audits after these changes: `jade/reports/pss_audit_explicit_moves.md` (hand
 
 ## Goals
 
-### 1. Faster text and animations, music at normal speed (todo)
+### 1. Faster text and animations, music at normal speed (done, checked in game 2026-12-07)
 
 Music runs in the VBlank interrupt (`m4aSoundMain` in `src/main.c`), independent of game
 logic. Anything we speed up in the game loop leaves the music alone, unlike emulator fast-forward.
 
-| Piece | How | Where |
+| Piece | What was built | Where |
 |---|---|---|
-| Overworld/battle text | "Instant" text speed in Options (`OPTIONS_TEXT_SPEED_INSTANT` exists) | `include/config/text.h`, `src/option_menu.c` |
-| Battle message pauses | `B_WAIT_TIME_MULTIPLIER` 16 → about 8 | `include/config/battle.h` |
-| HP/EXP bars, intro | `B_FAST_HP_DRAIN`, `B_FAST_EXP_GROW` (already TRUE), `B_FAST_INTRO_NO_SLIDE` | `include/config/battle.h` |
-| Move animations | New Options entry **Anim speed: x1 / x2 / x4 / x8** (D5). While a battle animation runs, step the anim script, tasks, sprite callbacks and palette fades N times per frame, and draw once. "Battle Scene: Off" stays as the full skip. | `src/battle_main.c` (`BattleMainCB2`), `src/battle_anim.c`, `src/option_menu.c` |
+| Text | Options > Text Speed: **SLOW / MID / FAST / INSTANT**. The engine already supported Instant; the menu now offers it. | `src/option_menu.c` |
+| Battle animations | Options > Battle Scene: **x1 / x2 / x4 / x8 / OFF** (D5). While a battle animation plays, the main loop runs the frame's logic N times and draws once. Sped up: move, status and stat animations, hit flash, ball throws, send-outs, the encounter transition on the field, the battle intro (background slide, wild Pokémon appearing) and a Pokémon fainting (cry to "fainted!" message). OFF skips move animations as in vanilla, and runs the rest at x8. | `src/battle_anim_speed.c`, `src/main.c: RunExtraBattleAnimFrames` |
+| Sound at x2/x4/x8 | Music keeps its normal speed. Sound effects started while a sped-up animation plays are **muted** and come back when it ends (user decision, 2026-12-07: overlapping effects were too messy). Cries and the low-HP alarm still play. | `src/sound.c: PlaySE*`, `BattleAnimSpeed_MuteSfx` |
+| Battle message pauses | Kept at vanilla `B_WAIT_TIME_MULTIPLIER 16`: with Instant text the pause is the only reading time. Can be lowered later. | `include/config/battle.h` |
+| HP/EXP bars | `B_FAST_HP_DRAIN`, `B_FAST_EXP_GROW` (already TRUE) | `include/config/battle.h` |
 
-Risk: some animations use per-frame GPU/HBlank effects (scanline waves, palette blends). At x4/x8
-some will skip visual frames. Each one with a hard dependency gets capped at a safe multiplier.
-Save space (checked 2026-12-07): SaveBlock2's options word has `//u16 padding1:4` free next to
-`optionsBattleSceneOff`. Anim speed needs 2 of those bits, so there's no save-layout change.
-`optionsTextSpeed` is already 3 bits, so "Instant" (value 3) fits. The Options menu (`src/option_menu.c`,
-`TextSpeed_ProcessInput` / `TextSpeed_DrawChoices`) only cycles Slow/Mid/Fast today, so it needs a
-fourth choice drawn.
+How the speed-up stays safe:
+- Extra passes run only on the battle screen (or during the field encounter transition), only while
+  an animation plays, and never in link battles.
+- Button presses count in the first pass only, and extra passes skip the text printers, so text
+  keeps its speed and the "press A" arrow blinks normally.
+- A frame budget (scanline counter) stops the passes before the next VBlank, so heavy animations
+  slow down rather than tear.
+- Palette fades and other VBlank-paced effects keep their pace; everything else plays N times faster.
+- Engine fix found by the tests: a finishing hardware palette fade flipped its 1-bit "finishing" flag
+  on every extra update and could hang an animation (Psychic) forever. `palette.c:
+  UpdateHardwarePaletteFade` now waits for VBlank once the fade is finishing.
+- Tests: `test/battle/jade_anim_speed.c` (x8 moves finish without leaks and mute their sound effects;
+  a faint at x8 lets the battle go on; OFF runs the rest at x8; x1 runs no extra passes and mutes
+  nothing). The whole move-animation suite was also run once at x8.
+- Headless check of the real ROM (boot-into-battle ROM in `mgba-rom-test`, 2026-12-07), x1 → x8:
+  encounter transition 89 → 34 frames, intro 377 → 66, Snore animation 93 → 12, a faint about 80 → 10.
+  Every sound effect started during a sped-up animation was muted.
 
-### 2. Physical/special split and trainer move re-evaluation (todo)
+Save: `optionsAnimSpeed:2` took 2 of SaveBlock2's 4 padding bits in the options word, so the layout
+is unchanged and old saves load at x1.
+
+### 2. Physical/special split and trainer move re-evaluation (paused after batch 1, G2-b)
 
 - The split is on: `B_PHYSICAL_SPECIAL_SPLIT GEN_LATEST`, with modern move data (D1).
 - `jade.py pss-audit` lists every trainer Pokémon whose damaging moves are on its weaker attack stat
-  or changed category under the split, including mons with default (level-up) movesets.
+  or changed category under the split.
 - Work order: gym leaders, Elite Four and Champion first, then rivals and evil-team admins, then
   route trainers. Changes go to the Normal team in `src/data/trainers.party`. The user signs off per batch.
+- What gets fixed: a move whose category the split changed **and** that now uses the Pokémon's
+  weaker attack stat. Moves already on the weaker stat in vanilla stay (Normal = vanilla). Losses of
+  about 20% or less stay too. The fix is the move closest to vanilla damage, Gen 4+ moves allowed
+  (G2-a). Damage is compared as base stat x power x STAB x accuracy against vanilla.
+  `py jade/tools/pss_batch.py "<trainer regex>"` lists the hits with ranked replacements.
+- Every trainer mon now lists its moves: the 1389 that used default level-up moves were written out
+  with their Emerald moves, so the switch to ORAS learnsets (D6) left Normal teams unchanged.
+- **Batch 1 done (2026-12-07):** first gym fights, Elite Four, Wallace. 58 mons, 7 hit, 4 changed:
+  Wattson's Voltorb Spark → Charge Beam (55% → 77% of vanilla), Phoebe's two Banette Shadow Ball →
+  Shadow Claw (72% → 88%), Wallace's Gyarados Hyper Beam → Giga Impact (48% → 100%). Kept: Phoebe's
+  Sableye (87%) and Dusclops (86%) Shadow Ball, Glacia's Sealeo Ice Ball (80%).
+- **Batch 2 analysed, not applied** (paused, G2-b): gym rematches, rivals, Wally, Aqua/Magma, Steven.
+  Proposed: Hyper Beam → Giga Impact (Roxanne 5 Aerodactyl, Norman 2–5 Slaking, Winona 5 Dragonite);
+  Shadow Ball → Shadow Claw (Norman 2–5 Slaking, Steven's Metagross); Bite → Snarl (Wattson 2–5
+  Manectric); Mud Shot → Bulldoze (rival Marshtomp, Route 110/119/Lilycove); Ancient Power → Rock Tomb
+  (Steven's Armaldo). Open: keep moves at 75–80% (Crobat Air Cutter, rival Grovyle Leaf Blade/Pursuit)
+  and the rival's Lv15 Mudkip Mud-Slap? Re-run `pss_batch.py` before applying.
 
 ### 3. More Pokémon available (todo)
 
@@ -82,19 +113,32 @@ fourth choice drawn.
 - `I_REUSABLE_TMS TRUE`. To check in game: TMs show no quantity, and TM shop prices make sense
   for a one-time purchase.
 
-### 5. Difficulty tiers: Easy, Medium (vanilla), Hard, Radical (todo)
+### 5. Difficulty tiers: Easy, Normal (vanilla), Hard, Radical (done, checked in game 2026-12-08)
 
-Per-difficulty trainer teams exist: `Difficulty: Hard` blocks in `trainers.party`, selected through
-`B_VAR_DIFFICULTY`. A trainer with no block for the current tier uses its Normal team.
+Built 2026-12-07 (decisions G5-a to G5-f). A **new-game settings screen** after Birch's speech
+(`src/jade_run_settings.c`) picks the tier and Nuzlocke On/Off, locked for the run (D4). The choice is
+applied at the end of `NewGameInitData`. The tier lives in `VAR_JADE_DIFFICULTY` (0x404E, was unused),
+stored counted from Normal so saves from before goal 5 read as Normal. Nuzlocke is `FLAG_JADE_NUZLOCKE`
+(0x20) and does nothing until goal 5b. Rules are in `src/jade_difficulty.c`:
 
-Plan:
-1. Add `DIFFICULTY_RADICAL` to `include/constants/difficulty.h`.
-2. Fall back Radical → Hard → Normal (`GetTrainerDifficultyLevel` in `src/difficulty.c`).
-3. Assign a free var to `B_VAR_DIFFICULTY`. A new-game menu after `NewGameInitData` sets the tier
-   **once, locked for the run** (D4).
-4. Rules per tier, mostly existing switches: level caps (`include/config/caps.h`), no bag in trainer
-   battles (`B_VAR_NO_BAG_USE`), forced Set mode, stronger `AI:` flags per trainer.
-5. Teams: the user sends Showdown pastes per trainer per tier, inserted with `jade.py apply`.
+| Tier | Trainers without a team for the tier | AI | Rules | Level cap (hard: no EXP, no Rare Candy past it) |
+|---|---|---|---|---|
+| Easy | Normal team, levels −10%, IVs 0 | vanilla | vanilla | none |
+| Normal | vanilla | vanilla | vanilla | none |
+| Hard | Normal team, levels +10%, IVs 31 | + smart AI | Set style forced, no bag in trainer battles | next gym leader's Hard ace (Roxanne 17 … Wallace 64) |
+| Radical | Normal team, levels +20%, IVs 31, 252/252/6 EVs in its best three base stats | + smart AI + prediction | same as Hard | vanilla aces: 15, 19, 24, 29, 31, 33, 42, 46, 58 |
+
+- A trainer with a block for the tier (`Difficulty: Hard`, `Difficulty: Radical`…) plays it as
+  written, AI and rules still apply. Radical does not fall back to Hard teams.
+- Partner trainers (Steven at Mossdeep) are never boosted. Wild Pokémon are unchanged.
+- Levels round to the nearest level. The cap after the 8th badge is the Champion's ace.
+- Teams: the user sends Showdown pastes per trainer per tier, inserted with `jade.py apply`.
+- Options menu (user feedback 2026-12-08, G5-g, G5-h): greyed-out, read-only rows show the run's
+  DIFFICULTY and NUZLOCKE. A on one opens an overworld-style dialogue box: the tier and its description,
+  or with Nuzlocke on, its rules one per page. The menu scrolls (9 rows, 7 visible).
+- Tests: `test/jade_difficulty.c` (11 tests).
+- The user's playtest (2026-12-08): difficulty works, the settings screen looks good. To check: the
+  Options rows and their dialogue boxes.
 
 ### 5b. Nuzlocke mode and lost runs (todo, design in jade/docs/design/NUZLOCKE.md)
 
@@ -112,12 +156,10 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 
 ### 6. Movepool changes (todo)
 
-- Level-up: `src/data/pokemon/level_up_learnsets/gen_3.h` now (the GEN_3 set is active).
+- Level-up: `src/data/pokemon/level_up_learnsets/gen_6.h` (ORAS learnsets are active, D6).
 - TM/tutor compatibility: `src/data/pokemon/all_learnables.json` → generated `teachable_learnsets.h`.
 - Egg moves: `src/data/pokemon/egg_moves.h`.
-- Fairy pass (D6/Q1): **done.** Every damaging Fairy move each Fairy line learns by level-up in Gen 6–9
-  was added at its most recent level (28 moves, 18 learnsets). Togepi and Azurill learn none in any
-  generation, and Togekiss only Fairy Wind, because modern Togekiss gets Dazzling Gleam by TM.
+- Fairy moves: ORAS learnsets bring Gen 6's Fairy attacks. The Emerald Fairy pass (Q1) is retired.
   Possible follow-up: Fairy TMs (Dazzling Gleam, Play Rough…), since Emerald's TM list has none.
 - Verify with `jade.py learnset <species> --level N`.
 
@@ -130,13 +172,13 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 - Placement: an object event in Porymap, trainer type set, script `trainerbattle_single` with intro/defeat text.
 - The user supplies sprite art (or picks an existing class), name, class, team, map location and lines.
 
-### 8. Following Pokémon (highest priority) (done, needs check)
+### 8. Following Pokémon (highest priority) (done, checked in game 2026-12-08)
 
 - `OW_FOLLOWERS_ENABLED TRUE`. The party lead follows the player, comes out of its own ball
   (`OW_FOLLOWERS_POKEBALLS`) and bobs while walking. Talking to it shows HGSS-style messages
   (`data/scripts/follower.inc`, `src/data/text/follower_messages.h`).
-- In-game check: walking, surfing, biking, doors, ledges, cutscenes where NPCs walk into the follower,
-  Weather Institute, Mt. Pyre summit, the Sootopolis cutscene.
+- The user's playtest (2026-12-08): following works. Still worth watching later in the story:
+  cutscenes where NPCs walk into the follower, Weather Institute, Mt. Pyre summit, the Sootopolis cutscene.
 - Possible extras: an Options or menu toggle (`B_FLAG_FOLLOWERS_DISABLED`), and
   `OW_FOLLOWERS_WEATHER_FORMS` for Castform.
 
@@ -162,7 +204,18 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | D3 | Nuzlocke | A standalone toggle that stacks with any difficulty tier, not a tier |
 | D4 | Changing difficulty mid-game | No. Tier and Nuzlocke are fixed at new game. |
 | D5 | Animation speed | Options entry: x1, x2, x4, x8 |
-| D6 | Level-up learnsets | Emerald's (`GEN_3`) for now, "with fairy upgrade to normal moves" (see goal 6) |
+| D6 | Level-up learnsets | **ORAS (`GEN_6`)**, not Scarlet/Violet (user, 2026-12-07; replaces Emerald's `GEN_3` with the Fairy pass). Trainer movesets stay as in vanilla: they are written out in `trainers.party`. |
+| G5-a | Trainers without a team for the tier | Boosted Normal team: Easy levels −10% and IVs 0; Hard +10% and IVs 31; Radical +20%, IVs 31 and EVs (user, 2026-12-07). Chosen by Claude, open to change: Radical ignores Hard teams; EVs 252/252/6 in the best base stats; rounding to the nearest level. |
+| G5-b | Level caps | Hard cap on Hard and Radical. Hard: the next gym leader's Hard ace level. Radical: the vanilla ace levels, "as unfair as possible". None on Easy/Normal (user, 2026-12-07). |
+| G5-c | Battle rules | Hard and Radical: Set style forced, no bag in trainer battles (user, 2026-12-07). |
+| G5-d | Trainer AI | Hard: smart AI. Radical: smart AI plus prediction. Easy/Normal vanilla. Partners unchanged (user, 2026-12-07). |
+| G5-e | Easy | Weaker trainers only: levels −10%, IVs 0 (user, 2026-12-07). |
+| G5-g | Options menu | Read-only grey rows for difficulty and Nuzlocke (user, 2026-12-08). |
+| G5-h | Options menu | The rules aren't rows: A on a grey row opens a dialogue box (Nuzlocke: the rules, one per page; difficulty: its description) (user, 2026-12-08; replaces listing the rules as rows). |
+| G5-f | Settings screen | The vanilla tier is called "Normal". Difficulty and Nuzlocke rows both shown from goal 5 on; Nuzlocke has no effect until 5b (user, 2026-12-07). |
+| G2-b | Goal 2 timing | Batch 2 onwards waits until all mechanics are in place (user, 2026-12-07). |
+| G2-a | Trainer move fixes (goal 2) | Use the move closest to vanilla damage, even a Gen 4+ move the player can't teach in this game (Charge Beam, Shadow Claw, Giga Impact). |
+| D7 | Sound at anim speed x2–x8 | Music at normal speed; battle sound effects muted while a sped-up animation plays, unmuted after |
 | Q-a | Lost Nuzlocke run | All Pokémon caught that run go to the park, as caught, Lv5 with their natural moveset. A new Nuzlocke run may catch one, Safari-style, 100% ball. Empty park and the starter event with a park Pokémon in the party must work. |
 | Q-b | What carries over | Keep name, gender, trainer ID, options; reset the rest incl. Pokédex; restart at the truck without Birch's speech; non-Nuzlocke whiteouts stay vanilla; park outside the area rule. Gifts and the starter never go to the park. |
 | Q-c | Park outside Nuzlocke | Park Pokémon can only be caught in a Nuzlocke run after a lost Nuzlocke run. Non-Nuzlocke runs still see the park map, with no Pokémon. |
@@ -174,7 +227,7 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 
 | ID | Question |
 |---|---|
-| Q1 | Fairy upgrade → **answered**: add all attacking Fairy moves for the Fairy lines (done) |
+| Q1 | Fairy upgrade → answered, then **superseded by D6**: ORAS learnsets carry Gen 6's Fairy moves |
 | Q2 | Nuzlocke rules → **answered** (see goal 5b and Decisions Q-a to P-2) |
 | Q3 | Overworld encounters → **answered**: visible only (done) |
 

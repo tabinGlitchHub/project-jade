@@ -8,9 +8,9 @@ All rules agreed 2026-12-07 (D3, D4, Q-a, Q-b, Q-c, Q-d, P-1, P-2). Battle-side 
 ```mermaid
 flowchart TD
     NG["New Game"] --> IN["Birch intro: name, gender"]
-    IN --> NGI["NewGameInitData<br/>new_game.c"]
-    NGI --> SM["Settings menu<br/>Difficulty: Easy / Normal / Hard / Radical<br/>Nuzlocke: On / Off"]
-    SM --> LK["Store tier in B_VAR_DIFFICULTY var,<br/>Nuzlocke in a flag<br/>locked for the whole run"]
+    IN --> SM["Settings screen<br/>jade_run_settings.c<br/>Difficulty: Easy / Normal / Hard / Radical<br/>Nuzlocke: Off / On"]
+    SM --> NGI["NewGameInitData<br/>new_game.c (wipes the save)"]
+    NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE<br/>locked for the whole run"]
     LK --> TR["Moving truck → Littleroot"]
     TR -->|"optional, any time,<br/>map always open"| PARK["Littleroot park → C"]
     TR --> R101["Route 101: Birch event,<br/>pick starter<br/>battle_setup.c: CB2_GiveStarter"]
@@ -28,8 +28,8 @@ flowchart TD
     classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
     classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class NG,IN,NGI,TR,R101,FB,STORY done
-    class SM,LK,PARK,HAS,FIX todo
+    class NG,IN,NGI,TR,R101,FB,STORY,SM,LK done
+    class PARK,HAS,FIX todo
     class RISK1 risk
 ```
 
@@ -87,7 +87,8 @@ flowchart TD
 |---|---|---|
 | Park list (species IDs of the last lost run) | SaveBlock3 (expansion's extension block, 1624 B capacity, about 4 B used) | u16 × 120 = 240 B |
 | Run catch log | SaveBlock3 | u16 × 120 = 240 B |
-| Difficulty | `B_VAR_DIFFICULTY` → a free var | |
-| Nuzlocke on, PARK_PICKED | free flags (375 unused) | |
+| Difficulty | `VAR_JADE_DIFFICULTY` (0x404E), 0 = Normal (built, goal 5) | |
+| Nuzlocke on | `FLAG_JADE_NUZLOCKE` (0x20) (built, no effect yet) | |
+| PARK_PICKED | a free flag (374 unused) | |
 
 The run reset must keep the park list itself, because `NewGameInitData` calls `ClearSav3()`.

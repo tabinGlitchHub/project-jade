@@ -244,6 +244,13 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+// Project Jade: battle animation speed (Options > Battle Scene). The value n plays animations at
+// x(1 << n): the game logic runs (1 << n) times per frame while a battle animation is playing.
+#define OPTIONS_ANIM_SPEED_X1 0
+#define OPTIONS_ANIM_SPEED_X2 1
+#define OPTIONS_ANIM_SPEED_X4 2
+#define OPTIONS_ANIM_SPEED_X8 3
+
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,

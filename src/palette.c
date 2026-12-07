@@ -719,6 +719,13 @@ static u32 UpdateHardwarePaletteFade(void)
     if (!gPaletteFade.active)
         return PALETTE_FADE_STATUS_DONE;
 
+    // Project Jade: a finishing fade waits for VBlank (UpdateBlendRegisters) to end it. Without this,
+    // a second update in the same frame increments the 1-bit hardwareFadeFinishing back to 0, and with
+    // an even number of updates per frame the fade never ends. That happens when the battle animation
+    // speed option runs extra logic passes (battle_anim_speed.c); vanilla only updates once per frame.
+    if (gPaletteFade.hardwareFadeFinishing)
+        return PALETTE_FADE_STATUS_ACTIVE;
+
     if (gPaletteFade.delayCounter < gPaletteFadeDelay)
     {
         gPaletteFade.delayCounter++;

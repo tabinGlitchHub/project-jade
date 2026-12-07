@@ -40,6 +40,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "jade_run_settings.h"
 
 /*
  * Main menu state machine
@@ -1814,7 +1815,7 @@ static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
         FreeAllWindowBuffers();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
         ResetAllPicSprites();
-        SetMainCallback2(CB2_NewGame);
+        SetMainCallback2(CB2_JadeRunSettings); // Project Jade, goal 5: difficulty and Nuzlocke, then CB2_NewGame
         DestroyTask(taskId);
     }
 }

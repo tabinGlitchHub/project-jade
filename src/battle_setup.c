@@ -61,6 +61,7 @@
 #include "constants/weather.h"
 #include "fishing.h"
 #include "bxpy.h"
+#include "jade_difficulty.h"
 
 enum TransitionType
 {
@@ -2240,7 +2241,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
     ScriptContext_Stop();
 }
 
-void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+// Project Jade, goal 5: jadeBoost is the difficulty boost for this opponent (JadeTier_GetTrainerBoost).
+static void CreateNPCTrainerPartyWithBoost(struct Pokemon *party, const struct Trainer *trainer, u32 jadeBoost)
 {
     s32 i;
     u8 monsCount;
@@ -2257,6 +2259,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     u32 monIndices[monsCount];
     struct TrainerGenerator *trainerGen = AllocZeroed(sizeof(struct TrainerGenerator));
     MakeTrainerGenerator(trainerGen, trainer);
+    trainerGen->jadeBoostTier = jadeBoost;
     DoTrainerPartyPool(trainer, monIndices, monsCount, gBattleTypeFlags);
 
     for (i = 0; i < monsCount; i++)
@@ -2267,11 +2270,18 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
+void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+{
+    CreateNPCTrainerPartyWithBoost(party, trainer, JADE_TIER_BOOST_NONE);
+}
+
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    u32 jadeBoost = JadeTier_GetTrainerBoost(trainerNum);
+
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        CreateNPCTrainerPartyWithBoost(party, GetTrainerStructFromId(trainerNum), jadeBoost);
         return;
     }
 
@@ -2284,7 +2294,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     tempTrainer.poolSize = origTrainer->poolSize;
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
-    CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    CreateNPCTrainerPartyWithBoost(party, (const struct Trainer *)(&tempTrainer), jadeBoost);
 }
 
 void CreateTrainerPartyForPlayer(void)

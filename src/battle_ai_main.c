@@ -8,6 +8,7 @@
 #include "battle_ai_switch.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
+#include "jade_difficulty.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
@@ -283,7 +284,7 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
-            flags = GetTrainerAIFlagsFromId(trainerId);
+            flags = GetTrainerAIFlagsFromId(trainerId) | JadeTier_GetExtraAiFlags(trainerId); // Project Jade, goal 5
     }
 
     if (IsDoubleBattle() && flags != 0)

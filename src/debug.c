@@ -685,7 +685,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Player[] =
 
 static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
 {
-    { COMPOUND_STRING("Script 1"), DebugAction_ExecuteScript, Debug_EventScript_Script_1 },
+    { COMPOUND_STRING("Jade battle test"), DebugAction_ExecuteScript, Debug_EventScript_Script_1 }, // Project Jade, data/scripts/debug.inc
     { COMPOUND_STRING("Script 2"), DebugAction_ExecuteScript, Debug_EventScript_Script_2 },
     { COMPOUND_STRING("Script 3"), DebugAction_ExecuteScript, Debug_EventScript_Script_3 },
     { COMPOUND_STRING("Script 4"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 },
@@ -1866,6 +1866,14 @@ static const struct DebugSelection sWarpSelection = {
     .steps = {&sMapGroupSelectionStep, &sMapNumSelectionStep, &sWarpSelectionStep},
     .maxSteps = 3,
 };
+
+// Project Jade: used by the "Jade battle test" debug script (data/scripts/debug.inc).
+void Debug_JadeSetFastOptions(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT;
+    gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+    gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8;
+}
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)
 {

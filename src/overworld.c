@@ -32,6 +32,7 @@
 #include "io_reg.h"
 #include "item.h"
 #include "item_icon.h"
+#include "jade_dev.h"
 #include "line_break.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -1946,6 +1947,7 @@ void CB2_NewGame(void)
     else
         gFieldCallback = ExecuteTruckSequence;
     gFieldCallback2 = NULL;
+    JadeDev_OnNewGame(); // Project Jade: the dev boot-into-battle ROM starts on Route 101 instead.
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);

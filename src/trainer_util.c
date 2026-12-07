@@ -1,6 +1,7 @@
 #include "global.h"
 #include "main.h"
 #include "data.h"
+#include "jade_difficulty.h"
 #include "move.h"
 #include "random.h"
 #include "string_util.h"
@@ -100,6 +101,7 @@ void MakeTrainerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
     if (trainer->aiFlags & AI_FLAG_SMART_TERA)
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
+    trainerGen->jadeBoostTier = JADE_TIER_BOOST_NONE;
     StringCopyN(trainerGen->name, trainer->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = trainer->trainerClass;
     trainerGen->otID = OTID_STRUCT_RANDOM_NO_SHINY;
@@ -113,6 +115,7 @@ void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
     if (partner->aiFlags & AI_FLAG_SMART_TERA)
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
+    trainerGen->jadeBoostTier = JADE_TIER_BOOST_NONE;
     StringCopyN(trainerGen->name, partner->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = partner->trainerClass;
     otID = Crc32B((const u8 *)partner, sizeof(struct Trainer));
@@ -135,7 +138,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         errorf("Unkwown trainer mon gender value %d", trainerMon->gender);
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
-    CreateMon(mon, trainerMon->species, trainerMon->lvl, personality, trainer->otID);
+    CreateMon(mon, trainerMon->species, JadeTier_AdjustLevel(trainerMon->lvl, trainer->jadeBoostTier), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);
     if (trainerMon->ev) //ev in struct TrainerMon are stored in Showdown order not vanilla Emerald order
@@ -149,6 +152,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
     }
 
     SetMonData(mon, MON_DATA_IVS, &trainerMon->iv);
+    JadeTier_AdjustMon(mon, trainer->jadeBoostTier); // Project Jade, goal 5: tier IVs/EVs
     CustomTrainerPartyAssignMoves(mon, trainerMon);
     SetMonData(mon, MON_DATA_HELD_ITEM, &trainerMon->heldItem);
 

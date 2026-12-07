@@ -50,9 +50,10 @@ ROM, never as a ROM.
 | Event scripts | `data/maps/*/scripts.inc`, `data/scripts/*.inc` | Macro-assembly script language |
 | Text | `data/text/*.inc`, `src/strings.c`, `src/battle_message.c` | |
 | Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0 |
-| New game init | `src/new_game.c` (`NewGameInitData`) | Sets the default difficulty |
-| Options menu | `src/option_menu.c` | |
-| Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | |
+| New game init | `src/new_game.c` (`NewGameInitData`) | Ends with `JadeRunSettings_ApplyPending()` (goal 5) |
+| New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
+| Options menu | `src/option_menu.c` | Scrolls (7 rows visible). Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
+| Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
 | Battle engine | `src/battle_*.c`, `data/battle_scripts_*.s` | |
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
 | Main loop / sound | `src/main.c` (`VBlankIntr` → `m4aSoundMain`) | Music is serviced in VBlank |
@@ -74,16 +75,28 @@ ROM, never as a ROM.
   otherwise Normal. So harder tiers only define trainers that differ.
 - `B_VAR_DIFFICULTY` must be set to a free var for this to work at all (0 = always Normal).
   Scripts change it with `Script_SetDifficulty`.
+- Project Jade (goal 5): `B_VAR_DIFFICULTY` = `VAR_JADE_DIFFICULTY` (0x404E). The var stores the tier
+  counted from Normal: **0 Normal, 1 Hard, 2 Radical, 3 Easy** (so old saves read as Normal). Always go
+  through `Get/SetCurrentDifficultyLevel`. `DIFFICULTY_RADICAL` sits after Hard (and before the test-only
+  `DIFFICULTY_TEST`).
+- Tier rules (`src/jade_difficulty.c`): `CreateNPCTrainerParty` asks `JadeTier_GetTrainerBoost` and
+  passes the boost in `TrainerGenerator.jadeBoostTier` (a former padding byte); `GenerateMonFromTrainerMon`
+  applies the level, IVs and EVs. `CreateNPCTrainerPartyFromTrainer` (partners, upstream tests) never
+  boosts. AI: `GetAiFlags` ORs in `JadeTier_GetExtraAiFlags`. Set style: `battle_main.c` where
+  `battleStyle` is read. Bag: `IsAllowedToUseBag`. Cap: `GetCurrentLevelCap` → `JadeTier_GetLevelCap`
+  (`B_EXP_CAP_TYPE EXP_CAP_HARD`, but the cap is 100 on Easy/Normal, which changes nothing).
 
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
-level (`GiveBoxMonInitialMoveset`). 1389 of the 1825 vanilla trainer mons work this way, so
-changing a species' level-up learnset also changes those trainers' moves.
+level (`GiveBoxMonInitialMoveset`), so a learnset change would also change its trainer's moves.
+In vanilla 1389 of the 1825 trainer mons worked this way. **They were all written out explicitly
+on 2026-12-07** (their Emerald `GEN_3` defaults, checked move for move), so Normal teams no longer
+depend on `P_LVL_UP_LEARNSETS`. Give every new trainer mon its moves too.
 
-**The expansion defaults to Gen 9 (Scarlet/Violet) level-up learnsets** (`P_LVL_UP_LEARNSETS GEN_LATEST`).
-`GEN_3` selects the original Ruby/Sapphire/Emerald learnsets. Other values select Yellow,
-Crystal, HGSS, B2W2, ORAS, USUM or the Gen 8 mix. Species that didn't exist in the chosen gen use
-their first appearance.
+**Level-up learnsets: ORAS** (`P_LVL_UP_LEARNSETS GEN_6`, D6), in
+`src/data/pokemon/level_up_learnsets/gen_6.h`. The expansion default is Gen 9 (`GEN_LATEST`); other
+values select Yellow, Crystal, RSE, HGSS, B2W2, USUM or the Gen 8 mix. Species that didn't exist in
+the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 8/9 data).
 
 ### Text and battle pacing
 - `include/config/text.h`: `TEXT_SPEED_INSTANT` (forces it), per-speed modifiers, `FLAG_TEXT_SPEED_INSTANT`.
@@ -98,6 +111,7 @@ their first appearance.
   with `.importance = 1` in `src/data/items.h`.
 
 ### Rules for harder tiers (existing switches)
+Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tier, not these global switches.
 - Level caps: `include/config/caps.h` (`B_EXP_CAP_TYPE` hard/soft, `B_LEVEL_CAP_TYPE` flag list or var, `B_RARE_CANDY_CAP`).
 - No bag in trainer battles: `B_VAR_NO_BAG_USE` (1 = trainer battles, 2 = all battles).
 - No whiteout: `B_FLAG_NO_WHITEOUT`. Sleep clause: `B_FLAG_SLEEP_CLAUSE` / `B_SLEEP_CLAUSE`.
@@ -113,7 +127,40 @@ their first appearance.
   `GIVEN { PLAYER(SPECIES_X) ...; OPPONENT(...) } WHEN { TURN { MOVE(player, MOVE_Y); } } SCENE { ... } THEN { ... }`.
 - Debug builds have an overworld debug menu (hold R, press Start) for flags, vars, giving Pokémon,
   warping, and a battle debug menu (Select). Both are off in `RELEASE=1`.
-- Manual testing: mGBA (`C:\Program Files\mGBA\mGBA.exe out\project-jade.gba`). Keep test saves in `out/saves/`.
+- Battle tests run as recorded battles (`BATTLE_TYPE_RECORDED`), headless, with animations skipped
+  unless `FORCE_MOVE_ANIM(TRUE)`. Script tests: `RUN_OVERWORLD_SCRIPT(...)` (`test/bag.c`). `EXPECT_EQ`
+  can't take a bit-field (cast to `u32`). `jade check --filter` takes a file path, not a folder with `/`.
+
+### Quick in-game test (mGBA 0.10.5, `C:\Program Files\mGBA\mGBA.exe`)
+- `jade play` launches `out/project-jade.gba` (mGBA loads the battery save `out/project-jade.sav`
+  next to it). `--build` builds first, `--fresh` moves the save aside for a new game, `--state FILE`
+  loads a save state. Set `MGBA=<path>` if mGBA lives elsewhere.
+- Fastest battle check: `jade play --battle` (add `--build` to build first). It writes
+  `out/project-jade-battle.gba`, a copy of the built ROM with `gJadeDevBootBattle` set to 1 (address
+  from the `.map`; `src/jade_dev.c`), which skips the copyright screen, intro and title, starts a new
+  game in Route 101's tall grass and runs the **Jade battle test** script at once. It always starts a
+  new game; its battery save is `out/project-jade-battle.sav`.
+- The same script by hand: title screen → **Select** (Quickstart: new game in the truck) →
+  **R+Start** → Scripts → **Jade battle test**. The first run gives a Lv50 test party (Alakazam,
+  Gyarados, Gardevoir with Psychic/Surf/Earthquake/Thunderbolt…), all 8 badges, 20 Ultra Balls,
+  Instant text and Battle Scene x8; every run heals and starts a wild Snorlax battle
+  (`data/scripts/debug.inc`).
+- Obedience: `B_OBEDIENCE_MECHANICS GEN_LATEST` makes even the player's own Pokémon disobey when their
+  **met level** is above the badge cap (10, +10 per badge, none with the 8th badge;
+  `battle_util.c: GetAttackerObedienceForAction`). Any high-level gift or test Pokémon needs badges.
+  Battle tests never show it: recorded battles always obey.
+- Headless runs: `tools/mgba/mgba-rom-test -S 3 -R r0 -l15 ROM` (in the WSL clone) runs any ROM
+  without a window until it calls `swi 0x3`; `DebugPrintf` lines come out as `GBA Debug:`. The
+  boot-into-battle ROM plus temporary autoplay/trace code measured goal 1's speed-ups this way.
+- Within one build: mGBA **Shift+F1** saves a state to slot 1, **F1** loads it. Save states hold all of
+  RAM, so they break after a rebuild; battery saves survive rebuilds while the save layout is unchanged.
+- mGBA 0.10.5 has no command-line scripting (Lua runs only from Tools > Scripting), so input can't be
+  automated from `jade play`. Close an old mGBA window before testing a new build: mGBA does not
+  reload a ROM that changed on disk.
+- Quickstart and the debug menus exist only in non-release builds (`jade build`, not `--release`).
+- Difficulty: a real new game shows the settings screen after Birch's speech. Quickstart and
+  `--battle` skip it and play Normal. To switch tier in a running game: R+Start → Flags/Vars → set var
+  `0x404E` to 0 Normal, 1 Hard, 2 Radical or 3 Easy (it applies to the next trainer battle).
 
 ## 6. Pitfalls
 

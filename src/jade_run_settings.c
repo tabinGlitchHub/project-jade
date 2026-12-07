@@ -1,0 +1,561 @@
+#include "global.h"
+#include "bg.h"
+#include "difficulty.h"
+#include "event_data.h"
+#include "gpu_regs.h"
+#include "international_string_util.h"
+#include "jade_difficulty.h"
+#include "jade_run_settings.h"
+#include "main.h"
+#include "menu.h"
+#include "overworld.h"
+#include "palette.h"
+#include "scanline_effect.h"
+#include "sound.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "text_window.h"
+#include "window.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+
+// Project Jade, goals 5 and 5b: the new-game settings screen. It looks like the Options menu: a header,
+// the rows (difficulty with its four choices on a second line, Nuzlocke, Start) and a help box that
+// explains the highlighted row. Birch's speech hands over to it; it hands over to CB2_NewGame.
+
+#define tSelection data[0]
+#define tDifficulty data[1]
+#define tNuzlocke data[2]
+
+enum
+{
+    WIN_HEADER,
+    WIN_ROWS,
+    WIN_HELP,
+};
+
+// Pixel rows inside WIN_ROWS. Difficulty uses two lines: its label, then the choices.
+#define YPOS_DIFFICULTY         0
+#define YPOS_DIFFICULTY_CHOICES 16
+#define YPOS_NUZLOCKE           32
+#define YPOS_START              48
+#define ROWS_WINDOW_TOP_PX      40 // tilemapTop 5
+
+#define FRAME_TILES   0x1A2
+#define FRAME_PALETTE 7
+#define TEXT_PALETTE  1
+
+EWRAM_DATA static bool8 sHasPending = FALSE;
+EWRAM_DATA static u8 sPendingDifficulty = 0;
+EWRAM_DATA static bool8 sPendingNuzlocke = FALSE;
+
+static void Task_RunSettingsFadeIn(u8 taskId);
+static void Task_RunSettingsInput(u8 taskId);
+static void Task_RunSettingsFadeOut(u8 taskId);
+
+static const u8 sText_Header[] = _("NEW GAME SETTINGS");
+static const u8 sText_Difficulty[] = _("DIFFICULTY");
+static const u8 sText_Nuzlocke[] = _("NUZLOCKE");
+static const u8 sText_Start[] = _("START");
+
+static const u8 sText_Easy[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}EASY");
+static const u8 sText_Normal[]  = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
+static const u8 sText_Hard[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}HARD");
+static const u8 sText_Radical[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}RADICAL");
+static const u8 sText_Off[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 sText_On[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+
+// Easy..Radical, in DifficultyLevel order.
+static const u8 *const sDifficultyChoices[] =
+{
+    [DIFFICULTY_EASY]    = sText_Easy,
+    [DIFFICULTY_NORMAL]  = sText_Normal,
+    [DIFFICULTY_HARD]    = sText_Hard,
+    [DIFFICULTY_RADICAL] = sText_Radical,
+};
+#define PLAYER_DIFFICULTY_COUNT ARRAY_COUNT(sDifficultyChoices)
+
+static const struct JadeRunSettingsHelp sDifficultyHelp[] =
+{
+    [DIFFICULTY_EASY]    = {COMPOUND_STRING("Weaker trainers: lower levels and"),
+                            COMPOUND_STRING("no IVs. All else as in NORMAL.")},
+    [DIFFICULTY_NORMAL]  = {COMPOUND_STRING("The original game: vanilla"),
+                            COMPOUND_STRING("trainers, no level caps.")},
+    [DIFFICULTY_HARD]    = {COMPOUND_STRING("Tougher, smarter trainers. Level"),
+                            COMPOUND_STRING("caps, SET style, no bag vs. trainers.")},
+    [DIFFICULTY_RADICAL] = {COMPOUND_STRING("HARD rules, even stronger trainers"),
+                            COMPOUND_STRING("and lower level caps. Unfair!")},
+};
+
+static const struct JadeRunSettingsHelp sNuzlockeHelp[] =
+{
+    [FALSE] = {COMPOUND_STRING("Play without NUZLOCKE rules."),
+               COMPOUND_STRING("")},
+    [TRUE]  = {COMPOUND_STRING("Fainted POKéMON are lost, one catch"),
+               COMPOUND_STRING("per area. Rules not active yet.")},
+};
+
+static const struct JadeRunSettingsHelp sStartHelp =
+{
+    COMPOUND_STRING("Begin with these settings. They"),
+    COMPOUND_STRING("can't be changed later."),
+};
+
+// Plain names for the Options menu's read-only DIFFICULTY row.
+static const u8 *const sDifficultyNames[] =
+{
+    [DIFFICULTY_EASY]    = COMPOUND_STRING("EASY"),
+    [DIFFICULTY_NORMAL]  = COMPOUND_STRING("NORMAL"),
+    [DIFFICULTY_HARD]    = COMPOUND_STRING("HARD"),
+    [DIFFICULTY_RADICAL] = COMPOUND_STRING("RADICAL"),
+};
+
+// Dialogue boxes for the Options menu's read-only rows (A on the row). Two lines a page: \n starts the
+// second line, \p waits for A or B and starts a new page.
+static const u8 sText_DifficultyBoxStart[] = _("This run's difficulty is ");
+static const u8 sText_DifficultyBoxEnd[] = _(".\p");
+static const u8 sText_NuzlockeOffBox[] = _("NUZLOCKE is off for this run.");
+
+// Goal 5b's rules, one page each (jade/docs/design/NUZLOCKE.md §2). Until 5b is built the last page
+// says they aren't enforced yet; remove it in the change that enforces them.
+static const u8 sText_NuzlockeOnBox[] = _("NUZLOCKE is on for this run.\n"
+                                          "These are its rules.\p"
+                                          "A POKéMON that faints is dead. It's\n"
+                                          "released when the battle ends.\p"
+                                          "Only the first wild POKéMON met\n"
+                                          "in each area can be caught.\p"
+                                          "A POKéMON from a family you've\n"
+                                          "caught doesn't use up the area.\p"
+                                          "A shiny can always be caught and\n"
+                                          "doesn't use up the area.\p"
+                                          "Every catch must get a nickname.\p"
+                                          "Your starter is ROUTE 101's catch.\n"
+                                          "Gifts and statics use up their area.\p"
+                                          "If you white out, the run is lost.\p"
+                                          "These rules aren't active yet.");
+
+static const u16 sText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
+static const u16 sBg_Pal[] = {RGB(17, 18, 31)};
+
+static const struct WindowTemplate sWindowTemplates[] =
+{
+    [WIN_HEADER] = {
+        .bg = 1,
+        .tilemapLeft = 2,
+        .tilemapTop = 1,
+        .width = 26,
+        .height = 2,
+        .paletteNum = TEXT_PALETTE,
+        .baseBlock = 2,
+    },
+    [WIN_ROWS] = {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 5,
+        .width = 26,
+        .height = 8,
+        .paletteNum = TEXT_PALETTE,
+        .baseBlock = 2 + 26 * 2,
+    },
+    [WIN_HELP] = {
+        .bg = 1,
+        .tilemapLeft = 2,
+        .tilemapTop = 15,
+        .width = 26,
+        .height = 4,
+        .paletteNum = TEXT_PALETTE,
+        .baseBlock = 2 + 26 * 2 + 26 * 8,
+    },
+    DUMMY_WIN_TEMPLATE
+};
+
+static const struct BgTemplate sBgTemplates[] =
+{
+    {
+        .bg = 1,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    },
+    {
+        .bg = 0,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0
+    }
+};
+
+void JadeRunSettings_SetPending(enum DifficultyLevel difficulty, bool32 nuzlocke)
+{
+    sPendingDifficulty = difficulty;
+    sPendingNuzlocke = nuzlocke;
+    sHasPending = TRUE;
+}
+
+// Called at the end of NewGameInitData, after the save was wiped. Without a pending choice (the dev
+// boot-into-battle ROM skips the screen) the run stays Normal without Nuzlocke.
+void JadeRunSettings_ApplyPending(void)
+{
+    if (!sHasPending)
+        return;
+    sHasPending = FALSE;
+
+    SetCurrentDifficultyLevel(sPendingDifficulty);
+    if (sPendingNuzlocke)
+        FlagSet(FLAG_JADE_NUZLOCKE);
+    else
+        FlagClear(FLAG_JADE_NUZLOCKE);
+    if (JadeTier_ForcesSetStyle())
+        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+}
+
+bool32 JadeRun_IsNuzlocke(void)
+{
+    return FlagGet(FLAG_JADE_NUZLOCKE);
+}
+
+const struct JadeRunSettingsHelp *JadeRunSettings_GetHelp(enum JadeRunSettingsRow row, u32 value)
+{
+    switch (row)
+    {
+    case JADE_RUN_ROW_DIFFICULTY:
+        return &sDifficultyHelp[value < PLAYER_DIFFICULTY_COUNT ? value : DIFFICULTY_NORMAL];
+    case JADE_RUN_ROW_NUZLOCKE:
+        return &sNuzlockeHelp[value != FALSE];
+    default:
+        return &sStartHelp;
+    }
+}
+
+const u8 *JadeRun_GetDifficultyName(enum DifficultyLevel difficulty)
+{
+    return sDifficultyNames[difficulty < ARRAY_COUNT(sDifficultyNames) ? difficulty : DIFFICULTY_NORMAL];
+}
+
+// The text of the Options menu's dialogue box for a read-only row, for this run.
+void JadeRun_BuildSettingMessage(u8 *dst, enum JadeRunSettingsRow row)
+{
+    if (row == JADE_RUN_ROW_DIFFICULTY)
+    {
+        enum DifficultyLevel difficulty = GetCurrentDifficultyLevel();
+        const struct JadeRunSettingsHelp *help = JadeRunSettings_GetHelp(JADE_RUN_ROW_DIFFICULTY, difficulty);
+
+        dst = StringCopy(dst, sText_DifficultyBoxStart);
+        dst = StringAppend(dst, JadeRun_GetDifficultyName(difficulty));
+        dst = StringAppend(dst, sText_DifficultyBoxEnd);
+        dst = StringAppend(dst, help->line1);
+        dst = StringAppend(dst, gText_NewLine);
+        StringAppend(dst, help->line2);
+    }
+    else
+    {
+        StringCopy(dst, JadeRun_IsNuzlocke() ? sText_NuzlockeOnBox : sText_NuzlockeOffBox);
+    }
+}
+
+static void MainCB2(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static void VBlankCB(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+}
+
+// Same as the Options menu: a choice is green, or red when selected.
+static void DrawChoice(const u8 *text, u32 x, u32 y, bool32 selected)
+{
+    u8 dst[16];
+    u32 i;
+
+    for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
+        dst[i] = *(text++);
+    if (selected)
+    {
+        dst[2] = TEXT_COLOR_RED;
+        dst[5] = TEXT_COLOR_LIGHT_RED;
+    }
+    dst[i] = EOS;
+    AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
+}
+
+static void ClearRowArea(u32 x, u32 y, u32 width)
+{
+    FillWindowPixelRect(WIN_ROWS, PIXEL_FILL(1), x, y, width, 16);
+}
+
+static void DrawDifficultyChoices(u32 selection)
+{
+    const s32 left = 24, right = 198;
+    s32 widths[PLAYER_DIFFICULTY_COUNT];
+    s32 total = 0, gap, x;
+    u32 i;
+
+    ClearRowArea(0, YPOS_DIFFICULTY_CHOICES, 26 * 8);
+    for (i = 0; i < PLAYER_DIFFICULTY_COUNT; i++)
+    {
+        widths[i] = GetStringWidth(FONT_NORMAL, sDifficultyChoices[i], 0);
+        total += widths[i];
+    }
+    gap = (right - left - total) / (s32)(PLAYER_DIFFICULTY_COUNT - 1);
+    for (i = 0, x = left; i < PLAYER_DIFFICULTY_COUNT; i++)
+    {
+        if (i == PLAYER_DIFFICULTY_COUNT - 1)
+            x = right - widths[i];
+        DrawChoice(sDifficultyChoices[i], x, YPOS_DIFFICULTY_CHOICES, i == selection);
+        x += widths[i] + gap;
+    }
+}
+
+static void DrawNuzlockeChoices(bool32 on)
+{
+    ClearRowArea(104, YPOS_NUZLOCKE, 26 * 8 - 104);
+    DrawChoice(sText_Off, 104, YPOS_NUZLOCKE, !on);
+    DrawChoice(sText_On, GetStringRightAlignXOffset(FONT_NORMAL, sText_On, 198), YPOS_NUZLOCKE, on);
+}
+
+static void DrawRowLabels(void)
+{
+    FillWindowPixelBuffer(WIN_ROWS, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Difficulty, 8, YPOS_DIFFICULTY + 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Nuzlocke, 8, YPOS_NUZLOCKE + 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Start, 8, YPOS_START + 1, TEXT_SKIP_DRAW, NULL);
+}
+
+static void DrawHeader(void)
+{
+    FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_Header, 8, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+}
+
+static void DrawHelp(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 value = (tSelection == JADE_RUN_ROW_DIFFICULTY) ? tDifficulty : tNuzlocke;
+    const struct JadeRunSettingsHelp *help = JadeRunSettings_GetHelp(tSelection, value);
+
+    FillWindowPixelBuffer(WIN_HELP, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_HELP, FONT_NORMAL, help->line1, 8, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_HELP, FONT_NORMAL, help->line2, 8, 17, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(WIN_HELP, COPYWIN_GFX);
+}
+
+// The highlighted row is drawn normally; the rest of the rows window is darkened (see the GPU setup).
+static void HighlightRow(u32 row)
+{
+    u32 top, bottom;
+
+    switch (row)
+    {
+    case JADE_RUN_ROW_DIFFICULTY:
+        top = YPOS_DIFFICULTY;
+        bottom = YPOS_DIFFICULTY_CHOICES + 16;
+        break;
+    case JADE_RUN_ROW_NUZLOCKE:
+        top = YPOS_NUZLOCKE;
+        bottom = YPOS_NUZLOCKE + 16;
+        break;
+    default:
+        top = YPOS_START;
+        bottom = YPOS_START + 16;
+        break;
+    }
+    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(ROWS_WINDOW_TOP_PX + top, ROWS_WINDOW_TOP_PX + bottom));
+}
+
+static void DrawFrame(u32 top, u32 height)
+{
+    // A window frame around tile rows top+1 .. top+height, columns 2..27, like the Options menu.
+    FillBgTilemapBufferRect(1, FRAME_TILES + 0,  1, top,              1,  1,      FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 1,  2, top,              26, 1,      FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 2, 28, top,              1,  1,      FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 3,  1, top + 1,          1,  height, FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 5, 28, top + 1,          1,  height, FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 6,  1, top + height + 1, 1,  1,      FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 7,  2, top + height + 1, 26, 1,      FRAME_PALETTE);
+    FillBgTilemapBufferRect(1, FRAME_TILES + 8, 28, top + height + 1, 1,  1,      FRAME_PALETTE);
+}
+
+static void DrawFrames(void)
+{
+    DrawFrame(0, 2);  // header
+    DrawFrame(4, 8);  // rows
+    DrawFrame(14, 4); // help
+    CopyBgTilemapBufferToVram(1);
+}
+
+void CB2_JadeRunSettings(void)
+{
+    switch (gMain.state)
+    {
+    default:
+    case 0:
+        SetVBlankCallback(NULL);
+        gMain.state++;
+        break;
+    case 1:
+        DmaClearLarge16(3, (void *)(VRAM), VRAM_SIZE, 0x1000);
+        DmaClear32(3, OAM, OAM_SIZE);
+        DmaClear16(3, PLTT, PLTT_SIZE);
+        SetGpuReg(REG_OFFSET_DISPCNT, 0);
+        ResetBgsAndClearDma3BusyFlags(0);
+        InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
+        ChangeBgX(0, 0, BG_COORD_SET);
+        ChangeBgY(0, 0, BG_COORD_SET);
+        ChangeBgX(1, 0, BG_COORD_SET);
+        ChangeBgY(1, 0, BG_COORD_SET);
+        InitWindows(sWindowTemplates);
+        DeactivateAllTextPrinters();
+        SetGpuReg(REG_OFFSET_WIN0H, 0);
+        SetGpuReg(REG_OFFSET_WIN0V, 0);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG1);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 4);
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+        ShowBg(0);
+        ShowBg(1);
+        gMain.state++;
+        break;
+    case 2:
+        ResetPaletteFade();
+        ScanlineEffect_Stop();
+        ResetTasks();
+        ResetSpriteData();
+        gMain.state++;
+        break;
+    case 3:
+        // Frame 0: the save's frame type isn't set yet on a new game.
+        LoadBgTiles(1, GetWindowFrameTilesPal(0)->tiles, 0x120, FRAME_TILES);
+        LoadPalette(sBg_Pal, BG_PLTT_ID(0), sizeof(sBg_Pal));
+        LoadPalette(GetWindowFrameTilesPal(0)->pal, BG_PLTT_ID(FRAME_PALETTE), PLTT_SIZE_4BPP);
+        LoadPalette(sText_Pal, BG_PLTT_ID(TEXT_PALETTE), sizeof(sText_Pal));
+        gMain.state++;
+        break;
+    case 4:
+        PutWindowTilemap(WIN_HEADER);
+        PutWindowTilemap(WIN_ROWS);
+        PutWindowTilemap(WIN_HELP);
+        DrawHeader();
+        DrawRowLabels();
+        DrawFrames();
+        gMain.state++;
+        break;
+    case 5:
+    {
+        u8 taskId = CreateTask(Task_RunSettingsFadeIn, 0);
+        s16 *data = gTasks[taskId].data;
+
+        tSelection = JADE_RUN_ROW_DIFFICULTY;
+        tDifficulty = DIFFICULTY_NORMAL;
+        tNuzlocke = FALSE;
+        DrawDifficultyChoices(tDifficulty);
+        DrawNuzlockeChoices(tNuzlocke);
+        CopyWindowToVram(WIN_ROWS, COPYWIN_FULL);
+        DrawHelp(taskId);
+        HighlightRow(tSelection);
+        gMain.state++;
+        break;
+    }
+    case 6:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        SetVBlankCallback(VBlankCB);
+        SetMainCallback2(MainCB2);
+        return;
+    }
+}
+
+static void Task_RunSettingsFadeIn(u8 taskId)
+{
+    if (!gPaletteFade.active)
+        gTasks[taskId].func = Task_RunSettingsInput;
+}
+
+static void MoveSelection(u8 taskId, s32 delta)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tSelection = (tSelection + JADE_RUN_ROW_COUNT + delta) % JADE_RUN_ROW_COUNT;
+    HighlightRow(tSelection);
+    DrawHelp(taskId);
+}
+
+static void Task_RunSettingsInput(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s32 step = JOY_NEW(DPAD_RIGHT) ? 1 : JOY_NEW(DPAD_LEFT) ? -1 : 0;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        if (tSelection == JADE_RUN_ROW_START)
+        {
+            PlaySE(SE_SELECT);
+            JadeRunSettings_SetPending(tDifficulty, tNuzlocke);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_RunSettingsFadeOut;
+        }
+        else
+        {
+            MoveSelection(taskId, 1);
+        }
+    }
+    else if (JOY_NEW(START_BUTTON))
+    {
+        tSelection = JADE_RUN_ROW_START;
+        MoveSelection(taskId, 0);
+    }
+    else if (JOY_NEW(DPAD_UP))
+    {
+        MoveSelection(taskId, -1);
+    }
+    else if (JOY_NEW(DPAD_DOWN))
+    {
+        MoveSelection(taskId, 1);
+    }
+    else if (step != 0 && tSelection == JADE_RUN_ROW_DIFFICULTY)
+    {
+        tDifficulty = (tDifficulty + PLAYER_DIFFICULTY_COUNT + step) % PLAYER_DIFFICULTY_COUNT;
+        DrawDifficultyChoices(tDifficulty);
+        CopyWindowToVram(WIN_ROWS, COPYWIN_GFX);
+        DrawHelp(taskId);
+    }
+    else if (step != 0 && tSelection == JADE_RUN_ROW_NUZLOCKE)
+    {
+        tNuzlocke = !tNuzlocke;
+        DrawNuzlockeChoices(tNuzlocke);
+        CopyWindowToVram(WIN_ROWS, COPYWIN_GFX);
+        DrawHelp(taskId);
+    }
+}
+
+static void Task_RunSettingsFadeOut(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        FreeAllWindowBuffers();
+        SetGpuReg(REG_OFFSET_WIN0H, 0);
+        SetGpuReg(REG_OFFSET_WIN0V, 0);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        SetMainCallback2(CB2_NewGame);
+    }
+}

@@ -12,8 +12,8 @@ behind them.
 - Two settings, chosen together on one menu right after the new-game intro (name and gender):
   **Difficulty** (Easy / Normal / Hard / Radical) and **Nuzlocke** (On / Off). They stack.
 - Both are locked for the run (D4). The only way to change them is the lost-run menu (§4).
-- Storage: `B_VAR_DIFFICULTY` → a free var; Nuzlocke → a free flag. Both are set after
-  `NewGameInitData`, so the new-game wipe doesn't clear them.
+- Storage: `VAR_JADE_DIFFICULTY` (0x404E) and `FLAG_JADE_NUZLOCKE` (0x20), set at the end of
+  `NewGameInitData`, so the new-game wipe doesn't clear them. Built with goal 5 (`src/jade_run_settings.c`).
 
 ## 2. Rules while Nuzlocke is on
 
@@ -101,16 +101,21 @@ The map is designed later in Porymap. Until then a placeholder map holds the mec
 |---|---|---|
 | Park list (species IDs of the last lost run) | SaveBlock3 (expansion's extension block, 1624 B capacity, about 4 B used) | u16 × 120 = 240 B |
 | Run catch log | SaveBlock3 | u16 × 120 = 240 B (a full log stops logging; a Nuzlocke run catches about 90) |
-| Difficulty | `B_VAR_DIFFICULTY` → a free var | |
-| Nuzlocke on, `PARK_PICKED`, area flags | free flags (375 unused) | |
+| Difficulty | `VAR_JADE_DIFFICULTY` (0x404E), built in goal 5 | |
+| Nuzlocke on | `FLAG_JADE_NUZLOCKE` (0x20), built in goal 5 | |
+| `PARK_PICKED`, area flags | free flags (374 unused) | |
 
 SaveBlock3 grows, but it is the expansion's spare block, so SaveBlock1 and SaveBlock2 keep their
 layout. Saves made before this feature load with an empty park.
 
 ## 8. Build order
 
-1. Settings menu after the new-game intro (difficulty plus Nuzlocke), var and flags. Shared with goal 5.
+1. ~~Settings menu after the new-game intro (difficulty plus Nuzlocke), var and flag.~~ Built with goal 5
+   (`src/jade_run_settings.c`); the lost-run flow reopens it.
 2. Run catch log at `Cmd_givecaughtmon`, forced nicknames, death marking, release after battle.
+   When the rules are enforced, drop the last page ("These rules aren't active yet.") of
+   `sText_NuzlockeOnBox` (`src/jade_run_settings.c`, the Options dialogue box), the same note on the
+   settings screen, and update that box's text if a rule changed.
 3. Area flags, dupes clause, shiny exception, starter and gift handling.
 4. Lost-run flow: scene, log → park list, settings menu, run reset that keeps the trainer ID and park list.
 5. Starter slot fix and the party-assumption audit.

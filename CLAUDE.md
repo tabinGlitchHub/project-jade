@@ -5,7 +5,7 @@ built on **pokeemerald-expansion 1.18.0** (a C decompilation that rebuilds the
 ROM from source), not by hex-editing the .gba.
 
 **Start with [jade/docs/flows/README.md](jade/docs/flows/README.md)**: Mermaid flowcharts of every
-system (project map, dev pipeline, run lifecycle, Nuzlocke rules) with built/todo/open status. They are
+system (project map, dev pipeline, run lifecycle, Nuzlocke rules, frame loop/battle speed) with built/todo/open status. They are
 the compact version of the docs below. When behaviour or a decision changes, update the matching flow
 in the same change. `py jade/tools/jade.py flows` renders them all to `out/flows.html`.
 
@@ -40,7 +40,8 @@ build from scratch takes about 2 minutes.
 ```
 py jade/tools/jade.py build            # incremental build -> out/project-jade.gba, then refreshes gamedata.json
 py jade/tools/jade.py build --clean    # full rebuild
-py jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file or folder
+py jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file (exact .c path) or a test-name prefix, not a folder
+py jade/tools/jade.py play [--build] [--battle]   # launch the ROM in mGBA; --battle boots into a test battle (KNOWLEDGE.md §5)
 ```
 
 - Always build with `DINFO=1` (jade.py does). It adds DWARF debug info to the ELF only, which

@@ -19,6 +19,7 @@
 #include "intro_credits_graphics.h"
 #include "trig.h"
 #include "intro.h"
+#include "jade_dev.h"
 #include "graphics.h"
 #include "sound.h"
 #include "util.h"
@@ -1138,19 +1139,29 @@ static u8 SetUpCopyrightScreen(void)
     return 1;
 }
 
+static void LoadSaveAfterBootup(void)
+{
+    SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
+    ResetMenuAndMonGlobals();
+    Save_ResetSaveCounters();
+    LoadGameSave(SAVE_NORMAL);
+    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+        Sav2_ClearSetDefault();
+    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+    InitHeap(gHeap, HEAP_SIZE);
+}
+
 void CB2_InitCopyrightScreenAfterBootup(void)
 {
-    if (!SetUpCopyrightScreen())
+    // Project Jade: the dev boot-into-battle ROM skips the copyright screen, intro and title (jade_dev.c).
+    if (JadeDev_IsBootBattleRom())
     {
-        SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
-        ResetMenuAndMonGlobals();
-        Save_ResetSaveCounters();
-        LoadGameSave(SAVE_NORMAL);
-        if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
-            Sav2_ClearSetDefault();
-        SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
-        InitHeap(gHeap, HEAP_SIZE);
+        LoadSaveAfterBootup();
+        JadeDev_StartBootBattle();
+        return;
     }
+    if (!SetUpCopyrightScreen())
+        LoadSaveAfterBootup();
 }
 
 void CB2_InitCopyrightScreenAfterTitleScreen(void)

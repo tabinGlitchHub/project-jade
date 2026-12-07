@@ -13,7 +13,7 @@ flowchart TD
     DU["dump: gdb reads the ELF<br/>→ jade/data/gamedata.json"]
     T["Data tools: learnset, validate,<br/>pss-audit, where, route"]
     C["jade check<br/>make check, ~11 min<br/>--filter test/x.c"]
-    G["mGBA in-game check<br/>Select on title = quick start<br/>R+Start = debug menu"]
+    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it"]
     P["commit / push<br/>only when the user asks"]
 
     E --> B --> S --> M --> O --> DU --> T
@@ -27,7 +27,7 @@ flowchart TD
         V["jade validate / apply --dry-run<br/>names, Level:, legal moves"]
         A["jade apply<br/>→ src/data/trainers.party<br/>header copied from Normal"]
         MP["Movepool list<br/>Species: +Move @ level"]
-        LS["edit gen_3.h / all_learnables.json"]
+        LS["edit gen_6.h / all_learnables.json"]
         SD --> V --> A
         MP --> LS
     end

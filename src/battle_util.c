@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "jade_difficulty.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -11056,6 +11057,9 @@ bool32 IsBattlerInvalidForSpreadMove(enum BattlerId battlerAtk, enum BattlerId b
 
 bool32 IsAllowedToUseBag(void)
 {
+    if (JadeTier_BlocksBagVsTrainers() && IsTrainerBattle()) // Project Jade, goal 5: Hard and Radical
+        return FALSE;
+
     switch (VarGet(B_VAR_NO_BAG_USE))
     {
     case NO_BAG_RESTRICTION:

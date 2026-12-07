@@ -26,6 +26,9 @@ IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Rules:
 - **Always give `Level:`.** Showdown leaves it out at Lv100. The game would use 100.
 - Tiers are `Easy`, `Normal` (vanilla), `Hard`, `Radical`. Leave `Difficulty:` out to change the vanilla (Normal) team.
+- A team you send for a tier is used exactly as written: levels, IVs and EVs are not boosted. Trainers you
+  don't send a tier team for use their Normal team with the tier's automatic boost (ROADMAP goal 5). The tier's
+  AI, Set style, no-bag rule and level cap apply either way.
 - You don't need to repeat Name, Class, Pic or Music. They're copied from the vanilla trainer.
   Add them only to change them, e.g. `AI: Smart Trainer`.
 - Optional fields: `Ability`, `Nature` (or `Modest Nature`), `IVs`, `EVs`, `@ Item`, nickname

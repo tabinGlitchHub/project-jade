@@ -19,6 +19,7 @@ Commands
     where      List every wild encounter slot for a species.
     route      List the encounter table of one map.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
+    play       Launch the built ROM in mGBA (--build, --battle, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -630,9 +631,9 @@ def cmd_validate(a):
     gd = GameData()
     trainers = parse_party(load_party_text(a.file), default_tid=a.trainer)
     issues: list[Issue] = []
+    if a.trainer:  # an exact id, or a pattern like pss-audit's: 'TRAINER_(ROXANNE|BRAWLY)_1'
+        trainers = [t for t in trainers if re.fullmatch(a.trainer, t.tid)]
     for t in trainers:
-        if a.trainer and t.tid != a.trainer:
-            continue
         if len(t.mons) > 6:
             issues.append(Issue("ERROR", t.tid, f"{len(t.mons)} Pokemon (max 6)"))
         for i, mon in enumerate(t.mons, 1):
@@ -1023,6 +1024,68 @@ mermaid.initialize({{startOnLoad:true, deterministicIds:true, flowchart:{{htmlLa
         os.startfile(target)
 
 
+# --- play ------------------------------------------------------------------------------
+
+MGBA_DEFAULT = Path(r"C:\Program Files\mGBA\mGBA.exe")
+
+
+def find_mgba() -> Path:
+    for cand in (os.environ.get("MGBA"), shutil.which("mGBA"), str(MGBA_DEFAULT)):
+        if cand and Path(cand).exists():
+            return Path(cand)
+    sys.exit("mGBA not found: install it, or set MGBA=<path to mGBA.exe>")
+
+
+BOOT_BATTLE_FLAG = "gJadeDevBootBattle"
+GBA_ROM_BASE = 0x08000000
+
+
+def make_boot_battle_rom(rom: Path) -> Path:
+    """Copy the ROM to project-jade-battle.gba with gJadeDevBootBattle set to TRUE (src/jade_dev.c).
+
+    That ROM boots straight into the debug menu's "Jade battle test". Patching a copy, instead of a
+    second compile, keeps it identical to the build it came from."""
+    mapfile = rom.with_suffix(".map")
+    if not mapfile.exists():
+        sys.exit(f"no {mapfile.name}: run `jade build`")
+    m = re.search(rf"^\s+0x([0-9a-fA-F]+)\s+{BOOT_BATTLE_FLAG}\s*$", mapfile.read_text(encoding="utf-8", errors="replace"), re.M)
+    if not m:
+        sys.exit(f"{BOOT_BATTLE_FLAG} is not in {mapfile.name}: rebuild with `jade build`")
+    offset = int(m.group(1), 16) - GBA_ROM_BASE
+    data = bytearray(rom.read_bytes())
+    if not 0 <= offset < len(data) or data[offset] != 0:
+        sys.exit(f"{BOOT_BATTLE_FLAG} at ROM offset {offset:#x} doesn't hold 0: {mapfile.name} and the ROM don't match")
+    data[offset] = 1
+    out = rom.with_name(rom.stem + "-battle.gba")
+    out.write_bytes(data)
+    return out
+
+
+def cmd_play(a):
+    if a.build:
+        cmd_build(argparse.Namespace(clean=False, release=False, no_dump=False, jobs=None))
+    rom = OUT_DIR / "project-jade.gba"
+    if not rom.exists():
+        sys.exit("no ROM yet: run `jade build` (or `jade play --build`)")
+    if a.battle:
+        rom = make_boot_battle_rom(rom)
+    # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav).
+    sav = rom.with_suffix(".sav")
+    if a.fresh and sav.exists():
+        bak = sav.with_name(sav.name + ".bak")
+        shutil.move(str(sav), str(bak))
+        print(f"save moved to {bak.relative_to(ROOT)} (title screen will offer New Game only)")
+    args = [str(find_mgba())]
+    if a.state:
+        state = Path(a.state).resolve()
+        if not state.exists():
+            sys.exit(f"no save state {state}")
+        args += ["-t", str(state)]
+    args.append(str(rom))
+    subprocess.Popen(args, close_fds=True)
+    print(f"mGBA: {rom.relative_to(ROOT)}" + (f" + state {a.state}" if a.state else ""))
+
+
 def main():
     # Windows consoles default to cp1252, which can't print ♀/♂/é in species names.
     for stream in (sys.stdout, sys.stderr):
@@ -1039,7 +1102,7 @@ def main():
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("check", help="run the test suite in WSL")
-    p.add_argument("--filter", help="only this test file or folder, e.g. test/save.c or test/battle/move_effect")
+    p.add_argument("--filter", help="one test file (exact path ending in .c, e.g. test/save.c) or the start of a test name; a folder matches nothing")
     p.add_argument("-j", "--jobs", type=int)
     p.set_defaults(fn=cmd_check)
 
@@ -1086,6 +1149,14 @@ def main():
     p = sub.add_parser("route", help="show one map's encounter table")
     p.add_argument("map", help="e.g. ROUTE101 or MAP_ROUTE101")
     p.set_defaults(fn=cmd_route)
+
+    p = sub.add_parser("play", help="launch the built ROM in mGBA (quick test: KNOWLEDGE.md)")
+    p.add_argument("--build", action="store_true", help="build first")
+    p.add_argument("--battle", action="store_true",
+                   help="boot straight into the test battle (out/project-jade-battle.gba, made from the built ROM)")
+    p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")
+    p.add_argument("--state", help="save state to load at start (only valid for the build it was made with)")
+    p.set_defaults(fn=cmd_play)
 
     p = sub.add_parser("flows", help="render jade/docs/flows/*.md to out/flows.html and open it")
     p.add_argument("--no-open", action="store_true", help="write the page but don't open it")

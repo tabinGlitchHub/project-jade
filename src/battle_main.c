@@ -1,6 +1,8 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_anim_speed.h"
+#include "jade_difficulty.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_arena.h"
@@ -1741,7 +1743,10 @@ void BattleMainCB2(void)
 {
     AnimateSprites();
     BuildOamBuffer();
-    RunTextPrinters();
+    // Project Jade: the extra passes of a sped-up animation leave text alone, so it still prints at
+    // the text speed and the "press A" arrow blinks normally (battle_anim_speed.c).
+    if (!gBattleAnimSpeedInExtraPass)
+        RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
 
@@ -2755,6 +2760,8 @@ static void ClearSetBScriptingStruct(void)
 
     gBattleScripting.windowsType = temp;
     gBattleScripting.battleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+    if (JadeTier_ForcesSetStyle()) // Project Jade, goal 5: Hard and Radical always play Set
+        gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     #if TESTING
     gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     #endif
@@ -3101,6 +3108,13 @@ void FaintClearSetData(enum BattlerId battlerLeavingField)
 
     Ai_UpdateFaintData(battlerLeavingField);
     TryBattleFormChange(battlerLeavingField, FORM_CHANGE_FAINT, GetBattlerAbility(battlerLeavingField));
+}
+
+// Project Jade: the battle intro (background slide, sprites, send-outs) runs at the battle animation
+// speed (battle_anim_speed.c).
+bool32 IsBattleIntroRunning(void)
+{
+    return gBattleMainFunc == DoBattleIntro;
 }
 
 static void DoBattleIntro(void)

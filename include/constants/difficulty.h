@@ -6,6 +6,7 @@ enum DifficultyLevel
     DIFFICULTY_EASY,
     DIFFICULTY_NORMAL, //If you rename this, the word "Normal" in fprint_trainers must be replaced with the new difficulty name.
     DIFFICULTY_HARD,
+    DIFFICULTY_RADICAL, // Project Jade, goal 5: "Difficulty: Radical" blocks in trainers.party
 #if TESTING
     DIFFICULTY_TEST,
 #endif 

@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "event_data.h"
 #include "caps.h"
+#include "jade_difficulty.h"
 #include "pokemon.h"
 
 
@@ -21,6 +22,10 @@ u32 GetCurrentLevelCap(void)
     };
 
     u32 i;
+
+    // Project Jade, goal 5: only Hard and Radical have a cap, and Hard's follows the leaders' Hard teams.
+    if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
+        return JadeTier_GetLevelCap();
 
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
     {

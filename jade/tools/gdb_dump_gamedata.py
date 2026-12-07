@@ -85,6 +85,24 @@ def enum_name(value):
     return s
 
 
+_CONST_NAMES = {}
+
+
+def const_name(enum_type, prefix, value):
+    """The enumerator for value that starts with prefix (MOVE_, SPECIES_...).
+
+    gdb prints the first enumerator with a value, and some are markers that share it:
+    MOVES_COUNT_GEN2 = MOVE_FAKE_OUT, so (enum Move)252 prints as MOVES_COUNT_GEN2."""
+    table = _CONST_NAMES.get(enum_type)
+    if table is None:
+        table = {}
+        for f in gdb.lookup_type(enum_type).fields():
+            if f.name.startswith(prefix) and not f.name.endswith("_COUNT"):
+                table.setdefault(int(f.enumval), f.name)
+        _CONST_NAMES[enum_type] = table
+    return table.get(value) or enum_name(ev(f"({enum_type}){value}"))
+
+
 def read_u16_list(ptr, terminator, limit=600):
     out = []
     addr = int(ptr)
@@ -105,7 +123,7 @@ def main():
     # ---- types
     for i in range(count_of("gTypesInfo")):
         t = ev(f"gTypesInfo[{i}]")
-        data["types"].append({"id": i, "const": enum_name(ev(f"(enum Type){i}")),
+        data["types"].append({"id": i, "const": const_name("enum Type", "TYPE_", i),
                               "name": read_inline_str(t["name"])})
 
     # ---- moves
@@ -115,7 +133,7 @@ def main():
         name = read_str_at(int(m["name"]))
         data["moves"].append({
             "id": i,
-            "const": enum_name(ev(f"(enum Move){i}")),
+            "const": const_name("enum Move", "MOVE_", i),
             "name": name,
             "type": enum_name(m["type"]),
             "category": enum_name(m["category"]),
@@ -130,13 +148,13 @@ def main():
     # ---- abilities
     for i in range(count_of("gAbilitiesInfo")):
         a = ev(f"gAbilitiesInfo[{i}]")
-        data["abilities"].append({"id": i, "const": enum_name(ev(f"(enum Ability){i}")),
+        data["abilities"].append({"id": i, "const": const_name("enum Ability", "ABILITY_", i),
                                   "name": read_inline_str(a["name"])})
 
     # ---- items
     for i in range(count_of("gItemsInfo")):
         it = ev(f"gItemsInfo[{i}]")
-        data["items"].append({"id": i, "const": enum_name(ev(f"(enum Item){i}")),
+        data["items"].append({"id": i, "const": const_name("enum Item", "ITEM_", i),
                               "name": read_str_at(int(it["name"]))})
 
     # ---- species
@@ -164,7 +182,7 @@ def main():
                  if f in [fld.name for fld in s.type.fields()] and int(s[f])]
         data["species"].append({
             "id": i,
-            "const": enum_name(ev(f"(enum Species){i}")),
+            "const": const_name("enum Species", "SPECIES_", i),
             "name": read_inline_str(s["speciesName"]),
             "natDex": int(s["natDexNum"]),
             "types": [enum_name(s["types"][0]), enum_name(s["types"][1])],

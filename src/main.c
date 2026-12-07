@@ -18,6 +18,7 @@
 #include "agb_flash.h"
 #include "sound.h"
 #include "battle.h"
+#include "battle_anim_speed.h"
 #include "battle_controllers.h"
 #include "text.h"
 #include "intro.h"
@@ -131,10 +132,66 @@ void AgbMain(void)
     AgbMainLoop();
 }
 
+// Project Jade, goal 1 (battle animation speed, see battle_anim_speed.c) ---------------------------
+
+#define TOTAL_SCANLINES   228 // 160 visible + 68 in VBlank
+#define FRAME_TIME_MARGIN 8   // scanlines kept free before the next VBlank
+
+// Scanlines left before the next VBlank interrupt, or 0 if it already fired since the frame began.
+static u32 ScanlinesLeftInFrame(u32 frameVBlankCount)
+{
+    u32 line;
+
+    if (gMain.vblankCounter1 != frameVBlankCount)
+        return 0;
+    line = REG_VCOUNT;
+    if (line >= DISPLAY_HEIGHT)
+        return TOTAL_SCANLINES - line + DISPLAY_HEIGHT;
+    return DISPLAY_HEIGHT - line;
+}
+
+// Runs the frame's callbacks again while a battle animation (or the encounter transition) plays, as
+// many times as the option asks and the frame has time for. The music is mixed in VBlankIntr, so it
+// keeps its speed.
+static void RunExtraBattleAnimFrames(u32 frameVBlankCount, u32 linesAtFrameStart)
+{
+    u32 extra = BattleAnimSpeed_GetExtraFrames();
+    u32 linesLeft, linesAfter, cost;
+
+    if (extra == 0)
+        return;
+
+    // Estimate one pass from what the normal pass took; then keep the most expensive pass seen.
+    linesLeft = ScanlinesLeftInFrame(frameVBlankCount);
+    cost = (linesAtFrameStart > linesLeft) ? linesAtFrameStart - linesLeft : 1;
+
+    // Button presses belong to the first pass only, so nothing reads one press twice.
+    gMain.newKeys = 0;
+    gMain.newKeysRaw = 0;
+    gMain.newAndRepeatedKeys = 0;
+
+    while (extra-- != 0 && linesLeft > cost + FRAME_TIME_MARGIN && BattleAnimSpeed_GetExtraFrames() != 0)
+    {
+        gBattleAnimSpeedInExtraPass = TRUE;
+        CallCallbacks();
+        gBattleAnimSpeedInExtraPass = FALSE;
+        gBattleAnimSpeedExtraPasses++;
+        linesAfter = ScanlinesLeftInFrame(frameVBlankCount);
+        if (linesAfter == 0 || linesAfter >= linesLeft)
+            break;
+        if (linesLeft - linesAfter > cost)
+            cost = linesLeft - linesAfter;
+        linesLeft = linesAfter;
+    }
+}
+
 void AgbMainLoop(void)
 {
     for (;;)
     {
+        u32 frameVBlankCount = gMain.vblankCounter1;
+        u32 linesAtFrameStart = ScanlinesLeftInFrame(frameVBlankCount);
+
         ReadKeys();
 
         if (gSoftResetDisabled == FALSE
@@ -164,6 +221,10 @@ void AgbMainLoop(void)
                 gLinkTransferringData = TRUE;
                 UpdateLinkAndCallCallbacks();
                 gLinkTransferringData = FALSE;
+            }
+            else
+            {
+                RunExtraBattleAnimFrames(frameVBlankCount, linesAtFrameStart);
             }
         }
 

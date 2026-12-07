@@ -4,12 +4,25 @@
 #include "script.h"
 #include "constants/battle.h"
 
+// Project Jade: the var holds the tier counted from Normal, so 0 means Normal. Saves made before goal 5
+// have 0 in this (once unused) var and keep playing on Normal instead of Easy.
+// Stored values: Normal 0, Hard 1, Radical 2, Easy DIFFICULTY_COUNT - 1.
+static u32 DifficultyToVarValue(enum DifficultyLevel difficulty)
+{
+    return (difficulty + DIFFICULTY_COUNT - DIFFICULTY_NORMAL) % DIFFICULTY_COUNT;
+}
+
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+    u32 value;
+
     if (!B_VAR_DIFFICULTY)
         return DIFFICULTY_NORMAL;
 
-    return VarGet(B_VAR_DIFFICULTY);
+    value = VarGet(B_VAR_DIFFICULTY);
+    if (value >= DIFFICULTY_COUNT)
+        return DIFFICULTY_NORMAL;
+    return (value + DIFFICULTY_NORMAL) % DIFFICULTY_COUNT;
 }
 
 void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
@@ -20,7 +33,7 @@ void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
     if (desiredDifficulty > DIFFICULTY_MAX)
         desiredDifficulty = DIFFICULTY_MAX;
 
-    VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
+    VarSet(B_VAR_DIFFICULTY, DifficultyToVarValue(desiredDifficulty));
 }
 
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
