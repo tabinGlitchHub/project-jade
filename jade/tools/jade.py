@@ -18,6 +18,7 @@ Commands
                Showdown paste (header fields are copied from the Normal team).
     where      List every wild encounter slot for a species.
     route      List the encounter table of one map.
+    flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -883,6 +884,145 @@ def cmd_route(a):
         sys.exit(f"no encounter table for {key}")
 
 
+# --- flows -----------------------------------------------------------------------------
+
+FLOWS_DIR = ROOT / "jade" / "docs" / "flows"
+
+
+def _md_inline(text: str) -> str:
+    import html
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`") and len(part) > 1:
+            out.append(f"<code>{html.escape(part[1:-1])}</code>")
+            continue
+        s = html.escape(part, quote=False)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+        # Links to other flow files jump to their section on the same page.
+        s = re.sub(r"\[([^\]]+)\]\(([0-9][^)]*?)\.md\)", r'<a href="#\2">\1</a>', s)
+        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+        out.append(s)
+    return "".join(out)
+
+
+def _md_to_html(md: str) -> str:
+    """Just enough Markdown for the flow files: headings, paragraphs, lists, tables, fences."""
+    import html
+    lines = md.split("\n")
+    out, para, i = [], [], 0
+
+    def flush():
+        if para:
+            out.append("<p>" + _md_inline(" ".join(para)) + "</p>")
+            para.clear()
+
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```"):
+            flush()
+            lang = line[3:].strip()
+            body = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                body.append(lines[i])
+                i += 1
+            i += 1
+            text = "\n".join(body)
+            if lang == "mermaid":
+                out.append(f'<pre class="mermaid">{html.escape(text)}</pre>')
+            else:
+                out.append(f"<pre><code>{html.escape(text)}</code></pre>")
+            continue
+        m = re.match(r"(#{1,6})\s+(.*)", line)
+        if m:
+            flush()
+            n = len(m.group(1)) + 1  # the file title becomes h2 under the page's h1
+            out.append(f"<h{min(n, 6)}>{_md_inline(m.group(2))}</h{min(n, 6)}>")
+            i += 1
+            continue
+        if line.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            out.append("<table>")
+            for r, cells in enumerate(rows):
+                tag = "th" if r == 0 else "td"
+                out.append("<tr>" + "".join(f"<{tag}>{_md_inline(c)}</{tag}>" for c in cells) + "</tr>")
+            out.append("</table>")
+            continue
+        if re.match(r"\s*[-*]\s+", line):
+            flush()
+            out.append("<ul>")
+            while i < len(lines) and lines[i].strip():
+                item = re.match(r"\s*[-*]\s+(.*)", lines[i])
+                if item:
+                    out.append(f"<li>{_md_inline(item.group(1))}")
+                else:  # continuation of the previous bullet
+                    out[-1] += " " + _md_inline(lines[i].strip())
+                i += 1
+            out.append("</ul>")
+            continue
+        if not line.strip():
+            flush()
+        else:
+            para.append(line.strip())
+        i += 1
+    flush()
+    return "\n".join(out)
+
+
+def cmd_flows(a):
+    files = sorted(FLOWS_DIR.glob("*.md"), key=lambda p: (p.name != "README.md", p.name))
+    if not files:
+        sys.exit(f"no flow files in {FLOWS_DIR}")
+    sections, toc = [], []
+    for f in files:
+        anchor = f.stem
+        title = next((l.lstrip("# ").strip() for l in f.read_text(encoding="utf-8").splitlines()
+                      if l.startswith("# ")), f.stem)
+        toc.append(f'<a href="#{anchor}">{_md_inline(title)}</a>')
+        sections.append(f'<section id="{anchor}">{_md_to_html(f.read_text(encoding="utf-8"))}</section>')
+    page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Project Jade flows</title>
+<style>
+body{{font:15px/1.5 system-ui,sans-serif;margin:0;color:#212529}}
+nav{{position:sticky;top:0;background:#f8f9fa;border-bottom:1px solid #dee2e6;padding:8px 24px}}
+nav a{{margin-right:18px;color:#1971c2;text-decoration:none}}
+main{{max-width:1200px;margin:0 auto;padding:0 24px 60px}}
+section{{border-bottom:2px solid #dee2e6;padding-bottom:24px}}
+table{{border-collapse:collapse;margin:12px 0}}
+td,th{{border:1px solid #dee2e6;padding:4px 10px;text-align:left;vertical-align:top}}
+th{{background:#f1f3f5}}
+code{{background:#f1f3f5;padding:1px 4px;border-radius:3px;font-size:90%}}
+pre code{{display:block;padding:10px;overflow-x:auto}}
+pre.mermaid{{background:#fff;text-align:center}}
+</style></head><body>
+<nav>{''.join(toc)}</nav>
+<main><h1>Project Jade flows</h1>
+{''.join(sections)}
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+// deterministicIds: the default ids come from Date.now(), so diagrams rendered within the
+// same millisecond share ids and draw on top of each other.
+mermaid.initialize({{startOnLoad:true, deterministicIds:true, flowchart:{{htmlLabels:true}}, securityLevel:"loose"}});
+</script>
+</body></html>
+"""
+    OUT_DIR.mkdir(exist_ok=True)
+    target = OUT_DIR / "flows.html"
+    target.write_text(page, encoding="utf-8", newline="\n")
+    print(f"wrote {target.relative_to(ROOT)} ({len(files)} files)")
+    if not a.no_open and hasattr(os, "startfile"):
+        os.startfile(target)
+
+
 def main():
     # Windows consoles default to cp1252, which can't print ♀/♂/é in species names.
     for stream in (sys.stdout, sys.stderr):
@@ -899,7 +1039,7 @@ def main():
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("check", help="run the test suite in WSL")
-    p.add_argument("--filter", help="only tests whose name matches, e.g. 'Thunder Punch'")
+    p.add_argument("--filter", help="only this test file or folder, e.g. test/save.c or test/battle/move_effect")
     p.add_argument("-j", "--jobs", type=int)
     p.set_defaults(fn=cmd_check)
 
@@ -946,6 +1086,10 @@ def main():
     p = sub.add_parser("route", help="show one map's encounter table")
     p.add_argument("map", help="e.g. ROUTE101 or MAP_ROUTE101")
     p.set_defaults(fn=cmd_route)
+
+    p = sub.add_parser("flows", help="render jade/docs/flows/*.md to out/flows.html and open it")
+    p.add_argument("--no-open", action="store_true", help="write the page but don't open it")
+    p.set_defaults(fn=cmd_flows)
 
     a = ap.parse_args()
     a.fn(a)

@@ -1,0 +1,32 @@
+# Flows: the compact map of Project Jade
+
+Each file holds Mermaid flowcharts of one system: how it works or will work, what is built,
+and what is undecided. **Read these first** in a new session. They are the short version of
+ROADMAP.md and the design docs, and they stay in sync with them.
+
+View them rendered: `jade flows` (writes and opens `out/flows.html`), or on GitHub, which
+renders Mermaid in Markdown.
+
+| File | System |
+|---|---|
+| [00-project-map.md](00-project-map.md) | All goals, their status and what depends on what |
+| [10-dev-pipeline.md](10-dev-pipeline.md) | Edit → build → data dump → tools → test; how user data goes in |
+| [20-run-lifecycle.md](20-run-lifecycle.md) | New game, settings, losing a Nuzlocke run, run reset, the Littleroot park |
+| [21-nuzlocke-battle.md](21-nuzlocke-battle.md) | Encounter, catch and faint rules during a Nuzlocke run |
+
+## Conventions
+
+- Node colours: **done** (green), **todo** (grey), **proposed** (yellow: designed, waiting on the
+  user's OK), **question** (red: open question, ID in the label), **risk** (blue: needs verifying in code
+  or in game).
+- Code references are short, like `battle_setup.c: CB2_GiveStarter`, so they can be grepped.
+- When behaviour changes, update the flow in the same change. A flow that disagrees with the code is a bug.
+- Copy this block into each file so it renders on its own:
+
+```
+classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
+classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
+classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
+```

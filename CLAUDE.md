@@ -4,6 +4,11 @@ A personal ROM hack of the user's own copy of Pokémon Emerald (USA/Europe),
 built on **pokeemerald-expansion 1.18.0** (a C decompilation that rebuilds the
 ROM from source), not by hex-editing the .gba.
 
+**Start with [jade/docs/flows/README.md](jade/docs/flows/README.md)**: Mermaid flowcharts of every
+system (project map, dev pipeline, run lifecycle, Nuzlocke rules) with built/todo/open status. They are
+the compact version of the docs below. When behaviour or a decision changes, update the matching flow
+in the same change. `py jade/tools/jade.py flows` renders them all to `out/flows.html`.
+
 Goals, decisions and status live in [jade/docs/ROADMAP.md](jade/docs/ROADMAP.md).
 How the codebase works and where each kind of change goes is in
 [jade/docs/KNOWLEDGE.md](jade/docs/KNOWLEDGE.md). How the user sends team/movepool/encounter
@@ -35,7 +40,7 @@ build from scratch takes about 2 minutes.
 ```
 py jade/tools/jade.py build            # incremental build -> out/project-jade.gba, then refreshes gamedata.json
 py jade/tools/jade.py build --clean    # full rebuild
-py jade/tools/jade.py check            # full test suite (make check); --filter "Thunder Punch" for a subset
+py jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file or folder
 ```
 
 - Always build with `DINFO=1` (jade.py does). It adds DWARF debug info to the ELF only, which
