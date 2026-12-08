@@ -117,6 +117,37 @@ def read_u16_list(ptr, terminator, limit=600):
     return out
 
 
+EVOLUTIONS_END = 0xFFFF
+
+
+def read_evolutions(ptr):
+    """[{method, param, target, conditions: [[condition, arg1, arg2, arg3], ...]}] as constant names."""
+    out = []
+    if int(ptr) == 0:
+        return out
+    cond_end = int(ev("CONDITIONS_END"))
+    for k in range(32):
+        e = ptr[k]
+        method = int(e["method"])
+        if method == EVOLUTIONS_END:
+            break
+        conds = []
+        cp = e["params"]
+        if int(cp) != 0:
+            for j in range(16):
+                c = cp[j]
+                cond = int(c["condition"])
+                if cond == cond_end:
+                    break
+                conds.append([str(ev(f"(enum EvolutionConditions){cond}")),
+                              int(c["arg1"]), int(c["arg2"]), int(c["arg3"])])
+        out.append({"method": str(ev(f"(enum EvolutionMethods){method}")),
+                    "param": int(e["param"]),
+                    "target": const_name("enum Species", "SPECIES_", int(e["targetSpecies"])),
+                    "conditions": conds})
+    return out
+
+
 def main():
     data = {"species": [], "moves": [], "abilities": [], "items": [], "types": []}
 
@@ -192,6 +223,10 @@ def main():
             "teachable": read_u16_list(s["teachableLearnset"], MOVE_UNAVAILABLE),
             "eggMoves": read_u16_list(s["eggMoveLearnset"], MOVE_UNAVAILABLE),
             "flags": flags,
+            "eggGroups": [enum_name(s["eggGroups"][k]) for k in range(2)],
+            "genderRatio": int(s["genderRatio"]),
+            "heldItems": [int(s["itemCommon"]), int(s["itemRare"])],
+            "evolutions": read_evolutions(s["evolutions"]),
         })
 
     with open(globals().get("OUT", "gamedata.json"), "w", encoding="utf-8") as fh:

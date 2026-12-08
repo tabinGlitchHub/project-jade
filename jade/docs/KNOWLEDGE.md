@@ -45,7 +45,7 @@ ROM, never as a ROM.
 | Item data | `src/data/items.h` (`gItemsInfo`) | `.importance = 1` = not consumed |
 | Trainers | `src/data/trainers.party` | Showdown-style text, `Difficulty:` per variant |
 | Trainer AI flags | `include/constants/battle_ai.h` | Set per trainer with the `AI:` line |
-| Wild encounters | `src/data/wild_encounters.json` | Also editable in Porymap |
+| Wild encounters | `src/data/wild_encounters.json` | Also editable in Porymap. Availability of the whole pool: `jade.py avail` (goal 3). Planned changes: `jade.py placer` (local drag-and-drop page) writes `jade/input/placements.json`, not the source. Time-of-day tables are on (G3-e): an entry whose `base_label` ends in `_Day`, `_Evening` or `_Night` is that time's table; the plain one is morning and the fallback (`include/config/overworld.h`) |
 | Overworld wild encounters | `src/wild_encounter_ow.c`, `include/config/wild_encounter.h` (`WE_OWE_*`) | Every wild Pokémon on land and water is a visible spawn (goal 9). Shinies sparkle and don't despawn on their map (S-2, S-3); forced removals use `GetOWESlotToForceRemove`. Park hooks: `JadePark_` |
 | Shiny odds | `ComputePlayerShinyOdds` (pokemon.c), `P_JADE_SHINY_EXTRA_ROLLS` (`include/config/pokemon.h`) | 1 in 2,048 for the player's new Pokémon (S-1). Don't change `SHINY_ODDS`: it is the threshold every existing Pokémon's shininess is judged by |
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |

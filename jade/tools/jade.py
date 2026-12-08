@@ -838,6 +838,9 @@ def encounter_tables():
     for g in groups:
         for e in g["encounters"]:
             where = e.get("map") or e["base_label"]
+            time = next((t for t in ("Day", "Evening", "Night") if e["base_label"].endswith("_" + t)), None)
+            if time:  # time-of-day table (G3-e); the plain table is morning and the fallback
+                where = f"{where} ({time.lower()})"
             for f in g.get("fields", default_fields):
                 tbl = e.get(f["type"])
                 if not tbl:
@@ -875,7 +878,7 @@ def cmd_route(a):
         key = "MAP_" + key
     found = False
     for where, method, rows in encounter_tables():
-        if where != key:
+        if where.split(" (")[0] != key:
             continue
         found = True
         print(f"{key}  {method}:")
@@ -883,6 +886,24 @@ def cmd_route(a):
             print(f"    {sp:<26} {pct:>3}%  Lv{lo}-{hi}")
     if not found:
         sys.exit(f"no encounter table for {key}")
+
+
+def cmd_avail(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import availability as av
+    w = av.World(DATA_JSON)
+    res = av.analyse(w)
+    out = JADE / "reports" / "availability.md"
+    out.write_text(av.report(w, res), encoding="utf-8", newline="\n")
+    base, _ = av.pool(w)
+    have = sum(1 for s in base if s["const"] in res["how"])
+    print(f"{have} of {len(base)} species obtainable; sheet: {out.relative_to(ROOT)}")
+
+
+def cmd_placer(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import placer
+    placer.serve(a.port, not a.no_open, a.file)
 
 
 # --- flows -----------------------------------------------------------------------------
@@ -1150,6 +1171,13 @@ def main():
     p.add_argument("map", help="e.g. ROUTE101 or MAP_ROUTE101")
     p.set_defaults(fn=cmd_route)
 
+    p = sub.add_parser("avail", help="goal 3: which species can be obtained, and how (jade/reports/availability.md)")
+    p.set_defaults(fn=cmd_avail)
+    p = sub.add_parser("placer", help="goal 3: local web page to place Pokémon on the Hoenn map (jade/input/placements.json)")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--file", help="placements file to use instead of jade/input/placements.json")
+    p.set_defaults(fn=cmd_placer)
     p = sub.add_parser("play", help="launch the built ROM in mGBA (quick test: KNOWLEDGE.md)")
     p.add_argument("--build", action="store_true", help="build first")
     p.add_argument("--battle", action="store_true",

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Jade: Pokémon placement</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1d2330; --mute: #6b7280; --line: #dde1e7;
+    --have: #2f9e5b; --plan: #2b6cd8; --miss: #d0453a; --lost: #b7791f; --hold: #fff4c2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; gap: 18px; align-items: center; padding: 8px 14px; background: var(--panel);
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; }
+  header .stat b { font-size: 15px; }
+  header .saved { margin-left: auto; color: var(--mute); }
+  main { display: grid; grid-template-columns: 370px 1fr; min-height: 0; }
+  #left { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; border-right: 1px solid var(--line);
+          background: var(--panel); }
+  /* The map stays put at the top; only the place's tables below it scroll. */
+  #right { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  #top { flex: none; padding: 10px 14px 8px; display: flex; flex-direction: column; gap: 8px;
+         border-bottom: 1px solid var(--line); }
+  #mapbar { display: flex; gap: 12px; align-items: flex-start; }
+  #side { display: flex; flex-direction: column; gap: 6px; min-width: 170px; max-height: 100%; }
+  #sizes { display: flex; gap: 4px; align-items: center; }
+  #sizes button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+  #sizes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #filterbox { padding: 6px 10px 6px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+  .frow { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+  .frow > .lbl { width: 42px; color: var(--mute); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+  .frow button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1px 7px; cursor: pointer;
+                 font-size: 12px; }
+  .frow button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .frow button .n { color: var(--mute); font-size: 10px; margin-left: 3px; }
+  .frow button.on .n { color: #cfd5de; }
+  .frow button.zero { opacity: .45; }
+  .frow button.ty { color: #fff; border-color: transparent; font-size: 11px; padding: 1px 6px; opacity: .55; }
+  .frow button.ty.on { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
+  .frow button.ty .n { color: rgba(255,255,255,.85); }
+  .frow.typesel button.ty { opacity: .3; }
+  .frow.typesel button.ty.on { opacity: 1; }
+  .frow.notype button.ty { opacity: 1; }
+  .frow button.clear { border-style: dashed; color: var(--mute); }
+  #search { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+  #groupby { padding: 3px; border: 1px solid var(--line); border-radius: 6px; }
+  #shown { color: var(--mute); font-size: 12px; }
+  .grp { position: sticky; top: 0; z-index: 1; background: #eef1f5; padding: 3px 8px; margin: 4px 0 2px; border-radius: 5px;
+         font-weight: 600; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .grp .n { color: var(--mute); font-weight: normal; font-size: 12px; margin-left: auto; }
+  .grp .tw { width: 10px; color: var(--mute); }
+  .fam { border: 1px solid var(--line); border-radius: 7px; margin: 3px 0 5px; padding: 2px 0; }
+  .fam .mon.other { opacity: .5; }
+  .pill { font-size: 10px; color: #fff; border-radius: 6px; padding: 0 4px; line-height: 15px; }
+  .types { display: inline-flex; gap: 2px; }
+  #list { overflow: auto; padding: 0 6px 8px; }
+  .mon { display: flex; align-items: center; gap: 6px; padding: 1px 6px 1px 2px; border-radius: 6px; cursor: grab;
+         border-left: 4px solid transparent; user-select: none; }
+  .mon:hover { background: #f0f2f5; }
+  .mon.sel { background: var(--hold); }
+  .mon.have { border-left-color: var(--have); }
+  .mon.plan { border-left-color: var(--plan); }
+  .mon.miss { border-left-color: var(--miss); }
+  .mon.lost { border-left-color: var(--lost); background: #fdf3e2; }
+  .mon .dex { color: var(--mute); width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+  .mon .where { margin-left: auto; color: var(--mute); font-size: 11px; max-width: 90px; white-space: nowrap;
+                overflow: hidden; text-overflow: ellipsis; }
+  img.ic { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+  img.ic.sm { width: 24px; height: 24px; }
+  .noic { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: var(--mute); }
+  #detail { border-top: 1px solid var(--line); padding: 8px 10px; max-height: 38vh; overflow: auto; }
+  #detail h3 { margin: 0 0 4px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+  #detail ul { margin: 2px 0 6px; padding-left: 18px; }
+  #detail .k { color: var(--mute); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; }
+  .tag { font-size: 11px; border-radius: 8px; padding: 0 6px; color: #fff; }
+  .tag.have { background: var(--have); } .tag.plan { background: var(--plan); }
+  .tag.miss { background: var(--miss); } .tag.lost { background: var(--lost); }
+  a.jump { color: var(--plan); cursor: pointer; text-decoration: underline; }
+
+  #mapwrap { position: relative; align-self: flex-start; border-radius: 8px; overflow: hidden;
+             box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  #mapwrap img { display: block; image-rendering: pixelated; }
+  .cell { position: absolute; cursor: pointer; }
+  .cell:hover, .cell.hot { background: rgba(255,255,255,.45); outline: 1px solid rgba(0,0,0,.35); }
+  .cell.cur { background: rgba(255,230,80,.55); outline: 2px solid #c79a00; }
+  .cell.has { box-shadow: inset 0 0 0 3px var(--have); }
+  .cell.drop { background: rgba(43,108,216,.45); }
+  .pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #4a5568;
+         transform: translate(-50%, -50%); cursor: pointer; }
+  .pin:hover, .pin.hot { background: #ffe680; }
+  .pin.cur { background: #ffd43b; border-color: #c79a00; }
+  .pin.has { border-color: var(--have); border-width: 3px; }
+  .pin.drop { background: var(--plan); }
+  .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--plan);
+         border: 1px solid #fff; pointer-events: none; }
+  #maptip { position: absolute; pointer-events: none; background: rgba(20,24,32,.85); color: #fff; padding: 2px 6px;
+            border-radius: 4px; font-size: 12px; display: none; white-space: nowrap; }
+  #offmap { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+  #offmap button, #goto { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  #offmap button.has { border-color: var(--have); box-shadow: inset 0 0 0 1px var(--have); }
+  #offmap button.drop { background: #dce8fb; }
+  #lost { background: #fdf3e2; border: 1px solid #f0d49a; border-radius: 8px; padding: 6px 10px; display: none; }
+  #hold { background: var(--hold); border: 1px solid #ead98b; border-radius: 8px; padding: 4px 10px; display: none;
+          align-items: center; gap: 8px; }
+
+  #loc { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 10px 14px 12px; background: var(--panel);
+         border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  #loc h2 { margin: 0 0 6px; font-size: 16px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 4px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 6px 6px 0 0; padding: 3px 10px; cursor: pointer;
+                 display: flex; gap: 6px; align-items: baseline; }
+  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs .hrs { font-size: 10px; opacity: .7; }
+  .tabs .cnt { font-size: 10px; background: var(--plan); color: #fff; border-radius: 7px; padding: 0 5px; }
+  .tnote { margin-bottom: 4px; font-size: 12px; }
+  .mapblock { border-top: 1px solid var(--line); padding: 8px 0; }
+  .mapblock > h4 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .mapblock > h4 .isl { font-size: 11px; color: var(--lost); font-weight: normal; }
+  .tbl { margin: 4px 0 8px; }
+  .tbl .th { display: flex; gap: 8px; align-items: center; color: var(--mute); margin-bottom: 3px; }
+  .tbl .th b { color: var(--ink); }
+  .slots { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rodgrp { display: flex; gap: 4px; align-items: stretch; margin-right: 10px; }
+  .rodgrp > span { writing-mode: vertical-rl; transform: rotate(180deg); color: var(--mute); font-size: 11px; text-align: center; }
+  .slot { width: 96px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px 3px; background: #fafbfc;
+          display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; }
+  .slot:hover { border-color: #9aa5b5; }
+  .slot.changed { border-color: var(--plan); background: #eef4fd; }
+  .slot.inherited { border-color: #9cc0f2; border-style: dashed; }
+  .slot .from { font-size: 9px; color: var(--plan); }
+  .slot.empty { border-style: dashed; background: #fff; color: var(--miss); }
+  .slot.drop { background: #dce8fb; border-color: var(--plan); }
+  .slot .nm { font-size: 11px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 84px; }
+  .slot .rt { position: absolute; top: 1px; left: 4px; font-size: 10px; color: var(--mute); }
+  .slot .was { font-size: 10px; color: var(--mute); text-decoration: line-through; max-width: 84px; overflow: hidden;
+               white-space: nowrap; text-overflow: ellipsis; }
+  .slot .x { position: absolute; top: 0; right: 3px; color: var(--mute); cursor: pointer; font-size: 13px; }
+  .slot .x:hover { color: var(--miss); }
+  .lv { font-size: 11px; color: var(--mute); display: flex; align-items: center; gap: 1px; }
+  .lv input { width: 34px; font-size: 11px; padding: 0 1px; }
+  .addtbl button, .rm { border: 1px dashed #9aa5b5; background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer;
+                        color: var(--mute); margin-right: 4px; }
+  .statics { border: 1px dashed #9aa5b5; border-radius: 6px; padding: 6px; min-height: 36px; margin-top: 4px; }
+  .statics.drop { background: #dce8fb; border-color: var(--plan); }
+  .statics .hint { color: var(--mute); }
+  .st { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+  .st input[type=number] { width: 48px; }
+  .st input[type=text] { flex: 1; min-width: 80px; }
+  .existing { color: var(--mute); font-size: 12px; margin-bottom: 4px; }
+  .others summary { cursor: pointer; color: var(--mute); }
+  .help { color: var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pokémon placement (goal 3)</h1>
+  <span class="stat">Obtainable: <b id="nHave">–</b> of <span id="nPool">–</span> <span class="help" id="nWas"></span></span>
+  <span class="stat">Regional forms needed: <b id="nForms">–</b></span>
+  <span class="stat">Changes: <b id="nChanges">0</b></span>
+  <span class="saved" id="saved">Loading…</span>
+</header>
+<main>
+  <section id="left">
+    <div id="filterbox"></div>
+    <div id="list"></div>
+    <div id="detail"><span class="help">Click a Pokémon to see where it is now and why it can't be had. Drag it onto
+      the map or a slot, or click it and then click a slot.</span></div>
+  </section>
+  <section id="right">
+    <div id="top">
+      <div id="lost"></div>
+      <div id="hold"></div>
+      <div id="mapbar">
+        <div id="mapwrap"><img id="mapimg" src="/regionmap.png" alt="Hoenn"><div id="maptip"></div></div>
+        <div id="side"><div id="sizes"></div><div id="offmap"></div></div>
+      </div>
+    </div>
+    <div id="loc"><span class="help">Click a place on the map (or drop a Pokémon on it) to see its encounter tables.</span></div>
+  </section>
+</main>
+<script>
+"use strict";
+let SCALE = +localStorage.getItem("placerScale") || (innerHeight > 1000 ? 3 : 2), CELL = 8 * SCALE;
+const NEW_RATE = { land_mons: 20, water_mons: 4, rock_smash_mons: 20, fishing_mons: 30 };
+const ROD = { old_rod: "Old Rod", good_rod: "Good Rod", super_rod: "Super Rod" };
+const KINDS = { static: "static battle", gift: "gift", egg: "egg gift" };
+let D, P, cur, held = null, selSec = null, saveTimer = null;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const SP = {};
+const nameOf = c => SP[c] ? SP[c].name : (c || "").replace("SPECIES_", "");
+const icon = (c, cls = "ic") => (c && SP[c] && SP[c].icon) ? el("img", { class: cls, src: `/icon/${c}.png`, alt: "" })
+                                                          : el("span", { class: "noic" }, c ? "?" : "–");
+
+// ------------------------------------------------------------ effective data
+// Time-of-day tables (decision G3-e): "morning" is the map's plain table, which the game also uses at any time
+// that has no table of its own. Day, evening and night tables live in P.wild_times[time].
+const TIMES = ["morning", "day", "evening", "night"];
+const OTHER_TIMES = ["day", "evening", "night"];
+const TIME_LABEL = { morning: "Morning / default", day: "Day", evening: "Evening", night: "Night" };
+let T = "morning";
+function root(time) {  // the placements object for one time of day, created if needed (for writing)
+  if (time === "morning") return P.wild;
+  return P.wild_times[time] = P.wild_times[time] || {};
+}
+function peek(time) { return time === "morning" ? P.wild : (P.wild_times[time] || {}); }  // for reading
+function allRoots() { return TIMES.map(t => [t, t === "morning" ? P.wild : (P.wild_times[t] || {})]); }
+function placedTable(map, method, time = T) { return ((peek(time)[map] || {})[method]) || null; }
+function jsonTable(map, method, time) {
+  return time === "morning" ? D.maps[map].tables[method] : ((D.maps[map].timeTables[time] || {})[method]);
+}
+function table(map, method, time = T) {
+  const json = jsonTable(map, method, time), ch = placedTable(map, method, time);
+  let base = json || null;
+  if (!base && ch && ch.copyOf === "morning") {  // a new time table that started as a copy of the morning one
+    const m = table(map, method, "morning");
+    if (m) base = { encounter_rate: m.rate, mons: m.mons };
+  }
+  if (!base && !ch) return null;
+  const n = D.methods[method].rates.length;
+  const mons = base ? base.mons.map(m => ({ ...m })) : Array.from({ length: n }, () => ({ species: null, min_level: 5, max_level: 5 }));
+  const changed = new Set();
+  if (ch) for (const [i, m] of Object.entries(ch.slots || {})) { mons[+i] = { ...m }; changed.add(+i); }
+  const rate = json ? json.encounter_rate : (ch.encounter_rate || (base && base.encounter_rate) || NEW_RATE[method]);
+  return { rate, mons, changed, isNew: !json, base, time };
+}
+function hasOwnTables(map, time) {
+  return !!(time === "morning" ? Object.keys(D.maps[map].tables).length : Object.keys(D.maps[map].timeTables[time] || {}).length)
+         || !!peek(time)[map];
+}
+function stateOf(c) {
+  const was = !!D.baseline.how[c], now = !!cur.how[c];
+  return now ? (was ? "have" : "plan") : (was ? "lost" : "miss");
+}
+function whereOf(c) {  // map ids where the species is placed or found directly
+  const out = new Set();
+  for (const map in D.maps) for (const method in D.methods) for (const time of TIMES) {
+    const t = table(map, method, time);
+    if (t && t.mons.some(m => m.species === c)) out.add(map);
+  }
+  for (const s of P.static) if (s.species === c) out.add(s.map);
+  for (const m of D.giftMaps[c] || []) if (D.maps[m]) out.add(m);
+  return out;
+}
+function countChanges() {
+  let n = P.static.length;
+  for (const [, r] of allRoots()) for (const m in r) for (const t in r[m]) n += Object.keys(r[m][t].slots || {}).length;
+  return n;
+}
+
+// ------------------------------------------------------------ saving
+function changed() {
+  $("#saved").textContent = "Saving…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(P) });
+      if (!r.ok) throw new Error(r.status);
+      cur = (await r.json()).current;
+      $("#saved").textContent = "Saved to jade/input/placements.json · " + new Date().toLocaleTimeString();
+    } catch (e) { $("#saved").textContent = "Save failed: " + e.message + " (is jade.py placer still running?)"; }
+    renderAll();
+  }, 350);
+  renderLoc(); renderMapMarks(); renderHeader();
+}
+function cleanWild(map, method, time = T) {
+  const r = peek(time), t = r[map] && r[map][method];
+  if (t && !Object.keys(t.slots || {}).length && !t.isNew) delete r[map][method];
+  if (r[map] && !Object.keys(r[map]).length) delete r[map];
+  if (time !== "morning" && !Object.keys(r).length) delete P.wild_times[time];
+}
+function assignSlot(map, method, i, c) {
+  const t = table(map, method), old = t.mons[i];
+  const lv = old.species ? old : guessLevels(map);
+  const r = root(T);
+  r[map] = r[map] || {};
+  const pt = r[map][method] = r[map][method] || { slots: {} };
+  pt.slots = pt.slots || {};
+  if (t.base && t.base.mons[i].species === c) delete pt.slots[i];
+  else pt.slots[i] = { species: c, min_level: lv.min_level, max_level: lv.max_level };
+  cleanWild(map, method);
+  changed();
+}
+function guessLevels(map) {
+  for (const time of [T, "morning"]) for (const method in D.methods) {
+    const t = table(map, method, time); const m = t && t.mons.find(x => x.species); if (m) return m;
+  }
+  return { min_level: 5, max_level: 5 };
+}
+
+// ------------------------------------------------------------ header and list
+function renderHeader() {
+  const have = D.pool.filter(c => cur.how[c]).length, was = D.pool.filter(c => D.baseline.how[c]).length;
+  $("#nHave").textContent = have; $("#nPool").textContent = D.pool.length;
+  $("#nWas").textContent = have !== was ? `(was ${was})` : "";
+  $("#nForms").textContent = `${D.neededForms.filter(c => cur.how[c]).length} of ${D.neededForms.length}`;
+  $("#nChanges").textContent = countChanges();
+  const lost = D.pool.concat(D.regional).filter(c => stateOf(c) === "lost");
+  const box = $("#lost");
+  box.style.display = lost.length ? "block" : "none";
+  box.replaceChildren(el("b", {}, "No longer obtainable because of your changes: "),
+    ...lost.map((c, i) => el("span", {}, i ? ", " : "", el("a", { class: "jump", onclick: () => select(c) }, nameOf(c)))));
+}
+// ------------------------------------------------------------ list filters
+const STATUS = { missing: "Not obtainable", plan: "Planned", lost: "Lost", have: "Obtainable", all: "All" };
+const GENS = [[1, 151], [152, 251], [252, 386], [387, 493], [494, 649], [650, 721], [722, 809], [810, 905], [906, 1025]];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+const TYPE_COLOR = { Normal: "#9a9a7a", Fire: "#e5662b", Water: "#4c7fe0", Electric: "#d9b20f", Grass: "#5ca43a",
+  Ice: "#5bbcbc", Fighting: "#b5302a", Poison: "#923d92", Ground: "#c9a24a", Flying: "#8a76d8", Psychic: "#e8507a",
+  Bug: "#8a9c1c", Rock: "#a8902f", Ghost: "#674f8c", Dragon: "#5a36e0", Dark: "#5f4b3e", Steel: "#8e8eab", Fairy: "#d97fa0" };
+const genOf = c => GENS.findIndex(([a, b]) => SP[c].natDex >= a && SP[c].natDex <= b) + 1;
+const F = Object.assign({ status: "missing", gens: [], types: [], forms: "with", group: "gen", q: "", collapsed: [] },
+                        JSON.parse(localStorage.getItem("placerFilters") || "{}"));
+const saveF = () => localStorage.setItem("placerFilters", JSON.stringify(F));
+const toggle = (arr, v) => { const i = arr.indexOf(v); if (i < 0) arr.push(v); else arr.splice(i, 1); };
+const pill = t => el("span", { class: "pill", style: `background:${TYPE_COLOR[t] || "#888"}` }, t);
+
+function listPool() {  // everything the list can show: the pool, plus or only the regional forms
+  return F.forms === "only" ? D.regional : F.forms === "without" ? D.pool : D.pool.concat(D.regional);
+}
+function matchStatus(c, status = F.status) {
+  const st = stateOf(c);
+  return status === "all" || (status === "missing" ? st === "miss" || st === "lost" : st === status);
+}
+function matchGen(c, gens = F.gens) { return !gens.length || gens.includes(genOf(c)); }
+function matchType(c, types = F.types) { return !types.length || SP[c].types.some(t => types.includes(t)); }
+function matchQuery(c) {
+  const q = F.q.trim().toLowerCase().replace(/^#/, "");
+  return !q || SP[c].name.toLowerCase().includes(q) || String(SP[c].natDex) === q;
+}
+function renderFilters() {
+  const all = listPool().filter(c => SP[c] && matchQuery(c));
+  const count = pred => all.filter(pred).length;
+  const btn = (on, label, n, fn, extra = {}) => el("button", { class: (on ? "on " : "") + (n === 0 ? "zero " : "") + (extra.class || ""),
+      style: extra.style, title: extra.title, onclick: () => { fn(); saveF(); renderFilters(); renderList(); } },
+    label, n === null ? null : el("span", { class: "n" }, n));
+  const gensHere = [...new Set(D.pool.concat(D.regional).filter(c => SP[c]).map(genOf))].sort((a, b) => a - b);
+  const types = Object.keys(TYPE_COLOR);
+  $("#filterbox").replaceChildren(
+    el("div", { class: "frow" }, el("span", { class: "lbl" }, "Status"),
+      Object.entries(STATUS).map(([k, v]) => btn(F.status === k, v, count(c => matchStatus(c, k) && matchGen(c) && matchType(c)),
+                                                 () => { F.status = k; }))),
+    el("div", { class: "frow" }, el("span", { class: "lbl" }, "Gen"),
+      gensHere.map(g => btn(F.gens.includes(g), ROMAN[g - 1], count(c => matchStatus(c) && matchGen(c, [g]) && matchType(c)),
+                            () => toggle(F.gens, g), { title: `Generation ${ROMAN[g - 1]}: click to add or remove` })),
+      F.gens.length ? btn(false, "all gens", null, () => { F.gens = []; }, { class: "clear" }) : null),
+    el("div", { class: "frow " + (F.types.length ? "typesel" : "notype") }, el("span", { class: "lbl" }, "Type"),
+      types.map(t => btn(F.types.includes(t), t, count(c => matchStatus(c) && matchGen(c) && matchType(c, [t])),
+                         () => toggle(F.types, t), { class: "ty", style: `background:${TYPE_COLOR[t]}`,
+                                                     title: "Click to add or remove; several types = any of them" })),
+      F.types.length ? btn(false, "all types", null, () => { F.types = []; }, { class: "clear" }) : null),
+    el("div", { class: "frow" }, el("span", { class: "lbl" }, "Forms"),
+      [["with", "Pool + regional forms"], ["without", "Pool only"], ["only", "Regional forms only"]].map(([k, v]) =>
+        btn(F.forms === k, v, null, () => { F.forms = k; }))),
+    el("div", { class: "frow" },
+      el("input", { id: "search", placeholder: "Search name or #dex", value: F.q,
+                    oninput: e => { F.q = e.target.value; saveF(); refreshFilters(); renderList(); } }),
+      el("select", { id: "groupby", title: "Group the list", onchange: e => { F.group = e.target.value; saveF(); renderList(); } },
+        [["gen", "By generation"], ["family", "By family"], ["none", "No groups"]].map(([k, v]) =>
+          el("option", { value: k, selected: F.group === k ? "" : null }, v)))),
+    el("div", { id: "shown" }));
+}
+function refreshFilters() {  // rebuild the chips (their counts change) without losing the caret in the search box
+  const typing = document.activeElement && document.activeElement.id === "search";
+  const pos = typing ? document.activeElement.selectionStart : 0;
+  renderFilters();
+  if (typing) { const s = $("#search"); s.focus(); s.setSelectionRange(pos, pos); }
+}
+function whereIndex() {  // species -> map ids where it's in a table, a static or a gift
+  const idx = {};
+  const add = (c, m) => (idx[c] = idx[c] || new Set()).add(m);
+  for (const map in D.maps) for (const method in D.methods) for (const time of TIMES) {
+    const t = table(map, method, time);
+    if (t) t.mons.forEach(m => m.species && add(m.species, map));
+  }
+  for (const s of P.static) add(s.species, s.map);
+  for (const [c, ms] of Object.entries(D.giftMaps)) ms.forEach(m => D.maps[m] && add(c, m));
+  return idx;
+}
+function monRow(c, idx, other = false) {
+  const s = SP[c], st = stateOf(c);
+  const where = [...(idx[c] || [])].map(m => D.maps[m].label);
+  return el("div", {
+    class: `mon ${st}${held === c ? " sel" : ""}${other ? " other" : ""}`, draggable: "true",
+    title: { have: "Obtainable", plan: "Obtainable with your placements", miss: "Not obtainable", lost: "Lost by your changes" }[st]
+           + (where.length ? "\nFound at: " + where.join(", ") : ""),
+    ondragstart: e => { e.dataTransfer.setData("text/plain", c); e.dataTransfer.effectAllowed = "copy"; },
+    onclick: () => select(c),
+  }, el("span", { class: "dex" }, s.natDex), icon(c), el("span", {}, s.name + (D.neededForms.includes(c) ? " ★" : "")),
+     el("span", { class: "types" }, s.types.map(pill)),
+     el("span", { class: "where" }, where.length ? where[0] + (where.length > 1 ? ` +${where.length - 1}` : "") : ""));
+}
+function renderList() {
+  const idx = whereIndex();
+  const shown = listPool().filter(c => SP[c] && matchStatus(c) && matchGen(c) && matchType(c) && matchQuery(c));
+  const missingShown = shown.filter(c => matchStatus(c, "missing")).length;
+  $("#shown").textContent = `Showing ${shown.length}` + (F.status !== "missing" ? ` · ${missingShown} of them not obtainable` : "")
+    + (F.gens.length || F.types.length || F.q ? " (filtered)" : "");
+  const out = [];
+  const header = (key, label, n, extra) => {
+    const closed = F.collapsed.includes(key);
+    out.push(el("div", { class: "grp", onclick: () => { toggle(F.collapsed, key); saveF(); renderList(); } },
+      el("span", { class: "tw" }, closed ? "▸" : "▾"), label, extra, el("span", { class: "n" }, n)));
+    return closed;
+  };
+  if (F.group === "gen") {
+    const byGen = {};
+    shown.forEach(c => (byGen[genOf(c)] = byGen[genOf(c)] || []).push(c));
+    for (const g of Object.keys(byGen).sort((a, b) => a - b)) {
+      const list = byGen[g], miss = list.filter(c => matchStatus(c, "missing")).length;
+      if (!header("g" + g, `Generation ${ROMAN[g - 1]}`, `${list.length}${F.status !== "missing" && miss ? ` · ${miss} missing` : ""}`))
+        list.forEach(c => out.push(monRow(c, idx)));
+    }
+  } else if (F.group === "family") {
+    // A family shows when any member passes the filters; its other members are shown dimmed, so a line is never split.
+    const fams = {}, order = [];
+    for (const c of listPool()) {
+      if (!SP[c]) continue;
+      const root = cur.family[c] || c;
+      if (!fams[root]) { fams[root] = []; order.push(root); }
+      fams[root].push(c);
+    }
+    const shownSet = new Set(shown);
+    order.sort((a, b) => SP[a].natDex - SP[b].natDex);
+    for (const root of order) {
+      const members = fams[root];
+      if (!members.some(c => shownSet.has(c))) continue;
+      const miss = members.filter(c => matchStatus(c, "missing")).length;
+      const box = el("div", { class: "fam" });
+      out.push(box);
+      const closed = header("f" + root, nameOf(root) + " family", miss ? `${miss} of ${members.length} missing` : "all obtainable");
+      box.append(out.pop());
+      if (!closed) members.forEach(c => box.append(monRow(c, idx, !shownSet.has(c))));
+    }
+  } else {
+    shown.forEach(c => out.push(monRow(c, idx)));
+  }
+  $("#list").replaceChildren(...(out.length ? out : [el("div", { class: "help", style: "padding:8px" },
+    F.status === "missing" && !F.gens.length && !F.types.length && !F.q ? "Everything in the pool is obtainable." : "Nothing matches these filters.")]));
+}
+function select(c) {
+  held = held === c ? null : c;
+  renderList(); renderDetail(c); renderHold(); renderMapMarks();
+}
+function renderHold() {
+  const h = $("#hold");
+  h.style.display = held ? "flex" : "none";
+  if (!held) return;
+  h.replaceChildren(icon(held, "ic sm"), el("span", {}, el("b", {}, nameOf(held)),
+    " is picked up: click a slot or a static-encounter box to put it there. Places where it is now are outlined in green."),
+    el("button", { onclick: () => select(held) }, "Put down"));
+}
+function renderDetail(c) {
+  const s = SP[c], st = stateOf(c);
+  const label = { have: "obtainable", plan: "obtainable with your placements", miss: "not obtainable", lost: "lost by your changes" }[st];
+  const fam = Object.keys(cur.family).filter(x => cur.family[x] === cur.family[c] && SP[x] &&
+                                               (D.pool.includes(x) || D.regional.includes(x)));
+  const mine = [];
+  for (const [time, r] of allRoots()) for (const m in r) for (const method in r[m]) for (const [i, x] of Object.entries(r[m][method].slots || {}))
+    if (x.species === c) mine.push([m, `${D.maps[m].label}: ${time === "morning" ? "" : time + " "}${D.methods[method].label} slot ${+i + 1}, Lv${x.min_level}-${x.max_level}`, time]);
+  for (const x of P.static) if (x.species === c) mine.push([x.map, `${D.maps[x.map].label}: ${KINDS[x.kind]} Lv${x.level}`]);
+  $("#detail").replaceChildren(...[
+    el("h3", {}, icon(c), `#${s.natDex} ${s.name}`, el("span", { class: "tag " + st }, label)),
+    el("div", { class: "help" }, s.types.join(" / ")),
+    mine.length ? el("div", { class: "k" }, "Your placements") : null,
+    mine.length ? el("ul", {}, mine.map(([m, t, time]) => el("li", {}, el("a", { class: "jump", onclick: () => { if (time) T = time; openSec(D.maps[m].mapsec); } }, t)))) : null,
+    el("div", { class: "k" }, "How to get it" + (st === "plan" ? " (with your placements)" : "")),
+    (cur.how[c] || []).length ? el("ul", {}, cur.how[c].map(t => el("li", {}, t))) : el("div", { class: "help" }, "No way yet."),
+    (cur.blocked[c] || []).length && !cur.how[c] ? el("div", { class: "k" }, "Why not") : null,
+    (cur.blocked[c] || []).length && !cur.how[c] ? el("ul", {}, cur.blocked[c].map(t => el("li", {}, t))) : null,
+    fam.length > 1 ? el("div", { class: "k" }, "Family") : null,
+    fam.length > 1 ? el("div", {}, fam.map(x => el("span", { class: "mon " + stateOf(x), style: "display:inline-flex", onclick: () => select(x) },
+                                                     icon(x, "ic sm"), SP[x].name))) : null].filter(Boolean));
+}
+
+// ------------------------------------------------------------ map
+let secEls = {};
+function setScale(n) {
+  SCALE = n; CELL = 8 * n; localStorage.setItem("placerScale", n);
+  buildMap(); renderMapMarks();
+}
+function buildMap() {
+  const wrap = $("#mapwrap"), tip = $("#maptip");
+  wrap.querySelectorAll(".cell, .pin, .dot").forEach(e => e.remove());
+  secEls = {};
+  $("#sizes").replaceChildren(el("span", { class: "help" }, "Map size"),
+    ...[[2, "S"], [3, "M"], [4, "L"]].map(([n, t]) => el("button", { class: SCALE === n ? "on" : "", onclick: () => setScale(n) }, t)));
+  const img = $("#mapimg");
+  img.style.width = (D.grid.w + 2) * CELL + "px";
+  const hot = (sec, on) => (secEls[sec] || []).forEach(e => e.classList.toggle("hot", on));
+  const attach = (e, sec) => {
+    e.addEventListener("mouseenter", () => { hot(sec, true); tip.style.display = "block"; tip.textContent = D.sections[sec].name; });
+    e.addEventListener("mousemove", ev => { const r = wrap.getBoundingClientRect();
+      tip.style.left = (ev.clientX - r.left + 12) + "px"; tip.style.top = (ev.clientY - r.top + 10) + "px"; });
+    e.addEventListener("mouseleave", () => { hot(sec, false); tip.style.display = "none"; });
+    e.addEventListener("click", () => openSec(sec));
+    dropTarget(e, c => { held = c; renderList(); renderHold(); openSec(sec); });
+    (secEls[sec] = secEls[sec] || []).push(e);
+  };
+  const pinsAt = {};
+  for (const [sec, s] of Object.entries(D.sections)) {
+    for (const [x, y] of s.cells) {
+      const e = el("div", { class: "cell", style: `left:${(x + 1) * CELL}px;top:${(y + 1) * CELL}px;width:${CELL}px;height:${CELL}px` });
+      wrap.append(e); attach(e, sec);
+    }
+    if (s.pin) (pinsAt[s.pin.join()] = pinsAt[s.pin.join()] || []).push(sec);
+  }
+  for (const secs of Object.values(pinsAt)) secs.forEach((sec, i) => {
+    const [x, y] = D.sections[sec].pin, n = secs.length, a = (i / n) * 2 * Math.PI, r = n > 1 ? 3 * SCALE : 0;
+    const e = el("div", { class: "pin", style: `left:${(x + 1.5) * CELL + r * Math.cos(a)}px;top:${(y + 1.5) * CELL + r * Math.sin(a)}px` });
+    wrap.append(e); attach(e, sec);
+  });
+  const off = Object.keys(D.sections).filter(s => !D.sections[s].cells.length && !D.sections[s].pin);
+  $("#offmap").replaceChildren(el("span", { class: "help" }, "Not on the map:"), ...off.map(sec => {
+    const b = el("button", { onclick: () => openSec(sec) }, D.sections[sec].name);
+    dropTarget(b, c => { held = c; renderList(); renderHold(); openSec(sec); });
+    (secEls[sec] = secEls[sec] || []).push(b);
+    return b;
+  }), el("select", { id: "goto", onchange: e => { if (e.target.value) openSec(e.target.value); e.target.value = ""; } },
+    el("option", { value: "" }, "Go to place…"),
+    ...Object.keys(D.sections).sort((a, b) => D.sections[a].name.localeCompare(D.sections[b].name))
+      .map(sec => el("option", { value: sec }, D.sections[sec].name))));
+}
+function renderMapMarks() {
+  const has = held ? new Set([...whereOf(held)].map(m => D.maps[m].mapsec)) : new Set();
+  const placed = new Set([...allRoots().flatMap(([, r]) => Object.keys(r)), ...P.static.map(s => s.map)].map(m => D.maps[m] && D.maps[m].mapsec));
+  document.querySelectorAll(".dot").forEach(d => d.remove());
+  for (const [sec, els] of Object.entries(secEls)) {
+    els.forEach(e => { e.classList.toggle("cur", sec === selSec); e.classList.toggle("has", has.has(sec)); });
+    if (placed.has(sec) && els[0].classList.contains("cell") || placed.has(sec) && els[0].classList.contains("pin")) {
+      const r = els[0];
+      $("#mapwrap").append(el("div", { class: "dot", style: `left:${parseFloat(r.style.left) + (r.classList.contains("pin") ? 2 : CELL - 9)}px;top:${parseFloat(r.style.top) + (r.classList.contains("pin") ? -12 : 2)}px` }));
+    }
+  }
+}
+function dropTarget(e, fn) {
+  e.addEventListener("dragover", ev => { ev.preventDefault(); ev.dataTransfer.dropEffect = "copy"; e.classList.add("drop"); });
+  e.addEventListener("dragleave", () => e.classList.remove("drop"));
+  e.addEventListener("drop", ev => { ev.preventDefault(); e.classList.remove("drop");
+    const c = ev.dataTransfer.getData("text/plain"); if (SP[c]) fn(c); });
+}
+
+// ------------------------------------------------------------ location panel
+function openSec(sec) { selSec = sec; history.replaceState(null, "", "#" + sec); renderLoc(); renderMapMarks(); $("#loc").scrollTop = 0; }
+function renderLoc() {
+  if (!selSec) return;
+  const s = D.sections[selSec];
+  const withT = s.maps.filter(m => TIMES.some(t => hasOwnTables(m, t)) || P.static.some(x => x.map === m));
+  const rest = s.maps.filter(m => !withT.includes(m));
+  const blocks = withT.map(mapBlock);
+  if (rest.length) blocks.push(el("details", { class: "others", open: withT.length ? null : "" },
+    el("summary", {}, `${rest.length} other map${rest.length > 1 ? "s" : ""} here with no wild Pokémon (add a table or a static encounter)`),
+    rest.map(mapBlock)));
+  const tabs = el("div", { class: "tabs" }, TIMES.map(t => {
+    const n = s.maps.filter(m => hasOwnTables(m, t)).length;
+    return el("button", { class: T === t ? "on" : "", title: D.timeHours[t] + (t === "morning" ? ", and any time without a table of its own" : ""),
+                          onclick: () => { T = t; renderLoc(); } },
+      TIME_LABEL[t], el("span", { class: "hrs" }, D.timeHours[t]), t !== "morning" && n ? el("span", { class: "cnt" }, n) : null);
+  }));
+  const note = T === "morning"
+    ? "Morning tables are the default: the game also uses them at day, evening and night on any map (and for any method) without a table for that time."
+    : `${TIME_LABEL[T]} (${D.timeHours[T]}): a map uses its ${T} table where it has one, and its morning table for every other method.`;
+  $("#loc").replaceChildren(el("h2", {}, s.name), tabs, el("div", { class: "help tnote" }, note), ...blocks);
+}
+function mapBlock(map) {
+  const m = D.maps[map];
+  const tables = [], missing = [];
+  for (const method of Object.keys(D.methods)) {
+    const t = table(map, method);
+    if (t) tables.push(tableView(map, method, t)); else missing.push(method);
+  }
+  const existing = Object.entries(D.giftMaps).filter(([, ms]) => ms.includes(map)).map(([c]) => nameOf(c));
+  const box = el("div", { class: "statics", onclick: ev => { if (held && !["INPUT", "SELECT", "BUTTON", "OPTION"].includes(ev.target.tagName)) addStatic(map, held); } });
+  dropTarget(box, c => addStatic(map, c));
+  const mine = P.static.map((x, i) => [x, i]).filter(([x]) => x.map === map);
+  if (!mine.length) box.append(el("span", { class: "hint" }, "Drop a Pokémon here for a static encounter, gift or egg on this map."));
+  for (const [x, i] of mine) box.append(el("div", { class: "st" }, icon(x.species, "ic sm"), el("b", {}, nameOf(x.species)),
+    el("select", { onchange: e => { x.kind = e.target.value; changed(); } },
+      ...Object.entries(KINDS).map(([k, v]) => el("option", { value: k, selected: x.kind === k ? "" : null }, v))),
+    "Lv", el("input", { type: "number", min: 1, max: 100, value: x.level, onchange: e => { x.level = clampLv(e.target.value); changed(); } }),
+    el("input", { type: "text", placeholder: "where on the map / when (note for the apply step)", value: x.note || "",
+                  onchange: e => { x.note = e.target.value; changed(); } }),
+    el("button", { class: "rm", onclick: () => { P.static.splice(i, 1); changed(); } }, "Remove")));
+  return el("div", { class: "mapblock" },
+    el("h4", {}, m.label, m.island ? el("span", { class: "isl" }, "Mystery Gift island: opens in-game under decision G3-b") : null),
+    tables,
+    missing.length ? el("div", { class: "addtbl" }, el("span", { class: "help" }, T === "morning" ? "Add a table: " : `Add a ${T} table: `),
+      missing.map(method => {
+        const morning = T !== "morning" && table(map, method, "morning");
+        return el("button", { title: morning ? `Starts as a copy of the morning ${D.methods[method].label} table; change the slots you want` : "Starts empty: every slot needs a Pokémon",
+                              onclick: () => {
+          const r = root(T);
+          r[map] = r[map] || {};
+          r[map][method] = morning ? { isNew: true, copyOf: "morning", encounter_rate: morning.rate, slots: {} }
+                                   : { isNew: true, encounter_rate: NEW_RATE[method], slots: {} };
+          changed(); } }, "+ " + D.methods[method].label + (morning ? " (copy of morning)" : ""));
+      })) : null,
+    el("div", { class: "k help", style: "margin-top:6px" }, "Static encounters and gifts",
+      existing.length ? el("span", { class: "existing" }, " · already here in the game: " + existing.join(", ")) : null),
+    box);
+}
+function tableView(map, method, t) {
+  const def = D.methods[method];
+  const pt = placedTable(map, method);
+  const follows = !!(pt && pt.copyOf === "morning" && t.time !== "morning");
+  const morningChanged = follows ? (table(map, method, "morning") || { changed: new Set() }).changed : new Set();
+  const slot = i => {
+    const mon = t.mons[i], ch = t.changed.has(i);
+    const was = ch && t.base ? t.base.mons[i] : null;
+    const inherited = !ch && morningChanged.has(i);  // one of your morning changes, carried into this time's table
+    const e = el("div", { class: `slot${ch ? " changed" : ""}${inherited ? " inherited" : ""}${mon.species ? "" : " empty"}`,
+                          title: "Click with a Pokémon picked up, or drop one here",
+                          onclick: ev => { if (held && ev.target.tagName !== "INPUT" && !ev.target.classList.contains("x")) assignSlot(map, method, i, held);
+                                           else if (!held && mon.species && ev.target.tagName !== "INPUT") select(mon.species); } },
+      el("span", { class: "rt" }, def.rates[i] + "%"),
+      ch ? el("span", { class: "x", title: "Undo this change", onclick: () => {
+        delete root(T)[map][method].slots[i]; cleanWild(map, method); changed(); } }, "×") : null,
+      icon(mon.species), el("span", { class: "nm" }, mon.species ? nameOf(mon.species) : "empty"),
+      ch ? el("span", { class: "lv" }, "Lv",
+             el("input", { type: "number", min: 1, max: 100, value: mon.min_level, onchange: e => setLv(map, method, i, "min_level", e.target.value) }), "–",
+             el("input", { type: "number", min: 1, max: 100, value: mon.max_level, onchange: e => setLv(map, method, i, "max_level", e.target.value) }))
+         : el("span", { class: "lv" }, `Lv${mon.min_level}${mon.max_level !== mon.min_level ? "-" + mon.max_level : ""}`),
+      was ? el("span", { class: "was" }, (t.time !== "morning" && follows ? "morning: " : "") + nameOf(was.species)) : null,
+      inherited ? el("span", { class: "from" }, "your morning change") : null);
+    dropTarget(e, c => assignSlot(map, method, i, c));
+    return e;
+  };
+  let body;
+  if (def.groups) body = el("div", { class: "slots" }, Object.entries(def.groups).map(([g, idx]) =>
+    el("div", { class: "rodgrp" }, el("span", {}, ROD[g] || g), idx.map(slot))));
+  else body = el("div", { class: "slots" }, t.mons.map((_, i) => slot(i)));
+  return el("div", { class: "tbl" },
+    el("div", { class: "th" }, el("b", {}, def.label),
+      t.isNew ? el("span", {}, (follows ? `${T} table: follows the morning table as it is now, your morning changes included; slots you change here are ${T}-only`
+                                        : (T === "morning" ? "new table" : `new ${T} table`)) + " · encounter rate ",
+        el("input", { type: "number", min: 1, max: 255, value: t.rate, style: "width:48px",
+                      onchange: e => { pt.encounter_rate = Math.max(1, Math.min(255, +e.target.value || 1)); changed(); } }),
+        el("button", { class: "rm", onclick: () => { delete root(T)[map][method]; cleanWild(map, method); changed(); } }, "Remove table"),
+        t.mons.some(m => !m.species) ? el("span", { style: "color:var(--miss)" }, " every slot needs a Pokémon") : null)
+        : el("span", {}, `encounter rate ${t.rate}`)),
+    body);
+}
+const clampLv = v => Math.max(1, Math.min(100, Math.round(+v) || 1));
+function setLv(map, method, i, key, v) {
+  const s = root(T)[map][method].slots[i];
+  s[key] = clampLv(v);
+  if (s.min_level > s.max_level) { if (key === "min_level") s.max_level = s.min_level; else s.min_level = s.max_level; }
+  changed();
+}
+function addStatic(map, c) {
+  const lv = guessLevels(map);
+  P.static.push({ map, species: c, level: Math.max(lv.max_level, 5), kind: "static", note: "" });
+  changed();
+}
+
+function renderAll() { renderHeader(); refreshFilters(); renderList(); renderLoc(); renderMapMarks(); if (held) renderDetail(held); }
+
+(async () => {
+  D = await (await fetch("/api/data")).json();
+  P = D.placements; P.wild = P.wild || {}; P.wild_times = P.wild_times || {}; P.static = P.static || []; cur = D.current;
+  for (const s of D.species) { s.types = [...new Set(s.types)]; SP[s.const] = s; }
+  for (const m of Object.values(D.maps)) m.timeTables = m.timeTables || {};  // a server started before G3-e
+  D.timeHours = D.timeHours || { morning: "4:00-11:00", day: "11:00-18:00", evening: "18:00-21:00", night: "21:00-4:00" };
+  $("#saved").textContent = "Loaded";
+  renderFilters(); buildMap(); renderAll();
+  const h = location.hash.slice(1);
+  if (D.sections[h]) openSec(h);
+})();
+</script>
+</body>
+</html>

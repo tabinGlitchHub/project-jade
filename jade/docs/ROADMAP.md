@@ -97,7 +97,7 @@ is unchanged and old saves load at x1.
   (Steven's Armaldo). Open: keep moves at 75–80% (Crobat Air Cutter, rival Grovyle Leaf Blade/Pursuit)
   and the rival's Lv15 Mudkip Mud-Slap? Re-run `pss_batch.py` before applying.
 
-### 3. More Pokémon available (todo)
+### 3. More Pokémon available (doing: placement tool built, the user places the missing ones)
 
 - Pool (D2): all 386 Gen 1–3 species plus the 44 later relatives. Goal: every one obtainable.
 - Encounter tables: `src/data/wild_encounters.json`, by hand or in Porymap's Wild Pokémon tab.
@@ -107,6 +107,36 @@ is unchanged and old saves load at x1.
   magnetic field, "knows Ancient Power", Black Augurite, Peat Block…). Each must be placed or remapped.
 - Tools: `jade.py where <species>` and `jade.py route <map>`.
 - Deliverable: an availability sheet, species → where/how, checked against the pool.
+- **Sheet done (2026-12-08):** `py jade/tools/jade.py avail` writes `jade/reports/availability.md`
+  (tool: `jade/tools/availability.py`; `jade.py dump` now also exports evolutions, egg groups, gender
+  ratios and wild held items). It counts Emerald maps only, follows evolutions (items, moves, maps,
+  regions, trades) and breeding (incense, Ditto), and lists the items no source gives.
+  Result: **236 of 430** obtainable; 194 missing in 97 families. Most are Kanto/Johto families Emerald
+  never had (Bulbasaur… Larvitar), the version exclusives Emerald lacks (Surskit, Meditite, Roselia,
+  Zangoose, Lunatone), the legendaries and mythicals outside Hoenn, the Gen 4+ relatives of missing
+  families, and evolutions blocked by items no Emerald source gives: Dawn Stone (Gallade, Froslass),
+  Linking Cord (Alakazam, Machamp, Golem), Protector, Reaper Cloth, Razor Fang, Peat Block, and the
+  Pure/Rock/Odd Incense. Farigiraf needs Twin Beam, which Girafarig can't learn. Obstagoon, Perrserker,
+  Cursola, Sirfetch'd, Mr. Rime and Clodsire need regional forms that nothing gives. One per game:
+  Hoenn starter, Johto starter, Root/Claw fossil, Latias/Latios.
+- **Placement decided (2026-12-08, G3-a to G3-d):** the user places each missing Pokémon and each
+  legendary personally, opens the Mystery Gift islands, and wants the evolution items both found and sold.
+- **Placement tool built (2026-12-08):** `py jade/tools/jade.py placer` serves a local page
+  (`jade/tools/placer.py`, `jade/tools/placer/index.html`, 127.0.0.1:8765). It shows the Hoenn region
+  map drawn from the game's own tiles, with a pin for each dungeon and buttons for the off-map islands.
+  On the left are the 430 Pokémon in the pool plus the regional forms, coloured by status: obtainable,
+  planned, not obtainable, or lost. The list filters by status, generation, type and forms (each chip shows
+  how many it holds) and groups by generation or by family, so a whole line is always seen together. Clicking one shows where it is found now and why it can't be had.
+  Drag it (or pick it up and click) onto a wild slot of any table, a new table, or a map's static/gift box.
+  Every change saves to `jade/input/placements.json` and reruns the availability check with the
+  placements on top. The check counts evolutions and breeding, so the whole family turns obtainable
+  at once, and the page warns when a replaced slot was the last source of something.
+  The islands count as reachable here (G3-b). Morning / Day / Evening / Night tabs edit the time-of-day
+  tables (G3-e); placements.json keeps them under `wild_times`. `--file <path>` serves another placements file.
+- Next: the user fills placements.json with the tool. Then an apply step (`jade.py placements apply`,
+  to write) turns it into `wild_encounters.json` edits and map scripts. After that: island tickets,
+  evolution items (world + shop), the regional forms, the post-game starters/fossil/Lati gifts, and
+  Twin Beam for Girafarig. `jade.py avail` should then reach 430.
 
 ### 4. TMs never run out (done, needs check)
 
@@ -275,6 +305,11 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | S-1 | Shiny odds | 1 in 2,048 for every new Pokémon of the player's (wild, gift, egg) instead of 1 in 8,192 (user, 2026-12-08). Claude's detail: done with extra rolls, so the shiny threshold itself and the shininess of existing and trainers' Pokémon don't change. |
 | S-2 | How long a shiny overworld Pokémon stays | Never despawns while the player is on its map, stays through a save, is gone after its battle (run or knocked out) and when the player leaves the map (user, 2026-12-08). Claude's details: an NPC walking into it is blocked; if every overworld Pokémon out is a shiny and an object slot or sprite palette must be freed, the oldest shiny still goes (a missing NPC could block the story); park shinies take turns like the other park entries. |
 | S-3 | Shiny spawn effect | A sparkle and the shiny sound when a shiny appears (user, 2026-12-08). |
+| G3-a | Where the ~97 missing families go | The user assigns each one personally with a local drag-and-drop page on a Hoenn map that also shows where each Pokémon can already be caught (user, 2026-12-08). Built as `jade.py placer`. |
+| G3-b | Legendaries and mythicals | Open the Mystery Gift islands (Faraway, Birth, Navel Rock, Southern Island) by making their tickets obtainable in-game. The user places static encounters one by one in the same tool (user, 2026-12-08). |
+| G3-c | Evolution items Emerald lacks | Both: found in the world (item balls, hidden items) and sold in a shop (proposed: Lilycove Department Store, after the Elite Four) (user, 2026-12-08). |
+| G3-d | Extras | All four: place the regional forms needed for Obstagoon, Perrserker, Cursola, Sirfetch'd, Mr. Rime and Clodsire; all starters in one save (the unpicked Hoenn and Johto ones later, e.g. post-game gifts); both fossils and both Latis; Girafarig learns Twin Beam for Farigiraf (user, 2026-12-08). |
+| G3-e | More room in encounter tables | Keep the slots and their rates as they are, and switch on time-of-day tables instead (user, 2026-12-08). `OW_TIME_OF_DAY_ENCOUNTERS` is TRUE. A map's plain table is the morning table, and the game also uses it for any time and method without a table of its own, so untouched maps play as before. The placement page has Morning / Day / Evening / Night tabs. A new day, evening or night table follows the morning table as it currently is, the user's morning changes included, and only the slots changed in that time's tab differ (user, 2026-12-08). Hours: Gen 6 (`OW_TIMES_OF_DAY` = GEN_6, user, 2026-12-08, for a longer evening): morning 4–11, day 11–18, evening 18–21, night 21–4. The day/night tint and time-based evolutions follow the same hours. |
 | N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |
 
 ## Open questions
