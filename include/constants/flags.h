@@ -52,7 +52,7 @@
 #else
 
 #define FLAG_JADE_NUZLOCKE   0x20 // Project Jade: Nuzlocke chosen on the new-game settings screen (goal 5b)
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
+#define FLAG_JADE_PARK_PICKED 0x21 // Project Jade: this run's one Littleroot park Pokémon was taken (goal 5b)
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag

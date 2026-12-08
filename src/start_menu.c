@@ -31,6 +31,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokenav.h"
+#include "pokemon.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -330,7 +331,8 @@ static void BuildNormalStartMenu(void)
     if (DN_FLAG_DEXNAV_GET != 0 && FlagGet(DN_FLAG_DEXNAV_GET))
         AddStartMenuAction(MENU_ACTION_DEXNAV);
 
-    if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+    // Project Jade, goal 5b: a Littleroot park Pokémon can join before the starter (FLAG_SYS_POKEMON_GET).
+    if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE || CalculatePlayerPartyCount() != 0)
         AddStartMenuAction(MENU_ACTION_POKEMON);
 
     AddStartMenuAction(MENU_ACTION_BAG);

@@ -7,6 +7,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
+#include "jade_park.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "follower_npc.h"
@@ -141,6 +142,18 @@ static inline bool32 IsObjectActiveOWE(struct ObjectEvent *owe)
     return (owe->active && owe->trainerType == TRAINER_TYPE_OW_WILD_ENCOUNTER);
 }
 
+// Project Jade, goal 5b: the Littleroot park's Pokémon are generated OWEs (src/jade_park.c). On its map the
+// oldest is always replaced after a while, so the whole park list cycles through while the player stays.
+static inline bool32 UseSpawnReplacementOWE(void)
+{
+    return WE_OWE_SPAWN_REPLACEMENT || JadePark_IsParkMap();
+}
+
+static inline const u8 *GetGeneratedOWEScript(void)
+{
+    return JadePark_IsParkMap() ? LittlerootPark_EventScript_ParkMon : InteractWithOverworldWildEncounter;
+}
+
 static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y);
 static bool32 OWE_DoesOWERoamerExist(void);
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category);
@@ -242,6 +255,7 @@ void UpdateOverworldWildEncounter(void)
      || FlagGet(WE_OWE_FLAG_DISABLED)
      || FlagGet(WE_FLAG_NO_ENCOUNTER)
      || FlagGet(DN_FLAG_SEARCHING)
+     || (JadePark_IsParkMap() && !JadePark_IsOpen())
      || (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && !WE_OWE_BATTLE_PIKE)
      || (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR && !WE_OWE_BATTLE_PYRAMID)
      || InTrainerHillChallenge())
@@ -291,8 +305,8 @@ void UpdateOverworldWildEncounter(void)
 
     if (infoOWE.speciesId == SPECIES_NONE
      || (WE_OWE_SPECIAL_ONLY && infoOWE.category >= OWE_CATEGORY_WILD)
-     || !IsWildLevelAllowedByRepel(infoOWE.level)
-     || !IsAbilityAllowingEncounter(infoOWE.level)
+     || (!JadePark_IsParkMap() && !IsWildLevelAllowedByRepel(infoOWE.level))
+     || (!JadePark_IsParkMap() && !IsAbilityAllowingEncounter(infoOWE.level))
      || !CheckCanLoadOWE(infoOWE.speciesId, infoOWE.isFemale, infoOWE.isShiny, x, y))
     {
         SetMinimumOWESpawnTimer();
@@ -307,7 +321,8 @@ void UpdateOverworldWildEncounter(void)
         .x = x - MAP_OFFSET,
         .y = y - MAP_OFFSET,
         .elevation = MapGridGetElevationAt(x, y),
-        .movementType = OWE_GetMovementTypeFromSpecies(infoOWE.speciesId),
+        // Project Jade: the park's Pokémon all wander and ignore the player, so none runs or hides from a pick.
+        .movementType = JadePark_IsParkMap() ? MOVEMENT_TYPE_WANDER_AROUND_OWE : OWE_GetMovementTypeFromSpecies(infoOWE.speciesId),
         .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
     };
     u32 objectEventId = GetObjectEventIdByLocalId(infoOWE.localId);
@@ -392,6 +407,13 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
         level = MIN_LEVEL;
     }
 
+    // Project Jade, goal 5b: the park's Pokémon come from its park entry (nature, IVs, shininess).
+    if (JadePark_IsParkMap())
+    {
+        JadePark_StartBattle(localId, speciesId, gender, shiny);
+        return;
+    }
+
     ZeroEnemyPartyMons();
     personality = GetMonPersonality(speciesId, gender, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], speciesId, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
@@ -434,6 +456,9 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
     enum TimeOfDay timeOfDay;
     u32 headerId = GetCurrentMapWildMonHeaderId();
     u32 metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (JadePark_IsParkMap())
+        return JadePark_CreateSpawnMon(info->localId);
 
     if (headerId == HEADER_NONE)
     {
@@ -664,7 +689,7 @@ void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct Objec
     if (wildMon->movementActionId >= MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN && wildMon->movementActionId <= MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_RIGHT)
         ClearObjectEventMovement(wildMon, &gSprites[wildMon->spriteId]);
 
-    ScriptContext_SetupScript(InteractWithOverworldWildEncounter);
+    ScriptContext_SetupScript(GetGeneratedOWEScript());
 }
 
 const u8 *GetOverworlWildEncounterScript(u32 objectEventId)
@@ -674,13 +699,17 @@ const u8 *GetOverworlWildEncounterScript(u32 objectEventId)
      && (script = GetObjectEventScriptPointerByObjectEventId(objectEventId)) != NULL)
         return script;
     
-    return InteractWithOverworldWildEncounter;
+    return GetGeneratedOWEScript();
 }
 
 static bool32 CheckCurrentWildMonHeaderForOWE(bool32 shouldSpawnWaterMons)
 {
     u32 headerId = GetCurrentMapWildMonHeaderId();
     enum TimeOfDay timeOfDay;
+
+    // The park has no encounter table: its land Pokémon come from the park list (CreateEnemyPartyOWE).
+    if (JadePark_IsParkMap())
+        return !shouldSpawnWaterMons;
 
     if (headerId == HEADER_NONE)
     {
@@ -747,7 +776,7 @@ static u32 GetNextOWESpawnSlot(void)
     // All mon slots are in use
     if (GetNumberOfActiveOWEs(OWE_GENERATED) >= OWE_SPAWNS_MAX)
     {
-        if (WE_OWE_SPAWN_REPLACEMENT)
+        if (UseSpawnReplacementOWE())
         {
             // Cycle through so we remove the oldest mon first
             return GetOldestActiveOWESlot(FALSE); 
@@ -857,7 +886,11 @@ static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y)
     if (info->speciesId == SPECIES_UNOWN)
         info->speciesId = GetUnownSpeciesId(personality);
 
-    info->isShiny = ComputePlayerShinyOdds(personality, READ_OTID_FROM_SAVE);
+    // Project Jade: a park Pokémon shows its park entry's shininess.
+    if (JadePark_IsParkMap())
+        info->isShiny = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY);
+    else
+        info->isShiny = ComputePlayerShinyOdds(personality, READ_OTID_FROM_SAVE);
     if (GetGenderFromSpeciesAndPersonality(info->speciesId, personality) == MON_FEMALE)
         info->isFemale = TRUE;
     else
@@ -1142,14 +1175,14 @@ static bool32 ShouldDespawnGeneratedForNewOWE(struct ObjectEvent *owe)
     if (!IsOverworldWildEncounter(owe, OWE_GENERATED))
         return FALSE;
 
-    return WE_OWE_SPAWN_REPLACEMENT && GetNumberOfActiveOWEs(OWE_GENERATED) >= OWE_SPAWNS_MAX;
+    return UseSpawnReplacementOWE() && GetNumberOfActiveOWEs(OWE_GENERATED) >= OWE_SPAWNS_MAX;
 }
 
 static void SetNewOWESpawnCountdown(void)
 {
     u32 numActive = GetNumberOfActiveOWEs(OWE_GENERATED);
 
-    if (WE_OWE_SPAWN_REPLACEMENT && numActive >= OWE_SPAWNS_MAX)
+    if (UseSpawnReplacementOWE() && numActive >= OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_REPLACEMENT;
     else if (LURE_STEP_COUNT && numActive < OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;

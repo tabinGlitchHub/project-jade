@@ -8,6 +8,7 @@
 #include "bg.h"
 #include "data.h"
 #include "item_menu.h"
+#include "jade_park.h"
 #include "link.h"
 #include "main.h"
 #include "m4a.h"
@@ -146,7 +147,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
             ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
         }
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (JOY_NEW(DPAD_UP) && !JadePark_IsParkBattle()) // the park's menu has one row
     {
         if (gActionSelectionCursor[battler] & 2)
         {
@@ -156,7 +157,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
             ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
         }
     }
-    else if (JOY_NEW(DPAD_DOWN))
+    else if (JOY_NEW(DPAD_DOWN) && !JadePark_IsParkBattle())
     {
         if (!(gActionSelectionCursor[battler] & 2))
         {
@@ -170,7 +171,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-        gActionSelectionCursor[battler] = 3;
+        gActionSelectionCursor[battler] = JadePark_IsParkBattle() ? 1 : 3;
         ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     }
 }
@@ -290,6 +291,8 @@ static void SafariHandleChooseAction(enum BattlerId battler)
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAt(i);
 
+    if (JadePark_IsParkBattle())
+        gActionSelectionCursor[battler] &= 1; // keep it on the park menu's one row
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo2);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);

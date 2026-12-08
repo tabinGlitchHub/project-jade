@@ -2425,6 +2425,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        case MON_DATA_JADE_CATCH_ID:
+            {
+                struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+                retVal = substruct0->jadeCatchIdLow | (substruct0->jadeCatchIdHigh << 6);
+            }
+            break;
         default:
             break;
         }
@@ -2855,6 +2861,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             SET32(evoTracker.combinedValue);
             substruct1->evolutionTracker1 = evoTracker.tracker1;
             substruct1->evolutionTracker2 = evoTracker.tracker2;
+            break;
+        }
+        case MON_DATA_JADE_CATCH_ID:
+        {
+            u32 catchId;
+            struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+            SET8(catchId);
+            substruct0->jadeCatchIdLow = catchId & 0x3F;
+            substruct0->jadeCatchIdHigh = (catchId >> 6) & 0x3;
             break;
         }
         default:

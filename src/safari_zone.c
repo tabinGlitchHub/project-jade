@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "jade_park.h"
 #include "field_player_avatar.h"
 #include "main.h"
 #include "malloc.h"
@@ -329,6 +330,8 @@ void DecrementSafariBalls(void)
 
 enum SafariActions GetSafariActions(void)
 {
+    if (JadePark_IsParkBattle())
+        return SAFARI_ACTIONS_JADE_PARK;
     return sSafariZones[sActiveSafari].actions;
 }
 

@@ -252,8 +252,13 @@ enum Gender
 #define OPTIONS_ANIM_SPEED_X8 3
 
 // Project Jade, goal 5b (Nuzlocke): sizes of the SaveBlock3 data (jade/docs/design/NUZLOCKE.md §7).
-#define JADE_CATCH_LOG_SIZE 120 // species caught in a run; a Nuzlocke run catches about 90
+// A Nuzlocke run catches one Pokémon per map section with wild Pokémon (about 65 in Hoenn), plus shinies
+// and the park pick.
+#define JADE_CATCH_LOG_SIZE 100 // Pokémon caught in a run
 #define JADE_AREA_BYTES     32  // one bit per map section (mapsec_u8_t), for the first-encounter rule
+// Marks the SaveBlock3 layout with catch records (2026-12-08). Saves without it hold the first layout (species
+// only, 120 each) and are converted when loaded (jade_nuzlocke.c: JadeNuzlocke_UpgradeSave).
+#define JADE_SAVE_MAGIC     0x4A44
 
 enum __attribute__((packed)) Direction
 {

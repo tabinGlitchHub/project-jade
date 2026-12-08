@@ -280,6 +280,23 @@ struct PokeblockFeeder
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+// Project Jade, goal 5b: one Pokémon in the Nuzlocke catch log or the park (jade/docs/design/NUZLOCKE.md §3).
+// The species as caught; nature (with mints), IVs (31 where hyper-trained) and shininess as they were when
+// the run was lost, or when it died. 6 bytes (packed: this ABI would round it up to 8).
+struct __attribute__((packed, aligned(2))) JadeParkMon
+{
+    u16 species:11;
+    u16 nature:5;
+    u16 hpIV:5;
+    u16 attackIV:5;
+    u16 defenseIV:5;
+    u16 isShiny:1;
+    u16 speedIV:5;
+    u16 spAttackIV:5;
+    u16 spDefenseIV:5;
+    u16 hasStats:1; // FALSE: converted from a save that kept only the species; the park gives it random ones
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -310,8 +327,9 @@ struct SaveBlock3
 #endif // OW_ALLOW_SAFARI_SAVING
     // Project Jade, goal 5b (Nuzlocke), jade/docs/design/NUZLOCKE.md §7. Kept last: saves from before it
     // load with all of it zero (empty), because the save code zero-fills unused sector space.
-    u16 jadeCatchLog[JADE_CATCH_LOG_SIZE];    // species caught this run (as caught), in order
-    u16 jadeParkSpecies[JADE_CATCH_LOG_SIZE]; // the park: the last lost run's catch log
+    u16 jadeSaveMagic;                             // JADE_SAVE_MAGIC: this layout (see JadeNuzlocke_UpgradeSave)
+    struct JadeParkMon jadeCatchLog[JADE_CATCH_LOG_SIZE]; // Pokémon caught this run, in order
+    struct JadeParkMon jadePark[JADE_CATCH_LOG_SIZE];     // the park: the last lost run's catch log
     u8 jadeCatchLogCount;
     u8 jadeParkCount;
     u8 jadeAreaUsed[JADE_AREA_BYTES];         // bit per map section: its first encounter is used up

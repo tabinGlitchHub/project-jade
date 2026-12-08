@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_scripts.h"
+#include "jade_park.h"
 #include "safari_zone.h"
 #include "sound.h"
 
@@ -9,6 +10,7 @@
 static const u8 *const sSafariControllerMenuString[] = {
     [SAFARI_ACTIONS_RSE] = gText_SafariZoneMenu,
     [SAFARI_ACTIONS_FRLG] = gText_SafariZoneMenuFrlg,
+    [SAFARI_ACTIONS_JADE_PARK] = gText_JadeParkMenu,
 };
 
 const u8 *GetSafariControllerMenu(void)
@@ -28,7 +30,14 @@ static const u8 sSafariControllerActions[][4] = {
         B_ACTION_SAFARI_BAIT,
         B_ACTION_SAFARI_ROCK,
         B_ACTION_SAFARI_RUN,
-    }
+    },
+    // Only the top row is shown and reachable (battle_controller_safari.c).
+    [SAFARI_ACTIONS_JADE_PARK] = {
+        B_ACTION_SAFARI_BALL,
+        B_ACTION_SAFARI_RUN,
+        B_ACTION_SAFARI_BALL,
+        B_ACTION_SAFARI_RUN,
+    },
 };
 
 const u8 *GetSafariControllerActions(void)
@@ -104,8 +113,15 @@ void HandleAction_SafariZoneBallThrow(void)
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    DecrementSafariBalls();
-    gLastUsedItem = ITEM_SAFARI_BALL;
+    if (JadePark_IsParkBattle())
+    {
+        gLastUsedItem = ITEM_PARK_BALL; // always catches, and there is no ball count
+    }
+    else
+    {
+        DecrementSafariBalls();
+        gLastUsedItem = ITEM_SAFARI_BALL;
+    }
     gBattlescriptCurrInstr = BattleScript_SafariBallThrow;
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }

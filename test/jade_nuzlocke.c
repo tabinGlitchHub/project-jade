@@ -86,6 +86,8 @@ TEST("Nuzlocke: a faint kills only in wild and trainer battles, never where losi
     EXPECT(!JadeNuzlocke_BattleCanKill());
     gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
     EXPECT(!JadeNuzlocke_BattleCanKill());
+    gBattleTypeFlags = BATTLE_TYPE_SAFARI; // the Safari Zone and the Littleroot park: no Pokémon of the player's fights
+    EXPECT(!JadeNuzlocke_BattleCanKill());
     gBattleTypeFlags = 0;
 }
 
@@ -274,25 +276,34 @@ TEST("Nuzlocke dupes clause: a caught family member blocks the catch and keeps t
     gMapHeader.regionMapSectionId = savedMapsec;
 }
 
-TEST("Nuzlocke: catches are logged as caught, gifts use up their area, every catch gets a nickname")
+TEST("Nuzlocke: catches are logged with their stats, gifts use up their area, every catch gets a nickname")
 {
     u32 savedMapsec = gMapHeader.regionMapSectionId;
+    struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
+    const struct JadeParkMon *record;
 
     ClearParty();
     GivePartyMon(0, SPECIES_WOBBUFFET, 1, ITEM_NONE);
-    gBattleTypeFlags = 0;
     EXPECT(!JadeNuzlocke_ForcesNickname());
-    gBattleOutcome = B_OUTCOME_CAUGHT;
-    gBattleResults.caughtMonSpecies = SPECIES_TREECKO;
-    JadeNuzlocke_OnBattleEnd(); // Nuzlocke off: nothing logged
+    SetWildMon(SPECIES_TREECKO, FALSE);
+    JadeNuzlocke_LogCatch(wildMon); // Nuzlocke off: nothing logged
     EXPECT_EQ(JadeNuzlocke_GetCatchLogCount(), 0);
+    EXPECT_EQ(GetMonData(wildMon, MON_DATA_JADE_CATCH_ID), 0);
 
     FlagSet(FLAG_JADE_NUZLOCKE);
     EXPECT(JadeNuzlocke_ForcesNickname());
-    JadeNuzlocke_OnBattleStart();
-    JadeNuzlocke_OnBattleEnd();
+    SetWildMon(SPECIES_TREECKO, TRUE);
+    JadeNuzlocke_LogCatch(wildMon); // as Cmd_givecaughtmon does
     EXPECT_EQ(JadeNuzlocke_GetCatchLogCount(), 1);
     EXPECT_EQ(JadeNuzlocke_GetCatchLogSpecies(0), SPECIES_TREECKO);
+    EXPECT_EQ(GetMonData(wildMon, MON_DATA_JADE_CATCH_ID), 1);
+    record = JadeNuzlocke_GetCatchLogMon(0);
+    EXPECT(record->hasStats);
+    EXPECT(record->isShiny);
+    EXPECT_EQ((u32)record->nature, GetMonData(wildMon, MON_DATA_HIDDEN_NATURE));
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+        EXPECT_EQ(JadeNuzlocke_GetRecordIV(record, stat), GetMonData(wildMon, MON_DATA_HP_IV + stat));
+    EXPECT(JadeNuzlocke_GetCatchLogMon(1) == NULL);
 
     gMapHeader.regionMapSectionId = MAPSEC_RUSTBORO_CITY;
     EXPECT(!JadeNuzlocke_IsAreaUsed(MAPSEC_RUSTBORO_CITY));
@@ -309,8 +320,29 @@ TEST("Nuzlocke: catches are logged as caught, gifts use up their area, every cat
 static void SetCatchLog(const u16 *species, u32 count)
 {
     for (u32 i = 0; i < count; i++)
-        gSaveBlock3Ptr->jadeCatchLog[i] = species[i];
+        gSaveBlock3Ptr->jadeCatchLog[i] = (struct JadeParkMon){.species = species[i]};
     gSaveBlock3Ptr->jadeCatchLogCount = count;
+}
+
+// A catch as Cmd_givecaughtmon logs it, with all IVs 0 and the nature Hardy, left in the enemy party's first slot.
+static struct Pokemon *CatchMon(u32 species)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 zero = 0;
+
+    CreateMon(mon, species, 5, 0, OTID_STRUCT_PLAYER_ID); // personality 0: Hardy, and not shiny with this OT
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+        SetMonData(mon, MON_DATA_HP_IV + stat, &zero);
+    SetMonData(mon, MON_DATA_IS_SHINY, &zero);
+    CalculateMonStats(mon);
+    JadeNuzlocke_LogCatch(mon);
+    return mon;
+}
+
+static void ExpectRecordIVs(const struct JadeParkMon *record, const u8 *ivs)
+{
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+        EXPECT_EQ(JadeNuzlocke_GetRecordIV(record, stat), ivs[stat]);
 }
 
 #define IS_MAP(warp, map) ((warp)->mapGroup == MAP_GROUP(map) && (warp)->mapNum == MAP_NUM(map))
@@ -345,9 +377,175 @@ TEST("Nuzlocke lost run: a whiteout makes the catch log the park, marks the run 
     EXPECT_EQ(JadeNuzlocke_GetParkCount(), 2); // only the run just lost (Q-d)
     EXPECT_EQ(JadeNuzlocke_GetParkSpecies(0), SPECIES_ZIGZAGOON);
     EXPECT_EQ(JadeNuzlocke_GetParkSpecies(1), SPECIES_WINGULL);
-    EXPECT_EQ(gSaveBlock3Ptr->jadeParkSpecies[2], SPECIES_NONE);
+    EXPECT_EQ((u32)gSaveBlock3Ptr->jadePark[2].species, SPECIES_NONE);
     EXPECT_EQ(JadeNuzlocke_GetCatchLogCount(), 0);
-    EXPECT_EQ(gSaveBlock3Ptr->jadeCatchLog[0], SPECIES_NONE);
+    EXPECT_EQ((u32)gSaveBlock3Ptr->jadeCatchLog[0].species, SPECIES_NONE);
+}
+
+TEST("Nuzlocke lost run: the park keeps what was put into each catch, in the party, the PC or the Day Care")
+{
+    static const u8 partyIVs[NUM_STATS] = {31, 0, 0, 20, 0, 0}; // HP hyper-trained, Speed raised
+    static const u8 boxIVs[NUM_STATS] = {0, 0, 0, 0, 0, 31};
+    static const u8 daycareIVs[NUM_STATS] = {0, 31, 0, 0, 0, 0};
+    static const u8 noIVs[NUM_STATS] = {0};
+    struct BoxPokemon *boxMon = &gPokemonStoragePtr->boxes[0][0];
+    struct BoxPokemon *tradedMon = &gPokemonStoragePtr->boxes[0][1];
+    struct BoxPokemon *daycareMon = &gSaveBlock1Ptr->daycare.mons[0].mon;
+    struct Pokemon *mon, traded;
+    u32 value;
+
+    ClearParty();
+    FlagSet(FLAG_JADE_NUZLOCKE);
+
+    // In the party: an IV raised, a stat hyper-trained, a mint, made shiny, evolved.
+    mon = CatchMon(SPECIES_TREECKO);
+    *PartyMon(0) = *mon;
+    CalculatePlayerPartyCount();
+    value = 3;
+    SetMonData(PartyMon(0), MON_DATA_HP_IV, &value);
+    value = TRUE;
+    SetMonData(PartyMon(0), MON_DATA_HYPER_TRAINED_HP, &value);
+    SetMonData(PartyMon(0), MON_DATA_IS_SHINY, &value);
+    value = 20;
+    SetMonData(PartyMon(0), MON_DATA_SPEED_IV, &value);
+    value = NATURE_ADAMANT;
+    SetMonData(PartyMon(0), MON_DATA_HIDDEN_NATURE, &value);
+    value = SPECIES_GROVYLE;
+    SetMonData(PartyMon(0), MON_DATA_SPECIES, &value);
+
+    // In the PC, and a copy traded in from another game, which doesn't count.
+    mon = CatchMon(SPECIES_WURMPLE);
+    *boxMon = mon->box;
+    value = 31;
+    SetBoxMonData(boxMon, MON_DATA_SPDEF_IV, &value);
+    CreateMon(&traded, SPECIES_TREECKO, 5, 0, OTID_STRUCT_PRESET(READ_OTID_FROM_SAVE ^ 0x10001));
+    value = 1; // the party Treecko's catch ID
+    SetMonData(&traded, MON_DATA_JADE_CATCH_ID, &value);
+    value = NATURE_TIMID;
+    SetMonData(&traded, MON_DATA_HIDDEN_NATURE, &value);
+    *tradedMon = traded.box;
+
+    // At the Day Care.
+    mon = CatchMon(SPECIES_ZIGZAGOON);
+    *daycareMon = mon->box;
+    value = 31;
+    SetBoxMonData(daycareMon, MON_DATA_ATK_IV, &value);
+
+    // Released: no update.
+    CatchMon(SPECIES_WINGULL);
+
+    JadeNuzlocke_EndRun();
+    ZeroBoxMonData(boxMon);
+    ZeroBoxMonData(tradedMon);
+    ZeroBoxMonData(daycareMon);
+
+    EXPECT_EQ(JadeNuzlocke_GetParkCount(), 4);
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(0), SPECIES_TREECKO); // as caught
+    ExpectRecordIVs(JadeNuzlocke_GetParkMon(0), partyIVs);
+    EXPECT_EQ((u32)JadeNuzlocke_GetParkMon(0)->nature, NATURE_ADAMANT);
+    EXPECT(JadeNuzlocke_GetParkMon(0)->isShiny);
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(1), SPECIES_WURMPLE);
+    ExpectRecordIVs(JadeNuzlocke_GetParkMon(1), boxIVs);
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(2), SPECIES_ZIGZAGOON);
+    ExpectRecordIVs(JadeNuzlocke_GetParkMon(2), daycareIVs);
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(3), SPECIES_WINGULL);
+    ExpectRecordIVs(JadeNuzlocke_GetParkMon(3), noIVs); // as it was caught
+    for (u32 i = 1; i < 4; i++)
+    {
+        EXPECT_EQ((u32)JadeNuzlocke_GetParkMon(i)->nature, NATURE_HARDY);
+        EXPECT(!JadeNuzlocke_GetParkMon(i)->isShiny);
+        EXPECT(JadeNuzlocke_GetParkMon(i)->hasStats);
+    }
+}
+
+TEST("Nuzlocke: a Pokémon that dies leaves its catch-log entry what it had when it died")
+{
+    static const u8 deadIVs[NUM_STATS] = {0, 31, 0, 0, 0, 0};
+    u32 value;
+
+    ClearParty();
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    GivePartyMon(0, SPECIES_WOBBUFFET, 1, ITEM_NONE);
+    *PartyMon(1) = *CatchMon(SPECIES_ZIGZAGOON);
+    CalculatePlayerPartyCount();
+    value = TRUE;
+    SetMonData(PartyMon(1), MON_DATA_HYPER_TRAINED_ATK, &value);
+    value = NATURE_JOLLY;
+    SetMonData(PartyMon(1), MON_DATA_HIDDEN_NATURE, &value);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+
+    JadeNuzlocke_OnBattleStart();
+    SetPartyHp(1, 0); // dies in this battle
+    gBattleOutcome = B_OUTCOME_WON;
+    JadeNuzlocke_OnBattleEnd();
+
+    EXPECT_EQ(GetMonData(PartyMon(1), MON_DATA_SPECIES), SPECIES_NONE); // released
+    EXPECT_EQ(JadeNuzlocke_GetCatchLogSpecies(0), SPECIES_ZIGZAGOON);
+    ExpectRecordIVs(JadeNuzlocke_GetCatchLogMon(0), deadIVs);
+    EXPECT_EQ((u32)JadeNuzlocke_GetCatchLogMon(0)->nature, NATURE_JOLLY);
+    gBattleTypeFlags = 0;
+}
+
+TEST("Nuzlocke: a Pokémon's catch ID uses only bits that were free")
+{
+    static const u32 ids[] = {0, 1, 63, 64, JADE_CATCH_LOG_SIZE, 255};
+    struct Pokemon mon;
+    u32 item = ITEM_LEFTOVERS, ball = BALL_GREAT, experience;
+
+    CreateMon(&mon, SPECIES_ZIGZAGOON, 20, 0x12345678, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    experience = GetMonData(&mon, MON_DATA_EXP);
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        SetMonData(&mon, MON_DATA_JADE_CATCH_ID, &ids[i]);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_JADE_CATCH_ID), ids[i]);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_ZIGZAGOON);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), ITEM_LEFTOVERS);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_POKEBALL), BALL_GREAT);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_EXP), experience);
+        EXPECT(!GetMonData(&mon, MON_DATA_SANITY_IS_BAD_EGG)); // the checksum still matches
+    }
+}
+
+TEST("Nuzlocke: a save from before the catch records keeps its catch log, park, areas and lost run")
+{
+    // The first SaveBlock3 layout, which started where jadeSaveMagic is now.
+    struct {
+        u16 catchLog[120];
+        u16 park[120];
+        u8 catchLogCount;
+        u8 parkCount;
+        u8 areaUsed[JADE_AREA_BYTES];
+        bool8 runLost;
+    } old = {0};
+
+    old.catchLog[0] = SPECIES_TREECKO;
+    old.catchLog[1] = SPECIES_WURMPLE;
+    old.catchLogCount = 2;
+    old.park[0] = SPECIES_ZIGZAGOON;
+    old.park[1] = NUM_SPECIES + 1; // never a real species: dropped
+    old.park[2] = SPECIES_WINGULL;
+    old.parkCount = 3;
+    old.areaUsed[0] = 0x05;
+    old.runLost = TRUE;
+    memcpy(&gSaveBlock3Ptr->jadeSaveMagic, &old, sizeof(old));
+
+    for (u32 load = 0; load < 2; load++) // a second load changes nothing
+    {
+        JadeNuzlocke_UpgradeSave();
+        EXPECT_EQ(gSaveBlock3Ptr->jadeSaveMagic, JADE_SAVE_MAGIC);
+        EXPECT_EQ(JadeNuzlocke_GetCatchLogCount(), 2);
+        EXPECT_EQ(JadeNuzlocke_GetCatchLogSpecies(0), SPECIES_TREECKO);
+        EXPECT_EQ(JadeNuzlocke_GetCatchLogSpecies(1), SPECIES_WURMPLE);
+        EXPECT_EQ(JadeNuzlocke_GetParkCount(), 2);
+        EXPECT_EQ(JadeNuzlocke_GetParkSpecies(0), SPECIES_ZIGZAGOON);
+        EXPECT_EQ(JadeNuzlocke_GetParkSpecies(1), SPECIES_WINGULL);
+        EXPECT(!JadeNuzlocke_GetParkMon(0)->hasStats); // the park gives it random ones
+        EXPECT(!JadeNuzlocke_GetCatchLogMon(0)->hasStats);
+        EXPECT_EQ(gSaveBlock3Ptr->jadeAreaUsed[0], 0x05);
+        EXPECT(JadeNuzlocke_IsRunLost());
+    }
 }
 
 TEST("Nuzlocke next run: name, gender, trainer ID, options and the park are kept; the rest is reset")
@@ -448,7 +646,9 @@ TEST("Nuzlocke: a New Game from the title screen keeps nothing from a lost run a
     JadeNuzlocke_EndRun();
 
     JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE);
+    gSaveBlock3Ptr->jadeSaveMagic = 0;
     NewGameInitData();
+    EXPECT_EQ(gSaveBlock3Ptr->jadeSaveMagic, JADE_SAVE_MAGIC); // its saves are never converted
     EXPECT_NE(memcmp(gSaveBlock2Ptr->playerTrainerId, trainerId, TRAINER_ID_LENGTH), 0);
     EXPECT_EQ(JadeNuzlocke_GetParkCount(), 0);
     EXPECT(!JadeNuzlocke_IsRunLost());
@@ -485,12 +685,17 @@ TEST("Nuzlocke: the starter doesn't use up ROUTE 101, so its first wild encounte
 TEST("Nuzlocke lost run: the journey-ends text fits its window, even with the widest name")
 {
     static const u8 wideName[] = _("WWWWWWW");
-    u8 text[200], line[64];
+    u8 text[400], line[64];
     const u8 *c;
-    u32 length = 0, linesOnPage = 1;
+    u32 length = 0, linesOnPage = 1, parkCount = 0;
 
+    PARAMETRIZE { parkCount = 0; } // the lost run caught nothing
+    PARAMETRIZE { parkCount = 1; } // with the park page
+    gSaveBlock3Ptr->jadeParkCount = parkCount;
+    gSaveBlock3Ptr->jadePark[0].species = SPECIES_ZIGZAGOON;
     StringCopy(gSaveBlock2Ptr->playerName, wideName);
     StringExpandPlaceholders(text, JadeRunSettings_GetLostRunText());
+    EXPECT_EQ(StringLength(text) > 150, parkCount != 0);
     for (c = text;; c++)
     {
         if (*c == CHAR_NEWLINE || *c == CHAR_PROMPT_CLEAR || *c == EOS)

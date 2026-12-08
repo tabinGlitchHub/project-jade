@@ -585,6 +585,8 @@ static void CreateShedinja(enum Species preEvoSpecies, enum Species postEvoSpeci
                 SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], j, &data);
 
             SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], MON_DATA_STATUS, &data);
+            // Project Jade, goal 5b: Shedinja isn't a catch; only Nincada keeps its catch-log entry.
+            SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], MON_DATA_JADE_CATCH_ID, &data);
             data = MAIL_NONE;
             SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], MON_DATA_MAIL, &data);
 

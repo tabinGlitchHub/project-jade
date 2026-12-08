@@ -636,3 +636,6 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	@ Project Jade, goal 5b: the Littleroot park (src/jade_park.c)
+	def_special JadePark_IsOpen
+	def_special JadePark_ClearSpawns

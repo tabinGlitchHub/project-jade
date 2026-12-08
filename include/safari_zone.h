@@ -13,6 +13,7 @@ enum SafariActions
 {
     SAFARI_ACTIONS_RSE,
     SAFARI_ACTIONS_FRLG,
+    SAFARI_ACTIONS_JADE_PARK, // Project Jade: the Littleroot park's battle (Ball / Run)
 };
 
 bool32 GetSafariZoneFlag(void);

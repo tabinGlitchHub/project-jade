@@ -2,7 +2,8 @@
 
 Applies only while the run's Nuzlocke flag is set. Run start/end: [20-run-lifecycle.md](20-run-lifecycle.md).
 Code: `src/jade_nuzlocke.c` (hooks in battle_main.c, battle_script_commands.c, battle_message.c, item_use.c,
-script_pokemon_util.c, load_save.c). Tests: `test/jade_nuzlocke.c`, `test/battle/jade_nuzlocke.c`.
+script_pokemon_util.c, load_save.c); the park's battle is `src/jade_park.c`. Tests: `test/jade_nuzlocke.c`,
+`test/jade_park.c`, `test/battle/jade_nuzlocke.c`, `test/battle/jade_park.c`.
 
 ## A. Can this wild Pokémon be caught?
 
@@ -14,8 +15,8 @@ flowchart TD
     NZ -->|"no"| NORMAL["Normal battle"]
     NZ -->|"yes"| DEX{"Has the Pokédex?<br/>FLAG_SYS_POKEDEX_GET (N-2)"}
     DEX -->|"no"| FREE["No area rule yet"]
-    DEX -->|"yes"| PARKB{"Park battle?"}
-    PARKB -->|"yes"| PARKRULE["Exempt from the area rule<br/>(see 20-C)"]
+    DEX -->|"yes"| PARKB{"Park battle?<br/>JadePark_IsParkBattle"}
+    PARKB -->|"yes"| PARKRULE["Exempt from the area rule<br/>and the dupes clause (see 20-C)<br/>The Safari Zone keeps both"]
     PARKB -->|"no"| SH{"Shiny?"}
     SH -->|"yes"| OK1["Catchable<br/>doesn't use the area"]
     SH -->|"no"| AREA{"Area bit for this<br/>map section set?<br/>SaveBlock3 jadeAreaUsed"}
@@ -26,23 +27,22 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class NORMAL,W,NZ,DEX,FREE,SH,OK1,AREA,NOCATCH,DUPE,NOCATCH2,OK2 done
-    class PARKB,PARKRULE todo
+    class NORMAL,W,NZ,DEX,FREE,SH,OK1,AREA,NOCATCH,DUPE,NOCATCH2,OK2,PARKB,PARKRULE done
 ```
 
 ## B. Catch, faint, whiteout
 
 ```mermaid
 flowchart TD
-    CATCH["Ball succeeds<br/>battle ends with B_OUTCOME_CAUGHT"] --> LOG["Append species (as caught)<br/>to the run catch log, SaveBlock3"]
+    CATCH["Ball succeeds<br/>Cmd_givecaughtmon"] --> LOG["JadeNuzlocke_LogCatch: append a record<br/>species as caught, nature, IVs, shiny<br/>to the run catch log, SaveBlock3;<br/>the Pokémon keeps its catch ID (N-10)"]
     CATCH --> NICK["Forced naming screen<br/>Cmd_trygivecaughtmonnick:<br/>skip the yes/no"]
     GIFT["Gifts, eggs<br/>script_pokemon_util.c:<br/>ScriptGiveMonParameterized, ScriptGiveEgg"] --> NOLOG["Not logged, never goes to the park<br/>uses up the area if still open (P-2)"]
     STARTER["Starter<br/>CB2_GiveStarter → ScriptGiveMon"] --> NOAREA["Not logged, uses no area (N-5)<br/>Route 101's catch stays open"]
 
-    FAINT["A player Pokémon faints"] --> KILL{"Battle where losing<br/>whites out? (N-1)<br/>not link, Frontier, Hill,<br/>secret base, tutorial…"}
+    FAINT["A player Pokémon faints"] --> KILL{"Battle where losing<br/>whites out? (N-1)<br/>not link, Frontier, Hill,<br/>secret base, tutorial,<br/>Safari (Zone, park)…"}
     KILL -->|"no"| JUSTFAINT["Just a faint"]
     KILL -->|"yes"| DEAD["'X is dead' message<br/>says where its item goes (N-3)<br/>Revives refused"]
-    DEAD --> AFTER["Battle ends: released<br/>item to the BAG, lost on Radical"]
+    DEAD --> AFTER["Battle ends: its catch record is<br/>brought up to date (N-10), then released<br/>item to the BAG, lost on Radical"]
     AFTER --> PARTNER["Also after a partner battle<br/>restores the party (LoadPlayerParty)"]
     ALL{"Nobody left alive?"}
     AFTER --> ALL
@@ -62,7 +62,8 @@ Notes:
   battles and follow chart A. A gift uses up its area if the area is still open, and is still given if
   not (P-2).
 - Dead Pokémon are released after the battle (P-1). The park comes from the catch log, so they don't
-  need storing, and players keep all 14 PC boxes.
+  need storing, and players keep all 14 PC boxes. Just before the release the log entry takes the nature
+  (with mints), IVs (31 where hyper-trained) and shininess the Pokémon died with (N-10).
 - A Pokémon already fainted when a battle starts (from a battle where faints don't kill) isn't killed
   by it later.
 - Test battles always run as recorded playbacks, so the "recorded" flag is ignored only in test builds.

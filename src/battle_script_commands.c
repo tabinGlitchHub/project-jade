@@ -16,6 +16,7 @@
 #include "item.h"
 #include "item_menu.h"
 #include "jade_nuzlocke.h"
+#include "jade_park.h"
 #include "util.h"
 #include "pokemon.h"
 #include "random.h"
@@ -5524,7 +5525,8 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     ball->flatBonus = 0;
     ball->guaranteedCapture = FALSE;
 
-    if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER)
+    // Project Jade, goal 5b: the Park Ball always catches (as in Gen 4). Only the Littleroot park throws it.
+    if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER && ballId != BALL_PARK)
     {
         if (ballId == BALL_BEAST)
             ball->multiplier = 500;
@@ -5545,6 +5547,7 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         ball->multiplier = 200;
         break;
     case BALL_MASTER:
+    case BALL_PARK:
         ball->guaranteedCapture = TRUE;
         break;
     case BALL_NET:
@@ -6026,6 +6029,7 @@ static void Cmd_givecaughtmon(void)
                 break;
         }
 
+        JadeNuzlocke_LogCatch(caughtMon); // Project Jade, goal 5b: before it is copied to the party or PC
         if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
          && gBattleCommunication[MULTISTRING_CHOOSER] != B_MSG_SWAPPED_INTO_PARTY)
         {
@@ -6085,7 +6089,12 @@ static void Cmd_trysetcaughtmondexflags(void)
     else
     {
         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT, personality);
-        gBattlescriptCurrInstr = cmd->nextInstr;
+        // Project Jade, goal 5b: a park pick can come before Birch's Pokédex. It is still marked caught
+        // (the dupes clause counts it), but there is no Pokédex page to show yet.
+        if (JadePark_IsParkBattle() && !FlagGet(FLAG_SYS_POKEDEX_GET))
+            gBattlescriptCurrInstr = cmd->failInstr;
+        else
+            gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }
 

@@ -1,0 +1,307 @@
+#include "global.h"
+#include "test/test.h"
+#include "battle.h"
+#include "event_data.h"
+#include "jade_nuzlocke.h"
+#include "jade_park.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "safari_zone.h"
+#include "script_pokemon_util.h"
+#include "wild_encounter_ow.h"
+#include "constants/event_objects.h"
+#include "constants/maps.h"
+#include "constants/region_map_sections.h"
+
+// Project Jade, goal 5b: the Littleroot park (jade/docs/design/NUZLOCKE.md §5) and the starter's slot (build
+// step 5). The battle hooks are called directly, the way the Safari battle code calls them. The Park Ball's
+// catch is tested in test/battle/jade_park.c.
+
+#define SLOT_LOCALID(slot) (LOCALID_OW_ENCOUNTER_END - (slot)) // the local ID of a generated OWE spawn slot
+
+// A park list from an old save: species only (hasStats FALSE).
+static void SetPark(const u16 *species, u32 count)
+{
+    memset(gSaveBlock3Ptr->jadePark, 0, sizeof(gSaveBlock3Ptr->jadePark));
+    for (u32 i = 0; i < count; i++)
+        gSaveBlock3Ptr->jadePark[i].species = species[i];
+    gSaveBlock3Ptr->jadeParkCount = count;
+}
+
+// A park entry with stats: every IV the same.
+static void SetParkEntry(u32 index, u32 species, u32 nature, u32 iv, bool32 isShiny)
+{
+    gSaveBlock3Ptr->jadePark[index] = (struct JadeParkMon) {
+        .species = species,
+        .nature = nature,
+        .hpIV = iv, .attackIV = iv, .defenseIV = iv, .speedIV = iv, .spAttackIV = iv, .spDefenseIV = iv,
+        .isShiny = isShiny,
+        .hasStats = TRUE,
+    };
+    if (gSaveBlock3Ptr->jadeParkCount <= index)
+        gSaveBlock3Ptr->jadeParkCount = index + 1;
+}
+
+static void ClearParty(void)
+{
+    ZeroPlayerPartyMons();
+    CalculatePlayerPartyCount();
+}
+
+static bool32 IsInList(const u16 *list, u32 count, u32 species)
+{
+    for (u32 i = 0; i < count; i++)
+    {
+        if (list[i] == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("Park: Pokémon appear only in a Nuzlocke run whose park list isn't empty and that hasn't taken one")
+{
+    static const u16 park[] = {SPECIES_ZIGZAGOON, SPECIES_WURMPLE};
+
+    SetPark(park, ARRAY_COUNT(park));
+    EXPECT(!JadePark_CreateSpawnMon(SLOT_LOCALID(0))); // not a Nuzlocke run (Q-c)
+    EXPECT(!JadePark_IsOpen());
+
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    EXPECT(JadePark_CreateSpawnMon(SLOT_LOCALID(0)));
+    EXPECT(JadePark_IsOpen());
+
+    FlagSet(FLAG_JADE_PARK_PICKED);
+    EXPECT(!JadePark_CreateSpawnMon(SLOT_LOCALID(0)));
+    EXPECT(!JadePark_IsOpen());
+
+    FlagClear(FLAG_JADE_PARK_PICKED);
+    SetPark(park, 0); // a Nuzlocke run from a fresh New Game
+    EXPECT(!JadePark_CreateSpawnMon(SLOT_LOCALID(0)));
+}
+
+TEST("Park: only the park map spawns park Pokémon")
+{
+    struct WarpData saved = gSaveBlock1Ptr->location;
+
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_LITTLEROOT_PARK);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_LITTLEROOT_PARK);
+    EXPECT(JadePark_IsParkMap());
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN);
+    EXPECT(!JadePark_IsParkMap());
+    gSaveBlock1Ptr->location = saved;
+}
+
+TEST("Park: a spawn is a fresh Lv5 of a listed species with the player's OT and its natural moves")
+{
+    static const u16 park[] = {SPECIES_ZIGZAGOON, SPECIES_WURMPLE, SPECIES_POOCHYENA};
+    struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    SetPark(park, ARRAY_COUNT(park));
+    gSaveBlock2Ptr->playerTrainerId[0] = 0x12;
+    gSaveBlock2Ptr->playerTrainerId[3] = 0x34;
+    for (u32 i = 0; i < 20; i++)
+    {
+        EXPECT(JadePark_CreateSpawnMon(SLOT_LOCALID(i % OWE_SPAWNS_MAX)));
+        EXPECT(IsInList(park, ARRAY_COUNT(park), GetMonData(wildMon, MON_DATA_SPECIES)));
+        EXPECT_EQ(GetMonData(wildMon, MON_DATA_LEVEL), JADE_PARK_MON_LEVEL);
+        EXPECT_EQ(GetMonData(wildMon, MON_DATA_OT_ID), READ_OTID_FROM_SAVE); // obeys, like a catch of its own
+        EXPECT_NE(GetMonData(wildMon, MON_DATA_MOVE1), MOVE_NONE); // its natural Lv5 moveset
+    }
+}
+
+TEST("Park: every species of a long park list gets its turn, more than fit on the map at once")
+{
+    u16 park[30];
+    bool8 seen[ARRAY_COUNT(park)] = {0};
+    u32 seenCount = 0;
+
+    for (u32 i = 0; i < ARRAY_COUNT(park); i++)
+        park[i] = SPECIES_BULBASAUR + i;
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    SetPark(park, ARRAY_COUNT(park));
+    for (u32 spawn = 0; spawn < 400 && seenCount < ARRAY_COUNT(park); spawn++)
+    {
+        u32 index;
+
+        EXPECT(JadePark_CreateSpawnMon(SLOT_LOCALID(spawn % OWE_SPAWNS_MAX)));
+        index = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) - SPECIES_BULBASAUR;
+        EXPECT_LT(index, ARRAY_COUNT(park));
+        if (!seen[index])
+            seenCount++;
+        seen[index] = TRUE;
+    }
+    EXPECT_EQ(seenCount, ARRAY_COUNT(park));
+}
+
+TEST("Park: entries that aren't real species never spawn")
+{
+    static const u16 park[] = {SPECIES_NONE, NUM_SPECIES + 3};
+
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    SetPark(park, ARRAY_COUNT(park));
+    EXPECT(!JadePark_CreateSpawnMon(SLOT_LOCALID(0)));
+}
+
+TEST("Park: a park Pokémon has the nature, IVs and shininess its entry kept from the lost run (N-10)")
+{
+    struct Pokemon mon;
+    struct JadeParkMon record = {
+        .species = SPECIES_RALTS, .nature = NATURE_MODEST,
+        .hpIV = 31, .attackIV = 0, .defenseIV = 12, .speedIV = 30, .spAttackIV = 31, .spDefenseIV = 7,
+        .isShiny = TRUE, .hasStats = TRUE,
+    };
+    static const u8 ivs[NUM_STATS] = {31, 0, 12, 30, 31, 7};
+    u32 gender = MON_MALE;
+
+    PARAMETRIZE { gender = MON_MALE; }
+    PARAMETRIZE { gender = MON_FEMALE; }
+
+    JadePark_CreateMon(&mon, &record, gender);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_RALTS);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_LEVEL), JADE_PARK_MON_LEVEL);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_HIDDEN_NATURE), NATURE_MODEST);
+    EXPECT_EQ(GetNatureFromPersonality(GetMonData(&mon, MON_DATA_PERSONALITY)), NATURE_MODEST); // not a mint
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HP_IV + stat), ivs[stat]);
+    EXPECT(GetMonData(&mon, MON_DATA_IS_SHINY));
+    EXPECT_EQ(GetMonGender(&mon), gender == MON_MALE ? MON_MALE : MON_FEMALE); // the gender the map showed
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_HP), GetMonData(&mon, MON_DATA_MAX_HP)); // stats from those IVs
+}
+
+TEST("Park: a Pokémon on the map is the entry it was made from, even with the same species listed twice")
+{
+    struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 shown[OWE_SPAWNS_MAX];
+
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    gSaveBlock3Ptr->jadeParkCount = 0;
+    SetParkEntry(0, SPECIES_ZIGZAGOON, NATURE_HARDY, 1, FALSE);
+    SetParkEntry(1, SPECIES_ZIGZAGOON, NATURE_BOLD, 2, FALSE);
+    SetParkEntry(2, SPECIES_ZIGZAGOON, NATURE_CALM, 3, TRUE);
+
+    for (u32 slot = 0; slot < OWE_SPAWNS_MAX; slot++)
+    {
+        EXPECT(JadePark_CreateSpawnMon(SLOT_LOCALID(slot)));
+        shown[slot] = GetMonData(wildMon, MON_DATA_HP_IV) - 1; // the entry index, from its IVs
+        EXPECT_LT(shown[slot], 3);
+        EXPECT_EQ(GetMonData(wildMon, MON_DATA_IS_SHINY), (u32)(shown[slot] == 2));
+    }
+    for (u32 slot = 0; slot < OWE_SPAWNS_MAX; slot++)
+        EXPECT_EQ(JadePark_GetEntryForOWE(SLOT_LOCALID(slot), SPECIES_ZIGZAGOON, shown[slot] == 2), shown[slot]);
+
+    // Without a spawn behind it (a save made in the park): the first entry of the species that looks the same.
+    EXPECT_EQ(JadePark_GetEntryForOWE(LOCALID_NONE, SPECIES_ZIGZAGOON, FALSE), 0);
+    EXPECT_EQ(JadePark_GetEntryForOWE(LOCALID_NONE, SPECIES_ZIGZAGOON, TRUE), 2);
+    EXPECT_EQ(JadePark_GetEntryForOWE(LOCALID_NONE, SPECIES_WURMPLE, FALSE), JADE_PARK_NO_ENTRY);
+}
+
+TEST("Park battle: outside the area rule and the dupes clause; nobody dies")
+{
+    static const u16 park[] = {SPECIES_ZIGZAGOON, SPECIES_WURMPLE};
+    struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 savedMapsec = gMapHeader.regionMapSectionId;
+
+    gBattleOutcome = 0;
+    JadePark_EndBattle(); // RAM outside the save blocks isn't reset between tests
+    ClearParty(); // the park can come before the starter
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    SetPark(park, ARRAY_COUNT(park));
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_LINOONE), FLAG_SET_CAUGHT); // Zigzagoon's family
+    gMapHeader.regionMapSectionId = MAPSEC_LITTLEROOT_TOWN;
+    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
+
+    // A Safari Zone battle keeps both rules: its Zigzagoon is blocked by the dupes clause.
+    CreateMon(wildMon, SPECIES_ZIGZAGOON, 5, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    JadeNuzlocke_OnBattleStart();
+    EXPECT_EQ(JadeNuzlocke_GetCatchRule(), JADE_CATCH_BLOCKED_DUPE);
+    EXPECT(!JadePark_IsParkBattle());
+
+    // The park battle (JadePark_StartBattle made the Lv5 before starting it).
+    ZeroEnemyPartyMons();
+    JadePark_CreateMon(wildMon, JadeNuzlocke_GetParkMon(0), MON_GENDER_RANDOM);
+    JadePark_SetBattleEntry(0);
+    EXPECT(JadePark_IsParkBattle());
+    EXPECT_EQ(GetSafariActions(), SAFARI_ACTIONS_JADE_PARK);
+
+    JadeNuzlocke_OnBattleStart();
+    EXPECT_EQ(JadeNuzlocke_GetCatchRule(), JADE_CATCH_ALLOWED);
+    EXPECT(!JadeNuzlocke_IsAreaUsed(MAPSEC_LITTLEROOT_TOWN));
+    EXPECT(!JadeNuzlocke_BattleCanKill());
+
+    // Run: nothing is used up, and an empty party isn't a loss.
+    gBattleOutcome = B_OUTCOME_RAN;
+    JadeNuzlocke_OnBattleEnd();
+    EXPECT_EQ(gBattleOutcome, B_OUTCOME_RAN);
+    JadePark_EndBattle();
+    EXPECT(!JadePark_IsParkBattle());
+    EXPECT(!FlagGet(FLAG_JADE_PARK_PICKED));
+    EXPECT_EQ(JadeNuzlocke_GetParkCount(), 2);
+    EXPECT_EQ(GetSafariActions(), SAFARI_ACTIONS_RSE);
+
+    gMapHeader.regionMapSectionId = savedMapsec;
+    gBattleTypeFlags = 0;
+}
+
+TEST("Park battle: a catch is logged with its stats, leaves the park list and uses up the run's one pick")
+{
+    struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    ClearParty();
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    gSaveBlock3Ptr->jadeParkCount = 0;
+    SetParkEntry(0, SPECIES_ZIGZAGOON, NATURE_HARDY, 1, FALSE);
+    SetParkEntry(1, SPECIES_WURMPLE, NATURE_HARDY, 2, FALSE);
+    SetParkEntry(2, SPECIES_ZIGZAGOON, NATURE_BOLD, 3, FALSE);
+    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
+    JadePark_CreateMon(wildMon, JadeNuzlocke_GetParkMon(2), MON_GENDER_RANDOM);
+    JadePark_SetBattleEntry(2);
+    JadeNuzlocke_OnBattleStart();
+    gBattleOutcome = B_OUTCOME_CAUGHT;
+    JadeNuzlocke_LogCatch(wildMon); // Cmd_givecaughtmon
+    JadeNuzlocke_OnBattleEnd();
+    JadePark_EndBattle();
+
+    EXPECT_EQ(JadeNuzlocke_GetCatchLogCount(), 1); // goes back to the park if this run is lost
+    EXPECT_EQ(JadeNuzlocke_GetCatchLogSpecies(0), SPECIES_ZIGZAGOON);
+    EXPECT_EQ((u32)JadeNuzlocke_GetCatchLogMon(0)->nature, NATURE_BOLD); // with what it had in the park
+    EXPECT_EQ(JadeNuzlocke_GetRecordIV(JadeNuzlocke_GetCatchLogMon(0), STAT_SPEED), 3);
+    EXPECT(FlagGet(FLAG_JADE_PARK_PICKED));
+    EXPECT_EQ(JadeNuzlocke_GetParkCount(), 2); // that entry leaves, not the other Zigzagoon
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(0), SPECIES_ZIGZAGOON);
+    EXPECT_EQ((u32)JadeNuzlocke_GetParkMon(0)->hpIV, 1);
+    EXPECT_EQ(JadeNuzlocke_GetParkSpecies(1), SPECIES_WURMPLE);
+    EXPECT(!JadePark_IsOpen());
+    EXPECT(!JadePark_CreateSpawnMon(SLOT_LOCALID(0))); // no more park Pokémon appear this run
+    gBattleTypeFlags = 0;
+}
+
+TEST("Starter: a park Pokémon taken before it moves behind it, so the starter fights Birch's battle")
+{
+    bool32 parkFirst = FALSE;
+
+    PARAMETRIZE { parkFirst = FALSE; }
+    PARAMETRIZE { parkFirst = TRUE; }
+
+    ClearParty();
+    if (parkFirst)
+    {
+        CreateRandomMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WURMPLE, JADE_PARK_MON_LEVEL);
+        CalculatePlayerPartyCount();
+    }
+    EXPECT_EQ(ScriptGiveMon(SPECIES_TREECKO, 5, ITEM_NONE), MON_GIVEN_TO_PARTY); // as CB2_GiveStarter does
+    JadePark_PutStarterFirst();
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_TREECKO);
+    if (parkFirst)
+    {
+        EXPECT_EQ(CalculatePlayerPartyCount(), 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_WURMPLE);
+    }
+    else
+    {
+        EXPECT_EQ(CalculatePlayerPartyCount(), 1);
+    }
+}

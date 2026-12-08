@@ -7,6 +7,7 @@
 #include "event_data.h"
 #include "item.h"
 #include "jade_nuzlocke.h"
+#include "jade_park.h"
 #include "jade_run_settings.h"
 #include "load_save.h"
 #include "mail.h"
@@ -48,9 +49,10 @@ EWRAM_DATA static u8 sCatchRule = JADE_CATCH_ALLOWED;
 
 static bool32 IsBattleWithoutWhiteout(void)
 {
+    // In a Safari battle (the Safari Zone, the Littleroot park) the player's Pokémon stay out of it.
     if (HasAnyBattleFlags(BATTLE_TYPE_LINK | RECORDED_PLAYBACK_FLAG | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER
                         | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_EREADER_TRAINER
-                        | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL))
+                        | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_SAFARI))
         return TRUE;
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InBattlePike() || InTrainerHillChallenge())
         return TRUE;
@@ -102,9 +104,13 @@ bool32 JadeNuzlocke_IsDeadInBattle(struct Pokemon *mon)
     return WasAliveAtStart(GetMonData(mon, MON_DATA_PERSONALITY));
 }
 
+static void UpdateCatchRecord(struct BoxPokemon *boxMon);
+
 static void ReleaseMon(struct Pokemon *mon, bool32 handleItem)
 {
     enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
+
+    UpdateCatchRecord(&mon->box); // the park keeps what it had when it died
 
     if (handleItem && item != ITEM_NONE)
     {
@@ -187,10 +193,11 @@ bool32 JadeNuzlocke_IsFamilyCaught(u32 species)
     return IsSpeciesOrEvolutionCaught(base, 0);
 }
 
-// The first-encounter rule applies: a wild battle the player can catch in, from the Pokédex on (N-2).
+// The first-encounter rule applies: a wild battle the player can catch in, from the Pokédex on (N-2). The
+// park's pick is outside it and the dupes clause (NUZLOCKE.md §5).
 static bool32 IsAreaRuleBattle(void)
 {
-    if (!JadeRun_IsNuzlocke() || !FlagGet(FLAG_SYS_POKEDEX_GET))
+    if (!JadeRun_IsNuzlocke() || !FlagGet(FLAG_SYS_POKEDEX_GET) || JadePark_IsParkBattle())
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | RECORDED_PLAYBACK_FLAG | BATTLE_TYPE_RECORDED_LINK
                         | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL))
@@ -243,10 +250,82 @@ bool32 JadeNuzlocke_ForcesNickname(void)
     return JadeRun_IsNuzlocke();
 }
 
-static void LogCatch(u32 species)
+#define NUM_IV_STATS 6 // MON_DATA_HP_IV to MON_DATA_SPDEF_IV, and MON_DATA_HYPER_TRAINED_HP to _SPDEF, in one order
+
+STATIC_ASSERT(sizeof(struct JadeParkMon) == 6, JadeParkMonSize);
+
+static void SetRecordIV(struct JadeParkMon *record, u32 stat, u32 iv)
 {
-    if (species != SPECIES_NONE && gSaveBlock3Ptr->jadeCatchLogCount < JADE_CATCH_LOG_SIZE)
-        gSaveBlock3Ptr->jadeCatchLog[gSaveBlock3Ptr->jadeCatchLogCount++] = species;
+    switch (stat)
+    {
+    case 0: record->hpIV = iv; break;
+    case 1: record->attackIV = iv; break;
+    case 2: record->defenseIV = iv; break;
+    case 3: record->speedIV = iv; break;
+    case 4: record->spAttackIV = iv; break;
+    default: record->spDefenseIV = iv; break;
+    }
+}
+
+// stat: 0-5 in MON_DATA_HP_IV order (HP, Attack, Defense, Speed, Sp. Atk, Sp. Def).
+u32 JadeNuzlocke_GetRecordIV(const struct JadeParkMon *record, u32 stat)
+{
+    switch (stat)
+    {
+    case 0: return record->hpIV;
+    case 1: return record->attackIV;
+    case 2: return record->defenseIV;
+    case 3: return record->speedIV;
+    case 4: return record->spAttackIV;
+    default: return record->spDefenseIV;
+    }
+}
+
+// What the park keeps of a Pokémon: nature with any mint, IVs with hyper training (a trained stat counts as 31),
+// shininess. The species stays as it was caught.
+static void ReadStatsIntoRecord(struct JadeParkMon *record, struct BoxPokemon *boxMon)
+{
+    for (u32 stat = 0; stat < NUM_IV_STATS; stat++)
+    {
+        u32 iv = GetBoxMonData(boxMon, MON_DATA_HYPER_TRAINED_HP + stat)
+               ? MAX_PER_STAT_IVS : GetBoxMonData(boxMon, MON_DATA_HP_IV + stat);
+        SetRecordIV(record, stat, iv);
+    }
+    record->nature = GetBoxMonData(boxMon, MON_DATA_HIDDEN_NATURE);
+    record->isShiny = GetBoxMonData(boxMon, MON_DATA_IS_SHINY);
+    record->hasStats = TRUE;
+}
+
+// A Pokémon of this run's catch log (its MON_DATA_JADE_CATCH_ID) updates its entry. Not one traded in.
+static void UpdateCatchRecord(struct BoxPokemon *boxMon)
+{
+    u32 catchId;
+
+    if (!GetBoxMonData(boxMon, MON_DATA_SANITY_HAS_SPECIES) || GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+        return;
+    catchId = GetBoxMonData(boxMon, MON_DATA_JADE_CATCH_ID);
+    if (catchId == 0 || catchId > gSaveBlock3Ptr->jadeCatchLogCount
+     || GetBoxMonData(boxMon, MON_DATA_OT_ID) != READ_OTID_FROM_SAVE)
+        return;
+    ReadStatsIntoRecord(&gSaveBlock3Ptr->jadeCatchLog[catchId - 1], boxMon);
+}
+
+// Cmd_givecaughtmon, before the caught Pokémon goes to the party or PC.
+void JadeNuzlocke_LogCatch(struct Pokemon *mon)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 catchId = 0;
+
+    if (JadeRun_IsNuzlocke() && species != SPECIES_NONE && gSaveBlock3Ptr->jadeCatchLogCount < JADE_CATCH_LOG_SIZE)
+    {
+        struct JadeParkMon *record = &gSaveBlock3Ptr->jadeCatchLog[gSaveBlock3Ptr->jadeCatchLogCount++];
+
+        memset(record, 0, sizeof(*record));
+        record->species = species;
+        ReadStatsIntoRecord(record, &mon->box);
+        catchId = gSaveBlock3Ptr->jadeCatchLogCount;
+    }
+    SetMonData(mon, MON_DATA_JADE_CATCH_ID, &catchId); // 0 outside Nuzlocke, or with the log full
 }
 
 // After the evolutions, before the end-of-battle callbacks decide on a whiteout.
@@ -256,8 +335,6 @@ void JadeNuzlocke_OnBattleEnd(void)
 
     if (!JadeRun_IsNuzlocke())
         return;
-    if (gBattleOutcome == B_OUTCOME_CAUGHT)
-        LogCatch(gBattleResults.caughtMonSpecies);
     if (!JadeNuzlocke_BattleCanKill())
         return;
 
@@ -297,7 +374,12 @@ u32 JadeNuzlocke_GetCatchLogCount(void)
 
 u32 JadeNuzlocke_GetCatchLogSpecies(u32 index)
 {
-    return index < gSaveBlock3Ptr->jadeCatchLogCount ? gSaveBlock3Ptr->jadeCatchLog[index] : SPECIES_NONE;
+    return index < gSaveBlock3Ptr->jadeCatchLogCount ? gSaveBlock3Ptr->jadeCatchLog[index].species : SPECIES_NONE;
+}
+
+const struct JadeParkMon *JadeNuzlocke_GetCatchLogMon(u32 index)
+{
+    return index < gSaveBlock3Ptr->jadeCatchLogCount ? &gSaveBlock3Ptr->jadeCatchLog[index] : NULL;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -317,17 +399,29 @@ EWRAM_DATA static bool8 sKeepAcrossReset = FALSE;
 EWRAM_DATA static bool8 sNextRunStarting = FALSE; // from the run reset until the next run is saved
 EWRAM_DATA static u8 sKeptTrainerId[TRAINER_ID_LENGTH] = {0};
 EWRAM_DATA static u8 sKeptParkCount = 0;
-EWRAM_DATA static u16 sKeptParkSpecies[JADE_CATCH_LOG_SIZE] = {0};
+EWRAM_DATA static struct JadeParkMon sKeptPark[JADE_CATCH_LOG_SIZE] = {0};
 
-// The run's bookkeeping when it is lost: the park holds only the run just lost (Q-d).
+// The run's bookkeeping when it is lost: the park holds only the run just lost (Q-d). First every caught
+// Pokémon still owned updates its entry (N-10): the party, the PC boxes and the Day Care. The dead did when
+// they were released.
 void JadeNuzlocke_EndRun(void)
 {
     u32 count = gSaveBlock3Ptr->jadeCatchLogCount;
 
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        UpdateCatchRecord(&gParties[B_TRAINER_PLAYER][i].box);
+    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (u32 i = 0; i < IN_BOX_COUNT; i++)
+            UpdateCatchRecord(&gPokemonStoragePtr->boxes[box][i]);
+    }
+    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+        UpdateCatchRecord(&gSaveBlock1Ptr->daycare.mons[i].mon);
+
     if (count > JADE_CATCH_LOG_SIZE)
         count = JADE_CATCH_LOG_SIZE;
-    memset(gSaveBlock3Ptr->jadeParkSpecies, 0, sizeof(gSaveBlock3Ptr->jadeParkSpecies));
-    memcpy(gSaveBlock3Ptr->jadeParkSpecies, gSaveBlock3Ptr->jadeCatchLog, count * sizeof(u16));
+    memset(gSaveBlock3Ptr->jadePark, 0, sizeof(gSaveBlock3Ptr->jadePark));
+    memcpy(gSaveBlock3Ptr->jadePark, gSaveBlock3Ptr->jadeCatchLog, count * sizeof(struct JadeParkMon));
     gSaveBlock3Ptr->jadeParkCount = count;
     memset(gSaveBlock3Ptr->jadeCatchLog, 0, sizeof(gSaveBlock3Ptr->jadeCatchLog));
     gSaveBlock3Ptr->jadeCatchLogCount = 0;
@@ -374,18 +468,20 @@ void JadeNuzlocke_KeepAcrossReset(void)
         return;
     memcpy(sKeptTrainerId, gSaveBlock2Ptr->playerTrainerId, TRAINER_ID_LENGTH);
     sKeptParkCount = gSaveBlock3Ptr->jadeParkCount;
-    memcpy(sKeptParkSpecies, gSaveBlock3Ptr->jadeParkSpecies, sizeof(sKeptParkSpecies));
+    memcpy(sKeptPark, gSaveBlock3Ptr->jadePark, sizeof(sKeptPark));
 }
 
-// NewGameInitData, right after ClearSav3 and InitPlayerTrainerId, so everything after sees the kept ID.
+// NewGameInitData, right after ClearSav3 and InitPlayerTrainerId, so everything after sees the kept ID. Every
+// new game marks its SaveBlock3 layout here.
 void JadeNuzlocke_RestoreAcrossReset(void)
 {
+    gSaveBlock3Ptr->jadeSaveMagic = JADE_SAVE_MAGIC;
     if (!sKeepAcrossReset)
         return;
     sKeepAcrossReset = FALSE;
     memcpy(gSaveBlock2Ptr->playerTrainerId, sKeptTrainerId, TRAINER_ID_LENGTH);
     gSaveBlock3Ptr->jadeParkCount = sKeptParkCount;
-    memcpy(gSaveBlock3Ptr->jadeParkSpecies, sKeptParkSpecies, sizeof(sKeptParkSpecies));
+    memcpy(gSaveBlock3Ptr->jadePark, sKeptPark, sizeof(sKeptPark));
 }
 
 // The end of NewGameInitData (N-6): the next run skips the intro (EventScript_JadeSkipIntro) and starts in
@@ -421,5 +517,77 @@ u32 JadeNuzlocke_GetParkCount(void)
 
 u32 JadeNuzlocke_GetParkSpecies(u32 index)
 {
-    return index < gSaveBlock3Ptr->jadeParkCount ? gSaveBlock3Ptr->jadeParkSpecies[index] : SPECIES_NONE;
+    return index < gSaveBlock3Ptr->jadeParkCount ? gSaveBlock3Ptr->jadePark[index].species : SPECIES_NONE;
+}
+
+const struct JadeParkMon *JadeNuzlocke_GetParkMon(u32 index)
+{
+    return index < gSaveBlock3Ptr->jadeParkCount ? &gSaveBlock3Ptr->jadePark[index] : NULL;
+}
+
+// The park Pokémon taken this run leaves the park list.
+void JadeNuzlocke_RemoveParkEntry(u32 index)
+{
+    u32 count = gSaveBlock3Ptr->jadeParkCount;
+
+    if (index >= count)
+        return;
+    memmove(&gSaveBlock3Ptr->jadePark[index], &gSaveBlock3Ptr->jadePark[index + 1],
+            (count - index - 1) * sizeof(struct JadeParkMon));
+    memset(&gSaveBlock3Ptr->jadePark[count - 1], 0, sizeof(struct JadeParkMon));
+    gSaveBlock3Ptr->jadeParkCount = count - 1;
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Saves from before the catch records (2026-12-08). Their SaveBlock3 data starts where jadeSaveMagic is now:
+// species-only lists of 120, then the counts, the area bits and the run-lost flag. A new game always sets
+// JADE_SAVE_MAGIC, which no old species ID can equal, so a save without it is converted: species kept, nature
+// and IVs unknown (hasStats FALSE: the park gives those Pokémon random ones, as before). Old Pokémon have no
+// catch ID either, so their entries keep that.
+
+#define JADE_V1_LIST_SIZE 120
+
+struct JadeSaveV1
+{
+    u16 catchLog[JADE_V1_LIST_SIZE];
+    u16 park[JADE_V1_LIST_SIZE];
+    u8 catchLogCount;
+    u8 parkCount;
+    u8 areaUsed[JADE_AREA_BYTES];
+    bool8 runLost;
+};
+
+EWRAM_DATA static struct JadeSaveV1 sSaveV1 = {0};
+
+static u32 ConvertV1List(struct JadeParkMon *dst, const u16 *src, u32 count)
+{
+    u32 kept = 0;
+
+    if (count > JADE_V1_LIST_SIZE)
+        count = JADE_V1_LIST_SIZE;
+    for (u32 i = 0; i < count && kept < JADE_CATCH_LOG_SIZE; i++)
+    {
+        if (src[i] == SPECIES_NONE || src[i] >= NUM_SPECIES)
+            continue;
+        memset(&dst[kept], 0, sizeof(dst[kept]));
+        dst[kept++].species = src[i];
+    }
+    return kept;
+}
+
+STATIC_ASSERT(sizeof(struct JadeSaveV1) <= sizeof(struct SaveBlock3) - offsetof(struct SaveBlock3, jadeSaveMagic),
+              JadeSaveV1Fits);
+
+void JadeNuzlocke_UpgradeSave(void)
+{
+    if (gSaveBlock3Ptr->jadeSaveMagic == JADE_SAVE_MAGIC)
+        return;
+    memcpy(&sSaveV1, &gSaveBlock3Ptr->jadeSaveMagic, sizeof(sSaveV1));
+    memset(gSaveBlock3Ptr->jadeCatchLog, 0, sizeof(gSaveBlock3Ptr->jadeCatchLog));
+    memset(gSaveBlock3Ptr->jadePark, 0, sizeof(gSaveBlock3Ptr->jadePark));
+    gSaveBlock3Ptr->jadeSaveMagic = JADE_SAVE_MAGIC;
+    gSaveBlock3Ptr->jadeCatchLogCount = ConvertV1List(gSaveBlock3Ptr->jadeCatchLog, sSaveV1.catchLog, sSaveV1.catchLogCount);
+    gSaveBlock3Ptr->jadeParkCount = ConvertV1List(gSaveBlock3Ptr->jadePark, sSaveV1.park, sSaveV1.parkCount);
+    memcpy(gSaveBlock3Ptr->jadeAreaUsed, sSaveV1.areaUsed, JADE_AREA_BYTES);
+    gSaveBlock3Ptr->jadeRunLost = sSaveV1.runLost;
 }

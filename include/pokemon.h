@@ -124,6 +124,9 @@ enum MonData {
     MON_DATA_GIGANTAMAX_FACTOR,
     MON_DATA_TERA_TYPE,
     MON_DATA_EVOLUTION_TRACKER,
+    // Project Jade, goal 5b: 1 + this Pokémon's index in the Nuzlocke catch log, 0 if it wasn't caught this run
+    // (jade_nuzlocke.c). Lets the log take its IVs, nature and shininess when the run is lost or it dies.
+    MON_DATA_JADE_CATCH_ID,
 };
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
@@ -133,7 +136,7 @@ struct PokemonSubstruct0
     enum Species species:11; // 2047 species.
     enum Type teraType:5; // 30 types.
     enum Item heldItem:10; // 1023 items.
-    u16 unused_02:6;
+    u16 jadeCatchIdLow:6; // Project Jade (was unused_02): MON_DATA_JADE_CATCH_ID, low 6 bits.
     u32 experience:21;
     u32 nickname11:8; // 11th character of nickname.
     u32 unused_04:3;
@@ -141,7 +144,7 @@ struct PokemonSubstruct0
     u8 friendship;
     u16 pokeball:6; // 63 balls.
     u16 nickname12:8; // 12th character of nickname.
-    u16 unused_0A:2;
+    u16 jadeCatchIdHigh:2; // Project Jade (was unused_0A): MON_DATA_JADE_CATCH_ID, high 2 bits.
 };
 
 struct PokemonSubstruct1

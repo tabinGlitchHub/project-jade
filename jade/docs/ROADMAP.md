@@ -140,15 +140,16 @@ stored counted from Normal so saves from before goal 5 read as Normal. Nuzlocke 
 - The user's playtest (2026-12-08): difficulty works, the settings screen looks good. To check: the
   Options rows and their dialogue boxes.
 
-### 5b. Nuzlocke mode and lost runs (being built, design in jade/docs/design/NUZLOCKE.md)
+### 5b. Nuzlocke mode and lost runs (built; park map is a placeholder; design in jade/docs/design/NUZLOCKE.md)
 
 A separate toggle that stacks with any tier, locked for the run (D3, D4). Rules (2026-12-07):
 death on faint, first encounter per area, dupes clause, shiny exception, forced nicknames.
 Losing a run sends **every Pokémon caught that run** (dead, alive or boxed) to a **park in Littleroot**,
-as the species it was when caught. Starter, gifts, trades, eggs and fossils never go there (Q-a, Q-b).
+as the species it was when caught, with the nature, IVs and shininess it had at death or when the run was
+lost (N-10). Starter, gifts, trades, eggs and fossils never go there (Q-a, Q-b).
 The park holds only the last lost run. The next run may catch **one** of them, only if it is a
 Nuzlocke run: a Safari-style battle with no player Pokémon, a Park Ball that always catches, and a fresh
-Lv5 Pokémon with its natural moveset. Non-Nuzlocke runs see the park map, empty. Dead Pokémon are
+Lv5 Pokémon with its natural moveset and its kept nature, IVs and shininess. Non-Nuzlocke runs see the park map, empty. Dead Pokémon are
 released after the battle. After a lost run the player picks Nuzlocke on/off and the difficulty again.
 The run then resets: name, gender, trainer ID, options and the park are kept; items, flags, Pokédex,
 party and PC are reset; the game restarts in Littleroot with the intro done (N-6). All rules agreed; ready to build after goal 5's
@@ -167,8 +168,22 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 - The user's playtest (2026-12-08): items and saves work. Changed after it: the starter no longer uses
   up Route 101 (N-5); the next run starts in the middle of Littleroot with the clock set and the rival
   met, Birch's rescue next (N-6, `data/scripts/jade_nuzlocke.inc`).
-- Tests: `test/jade_nuzlocke.c` (13), `test/battle/jade_nuzlocke.c` (3).
-- Next: step 5 (starter slot fix, party-assumption audit), then step 6 (the park).
+- Built 2026-12-08 (steps 5 and 6, N-7): the Littleroot park (`src/jade_park.c`,
+  `data/maps/LittlerootPark`). A placeholder 20×20 map behind a gatehouse on Littleroot's west side
+  (N-8). Park Pokémon keep appearing in its tall grass while the player is there, any species of the
+  park list (N-9); touching one starts a Safari battle with Ball / Run and a Park Ball
+  that always catches a fresh Lv5. The catch is logged, nicknamed, leaves the park list and uses up the
+  run's one pick. A park Pokémon taken before the starter moves behind it before Birch's battle, and the
+  start menu shows POKéMON for it. The "journey ends" text has a park page.
+- Built 2026-12-08 (N-10): park Pokémon keep their nature (with mints), IVs (31 where hyper-trained) and
+  shininess. The catch log and park list hold 6-byte records, 100 each; each caught Pokémon carries its
+  log index in 8 unused bits of its data, so its entry is updated when it dies and when the run is lost
+  (party, PC, Day Care). SaveBlock3 is now 1240 of 1624 B; saves from the first layout are converted on
+  load (their park Pokémon keep random stats). SaveBlock1/2 unchanged.
+- Tests: `test/jade_nuzlocke.c` (18), `test/jade_park.c` (10), `test/battle/jade_nuzlocke.c` (3),
+  `test/battle/jade_park.c` (1). The park's own battle can't run in the battle test runner: it needs the
+  user's playtest.
+- Next: the user's playtest of the park; the user redraws the map in Porymap ([PARK_MAP.md](PARK_MAP.md)).
 
 ### 6. Movepool changes (todo)
 
@@ -244,6 +259,10 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | N-4 | Saving after a lost run | The new run is saved right away, so a reset can't bring the lost run back (user, 2026-12-08). |
 | N-5 | The starter and Route 101 (Nuzlocke) | The starter doesn't use up Route 101: its first wild encounter can still be caught (user's playtest, 2026-12-08). |
 | N-6 | Where the next run starts | Not the truck: in the middle of Littleroot Town, as if the intro were done (clock set, rival met), with Birch's rescue next. Skips the clock and the rival again (user's playtest, 2026-12-08). |
+| N-7 | The park map | For now a temporary empty square the size of Littleroot with some grass; the user redraws it later in Porymap (user, 2026-12-08). |
+| N-8 | The park entrance | A gate: a gatehouse reached by a door in Littleroot, instead of walking off Littleroot's west edge (user, 2026-12-08). Claude placed a 3-wide placeholder hut on Littleroot's west side, since a full-size building doesn't fit there; the user restyles or moves it in Porymap. |
+| N-9 | Which park Pokémon appear, and when | Any species of the park list, appearing while the player is in the park, with no need to leave and come back; more than 12 species must be possible (user, 2026-12-08). Claude's details: the expansion's overworld encounters, on tall grass, up to 4 at once, the oldest replaced every 4 seconds, all wandering calmly. |
+| N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |
 
 ## Open questions
 

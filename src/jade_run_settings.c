@@ -5,6 +5,7 @@
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "jade_difficulty.h"
+#include "jade_nuzlocke.h"
 #include "jade_run_settings.h"
 #include "main.h"
 #include "menu.h"
@@ -126,6 +127,15 @@ static const u8 sText_LostRun[] = _("Your last POKéMON has fallen.\p"
                                     "{PLAYER}'s journey ends here.\p"
                                     "But a new journey can begin.\n"
                                     "Choose the settings for the next run.\p");
+// After a run that caught something: its catches now make up the Littleroot park (NUZLOCKE.md §5).
+static const u8 sText_LostRunPark[] = _("Your last POKéMON has fallen.\p"
+                                        "{PLAYER}'s journey ends here.\p"
+                                        "The POKéMON you caught on it\n"
+                                        "now wait in LITTLEROOT PARK.\p"
+                                        "On a Nuzlocke run, you may take\n"
+                                        "one of them with you.\p"
+                                        "But a new journey can begin.\n"
+                                        "Choose the settings for the next run.\p");
 static const u8 sStoryColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 
 // Plain names for the Options menu's read-only DIFFICULTY row.
@@ -283,7 +293,7 @@ const struct JadeRunSettingsHelp *JadeRunSettings_GetHelp(enum JadeRunSettingsRo
 
 const u8 *JadeRunSettings_GetLostRunText(void)
 {
-    return sText_LostRun;
+    return JadeNuzlocke_GetParkCount() != 0 ? sText_LostRunPark : sText_LostRun;
 }
 
 const u8 *JadeRun_GetDifficultyName(enum DifficultyLevel difficulty)

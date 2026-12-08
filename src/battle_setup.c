@@ -62,6 +62,7 @@
 #include "fishing.h"
 #include "bxpy.h"
 #include "jade_difficulty.h"
+#include "jade_park.h"
 
 enum TransitionType
 {
@@ -78,6 +79,7 @@ static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
+static void CB2_EndJadeParkBattle(void);
 static void CB2_EndMarowakBattle(void);
 static void TryUpdateGymLeaderRematchFromWild(void);
 static void TryUpdateGymLeaderRematchFromTrainer(void);
@@ -550,6 +552,18 @@ void BattleSetup_StartScriptedWildBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Project Jade, goal 5b: the Littleroot park's battle (jade_park.c). A Safari battle, so the player's Pokémon
+// stay out of it, the menu is Ball / Run and the Park Ball always catches. The map script waits for it.
+void BattleSetup_StartJadeParkBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndJadeParkBattle;
+    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+}
+
 void BattleSetup_StartScriptedDoubleWildBattle(void)
 {
     LockPlayerFieldControls();
@@ -741,6 +755,15 @@ static void CB2_EndScriptedWildBattle(void)
         DowngradeBadPoison();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
+}
+
+// Nobody can lose a park battle: it ends with a catch or by running.
+static void CB2_EndJadeParkBattle(void)
+{
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+    JadePark_EndBattle();
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
 static void CB2_EndMarowakBattle(void)
@@ -1015,7 +1038,8 @@ static void CB2_GiveStarter(void)
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    if (ScriptGiveMon(starterMon, 5, ITEM_NONE) == MON_GIVEN_TO_PARTY)
+        JadePark_PutStarterFirst(); // Project Jade, goal 5b: ahead of a park Pokémon taken before it
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);

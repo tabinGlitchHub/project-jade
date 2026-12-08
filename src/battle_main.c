@@ -4,6 +4,7 @@
 #include "battle_anim_speed.h"
 #include "jade_difficulty.h"
 #include "jade_nuzlocke.h"
+#include "jade_park.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_arena.h"
@@ -2848,7 +2849,7 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariGoNearCounter = 0;
     gBattleStruct->safariPkblThrowCounter = 0;
     gBattleStruct->safariCatchFactor = GetInitialSafariCatchFactor();
-    gBattleStruct->safariEscapeFactor = 3;
+    gBattleStruct->safariEscapeFactor = JadePark_IsParkBattle() ? 0 : 3; // a park Pokémon never flees
     gBattleStruct->wildVictorySong = 0;
     gBattleStruct->moneyMultiplier = 1;
 
