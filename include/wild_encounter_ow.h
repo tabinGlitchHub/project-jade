@@ -101,6 +101,7 @@ bool32 TryPlayAmbientCryOWE(void);
 u32 GetNumberOfActiveOWEs(enum TypeOWE oweType);
 const struct ObjectEventTemplate TryGetObjectEventTemplateForOWE(const struct ObjectEventTemplate *template);
 struct SpritePalette GetOWESpawnDespawnAnimFldEffPalette(enum SpawnDespawnTypeOWE spawnAnim);
+u32 GetOWESlotToForceRemove(void); // Project Jade (S-2); 0xFF (OWE_INVALID_SPAWN_SLOT) if none is out
 u32 RemoveOldestGeneratedOWE(void);
 bool32 CanRemoveObjectForOWEMovement(struct ObjectEvent *objectEvent);
 

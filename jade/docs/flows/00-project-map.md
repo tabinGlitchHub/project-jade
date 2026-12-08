@@ -8,7 +8,7 @@ flowchart LR
     G0["G0 Setup<br/>WSL build, jade.py, tests"]
     D["Decisions D1–D6, Q1–Q3<br/>Gen 1–3 pool, ORAS learnsets,<br/>modern moves + Fairy"]
     G8["G8 Following Pokémon<br/>OW_FOLLOWERS_ENABLED"]
-    G9["G9 Visible encounters only<br/>WE_OW_ENCOUNTERS, no random"]
+    G9["G9 Visible encounters only<br/>WE_OW_ENCOUNTERS, no random<br/>shinies 1/2048, sparkle, stay (S-1–S-3)"]
     G4["G4 Reusable TMs<br/>I_REUSABLE_TMS"]
     G6a["G6 ORAS level-up learnsets<br/>GEN_6, trainer moves frozen"]
     G6b["G6 Movepool changes<br/>from user's lists"]
@@ -49,7 +49,7 @@ flowchart LR
 | Node | Status (2026-12-07) |
 |---|---|
 | G8 | Done, checked in game 2026-12-08 (following works). |
-| G9, G4 | Built and tests pass. Waiting on the user's in-game check. |
+| G9, G4 | Built and tests pass. Waiting on the user's in-game check. G9 shinies (2026-12-08, S-1 to S-3): 1 in 2,048, sparkle and sound on appearing, never despawn while the player stays on their map, gone after their battle or when leaving the map. |
 | G5 | Done, checked in game 2026-12-08: settings screen, tier boosts, AI, Set style, no bag, level caps (G5-a to G5-g). Options shows the run's tier and Nuzlocke read-only; A explains them in a dialogue box (to check). Flow: [40-difficulty-tiers.md](40-difficulty-tiers.md). |
 | G5b | Built 2026-12-08: battle rules (deaths, release, catch log, nicknames, area rule, dupes, shinies), losing a run (park list, saves, next run's settings, run reset; the next run starts in Littleroot, intro done; playtested), the starter slot fix and the Littleroot park (placeholder map behind a gatehouse in Littleroot, its Pokémon appearing in the grass like overworld encounters from the whole park list, Safari battle with Ball / Run, Park Ball; park Pokémon keep the nature, IVs and shininess they had, N-10). Next: the user's park playtest, then the user redraws the map ([PARK_MAP.md](../PARK_MAP.md)). Design: [design/NUZLOCKE.md](../design/NUZLOCKE.md). Flows: [20-run-lifecycle.md](20-run-lifecycle.md), [21-nuzlocke-battle.md](21-nuzlocke-battle.md). |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |

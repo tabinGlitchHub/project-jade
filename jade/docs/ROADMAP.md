@@ -222,6 +222,16 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
   Fishing, Rock Smash and Sweet Scent still trigger battles directly.
 - To check in game: spawn density, caves, surfing, Safari Zone, Battle Pike/Pyramid (spawn there too),
   how the follower and spawns share sprite memory, roamers (Latias/Latios) showing up as spawns.
+- Shinies (2026-12-08, S-1 to S-3): new Pokémon of the player's are shiny about 1 in 2,048
+  (`P_JADE_SHINY_EXTRA_ROLLS` 3 in `include/config/pokemon.h`: 4 rolls of 1 in 8,192; `SHINY_ODDS` is
+  unchanged, so earlier Pokémon and trainers' Pokémon keep their shininess). A shiny overworld Pokémon
+  shows its shiny sprite, appears with a sparkle and the shiny sound (`WE_OWE_SHINY_SPARKLE`) and never
+  despawns while the player stays on its map (`WE_OWE_PREVENT_SHINY_DESPAWN`): not off-screen, not by
+  Repel, not by its flee/notice behaviour, not when an NPC walks into it (the NPC is blocked), and a
+  removal to free an object slot or sprite palette takes every other overworld Pokémon first
+  (`GetOWESlotToForceRemove`). It stays through a save. It is gone after its battle (run or knocked out)
+  and when the player leaves the map. Not in the Littleroot park, whose shinies are park entries that
+  take turns. Tests: `test/jade_shiny.c` (4).
 - Later polish: per-species behaviours (flee/approach) via `.overworldEncounterBehavior`.
 - VRAM: followers and many visible spawns share sprite memory. `OW_GFX_COMPRESS` is `OGC_FAST`,
   which the docs recommend for this.
@@ -262,6 +272,9 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | N-7 | The park map | For now a temporary empty square the size of Littleroot with some grass; the user redraws it later in Porymap (user, 2026-12-08). |
 | N-8 | The park entrance | A gate: a gatehouse reached by a door in Littleroot, instead of walking off Littleroot's west edge (user, 2026-12-08). Claude placed a 3-wide placeholder hut on Littleroot's west side, since a full-size building doesn't fit there; the user restyles or moves it in Porymap. |
 | N-9 | Which park Pokémon appear, and when | Any species of the park list, appearing while the player is in the park, with no need to leave and come back; more than 12 species must be possible (user, 2026-12-08). Claude's details: the expansion's overworld encounters, on tall grass, up to 4 at once, the oldest replaced every 4 seconds, all wandering calmly. |
+| S-1 | Shiny odds | 1 in 2,048 for every new Pokémon of the player's (wild, gift, egg) instead of 1 in 8,192 (user, 2026-12-08). Claude's detail: done with extra rolls, so the shiny threshold itself and the shininess of existing and trainers' Pokémon don't change. |
+| S-2 | How long a shiny overworld Pokémon stays | Never despawns while the player is on its map, stays through a save, is gone after its battle (run or knocked out) and when the player leaves the map (user, 2026-12-08). Claude's details: an NPC walking into it is blocked; if every overworld Pokémon out is a shiny and an object slot or sprite palette must be freed, the oldest shiny still goes (a missing NPC could block the story); park shinies take turns like the other park entries. |
+| S-3 | Shiny spawn effect | A sparkle and the shiny sound when a shiny appears (user, 2026-12-08). |
 | N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |
 
 ## Open questions

@@ -896,7 +896,8 @@ static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y)
     else
         info->isFemale = FALSE;
 
-    if (WE_OWE_PREVENT_SHINY_DESPAWN && info->isShiny)
+    // Project Jade (S-2): not in the park, where every entry, shiny or not, takes its turn (N-9).
+    if (WE_OWE_PREVENT_SHINY_DESPAWN && info->isShiny && !JadePark_IsParkMap())
         info->noDespawn = TRUE;
 
     if (info->category == OWE_CATEGORY_UNDEFINED)
@@ -1093,6 +1094,10 @@ bool32 DespawnOWEDueToNPCCollision(struct ObjectEvent *obstacle, struct ObjectEv
     if (!IsOverworldWildEncounter(obstacle, OWE_GENERATED))
         return FALSE;
 
+    // Project Jade (S-2): a shiny stays; the NPC is blocked by it instead.
+    if (HasOWENoDespawnFlag(obstacle))
+        return FALSE;
+
     RemoveObjectEvent(obstacle);
     return TRUE;
 }
@@ -1158,9 +1163,20 @@ void TryDespawnOWEsCrossingMapConnection(void)
     DespawnAllOverworldWildEncounters(OWE_GENERATED, 0);
 }
 
+// Project Jade (S-2): the spawn slot a forced removal (no free object event or sprite palette) takes: the oldest
+// Pokémon that may despawn, and a shiny only when nothing else is out.
+u32 GetOWESlotToForceRemove(void)
+{
+    u32 slot = GetOldestActiveOWESlot(FALSE);
+
+    if (slot == OWE_INVALID_SPAWN_SLOT)
+        slot = GetOldestActiveOWESlot(TRUE);
+    return slot;
+}
+
 u32 RemoveOldestGeneratedOWE(void)
 {
-    u32 oldestSlot = GetOldestActiveOWESlot(TRUE);
+    u32 oldestSlot = GetOWESlotToForceRemove();
 
     if (oldestSlot == OWE_INVALID_SPAWN_SLOT)
         return OBJECT_EVENTS_COUNT;

@@ -879,7 +879,7 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
     if (P_NO_SHINIES_WITHOUT_POKEBALLS && !HasAtLeastOnePokeBall() && FlagGet(FLAG_SYS_POKEDEX_GET))
         return FALSE;
 
-    u32 totalRerolls = 0;
+    u32 totalRerolls = P_JADE_SHINY_EXTRA_ROLLS; // Project Jade (S-1): about 1 in 2,048
 
     if (CheckBagHasItem(ITEM_SHINY_CHARM, 1))
         totalRerolls += I_SHINY_CHARM_ADDITIONAL_ROLLS;
