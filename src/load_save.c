@@ -4,6 +4,7 @@
 #include "fake_rtc.h"
 #include "follower_npc.h"
 #include "item.h"
+#include "jade_nuzlocke.h"
 #include "load_save.h"
 #include "main.h"
 #include "overworld.h"
@@ -194,6 +195,10 @@ void LoadPlayerParty(void)
         data = gParties[B_TRAINER_PLAYER][i].status;
         SetBoxMonData(&gParties[B_TRAINER_PLAYER][i].box, MON_DATA_STATUS, &data);
     }
+
+    // Project Jade, goal 5b: a partner battle (Steven) restores the saved party after the battle; the
+    // Pokémon that died in it must not come back.
+    JadeNuzlocke_ReleaseDeadMons();
 }
 
 void SaveObjectEvents(void)

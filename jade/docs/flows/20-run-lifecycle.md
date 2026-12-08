@@ -37,20 +37,23 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    WO["Whiteout<br/>overworld.c: CB2_WhiteOut"] --> NZ{"Nuzlocke on?"}
+    WO["Whiteout<br/>overworld.c: CB2_WhiteOut"] --> NZ{"Nuzlocke on?<br/>JadeNuzlocke_TryLoseRun"}
     NZ -->|"no"| VAN["Vanilla whiteout<br/>lose money, wake at last Pokémon Center"]
-    NZ -->|"yes"| END["'Your journey ends' scene"]
-    END --> TX["Park list := run catch log<br/>replaces the old park (Q-d)<br/>every Pokémon caught this run,<br/>dead, alive or boxed,<br/>as the species it was when caught"]
+    NZ -->|"yes"| TX["Park list := run catch log<br/>replaces the old park (Q-d)<br/>every Pokémon caught this run,<br/>dead, alive or boxed,<br/>as the species it was when caught"]
     TX --> NOGIFT["Never logged: starter, gifts,<br/>trades, eggs, fossils<br/>(they never pass through a ball catch)"]
-    TX --> CLR["Clear run catch log"]
-    CLR --> SM2["Settings menu again<br/>Nuzlocke On/Off + difficulty"]
-    SM2 --> RST["Run reset = NewGameInitData, but keep:<br/>name, gender, trainer ID, options,<br/>park list<br/>Reset: items, money, flags, vars,<br/>badges, Pokédex, party, PC"]
-    RST --> TR2["Moving truck, Birch speech skipped<br/>→ A: Littleroot"]
+    TX --> CLR["Clear run catch log<br/>mark the run lost (SaveBlock3)"]
+    CLR --> SAVE1["Save at once<br/>a reset can't undo the loss"]
+    SAVE1 --> END["'Your journey ends' text<br/>black screen, jade_run_settings.c:<br/>CB2_JadeRunLost"]
+    CONT["Continue on a save<br/>of a lost run"] --> END
+    END --> SM2["NEXT RUN SETTINGS<br/>Nuzlocke On/Off + difficulty<br/>start from the lost run's"]
+    SM2 --> RST["Run reset = NewGameInitData, but keep:<br/>name, gender, trainer ID, options,<br/>park list<br/>Reset: items, money, flags, vars,<br/>badges, Pokédex, party, PC, Hall of Fame"]
+    RST --> SKIP["Intro skipped (N-6)<br/>jade_nuzlocke.inc: truck, Mom, clock,<br/>TV, rival met; clock keeps its time"]
+    SKIP --> SAVE2["Save at once (N-4)<br/>Continue on it: same spot"]
+    SAVE2 --> TR2["Middle of Littleroot Town<br/>next: Birch's rescue on Route 101<br/>→ A: R101"]
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class WO,VAN done
-    class NZ,END,TX,NOGIFT,CLR,SM2,RST,TR2 todo
+    class WO,VAN,NZ,TX,NOGIFT,CLR,SAVE1,END,CONT,SM2,RST,SKIP,SAVE2,TR2 done
 ```
 
 ## C. The Littleroot park (map designed later)
@@ -85,10 +88,14 @@ flowchart TD
 
 | Data | Where | Size |
 |---|---|---|
-| Park list (species IDs of the last lost run) | SaveBlock3 (expansion's extension block, 1624 B capacity, about 4 B used) | u16 × 120 = 240 B |
-| Run catch log | SaveBlock3 | u16 × 120 = 240 B |
+| Park list (species IDs of the last lost run) | SaveBlock3 `jadeParkSpecies` + `jadeParkCount` (built, 5b: filled when a run is lost, kept by the run reset) | u16 × 120 + 1 = 241 B |
+| Run catch log | SaveBlock3 `jadeCatchLog` + `jadeCatchLogCount` (built, 5b) | u16 × 120 + 1 = 241 B |
+| Run lost (Continue opens the next run's settings) | SaveBlock3 `jadeRunLost` (built, 5b) | 1 B |
+| Used areas (one bit per map section) | SaveBlock3 `jadeAreaUsed` (built, 5b) | 32 B |
 | Difficulty | `VAR_JADE_DIFFICULTY` (0x404E), 0 = Normal (built, goal 5) | |
-| Nuzlocke on | `FLAG_JADE_NUZLOCKE` (0x20) (built, no effect yet) | |
+| Nuzlocke on | `FLAG_JADE_NUZLOCKE` (0x20) (built; battle rules enforced, 5b) | |
 | PARK_PICKED | a free flag (374 unused) | |
 
-The run reset must keep the park list itself, because `NewGameInitData` calls `ClearSav3()`.
+The run reset keeps the park list and trainer ID itself (`JadeNuzlocke_KeepAcrossReset` / `RestoreAcrossReset`
+around `NewGameInitData`'s `ClearSav3()` and `InitPlayerTrainerId()`). A New Game from the title screen keeps
+neither.

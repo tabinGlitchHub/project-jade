@@ -308,6 +308,14 @@ struct SaveBlock3
     struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
+    // Project Jade, goal 5b (Nuzlocke), jade/docs/design/NUZLOCKE.md §7. Kept last: saves from before it
+    // load with all of it zero (empty), because the save code zero-fills unused sector space.
+    u16 jadeCatchLog[JADE_CATCH_LOG_SIZE];    // species caught this run (as caught), in order
+    u16 jadeParkSpecies[JADE_CATCH_LOG_SIZE]; // the park: the last lost run's catch log
+    u8 jadeCatchLogCount;
+    u8 jadeParkCount;
+    u8 jadeAreaUsed[JADE_AREA_BYTES];         // bit per map section: its first encounter is used up
+    bool8 jadeRunLost;                        // the run was lost and saved; Continue opens the next run's settings
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

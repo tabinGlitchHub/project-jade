@@ -140,7 +140,7 @@ stored counted from Normal so saves from before goal 5 read as Normal. Nuzlocke 
 - The user's playtest (2026-12-08): difficulty works, the settings screen looks good. To check: the
   Options rows and their dialogue boxes.
 
-### 5b. Nuzlocke mode and lost runs (todo, design in jade/docs/design/NUZLOCKE.md)
+### 5b. Nuzlocke mode and lost runs (being built, design in jade/docs/design/NUZLOCKE.md)
 
 A separate toggle that stacks with any tier, locked for the run (D3, D4). Rules (2026-12-07):
 death on faint, first encounter per area, dupes clause, shiny exception, forced nicknames.
@@ -151,8 +151,24 @@ Nuzlocke run: a Safari-style battle with no player Pokémon, a Park Ball that al
 Lv5 Pokémon with its natural moveset. Non-Nuzlocke runs see the park map, empty. Dead Pokémon are
 released after the battle. After a lost run the player picks Nuzlocke on/off and the difficulty again.
 The run then resets: name, gender, trainer ID, options and the park are kept; items, flags, Pokédex,
-party and PC are reset; the game restarts at the truck. All rules agreed; ready to build after goal 5's
+party and PC are reset; the game restarts in Littleroot with the intro done (N-6). All rules agreed; ready to build after goal 5's
 settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
+
+- Built 2026-12-08 (build steps 2 and 3, decisions N-1 to N-3): the battle rules in
+  `src/jade_nuzlocke.c`. Deaths only in battles where losing whites out; an "is dead" message saying
+  where the held item goes (bag, or lost on Radical); release after the battle; Revives refused; a win
+  with nobody left alive counts as a loss. Catch log, forced nickname, area rule from the Pokédex on,
+  dupes clause, shiny exception, gifts use up their area. New SaveBlock3 fields (catch log, park list,
+  area bits); SaveBlock1/2 unchanged, older saves load them empty.
+- Built 2026-12-08 (step 4, N-4): losing a run. A whiteout with Nuzlocke on moves the catch log to the
+  park list, saves the loss at once, shows "journey ends" on a black screen, then NEXT RUN SETTINGS. The
+  run reset keeps name, gender, trainer ID, options and the park; the new run is saved at once. A New
+  Game from the title keeps nothing.
+- The user's playtest (2026-12-08): items and saves work. Changed after it: the starter no longer uses
+  up Route 101 (N-5); the next run starts in the middle of Littleroot with the clock set and the rival
+  met, Birch's rescue next (N-6, `data/scripts/jade_nuzlocke.inc`).
+- Tests: `test/jade_nuzlocke.c` (13), `test/battle/jade_nuzlocke.c` (3).
+- Next: step 5 (starter slot fix, party-assumption audit), then step 6 (the park).
 
 ### 6. Movepool changes (todo)
 
@@ -217,11 +233,17 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | G2-a | Trainer move fixes (goal 2) | Use the move closest to vanilla damage, even a Gen 4+ move the player can't teach in this game (Charge Beam, Shadow Claw, Giga Impact). |
 | D7 | Sound at anim speed x2–x8 | Music at normal speed; battle sound effects muted while a sped-up animation plays, unmuted after |
 | Q-a | Lost Nuzlocke run | All Pokémon caught that run go to the park, as caught, Lv5 with their natural moveset. A new Nuzlocke run may catch one, Safari-style, 100% ball. Empty park and the starter event with a park Pokémon in the party must work. |
-| Q-b | What carries over | Keep name, gender, trainer ID, options; reset the rest incl. Pokédex; restart at the truck without Birch's speech; non-Nuzlocke whiteouts stay vanilla; park outside the area rule. Gifts and the starter never go to the park. |
+| Q-b | What carries over | Keep name, gender, trainer ID, options; reset the rest incl. Pokédex; restart at the truck without Birch's speech (changed by N-6); non-Nuzlocke whiteouts stay vanilla; park outside the area rule. Gifts and the starter never go to the park. |
 | Q-c | Park outside Nuzlocke | Park Pokémon can only be caught in a Nuzlocke run after a lost Nuzlocke run. Non-Nuzlocke runs still see the park map, with no Pokémon. |
 | Q-d | Park contents | Only the last lost run (each lost run replaces the park). |
 | P-1 | Dead Pokémon | Released after the battle, with a message. |
 | P-2 | Gift in a used-up area | Still given. A gift uses up its area if the area is still open. |
+| N-1 | Where a faint kills (Nuzlocke) | Only in battles where losing whites out: wild and trainer battles. Faints in the Battle Frontier (incl. Pyramid, Pike), Trainer Hill, secret bases and link battles are ordinary faints (user, 2026-12-08). |
+| N-2 | When the area rule starts | Once the player has the Pokédex (FLAG_SYS_POKEDEX_GET; it comes with the first Poké Balls). Earlier wild battles don't use up their area. Gifts always use theirs (user, 2026-12-08); the starter no longer does (N-5). |
+| N-3 | A dead Pokémon's held item | Goes back to the bag, except on Radical, where it is lost with the Pokémon (user, 2026-12-08). |
+| N-4 | Saving after a lost run | The new run is saved right away, so a reset can't bring the lost run back (user, 2026-12-08). |
+| N-5 | The starter and Route 101 (Nuzlocke) | The starter doesn't use up Route 101: its first wild encounter can still be caught (user's playtest, 2026-12-08). |
+| N-6 | Where the next run starts | Not the truck: in the middle of Littleroot Town, as if the intro were done (clock set, rival met), with Birch's rescue next. Skips the clock and the rival again (user's playtest, 2026-12-08). |
 
 ## Open questions
 

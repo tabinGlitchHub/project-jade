@@ -15,6 +15,7 @@
 #include "battle_move_resolution.h"
 #include "item.h"
 #include "item_menu.h"
+#include "jade_nuzlocke.h"
 #include "util.h"
 #include "pokemon.h"
 #include "random.h"
@@ -6220,6 +6221,13 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
+        if (JadeNuzlocke_ForcesNickname())
+        {
+            // Project Jade, goal 5b: every Nuzlocke catch gets a nickname, so no yes/no.
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+            BeginFastPaletteFade(3);
+            break;
+        }
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;
@@ -6507,6 +6515,27 @@ static bool32 DoFaintedEffectsBlock(void)
             BattleScriptCall(BattleScript_WaitMessage);
             gBattleStruct->eventState.faintedEffects++;
             return TRUE;
+        case FAINTED_EFFECTS_BLOCK_JADE_NUZLOCKE_DEATH:
+            // Project Jade, goal 5b: with Nuzlocke on, the player's Pokémon is dead. It is released after
+            // the battle; say what happens to its held item (N-3).
+            gBattleStruct->eventState.faintedEffects++;
+            if (JadeNuzlocke_IsDeathFaint(gBattlerFainted))
+            {
+                enum Item heldItem = gBattleMons[gBattlerFainted].item;
+                enum StringID stringId = STRINGID_JADE_NUZLOCKE_DEAD;
+
+                if (heldItem != ITEM_NONE)
+                {
+                    PREPARE_ITEM_BUFFER(gBattleTextBuff1, heldItem);
+                    stringId = JadeNuzlocke_LosesHeldItems() ? STRINGID_JADE_NUZLOCKE_DEAD_ITEM_LOST
+                                                             : STRINGID_JADE_NUZLOCKE_DEAD_ITEM_TO_BAG;
+                }
+                gBattleScripting.battler = gBattlerFainted;
+                PrepareStringBattleWithWait(stringId, gBattlerFainted);
+                BattleScriptCall(BattleScript_WaitMessage);
+                return TRUE;
+            }
+            break;
         case FAINTED_EFFECTS_BLOCK_SKY_DROP_CONFUSION:
         {
             enum BattlerId skyDropTarget = gBattleMons[gBattlerFainted].volatiles.skyDropTarget;

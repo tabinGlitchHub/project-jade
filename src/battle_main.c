@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_anim_speed.h"
 #include "jade_difficulty.h"
+#include "jade_nuzlocke.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_arena.h"
@@ -2887,6 +2888,8 @@ static void BattleStartClearSetData(void)
         gBattleStruct->monCausingSleepClause[B_SIDE_OPPONENT].partyIndex = PARTY_SLOT_NONE;
         gBattleStruct->monCausingSleepClause[B_SIDE_OPPONENT].trainer = MAX_BATTLE_TRAINERS;
     }
+
+    JadeNuzlocke_OnBattleStart(); // Project Jade, goal 5b: who can die, and whether the wild mon can be caught
 }
 
 #define UNPACK_VOLATILE_BATON_PASSABLES(_enum, _fieldName, _typeMaxValue, ...) __VA_OPT__(if ((FIRST(__VA_ARGS__)) & V_BATON_PASSABLE) gBattleMons[battlerLeavingField].volatiles._fieldName = volatilesCopy->_fieldName;)
@@ -5432,6 +5435,7 @@ static void ReturnFromBattleToOverworld(void)
 {
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
+        JadeNuzlocke_OnBattleEnd(); // Project Jade, goal 5b: log a catch, release the dead (after evolutions)
         CalculatePlayerPartyCount();
         RandomlyGivePartyPokerus();
         PartySpreadPokerus();

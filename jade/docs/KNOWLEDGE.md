@@ -54,10 +54,13 @@ ROM, never as a ROM.
 | New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
 | Options menu | `src/option_menu.c` | Scrolls (7 rows visible). Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
 | Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
+| Nuzlocke rules | `src/jade_nuzlocke.c` | Goal 5b. Hooks: `BattleStartClearSetData` and `ReturnFromBattleToOverworld` (battle_main.c), `DoFaintedEffectsBlock` and `Cmd_trygivecaughtmonnick` (battle_script_commands.c), `BufferStringBattle` (battle_message.c), `GetBallThrowableState` and the Revive check (item_use.c), the `ScriptGive*` gifts, `LoadPlayerParty` |
+| Losing a Nuzlocke run | `src/jade_nuzlocke.c`, `src/jade_run_settings.c` (`CB2_JadeRunLost`), `data/scripts/jade_nuzlocke.inc` (the next run's intro skip) | Hooks: `CB2_WhiteOut`, `CB2_NewGame`, `CB2_ContinueSavedGame` (overworld.c), start, middle and end of `NewGameInitData` (new_game.c) |
 | Battle engine | `src/battle_*.c`, `data/battle_scripts_*.s` | |
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
 | Main loop / sound | `src/main.c` (`VBlankIntr` → `m4aSoundMain`) | Music is serviced in VBlank |
 | Save layout | `include/global.h` (`SaveBlock1`, `SaveBlock2`) | Changing it breaks existing saves |
+| Spare save block | `include/global.h` `SaveBlock3` | Fields appended at its end load as 0 from older saves; 1624 B capacity (STATIC_ASSERT). Project Jade: Nuzlocke catch log, park list, used-area bits |
 
 ## 4. Key mechanics for our goals
 

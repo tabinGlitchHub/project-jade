@@ -14,6 +14,7 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "jade_nuzlocke.h"
 #include "link.h"
 #include "menu.h"
 #include "palette.h"
@@ -905,6 +906,11 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
+    // Project Jade, goal 5b (Nuzlocke)
+    [STRINGID_JADE_NUZLOCKE_DEAD]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is dead. It will be released after the battle.\p"),
+    [STRINGID_JADE_NUZLOCKE_DEAD_ITEM_TO_BAG]       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is dead. It will be released after the battle, and its {B_BUFF1} will go back to the BAG.\p"),
+    [STRINGID_JADE_NUZLOCKE_DEAD_ITEM_LOST]         = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is dead. It will be released after the battle, and its {B_BUFF1} is lost with it.\p"),
+    [STRINGID_JADE_NUZLOCKE_NAME_CAUGHT]            = COMPOUND_STRING("Every catch gets a nickname. Choose one for {B_DEF_NAME}!\p"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
@@ -2449,6 +2455,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         gBattleTextBuff2[i] = gBattleMsgDataPtr->textBuffs[1][i];
         gBattleTextBuff3[i] = gBattleMsgDataPtr->textBuffs[2][i];
     }
+
+    // Project Jade, goal 5b: a Nuzlocke catch is always nicknamed, so tell instead of asking.
+    if (stringID == STRINGID_GIVENICKNAMECAPTURED && JadeNuzlocke_ForcesNickname())
+        stringID = STRINGID_JADE_NUZLOCKE_NAME_CAUGHT;
 
     switch (stringID)
     {

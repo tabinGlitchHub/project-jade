@@ -10,6 +10,7 @@
 #include "field_specials.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "jade_nuzlocke.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "main.h"
@@ -74,6 +75,7 @@ u8 ScriptGiveEgg(enum Species species)
     isEgg = TRUE;
     SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
 
+    JadeNuzlocke_OnGiftMon(); // Project Jade, goal 5b: a gift uses up its area (still given if used, P-2)
     return GiveCapturedMonToPlayer(&mon);
 }
 
@@ -385,7 +387,10 @@ u32 ScriptGiveMonParameterized(u8 side, u8 slot, struct PokemonTemplate *monTemp
     CreateMonFromTemplate(&mon, monTemplate);
 
     if (side == B_SIDE_PLAYER)
+    {
+        JadeNuzlocke_OnGiftMon(); // Project Jade, goal 5b: a gift uses up its area (still given if used, P-2)
         return GiveScriptedMonToPlayer(&mon, slot);
+    }
 
     assertf(slot < PARTY_SIZE, "invalid slot: %d", slot)
     {
@@ -408,6 +413,9 @@ u32 ScriptGiveMon(enum Species species, u8 level, enum Item item)
         SetMonData(&mon, MON_DATA_HELD_ITEM, heldItem);
     }
 
+    // Project Jade, goal 5b (N-5): no area is used up here. Only the starter (CB2_GiveStarter) and the debug
+    // menu give Pokémon this way, and the starter leaves ROUTE 101's catch open. Scripted gifts go through
+    // ScriptGiveMonParameterized.
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
 

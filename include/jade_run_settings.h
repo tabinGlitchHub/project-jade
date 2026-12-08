@@ -23,7 +23,15 @@ struct JadeRunSettingsHelp
 void CB2_JadeRunSettings(void);
 void JadeRunSettings_SetPending(enum DifficultyLevel difficulty, bool32 nuzlocke);
 void JadeRunSettings_ApplyPending(void);
+
+// Goal 5b: after a lost Nuzlocke run. CB2_JadeRunLost shows the "journey ends" text, then the screen picks
+// the next run's settings; SetPendingNextRun marks them so NewGameInitData keeps the trainer ID and park.
+void CB2_JadeRunLost(void);
+void JadeRunSettings_SetPendingNextRun(enum DifficultyLevel difficulty, bool32 nuzlocke);
+bool32 JadeRunSettings_IsNextRun(void);
+const u8 *JadeRunSettings_GetLostRunText(void);
 bool32 JadeRun_IsNuzlocke(void);
+// value: the tier (DIFFICULTY), on/off (NUZLOCKE), or whether it is the lost-run screen (START).
 const struct JadeRunSettingsHelp *JadeRunSettings_GetHelp(enum JadeRunSettingsRow row, u32 value);
 
 // Shown read-only in the Options menu (goal 5 feedback, 2026-12-08). A on a row opens a dialogue box

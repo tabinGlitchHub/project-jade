@@ -51,7 +51,7 @@ flowchart LR
 | G8 | Done, checked in game 2026-12-08 (following works). |
 | G9, G4 | Built and tests pass. Waiting on the user's in-game check. |
 | G5 | Done, checked in game 2026-12-08: settings screen, tier boosts, AI, Set style, no bag, level caps (G5-a to G5-g). Options shows the run's tier and Nuzlocke read-only; A explains them in a dialogue box (to check). Flow: [40-difficulty-tiers.md](40-difficulty-tiers.md). |
-| G5b | All rules agreed, ready to build after G5's settings menu. Design: [design/NUZLOCKE.md](../design/NUZLOCKE.md). Flows: [20-run-lifecycle.md](20-run-lifecycle.md), [21-nuzlocke-battle.md](21-nuzlocke-battle.md). |
+| G5b | Being built. Done 2026-12-08: battle rules (deaths, release, catch log, nicknames, area rule, dupes, shinies) and losing a run (park list, saves, next run's settings, run reset; the next run starts in Littleroot, intro done). Playtested 2026-12-08. Next: starter slot fix, then the park. Design: [design/NUZLOCKE.md](../design/NUZLOCKE.md). Flows: [20-run-lifecycle.md](20-run-lifecycle.md), [21-nuzlocke-battle.md](21-nuzlocke-battle.md). |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |
 | G6a | ORAS (`GEN_6`) level-up learnsets replace Emerald's and the Fairy pass (D6). Trainers that used default moves now list their Emerald moves, so Normal is unchanged. |
 | G2 | Batch 1 (first gyms, Elite Four, Wallace) applied: 4 moves changed. Batch 2 analysed; paused until the mechanics are in place (G2-b). |

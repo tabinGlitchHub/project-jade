@@ -25,6 +25,8 @@
 // Project Jade, goals 5 and 5b: the new-game settings screen. It looks like the Options menu: a header,
 // the rows (difficulty with its four choices on a second line, Nuzlocke, Start) and a help box that
 // explains the highlighted row. Birch's speech hands over to it; it hands over to CB2_NewGame.
+// After a lost Nuzlocke run (CB2_JadeRunLost) it first shows the "journey ends" text on a black screen,
+// then the same screen picks the next run's settings; NewGameInitData then keeps what a run carries over.
 
 #define tSelection data[0]
 #define tDifficulty data[1]
@@ -35,6 +37,7 @@ enum
     WIN_HEADER,
     WIN_ROWS,
     WIN_HELP,
+    WIN_STORY, // the lost-run text, white on black
 };
 
 // Pixel rows inside WIN_ROWS. Difficulty uses two lines: its label, then the choices.
@@ -47,16 +50,24 @@ enum
 #define FRAME_TILES   0x1A2
 #define FRAME_PALETTE 7
 #define TEXT_PALETTE  1
+#define STORY_PALETTE 15
+#define STORY_TILES   0x1B0 // after the frame tiles
 
 EWRAM_DATA static bool8 sHasPending = FALSE;
 EWRAM_DATA static u8 sPendingDifficulty = 0;
 EWRAM_DATA static bool8 sPendingNuzlocke = FALSE;
+EWRAM_DATA static bool8 sPendingNextRun = FALSE; // chosen on the lost-run screen
+EWRAM_DATA static bool8 sNextRunMode = FALSE;    // the screen is choosing the run after a lost one
+EWRAM_DATA static bool8 sShowStory = FALSE;      // show the lost-run text before the settings
 
+static void CB2_SetUpScreen(void);
+static void Task_LostRunStory(u8 taskId);
 static void Task_RunSettingsFadeIn(u8 taskId);
 static void Task_RunSettingsInput(u8 taskId);
 static void Task_RunSettingsFadeOut(u8 taskId);
 
 static const u8 sText_Header[] = _("NEW GAME SETTINGS");
+static const u8 sText_HeaderNextRun[] = _("NEXT RUN SETTINGS");
 static const u8 sText_Difficulty[] = _("DIFFICULTY");
 static const u8 sText_Nuzlocke[] = _("NUZLOCKE");
 static const u8 sText_Start[] = _("START");
@@ -95,7 +106,7 @@ static const struct JadeRunSettingsHelp sNuzlockeHelp[] =
     [FALSE] = {COMPOUND_STRING("Play without NUZLOCKE rules."),
                COMPOUND_STRING("")},
     [TRUE]  = {COMPOUND_STRING("Fainted POKéMON are lost, one catch"),
-               COMPOUND_STRING("per area. Rules not active yet.")},
+               COMPOUND_STRING("per area. A whiteout ends the run.")},
 };
 
 static const struct JadeRunSettingsHelp sStartHelp =
@@ -103,6 +114,19 @@ static const struct JadeRunSettingsHelp sStartHelp =
     COMPOUND_STRING("Begin with these settings. They"),
     COMPOUND_STRING("can't be changed later."),
 };
+
+static const struct JadeRunSettingsHelp sStartHelpNextRun =
+{
+    COMPOUND_STRING("Begin the next run with these"),
+    COMPOUND_STRING("settings. They can't be changed later."),
+};
+
+// Shown on a black screen after a lost Nuzlocke run, one page per A press.
+static const u8 sText_LostRun[] = _("Your last POKéMON has fallen.\p"
+                                    "{PLAYER}'s journey ends here.\p"
+                                    "But a new journey can begin.\n"
+                                    "Choose the settings for the next run.\p");
+static const u8 sStoryColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 
 // Plain names for the Options menu's read-only DIFFICULTY row.
 static const u8 *const sDifficultyNames[] =
@@ -119,8 +143,7 @@ static const u8 sText_DifficultyBoxStart[] = _("This run's difficulty is ");
 static const u8 sText_DifficultyBoxEnd[] = _(".\p");
 static const u8 sText_NuzlockeOffBox[] = _("NUZLOCKE is off for this run.");
 
-// Goal 5b's rules, one page each (jade/docs/design/NUZLOCKE.md §2). Until 5b is built the last page
-// says they aren't enforced yet; remove it in the change that enforces them.
+// Goal 5b's rules, one page each (jade/docs/design/NUZLOCKE.md §2, built in src/jade_nuzlocke.c).
 static const u8 sText_NuzlockeOnBox[] = _("NUZLOCKE is on for this run.\n"
                                           "These are its rules.\p"
                                           "A POKéMON that faints is dead. It's\n"
@@ -132,10 +155,9 @@ static const u8 sText_NuzlockeOnBox[] = _("NUZLOCKE is on for this run.\n"
                                           "A shiny can always be caught and\n"
                                           "doesn't use up the area.\p"
                                           "Every catch must get a nickname.\p"
-                                          "Your starter is ROUTE 101's catch.\n"
-                                          "Gifts and statics use up their area.\p"
-                                          "If you white out, the run is lost.\p"
-                                          "These rules aren't active yet.");
+                                          "Gifts and statics use up their area,\n"
+                                          "but your starter doesn't.\p"
+                                          "If you white out, the run is lost.");
 
 static const u16 sText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
 static const u16 sBg_Pal[] = {RGB(17, 18, 31)};
@@ -169,6 +191,15 @@ static const struct WindowTemplate sWindowTemplates[] =
         .paletteNum = TEXT_PALETTE,
         .baseBlock = 2 + 26 * 2 + 26 * 8,
     },
+    [WIN_STORY] = {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 7,
+        .width = 26,
+        .height = 5,
+        .paletteNum = STORY_PALETTE,
+        .baseBlock = STORY_TILES,
+    },
     DUMMY_WIN_TEMPLATE
 };
 
@@ -198,7 +229,20 @@ void JadeRunSettings_SetPending(enum DifficultyLevel difficulty, bool32 nuzlocke
 {
     sPendingDifficulty = difficulty;
     sPendingNuzlocke = nuzlocke;
+    sPendingNextRun = FALSE;
     sHasPending = TRUE;
+}
+
+// The pending settings start the run after a lost one: NewGameInitData keeps the trainer ID and park.
+void JadeRunSettings_SetPendingNextRun(enum DifficultyLevel difficulty, bool32 nuzlocke)
+{
+    JadeRunSettings_SetPending(difficulty, nuzlocke);
+    sPendingNextRun = TRUE;
+}
+
+bool32 JadeRunSettings_IsNextRun(void)
+{
+    return sHasPending && sPendingNextRun;
 }
 
 // Called at the end of NewGameInitData, after the save was wiped. Without a pending choice (the dev
@@ -208,6 +252,7 @@ void JadeRunSettings_ApplyPending(void)
     if (!sHasPending)
         return;
     sHasPending = FALSE;
+    sPendingNextRun = FALSE;
 
     SetCurrentDifficultyLevel(sPendingDifficulty);
     if (sPendingNuzlocke)
@@ -231,9 +276,14 @@ const struct JadeRunSettingsHelp *JadeRunSettings_GetHelp(enum JadeRunSettingsRo
         return &sDifficultyHelp[value < PLAYER_DIFFICULTY_COUNT ? value : DIFFICULTY_NORMAL];
     case JADE_RUN_ROW_NUZLOCKE:
         return &sNuzlockeHelp[value != FALSE];
-    default:
-        return &sStartHelp;
+    default: // START: value is TRUE on the lost-run screen
+        return value ? &sStartHelpNextRun : &sStartHelp;
     }
+}
+
+const u8 *JadeRunSettings_GetLostRunText(void)
+{
+    return sText_LostRun;
 }
 
 const u8 *JadeRun_GetDifficultyName(enum DifficultyLevel difficulty)
@@ -340,14 +390,21 @@ static void DrawRowLabels(void)
 static void DrawHeader(void)
 {
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_Header, 8, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sNextRunMode ? sText_HeaderNextRun : sText_Header, 8, 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
 }
 
 static void DrawHelp(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u32 value = (tSelection == JADE_RUN_ROW_DIFFICULTY) ? tDifficulty : tNuzlocke;
+    u32 value;
+
+    if (tSelection == JADE_RUN_ROW_DIFFICULTY)
+        value = tDifficulty;
+    else if (tSelection == JADE_RUN_ROW_NUZLOCKE)
+        value = tNuzlocke;
+    else
+        value = sNextRunMode;
     const struct JadeRunSettingsHelp *help = JadeRunSettings_GetHelp(tSelection, value);
 
     FillWindowPixelBuffer(WIN_HELP, PIXEL_FILL(1));
@@ -401,7 +458,24 @@ static void DrawFrames(void)
     CopyBgTilemapBufferToVram(1);
 }
 
+// Birch's speech: settings for a new game.
 void CB2_JadeRunSettings(void)
+{
+    sNextRunMode = FALSE;
+    sShowStory = FALSE;
+    SetMainCallback2(CB2_SetUpScreen);
+}
+
+// A lost Nuzlocke run (CB2_WhiteOut, or Continue on a save of one): the text, then the next run's settings.
+void CB2_JadeRunLost(void)
+{
+    sNextRunMode = TRUE;
+    sShowStory = TRUE;
+    SetMainCallback1(NULL); // the field's, still set after a battle
+    SetMainCallback2(CB2_SetUpScreen);
+}
+
+static void CB2_SetUpScreen(void)
 {
     switch (gMain.state)
     {
@@ -427,7 +501,7 @@ void CB2_JadeRunSettings(void)
         SetGpuReg(REG_OFFSET_WIN0V, 0);
         SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG1);
         SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
+        SetGpuReg(REG_OFFSET_BLDCNT, sShowStory ? 0 : BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 4);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
@@ -443,6 +517,15 @@ void CB2_JadeRunSettings(void)
         gMain.state++;
         break;
     case 3:
+        if (sShowStory)
+        {
+            static const u16 sBlack[] = {RGB_BLACK};
+
+            LoadPalette(sBlack, BG_PLTT_ID(0), sizeof(sBlack));
+            Menu_LoadStdPalAt(BG_PLTT_ID(STORY_PALETTE));
+            gMain.state++;
+            break;
+        }
         // Frame 0: the save's frame type isn't set yet on a new game.
         LoadBgTiles(1, GetWindowFrameTilesPal(0)->tiles, 0x120, FRAME_TILES);
         LoadPalette(sBg_Pal, BG_PLTT_ID(0), sizeof(sBg_Pal));
@@ -451,6 +534,14 @@ void CB2_JadeRunSettings(void)
         gMain.state++;
         break;
     case 4:
+        if (sShowStory)
+        {
+            FillWindowPixelBuffer(WIN_STORY, PIXEL_FILL(0));
+            PutWindowTilemap(WIN_STORY);
+            CopyWindowToVram(WIN_STORY, COPYWIN_FULL);
+            gMain.state++;
+            break;
+        }
         PutWindowTilemap(WIN_HEADER);
         PutWindowTilemap(WIN_ROWS);
         PutWindowTilemap(WIN_HELP);
@@ -461,12 +552,23 @@ void CB2_JadeRunSettings(void)
         break;
     case 5:
     {
-        u8 taskId = CreateTask(Task_RunSettingsFadeIn, 0);
-        s16 *data = gTasks[taskId].data;
+        u8 taskId;
+        s16 *data;
 
+        if (sShowStory)
+        {
+            CreateTask(Task_LostRunStory, 0);
+            gMain.state++;
+            break;
+        }
+        taskId = CreateTask(Task_RunSettingsFadeIn, 0);
+        data = gTasks[taskId].data;
         tSelection = JADE_RUN_ROW_DIFFICULTY;
-        tDifficulty = DIFFICULTY_NORMAL;
-        tNuzlocke = FALSE;
+        // The next run starts from the lost run's settings (not yet reset).
+        tDifficulty = sNextRunMode ? GetCurrentDifficultyLevel() : DIFFICULTY_NORMAL;
+        if (tDifficulty >= PLAYER_DIFFICULTY_COUNT)
+            tDifficulty = DIFFICULTY_NORMAL;
+        tNuzlocke = sNextRunMode ? JadeRun_IsNuzlocke() : FALSE;
         DrawDifficultyChoices(tDifficulty);
         DrawNuzlockeChoices(tNuzlocke);
         CopyWindowToVram(WIN_ROWS, COPYWIN_FULL);
@@ -482,6 +584,42 @@ void CB2_JadeRunSettings(void)
         return;
     }
 }
+
+#define tStoryState data[0]
+
+static void Task_LostRunStory(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (tStoryState)
+    {
+    case 0:
+        if (gPaletteFade.active)
+            break;
+        StringExpandPlaceholders(gStringVar4, sText_LostRun);
+        gTextFlags.canABSpeedUpPrint = TRUE;
+        AddTextPrinterParameterized4(WIN_STORY, FONT_NORMAL, 0, 1, 0, 0, sStoryColors, GetPlayerTextSpeedDelay(), gStringVar4);
+        tStoryState++;
+        break;
+    case 1:
+        RunTextPrinters();
+        if (IsTextPrinterActiveOnWindow(WIN_STORY))
+            break;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        tStoryState++;
+        break;
+    case 2:
+        if (gPaletteFade.active)
+            break;
+        DestroyTask(taskId);
+        FreeAllWindowBuffers();
+        sShowStory = FALSE;
+        SetMainCallback2(CB2_SetUpScreen); // the same screen again, now with the settings
+        break;
+    }
+}
+
+#undef tStoryState
 
 static void Task_RunSettingsFadeIn(u8 taskId)
 {
@@ -508,7 +646,11 @@ static void Task_RunSettingsInput(u8 taskId)
         if (tSelection == JADE_RUN_ROW_START)
         {
             PlaySE(SE_SELECT);
-            JadeRunSettings_SetPending(tDifficulty, tNuzlocke);
+            if (sNextRunMode)
+                JadeRunSettings_SetPendingNextRun(tDifficulty, tNuzlocke);
+            else
+                JadeRunSettings_SetPending(tDifficulty, tNuzlocke);
+            sNextRunMode = FALSE;
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gTasks[taskId].func = Task_RunSettingsFadeOut;
         }

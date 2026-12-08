@@ -251,6 +251,10 @@ enum Gender
 #define OPTIONS_ANIM_SPEED_X4 2
 #define OPTIONS_ANIM_SPEED_X8 3
 
+// Project Jade, goal 5b (Nuzlocke): sizes of the SaveBlock3 data (jade/docs/design/NUZLOCKE.md §7).
+#define JADE_CATCH_LOG_SIZE 120 // species caught in a run; a Nuzlocke run catches about 90
+#define JADE_AREA_BYTES     32  // one bit per map section (mapsec_u8_t), for the first-encounter rule
+
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,

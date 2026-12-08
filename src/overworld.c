@@ -33,6 +33,8 @@
 #include "item.h"
 #include "item_icon.h"
 #include "jade_dev.h"
+#include "jade_nuzlocke.h"
+#include "jade_run_settings.h"
 #include "line_break.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -1934,15 +1936,18 @@ static bool8 RunFieldCallback(void)
 
 void CB2_NewGame(void)
 {
+    bool32 nextRun;
+
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag();
     NewGameInitData();
+    nextRun = JadeNuzlocke_SaveNextRun(); // Project Jade, goal 5b (N-4): the run after a lost one is saved at once
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || nextRun) // Project Jade, goal 5b (N-6): the run after a lost one starts in Littleroot Town
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
@@ -1966,6 +1971,8 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
+        if (JadeNuzlocke_TryLoseRun()) // Project Jade, goal 5b: with Nuzlocke on, a whiteout loses the run
+            return;
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
@@ -2127,6 +2134,11 @@ void CB2_ContinueSavedGame(void)
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
+    if (JadeNuzlocke_IsRunLost()) // Project Jade, goal 5b: a lost run was saved; pick the next run's settings
+    {
+        SetMainCallback2(CB2_JadeRunLost);
+        return;
+    }
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 

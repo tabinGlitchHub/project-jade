@@ -7,7 +7,9 @@
 // Project Jade: 15564 = Gen 1-3 species pool (smaller dexSeen/dexCaught arrays). Vanilla expansion: 15568.
 #define T_SAVEBLOCK1_SIZE 15564
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 4
+// Project Jade: 520 = goal 5b Nuzlocke fields appended at the end (catch log, park, area bits, run lost).
+// Vanilla expansion: 4. Saves from before them load the new fields as zero.
+#define T_SAVEBLOCK3_SIZE 520
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")

@@ -213,9 +213,12 @@ TEST("Settings screen: every help line fits its box")
         EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
         EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
     }
-    help = JadeRunSettings_GetHelp(JADE_RUN_ROW_START, 0);
-    EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
-    EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
+    for (u32 nextRun = 0; nextRun < 2; nextRun++) // a new game, or the run after a lost one (goal 5b)
+    {
+        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_START, nextRun);
+        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
+        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
+    }
 }
 
 // A dialogue box message: every line fits the 27-tile box with room for the down arrow after it, and

@@ -24,6 +24,7 @@
 #include "follower_npc.h"
 #include "item.h"
 #include "item_menu.h"
+#include "jade_nuzlocke.h"
 #include "item_use.h"
 #include "mail.h"
 #include "main.h"
@@ -1136,6 +1137,10 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
     else if (FlagGet(WE_FLAG_NO_CATCHING) || !IsAllowedToUseBag())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
+    else if (JadeNuzlocke_GetCatchRule() == JADE_CATCH_BLOCKED_AREA)
+        return BALL_THROW_UNABLE_NUZLOCKE_AREA;
+    else if (JadeNuzlocke_GetCatchRule() == JADE_CATCH_BLOCKED_DUPE)
+        return BALL_THROW_UNABLE_NUZLOCKE_DUPE;
 
     return BALL_THROW_ABLE;
 }
@@ -1148,6 +1153,10 @@ bool32 CanThrowBall(void)
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
+// Project Jade, goal 5b (Nuzlocke)
+static const u8 sText_CantThrowPokeBall_NuzlockeArea[] = _("Only the first POKéMON met in\nan area can be caught!\p");
+static const u8 sText_CantThrowPokeBall_NuzlockeDupe[] = _("You already caught one of its\nfamily. It can't be caught!\p");
+static const u8 sText_CantRevive_NuzlockeDead[] = _("It's dead. Nothing can bring\nit back!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
@@ -1262,6 +1271,14 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             failStr = sText_CantThrowPokeBall_Disabled;
             cannotUse = TRUE;
             break;
+        case BALL_THROW_UNABLE_NUZLOCKE_AREA:
+            failStr = sText_CantThrowPokeBall_NuzlockeArea;
+            cannotUse = TRUE;
+            break;
+        case BALL_THROW_UNABLE_NUZLOCKE_DUPE:
+            failStr = sText_CantThrowPokeBall_NuzlockeDupe;
+            cannotUse = TRUE;
+            break;
         }
         break;
     case EFFECT_ITEM_INCREASE_ALL_STATS:
@@ -1300,7 +1317,14 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
         break;
     case EFFECT_ITEM_REVIVE:
         if (hp != 0)
+        {
             cannotUse = TRUE;
+        }
+        else if (mon != NULL && JadeNuzlocke_IsDeadInBattle(mon)) // Project Jade, goal 5b
+        {
+            failStr = sText_CantRevive_NuzlockeDead;
+            cannotUse = TRUE;
+        }
         break;
     case EFFECT_ITEM_RESTORE_PP:
         if (GetItemEffect(itemId)[4] == ITEM4_HEAL_PP)

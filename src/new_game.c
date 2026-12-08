@@ -52,6 +52,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "jade_nuzlocke.h"
 #include "jade_run_settings.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -165,6 +166,7 @@ void NewGameInitData(void)
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
+    JadeNuzlocke_KeepAcrossReset(); // Project Jade, goal 5b: the run after a lost one keeps the trainer ID and park
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
 
@@ -183,6 +185,7 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
     gSaveBlock2Ptr->gcnLinkFlags = 0;
     InitPlayerTrainerId();
+    JadeNuzlocke_RestoreAcrossReset(); // Project Jade, goal 5b: after ClearSav3 and the new ID
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
@@ -237,6 +240,7 @@ void NewGameInitData(void)
     ResetDexNav();
     ClearFollowerNPCData();
     JadeRunSettings_ApplyPending(); // Project Jade, goal 5: the settings screen's choices, after the wipe
+    JadeNuzlocke_SkipIntroForNextRun(); // Project Jade, goal 5b: the run after a lost one starts in Littleroot
 }
 
 static void ResetMiniGamesRecords(void)
