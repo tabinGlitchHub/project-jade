@@ -63,6 +63,7 @@ Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl::
 	lock
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_WAILMER_PAIL, Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail
+	call JadeGifts_EventScript_FlowerShopSunStone @ Project Jade (G3-j)
 	msgbox Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
 	release
 	end
@@ -73,6 +74,7 @@ Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_WAILMER_PAIL
+	call JadeGifts_EventScript_FlowerShopSunStone @ Project Jade (G3-j)
 	release
 	end
 

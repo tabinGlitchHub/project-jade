@@ -1,4 +1,4 @@
-# Session handoff (2026-12-09)
+# Session handoff (2026-12-09, evening)
 
 Where the last session stopped, for the next one. Read [flows/README.md](flows/README.md) first, then
 this. Decisions are in [ROADMAP.md](ROADMAP.md) (the source of truth); this page only says what is in
@@ -6,62 +6,62 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- Everything below is committed on `main` as `e8f81064bc` (2026-12-09), **not pushed**. Push only
-  when the user asks, and check `git status` for `.gba`, `.sav` or the ROM folder first (the remote is
-  public).
-- `py jade/tools/jade.py build`: OK. `py jade/tools/jade.py check`: 5,733 passed, 0 failed, 2
+- `main` is at `634a1be519` plus **uncommitted** work from this session (below). Nothing is pushed. Commit or
+  push only when the user asks, and check `git status` for `.gba`, `.sav` or the ROM folder first (the
+  remote is public).
+- `py jade/tools/jade.py build`: OK. `py jade/tools/jade.py check`: 5,738 passed, 0 failed, 2
   assumption failures that were there before (Tera Revelation Dance).
-- Flows render cleanly: 10 diagrams, 0 errors.
 
-Work in that commit, by goal:
+## This session: evolution items (G3-j)
 
 | Work | Status |
 |---|---|
-| Goal 3: tickets from NPCs, shops selling evolution items, placer item mode, generated statics/items (G3-a to G3-i) | Built and tested. `jade.py avail` = 430/432 (Zorua/Zoroark wait for Zorua part 2). The user places Pokémon, statics and items with `jade.py placer`; **Claude never chooses placements**. |
-| Goal 10, rogue Zorua part 1 (G10-a): Route 102 theft, Petalburg sighting, Woods chase battle | Built and tested. The user played it in the test ROM: the scenes work. |
-| Dev boot ROMs: `py jade/tools/jade.py play --rogue` / `--battle` | Built. The rogue test save follows the vanilla flag order up to Oldale and leaves Petalburg untouched (`Debug_EventScript_JadeRogueTest_Setup` in `data/scripts/debug.inc`). |
-| Park gate, N-8 changed (user, 2026-12-09): open-sided gate, no gatehouse map | Built and tested ("Park gate" tests in `test/jade_park.c`), **not yet playtested**. |
+| Navel Rock Bottom Unown table | Removed at the user's request ("not important"). Navel Rock has no wild Pokémon, as in vanilla. |
+| 39 evolution item balls | In `jade/input/placements.json` (note "evolution item") and applied to the maps. Chosen by Claude at the user's request; the user may move them in the placer. |
+| 12 NPC gifts | `data/scripts/jade_gifts.inc`, flags `FLAG_JADE_GIFT_*` 0x2A0–0x2AB, test `test/jade_gifts.c`. **Not yet playtested.** |
+| `jade.py avail` | Counts the gifts as item sources (`JADE_GIFT` pattern in `availability.py`). |
 
-## Park gate details (new this session)
+The full list and the rules the user set are in ROADMAP decision G3-j. Their corrections to the first
+proposal: no gym-leader gifts except Wattson; Mr. Stone gives the Upgrade on a *later* visit (not with the
+Exp. Share); the King's Rock comes from the Trick Master, not a fisherman; Prism Scale's second copy waits
+for a side quest the user writes.
 
-- Littleroot: a lab-style 3×4 gate at x 0–2, y 15–18, open on the right; walk-in tile (2,18) = warp 3 →
-  park warp 0. Sign at (3,17). The old hut area (x 0–2, y 11–16) is grass now.
-- Park: the mirrored gate at x 15–17, y 3–6; walk-in tile (15,6) → Littleroot warp 3. The attendant
-  (Camper, `LittlerootPark_EventScript_Attendant`) stands at (14,5).
-- Four new blocks were appended to `gTileset_Petalburg`: metatiles 656/657 (open side facing right, upper/lower)
-  and 658/659 (facing left); the lower ones are `MB_NON_ANIMATED_DOOR`. 12 tiles were also appended to
-  `tiles.png` (now 128×88, still 4-bit indexed).
-- `data/maps/LittlerootTown_ParkGate` is deleted (it was last in `gMapGroup_IndoorLittleroot`).
-- Previews: `jade/tools/mapview.py` renders any map (`mapview.render_map("MAP_...")` returns PNG bytes).
+How the gifts behave:
+- Each gift is a `jade_gift` macro line. The NPC's script `call`s it after its usual reward. It returns
+  at once if the flag is set; with a full bag it shows "bag is full" and returns, so the NPC's script
+  carries on.
+- NPCs who stay in the world also call it from their later talk, so a full bag or an old save can
+  still collect: Mr. Stone, Cozmo, Wattson, the Weather scientist, the flower shop girl, the Day Care
+  Man, Wally's aunt. The Trick Master gives any missed gift with the next puzzle reward.
+- Steven (Granite Cave) and Capt. Stern (Oceanic Museum) leave after their scene. Their gifts (Metal Coat,
+  Deep Sea Tooth) are given once, and saves already past those scenes don't get them.
+- Mr. Stone: the Exp. Share scene sets `FLAG_TEMP_1`, so the Upgrade comes on the next visit.
 
-## Next steps (waiting on the user)
+## Next steps
 
-1. The user playtests the rebuilt `out/project-jade-rogue.gba` (`play --rogue`) and the park gate; fix
-   what they report.
-2. The user places items/statics in the placer. After any direct edit to `jade/input/placements.json`,
-   tell them to reload the placer page.
-3. The user writes Zorua part 2 (encounters up to the guaranteed catch at the Victory Road entrance).
-4. Later cycle, not now: a walkable pond in the park where water Pokémon appear (user, 2026-12-09).
-5. Goal 2 (PSS team fixes) is paused after batch 1; two open calls are written in ROADMAP goal 2. Ask
-   about them only when it resumes.
-6. Still-open offers: Fairy TMs; restoring 9 Gen 7+ Fairy level-up moves.
+1. The user playtests the gifts and the item balls. Easy checks: Day Care Man (Oval Stone on first talk),
+   flower shop girl (Sun Stone), Wally's aunt (Dawn Stone).
+2. Prism Scale side quest: the user writes it; then add its reward (second Prism Scale).
+3. Still waiting from last session: playtest of the open-sided park gate (N-8) and `play --rogue`; Zorua
+   part 2 (the user writes it); the walkable pond in the park (later cycle); goal 2 PSS fixes (paused).
+4. Still-open offers: Fairy TMs; restoring 9 Gen 7+ Fairy level-up moves.
 
 Ask before starting any new goal.
 
-## Rules the user stressed this session
+## Rules the user stressed
 
-- Don't disturb vanilla story flags. Jade features use their own vars/flags (Zorua: `VAR_JADE_ROGUE_ZORUA`
-  0x4083, `FLAG_JADE_CHASE_BATTLE` 0x4D, `FLAG_JADE_NO_RUNNING`, temp flags 1D–1F).
-- Test setups must reproduce the vanilla state at that point of the story, not shortcuts. If a shortcut
-  leaves something odd in the world (trucks, early Scott), the user reads it as a bug.
+- Don't disturb vanilla story flags. Jade features use their own vars/flags.
+- Test setups must reproduce the vanilla state at that point of the story, not shortcuts.
+- Rewards are on top of vanilla ones; don't remove or move vanilla items.
+- After any direct edit to `jade/input/placements.json`, tell the user to reload the placer page.
 
 ## Gotchas learned
 
-- Overworld script tests (`RUN_OVERWORLD_SCRIPT`) can't run `msgbox`/`lockall`: put the testable part
-  in a `_Setup` label that `return`s.
-- Battle tests: `FINALLY` needs `PARAMETRIZE`; flee messages start with `{PLAY_SE SE_FLEE}`; every
-  player Pokémon needs a Speed when speeds are compared.
-- A wild Pokémon can't steal with Thief in this engine (`CanStealItem`).
-- `tiles.png` of a tileset must be saved as 4-bit indexed.
-- Edge headless check of the flows: run it from PowerShell with its own `--user-data-dir`. From Git
-  Bash it produced an empty file.
+- `label::` doesn't work inside a gas `.macro` (the `::` shorthand is handled before macros expand): use
+  `.global \label` and `\label:`.
+- Finding item spots: berry-tree rows look like dead ends to a tile search. Skip soil and tiles next to
+  berry trees. The scratch scripts used for this (tile stage by HM gate, dead-end ranking, contact sheets)
+  were throwaway and are not in the repo; `mapview.tile_info` gives the safety reasons.
+- Safari Zone Northeast and Southeast are the post-game extension; don't count them as before gym 6.
+- Overworld script tests (`RUN_OVERWORLD_SCRIPT`) can't run `msgbox`: test the gates (a script that
+  reaches a final `setvar` returned without giving anything).

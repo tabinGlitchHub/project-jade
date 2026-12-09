@@ -392,6 +392,7 @@ Route110_TrickHouseEntrance_EventScript_GivePuzzle7Reward::
 	end
 
 Route110_TrickHouseEntrance_EventScript_GotReward::
+	call JadeGifts_EventScript_TrickMaster @ Project Jade (G3-j)
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 3
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp

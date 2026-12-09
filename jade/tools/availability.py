@@ -279,6 +279,7 @@ def gift_sources(w: World, placements: dict | None = None) -> dict[str, list[str
 
 # ------------------------------------------------------------------ items
 ITEM_CMD = re.compile(r"^\s*(?:giveitem|finditem|additem)\s+(ITEM_\w+)", re.M)
+JADE_GIFT = re.compile(r"^\s*jade_gift\s+(\w+)\s*,\s*\w+\s*,\s*(ITEM_\w+)", re.M)
 
 
 def item_sources(w: World, wild: dict[str, list[str]], placements: dict | None = None) -> dict[str, list[str]]:
@@ -303,6 +304,10 @@ def item_sources(w: World, wild: dict[str, list[str]], placements: dict | None =
         where = w.map_label(m["id"]) if m else f"script {p.stem}"
         for item in ITEM_CMD.findall(text):
             out[item].append(f"{where} (given)")
+        for label, item in JADE_GIFT.findall(text):  # G3-j: data/scripts/jade_gifts.inc
+            camel = "".join(part.title() for part in item.removeprefix("ITEM_").split("_"))
+            who = label.removeprefix("JadeGifts_EventScript_").removesuffix(camel)
+            out[item].append(f"{re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', who)} (gift)")
         for label in re.findall(r"^\s*pokemart\s+(\w+)", text, re.M):
             body = re.search(rf"^{label}:\s*\n(.*?)pokemartlistend", text, re.M | re.S)
             if body:

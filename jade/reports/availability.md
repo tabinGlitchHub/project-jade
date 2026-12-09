@@ -92,10 +92,10 @@ or evolves from it). Members found another way too are listed as such.
 | 62 | Poliwrath | Route 111 (super rod 5%, Lv35-45); Seafloor Cavern Room 3 (grass 1%, Lv36-36); Seafloor Cavern Room 4 (grass 1%, Lv36-36); +2 more |
 | 63 | Abra | Route 116 (grass 10%, Lv7-7); Granite Cave 1F (grass 10%, Lv8-8); Granite Cave B 1F (grass 10%, Lv9-9); +5 more |
 | 64 | Kadabra | Mt Pyre Exterior (grass 10%, Lv29-29); Mt Pyre Summit (grass 10%, Lv27-27); evolve Abra (Lv16) |
-| 65 | Alakazam | Mt Pyre Exterior (grass 2%, Lv26-28) |
+| 65 | Alakazam | Mt Pyre Exterior (grass 2%, Lv26-28); evolve Kadabra (Linking Cord) |
 | 66 | Machop | Granite Cave 1F (grass 1%, Lv6-14); Fiery Path (grass 15%, Lv15-16); breed Machoke; +1 more |
 | 67 | Machoke | Victory Road B 1F (grass 10%, Lv38-38); Victory Road B 2F (grass 10%, Lv42-42); evolve Machop (Lv28) |
-| 68 | Machamp | Victory Road B 1F (grass 5%, Lv42-42); Victory Road B 2F (grass 5%, Lv44-44) |
+| 68 | Machamp | Victory Road B 1F (grass 5%, Lv42-42); Victory Road B 2F (grass 5%, Lv44-44); evolve Machoke (Linking Cord) |
 | 69 | Bellsprout | Route 117 (grass 20%, Lv13-14); Route 117 (night grass 10%, Lv13-13); breed Weepinbell; +1 more |
 | 70 | Weepinbell | evolve Bellsprout (Lv21) |
 | 71 | Victreebel | evolve Weepinbell (Leaf Stone) |
@@ -103,7 +103,7 @@ or evolves from it). Members found another way too are listed as such.
 | 73 | Tentacruel | Abandoned Ship Rooms B 1F (surf 1%, Lv30-35); Abandoned Ship Rooms B 1F (super rod 20%, Lv20-35); Route 130 (surf 95%, Lv5-35); +3 more |
 | 74 | Geodude | Route 111 (Rock Smash 65%, Lv10-20); Route 114 (Rock Smash 100%, Lv5-20); Rusturf Tunnel (grass 20%, Lv5-8); +12 more |
 | 75 | Graveler | Route 111 (grass 4%, Lv20-20); Victory Road B 1F (Rock Smash 65%, Lv30-40); Magma Hideout 1F (grass 9%, Lv30-30); +5 more |
-| 76 | Golem | Desert Underpass (grass 2%, Lv44-45) |
+| 76 | Golem | Desert Underpass (grass 2%, Lv44-45); evolve Graveler (Linking Cord) |
 | 77 | Ponyta | Route 117 (grass 8%, Lv14-14); Magma Hideout 1F (grass 30%, Lv27-29); Magma Hideout 2F 1R (grass 30%, Lv27-29); +2 more |
 | 78 | Rapidash | Magma Hideout 1F (grass 2%, Lv32-33); Magma Hideout 2F 1R (grass 2%, Lv32-33); Magma Hideout 3F 3R (grass 1%, Lv32-32); +1 more |
 | 79 | Slowpoke | Route 103 (super rod 40%, Lv30-35); Abandoned Ship Hidden Floor Corridors (surf 30%, Lv5-35); Safari Zone Southwest (grass 20%, Lv27-27); +7 more |
@@ -121,7 +121,7 @@ or evolves from it). Members found another way too are listed as such.
 | 91 | Cloyster | Route 104 (super rod 1%, Lv40-45); Seafloor Cavern Room 6 (super rod 1%, Lv40-45); Seafloor Cavern Room 7 (surf 5%, Lv30-35); +2 more |
 | 92 | Gastly | Mt Pyre 1F (grass 20%, Lv25-26); Mt Pyre 2F (grass 20%, Lv25-26); Petalburg Woods (night grass 20%, Lv5-5); +2 more |
 | 93 | Haunter | Mt Pyre 1F (grass 2%, Lv24-29); Mt Pyre 2F (grass 1%, Lv29-29); Mt Pyre 3F (grass 20%, Lv25-26); +4 more |
-| 94 | Gengar | Mt Pyre 3F (grass 1%, Lv29-29); Mt Pyre 4F (grass 1%, Lv25-25); Mt Pyre 5F (grass 1%, Lv25-25); +1 more |
+| 94 | Gengar | Mt Pyre 3F (grass 1%, Lv29-29); Mt Pyre 4F (grass 1%, Lv25-25); Mt Pyre 5F (grass 1%, Lv25-25); +2 more |
 | 95 | Onix | Route 111 (grass 10%, Lv21-21); Route 111 (night grass 10%, Lv21-21); breed Steelix |
 | 96 | Drowzee | Jagged Pass (grass 10%, Lv21-21); breed Hypno |
 | 97 | Hypno | evolve Drowzee (Lv26) |
@@ -377,7 +377,7 @@ or evolves from it). Members found another way too are listed as such.
 | 347 | Anorith | Mirage Island (Route 130, appears on some days) (grass 20%, Lv30-30); Route 130 (night grass 20%, Lv30-30); Rustboro City Devon Corp 2F (gift, Lv20); +1 more |
 | 348 | Armaldo | evolve Anorith (Lv40) |
 | 349 | Feebas | Route 111 (surf 5%, Lv5-30); Route 115 (surf 1%, Lv25-30); Route 120 (surf 4%, Lv5-10); +2 more |
-| 350 | Milotic | Route 120 (surf 1%, Lv20-30); evolve Feebas (level up, high Beauty (Pokéblocks)) |
+| 350 | Milotic | Route 120 (surf 1%, Lv20-30); evolve Feebas (level up, high Beauty (Pokéblocks)); evolve Feebas (Prism Scale) |
 | 351 | Castform | Route 119 Weather Institute 2F (gift, Lv25) |
 | 352 | Kecleon | Route 118 (grass 10%, Lv26-26); Route 123 (grass 1%, Lv25-25); Route 120 (static battle, Lv30); +1 more |
 | 353 | Shuppet | Mt Pyre 1F (grass 28%, Lv24-29); Route 121 (grass 30%, Lv26-28); Route 123 (grass 20%, Lv26-26); +8 more |
@@ -478,7 +478,7 @@ Enabled in the build. Listed for information: the pool counts species, not forms
 | PERSIAN_ALOLA | yes | Route 120 (grass 10%, Lv27-27); Safari Zone Southwest (grass 5%, Lv25-25) |
 | GEODUDE_ALOLA | yes | Rusturf Tunnel (grass 2%, Lv5-8); Granite Cave B 2F (Rock Smash 10%, Lv5-20) |
 | GRAVELER_ALOLA | yes | Safari Zone North (grass 5%, Lv31-31); Victory Road B 1F (Rock Smash 5%, Lv35-40) |
-| GOLEM_ALOLA | yes | Safari Zone North (grass 1%, Lv29-29) |
+| GOLEM_ALOLA | yes | Safari Zone North (grass 1%, Lv29-29); evolve Graveler (Linking Cord) |
 | GRIMER_ALOLA | yes | Route 110 (grass 8%, Lv12-12); Seafloor Cavern Room 7 (grass 5%, Lv35-35) |
 | MUK_ALOLA | yes | Seafloor Cavern Room 7 (grass 4%, Lv34-34); evolve Grimer (Lv38) |
 | EXEGGUTOR_ALOLA | yes | Mirage Island (Route 130, appears on some days) (grass 10%, Lv30-39); Safari Zone Northwest (grass 1%, Lv29-29) |

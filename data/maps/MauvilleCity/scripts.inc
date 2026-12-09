@@ -435,11 +435,13 @@ MauvilleCity_EventScript_CompletedNewMauville::
 	giveitem ITEM_TM_THUNDERBOLT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON
+	call JadeGifts_EventScript_WattsonElectirizer @ Project Jade (G3-j)
 	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
 	release
 	end
 
 MauvilleCity_EventScript_ReceivedThunderbolt::
+	call JadeGifts_EventScript_WattsonElectirizer @ Project Jade (G3-j)
 	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
 	release
 	end

@@ -6853,19 +6853,6 @@
           }
         }
       }
-    },
-    "MAP_NAVEL_ROCK_BOTTOM": {
-      "land_mons": {
-        "isNew": true,
-        "encounter_rate": 2,
-        "slots": {
-          "0": {
-            "species": "SPECIES_UNOWN",
-            "min_level": 5,
-            "max_level": 5
-          }
-        }
-      }
     }
   },
   "static": [
@@ -7839,6 +7826,396 @@
       "note": "",
       "x": 6,
       "y": 57,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_PETALBURG_WOODS",
+      "item": "ITEM_BLACK_AUGURITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 45,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "item": "ITEM_GALARICA_CUFF",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 25,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "item": "ITEM_GALARICA_CUFF",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 6,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE117",
+      "item": "ITEM_GALARICA_WREATH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 36,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE103",
+      "item": "ITEM_GALARICA_WREATH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 59,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE123",
+      "item": "ITEM_PEAT_BLOCK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 51,
+      "y": 13,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_PEAT_BLOCK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 3,
+      "y": 49,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_RAZOR_CLAW",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 17,
+      "y": 74,
+      "elevation": 5
+    },
+    {
+      "map": "MAP_JAGGED_PASS",
+      "item": "ITEM_RAZOR_CLAW",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 22,
+      "y": 32,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_RAZOR_FANG",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 35,
+      "y": 32,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE112",
+      "item": "ITEM_RAZOR_FANG",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 18,
+      "y": 44,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE113",
+      "item": "ITEM_METAL_COAT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 56,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE114",
+      "item": "ITEM_SHINY_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 7,
+      "y": 47,
+      "elevation": 4
+    },
+    {
+      "map": "MAP_ROUTE121",
+      "item": "ITEM_SHINY_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 60,
+      "y": 13,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_GRANITE_CAVE_B2F",
+      "item": "ITEM_DUSK_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 2,
+      "y": 18,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_EXTERIOR",
+      "item": "ITEM_DUSK_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 7,
+      "y": 25,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_GRANITE_CAVE_B1F",
+      "item": "ITEM_LINKING_CORD",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 12,
+      "y": 20,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_RUSTURF_TUNNEL",
+      "item": "ITEM_PROTECTOR",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 8,
+      "y": 1,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_ELECTIRIZER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 35,
+      "y": 38,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_FIERY_PATH",
+      "item": "ITEM_MAGMARIZER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 5,
+      "y": 21,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119_WEATHER_INSTITUTE_2F",
+      "item": "ITEM_DUBIOUS_DISC",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 5,
+      "y": 3,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_5F",
+      "item": "ITEM_REAPER_CLOTH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 0,
+      "y": 8,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ABANDONED_SHIP_ROOMS_B1F",
+      "item": "ITEM_REAPER_CLOTH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 24,
+      "y": 7,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS",
+      "item": "ITEM_DEEP_SEA_SCALE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 37,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SEAFLOOR_CAVERN_ROOM1",
+      "item": "ITEM_DEEP_SEA_SCALE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 13,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE108",
+      "item": "ITEM_DEEP_SEA_TOOTH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 22,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_PRISM_SCALE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 34,
+      "y": 83,
+      "elevation": 4
+    },
+    {
+      "map": "MAP_ROUTE106",
+      "item": "ITEM_OVAL_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 39,
+      "y": 12,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE110",
+      "item": "ITEM_UPGRADE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 31,
+      "y": 42,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE118",
+      "item": "ITEM_THUNDER_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 47,
+      "y": 15,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE105",
+      "item": "ITEM_WATER_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 16,
+      "y": 45,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_NORTHWEST",
+      "item": "ITEM_LEAF_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 19,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE115",
+      "item": "ITEM_DAWN_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 24,
+      "y": 22,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_FIRE_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 26,
+      "y": 25,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_METEOR_FALLS_1F_1R",
+      "item": "ITEM_DRAGON_SCALE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 3,
+      "y": 36,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_METEOR_FALLS_1F_2R",
+      "item": "ITEM_DRAGON_SCALE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 18,
+      "y": 14,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
+      "item": "ITEM_ICE_STONE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 2,
+      "y": 17,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE114",
+      "item": "ITEM_PROTECTOR",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 27,
+      "y": 48,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_CHIMNEY",
+      "item": "ITEM_MAGMARIZER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item",
+      "x": 8,
+      "y": 13,
       "elevation": 3
     }
   ]

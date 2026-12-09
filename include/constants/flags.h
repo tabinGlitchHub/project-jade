@@ -97,8 +97,8 @@
 #define FLAG_JADE_STATIC_20_HIDE 0x4B // Project Jade (G3-h, placements apply): Kleavor on Petalburg Woods, hidden
 #define FLAG_JADE_STATIC_20_CAUGHT 0x4C // Project Jade (G3-h, placements apply): Kleavor on Petalburg Woods, caught
 #define FLAG_JADE_CHASE_BATTLE 0x4D // Project Jade (G10-a): WE_FLAG_NO_CATCHING; a rogue chase battle (HP floor, flee, no area use)
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_JADE_ITEM_1 0x4E // Project Jade (G3-i, placements apply): Black Augurite on Route 119, found
+#define FLAG_JADE_ITEM_2 0x4F // Project Jade (G3-i, placements apply): Black Augurite on Petalburg Woods, found
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -106,8 +106,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_JADE_ITEM_3 0x54 // Project Jade (G3-i, placements apply): Galarica Cuff on Route 116, found
+#define FLAG_JADE_ITEM_4 0x55 // Project Jade (G3-i, placements apply): Galarica Cuff on Route 104, found
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -128,7 +128,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_JADE_ITEM_5 0x68 // Project Jade (G3-i, placements apply): Galarica Wreath on Route 117, found
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -263,7 +263,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_JADE_ITEM_6 0xE9 // Project Jade (G3-i, placements apply): Galarica Wreath on Route 103, found
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -468,8 +468,8 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_JADE_ITEM_7 0x1AA // Project Jade (G3-i, placements apply): Peat Block on Route 123, found
+#define FLAG_JADE_ITEM_8 0x1AB // Project Jade (G3-i, placements apply): Peat Block on Route 120, found
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
@@ -518,18 +518,18 @@
 #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
 #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
 
-#define FLAG_UNUSED_0x1DA                    0x1DA // Unused Flag
+#define FLAG_JADE_ITEM_9 0x1DA // Project Jade (G3-i, placements apply): Razor Claw on Route 120, found
 
 #define FLAG_SHOWN_MYSTIC_TICKET             0x1DB
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_JADE_ITEM_10 0x1DE // Project Jade (G3-i, placements apply): Razor Claw on Jagged Pass, found
+#define FLAG_JADE_ITEM_11 0x1DF // Project Jade (G3-i, placements apply): Razor Fang on Route 111, found
+#define FLAG_JADE_ITEM_12 0x1E0 // Project Jade (G3-i, placements apply): Razor Fang on Route 112, found
+#define FLAG_JADE_ITEM_13 0x1E1 // Project Jade (G3-i, placements apply): Metal Coat on Route 113, found
+#define FLAG_JADE_ITEM_14 0x1E2 // Project Jade (G3-i, placements apply): Shiny Stone on Route 114, found
+#define FLAG_JADE_ITEM_15 0x1E3 // Project Jade (G3-i, placements apply): Shiny Stone on Route 121, found
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -664,31 +664,31 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
+#define FLAG_JADE_ITEM_16 0x264 // Project Jade (G3-i, placements apply): Dusk Stone on Granite Cave B 2F, found
+#define FLAG_JADE_ITEM_17 0x265 // Project Jade (G3-i, placements apply): Dusk Stone on Mt Pyre Exterior, found
+#define FLAG_JADE_ITEM_18 0x266 // Project Jade (G3-i, placements apply): Linking Cord on Granite Cave B 1F, found
+#define FLAG_JADE_ITEM_19 0x267 // Project Jade (G3-i, placements apply): Protector on Rusturf Tunnel, found
+#define FLAG_JADE_ITEM_20 0x268 // Project Jade (G3-i, placements apply): Electirizer on New Mauville Inside, found
+#define FLAG_JADE_ITEM_21 0x269 // Project Jade (G3-i, placements apply): Magmarizer on Fiery Path, found
+#define FLAG_JADE_ITEM_22 0x26A // Project Jade (G3-i, placements apply): Dubious Disc on Route 119 Weather Institute 2F, found
+#define FLAG_JADE_ITEM_23 0x26B // Project Jade (G3-i, placements apply): Reaper Cloth on Mt Pyre 5F, found
+#define FLAG_JADE_ITEM_24 0x26C // Project Jade (G3-i, placements apply): Reaper Cloth on Abandoned Ship Rooms B 1F, found
+#define FLAG_JADE_ITEM_25 0x26D // Project Jade (G3-i, placements apply): Deep Sea Scale on Abandoned Ship Hidden Floor Rooms, found
+#define FLAG_JADE_ITEM_26 0x26E // Project Jade (G3-i, placements apply): Deep Sea Scale on Seafloor Cavern Room 1, found
+#define FLAG_JADE_ITEM_27 0x26F // Project Jade (G3-i, placements apply): Deep Sea Tooth on Route 108, found
+#define FLAG_JADE_ITEM_28 0x270 // Project Jade (G3-i, placements apply): Prism Scale on Route 119, found
+#define FLAG_JADE_ITEM_29 0x271 // Project Jade (G3-i, placements apply): Oval Stone on Route 106, found
+#define FLAG_JADE_ITEM_30 0x272 // Project Jade (G3-i, placements apply): Upgrade on Route 110, found
+#define FLAG_JADE_ITEM_31 0x273 // Project Jade (G3-i, placements apply): Thunder Stone on Route 118, found
+#define FLAG_JADE_ITEM_32 0x274 // Project Jade (G3-i, placements apply): Water Stone on Route 105, found
+#define FLAG_JADE_ITEM_33 0x275 // Project Jade (G3-i, placements apply): Leaf Stone on Safari Zone Northwest, found
+#define FLAG_JADE_ITEM_34 0x276 // Project Jade (G3-i, placements apply): Dawn Stone on Route 115, found
+#define FLAG_JADE_ITEM_35 0x277 // Project Jade (G3-i, placements apply): Fire Stone on Route 111, found
+#define FLAG_JADE_ITEM_36 0x278 // Project Jade (G3-i, placements apply): Dragon Scale on Meteor Falls 1F 1R, found
+#define FLAG_JADE_ITEM_37 0x279 // Project Jade (G3-i, placements apply): Dragon Scale on Meteor Falls 1F 2R, found
+#define FLAG_JADE_ITEM_38 0x27A // Project Jade (G3-i, placements apply): Ice Stone on Shoal Cave Low Tide Ice Room, found
+#define FLAG_JADE_ITEM_39 0x27B // Project Jade (G3-i, placements apply): Protector on Route 114, found
+#define FLAG_JADE_ITEM_40 0x27C // Project Jade (G3-i, placements apply): Magmarizer on Mt Chimney, found
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag
 #define FLAG_UNUSED_0x27E  0x27E // Unused Flag
 #define FLAG_UNUSED_0x27F  0x27F // Unused Flag
@@ -724,18 +724,18 @@
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
+#define FLAG_JADE_GIFT_LINKING_CORD 0x2A0 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_KINGS_ROCK 0x2A1 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_DUBIOUS_DISC 0x2A2 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_UPGRADE 0x2A3 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_METAL_COAT 0x2A4 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_DEEP_SEA_TOOTH 0x2A5 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_OVAL_STONE 0x2A6 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_SUN_STONE 0x2A7 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_DAWN_STONE 0x2A8 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_MOON_STONE 0x2A9 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_ELECTIRIZER 0x2AA // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_ICE_STONE 0x2AB // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
 #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag

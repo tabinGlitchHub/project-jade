@@ -21,6 +21,7 @@ FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite::
 	setvar VAR_0x8004, ITEM_METEORITE
 	call Common_EventScript_PlayerHandedOverTheItem
 	setflag FLAG_RECEIVED_TM_RETURN
+	call JadeGifts_EventScript_CozmoMoonStone @ Project Jade (G3-j)
 	msgbox FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch, MSGBOX_DEFAULT
 	release
 	end
@@ -41,6 +42,7 @@ FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite::
 	end
 
 FallarborTown_CozmosHouse_EventScript_GaveMeteorite::
+	call JadeGifts_EventScript_CozmoMoonStone @ Project Jade (G3-j)
 	msgbox FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch, MSGBOX_DEFAULT
 	release
 	end

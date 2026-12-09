@@ -1,6 +1,7 @@
 Route117_EventScript_DaycareMan::
 	lock
 	faceplayer
+	call JadeGifts_EventScript_DaycareManOvalStone @ Project Jade (G3-j)
 	special GetDaycareMonNicknames
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, Route117_EventScript_DaycareEggWaiting
