@@ -6,14 +6,14 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- Last commit: `d88caad3db` (goal 3 part 1). **Everything since is uncommitted** (~107 files). The user
-  hasn't asked to commit. When they do, check `git status` for `.gba`, `.sav` or the ROM folder first
-  (the remote is public).
+- Everything below is committed on `main` as `e8f81064bc` (2026-12-09), **not pushed**. Push only
+  when the user asks, and check `git status` for `.gba`, `.sav` or the ROM folder first (the remote is
+  public).
 - `py jade/tools/jade.py build`: OK. `py jade/tools/jade.py check`: 5,733 passed, 0 failed, 2
   assumption failures that were there before (Tera Revelation Dance).
 - Flows render cleanly: 10 diagrams, 0 errors.
 
-Uncommitted work, by goal:
+Work in that commit, by goal:
 
 | Work | Status |
 |---|---|
