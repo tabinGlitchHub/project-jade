@@ -14,7 +14,22 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_JADE_STATIC_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KINGDRA)",
+      "x": 12,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_3",
+      "flag": "FLAG_JADE_STATIC_3_HIDE"
+    }
+  ],
   "warp_events": [
     {
       "x": 7,

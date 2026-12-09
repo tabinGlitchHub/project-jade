@@ -22,7 +22,14 @@ NewMauville_Inside_OnTransition:
 	call_if_unset FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb1
 	call_if_unset FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb2
 	call_if_unset FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb3
+	@ Project Jade (G3-b): the Magnezone stays by the generator until it is beaten or caught. Old saves with
+	@ the generator already off never see it.
+	call_if_ge VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_HideMagnezone
 	end
+
+NewMauville_Inside_EventScript_HideMagnezone::
+	setflag FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE
+	return
 
 NewMauville_Inside_EventScript_ShowVoltorb1::
 	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1
@@ -140,11 +147,54 @@ NewMauville_Inside_EventScript_SetBarrierStateGreenButton::
 	setmetatile 30, 38, METATILE_BikeShop_Button_Blue, FALSE
 	return
 
+@ Project Jade (G3-b): a Magnezone feeding on the generator attacks when the player steps on the switch.
+@ The generator only stops once it is beaten or caught, and the battle can't be fled. If it was already
+@ beaten (by talking to it), the switch works as in vanilla.
 NewMauville_Inside_EventScript_RedButton::
 	lockall
+	goto_if_set FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE, NewMauville_Inside_EventScript_StopGenerator
+	msgbox NewMauville_Inside_Text_SteppedOnSwitchMagnezone, MSGBOX_DEFAULT
+	setvar VAR_TEMP_3, 1
+	goto NewMauville_Inside_EventScript_MagnezoneBattle
+	end
+
+NewMauville_Inside_EventScript_StopGenerator::
 	msgbox NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped, MSGBOX_DEFAULT
 	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	setvar VAR_NEW_MAUVILLE_STATE, 2
+	releaseall
+	end
+
+NewMauville_Inside_EventScript_Magnezone::
+	lockall
+	faceplayer
+	msgbox NewMauville_Inside_Text_MagnezoneFeeding, MSGBOX_DEFAULT
+	setvar VAR_TEMP_3, 0
+	goto NewMauville_Inside_EventScript_MagnezoneBattle
+	end
+
+NewMauville_Inside_EventScript_MagnezoneBattle::
+	applymovement LOCALID_NEW_MAUVILLE_MAGNEZONE, Common_Movement_ExclamationMark
+	waitmovement 0
+	setwildbattle SPECIES_MAGNEZONE, 36
+	waitse
+	playmoncry SPECIES_MAGNEZONE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag FLAG_JADE_NO_RUNNING
+	dowildbattle
+	clearflag FLAG_JADE_NO_RUNNING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, NewMauville_Inside_EventScript_MagnezoneGone
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, NewMauville_Inside_EventScript_MagnezoneGone
+	msgbox NewMauville_Inside_Text_MagnezoneStillThere, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NewMauville_Inside_EventScript_MagnezoneGone::
+	setflag FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE
+	removeobject LOCALID_NEW_MAUVILLE_MAGNEZONE
+	goto_if_eq VAR_TEMP_3, 1, NewMauville_Inside_EventScript_StopGenerator
 	releaseall
 	end
 
@@ -253,6 +303,22 @@ NewMauville_Inside_Text_GeneratorRadiatingHeat:
 
 NewMauville_Inside_Text_GeneratorQuietedDown:
 	.string "The generator quieted down.$"
+
+NewMauville_Inside_Text_SteppedOnSwitchMagnezone:
+	.string "{PLAYER} stepped on the switch.\p"
+	.string "Click…\p"
+	.string "Bzzzt!\p"
+	.string "The MAGNEZONE feeding on the\n"
+	.string "generator's power attacked!$"
+
+NewMauville_Inside_Text_MagnezoneFeeding:
+	.string "Bzzzt…\p"
+	.string "The MAGNEZONE is feeding on the\n"
+	.string "generator's power!$"
+
+NewMauville_Inside_Text_MagnezoneStillThere:
+	.string "The MAGNEZONE is still feeding on\n"
+	.string "the generator's power…$"
 
 NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped:
 	.string "{PLAYER} stepped on the switch.\p"

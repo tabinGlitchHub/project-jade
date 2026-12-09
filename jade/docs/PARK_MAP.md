@@ -1,8 +1,9 @@
 # Redrawing the Littleroot park in Porymap
 
-The park works today, but its maps are placeholders (decisions N-7, N-8). The park is a 20×20 square:
-a tree border, four patches of tall grass and the outside of the gatehouse. In Littleroot, the gate is a
-small hut on the west side, next to the lab. This page explains how to redraw them and how to make your
+The park works today, but its map is a placeholder (decisions N-7, N-8). The park is a 20×20 square:
+a tree border, four patches of tall grass and the park side of the gate. In Littleroot, the gate is a
+small open-sided gate building in the bottom-left corner, next to the lab. There is no inside map: the
+player walks left into the gate's open right side and comes out in the park. This page explains how to redraw them and how to make your
 own tiles. The mechanics are in [design/NUZLOCKE.md](design/NUZLOCKE.md) §5.
 
 ## What is there now
@@ -12,9 +13,10 @@ own tiles. The mechanics are in [design/NUZLOCKE.md](design/NUZLOCKE.md) §5.
 | Park map | `MAP_LITTLEROOT_PARK`, folder `data/maps/LittlerootPark/` (`map.json`, `scripts.inc`) |
 | Park layout (the tiles) | `LAYOUT_LITTLEROOT_PARK`, `data/layouts/LittlerootPark/` (`map.bin`, `border.bin`) |
 | Tilesets | Littleroot's: primary `gTileset_General`, secondary `gTileset_Petalburg` |
-| Gatehouse (inside) | `MAP_LITTLEROOT_TOWN_PARK_GATE`, `data/maps/LittlerootTown_ParkGate/`. It borrows the Seaside Cycling Road gate's layout; the attendant tells the player whether the park is open. |
-| Littleroot side | A 3-wide hut at x 0–2, y 11–15 with its door at (1, 15) (warp 3), and a "LITTLEROOT PARK" sign at (0, 16) |
-| Park side | The same hut at x 15–17, y 2–6, door at (16, 6): the park's only warp |
+| Gate tiles | Four new blocks appended to `gTileset_Petalburg` (secondary metatiles 656–659, 12 new tiles at the end of `tiles.png`): the open side of a lab-style building, upper and lower, facing right (656, 657) and facing left (658, 659). The lower ones have the behaviour `MB_NON_ANIMATED_DOOR`, so stepping onto them warps. Nothing existing was drawn over. |
+| Littleroot side | A 3×4 gate at x 0–2, y 15–18, open on the right. Its walk-in tile (2, 18) is warp 3, to the park's warp 0. A "LITTLEROOT PARK" sign at (3, 17). |
+| Park side | The same gate mirrored at x 15–17, y 3–6, open on the left. Its walk-in tile (15, 6) is the park's only warp, back to Littleroot's warp 3. |
+| Attendant | A Camper in the park at (14, 5), beside the gate. He tells the player whether the park is open, quiet or already picked from (`LittlerootPark_EventScript_Attendant`). |
 | Park Pokémon | No objects: they appear by themselves in the park's **tall grass** (below) |
 
 The park is joined to Littleroot only by warps, with no map connection, so it can be any size and shape.
@@ -39,8 +41,7 @@ What this means for the drawing:
 
 1. Run `external/porymap/porymap.exe`.
 2. `File > Open Project…` and pick the repo root (`project-jade`), the folder with `Makefile`.
-3. In the map list on the left, find **LittlerootPark** under `gMapGroup_TownsAndRoutes`, and
-   **LittlerootTown_ParkGate** under `gMapGroup_IndoorLittleroot`.
+3. In the map list on the left, find **LittlerootPark** under `gMapGroup_TownsAndRoutes`.
 
 Porymap's manual is at https://huderlem.github.io/porymap/. It shows each panel this page mentions.
 
@@ -58,10 +59,10 @@ painted separately. Use the same values as Littleroot:
 Trees are made of several blocks: top, middle and the base that meets the grass. Copy an existing tree
 edge from Littleroot (right-click it in that map) to get the right block for each position.
 
-**Events tab.** The park's one event is the warp on the gatehouse door. If you move the door, move the
-warp with it, onto the door block itself (the lower half of the door, the one with the door behaviour).
-Keep its destination: `MAP_LITTLEROOT_TOWN_PARK_GATE`, warp 0. The tile below the door must be
-walkable: the player steps out onto it.
+**Events tab.** The park has two events: the warp on the gate's walk-in tile and the attendant. If you
+move the gate, move the warp with it, onto the walk-in block (659, the one with the door behaviour).
+Keep its destination: `MAP_LITTLEROOT_TOWN`, warp 3. The tile on the open side of the walk-in tile must
+be walkable and free of objects: arriving players take one step out onto it.
 
 **Header tab.** Leave the map section as Littleroot Town. A "LITTLEROOT PARK" name popup would need a
 new map section; ask me for it.
@@ -70,15 +71,23 @@ Save with `Ctrl+S`.
 
 ## 3. The gate
 
-You can restyle or move both huts.
+You can restyle or move both gates. Each is the lab's roof and wall blocks with one of the new
+open-side blocks in the column facing the town (or the park):
 
-- **In Littleroot**, the hut is built from Littleroot house blocks. Replace it with any building that
-  has a door block, anywhere in town, and put Littleroot's warp 3 (destination
-  `MAP_LITTLEROOT_TOWN_PARK_GATE`, warp 2) on the new door. The sign event at (0, 16) can move or go.
-- **In the park**, do the same with the park's warp 0.
-- **Inside**, the gatehouse can get its own layout. Keep two door mats with the same warps: the right
-  pair (warps 2, 3) leads to Littleroot, the left pair (warps 0, 1) to the park. Keep the attendant's
-  script, `LittlerootTown_ParkGate_EventScript_Attendant`.
+| Littleroot (x 0–2, y 15–18) | Park (x 15–17, y 3–6) |
+|---|---|
+| 524 525 526 | 524 525 526 |
+| 532 533 534 | 532 533 534 |
+| 542 527 **656** | **658** 527 543 |
+| 550 535 **657** (warp) | **659** (warp) 535 551 |
+
+- **In Littleroot**, put warp 3 (destination `MAP_LITTLEROOT_PARK`, warp 0) on block 657. The player
+  walks left onto it, so the tile to its right must be walkable. The sign event at (3, 17) can move or go.
+- **In the park**, put warp 0 (destination `MAP_LITTLEROOT_TOWN`, warp 3) on block 659, with walkable
+  ground to its left. Keep the attendant next to the gate but off that tile.
+- Every other gate block is impassable in the Collision tab; the walk-in block is passable.
+
+`test/jade_park.c` checks these positions ("Park gate" tests); tell me if you move a gate and I'll update them.
 
 Porymap shows a warp's number in the Events tab. Changing the order of warps changes their numbers, so
 tell me if you add or remove one.
@@ -111,7 +120,8 @@ Tile sheet rules (the GBA's):
   sign, door, water, and so on. Copy the behaviour of the vanilla block you're replacing.
 - An image editor that keeps indexed colour works: Aseprite, GraphicsGale, or GIMP in Indexed mode.
 
-A door in your own tileset also needs an opening animation, which is code (`src/field_door.c`). Either
+The gate blocks 656–659 were added at the end of `gTileset_Petalburg` the same way: new tiles and blocks
+after the last vanilla ones, so no other map changes. A door in your own tileset also needs an opening animation, which is code (`src/field_door.c`). Either
 reuse a vanilla door block, or tell me which block is the door and I'll add it.
 
 ## 5. Afterwards

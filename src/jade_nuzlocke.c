@@ -8,6 +8,7 @@
 #include "item.h"
 #include "jade_nuzlocke.h"
 #include "jade_park.h"
+#include "jade_rogue.h"
 #include "jade_run_settings.h"
 #include "load_save.h"
 #include "mail.h"
@@ -199,6 +200,8 @@ static bool32 IsAreaRuleBattle(void)
 {
     if (!JadeRun_IsNuzlocke() || !FlagGet(FLAG_SYS_POKEDEX_GET) || JadePark_IsParkBattle())
         return FALSE;
+    if (JadeRogue_IsChaseBattle())
+        return FALSE; // Project Jade (G10-a): a rogue chase battle can't be caught and doesn't use up the area
     if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | RECORDED_PLAYBACK_FLAG | BATTLE_TYPE_RECORDED_LINK
                         | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL))
         return FALSE;

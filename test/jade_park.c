@@ -4,6 +4,8 @@
 #include "event_data.h"
 #include "jade_nuzlocke.h"
 #include "jade_park.h"
+#include "fieldmap.h"
+#include "overworld.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "safari_zone.h"
@@ -11,6 +13,7 @@
 #include "wild_encounter_ow.h"
 #include "constants/event_objects.h"
 #include "constants/maps.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/region_map_sections.h"
 
 // Project Jade, goal 5b: the Littleroot park (jade/docs/design/NUZLOCKE.md §5) and the starter's slot (build
@@ -303,5 +306,102 @@ TEST("Starter: a park Pokémon taken before it moves behind it, so the starter f
     else
     {
         EXPECT_EQ(CalculatePlayerPartyCount(), 1);
+    }
+}
+
+static const struct MapHeader *GetHeader(u32 mapGroup, u32 mapNum)
+{
+    return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
+}
+
+static u16 GetBlock(const struct MapHeader *header, s32 x, s32 y)
+{
+    return header->mapLayout->map[x + y * header->mapLayout->width];
+}
+
+static u32 GetBehavior(const struct MapHeader *header, s32 x, s32 y)
+{
+    const struct MapLayout *layout = header->mapLayout;
+    u32 metatile = UNPACK_METATILE(GetBlock(header, x, y));
+
+    if (metatile < NUM_METATILES_IN_PRIMARY)
+        return layout->primaryTileset->metatileAttributes[metatile] & METATILE_ATTR_BEHAVIOR_MASK;
+    return layout->secondaryTileset->metatileAttributes[metatile - NUM_METATILES_IN_PRIMARY] & METATILE_ATTR_BEHAVIOR_MASK;
+}
+
+static bool32 IsObjectAt(const struct MapHeader *header, s32 x, s32 y)
+{
+    u32 i;
+
+    for (i = 0; i < header->events->objectEventCount; i++)
+    {
+        if (header->events->objectEvents[i].x == x && header->events->objectEvents[i].y == y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// N-8: the gate is open on its town-facing side. Walking left into (2,18) in Littleroot puts the
+// player on the park's gate tile (15,6), and the door tile walks them one more step left into the
+// park; walking right out of the park does the same in reverse.
+TEST("Park gate: Littleroot (2,18) and the park's (15,6) are walk-in doors that lead to each other")
+{
+    const struct MapHeader *town = GetHeader(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN));
+    const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
+    const struct WarpEvent *townWarp = NULL, *parkWarp;
+    u32 i;
+
+    for (i = 0; i < town->events->warpCount; i++)
+    {
+        if (town->events->warps[i].mapGroup == MAP_GROUP(MAP_LITTLEROOT_PARK)
+         && town->events->warps[i].mapNum == MAP_NUM(MAP_LITTLEROOT_PARK))
+            townWarp = &town->events->warps[i];
+    }
+    ASSUME(townWarp != NULL);
+    EXPECT_EQ(townWarp->x, 2);
+    EXPECT_EQ(townWarp->y, 18);
+
+    ASSUME(townWarp->warpId < park->events->warpCount);
+    parkWarp = &park->events->warps[townWarp->warpId];
+    EXPECT_EQ(parkWarp->x, 15);
+    EXPECT_EQ(parkWarp->y, 6);
+    EXPECT_EQ(parkWarp->mapGroup, MAP_GROUP(MAP_LITTLEROOT_TOWN));
+    EXPECT_EQ(parkWarp->mapNum, MAP_NUM(MAP_LITTLEROOT_TOWN));
+    ASSUME(parkWarp->warpId < town->events->warpCount);
+    EXPECT(&town->events->warps[parkWarp->warpId] == townWarp);
+
+    EXPECT_EQ(GetBehavior(town, 2, 18), MB_NON_ANIMATED_DOOR);
+    EXPECT_EQ(GetBehavior(park, 15, 6), MB_NON_ANIMATED_DOOR);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, 2, 18)), 0);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 15, 6)), 0);
+
+    // The step after arriving: right of the town gate, left of the park gate.
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, 3, 18)), 0);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 14, 6)), 0);
+    EXPECT(!IsObjectAt(town, 3, 18));
+    EXPECT(!IsObjectAt(park, 14, 6));
+}
+
+TEST("Park gate: the rest of each gate building is solid")
+{
+    const struct MapHeader *town = GetHeader(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN));
+    const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
+    s32 x, y;
+
+    for (y = 15; y <= 18; y++)
+    {
+        for (x = 0; x <= 2; x++)
+        {
+            if (x != 2 || y != 18)
+                EXPECT_NE(UNPACK_COLLISION(GetBlock(town, x, y)), 0);
+        }
+    }
+    for (y = 3; y <= 6; y++)
+    {
+        for (x = 15; x <= 17; x++)
+        {
+            if (x != 15 || y != 6)
+                EXPECT_NE(UNPACK_COLLISION(GetBlock(park, x, y)), 0);
+        }
     }
 }

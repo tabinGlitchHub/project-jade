@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_statics.h"
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
@@ -741,7 +742,7 @@ void InheritAbility(struct Pokemon *egg, struct DayCare *daycare)
         inheritAbility = GetBoxMonData(&daycare->mons[abilitySlot].mon, MON_DATA_ABILITY_NUM);
     }
 
-    if (inheritAbility < 0)
+    if (inheritAbility < 0 || inheritAbility == JADE_SPECIAL_ABILITY_NUM) // Project Jade (G3-h): eggs don't inherit a special ability
         return;
 
     u32 hiddenAbilityPercentChance = (GetConfig(ABILITY_INHERITANCE) == GEN_5) ? 80 : 60;

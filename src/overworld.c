@@ -1952,7 +1952,7 @@ void CB2_NewGame(void)
     else
         gFieldCallback = ExecuteTruckSequence;
     gFieldCallback2 = NULL;
-    JadeDev_OnNewGame(); // Project Jade: the dev boot-into-battle ROM starts on Route 101 instead.
+    JadeDev_OnNewGame(); // Project Jade: the dev boot ROMs start elsewhere (Route 101, Oldale).
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);

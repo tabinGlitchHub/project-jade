@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_statics.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -5144,6 +5145,8 @@ void ItemUseCB_AbilityPatch(u8 taskId, TaskFunc task)
     tState = 0;
     tMonId = gPartyMenu.slotId;
     tSpecies = GetMonData(&gParties[B_TRAINER_PLAYER][tMonId], MON_DATA_SPECIES);
+    if (GetMonData(&gParties[B_TRAINER_PLAYER][tMonId], MON_DATA_ABILITY_NUM) == JADE_SPECIAL_ABILITY_NUM)
+        tSpecies = SPECIES_NONE; // Project Jade (G3-h): a special ability can't be patched away ("won't have any effect")
     if (GetMonData(&gParties[B_TRAINER_PLAYER][tMonId], MON_DATA_ABILITY_NUM) == 2)
         tAbilityNum = 0;
     else

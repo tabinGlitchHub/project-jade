@@ -3,10 +3,15 @@
 
 // Project Jade developer test tools (src/jade_dev.c). Never active in release builds.
 
-extern const volatile u8 gJadeDevBootBattle;
+// gJadeDevBootMode, set by jade.py in a copy of the built ROM.
+#define JADE_DEV_BOOT_NONE   0
+#define JADE_DEV_BOOT_BATTLE 1 // `jade.py play --battle`: Route 101, the Jade battle test
+#define JADE_DEV_BOOT_ROGUE  2 // `jade.py play --rogue`: Oldale's west exit, the rogue Zorua scenes (G10-a)
 
-bool32 JadeDev_IsBootBattleRom(void);
-void JadeDev_StartBootBattle(void);
+extern const volatile u8 gJadeDevBootMode;
+
+bool32 JadeDev_IsBootRom(void);
+void JadeDev_StartBoot(void);
 void JadeDev_OnNewGame(void);
 
 #endif // GUARD_JADE_DEV_H

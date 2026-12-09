@@ -4,6 +4,11 @@
 @ (InsideOfTruck, LittlerootTown, players_house.inc, both houses). Run by RunScriptImmediately at the end of
 @ the run reset (JadeNuzlocke_SkipIntroForNextRun); the player is then warped to the town's centre.
 EventScript_JadeSkipIntro::
+	call EventScript_JadeSkipIntro_SetState
+	end
+
+@ Also used by the rogue Zorua test ROM's setup (Debug_EventScript_JadeRogueTest_Setup).
+EventScript_JadeSkipIntro_SetState::
 	setflag FLAG_SET_WALL_CLOCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2
@@ -25,7 +30,7 @@ EventScript_JadeSkipIntro::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
-	end
+	return
 
 EventScript_JadeSkipIntroFemale:
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
@@ -34,4 +39,4 @@ EventScript_JadeSkipIntroFemale:
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 2
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
-	end
+	return

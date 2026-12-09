@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_menu.h"
+#include "jade_rogue.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_pyramid.h"
@@ -671,6 +672,8 @@ void GoToBagMenu(u8 location, u8 pocket, MainCallback exitCallback)
             gBagPosition.exitCallback = exitCallback;
         if (pocket < POCKETS_COUNT)
             gBagPosition.pocket = pocket;
+        if (gBagPosition.pocket == POCKET_TM_HM && JadeRogue_IsTmCaseStolen())
+            gBagPosition.pocket = POCKET_ITEMS; // Project Jade (G10-a): the TM case is stolen
         if (gBagPosition.location == ITEMMENULOCATION_BERRY_TREE
          || gBagPosition.location == ITEMMENULOCATION_BERRY_BLENDER_CRUSH
          || gBagPosition.location == ITEMMENULOCATION_BERRY_TREE_MULCH
@@ -1395,9 +1398,13 @@ static void ChangeBagPocketId(u8 *bagPocketId, s8 deltaBagPocketId)
     else
         *bagPocketId += deltaBagPocketId;
 
+    // Project Jade (G10-a): no TM pocket while the rogue Zorua has the TM case. Step past it the same way.
+    // (It sits between the Poké Balls and the Berries, so this never wraps.)
+    if (*bagPocketId == POCKET_TM_HM && JadeRogue_IsTmCaseStolen())
+        *bagPocketId += deltaBagPocketId;
+
     if (IsVictoryCatch() && *bagPocketId == POCKET_POKE_BALLS)
         *bagPocketId += 1;
-
 }
 
 static void SwitchBagPocket(u8 taskId, s16 deltaBagPocketId, bool16 skipEraseList)

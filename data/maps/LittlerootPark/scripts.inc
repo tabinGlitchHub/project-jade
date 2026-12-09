@@ -1,7 +1,8 @@
 @ Project Jade, goal 5b: the Littleroot park (src/jade_park.c, jade/docs/design/NUZLOCKE.md §5).
 @ A placeholder map, to be redesigned in Porymap (jade/docs/PARK_MAP.md). Its Pokémon are generated
 @ overworld encounters: they appear on its tall grass, so the map needs no objects for them. Its one
-@ warp is the gatehouse door (LittlerootTown_ParkGate).
+@ warp is the gate's open left side (15,6), joined to the gate's open right side in Littleroot (2,18): the
+@ player walks left into one and out of the other (non-animated door warps). The attendant stands beside it.
 
 LittlerootPark_MapScripts::
 	.byte 0
@@ -33,3 +34,40 @@ LittlerootPark_EventScript_Picked:
 LittlerootPark_Text_OthersLeave::
 	.string "The other POKéMON went back\n"
 	.string "into the tall grass.$"
+
+@ Tells the player whether the park has Pokémon this run, or that this run already took one.
+LittlerootPark_EventScript_Attendant::
+	lock
+	faceplayer
+	goto_if_set FLAG_JADE_PARK_PICKED, LittlerootPark_EventScript_AttendantPicked
+	specialvar VAR_RESULT, JadePark_IsOpen
+	goto_if_eq VAR_RESULT, TRUE, LittlerootPark_EventScript_Open
+	msgbox LittlerootPark_Text_Quiet, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootPark_EventScript_Open:
+	msgbox LittlerootPark_Text_Open, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootPark_EventScript_AttendantPicked:
+	msgbox LittlerootPark_Text_Picked, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootPark_Text_Open:
+	.string "Welcome to LITTLEROOT PARK!\p"
+	.string "The POKéMON you caught on your\n"
+	.string "last journey live in the park.\p"
+	.string "You may take one of them with you.\n"
+	.string "Look for them in the tall grass!$"
+
+LittlerootPark_Text_Picked:
+	.string "You already took a POKéMON from\n"
+	.string "the park on this journey.\p"
+	.string "The others are resting now.$"
+
+LittlerootPark_Text_Quiet:
+	.string "Welcome to LITTLEROOT PARK!\p"
+	.string "It's quiet in the park right now.$"

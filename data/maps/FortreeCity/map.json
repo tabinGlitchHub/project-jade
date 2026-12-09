@@ -116,6 +116,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FortreeCity_EventScript_Kecleon",
       "flag": "FLAG_HIDE_FORTREE_CITY_KECLEON"
+    },
+    {
+      "local_id": "LOCALID_JADE_STATIC_4",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
+      "x": 17,
+      "y": 4,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_4",
+      "flag": "FLAG_JADE_STATIC_4_HIDE"
     }
   ],
   "warp_events": [

@@ -4,6 +4,7 @@
 #include "battle_anim_speed.h"
 #include "jade_difficulty.h"
 #include "jade_nuzlocke.h"
+#include "jade_rogue.h"
 #include "jade_park.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
@@ -3661,6 +3662,8 @@ bool32 EndTurnEvents(void) // Called from Battle Script
 
     for (u32 i = 0; i < 5; i++)
         gBattleCommunication[i] = 0;
+
+    JadeRogue_TryChaseFlee(); // Project Jade (G10-a): end-of-turn damage can bring a chased Pokémon to its floor
 
     if (gBattleOutcome != 0)
     {

@@ -18,8 +18,10 @@ Commands
                Showdown paste (header fields are copied from the Normal team).
     where      List every wild encounter slot for a species.
     route      List the encounter table of one map.
+    placements Write jade/input/placements.json into the game (goal 3): wild and
+               time-of-day tables, placed statics and gifts (`apply`, or `check`).
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
-    play       Launch the built ROM in mGBA (--build, --battle, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -891,13 +893,29 @@ def cmd_route(a):
 def cmd_avail(a):
     sys.path.insert(0, str(JADE / "tools"))
     import availability as av
+    import placements_apply as pa
     w = av.World(DATA_JSON)
-    res = av.analyse(w)
+    # Wild tables are vanilla plus the placements (what `placements apply` writes into the game).
+    res = av.analyse(w, pa.load_placements())
+    if not pa.is_applied():
+        print("note: jade/input/placements.json has changes the game doesn't have yet: run `jade.py placements apply`")
     out = JADE / "reports" / "availability.md"
     out.write_text(av.report(w, res), encoding="utf-8", newline="\n")
     base, _ = av.pool(w)
     have = sum(1 for s in base if s["const"] in res["how"])
     print(f"{have} of {len(base)} species obtainable; sheet: {out.relative_to(ROOT)}")
+
+
+def cmd_placements(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import placements_apply as pa
+    try:
+        for line in pa.run(apply=a.action == "apply", placements_path=Path(a.file) if a.file else pa.PLACEMENTS):
+            print(line)
+    except pa.ApplyError as e:
+        sys.exit(f"placements: {e}")
+    if a.action == "apply":
+        print("next: py jade/tools/jade.py build (and check)")
 
 
 def cmd_placer(a):
@@ -1057,27 +1075,29 @@ def find_mgba() -> Path:
     sys.exit("mGBA not found: install it, or set MGBA=<path to mGBA.exe>")
 
 
-BOOT_BATTLE_FLAG = "gJadeDevBootBattle"
+BOOT_MODE_SYMBOL = "gJadeDevBootMode"
+BOOT_MODES = {"battle": 1, "rogue": 2}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
-def make_boot_battle_rom(rom: Path) -> Path:
-    """Copy the ROM to project-jade-battle.gba with gJadeDevBootBattle set to TRUE (src/jade_dev.c).
+def make_boot_rom(rom: Path, mode: str) -> Path:
+    """Copy the ROM to project-jade-<mode>.gba with gJadeDevBootMode set (src/jade_dev.c).
 
-    That ROM boots straight into the debug menu's "Jade battle test". Patching a copy, instead of a
-    second compile, keeps it identical to the build it came from."""
+    battle: boots straight into the debug menu's "Jade battle test". rogue: a new game at Oldale's west
+    exit, set up for the rogue Zorua scenes (G10-a). Patching a copy, instead of a second compile, keeps it
+    identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
     if not mapfile.exists():
         sys.exit(f"no {mapfile.name}: run `jade build`")
-    m = re.search(rf"^\s+0x([0-9a-fA-F]+)\s+{BOOT_BATTLE_FLAG}\s*$", mapfile.read_text(encoding="utf-8", errors="replace"), re.M)
+    m = re.search(rf"^\s+0x([0-9a-fA-F]+)\s+{BOOT_MODE_SYMBOL}\s*$", mapfile.read_text(encoding="utf-8", errors="replace"), re.M)
     if not m:
-        sys.exit(f"{BOOT_BATTLE_FLAG} is not in {mapfile.name}: rebuild with `jade build`")
+        sys.exit(f"{BOOT_MODE_SYMBOL} is not in {mapfile.name}: rebuild with `jade build`")
     offset = int(m.group(1), 16) - GBA_ROM_BASE
     data = bytearray(rom.read_bytes())
     if not 0 <= offset < len(data) or data[offset] != 0:
-        sys.exit(f"{BOOT_BATTLE_FLAG} at ROM offset {offset:#x} doesn't hold 0: {mapfile.name} and the ROM don't match")
-    data[offset] = 1
-    out = rom.with_name(rom.stem + "-battle.gba")
+        sys.exit(f"{BOOT_MODE_SYMBOL} at ROM offset {offset:#x} doesn't hold 0: {mapfile.name} and the ROM don't match")
+    data[offset] = BOOT_MODES[mode]
+    out = rom.with_name(f"{rom.stem}-{mode}.gba")
     out.write_bytes(data)
     return out
 
@@ -1088,9 +1108,11 @@ def cmd_play(a):
     rom = OUT_DIR / "project-jade.gba"
     if not rom.exists():
         sys.exit("no ROM yet: run `jade build` (or `jade play --build`)")
-    if a.battle:
-        rom = make_boot_battle_rom(rom)
-    # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav).
+    if a.battle and a.rogue:
+        sys.exit("pick one of --battle and --rogue")
+    if a.battle or a.rogue:
+        rom = make_boot_rom(rom, "battle" if a.battle else "rogue")
+    # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav, -rogue.sav).
     sav = rom.with_suffix(".sav")
     if a.fresh and sav.exists():
         bak = sav.with_name(sav.name + ".bak")
@@ -1173,6 +1195,10 @@ def main():
 
     p = sub.add_parser("avail", help="goal 3: which species can be obtained, and how (jade/reports/availability.md)")
     p.set_defaults(fn=cmd_avail)
+    p = sub.add_parser("placements", help="goal 3: write jade/input/placements.json into the game (wild tables, statics)")
+    p.add_argument("action", choices=["apply", "check"], help="apply: write the files; check: only report")
+    p.add_argument("--file", help="placements file to use instead of jade/input/placements.json")
+    p.set_defaults(fn=cmd_placements)
     p = sub.add_parser("placer", help="goal 3: local web page to place Pokémon on the Hoenn map (jade/input/placements.json)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
@@ -1182,6 +1208,8 @@ def main():
     p.add_argument("--build", action="store_true", help="build first")
     p.add_argument("--battle", action="store_true",
                    help="boot straight into the test battle (out/project-jade-battle.gba, made from the built ROM)")
+    p.add_argument("--rogue", action="store_true",
+                   help="new game at Oldale's west exit for the rogue Zorua scenes (out/project-jade-rogue.gba)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")
     p.add_argument("--state", help="save state to load at start (only valid for the build it was made with)")
     p.set_defaults(fn=cmd_play)

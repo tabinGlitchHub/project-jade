@@ -27,6 +27,7 @@
 #include "frontier_util.h"
 #include "graphics.h"
 #include "item.h"
+#include "jade_statics.h"
 #include "link.h"
 #include "m4a.h"
 #include "main.h"
@@ -3092,6 +3093,10 @@ u8 GetMonsStateToDoubles_2(void)
 enum Ability GetAbilityBySpecies(enum Species species, u8 abilityNum)
 {
     int i;
+
+    // Project Jade (G3-h): slot 3 is a placed gift's special ability (jade_statics.h).
+    if (abilityNum == JADE_SPECIAL_ABILITY_NUM && JadeGetSpecialAbility(species) != ABILITY_NONE)
+        return gLastUsedAbility = JadeGetSpecialAbility(species);
 
     if (abilityNum < NUM_ABILITY_SLOTS)
         gLastUsedAbility = GetSpeciesAbility(species, abilityNum);
@@ -6793,6 +6798,8 @@ bool32 HasShedinjaHPHandling(enum Species species)
 
 static u32 ResolveAbility(enum Species species, u32 abilityNum)
 {
+    if (abilityNum == JADE_SPECIAL_ABILITY_NUM && JadeGetSpecialAbility(species) != ABILITY_NONE)
+        return abilityNum; // Project Jade (G3-h): a placed gift's special ability (jade_statics.h)
     assertf(abilityNum < NUM_ABILITY_SLOTS && GetAbilityBySpecies(species, abilityNum) != ABILITY_NONE,
             "invalid ability num %d for species %d", abilityNum, species)
     {

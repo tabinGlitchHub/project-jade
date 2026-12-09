@@ -11,13 +11,16 @@ groups, held items) and the source data (maps, scripts, encounter tables, trades
   and by breeding (Day Care, incense babies, Ditto for genderless and male-only species).
 
 Only Emerald maps count: the FireRed/LeafGreen maps (`_Frlg`) are in the source but no warp leads there,
-and the islands reached with Mystery Gift tickets are left out (EVENT_ONLY_MAPS).
+and an island reached by ticket counts only once a game script (not a Mystery Gift one) sets its ferry flag
+(ISLAND_SHIP_FLAGS; decision G3-i gives the tickets from post-game NPCs).
 """
 
 from __future__ import annotations
 
 import json
 import re
+import subprocess
+from functools import lru_cache
 from collections import defaultdict
 from pathlib import Path
 
@@ -26,11 +29,16 @@ MAPS = ROOT / "data" / "maps"
 SCRIPTS = ROOT / "data" / "scripts"
 
 # Reached only with Mystery Gift tickets (Eon, Aurora, Mystic, Old Sea Map).
+VANILLA_TAG = "expansion/1.18.0"
 EVENT_ONLY_MAPS = ("BirthIsland_", "FarawayIsland_", "NavelRock_", "SouthernIsland_")
+ISLAND_SHIP_FLAGS = {"BirthIsland_": "FLAG_ENABLE_SHIP_BIRTH_ISLAND", "FarawayIsland_": "FLAG_ENABLE_SHIP_FARAWAY_ISLAND",
+                     "NavelRock_": "FLAG_ENABLE_SHIP_NAVEL_ROCK", "SouthernIsland_": "FLAG_ENABLE_SHIP_SOUTHERN_ISLAND"}
 # Altering Cave's other tables need Mystery Gift events; set 1 (Zubat) is the normal one.
 EVENT_ONLY_TABLES = {f"gAlteringCave{i}" for i in range(2, 10)}
 # Scripts that never run in a normal Emerald game.
-SKIP_SCRIPTS = ("debug.inc",)
+# jade_statics.inc: generated from the placements, counted from them. jade_rogue.inc: the rogue Zorua (G10-a); its
+# chase battles can't be caught in, and the catch at Victory Road (part 2) isn't built yet.
+SKIP_SCRIPTS = ("debug.inc", "jade_statics.inc", "jade_rogue.inc")
 SKIP_SCRIPT_PREFIXES = ("gift_",)
 
 METHOD_LABEL = {"land_mons": "grass", "water_mons": "surf", "rock_smash_mons": "Rock Smash",
@@ -53,10 +61,21 @@ def _read(p: Path) -> str:
     return p.read_text(encoding="utf-8", errors="replace")
 
 
+def islands_opened() -> set[str]:
+    """Ticket islands (EVENT_ONLY_MAPS prefixes) whose ferry flag some game script sets: the Mystery Gift
+    scripts (gift_*.inc), debug.inc and cable_club.inc (the Eon Ticket by record mixing) don't count, since a
+    single-player game never runs them."""
+    text = "\n".join(_read(p) for p in [*SCRIPTS.glob("*.inc"), *MAPS.glob("*/scripts.inc")]
+                     if p.name not in ("debug.inc", "cable_club.inc") and not p.name.startswith(SKIP_SCRIPT_PREFIXES))
+    return {pre for pre, flag in ISLAND_SHIP_FLAGS.items() if re.search(rf"\bsetflag\s+{flag}\b", text)}
+
+
 class World:
-    def __init__(self, gd_path: Path, open_islands: bool = False):
-        """open_islands: count the Mystery Gift islands as reachable (decision G3-b opens them)."""
+    def __init__(self, gd_path: Path, open_islands: bool | None = None):
+        """open_islands: True counts every ticket island as reachable (the placer lets you place there);
+        None (default) counts those whose ferry flag a game script sets."""
         self.open_islands = open_islands
+        self.islands_open = set(EVENT_ONLY_MAPS) if open_islands else islands_opened()
         raw = json.loads(gd_path.read_text(encoding="utf-8"))
         self.species = {s["const"]: s for s in raw["species"]}
         self.items = {i["id"]: i for i in raw["items"]}
@@ -76,12 +95,19 @@ class World:
             for ni, folder in enumerate(mg[group]):
                 j = json.loads(_read(MAPS / folder / "map.json"))
                 info = {"folder": folder, "id": j["id"], "name": j.get("name", folder), "json": j,
-                        "reachable": "_Frlg" not in folder and (self.open_islands or not folder.startswith(EVENT_ONLY_MAPS))}
+                        "reachable": "_Frlg" not in folder and (not folder.startswith(EVENT_ONLY_MAPS) or folder.startswith(tuple(self.islands_open)))}
                 self.map_by_num[(gi << 8) | ni] = info
                 self.map_by_id[j["id"]] = info
 
     def reachable_maps(self):
         return [m for m in self.map_by_id.values() if m["reachable"]]
+
+    def const_by_name(self) -> dict[str, str]:
+        if not hasattr(self, "_const_by_name"):
+            self._const_by_name = {}
+            for c in self.species:  # the first species of a name is the base form (Swampert, not Mega Swampert)
+                self._const_by_name.setdefault(self.sname(c), c)
+        return self._const_by_name
 
     def map_label(self, map_id: str) -> str:
         label = map_id.removeprefix("MAP_").replace("_", " ").title()
@@ -100,9 +126,18 @@ class World:
 
 
 # ------------------------------------------------------------------ direct sources
+@lru_cache(maxsize=1)
+def vanilla_wild_json() -> str:
+    """src/data/wild_encounters.json as the expansion ships it (git tag VANILLA_TAG). Since goal 3's apply step
+    the file in the tree is vanilla plus jade/input/placements.json, so the tools start from this one and lay the
+    placements on top (placements_apply.py)."""
+    return subprocess.run(["git", "show", f"{VANILLA_TAG}:src/data/wild_encounters.json"], cwd=ROOT,
+                          capture_output=True, check=True).stdout.decode("utf-8")
+
+
 def encounter_group() -> dict:
-    """The Emerald wild encounter group of src/data/wild_encounters.json (fields and per-map tables)."""
-    enc = json.loads(_read(ROOT / "src" / "data" / "wild_encounters.json"))
+    """The vanilla Emerald wild encounter group (fields and per-map tables); apply_placements adds the changes."""
+    enc = json.loads(vanilla_wild_json())
     return next(g for g in enc["wild_encounter_groups"] if g["label"] == "gWildMonHeaders")
 
 
@@ -246,17 +281,23 @@ def gift_sources(w: World, placements: dict | None = None) -> dict[str, list[str
 ITEM_CMD = re.compile(r"^\s*(?:giveitem|finditem|additem)\s+(ITEM_\w+)", re.M)
 
 
-def item_sources(w: World, wild: dict[str, list[str]]) -> dict[str, list[str]]:
+def item_sources(w: World, wild: dict[str, list[str]], placements: dict | None = None) -> dict[str, list[str]]:
     out: dict[str, list[str]] = defaultdict(list)
     for m in w.reachable_maps():
         where = w.map_label(m["id"])
         for o in m["json"].get("object_events", []):
             item = o.get("trainer_sight_or_berry_tree_id", "")
+            if str(o.get("local_id", "")).startswith("LOCALID_JADE_ITEM_"):
+                continue  # written by placements apply: counted from placements below
             if o.get("script") == "Common_EventScript_FindItem" and item.startswith("ITEM_"):
                 out[item].append(f"{where} (item ball)")
         for b in m["json"].get("bg_events", []):
-            if b.get("type") == "hidden_item":
+            if b.get("type") == "hidden_item" and not str(b.get("flag", "")).startswith("FLAG_JADE_ITEM_"):
                 out[b["item"]].append(f"{where} (hidden)")
+    for it in (placements or {}).get("items", []):  # G3-i: placed in the placer
+        m = w.map_by_id.get(it.get("map"))
+        if m and m["reachable"] and it.get("item"):
+            out[it["item"]].append(f"{w.map_label(m['id'])} ({'hidden' if it.get('kind') == 'hidden' else 'item ball'}, placed)")
     for m, p in script_files(w):
         text = _read(p)
         where = w.map_label(m["id"]) if m else f"script {p.stem}"
@@ -380,7 +421,7 @@ INCENSE = {  # baby -> (incense, regular offspring); src/daycare.c sIncenseBabyT
 def analyse(w: World, placements: dict | None = None) -> dict:
     wild = wild_sources(w, placements)
     gifts = gift_sources(w, placements)
-    item_src = item_sources(w, wild)
+    item_src = item_sources(w, wild, placements)
     items = set(item_src)
 
     prevo: dict[str, str] = {}
@@ -443,12 +484,28 @@ def analyse(w: World, placements: dict | None = None) -> dict:
     return {"how": how, "blocked": blocked, "items": item_src, "prevo": prevo}
 
 
+# (members, label, text in a source that marks the choice itself)
 CHOICE_GROUPS = [
-    (("SPECIES_TREECKO", "SPECIES_TORCHIC", "SPECIES_MUDKIP"), "Hoenn starter (Route 101)"),
-    (("SPECIES_CHIKORITA", "SPECIES_CYNDAQUIL", "SPECIES_TOTODILE"), "Johto starter (Birch, after the Hoenn Pokédex)"),
-    (("SPECIES_LILEEP", "SPECIES_ANORITH"), "fossil (Root or Claw, Route 111 desert)"),
-    (("SPECIES_LATIAS", "SPECIES_LATIOS"), "the roaming Eon Pokémon (the TV question after the Elite Four)"),
+    (("SPECIES_TREECKO", "SPECIES_TORCHIC", "SPECIES_MUDKIP"), "Hoenn starter (Route 101)", "starter ("),
+    (("SPECIES_CHIKORITA", "SPECIES_CYNDAQUIL", "SPECIES_TOTODILE"), "Johto starter (Birch, after the Hoenn Pokédex)",
+     "Birchs Lab"),
+    (("SPECIES_LILEEP", "SPECIES_ANORITH"), "fossil (Root or Claw, Route 111 desert)", "Devon Corp"),
+    (("SPECIES_LATIAS", "SPECIES_LATIOS"), "the roaming Eon Pokémon (the TV question after the Elite Four)", "roams Hoenn"),
 ]
+
+
+def found_without(w: World, how: dict, sp: str, marker: str, seen: frozenset = frozenset()) -> bool:
+    """True if sp has a source other than the choice (sources containing marker), following breed and
+    evolve sources back to their parent: Mudkip bred from a placed Swampert counts, from the starter doesn't."""
+    for h in how.get(sp, []):
+        if marker in h:
+            continue
+        if not h.startswith(("breed ", "evolve ")):
+            return True
+        parent = w.const_by_name().get(h.split(" ", 1)[1].split(" (")[0])
+        if parent and parent not in seen and found_without(w, how, parent, marker, seen | {sp}):
+            return True
+    return False
 
 
 def pool(w: World) -> tuple[list[dict], list[dict]]:
@@ -479,8 +536,9 @@ def report(w: World, res: dict) -> str:
 
     lines = ["# Goal 3: availability sheet", "",
              "Generated by `py jade/tools/jade.py avail` from the built game data and the map, script and",
-             "encounter sources. Emerald maps only: no FireRed/LeafGreen maps, no Mystery Gift islands",
-             "(Birth, Faraway, Navel Rock, Southern Island) and no Altering Cave event tables.", "",
+             "encounter sources. Emerald maps only: no FireRed/LeafGreen maps, no Altering Cave event tables,",
+             "and a ticket island (Birth, Faraway, Navel Rock, Southern Island) only if a game script gives",
+             "its ticket (G3-i).", "",
              f"**{len(have)} of {len(base)}** species in the pool can be obtained; **{len(missing)}** can't.", ""]
 
     # Missing, grouped by why
@@ -503,9 +561,13 @@ def report(w: World, res: dict) -> str:
             lines.append(f"| {it} | {', '.join(sorted(need_items[it]))} |")
 
     lines += ["", "## One per game", "",
-              "These are choices: one save gets only one of each group (and whatever breeds or evolves from it).", ""]
-    for group, label in CHOICE_GROUPS:
-        lines.append(f"- {label}: " + ", ".join(w.sname(sp) for sp in group))
+              "These are choices: one save gets only one of each group from the choice itself (and whatever breeds",
+              "or evolves from it). Members found another way too are listed as such.", ""]
+    for group, label, marker in CHOICE_GROUPS:
+        also = [w.sname(sp) for sp in group if found_without(w, how, sp, marker)]
+        note = (" (all also found elsewhere: no species is lost)" if len(also) == len(group)
+                else f" (also found elsewhere: {', '.join(also)})" if also else "")
+        lines.append(f"- {label}: " + ", ".join(w.sname(sp) for sp in group) + note)
 
     lines += ["", "## Obtainable", "", "| # | Species | How (first sources) |", "|---|---|---|"]
     for s in have:

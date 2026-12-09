@@ -1,0 +1,99 @@
+#include "global.h"
+#include "battle.h"
+#include "event_data.h"
+#include "item_use.h"
+#include "jade_nuzlocke.h"
+#include "jade_rogue.h"
+#include "pokemon.h"
+#include "test/overworld_script.h"
+#include "test/test.h"
+#include "constants/region_map_sections.h"
+
+// Project Jade, goal 10 (G10-a): the rogue Zorua story, part 1. The scenes show messages and move objects,
+// which the immediate script context can't run, so these tests cover the stage rules: the hidden TM pocket,
+// which cutscene Pokémon each Petalburg Woods stage shows, and the chase battle's catch and Nuzlocke rules.
+// The battle itself (HP floor, flee) is tested in test/battle/jade_rogue.c.
+
+TEST("Rogue Zorua: the TM pocket is hidden from the theft on Route 102 until the TM case is back (G10-a)")
+{
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+    EXPECT(!JadeRogue_IsTmCaseStolen());
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STOLEN);
+    EXPECT(JadeRogue_IsTmCaseStolen());
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_PETALBURG);
+    EXPECT(JadeRogue_IsTmCaseStolen());
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_WOODS);
+    EXPECT(JadeRogue_IsTmCaseStolen());
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_RETURNED);
+    EXPECT(!JadeRogue_IsTmCaseStolen());
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua: Petalburg Woods shows the running Mew after Petalburg, the waiting Mew while it has the case (G10-a)")
+{
+    u32 stage = 0;
+
+    PARAMETRIZE { stage = JADE_ROGUE_NONE; }
+    PARAMETRIZE { stage = JADE_ROGUE_STOLEN; }
+    PARAMETRIZE { stage = JADE_ROGUE_PETALBURG; }
+    PARAMETRIZE { stage = JADE_ROGUE_WOODS; }
+    PARAMETRIZE { stage = JADE_ROGUE_RETURNED; }
+
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    FlagClear(FLAG_TEMP_1D);
+    FlagClear(FLAG_TEMP_1E);
+    FlagClear(FLAG_TEMP_1F);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_WoodsSetup;);
+
+    // A set flag hides the object: 1D the Mew at 20,34, 1E the Mew at 38,35, 1F the Zorua (only ever added).
+    EXPECT_EQ(FlagGet(FLAG_TEMP_1D), stage != JADE_ROGUE_PETALBURG);
+    EXPECT_EQ(FlagGet(FLAG_TEMP_1E), stage == JADE_ROGUE_NONE || stage == JADE_ROGUE_RETURNED);
+    EXPECT(FlagGet(FLAG_TEMP_1F));
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua: the cutscene Mew on Route 102 and in Petalburg is hidden until the scene adds it (G10-a)")
+{
+    FlagClear(FLAG_TEMP_1D);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_Route102Setup;);
+    EXPECT(FlagGet(FLAG_TEMP_1D));
+    FlagClear(FLAG_TEMP_1D);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_PetalburgSetup;);
+    EXPECT(FlagGet(FLAG_TEMP_1D));
+}
+
+TEST("Rogue Zorua: a chase battle can't be caught in and doesn't use up the area's Nuzlocke encounter (G10-a)")
+{
+    u32 savedMapsec = gMapHeader.regionMapSectionId;
+
+    EXPECT_EQ(WE_FLAG_NO_CATCHING, FLAG_JADE_CHASE_BATTLE);
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    gMapHeader.regionMapSectionId = MAPSEC_PETALBURG_WOODS;
+    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_ZORUA, 8, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    gBattleTypeFlags = 0;
+
+    FlagSet(FLAG_JADE_CHASE_BATTLE);
+    EXPECT(JadeRogue_IsChaseBattle());
+    JadeNuzlocke_OnBattleStart();
+    EXPECT(!JadeNuzlocke_IsAreaUsed(MAPSEC_PETALBURG_WOODS));
+    EXPECT(!CanThrowBall());
+
+    FlagClear(FLAG_JADE_CHASE_BATTLE);
+    EXPECT(!JadeRogue_IsChaseBattle());
+    JadeNuzlocke_OnBattleStart(); // the next wild battle there is the area's first encounter
+    EXPECT(JadeNuzlocke_IsAreaUsed(MAPSEC_PETALBURG_WOODS));
+
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    FlagSet(FLAG_JADE_CHASE_BATTLE);
+    EXPECT(!JadeRogue_IsChaseBattle()); // never a trainer battle
+    FlagClear(FLAG_JADE_CHASE_BATTLE);
+    gBattleTypeFlags = 0;
+    gMapHeader.regionMapSectionId = savedMapsec;
+}
+
+TEST("Rogue Zorua: the Zorua family is enabled (G10-a)")
+{
+    EXPECT(IsSpeciesEnabled(SPECIES_ZORUA));
+    EXPECT(IsSpeciesEnabled(SPECIES_ZOROARK));
+}

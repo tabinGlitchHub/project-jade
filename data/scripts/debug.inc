@@ -239,6 +239,63 @@ Debug_EventScript_JadeBattleTest_Setup::
 Debug_EventScript_JadeBattleTest_SetupDone:
 	return
 
+@ Project Jade (G10-a): the rogue Zorua test ROM (`jade.py play --rogue`, src/jade_dev.c) runs this once at
+@ Oldale Town's west exit. The story state is what the vanilla scripts leave set after the intro, Birch's
+@ rescue, the rival on Route 103, the Pokédex, Mom's Running Shoes and Oldale's Potion, in that order (each
+@ block names its source). Petalburg is untouched: Norman, Wally and Scott come as in a normal game. Extras
+@ for the test, not story: a Lv10 party, a few Potions and TM09 (to see the TM pocket go and come back).
+Debug_EventScript_JadeRogueTest::
+	call Debug_EventScript_JadeRogueTest_Setup
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeRogueTest_Setup::
+	@ The intro: truck, Mom, wall clock, the rival's house (jade_nuzlocke.inc, the same as a run's skipped intro)
+	call EventScript_JadeSkipIntro_SetState
+	@ Route101_EventScript_BirchsBag (the starter) and the Running Shoes talk's bedroom flags
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	givemon SPECIES_MUDKIP, 10, ITEM_NONE
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
+	setvar VAR_ROUTE101_STATE, 3
+	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2, Route101_EventScript_HideMayInBedroom
+	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 2, Route101_EventScript_HideBrendanInBedroom
+	@ Birch's lab: "go see your rival"
+	clearflag FLAG_HIDE_ROUTE_101_BOY
+	@ Littleroot on the way out (VAR_LITTLEROOT_RIVAL_STATE 3)
+	setflag FLAG_RIVAL_LEFT_FOR_ROUTE103
+	@ Route103_EventScript_RivalEnd
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setflag FLAG_DEFEATED_RIVAL_ROUTE103
+	@ Birch's lab: the Pokédex and the rival's Poké Balls
+	setvar VAR_BIRCH_LAB_STATE, 5
+	setflag FLAG_ADVENTURE_STARTED
+	setvar VAR_OLDALE_TOWN_STATE, 1
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+	additem ITEM_POKE_BALL, 5
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
+	@ Littleroot: Mom's Running Shoes; the rival is no longer waiting in Oldale
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4
+	setvar VAR_OLDALE_RIVAL_STATE, 2
+	setflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+	@ Oldale: the Mart employee's Potion
+	setflag FLAG_RECEIVED_POTION_OLDALE
+	additem ITEM_POTION
+	@ Test extras
+	givemon SPECIES_ZIGZAGOON, 10, ITEM_ORAN_BERRY
+	additem ITEM_POTION, 4
+	additem ITEM_TM09
+	special HealPlayerParty
+	return
+
 Debug_EventScript_Script_2::
 	release
 	end

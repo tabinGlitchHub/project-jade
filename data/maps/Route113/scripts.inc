@@ -163,3 +163,86 @@ Route113_Text_GlassWorkshopSign:
 	.string "GLASS WORKSHOP\n"
 	.string "“Turning Volcanic Ash into Glass Items”$"
 
+@ Project Jade (G3-g): a lost Cubone on Route 113 asks to come along. Not a battle: the player chooses YES
+@ or NO. It is Lv24 with 31 Attack and Defense IVs and knows Power-Up Punch (not legal for Cubone; the user
+@ chose it anyway), Rage, Bonemerang and Focus Energy. As a gift it uses up Route 113's Nuzlocke area if
+@ that is still open (P-2).
+Route113_EventScript_Cubone::
+	lock
+	faceplayer
+	playmoncry SPECIES_CUBONE, CRY_MODE_NORMAL
+	msgbox Route113_Text_LostCubone, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox Route113_Text_TakeCubone, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_EventScript_LeaveCubone
+	call Route113_EventScript_GiveCubone
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Route113_EventScript_CuboneToParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Route113_EventScript_CuboneToPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+	end
+
+@ Its own label so test/jade_route113_cubone.c gives exactly this Cubone. VAR_RESULT: MON_GIVEN_TO_PARTY,
+@ MON_GIVEN_TO_PC or MON_CANT_GIVE.
+Route113_EventScript_GiveCubone::
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CUBONE
+	givemon SPECIES_CUBONE, 24, atkIv = 31, defIv = 31, move1 = MOVE_POWER_UP_PUNCH, move2 = MOVE_RAGE, move3 = MOVE_BONEMERANG, move4 = MOVE_FOCUS_ENERGY
+	return
+
+Route113_EventScript_LeaveCubone::
+	msgbox Route113_Text_CuboneLooksDown, MSGBOX_DEFAULT
+	release
+	end
+
+Route113_EventScript_CuboneToParty::
+	call Route113_EventScript_CuboneFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_EventScript_CuboneDone
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Route113_EventScript_CuboneDone
+	end
+
+Route113_EventScript_CuboneToPC::
+	call Route113_EventScript_CuboneFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_EventScript_CuboneTransferredToPC
+	call Common_EventScript_NameReceivedBoxMon
+	goto Route113_EventScript_CuboneTransferredToPC
+	end
+
+Route113_EventScript_CuboneTransferredToPC::
+	call Common_EventScript_TransferredToPC
+	goto Route113_EventScript_CuboneDone
+	end
+
+Route113_EventScript_CuboneFanfare::
+	bufferspeciesname STR_VAR_2, SPECIES_CUBONE
+	setflag FLAG_HIDE_ROUTE113_CUBONE
+	removeobject LOCALID_ROUTE113_CUBONE
+	playfanfare MUS_OBTAIN_ITEM
+	message Route113_Text_CuboneJoined
+	waitmessage
+	waitfanfare
+	bufferspeciesname STR_VAR_1, SPECIES_CUBONE
+	return
+
+Route113_EventScript_CuboneDone::
+	release
+	end
+
+Route113_Text_LostCubone:
+	.string "A CUBONE is sitting alone in the ash,\n"
+	.string "holding its bone tightly.\p"
+	.string "It seems to be lost…\n"
+	.string "It's looking up at you.$"
+
+Route113_Text_TakeCubone:
+	.string "Will you take the CUBONE\n"
+	.string "with you?$"
+
+Route113_Text_CuboneLooksDown:
+	.string "The CUBONE looked down at\n"
+	.string "the ash…$"
+
+Route113_Text_CuboneJoined:
+	.string "The CUBONE joined {PLAYER}!$"

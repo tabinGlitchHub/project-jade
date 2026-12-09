@@ -18,6 +18,7 @@ flowchart LR
     G2["G2 PSS move rework<br/>gyms → E4 → rivals → routes<br/>batch 1 done, rest paused"]
     G3["G3 Availability<br/>all 430 species obtainable"]
     G7["G7 Custom trainers<br/>sprites + teams"]
+    G10["G10 Side stories<br/>rogue Zorua part 1 built (G10-a)"]
     CHK["In-game check<br/>by the user in mGBA"]
 
     G0 --> D
@@ -32,6 +33,7 @@ flowchart LR
     D --> G3
     G9 --> G3
     G0 --> G7
+    G3 --> G10
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -40,7 +42,8 @@ flowchart LR
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     class G0,D,G8,G9,G4,G6a done
     class G6b,G2,G7 todo
-    class G3 proposed
+    class G10 todo
+    class G3 done
     class G5 done
     class G1 done
     class G5b done
@@ -50,7 +53,8 @@ flowchart LR
 | Node | Status (2026-12-07) |
 |---|---|
 | G8 | Done, checked in game 2026-12-08 (following works). |
-| G3 | Doing: availability sheet (`jade.py avail`): 236 of 430. Decisions G3-a to G3-e (time-of-day tables on, slots unchanged). Placement page built (`jade.py placer` → `jade/input/placements.json`). Next: the user places; then an apply step, island tickets, items, extras. |
+| G3 | Built (in-game checks pending): `jade.py avail` reaches 430 of 430. Decisions G3-a to G3-i. Built: placement page (`jade.py placer` → `jade/input/placements.json`; refuses saves from a stale tab), apply step (`jade.py placements apply` generates wild_encounters.json, the placed statics and their flags; static rules G3-h), the Magnezone at New Mauville's generator, the Route 113 Cubone, post-game NPCs giving the four island tickets, evolution items in Slateport market and the Lilycove Department Store, Twin Beam for Girafarig, and the placer's item mode (item balls and hidden items). Next: the user places items, extra statics and story. |
+| G10 | Rogue Zorua arc part 1 (G10-a) built 2026-12-09, awaiting a playtest: a Zorua posing as Mew takes the TM case on Route 102 (the TM pocket is hidden), shows up in Petalburg after Scott and at the Woods' west door, battles at 38,35 (no catch or run; HP stops at 10%, then it flees; the area's Nuzlocke encounter stays) and gives the case back. Part 2 (more encounters, the catch at Victory Road) to be written. Capacity: about 21 more arcs (one story var each). |
 | G9, G4 | Built and tests pass. Waiting on the user's in-game check. G9 shinies (2026-12-08, S-1 to S-3): 1 in 2,048, sparkle and sound on appearing, never despawn while the player stays on their map, gone after their battle or when leaving the map. |
 | G5 | Done, checked in game 2026-12-08: settings screen, tier boosts, AI, Set style, no bag, level caps (G5-a to G5-g). Options shows the run's tier and Nuzlocke read-only; A explains them in a dialogue box (to check). Flow: [40-difficulty-tiers.md](40-difficulty-tiers.md). |
 | G5b | Built 2026-12-08: battle rules (deaths, release, catch log, nicknames, area rule, dupes, shinies), losing a run (park list, saves, next run's settings, run reset; the next run starts in Littleroot, intro done; playtested), the starter slot fix and the Littleroot park (placeholder map behind a gatehouse in Littleroot, its Pokémon appearing in the grass like overworld encounters from the whole park list, Safari battle with Ball / Run, Park Ball; park Pokémon keep the nature, IVs and shininess they had, N-10). Next: the user's park playtest, then the user redraws the map ([PARK_MAP.md](../PARK_MAP.md)). Design: [design/NUZLOCKE.md](../design/NUZLOCKE.md). Flows: [20-run-lifecycle.md](20-run-lifecycle.md), [21-nuzlocke-battle.md](21-nuzlocke-battle.md). |

@@ -206,7 +206,7 @@ def main():
                 if mv == LEVEL_UP_MOVE_END:
                     break
                 lvl.append([lv, mv])
-        flags = [f for f in ("isLegendary", "isMythical", "isMegaEvolution",
+        flags = [f for f in ("isLegendary", "isRestrictedLegendary", "isSubLegendary", "isMythical", "isUltraBeast", "isMegaEvolution",
                              "isPrimalReversion", "isGigantamax", "isTeraForm",
                              "isAlolanForm", "isGalarianForm", "isHisuianForm",
                              "isPaldeanForm", "isTotem")

@@ -13,7 +13,7 @@ flowchart TD
     DU["dump: gdb reads the ELF<br/>→ jade/data/gamedata.json"]
     T["Data tools: learnset, validate,<br/>pss-audit, where, route"]
     C["jade check<br/>make check, ~11 min<br/>--filter test/x.c"]
-    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it"]
+    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it<br/>jade play --rogue: Oldale, rogue Zorua test"]
     P["commit / push<br/>only when the user asks"]
 
     E --> B --> S --> M --> O --> DU --> T
@@ -30,18 +30,24 @@ flowchart TD
         LS["edit gen_6.h / all_learnables.json"]
         SD --> V --> A
         MP --> LS
+        PL["jade placer<br/>local page: wild slots, statics, items<br/>→ jade/input/placements.json<br/>(stale tab: save refused, reload)"]
+        PA["jade placements apply<br/>vanilla wild table + placements<br/>→ wild_encounters.json, jade_statics.inc,<br/>map objects, hidden items, flags,<br/>generated test"]
+        PL --> PA
     end
     A --> E
     LS --> E
+    PA --> E
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class E,B,S,M,O,DU,T,C,SD,V,A,MP,LS,P done
+    class E,B,S,M,O,DU,T,C,SD,V,A,MP,LS,PL,PA,P done
     class G risk
 ```
 
 Rules that matter:
 - Never run `make` over `/mnt/c`: it takes minutes just to scan files.
 - `gamedata.json` is regenerated on every build from what actually compiled. Never edit it by hand.
+- `src/data/wild_encounters.json` and `data/scripts/jade_statics.inc` are written by `placements apply`:
+  change placements.json (the placer page), not them.
 - The repo is public: no ROM, save or `out/` file is ever committed (.gitignore covers them).

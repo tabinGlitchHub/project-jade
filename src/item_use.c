@@ -1249,7 +1249,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_ESCAPE:
-        if (IsTrainerBattle())
+        if (IsTrainerBattle() || FlagGet(WE_FLAG_NO_RUNNING)) // Project Jade: a no-escape battle also refuses Poké Doll and Fluffy Tail
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_THROW_BALL:

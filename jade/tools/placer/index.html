@@ -17,7 +17,19 @@
   header .stat b { font-size: 15px; }
   header .saved { margin-left: auto; color: var(--mute); }
   main { display: grid; grid-template-columns: 370px 1fr; min-height: 0; }
-  #left { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; border-right: 1px solid var(--line);
+  #lefttabs { display: flex; gap: 4px; padding: 6px 10px 0; }
+  #lefttabs button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-weight: 600; }
+  #lefttabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .itm { display: flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; cursor: grab; user-select: none;
+         border-left: 4px solid transparent; }
+  .itm:hover { background: #f0f2f5; }
+  .itm.sel { background: var(--hold); }
+  .itm.has { border-left-color: var(--have); }
+  .itm.none { border-left-color: var(--miss); }
+  .itm .evo { font-size: 10px; color: #fff; background: #7048e8; border-radius: 6px; padding: 0 4px; }
+  .itm .where { margin-left: auto; color: var(--mute); font-size: 11px; white-space: nowrap; }
+  .itm .mine { color: var(--plan); font-size: 11px; white-space: nowrap; }
+  #left { display: grid; grid-template-rows: auto auto 1fr auto; min-height: 0; border-right: 1px solid var(--line);
           background: var(--panel); }
   /* The map stays put at the top; only the place's tables below it scroll. */
   #right { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
@@ -149,6 +161,43 @@
   .st input[type=number] { width: 48px; }
   .st input[type=text] { flex: 1; min-width: 80px; }
   .existing { color: var(--mute); font-size: 12px; margin-bottom: 4px; }
+  .st.placing { background: var(--hold); border-radius: 6px; }
+  .st .spot { font-size: 12px; color: var(--mute); white-space: nowrap; }
+  .st .spot.none { color: var(--miss); }
+  .st button.pick { border: 1px solid var(--plan); color: var(--plan); background: #fff; border-radius: 6px; padding: 1px 8px; cursor: pointer; white-space: nowrap; }
+  .st button.pick.on { background: var(--plan); color: #fff; }
+  .maptoggle { margin-top: 6px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+  .pvbox { margin-top: 6px; }
+  .pvbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .pvbar button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 0 7px; cursor: pointer; }
+  .pvbar button.on { background: var(--ink); color: #fff; }
+  .pvbar .lg { display: inline-flex; gap: 4px; align-items: center; color: var(--mute); font-size: 11px; }
+  .pvbar .lg i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .placingnote { color: var(--plan); }
+  .pverr { color: var(--miss); margin-top: 6px; }
+  #stale, #stalefile { background: #fde2e1; border: 1px solid #f3a9a4; border-radius: 8px; padding: 6px 10px; }
+  .pv { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #222; }
+  .pvin { position: relative; }
+  .pvin img, .pvin canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+  .pvin canvas { cursor: crosshair; }
+  .hov { position: absolute; pointer-events: none; box-sizing: border-box; }
+  .hov.ok { outline: 2px solid #2f9e5b; } .hov.bad { outline: 2px solid #d0453a; }
+  .pvtip { position: absolute; display: none; pointer-events: none; background: rgba(20,24,32,.88); color: #fff;
+           padding: 2px 6px; border-radius: 4px; font-size: 12px; white-space: nowrap; z-index: 3; }
+  .mk { position: absolute; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2;
+        background: rgba(255,255,255,.55); outline: 2px solid var(--plan); border-radius: 3px; }
+  .mk.on { outline: 3px solid #ffd43b; }
+  .mk img.ic { width: 100%; height: 100%; }
+  .mk.item { outline-color: #e8590c; background: rgba(255,255,255,.8); color: #c92a2a; font-size: 12px; line-height: 1; }
+  .mk.item.hidden { color: #5f3dc4; outline-style: dashed; }
+  .items { border-color: #e8a87c; }
+  .items .glyph { width: 18px; text-align: center; color: #c92a2a; }
+  .items .glyph.hidden { color: #5f3dc4; }
+  .items .src { font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+  .additem { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .additem input { width: 200px; }
+  .additem .err { color: var(--miss); font-size: 12px; }
+  .additem button { border: 1px solid var(--plan); color: var(--plan); background: #fff; border-radius: 6px; padding: 1px 8px; cursor: pointer; }
   .others summary { cursor: pointer; color: var(--mute); }
   .help { color: var(--mute); }
 </style>
@@ -163,6 +212,7 @@
 </header>
 <main>
   <section id="left">
+    <div id="lefttabs"></div>
     <div id="filterbox"></div>
     <div id="list"></div>
     <div id="detail"><span class="help">Click a Pokémon to see where it is now and why it can't be had. Drag it onto
@@ -182,10 +232,17 @@
 </main>
 <script>
 "use strict";
+const PAGE_NEEDS_SERVER = 6;  // placer.py SERVER_VERSION this page expects
 let SCALE = +localStorage.getItem("placerScale") || (innerHeight > 1000 ? 3 : 2), CELL = 8 * SCALE;
 const NEW_RATE = { land_mons: 20, water_mons: 4, rock_smash_mons: 20, fishing_mons: 30 };
 const ROD = { old_rod: "Old Rod", good_rod: "Good Rod", super_rod: "Super Rod" };
 const KINDS = { static: "static battle", gift: "gift", egg: "egg gift" };
+// Placed items (G3-i): an item ball is an object on its tile (holds at most 15); a hidden item needs the Itemfinder or a lucky A press.
+const ITEM_KINDS = { ball: "item ball", hidden: "hidden item" };
+const ITEM_GLYPH = { ball: "●", hidden: "✦" };
+const MAX_QTY = { ball: 15, hidden: 99 };
+const ITEMS = {}, ITEM_BY_NAME = {};
+const itemName = c => ITEMS[c] || (c || "").replace("ITEM_", "");
 let D, P, cur, held = null, selSec = null, saveTimer = null;
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -254,7 +311,7 @@ function whereOf(c) {  // map ids where the species is placed or found directly
   return out;
 }
 function countChanges() {
-  let n = P.static.length;
+  let n = P.static.length + P.items.length;
   for (const [, r] of allRoots()) for (const m in r) for (const t in r[m]) n += Object.keys(r[m][t].slots || {}).length;
   return n;
 }
@@ -265,14 +322,26 @@ function changed() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
     try {
-      const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(P) });
+      if (staleFile) return;
+      const r = await fetch("/api/save", { method: "POST", body: JSON.stringify(P),
+        headers: { "Content-Type": "application/json", "X-Placements-Base": D.fileHash || "" } });
+      if (r.status === 409) { staleFile = true; showStaleFile(); return; }
       if (!r.ok) throw new Error(r.status);
-      cur = (await r.json()).current;
+      const res = await r.json();
+      cur = res.current; D.fileHash = res.fileHash;
       $("#saved").textContent = "Saved to jade/input/placements.json · " + new Date().toLocaleTimeString();
     } catch (e) { $("#saved").textContent = "Save failed: " + e.message + " (is jade.py placer still running?)"; }
     renderAll();
   }, 350);
   renderLoc(); renderMapMarks(); renderHeader();
+}
+// placements.json was changed outside this page after it loaded: saving would undo that change.
+let staleFile = false;
+function showStaleFile() {
+  $("#saved").textContent = "Not saved: placements.json changed on disk. Reload the page.";
+  if ($("#stalefile")) return;
+  $("#top").prepend(el("div", { id: "stalefile" }, el("b", {}, "placements.json was changed outside this page. "),
+    "Your last change was not saved, so that other change isn't lost. Reload this page and make your change again."));
 }
 function cleanWild(map, method, time = T) {
   const r = peek(time), t = r[map] && r[map][method];
@@ -340,6 +409,8 @@ function matchQuery(c) {
   return !q || SP[c].name.toLowerCase().includes(q) || String(SP[c].natDex) === q;
 }
 function renderFilters() {
+  renderLeftTabs();
+  if (LM === "items") return renderItemFilters();
   const all = listPool().filter(c => SP[c] && matchQuery(c));
   const count = pred => all.filter(pred).length;
   const btn = (on, label, n, fn, extra = {}) => el("button", { class: (on ? "on " : "") + (n === 0 ? "zero " : "") + (extra.class || ""),
@@ -402,6 +473,7 @@ function monRow(c, idx, other = false) {
      el("span", { class: "where" }, where.length ? where[0] + (where.length > 1 ? ` +${where.length - 1}` : "") : ""));
 }
 function renderList() {
+  if (LM === "items") return renderItemList();
   const idx = whereIndex();
   const shown = listPool().filter(c => SP[c] && matchStatus(c) && matchGen(c) && matchType(c) && matchQuery(c));
   const missingShown = shown.filter(c => matchStatus(c, "missing")).length;
@@ -451,11 +523,18 @@ function renderList() {
 }
 function select(c) {
   held = held === c ? null : c;
+  if (held) heldItem = null;
   renderList(); renderDetail(c); renderHold(); renderMapMarks();
 }
 function renderHold() {
   const h = $("#hold");
-  h.style.display = held ? "flex" : "none";
+  h.style.display = held || heldItem ? "flex" : "none";
+  if (heldItem) {
+    h.replaceChildren(el("span", {}, el("b", {}, itemName(heldItem)),
+      " is picked up: open a place, then click a tile on its map or its Items box to put it there."),
+      el("button", { onclick: () => selectItem(heldItem) }, "Put down"));
+    return;
+  }
   if (!held) return;
   h.replaceChildren(icon(held, "ic sm"), el("span", {}, el("b", {}, nameOf(held)),
     " is picked up: click a slot or a static-encounter box to put it there. Places where it is now are outlined in green."),
@@ -484,6 +563,78 @@ function renderDetail(c) {
                                                      icon(x, "ic sm"), SP[x].name))) : null].filter(Boolean));
 }
 
+// ------------------------------------------------------------ left panel: Pokémon or items (G3-i)
+let LM = localStorage.getItem("placerLeft") === "items" ? "items" : "mons";
+let heldItem = null;  // an item picked up from the Items list: click a map tile or a map's Items box to place it
+const IF = Object.assign({ q: "", show: "evo" }, JSON.parse(localStorage.getItem("placerItemFilters") || "{}"));
+const ITEM_SHOW = { evo: "Evolution items", none: "No source yet", placed: "Placed by you", all: "All items" };
+function renderLeftTabs() {
+  $("#lefttabs").replaceChildren(...[["mons", "Pokémon"], ["items", "Items"]].map(([k, v]) =>
+    el("button", { class: LM === k ? "on" : "", onclick: () => { LM = k; localStorage.setItem("placerLeft", k); renderFilters(); renderList(); renderLeftDetail(); } }, v)));
+}
+const itemSrc = c => ((cur.itemSources || {})[c] || []).filter(s => !s.endsWith("placed)"));
+const itemPlaced = c => P.items.filter(x => x.item === c);
+function itemMatches(it, show = IF.show) {
+  if (IF.q && !it.name.toLowerCase().includes(IF.q.toLowerCase())) return false;
+  if (show === "evo") return !!(D.evoItems || {})[it.const];
+  if (show === "none") return !itemSrc(it.const).length && !itemPlaced(it.const).length;
+  if (show === "placed") return itemPlaced(it.const).length > 0;
+  return true;
+}
+function renderItemFilters() {
+  const saveIF = () => localStorage.setItem("placerItemFilters", JSON.stringify(IF));
+  $("#filterbox").replaceChildren(
+    el("div", { class: "frow" }, el("span", { class: "lbl" }, "Show"),
+      Object.entries(ITEM_SHOW).map(([k, v]) => el("button", { class: IF.show === k ? "on" : "",
+        onclick: () => { IF.show = k; saveIF(); renderFilters(); renderList(); } },
+        v, el("span", { class: "n" }, D.items.filter(it => itemMatches(it, k)).length)))),
+    el("div", { class: "frow" }, el("input", { id: "search", placeholder: "Search item name", value: IF.q,
+      oninput: e => { IF.q = e.target.value; saveIF(); refreshFilters(); renderList(); } })),
+    el("div", { id: "shown", class: "help" }, "Drag an item onto a map tile (open a place's map first), or click it to pick it up, then click a tile or a place's Items box."));
+}
+function renderItemList() {
+  const evo = D.evoItems || {};
+  const rows = D.items.filter(it => itemMatches(it)).map(it => {
+    const src = itemSrc(it.const), mine = itemPlaced(it.const);
+    return el("div", { class: `itm ${src.length || mine.length ? "has" : "none"}${heldItem === it.const ? " sel" : ""}`, draggable: "true",
+                       title: (evo[it.const] ? `Evolves: ${evo[it.const].join(", ")}\n` : "") + (src.length ? "Found: " + src.join("; ") : "No source in the game yet"),
+                       ondragstart: e => { e.dataTransfer.setData("text/plain", "item:" + it.const); e.dataTransfer.effectAllowed = "copy"; },
+                       onclick: () => selectItem(it.const) },
+      el("span", {}, it.name), evo[it.const] ? el("span", { class: "evo" }, "evo") : null,
+      mine.length ? el("span", { class: "mine" }, `placed ×${mine.length}`) : null,
+      el("span", { class: "where" }, src.length ? `${src.length} source${src.length > 1 ? "s" : ""}` : "none"));
+  });
+  $("#list").replaceChildren(...(rows.length ? rows : [el("div", { class: "help", style: "padding:8px" }, "Nothing matches.")]));
+}
+function selectItem(c) {
+  heldItem = heldItem === c ? null : c;
+  if (heldItem) held = null;
+  renderList(); renderHold(); renderLeftDetail(); renderLoc();
+}
+function renderLeftDetail() {
+  if (LM === "items") {
+    const c = heldItem;
+    if (!c) { $("#detail").replaceChildren(el("span", { class: "help" }, "Click an item to see where it can be found and pick it up.")); return; }
+    const src = itemSrc(c), mine = itemPlaced(c), evo = (D.evoItems || {})[c];
+    $("#detail").replaceChildren(...[
+      el("h3", {}, itemName(c)),
+      evo ? el("div", { class: "help" }, "Evolves: " + evo.join(", ")) : null,
+      mine.length ? el("div", { class: "k" }, "Your placements") : null,
+      mine.length ? el("ul", {}, mine.map(x => el("li", {}, el("a", { class: "jump", onclick: () => openSec(D.maps[x.map].mapsec) },
+        `${D.maps[x.map].label}: ${ITEM_KINDS[x.kind]}${(x.quantity || 1) > 1 ? " ×" + x.quantity : ""}${x.x !== undefined ? ` at ${x.x}, ${x.y}` : " (no tile yet)"}`)))) : null,
+      el("div", { class: "k" }, "Already in the game"),
+      src.length ? el("ul", {}, src.map(t => el("li", {}, t))) : el("div", { class: "help" }, "Nowhere yet.")].filter(Boolean));
+  } else if (held) renderDetail(held);
+  else $("#detail").replaceChildren(el("span", { class: "help" }, "Click a Pokémon to see where it is now and why it can't be had. Drag it onto the map or a slot, or click it and then click a slot."));
+}
+function addItem(map, c, x, y, elevation) {
+  const entry = { map, item: c, kind: "ball", quantity: 1, note: "" };
+  if (x !== undefined) Object.assign(entry, { x, y, elevation });
+  P.items.push(entry);
+  if (x === undefined) { placing = entry; if (!previewOpen.has(map)) scrollTo = map; previewOpen.add(map); }
+  changed();
+}
+
 // ------------------------------------------------------------ map
 let secEls = {};
 function setScale(n) {
@@ -505,7 +656,7 @@ function buildMap() {
       tip.style.left = (ev.clientX - r.left + 12) + "px"; tip.style.top = (ev.clientY - r.top + 10) + "px"; });
     e.addEventListener("mouseleave", () => { hot(sec, false); tip.style.display = "none"; });
     e.addEventListener("click", () => openSec(sec));
-    dropTarget(e, c => { held = c; renderList(); renderHold(); openSec(sec); });
+    dropTarget(e, c => { held = c; renderList(); renderHold(); openSec(sec); }, holdItemAndOpen(sec));
     (secEls[sec] = secEls[sec] || []).push(e);
   };
   const pinsAt = {};
@@ -524,7 +675,7 @@ function buildMap() {
   const off = Object.keys(D.sections).filter(s => !D.sections[s].cells.length && !D.sections[s].pin);
   $("#offmap").replaceChildren(el("span", { class: "help" }, "Not on the map:"), ...off.map(sec => {
     const b = el("button", { onclick: () => openSec(sec) }, D.sections[sec].name);
-    dropTarget(b, c => { held = c; renderList(); renderHold(); openSec(sec); });
+    dropTarget(b, c => { held = c; renderList(); renderHold(); openSec(sec); }, holdItemAndOpen(sec));
     (secEls[sec] = secEls[sec] || []).push(b);
     return b;
   }), el("select", { id: "goto", onchange: e => { if (e.target.value) openSec(e.target.value); e.target.value = ""; } },
@@ -534,7 +685,8 @@ function buildMap() {
 }
 function renderMapMarks() {
   const has = held ? new Set([...whereOf(held)].map(m => D.maps[m].mapsec)) : new Set();
-  const placed = new Set([...allRoots().flatMap(([, r]) => Object.keys(r)), ...P.static.map(s => s.map)].map(m => D.maps[m] && D.maps[m].mapsec));
+  const placed = new Set([...allRoots().flatMap(([, r]) => Object.keys(r)), ...P.static.map(s => s.map), ...P.items.map(s => s.map)]
+    .map(m => D.maps[m] && D.maps[m].mapsec));
   document.querySelectorAll(".dot").forEach(d => d.remove());
   for (const [sec, els] of Object.entries(secEls)) {
     els.forEach(e => { e.classList.toggle("cur", sec === selSec); e.classList.toggle("has", has.has(sec)); });
@@ -544,23 +696,26 @@ function renderMapMarks() {
     }
   }
 }
-function dropTarget(e, fn) {
+function dropTarget(e, fn, itemFn) {  // fn gets a dropped Pokémon, itemFn (if given) a dropped item
   e.addEventListener("dragover", ev => { ev.preventDefault(); ev.dataTransfer.dropEffect = "copy"; e.classList.add("drop"); });
   e.addEventListener("dragleave", () => e.classList.remove("drop"));
   e.addEventListener("drop", ev => { ev.preventDefault(); e.classList.remove("drop");
-    const c = ev.dataTransfer.getData("text/plain"); if (SP[c]) fn(c); });
+    const c = ev.dataTransfer.getData("text/plain");
+    if (SP[c]) { if (fn) fn(c); }
+    else if (itemFn && c.startsWith("item:") && ITEMS[c.slice(5)]) itemFn(c.slice(5)); });
 }
+const holdItemAndOpen = sec => it => { heldItem = it; held = null; renderList(); renderHold(); renderLeftDetail(); openSec(sec); };
 
 // ------------------------------------------------------------ location panel
 function openSec(sec) { selSec = sec; history.replaceState(null, "", "#" + sec); renderLoc(); renderMapMarks(); $("#loc").scrollTop = 0; }
 function renderLoc() {
   if (!selSec) return;
   const s = D.sections[selSec];
-  const withT = s.maps.filter(m => TIMES.some(t => hasOwnTables(m, t)) || P.static.some(x => x.map === m));
+  const withT = s.maps.filter(m => TIMES.some(t => hasOwnTables(m, t)) || P.static.some(x => x.map === m) || P.items.some(x => x.map === m));
   const rest = s.maps.filter(m => !withT.includes(m));
   const blocks = withT.map(mapBlock);
   if (rest.length) blocks.push(el("details", { class: "others", open: withT.length ? null : "" },
-    el("summary", {}, `${rest.length} other map${rest.length > 1 ? "s" : ""} here with no wild Pokémon (add a table or a static encounter)`),
+    el("summary", {}, `${rest.length} other map${rest.length > 1 ? "s" : ""} here with no wild Pokémon (add a table, a static encounter or an item)`),
     rest.map(mapBlock)));
   const tabs = el("div", { class: "tabs" }, TIMES.map(t => {
     const n = s.maps.filter(m => hasOwnTables(m, t)).length;
@@ -584,14 +739,17 @@ function mapBlock(map) {
   const box = el("div", { class: "statics", onclick: ev => { if (held && !["INPUT", "SELECT", "BUTTON", "OPTION"].includes(ev.target.tagName)) addStatic(map, held); } });
   dropTarget(box, c => addStatic(map, c));
   const mine = P.static.map((x, i) => [x, i]).filter(([x]) => x.map === map);
-  if (!mine.length) box.append(el("span", { class: "hint" }, "Drop a Pokémon here for a static encounter, gift or egg on this map."));
-  for (const [x, i] of mine) box.append(el("div", { class: "st" }, icon(x.species, "ic sm"), el("b", {}, nameOf(x.species)),
+  if (!mine.length) box.append(el("span", { class: "hint" }, "Drop a Pokémon here for a static encounter, gift or egg, then pick its tile on the map (or drop it straight onto a tile)."));
+  for (const [x, i] of mine) box.append(el("div", { class: "st" + (placing === x ? " placing" : "") }, icon(x.species, "ic sm"), el("b", {}, nameOf(x.species)),
     el("select", { onchange: e => { x.kind = e.target.value; changed(); } },
       ...Object.entries(KINDS).map(([k, v]) => el("option", { value: k, selected: x.kind === k ? "" : null }, v))),
     "Lv", el("input", { type: "number", min: 1, max: 100, value: x.level, onchange: e => { x.level = clampLv(e.target.value); changed(); } }),
-    el("input", { type: "text", placeholder: "where on the map / when (note for the apply step)", value: x.note || "",
+    x.x !== undefined ? el("span", { class: "spot" }, `tile ${x.x}, ${x.y}`) : el("span", { class: "spot none" }, "no spot yet"),
+    el("button", { class: "pick" + (placing === x ? " on" : ""), onclick: () => {
+      placing = placing === x ? null : x; if (!previewOpen.has(map)) scrollTo = map; previewOpen.add(map); renderLoc(); } }, placing === x ? "Click a tile… (cancel)" : "Pick spot"),
+    el("input", { type: "text", placeholder: "note (optional)", value: x.note || "",
                   onchange: e => { x.note = e.target.value; changed(); } }),
-    el("button", { class: "rm", onclick: () => { P.static.splice(i, 1); changed(); } }, "Remove")));
+    el("button", { class: "rm", onclick: () => { if (placing === x) placing = null; P.static.splice(i, 1); changed(); } }, "Remove")));
   return el("div", { class: "mapblock" },
     el("h4", {}, m.label, m.island ? el("span", { class: "isl" }, "Mystery Gift island: opens in-game under decision G3-b") : null),
     tables,
@@ -608,7 +766,165 @@ function mapBlock(map) {
       })) : null,
     el("div", { class: "k help", style: "margin-top:6px" }, "Static encounters and gifts",
       existing.length ? el("span", { class: "existing" }, " · already here in the game: " + existing.join(", ")) : null),
-    box);
+    el("button", { class: "maptoggle", onclick: () => {
+      if (previewOpen.has(map)) previewOpen.delete(map); else { previewOpen.add(map); scrollTo = map; }
+      renderLoc(); } }, previewOpen.has(map) ? "Hide map" : "Show map to place statics and items on a tile"),
+    previewOpen.has(map) ? preview(map) : null,
+    box,
+    el("div", { class: "k help", style: "margin-top:6px" }, "Items: item balls and hidden items"),
+    itemsBox(map));
+}
+function itemsBox(map) {
+  const box = el("div", { class: "statics items", onclick: ev => {
+    if (heldItem && !["INPUT", "SELECT", "BUTTON", "OPTION"].includes(ev.target.tagName)) addItem(map, heldItem); } });
+  dropTarget(box, null, it => addItem(map, it));
+  if (heldItem) box.append(el("div", { class: "hint" }, `Click here to add ${itemName(heldItem)} to this map, then pick its tile (or click a tile on the map above).`));
+  const mine = P.items.map((x, i) => [x, i]).filter(([x]) => x.map === map);
+  for (const [x, i] of mine) {
+    const src = ((cur.itemSources || {})[x.item] || []).filter(s => !s.endsWith("placed)"));
+    box.append(el("div", { class: "st" + (placing === x ? " placing" : "") },
+      el("span", { class: "glyph " + x.kind, title: ITEM_KINDS[x.kind] }, ITEM_GLYPH[x.kind]), el("b", {}, itemName(x.item)),
+      el("select", { onchange: e => { x.kind = e.target.value; x.quantity = Math.min(x.quantity || 1, MAX_QTY[x.kind]); changed(); } },
+        ...Object.entries(ITEM_KINDS).map(([k, v]) => el("option", { value: k, selected: x.kind === k ? "" : null }, v))),
+      "×", el("input", { type: "number", min: 1, max: MAX_QTY[x.kind], value: x.quantity || 1, title: `how many (an item ball holds at most ${MAX_QTY.ball})`,
+                         onchange: e => { x.quantity = Math.max(1, Math.min(MAX_QTY[x.kind], Math.round(+e.target.value) || 1)); changed(); } }),
+      x.x !== undefined ? el("span", { class: "spot" }, `tile ${x.x}, ${x.y}`) : el("span", { class: "spot none" }, "no spot yet"),
+      el("button", { class: "pick" + (placing === x ? " on" : ""), onclick: () => {
+        placing = placing === x ? null : x; if (!previewOpen.has(map)) scrollTo = map; previewOpen.add(map); renderLoc(); } }, placing === x ? "Click a tile… (cancel)" : "Pick spot"),
+      el("span", { class: "src", title: src.join("\n") || "nowhere else" }, src.length ? `also: ${src.length} other source${src.length > 1 ? "s" : ""}` : "nowhere else yet"),
+      el("input", { type: "text", placeholder: "note (optional)", value: x.note || "", onchange: e => { x.note = e.target.value; changed(); } }),
+      el("button", { class: "rm", onclick: () => { if (placing === x) placing = null; P.items.splice(i, 1); changed(); } }, "Remove")));
+  }
+  const name = el("input", { type: "text", list: "itemlist", placeholder: "Item name, e.g. Dawn Stone" });
+  const kind = el("select", {}, ...Object.entries(ITEM_KINDS).map(([k, v]) => el("option", { value: k }, v)));
+  const err = el("span", { class: "err" });
+  const add = () => {
+    const c = ITEM_BY_NAME[name.value.trim().toLowerCase()];
+    if (!c) { err.textContent = name.value.trim() ? `No item called "${name.value.trim()}"` : "Type an item name"; return; }
+    const entry = { map, item: c, kind: kind.value, quantity: 1, note: "" };
+    P.items.push(entry);
+    placing = entry; if (!previewOpen.has(map)) scrollTo = map; previewOpen.add(map);
+    changed();
+  };
+  name.addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+  box.append(el("div", { class: "additem" }, name, kind, el("button", { class: "pick", onclick: add }, "+ Add item, then pick its tile"), err));
+  return box;
+}
+
+// ------------------------------------------------------------ map preview (static encounter spots)
+let placing = null;                       // the static entry waiting for a tile
+let scrollTo = null;                      // a map whose preview was just opened: bring it into view
+const previewOpen = new Set(), tileData = {}, previewScroll = {};
+let zoom = +localStorage.getItem("placerZoom") || 2;
+async function loadTiles(map) {
+  if (!tileData[map]) {
+    tileData[map] = "loading";
+    try {
+      let r;
+      try { r = await fetch(`/api/map/${map}`, { cache: "no-store" }); }
+      catch { throw new Error("the placer server isn't running: run py jade/tools/jade.py placer, then press Try again"); }
+      if (!r.ok) {
+        const body = await r.text();
+        throw new Error(body === "no such map" ? "the server doesn't list this map"
+          : r.status === 404 ? "the placer server is older than this page: stop it (Ctrl+C), run py jade/tools/jade.py placer again, then reload this page"
+          : `server error ${r.status}`);
+      }
+      const d = await r.json();
+      d.blockedSet = new Set(d.blocked); d.waterSet = new Set(d.water); d.unreachSet = new Set(d.unreachable || []);
+      tileData[map] = d;
+    } catch (e) {
+      tileData[map] = { error: e.message || String(e) };
+    }
+    renderLoc();
+  }
+}
+function tileState(d, x, y) {
+  const i = y * d.width + x;
+  if (d.blockedSet.has(i)) return { ok: false, why: ["blocked (wall, tree, ledge…)"] };
+  if (d.reasons[i]) return { ok: false, why: d.reasons[i] };
+  const why = [];
+  if (d.unreachSet.has(i)) why.push("looks unreachable (walled off): check before using");
+  if (d.waterSet.has(i)) why.push("water: only reachable by Surf");
+  return { ok: true, why: why.length ? why : ["free"] };
+}
+function preview(map) {
+  const d = tileData[map];
+  if (!d || d === "loading") { loadTiles(map); return el("div", { class: "help" }, `Loading the ${D.maps[map].label} map…`); }
+  if (d.error) return el("div", { class: "pverr" }, `Couldn't load the ${D.maps[map].label} map: ${d.error}. `,
+    el("button", { onclick: () => { delete tileData[map]; renderLoc(); } }, "Try again"));
+  const T16 = 16 * zoom, W = d.width * T16, H = d.height * T16;
+  const wrap = el("div", { class: "pv" });
+  const inner = el("div", { class: "pvin", style: `width:${W}px;height:${H}px` });
+  inner.append(el("img", { src: `/mapimg/${map}.png?v=${D.serverVersion || 0}`, style: `width:${W}px;height:${H}px`, draggable: "false" }));
+  const cv = el("canvas", { width: d.width * 16, height: d.height * 16, style: `width:${W}px;height:${H}px` });
+  const g = cv.getContext("2d");
+  for (let y = 0; y < d.height; y++) for (let x = 0; x < d.width; x++) {
+    const i = y * d.width + x;
+    const fill = d.blockedSet.has(i) ? "rgba(0,0,0,.38)" : d.reasons[i] ? "rgba(220,30,30,.5)"
+               : d.unreachSet.has(i) ? "rgba(240,190,0,.4)" : d.waterSet.has(i) ? "rgba(40,110,255,.22)" : null;
+    if (fill) { g.fillStyle = fill; g.fillRect(x * 16, y * 16, 16, 16); }
+  }
+  g.strokeStyle = "rgba(0,0,0,.08)";
+  for (let x = 0; x <= d.width; x++) { g.beginPath(); g.moveTo(x * 16, 0); g.lineTo(x * 16, d.height * 16); g.stroke(); }
+  for (let y = 0; y <= d.height; y++) { g.beginPath(); g.moveTo(0, y * 16); g.lineTo(d.width * 16, y * 16); g.stroke(); }
+  inner.append(cv);
+  for (const x of P.static.filter(s => s.map === map && s.x !== undefined)) {
+    const m = el("div", { class: "mk" + (placing === x ? " on" : ""), title: `${nameOf(x.species)} Lv${x.level} (${KINDS[x.kind]}) · click to move it`,
+                          style: `left:${x.x * T16}px;top:${x.y * T16}px;width:${T16}px;height:${T16}px`,
+                          onclick: ev => { ev.stopPropagation(); placing = placing === x ? null : x; renderLoc(); } }, icon(x.species));
+    inner.append(m);
+  }
+  for (const x of P.items.filter(s => s.map === map && s.x !== undefined)) {
+    inner.append(el("div", { class: `mk item ${x.kind}` + (placing === x ? " on" : ""),
+                             title: `${itemName(x.item)}${(x.quantity || 1) > 1 ? " ×" + x.quantity : ""} (${ITEM_KINDS[x.kind]}) · click to move it`,
+                             style: `left:${x.x * T16}px;top:${x.y * T16}px;width:${T16}px;height:${T16}px;font-size:${Math.round(11 * zoom)}px`,
+                             onclick: ev => { ev.stopPropagation(); placing = placing === x ? null : x; renderLoc(); } }, ITEM_GLYPH[x.kind]));
+  }
+  const hover = el("div", { class: "hov", style: `width:${T16}px;height:${T16}px;display:none` });
+  const tip = el("div", { class: "pvtip" });
+  inner.append(hover, tip);
+  const at = ev => { const r = cv.getBoundingClientRect();
+    return [Math.floor((ev.clientX - r.left) / T16), Math.floor((ev.clientY - r.top) / T16)]; };
+  const inside = (x, y) => x >= 0 && y >= 0 && x < d.width && y < d.height;
+  cv.addEventListener("mousemove", ev => {
+    const [x, y] = at(ev); if (!inside(x, y)) return;
+    const st = tileState(d, x, y);
+    hover.style.display = "block"; hover.style.left = x * T16 + "px"; hover.style.top = y * T16 + "px";
+    hover.className = "hov " + (st.ok ? "ok" : "bad");
+    tip.style.display = "block"; tip.style.left = (x + 1) * T16 + 4 + "px"; tip.style.top = y * T16 + "px";
+    tip.textContent = `${x}, ${y}: ${st.why.join("; ")}`;
+  });
+  cv.addEventListener("mouseleave", () => { hover.style.display = "none"; tip.style.display = "none"; });
+  const putAt = (x, y, c) => {
+    const st = tileState(d, x, y);
+    if (!st.ok) { tip.textContent = `Can't place on ${x}, ${y}: ${st.why.join("; ")}`; tip.style.display = "block"; return; }
+    const taken = [...P.static, ...P.items].find(o => o !== placing && o.map === map && o.x === x && o.y === y);
+    if (taken) { tip.textContent = `Can't place on ${x}, ${y}: ${taken.item ? itemName(taken.item) : nameOf(taken.species)} is already there`; tip.style.display = "block"; return; }
+    const elev = d.elevation[y * d.width + x];
+    if (placing && !c) { Object.assign(placing, { x, y, elevation: elev }); placing = null; changed(); }
+    else if (c && c.startsWith("item:")) { addItem(map, c.slice(5), x, y, elev); }
+    else if (!c && heldItem) { addItem(map, heldItem, x, y, elev); }
+    else if (c || held) { addStatic(map, c || held, x, y, elev); }
+  };
+  cv.addEventListener("click", ev => { const [x, y] = at(ev); if (inside(x, y)) putAt(x, y, null); });
+  cv.addEventListener("dragover", ev => { ev.preventDefault(); ev.dataTransfer.dropEffect = "copy"; });
+  cv.addEventListener("drop", ev => { ev.preventDefault(); const c = ev.dataTransfer.getData("text/plain");
+    const [x, y] = at(ev); if ((SP[c] || (c.startsWith("item:") && ITEMS[c.slice(5)])) && inside(x, y)) putAt(x, y, c); });
+  wrap.append(inner);
+  if (scrollTo === map) { scrollTo = null; requestAnimationFrame(() => wrap.parentElement.scrollIntoView({ block: "nearest", behavior: "smooth" })); }
+  wrap.addEventListener("scroll", () => { previewScroll[map] = [wrap.scrollLeft, wrap.scrollTop]; });
+  requestAnimationFrame(() => { const s = previewScroll[map]; if (s) { wrap.scrollLeft = s[0]; wrap.scrollTop = s[1]; } });
+  return el("div", { class: "pvbox" },
+    el("div", { class: "pvbar" },
+      placing && placing.map === map ? el("b", { class: "placingnote" }, `Click a free tile for ${placing.item ? itemName(placing.item) : nameOf(placing.species)}`)
+        : heldItem ? el("b", { class: "placingnote" }, `Click a free tile to put ${itemName(heldItem)} there`) : null,
+      el("span", { class: "help" }, "Zoom"),
+      ...[1, 2, 3].map(z => el("button", { class: zoom === z ? "on" : "", onclick: () => { zoom = z; localStorage.setItem("placerZoom", z); renderLoc(); } }, z + "×")),
+      el("span", { class: "lg" }, el("i", { style: "background:rgba(220,30,30,.6)" }), "can't use: NPCs, their walks and sight lines, cutscene paths, warps, triggers, hidden items, under roofs/treetops"),
+      el("span", { class: "lg" }, el("i", { style: "background:rgba(0,0,0,.45)" }), "blocked"),
+      el("span", { class: "lg" }, el("i", { style: "background:rgba(240,190,0,.55)" }), "looks unreachable"),
+      el("span", { class: "lg" }, el("i", { style: "background:rgba(40,110,255,.35)" }), "water (Surf)")),
+    wrap);
 }
 function tableView(map, method, t) {
   const def = D.methods[method];
@@ -658,19 +974,30 @@ function setLv(map, method, i, key, v) {
   if (s.min_level > s.max_level) { if (key === "min_level") s.max_level = s.min_level; else s.min_level = s.max_level; }
   changed();
 }
-function addStatic(map, c) {
+function addStatic(map, c, x, y, elevation) {
   const lv = guessLevels(map);
-  P.static.push({ map, species: c, level: Math.max(lv.max_level, 5), kind: "static", note: "" });
+  const entry = { map, species: c, level: Math.max(lv.max_level, 5), kind: "static", note: "" };
+  if (x !== undefined) Object.assign(entry, { x, y, elevation });
+  P.static.push(entry);
+  if (x === undefined) { placing = entry; if (!previewOpen.has(map)) scrollTo = map; previewOpen.add(map); }  // dropped in the box: pick its tile next
   changed();
 }
 
-function renderAll() { renderHeader(); refreshFilters(); renderList(); renderLoc(); renderMapMarks(); if (held) renderDetail(held); }
+function renderAll() { renderHeader(); refreshFilters(); renderList(); renderLoc(); renderMapMarks(); if (held || LM === "items") renderLeftDetail(); }
 
 (async () => {
   D = await (await fetch("/api/data")).json();
-  P = D.placements; P.wild = P.wild || {}; P.wild_times = P.wild_times || {}; P.static = P.static || []; cur = D.current;
+  P = D.placements; P.wild = P.wild || {}; P.wild_times = P.wild_times || {}; P.static = P.static || []; P.items = P.items || []; cur = D.current;
+  const dl = el("datalist", { id: "itemlist" });
+  for (const it of D.items || []) { ITEMS[it.const] = it.name; ITEM_BY_NAME[it.name.toLowerCase()] = ITEM_BY_NAME[it.name.toLowerCase()] || it.const;
+                                     dl.append(el("option", { value: it.name })); }
+  document.body.append(dl);
   for (const s of D.species) { s.types = [...new Set(s.types)]; SP[s.const] = s; }
   for (const m of Object.values(D.maps)) m.timeTables = m.timeTables || {};  // a server started before G3-e
+  if ((D.serverVersion || 0) < PAGE_NEEDS_SERVER)
+    $("#top").prepend(el("div", { id: "stale" }, el("b", {}, "The placer server is older than this page. "),
+      "Some parts (map previews for static spots) won't work until you restart it: press Ctrl+C in its window, run ",
+      el("code", {}, "py jade/tools/jade.py placer"), " again, then reload this page."));
   D.timeHours = D.timeHours || { morning: "4:00-11:00", day: "11:00-18:00", evening: "18:00-21:00", night: "21:00-4:00" };
   $("#saved").textContent = "Loaded";
   renderFilters(); buildMap(); renderAll();

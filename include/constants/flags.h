@@ -53,50 +53,50 @@
 
 #define FLAG_JADE_NUZLOCKE   0x20 // Project Jade: Nuzlocke chosen on the new-game settings screen (goal 5b)
 #define FLAG_JADE_PARK_PICKED 0x21 // Project Jade: this run's one Littleroot park Pokémon was taken (goal 5b)
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
+#define FLAG_JADE_NO_RUNNING 0x22 // Project Jade: WE_FLAG_NO_RUNNING, set by scripts for a wild battle that can't be fled (G3-b)
+#define FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE 0x23 // Project Jade: the Magnezone guarding New Mauville's generator is gone (G3-b)
+#define FLAG_HIDE_ROUTE113_CUBONE 0x24 // Project Jade: the lost Cubone on Route 113 was taken (G3-g)
+#define FLAG_JADE_STATIC_1_HIDE 0x25 // Project Jade (G3-h, placements apply): Snorlax on Route 115, hidden
+#define FLAG_JADE_STATIC_1_CAUGHT 0x26 // Project Jade (G3-h, placements apply): Snorlax on Route 115, caught
+#define FLAG_JADE_STATIC_2_HIDE 0x27 // Project Jade (G3-h, placements apply): Rhyperior on Desert Underpass, hidden
+#define FLAG_JADE_STATIC_2_CAUGHT 0x28 // Project Jade (G3-h, placements apply): Rhyperior on Desert Underpass, caught
+#define FLAG_JADE_STATIC_3_HIDE 0x29 // Project Jade (G3-h, placements apply): Kingdra on Underwater Sealed Chamber, hidden
+#define FLAG_JADE_STATIC_3_CAUGHT 0x2A // Project Jade (G3-h, placements apply): Kingdra on Underwater Sealed Chamber, caught
+#define FLAG_JADE_STATIC_4_HIDE 0x2B // Project Jade (G3-h, placements apply): Slakoth on Fortree City, hidden
+#define FLAG_JADE_STATIC_4_CAUGHT 0x2C // Project Jade (G3-h, placements apply): Slakoth on Fortree City, caught
+#define FLAG_JADE_STATIC_5_HIDE 0x2D // Project Jade (G3-h, placements apply): Jirachi on Meteor Falls B 1F 2R, hidden
+#define FLAG_JADE_STATIC_5_CAUGHT 0x2E // Project Jade (G3-h, placements apply): Jirachi on Meteor Falls B 1F 2R, caught
+#define FLAG_JADE_STATIC_6_HIDE 0x2F // Project Jade (G3-h, placements apply): Articuno on Artisan Cave B 1F, hidden
+#define FLAG_JADE_STATIC_6_CAUGHT 0x30 // Project Jade (G3-h, placements apply): Articuno on Artisan Cave B 1F, caught
+#define FLAG_JADE_STATIC_7_HIDE 0x31 // Project Jade (G3-h, placements apply): Zapdos on Artisan Cave B 1F, hidden
+#define FLAG_JADE_STATIC_7_CAUGHT 0x32 // Project Jade (G3-h, placements apply): Zapdos on Artisan Cave B 1F, caught
+#define FLAG_JADE_STATIC_8_HIDE 0x33 // Project Jade (G3-h, placements apply): Moltres on Artisan Cave B 1F, hidden
+#define FLAG_JADE_STATIC_8_CAUGHT 0x34 // Project Jade (G3-h, placements apply): Moltres on Artisan Cave B 1F, caught
+#define FLAG_JADE_STATIC_9_HIDE 0x35 // Project Jade (G3-h, placements apply): Swampert on Underwater Route 126, hidden
+#define FLAG_JADE_STATIC_9_CAUGHT 0x36 // Project Jade (G3-h, placements apply): Swampert on Underwater Route 126, caught
+#define FLAG_JADE_STATIC_10_HIDE 0x37 // Project Jade (G3-h, placements apply): Porygon on Mauville City, hidden
+#define FLAG_JADE_STATIC_10_CAUGHT 0x38 // Project Jade (G3-h, placements apply): Porygon on Mauville City, caught
+#define FLAG_JADE_STATIC_11_HIDE 0x39 // Project Jade (G3-h, placements apply): Articuno on Shoal Cave Low Tide Ice Room, hidden
+#define FLAG_JADE_STATIC_11_CAUGHT 0x3A // Project Jade (G3-h, placements apply): Articuno on Shoal Cave Low Tide Ice Room, caught
+#define FLAG_JADE_STATIC_12_HIDE 0x3B // Project Jade (G3-h, placements apply): Zapdos on Route 133, hidden
+#define FLAG_JADE_STATIC_12_CAUGHT 0x3C // Project Jade (G3-h, placements apply): Zapdos on Route 133, caught
+#define FLAG_JADE_STATIC_13_HIDE 0x3D // Project Jade (G3-h, placements apply): Entei on Scorched Slab, hidden
+#define FLAG_JADE_STATIC_13_CAUGHT 0x3E // Project Jade (G3-h, placements apply): Entei on Scorched Slab, caught
+#define FLAG_JADE_STATIC_14_HIDE 0x3F // Project Jade (G3-h, placements apply): Raikou on Route 120, hidden
+#define FLAG_JADE_STATIC_14_CAUGHT 0x40 // Project Jade (G3-h, placements apply): Raikou on Route 120, caught
+#define FLAG_JADE_STATIC_15_HIDE 0x41 // Project Jade (G3-h, placements apply): Suicune on Route 109, hidden
+#define FLAG_JADE_STATIC_15_CAUGHT 0x42 // Project Jade (G3-h, placements apply): Suicune on Route 109, caught
+#define FLAG_JADE_STATIC_16_HIDE 0x43 // Project Jade (G3-h, placements apply): Moltres on Mt Chimney, hidden
+#define FLAG_JADE_STATIC_16_CAUGHT 0x44 // Project Jade (G3-h, placements apply): Moltres on Mt Chimney, caught
+#define FLAG_JADE_STATIC_17_HIDE 0x45 // Project Jade (G3-h, placements apply): Mewtwo on Mt Pyre 6F, hidden
+#define FLAG_JADE_STATIC_17_CAUGHT 0x46 // Project Jade (G3-h, placements apply): Mewtwo on Mt Pyre 6F, caught
+#define FLAG_JADE_STATIC_18_HIDE 0x47 // Project Jade (G3-h, placements apply): Togekiss on Sootopolis City, hidden
+#define FLAG_JADE_STATIC_18_CAUGHT 0x48 // Project Jade (G3-h, placements apply): Togekiss on Sootopolis City, caught
+#define FLAG_JADE_STATIC_19_HIDE 0x49 // Project Jade (G3-h, placements apply): Celebi on Cave Of Origin B 1F, hidden
+#define FLAG_JADE_STATIC_19_CAUGHT 0x4A // Project Jade (G3-h, placements apply): Celebi on Cave Of Origin B 1F, caught
+#define FLAG_JADE_STATIC_20_HIDE 0x4B // Project Jade (G3-h, placements apply): Kleavor on Petalburg Woods, hidden
+#define FLAG_JADE_STATIC_20_CAUGHT 0x4C // Project Jade (G3-h, placements apply): Kleavor on Petalburg Woods, caught
+#define FLAG_JADE_CHASE_BATTLE 0x4D // Project Jade (G10-a): WE_FLAG_NO_CATCHING; a rogue chase battle (HP floor, flee, no area use)
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 

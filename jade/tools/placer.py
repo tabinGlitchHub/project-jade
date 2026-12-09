@@ -10,6 +10,7 @@ species (and their evolutions and breeding) become obtainable, and which lose th
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -19,6 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import availability as av
+import mapview
 
 ROOT = av.ROOT
 PAGE = Path(__file__).resolve().parent / "placer" / "index.html"
@@ -33,6 +35,8 @@ FORM_LABEL = {"isAlolanForm": "Alola", "isGalarianForm": "Galar", "isHisuianForm
 # Goal 3 decision G3-d: the regional forms needed for Obstagoon, Perrserker, Cursola, Sirfetch'd, Mr. Rime, Clodsire.
 NEEDED_FORMS = ["SPECIES_ZIGZAGOON_GALAR", "SPECIES_MEOWTH_GALAR", "SPECIES_CORSOLA_GALAR",
                 "SPECIES_FARFETCHD_GALAR", "SPECIES_MR_MIME_GALAR", "SPECIES_WOOPER_PALDEA"]
+# Bumped when the page needs something new from the server; the page asks for a restart if it is older.
+SERVER_VERSION = 6  # 4: saves carry the file hash they were based on (stale pages get 409); 5: items; 6: evoItems
 METHOD_LABEL = {"land_mons": "Grass / cave", "water_mons": "Surf", "rock_smash_mons": "Rock Smash",
                 "fishing_mons": "Fishing"}
 
@@ -94,6 +98,25 @@ def load_placements() -> dict:
     if PLACEMENTS.exists():
         return json.loads(PLACEMENTS.read_text(encoding="utf-8"))
     return {"version": 1, "wild": {}, "wild_times": {}, "static": []}
+
+
+def evo_items(w: av.World) -> dict[str, list[str]]:
+    """Item -> the species it evolves (used, or held while levelling or trading), for the page's item list."""
+    out: dict[str, list[str]] = {}
+    for s in w.species.values():
+        for e in s["evolutions"]:
+            ids = [e["param"]] if e["method"] == "EVO_ITEM" else []
+            ids += [c[1] for c in e.get("conditions", []) if c[0] == "IF_HOLD_ITEM"]
+            for i in ids:
+                if i and w.sname(e["target"]) not in out.setdefault(w.item(i), []):
+                    out[w.item(i)].append(w.sname(e["target"]))
+    return out
+
+
+def file_hash() -> str:
+    """Hash of placements.json as it is on disk now ("" if missing). A page sends back the hash it
+    loaded with each save, so a page opened before someone else changed the file can't overwrite it."""
+    return hashlib.sha1(PLACEMENTS.read_bytes()).hexdigest() if PLACEMENTS.exists() else ""
 
 
 def display_name(s: dict) -> str:
@@ -171,6 +194,11 @@ def static_data(w: av.World) -> dict:
         "regional": [s["const"] for s in regional],
         "neededForms": NEEDED_FORMS,
         "giftMaps": gift_maps,
+        # Items for item balls and hidden items (G3-i): every real item, by name.
+        "items": sorted(({"const": c, "name": n} for c, n in w.item_name.items()
+                         if c != "ITEM_NONE" and n and not n.startswith("?")), key=lambda i: i["name"].lower()),
+        "evoItems": evo_items(w),
+        "serverVersion": SERVER_VERSION,
         # Hours of each time of day for OW_TIMES_OF_DAY = GEN_6 (include/constants/rtc.h, the "<= GEN_6" block).
         "timeHours": {"morning": "4:00-11:00", "day": "11:00-18:00", "evening": "18:00-21:00", "night": "21:00-4:00"},
     }
@@ -179,7 +207,7 @@ def static_data(w: av.World) -> dict:
 def status(w: av.World, placements: dict | None) -> dict:
     res = av.analyse(w, placements)
     roots = {sp: av.family_root(res, sp) for sp in w.species}
-    return {"how": res["how"], "blocked": res["blocked"], "family": roots}
+    return {"how": res["how"], "blocked": res["blocked"], "family": roots, "itemSources": res["items"]}
 
 
 # ------------------------------------------------------------------ server
@@ -193,6 +221,10 @@ class State:
         self.icon_cache: dict[str, bytes] = {}
         self.map_png = render_region_map()
         self.lock = threading.Lock()
+        self.previews: dict[str, bytes] = {}
+        self.tiles: dict[str, dict] = {}
+        # Reading every movement script takes a few seconds: do it now, not on the first map preview.
+        threading.Thread(target=mapview.movement_labels, daemon=True).start()
 
 
 def make_handler(state: State):
@@ -204,8 +236,8 @@ def make_handler(state: State):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store" if ctype.startswith(("text/html", "application/json"))
-                             else "max-age=3600")
+            # Only good images may be cached: an error kept in the browser's cache outlives a server restart.
+            self.send_header("Cache-Control", "max-age=3600" if code == 200 and ctype == "image/png" else "no-store")
             self.end_headers()
             self.wfile.write(body)
 
@@ -226,11 +258,23 @@ def make_handler(state: State):
                 if sp not in state.icon_cache:
                     state.icon_cache[sp] = render_icon(state.icons[sp])
                 self.send(200, state.icon_cache[sp], "image/png")
+            elif path.startswith("/mapimg/") or path.startswith("/api/map/"):
+                map_id = path.rsplit("/", 1)[1].removesuffix(".png")
+                if map_id not in state.static["maps"]:
+                    self.send(404, b"no such map", "text/plain")
+                elif path.startswith("/mapimg/"):
+                    if map_id not in state.previews:
+                        state.previews[map_id] = mapview.render_map(map_id)
+                    self.send(200, state.previews[map_id], "image/png")
+                else:
+                    if map_id not in state.tiles:
+                        state.tiles[map_id] = mapview.tile_info(map_id)
+                    self.send_json(state.tiles[map_id])
             elif path == "/api/data":
                 with state.lock:
                     placements = load_placements()
                     self.send_json({**state.static, "placements": placements, "baseline": state.baseline,
-                                    "current": status(state.world, placements)})
+                                    "current": status(state.world, placements), "fileHash": file_hash()})
             else:
                 self.send(404, b"not found", "text/plain")
 
@@ -249,10 +293,15 @@ def make_handler(state: State):
                 return
             placements.setdefault("version", 1)
             with state.lock:
+                # Refuse a save from a page whose copy is older than the file (edited by hand, by
+                # Claude, or by another tab); pages from before SERVER_VERSION 4 send no hash at all.
+                if self.headers.get("X-Placements-Base") != file_hash():
+                    self.send(409, json.dumps({"conflict": True}).encode(), "application/json")
+                    return
                 PLACEMENTS.parent.mkdir(parents=True, exist_ok=True)
                 PLACEMENTS.write_text(json.dumps(placements, indent=2, ensure_ascii=False) + "\n",
                                       encoding="utf-8", newline="\n")
-                self.send_json({"current": status(state.world, placements)})
+                self.send_json({"current": status(state.world, placements), "fileHash": file_hash()})
 
     return Handler
 

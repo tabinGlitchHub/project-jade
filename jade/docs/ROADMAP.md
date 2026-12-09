@@ -97,10 +97,12 @@ is unchanged and old saves load at x1.
   (Steven's Armaldo). Open: keep moves at 75–80% (Crobat Air Cutter, rival Grovyle Leaf Blade/Pursuit)
   and the rival's Lv15 Mudkip Mud-Slap? Re-run `pss_batch.py` before applying.
 
-### 3. More Pokémon available (doing: placement tool built, the user places the missing ones)
+### 3. More Pokémon available (built: 430/430 reachable; the user places items, extra statics and story next)
 
 - Pool (D2): all 386 Gen 1–3 species plus the 44 later relatives. Goal: every one obtainable.
-- Encounter tables: `src/data/wild_encounters.json`, by hand or in Porymap's Wild Pokémon tab.
+- Encounter tables: `src/data/wild_encounters.json` is **generated** by `jade.py placements apply` from the
+  vanilla file (tag `expansion/1.18.0`) plus `jade/input/placements.json`. Don't edit it by hand or in
+  Porymap's Wild Pokémon tab: the next apply overwrites it. Change placements.json (the placer) instead.
 - Static gifts/encounters: `data/maps/<Map>/scripts.inc`.
 - Gen 4+ evolution methods need items or places Emerald lacks (Electirizer, Magmarizer, Protector,
   Reaper Cloth, Dubious Disc, Razor Claw/Fang, Dusk/Dawn/Shiny Stone, Oval Stone, moss/ice rocks,
@@ -133,10 +135,30 @@ is unchanged and old saves load at x1.
   at once, and the page warns when a replaced slot was the last source of something.
   The islands count as reachable here (G3-b). Morning / Day / Evening / Night tabs edit the time-of-day
   tables (G3-e); placements.json keeps them under `wild_times`. `--file <path>` serves another placements file.
-- Next: the user fills placements.json with the tool. Then an apply step (`jade.py placements apply`,
-  to write) turns it into `wild_encounters.json` edits and map scripts. After that: island tickets,
-  evolution items (world + shop), the regional forms, the post-game starters/fossil/Lati gifts, and
-  Twin Beam for Girafarig. `jade.py avail` should then reach 430.
+  Static encounters get a tile: "Show map" draws the map from its tilesets (`jade/tools/mapview.py`) and
+  the user clicks or drops onto a tile. Red tiles can't be used (objects, wandering NPCs' areas, trainers'
+  sight lines, cutscene paths traced from the map's `applymovement` scripts, warps, triggers, hidden items,
+  tiles under roofs or treetops); blocked tiles are dark, water is blue (Surf only), and tiles that look walled
+  off are yellow (a warning). Each static stores x, y and the tile's elevation.
+- **Apply step built (2026-12-09):** `py jade/tools/jade.py placements apply` (then build) writes, from
+  placements.json: `src/data/wild_encounters.json`, `data/scripts/jade_statics.inc` (one battle or gift script
+  per static, the new-game and Hall of Fame hooks), `src/data/jade_special_abilities.h`, the static objects in
+  each map.json (`LOCALID_JADE_STATIC_<n>`, own sprite), their hide/caught flags in `include/constants/flags.h`
+  (from 0x25 up, ids kept in `jade/data/static_registry.json`) and `test/jade_statics_generated.c`.
+  `placements check` shows what would change. Rules: G3-h. The placer refuses to save from a page loaded
+  before placements.json changed on disk (409: reload the page), so a stale tab can't undo an outside edit.
+- **Tickets and shops built (2026-12-09, G3-i):** the four event tickets come from post-game NPCs; Slateport
+  market and the Lilycove Department Store sell the evolution items. Twin Beam at Lv32 for Girafarig (G3-d).
+  `jade.py avail`: **430 of 430**, and every one-per-game choice (starters, fossils, Latis) is also found
+  another way. Islands count as reachable once a game script sets their ferry flag.
+- **Item mode built (2026-12-09, G3-i):** the placer's left panel switches between Pokémon and Items. The item
+  list filters by evolution items, no source yet, placed by you, or all; drag an item onto a map tile, or click it to
+  pick it up and click a tile or a place's Items box. Each map block's Items box also takes a typed item name and sets
+  item ball or hidden item and how many (● ball, ✦ hidden on the map preview). Saved under
+  `items` in placements.json; `placements apply` writes an item ball as a map object (`LOCALID_JADE_ITEM_<n>`,
+  `Common_EventScript_FindItem`, at most 15) and a hidden item as a bg_event, each with its own flag
+  (`FLAG_JADE_ITEM_<n>`; a hidden item's is 0x1F4 or more). 165 free flags are left for items.
+- Next: the user places items, extra statics and story of their own.
 
 ### 4. TMs never run out (done, needs check)
 
@@ -199,8 +221,8 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
   up Route 101 (N-5); the next run starts in the middle of Littleroot with the clock set and the rival
   met, Birch's rescue next (N-6, `data/scripts/jade_nuzlocke.inc`).
 - Built 2026-12-08 (steps 5 and 6, N-7): the Littleroot park (`src/jade_park.c`,
-  `data/maps/LittlerootPark`). A placeholder 20×20 map behind a gatehouse on Littleroot's west side
-  (N-8). Park Pokémon keep appearing in its tall grass while the player is there, any species of the
+  `data/maps/LittlerootPark`). A placeholder 20×20 map behind a gate on Littleroot's west side
+  (N-8; open-sided since 2026-12-09). Park Pokémon keep appearing in its tall grass while the player is there, any species of the
   park list (N-9); touching one starts a Safari battle with Ball / Run and a Park Ball
   that always catches a fresh Lv5. The catch is logged, nicknamed, leaves the park list and uses up the
   run's one pick. A park Pokémon taken before the starter moves behind it before Birch's battle, and the
@@ -266,6 +288,64 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 - VRAM: followers and many visible spawns share sprite memory. `OW_GFX_COMPRESS` is `OGC_FAST`,
   which the docs recommend for this.
 
+### 10. Side stories (the rogue Zorua arc: part 1 built 2026-12-09, awaiting a playtest; part 2 to be written)
+
+Resources (measured 2026-12-09, before part 1 took one var and one flag): 22 free story vars (`VAR_UNUSED_0x…`, one stage counter per arc), 205 free
+general flags (shared with placed items and statics), 70 more system flags and 52 daily ones, temporary
+flags/vars per map, 384 B left in SaveBlock3, 15.6 MiB of free ROM, an overworld sprite for every species.
+The var count is the practical cap: about 22 elaborate arcs, more if small ones share a var.
+
+**Rogue Zorua, part 1 (decision G10-a):** Oldale to Petalburg Woods. Later encounters lead to its capture at
+the Victory Road entrance (to be written).
+1. Route 102, the first time the player walks in from Oldale (triggers 3 tiles in, x=46, rows 8–13, where
+   the trees leave room to circle; on rows 8 and 13 the player first steps to 9 or 12): a "Mew" runs in from
+   the left edge of the screen (x=39) straight at the player, circles them, and runs back left out of sight.
+   The player's TM case (the bag's TMs & HMs pocket) is gone. A save already past Scott skips part 1.
+2. Petalburg City, Scott's first meeting: after Scott leaves, the Mew shows at the city's west edge (x=0,
+   the player's row, or row 12 when trees are in the way), hops, and runs off west before the player can
+   move.
+3. Petalburg Woods, entering by the west south door (16,38) only: a Mew stands at 20,34 and runs right,
+   out of view. By the east door the player just finds it waiting (step 4).
+4. Petalburg Woods 38,35 (next to the hidden Potion), facing right: talking to it shows "…", it turns into
+   Zorua and a wild battle starts.
+5. After the battle the TM case is back.
+
+Rules:
+- Zorua: the only one in the region (no wild ones; Zoroark breeds more). Lv8 in the Woods; max IVs and a
+  Naughty nature in every encounter, so it is the same individual; knows Thief at first meeting.
+- The Woods battle: can't be caught or run from. Zorua's HP can't drop below 10% of its max, from any
+  damage; when it reaches 10% it flees at once. Anything it steals with Thief is returned with the TM case.
+- While the case is gone the bag doesn't show the TMs & HMs pocket. TMs got in the meantime still go into
+  it, and the bag, shop Sell, PC deposit and party Give screens never land on the hidden pocket.
+- Nuzlocke: chase battles don't use up the area's encounter, but faints still count as deaths. The
+  final catch at Victory Road is guaranteed.
+- Thief: a wild Pokémon can't steal in this engine (`CanStealItem` refuses a wild foe), so Zorua's Thief only deals damage and there is nothing to return. Any item a
+  battle takes comes back anyway (`B_RESTORE_HELD_BATTLE_ITEMS`).
+- The bag's five pocket dots still show the TM pocket's dot while it is hidden (cosmetic).
+- Playtest (user, 2026-12-09, with the `play --rogue` test ROM): the plot scenes worked. The two
+  trucks in Littleroot and talking to Scott before Norman's gym were test-ROM setup bugs, not part 1:
+  the test save now sets only the flags the vanilla story has set by Oldale (the intro, Route 101,
+  Birch's Pokédex, the rival's running shoes) and leaves Petalburg untouched, so Norman and Wally's
+  tutorial come first. `test/jade_debug_battle_test.c` checks this. The part 1 scenes change no vanilla
+  story flag: they use only `VAR_JADE_ROGUE_ZORUA`, `FLAG_JADE_CHASE_BATTLE`, `FLAG_JADE_NO_RUNNING`
+  and temp flags 1D–1F.
+
+How it is built:
+- `P_FAMILY_ZORUA` is on (only that family; the Pokédex already reaches #980, so no save change). Hisuian
+  Zorua and Zoroark come with it but have no source. `jade.py avail` skips `jade_rogue.inc` (the chase
+  battle can't be caught), so Zorua and Zoroark show as missing until part 2.
+- `VAR_JADE_ROGUE_ZORUA` (was `VAR_UNUSED_0x4083`) holds the stage: 0 none, 1 stolen, 2 seen in Petalburg,
+  3 ran off in the Woods, 4 returned (`include/constants/jade_rogue.h`).
+- `FLAG_JADE_CHASE_BATTLE` (was flag 0x4D) is `WE_FLAG_NO_CATCHING` and marks a chase battle
+  (`src/jade_rogue.c`): damage to the wild Pokémon is clamped at its floor (`GetAdjustedDamage` for moves,
+  `healthbarupdate`/`datahpupdate` for everything else), it flees (`B_OUTCOME_MON_FLED`) after the action
+  that brought it there or at the end of the turn, and the Nuzlocke area rule skips the battle. The script
+  also sets `FLAG_JADE_NO_RUNNING`. Both flags are cleared after the battle and on a whiteout.
+- The bag skips the TM pocket while the stage is 1–3 (`src/item_menu.c`).
+- Scenes: `data/scripts/jade_rogue.inc`. The cutscene Mews and the Zorua are map objects hidden by
+  `FLAG_TEMP_1D`–`1F`, set in each map's OnTransition and shown with `addobject`.
+- Tests: `test/jade_rogue.c` (5), `test/battle/jade_rogue.c` (4).
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
@@ -300,17 +380,23 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 | N-5 | The starter and Route 101 (Nuzlocke) | The starter doesn't use up Route 101: its first wild encounter can still be caught (user's playtest, 2026-12-08). |
 | N-6 | Where the next run starts | Not the truck: in the middle of Littleroot Town, as if the intro were done (clock set, rival met), with Birch's rescue next. Skips the clock and the rival again (user's playtest, 2026-12-08). |
 | N-7 | The park map | For now a temporary empty square the size of Littleroot with some grass; the user redraws it later in Porymap (user, 2026-12-08). |
-| N-8 | The park entrance | A gate: a gatehouse reached by a door in Littleroot, instead of walking off Littleroot's west edge (user, 2026-12-08). Claude placed a 3-wide placeholder hut on Littleroot's west side, since a full-size building doesn't fit there; the user restyles or moves it in Porymap. |
+| N-8 | The park entrance | A gate, instead of walking off Littleroot's west edge (user, 2026-12-08). Changed after the playtest (user, 2026-12-09): the placeholder hut and its gatehouse map looked bad, so the gate is now an open-sided gate building with no inside map. It sits in Littleroot's bottom-left corner (x 0–2, y 15–18); the player walks left into its open right side and comes out of the same gate in the park, with one warp each way. The attendant stands in the park beside the gate. The user restyles or moves it in Porymap ([PARK_MAP.md](PARK_MAP.md)). A walkable pond with water Pokémon in the park is a later cycle (user, 2026-12-09). |
 | N-9 | Which park Pokémon appear, and when | Any species of the park list, appearing while the player is in the park, with no need to leave and come back; more than 12 species must be possible (user, 2026-12-08). Claude's details: the expansion's overworld encounters, on tall grass, up to 4 at once, the oldest replaced every 4 seconds, all wandering calmly. |
 | S-1 | Shiny odds | 1 in 2,048 for every new Pokémon of the player's (wild, gift, egg) instead of 1 in 8,192 (user, 2026-12-08). Claude's detail: done with extra rolls, so the shiny threshold itself and the shininess of existing and trainers' Pokémon don't change. |
 | S-2 | How long a shiny overworld Pokémon stays | Never despawns while the player is on its map, stays through a save, is gone after its battle (run or knocked out) and when the player leaves the map (user, 2026-12-08). Claude's details: an NPC walking into it is blocked; if every overworld Pokémon out is a shiny and an object slot or sprite palette must be freed, the oldest shiny still goes (a missing NPC could block the story); park shinies take turns like the other park entries. |
 | S-3 | Shiny spawn effect | A sparkle and the shiny sound when a shiny appears (user, 2026-12-08). |
 | G3-a | Where the ~97 missing families go | The user assigns each one personally with a local drag-and-drop page on a Hoenn map that also shows where each Pokémon can already be caught (user, 2026-12-08). Built as `jade.py placer`. |
 | G3-b | Legendaries and mythicals | Open the Mystery Gift islands (Faraway, Birth, Navel Rock, Southern Island) by making their tickets obtainable in-game. The user places static encounters one by one in the same tool (user, 2026-12-08). |
-| G3-c | Evolution items Emerald lacks | Both: found in the world (item balls, hidden items) and sold in a shop (proposed: Lilycove Department Store, after the Elite Four) (user, 2026-12-08). |
+| G3-c | Evolution items Emerald lacks | Both: found in the world (item balls, hidden items) and sold in a shop (user, 2026-12-08). Shops and item placement: see G3-i. |
 | G3-d | Extras | All four: place the regional forms needed for Obstagoon, Perrserker, Cursola, Sirfetch'd, Mr. Rime and Clodsire; all starters in one save (the unpicked Hoenn and Johto ones later, e.g. post-game gifts); both fossils and both Latis; Girafarig learns Twin Beam for Farigiraf (user, 2026-12-08). |
 | G3-e | More room in encounter tables | Keep the slots and their rates as they are, and switch on time-of-day tables instead (user, 2026-12-08). `OW_TIME_OF_DAY_ENCOUNTERS` is TRUE. A map's plain table is the morning table, and the game also uses it for any time and method without a table of its own, so untouched maps play as before. The placement page has Morning / Day / Evening / Night tabs. A new day, evening or night table follows the morning table as it currently is, the user's morning changes included, and only the slots changed in that time's tab differ (user, 2026-12-08). Hours: Gen 6 (`OW_TIMES_OF_DAY` = GEN_6, user, 2026-12-08, for a longer evening): morning 4–11, day 11–18, evening 18–21, night 21–4. The day/night tint and time-based evolutions follow the same hours. |
+| G3-f | New Mauville's generator | A Lv36 Magnezone feeding on the generator stands at tile 30,5 of New Mauville Inside, shown with its own overworld sprite. Stepping on the switch (33,6) starts the battle; the generator stops only once Magnezone is beaten or caught, and the battle can't be fled (user, 2026-12-08). Talking to it starts the same battle; after that the switch works as in vanilla. Built: `FLAG_JADE_NO_RUNNING` is `WE_FLAG_NO_RUNNING` (blocks Run, Roar, Whirlwind) and Project Jade also refuses Poké Doll and Fluffy Tail under it; `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE` hides it, and saves with the generator already off never see it. Statics follow the Nuzlocke chart as usual. Test: `test/jade_new_mauville.c`. |
+| G3-g | Route 113's lost Cubone | A Lv24 Cubone stands at tile 53,4 of Route 113, shown with its own overworld sprite. Not a battle: talking to it asks whether to take it along (YES/NO; NO leaves it there to ask again). It has 31 Attack and 31 Defense IVs (the rest random) and knows Power-Up Punch, Rage, Bonemerang and Focus Energy. Power-Up Punch is not legal for Cubone; the user chose it anyway (user, 2026-12-09). As a gift it uses up Route 113's Nuzlocke area if still open (P-2). `FLAG_HIDE_ROUTE113_CUBONE` hides it once taken. Test: `test/jade_route113_cubone.c`. |
+| G3-h | Placed static encounters (to build in the apply step) | Rules (user, 2026-12-09): every static the user placed is a special encounter shown with its own overworld sprite. Placed legendaries and mythicals appear only after the Elite Four (`FLAG_SYS_GAME_CLEAR`), except Kanto Articuno, Zapdos and Moltres, which are there from the start; placed non-legendary statics are there from the start. The vanilla legendaries are unchanged (Regis as vanilla, Kyogre/Groudon/Rayquaza story). Running away leaves it there; one that is knocked out comes back after the player next beats the Elite Four, like Emerald's Groudon/Kyogre/Rayquaza; a caught one is gone. A "special move" replaces its fourth move (it keeps its three newest level-up moves) and legality is ignored, per the notes in placements.json: Articuno Calm Mind, Zapdos Hurricane, Moltres Eruption, Entei Thunder Fang, Raikou Charge Beam, Suicune Life Dew, Mewtwo Psystrike, Celebi Geomancy (stays Lv24 on purpose), Togekiss Mystical Fire with Serene Grace and its sprite facing right. Mauville City Porygon (Lv5, tile 4,13): it escaped the Game Corner and is seeking refuge, so it is a YES/NO gift like the Route 113 Cubone, not a battle; it knows Conversion, Reflect Type, Revelation Dance and Tackle and has Adaptability (not a Porygon ability). Only this Porygon gets it: the species data stays as it is. Built as ability slot 3 (`JADE_SPECIAL_ABILITY_NUM`; the box's `abilityNum` has 2 bits and vanilla uses 0–2), which `GetAbilityBySpecies` maps to a per-evolution-line table (`src/data/jade_special_abilities.h`), so only a Pokémon created with slot 3 has it, and it stays through evolution. No save layout change. Ability Patch and the Day Care don't pass it on. |
+| G3-i | Tickets, shops, found items, Treecko | Tickets (user, 2026-12-09), each after the Elite Four and opening its Lilycove ferry route: Eon Ticket from Dad in the post-game S.S. Ticket scene at home (Southern Island, the Lati not seen on TV); Old Sea Map from Mr. Briney, wherever he is moored (Faraway Island, Mew); Aurora Ticket from the Mossdeep Space Center 2F scientist (Birth Island, Deoxys); Mystic Ticket from the Mt. Pyre summit old lady (Navel Rock, Lugia and Ho-Oh). Saves already past Dad's scene don't get the Eon Ticket. Scripts: `data/scripts/jade_tickets.inc`; test: `test/jade_tickets.c`. Shops, always open (user, 2026-12-09): Slateport market's TM stall (11,47) also sells Galarica Cuff, Galarica Wreath, Peat Block, Deep Sea Scale, Deep Sea Tooth, Dragon Scale, Upgrade, Razor Claw and Razor Fang; the Lilycove Department Store 3F left clerk also sells all ten evolution stones, Electirizer, Magmarizer, Dubious Disc, Protector and Reaper Cloth. Found items: the placer gets an item mode, and the user places item balls and hidden items. Treecko: the user placed it (Route 120 grass). The user will add more statics, story and items of their own later, so those aren't flagged as missing. |
+| G10-a | Rogue Zorua arc, part 1 | The user's plot (2026-12-09), steps and rules under goal 10: a Zorua posing as Mew takes the player's TM case on Route 102, shows up after Scott in Petalburg and at the Woods' west entrance (20,34), waits at 38,35, turns into Zorua when talked to, battles (no catch, no run, HP floor 10% then flees) and returns the case and anything it stole with Thief. Lv8, max IVs, Naughty, Thief at first. The only Zorua in the region; caught for sure at the Victory Road entrance later. Nuzlocke: chase battles don't use the area's encounter, faints still kill. Woods scene from the west door only (user, 2026-12-09). Built 2026-12-09; a wild Pokémon can't steal with Thief in this engine, so there is nothing to give back besides the case. |
 | N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |
+
 
 ## Open questions
 

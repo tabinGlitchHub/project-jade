@@ -5,6 +5,7 @@ PetalburgCity_MapScripts::
 
 PetalburgCity_OnTransition:
 	setflag FLAG_VISITED_PETALBURG_CITY
+	call JadeRogue_EventScript_PetalburgSetup @ Project Jade (G10-a)
 	call_if_eq VAR_PETALBURG_CITY_STATE, 0, PetalburgCity_EventScript_MoveGymBoyToWestEntrance
 	call_if_eq VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_DisableMapNameAndMusic
 	call_if_eq VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_EventScript_DisableMapNameAndMusic
@@ -558,6 +559,7 @@ PetalburgCity_EventScript_Scott::
 	call_if_eq VAR_0x8008, 3, PetalburgCity_EventScript_ScottExit3
 	setvar VAR_SCOTT_PETALBURG_ENCOUNTER, 1
 	removeobject LOCALID_PETALBURG_SCOTT
+	call_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STOLEN, JadeRogue_EventScript_Petalburg @ Project Jade (G10-a)
 	releaseall
 	end
 

@@ -17,7 +17,9 @@ flowchart TD
     DEX -->|"no"| FREE["No area rule yet"]
     DEX -->|"yes"| PARKB{"Park battle?<br/>JadePark_IsParkBattle"}
     PARKB -->|"yes"| PARKRULE["Exempt from the area rule<br/>and the dupes clause (see 20-C)<br/>The Safari Zone keeps both"]
-    PARKB -->|"no"| SH{"Shiny?"}
+    PARKB -->|"no"| CHASE{"Rogue chase battle?<br/>FLAG_JADE_CHASE_BATTLE (G10-a)"}
+    CHASE -->|"yes"| CHASERULE["Not catchable (WE_FLAG_NO_CATCHING)<br/>doesn't use the area<br/>faints still kill"]
+    CHASE -->|"no"| SH{"Shiny?"}
     SH -->|"yes"| OK1["Catchable<br/>doesn't use the area"]
     SH -->|"no"| AREA{"Area bit for this<br/>map section set?<br/>SaveBlock3 jadeAreaUsed"}
     AREA -->|"yes"| NOCATCH["Fight only, for EXP<br/>ball: 'Only the first POKéMON met…'"]
@@ -27,7 +29,7 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class NORMAL,W,NZ,DEX,FREE,SH,OK1,AREA,NOCATCH,DUPE,NOCATCH2,OK2,PARKB,PARKRULE done
+    class NORMAL,W,NZ,DEX,FREE,SH,OK1,AREA,NOCATCH,DUPE,NOCATCH2,OK2,PARKB,PARKRULE,CHASE,CHASERULE done
 ```
 
 ## B. Catch, faint, whiteout

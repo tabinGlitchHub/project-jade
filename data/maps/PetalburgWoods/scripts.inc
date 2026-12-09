@@ -1,5 +1,10 @@
 PetalburgWoods_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_OnTransition
 	.byte 0
+
+PetalburgWoods_OnTransition:
+	call JadeRogue_EventScript_WoodsSetup @ Project Jade (G10-a)
+	end
 
 PetalburgWoods_EventScript_DevonResearcherLeft::
 	lockall

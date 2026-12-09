@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "jade_rogue.h"
 #include "jade_difficulty.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
@@ -912,6 +913,10 @@ void HandleAction_ActionFinished(void)
             }
         }
     }
+
+    // Project Jade (G10-a): a chased Pokémon down to its HP floor flees now, before anyone else acts.
+    if (JadeRogue_TryChaseFlee())
+        gCurrentTurnActionNumber = gBattlersCount;
 }
 
 // code
@@ -8160,6 +8165,8 @@ s32 GetAdjustedDamage(struct DamageContext *ctx, s32 damage)
      || DoesIceFaceBlockMove(ctx->battlerDef, ctx->move))
         return damage; // No damage will be dealt
 
+    damage = JadeRogue_ClampDamage(ctx->battlerDef, damage); // Project Jade (G10-a): a chased Pokémon stops at its HP floor
+
     if (gBattleMons[ctx->battlerDef].hp > damage)
         return damage;
 
@@ -9852,7 +9859,7 @@ bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u32 monAbilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
-    enum Ability ability = GetSpeciesAbility(species, monAbilityNum);
+    enum Ability ability = GetAbilityBySpecies(species, monAbilityNum); // Project Jade: slot 3 (jade_statics.h) is past the species array
 
     bool32 hasLevitateAbility = (ability == ABILITY_LEVITATE || ability == ABILITY_EELEVATE);
     bool32 isFlyingType = GetSpeciesType(species, 0) == TYPE_FLYING || GetSpeciesType(species, 1) == TYPE_FLYING;

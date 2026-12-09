@@ -1014,3 +1014,10 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+@ Project Jade, goal 5b: the sign beside the park gate (bottom-left of town).
+LittlerootTown_EventScript_ParkSign::
+	msgbox LittlerootTown_Text_ParkSign, MSGBOX_SIGN
+	end
+
+LittlerootTown_Text_ParkSign:
+	.string "LITTLEROOT PARK$"

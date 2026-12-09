@@ -16,6 +16,7 @@
 #include "item.h"
 #include "item_menu.h"
 #include "jade_nuzlocke.h"
+#include "jade_rogue.h"
 #include "jade_park.h"
 #include "util.h"
 #include "pokemon.h"
@@ -1079,6 +1080,7 @@ static void Cmd_healthbarupdate(void)
     if (gBattleControllerExecFlags)
         return;
 
+    gBattleStruct->passiveHpUpdate[battler] = JadeRogue_ClampDamage(battler, gBattleStruct->passiveHpUpdate[battler]); // Project Jade (G10-a)
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
     MarkBattlerForControllerExec(battler);
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -1092,6 +1094,7 @@ static void Cmd_datahpupdate(void)
     if (gBattleControllerExecFlags)
         return;
 
+    gBattleStruct->passiveHpUpdate[battler] = JadeRogue_ClampDamage(battler, gBattleStruct->passiveHpUpdate[battler]); // Project Jade (G10-a)
     if (gBattleStruct->passiveHpUpdate[battler] < 0)
     {
         // Negative damage is HP gain
@@ -5316,7 +5319,7 @@ static void Cmd_pickup(void)
             if (lvlDivBy10 > 9)
                 lvlDivBy10 = 9;
 
-            ability = GetSpeciesAbility(species, GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_ABILITY_NUM));
+            ability = GetAbilityBySpecies(species, GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_ABILITY_NUM)); // Project Jade: slot 3 (jade_statics.h) is past the species array
 
             if (ability == ABILITY_PICKUP
                 && species != SPECIES_NONE

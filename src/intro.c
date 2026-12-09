@@ -1153,11 +1153,11 @@ static void LoadSaveAfterBootup(void)
 
 void CB2_InitCopyrightScreenAfterBootup(void)
 {
-    // Project Jade: the dev boot-into-battle ROM skips the copyright screen, intro and title (jade_dev.c).
-    if (JadeDev_IsBootBattleRom())
+    // Project Jade: the dev boot ROMs skip the copyright screen, intro and title (jade_dev.c).
+    if (JadeDev_IsBootRom())
     {
         LoadSaveAfterBootup();
-        JadeDev_StartBootBattle();
+        JadeDev_StartBoot();
         return;
     }
     if (!SetUpCopyrightScreen())

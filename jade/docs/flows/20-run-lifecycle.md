@@ -60,7 +60,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    GATE["Littleroot door (1,15) → gatehouse<br/>LittlerootTown_ParkGate<br/>attendant: open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
+    GATE["Littleroot open-sided gate: walk left<br/>into (2,18) → park (15,6)<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
     EN --> RUNTYPE{"This run's mode"}
     RUNTYPE -->|"not Nuzlocke (Q-c)"| QUIET["Nothing appears<br/>attendant: 'quiet'"]
     RUNTYPE -->|"Nuzlocke"| EMP{"Park list empty?<br/>(fresh New Game, or the<br/>lost run caught nothing)"}
