@@ -6,11 +6,11 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** `main` is at `ae1f23bd0b` (committed, not pushed). Everything since is **uncommitted**: the movepool
-  page and its apply, the type/stat/ability changes, the team page, every drafted team (G5-j to G5-n) and
-  goal 11 and goal 12 (Riki) with its playtest fixes (181 changed or new paths). `upstream/master` was fetched
-  on 2026-12-14 for the Imposter fix; nothing from it is merged beyond that one commit. Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav`
-  or the ROM folder (the remote is public).
+- **Git:** everything is committed and pushed: `main` = `origin/main` at `c16050f627` (2026-12-14: movepools,
+  drafted teams, goal 11, goal 12 and its playtest fixes). Only `jade/input/trainers.before-draft.json` is left
+  untracked on purpose (a local backup; delete once the user is happy). `upstream/master` was fetched for the
+  Imposter fix; nothing else from it is merged. Commit or push only when the user asks. Before any push, check
+  `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
 - **Build:** OK (2026-12-14, goal 12 and its playtest fixes included). EWRAM 87.65% used. One upstream warning
   (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
 - **Tests:** full `check` passed 2026-12-14 with goal 12 and its playtest fixes: 5767 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 2 tera assumptions; 6189 total). `test/jade_riki.c` 6/6, `test/battle/ability/jade_imposter.c` 2/2.
