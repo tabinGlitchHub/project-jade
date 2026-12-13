@@ -35,7 +35,11 @@ VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande::
 	end
 
 VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend::
-	msgbox VerdanturfTown_WandasHouse_Text_CanSeeGirlfriendEveryDay, MSGBOX_NPC
+	lock
+	faceplayer
+	call JadeGifts_EventScript_WandasBoyfriendDrainingKiss @ Project Jade (G6-b): TM Draining Kiss
+	msgbox VerdanturfTown_WandasHouse_Text_CanSeeGirlfriendEveryDay, MSGBOX_DEFAULT
+	release
 	end
 
 VerdanturfTown_WandasHouse_EventScript_Wanda::

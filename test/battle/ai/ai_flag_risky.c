@@ -11,10 +11,11 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_RISKY: AI will blindly Mirror Coat against specia
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MIRROR_COAT) == EFFECT_REFLECT_DAMAGE);
         ASSUME(GetMoveReflectDamage_DamageCategories(MOVE_MIRROR_COAT) == (1u << DAMAGE_CATEGORY_SPECIAL));
-        ASSUME(GetSpeciesBaseSpAttack(SPECIES_GROVYLE) == 85);
-        ASSUME(GetSpeciesBaseAttack(SPECIES_GROVYLE) == 65);
+        // Project Jade (G6): Gloom has vanilla Grovyle's Atk 65 / SpA 85 (Jade swapped Grovyle's)
+        ASSUME(GetSpeciesBaseSpAttack(SPECIES_GLOOM) == 85);
+        ASSUME(GetSpeciesBaseAttack(SPECIES_GLOOM) == 65);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | aiRiskyFlag);
-        PLAYER(SPECIES_GROVYLE) { Level(20); Moves(MOVE_ENERGY_BALL); }
+        PLAYER(SPECIES_GLOOM) { Level(20); Moves(MOVE_ENERGY_BALL); }
         OPPONENT(SPECIES_CASTFORM) { Level(20); Moves(MOVE_SCRATCH, MOVE_MIRROR_COAT); }
     } WHEN {
             TURN { MOVE(player, MOVE_ENERGY_BALL) ; EXPECT_MOVE(opponent, aiRiskyFlag ? MOVE_MIRROR_COAT : MOVE_SCRATCH); }

@@ -191,7 +191,15 @@ stored counted from Normal so saves from before goal 5 read as Normal. Nuzlocke 
   written, AI and rules still apply. Radical does not fall back to Hard teams.
 - Partner trainers (Steven at Mossdeep) are never boosted. Wild Pokémon are unchanged.
 - Levels round to the nearest level. The cap after the 8th badge is the Champion's ace.
-- Teams: the user sends Showdown pastes per trainer per tier, inserted with `jade.py apply`.
+- Teams (G5-i, 2026-12-10): built on the **team editor page**, `py jade/tools/jade.py trainers` (127.0.0.1:8767,
+  `jade/tools/teams.py`, `jade/tools/teams/index.html`). Columns open left to right: group (Elite Four, gym
+  leaders, rivals, Team Aqua and Magma, strong trainers, special, everyone else) > trainer (rematches and the
+  rival's three starter versions are one entry with fight chips) > team for the tier picked in the header >
+  one Pokémon > one editor (species, moves, ability, held item, nature, IVs and EVs, the trainer's items).
+  An automatic tier shows the boosted Normal team; the first change makes it the tier's own team. Saves
+  `jade/input/trainers.json`; `jade.py trainers apply` writes the blocks into trainers.party, each with a
+  comment holding the block it replaced, and puts that back when a team leaves the file. Showdown pastes
+  still work (`jade.py apply`, or Import on the page).
 - Options menu (user feedback 2026-12-08, G5-g, G5-h): greyed-out, read-only rows show the run's
   DIFFICULTY and NUZLOCKE. A on one opens an overworld-style dialogue box: the tier and its description,
   or with Nuzlocke on, its rules one per page. The menu scrolls (9 rows, 7 visible).
@@ -244,14 +252,83 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
   user's playtest.
 - Next: the user's playtest of the park; the user redraws the map in Porymap ([PARK_MAP.md](PARK_MAP.md)).
 
-### 6. Movepool changes (todo)
+### 6. Movepool changes (the user's pass done and applied 2026-12-10)
 
+- **Applied (2026-12-10):** the user finished the movepool page. `movepools apply` wrote 80 level-up lists,
+  abilities for 61 species and base stats for 38 (Ledian's final line is 90/100/80/35/85/110). Built and
+  dumped, so the team editor's species data, stats and legality follow it. Nine vanilla tests depended on
+  the old Zigzagoon, Slaking, Pidgeot, Raichu, Zangoose and Grovyle; each now sets the vanilla numbers it
+  needs (marked `Project Jade (G6)`). Later movepool edits need the same apply, build and check.
+- **Movepool page built (2026-12-09, G6-a):** `py jade/tools/jade.py movepool` serves a local page
+  (`jade/tools/movepools.py`, `jade/tools/movepool/index.html`, 127.0.0.1:8766). Per Pokémon in the pool:
+  its lists in this game (level-up with editable levels, TM/tutor, egg), the moves it could legally learn
+  (any generation's level-up, egg, pre-evolutions, TM/tutor/event in other games, with a suggested level),
+  and every move (illegal ones marked, still allowed). Drag, buttons, or click-then-click to add. It saves
+  `jade/input/movepools.json`; `jade.py movepools apply` rewrites only the edited arrays in `gen_6.h` and
+  `egg_moves.h` (marked `// Project Jade (G6)`) and adds/removes keys in `all_learnables.json`, then build.
+  Apply and the page warn when a species loses the move it needs to evolve (Girafarig: Twin Beam).
+  Teachable additions only take moves that are TMs or tutors in this game. Forms sharing a list are named
+  on the page ("Same lists as").
+- **Family flow (2026-12-09, user: "I expect its evolution to also have it"):** with "Changes flow to
+  evolutions" on (default), every level-up or TM change to a Pokémon is repeated down its evolutions. Levels
+  are shifted by the nearest move both ORAS lists share (Bulbasaur Double-Edge 27 → Ivysaur 31, so a move
+  added at 27 lands at 31). Changes made earlier, or with flow off, show on the evolution as a "From
+  <pre-evolution>" panel (take / take all / skip; skips are kept in movepools.json `dismissed`), and the
+  list's "↓ Waiting" filter finds them. Egg moves don't flow (only the first stage has them).
+- **Speed features (2026-12-09, the user's picks):** review marks (D = done and next, a counter, "not reviewed"
+  filter; in side-by-side mode D marks the whole family); undo/redo (Ctrl+Z / Ctrl+Y, one step per action,
+  flowed changes included); families side by side (every stage's level-up list next to each other, rows
+  draggable between stages); power · accuracy · PP shown under every move; sorting by level, name, type, power,
+  accuracy, PP or legal-first; tags where it already has a move (Lv ✓ / TM ✓ / Egg ✓, and TM on level-up rows);
+  an added attack is placed by power (after the last weaker attack, before the first stronger one), a status
+  move at its level in other games; rows drag to reorder and a move dropped between two rows takes a level
+  between theirs; a level-curve strip (gym and Elite Four ace levels from trainers.party, STAB dots, the
+  levels a stage is used at) with warnings for STAB gaps and physical/special mismatches; "Gen 7 / 8 / 9"
+  buttons replace the level-up list with that game's (each evolution takes its own with flow on).
+  Z-moves and Max moves are left out of "All moves".
+- **Move availability (2026-12-09, user asked to hide moves that aren't in the expansion or aren't animated):**
+  checked in 1.18.0: every move from Gen 1 to 9 is implemented (none uses `EFFECT_PLACEHOLDER`) and has its own
+  animation; only the G-Max moves have "ANIM TODO", and Z/Max moves are already hidden. The page now shows each
+  move's generation and has a "Moves up to Gen N" filter for the right-hand columns. Five moves fail for anyone
+  but their owner and carry a warning: Dark Void (Darkrai), Aura Wheel (Morpeko), Hyperspace Fury (Hoopa
+  Unbound), Burn Up (Fire types), Double Shock (Electric types) (`LOCKED` in `movepools.py`).
+  Colours (user, 2026-12-09: illegal moves are wanted sometimes): an illegal move is orange ("not legal", ◆ count
+  in the list), never a warning; red ⚠ is only for real problems: a move that will fail for that Pokémon
+  (e.g. Burn Up on a non-Fire type) or a lost evolution move. The list filters them separately.
+- Known gap: Dunsparce can't evolve. Dudunsparce needs Hyper Drill, which only Gen 9 learns (Lv32), and
+  Dunsparce's ORAS list doesn't have it. Dudunsparce is still caught wild (Route 114). Fix offered to the user.
 - Level-up: `src/data/pokemon/level_up_learnsets/gen_6.h` (ORAS learnsets are active, D6).
 - TM/tutor compatibility: `src/data/pokemon/all_learnables.json` → generated `teachable_learnsets.h`.
 - Egg moves: `src/data/pokemon/egg_moves.h`.
 - Fairy moves: ORAS learnsets bring Gen 6's Fairy attacks. The Emerald Fairy pass (Q1) is retired.
-  Possible follow-up: Fairy TMs (Dazzling Gleam, Play Rough…), since Emerald's TM list has none.
+  Fairy TMs added (G6-b): TM51 Dazzling Gleam, TM52 Play Rough, TM53 Moonblast, TM54 Draining Kiss
+  (`include/constants/tms_hms.h`; the bag's TM pocket holds 64, now 62 used). Compatibility comes from
+  `all_learnables.json` (every species that learns them by TM or tutor in some game): 98, 92, 26 and 68
+  species; change it on the movepool page. Sources: TM54 Wanda's boyfriend (Verdanturf, once Rusturf
+  Tunnel is open), TM52 the Day Care Lady (Route 117), TM53 an item ball on the lake island in Meteor
+  Falls B1F 1R (15,12; late, past Waterfall), TM51 Lisia at the end of her introduction (not built yet,
+  so TM51 can't be obtained until then). Test: `test/jade_gifts.c`.
 - Verify with `jade.py learnset <species> --level N`.
+- **Type and stat changes (G6-c, built 2026-12-10):** types hardcoded in `species_info/gen_1-3_families.h`, each line
+  marked `// Project Jade (G6-c): was ...`. Types: Blastoise Water/Steel (Squirtle, Wartortle and Mega Blastoise stay Water); Celebi Grass/Fairy; Illumise, Volbeat Bug/Fairy; Psyduck,
+  Golduck Water/Psychic; Onix Rock; Steelix Steel; Happiny, Chansey, Blissey Fairy; Gyarados Water/Dragon;
+  Ledyba, Ledian Bug/Psychic; Misdreavus, Mismagius Ghost/Fairy; Sceptile Grass/Dragon; Plusle Electric/Psychic;
+  Minun Electric/Dark; Glalie Ice/Dark; Huntail Water/Dark; Gorebyss Water/Psychic; Luvdisc Water/Fairy;
+  Jirachi Steel/Fairy. Base stats (HP/Atk/Def/SpA/SpD/Spe): Ledian 80/85/80/35/110/110 (Atk and SpA swapped by the user on 2026-12-10), Plusle 70/60/50/110/95/120,
+  Minun 70/50/60/95/110/120, Masquerain 76/50/80/120/110/100, Absol 95/130/80/50/80/90, Glalie 80/100/85/60/85/70.
+  Megas and pre-evolutions not named keep theirs. The base stats were hardcoded first and then moved to the movepool
+  page (`stats` in movepools.json) when the user asked for sliders the same day. Party stats are recalculated whenever a save loads
+  (`JadeSave_RefreshPartyStats`, `src/load_save.c`), so an old save shows new base stats at once.
+  Test: `test/jade_species.c`.
+- **Abilities (G6-c):** set on the movepool page (three boxes at the top: ability 1, 2, hidden), saved as
+  `abilities` in movepools.json, written by `movepools apply` into the species' entries. Masquerain: Water Bubble
+  in both regular slots, Unnerve hidden. Form-changing abilities (Disguise, Zen Mode...) are flagged red when
+  given to another Pokémon. Unown's can't be changed there (shared by all its forms).
+- **Base stats on the page (G6-c, 2026-12-10):** six sliders at the top of the movepool page, 1-255, moving in steps
+  of 5 and stopping at the original (vanilla) value, which a gold ▾ marks; ↺ per stat and "↺ all" put it back; the
+  total and the change show beside them. Saved as `stats` ([HP, Atk, Def, SpA, SpD, Spe]); `movepools apply` writes
+  the changed lines (`// Project Jade (G6): jade/input/movepools.json (was N)`) and puts unchanged ones back to the
+  vanilla text. Exeggutor and Unown can't be changed there (their stats are written in a form the tool doesn't edit).
 
 ### 7. Custom trainers with custom sprites and teams (todo)
 
@@ -261,6 +338,9 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
 - Overworld sprite: an object-event graphic (16x32 or 32x32 frames) if the trainer appears on a map.
 - Placement: an object event in Porymap, trainer type set, script `trainerbattle_single` with intro/defeat text.
 - The user supplies sprite art (or picks an existing class), name, class, team, map location and lines.
+- **Planned (user, 2026-12-09): Lisia.** A trainer and a possible champion (the user wants the champion
+  chosen at random; details to come). Her introduction plays as in ORAS, with the interviewers and the same
+  cutscenes, and ends with her giving TM51 Dazzling Gleam (G6-b). Not started: ask before building. The random champion is now goal 11.
 
 ### 8. Following Pokémon (highest priority) (done, checked in game 2026-12-08)
 
@@ -353,6 +433,197 @@ How it is built:
   `FLAG_TEMP_1D`–`1F`, set in each map's OnTransition and shown with `addobject`.
 - Tests: `test/jade_rogue.c` (5), `test/battle/jade_rogue.c` (4).
 
+### 11. Champion title and rotation (built 2026-12-11; not playtested)
+
+**Design (user, 2026-12-11):**
+- The player claims the title by beating the Elite Four and then the current Champion. The Champion is picked
+  at random as soon as the player beats the last Elite Four member.
+- **First time** (before the first Hall of Fame): the pick is only from the FTC candidates: Lisia (Fairy),
+  Wallace (Water), Scott (Swampert, Seviper, Umbreon, Slaking, Registeel, Articuno: the Frontier Brains),
+  Vito Winstrate (anime + game team), Wally.
+- **After that** every candidate can appear, plus the MC-only ones: Red, Leaf, Blue (travelling Kanto
+  Champions). An Elite Four member can also be picked at random. Any Elite Four member who beats the player
+  after their first title joins the candidates, and a random gym leader takes their room (Claude drafts
+  those E4 teams for the gym leaders).
+- **Title:** shown on the trainer card. The Elite Four, Birch and his aides, the gym leaders and Poké Mart
+  clerks call the player "Champion {PLAYER}".
+- **Perks while champion:** Poké Mart items half price; Amulet Coin prize money without holding it;
+  x1.15 exp for the team on top of other bonuses; slightly better catch rate.
+- **Challenges:** while the player holds the title, "Pokémon League" calls come through the PokéNav (any
+  candidate can be the caller): a challenger beat the Elite Four and waits. At the League the
+  "champ-in-the-making" guide intercepts the player and leads them through the Elite Four entrance, which
+  warps them to the centre of the Champion room; the challenger walks up, talks, and battles.
+- **Penalty:** not reporting within 1,000 steps of the call gives a call saying the title is lost for being
+  absent. The title leaves the trainer card, the perks stop, champion-only side quests pause (not lost),
+  and the player must beat the Elite Four again.
+- **Responsibilities:** rogue Pokémon battles (goal 10, later) and side quests only champions can do (later).
+
+**Measured budget (build of 2026-12-11; numbers from the ELF, the headers and the scripts):**
+- Save: SaveBlock1 15,564 of 15,872 B (308 free), SaveBlock2 3,884 of 3,968 (84 free), SaveBlock3 1,240 of
+  1,624 (384 free). The plan needs **no save-layout change**: about 4 flags (title held, champion once,
+  challenge pending, League contact registered) of 271 unused, and about 5 vars (champion/challenger id,
+  steps since the call, steps to the next call, the Elite Four lineup as 4 slots x 4 bits, defences won) of
+  20 unused saved vars.
+- Trainer IDs: trainer flags allow 864 IDs and 855 are defined, so 9 are free; 11 vanilla IDs are never
+  used anywhere (Cindy 2, Dudley, Kaylee, Amy & Liv 3, Gina & Mia 2, Grunt Unused, Terry, Lucas 2, Mike 1, and
+  the Brendan/May placeholders): **20 usable**. Red (851) and Leaf (852) already exist unused; Wallace
+  keeps his ID. Needed: 5 new champions (Lisia, Blue, Scott, Vito, Wally) + 4 Elite Four as Champion + 8 gym
+  leaders as Elite Four = **17, leaving 3**. More would mean moving trainer flags (a save-layout change).
+- ROM: 16,205,508 B free of 32 MB. Each new trainer ID adds 208 B (4 tiers x 52 B, `gTrainers`); each
+  Pokémon is 36 B, so a 6-Pokémon team is 216 B a tier. About 20 trainers x 3 drafted tiers is under
+  15 KB; texts and graphics are a few tens of KB more. EWRAM (32,980 B free) and IWRAM aren't touched: the
+  state lives in saved vars.
+- Graphics: Red, Leaf and Blue (FRLG Champion picture and overworld sprite) are in the source; Blue's are
+  dropped by the linker only because nothing uses them yet. Wallace, Wally, Scott (overworld), the Elite
+  Four, the leaders and Vito (Cooltrainer) exist. **Missing:** Lisia (battle picture and overworld sprite)
+  and Scott's battle picture. For scale, a compressed front picture is 536 to 888 B, a palette 32 B and a
+  16x32 overworld sprite 2,304 B.
+- Calls: step-counted scripted calls already exist (Wally's call counts 250 steps in a saved var, then
+  runs a `pokenavcall` script, `field_control_avatar.c`), so the League call and the lost-title call reuse
+  that pattern. The PokéNav contact list (`pokenav_match_call_data.c`, 21 entries) takes a "Pokémon League"
+  entry behind one flag.
+- Dialogue: lines that already name the player: Elite Four 10 of 25, gym leaders 10 of 85, Birch 19 of
+  62, aides 0 of 7, the Mart clerk's greeting is one shared line (`mart_clerk.inc`). A new text placeholder
+  that prints "Champion {PLAYER}" while the title is held changes those lines in place; characters
+  that never say the name need new lines.
+- Code points: Mart prices `shop.c` (4 places, already halved by Slateport's PokéNews), prize money
+  `battle_util.c` (the Amulet Coin check), exp `ApplyExperienceMultipliers`, catch rate
+  `ComputeCaptureOdds`, trainer card `trainer_card.c` (read the flag; the link card struct is untouched).
+- Maps: League 1F (4 objects; the guide is added), the Champion room (3 objects: Wallace, Birch, the rival on
+  VAR_0; the Wallace-only first-win cutscene becomes any Champion), the four Elite Four rooms (1 object each;
+  their sprite moves to a VAR so a gym leader can stand in) and the Hall of Fame (Wallace object, same).
+
+**Answers (user, 2026-12-11):**
+- Losing a title defence loses the title (the usual whiteout), and the challenger who won becomes the
+  fixed Champion for the next Elite Four run (no random pick then).
+- League calls: while champion and with no challenge pending, every 500 steps a 10% chance of a call. No
+  League calls at all while not champion.
+- Each candidate has one Champion team per difficulty (no growth per defence).
+- A promoted Elite Four member and their stand-in gym leader stay until they're defeated.
+- Calling the League from the PokéNav: not champion → "The League awaits your challenge"; champion → a
+  greeting, and "no new challengers" when none is waiting.
+- Perks stack: Mart half price on top of the PokéNews half price (a quarter); the champion Amulet Coin
+  on top of a held one (doubled again); catch rate +10%.
+- Winning the title back replays the Hall of Fame.
+- Steven joins the later candidates (not first time), with his own Champion team. (Correction: the source
+  has no FRLG Champion Steven picture; his Champion team uses his Emerald picture, `TRAINER_PIC_STEVEN`.)
+- Art: Claude looks online or makes Lisia's sprites and Scott's battle picture in the same palette size and
+  resolution; the user draws their own if they don't like them. Searches (2026-12-11) found no ready Gen 3 style
+  Lisia or Scott battle picture to use.
+- Budget update: Steven's Champion team takes an 18th trainer ID (2 of 20 left); the fixed-Champion rule
+  adds 1 flag (about 5 flags in all); the call roll reuses the steps var.
+
+**Built (2026-12-11, user: "go ahead with placeholders"):**
+- Code: `src/jade_champion.c`, `include/jade_champion.h`, `include/constants/jade_champion.h`; scripts and all
+  dialogue in `data/scripts/jade_champion.inc`; teams by `jade/tools/team_draft_champions.py`; tests in
+  `test/jade_champion.c`. How it fits together: KNOWLEDGE.md §4 "Champion system".
+- State: flags 0x2AE-0x2B3 (`FLAG_JADE_CHAMPION`, `_ONCE`, `_LEAGUE_PENDING`, `_CHAMPION_FIXED`, `_DEFENDING`,
+  `FLAG_ENABLE_LEAGUE_MATCH_CALL`) and vars 0x408B/0x4091/0x409B/0x409D, all unused before: **no save-layout
+  change**. Trainer IDs: 9 new (855-863, `TRAINERS_COUNT_EMERALD` 864, trainer flag space now full) and 9
+  unused vanilla IDs renamed (`TRAINER_JADE_CHAMP_BLUE`, `TRAINER_JADE_E4_<leader>`); Red and Leaf reused.
+- Art (user, 2026-12-11, replacing the first placeholders): Lisia's and Scott's battle pictures are the
+  user's images, cut to the 8-pixel grid they were drawn on (64x64), the semi-transparent watermark dropped,
+  reduced to 15 colours plus transparent. Lisia's overworld sprite is the Lass sprite recoloured
+  (`OBJ_EVENT_GFX_LISIA`, own palette `OBJ_EVENT_PAL_TAG_LISIA`; the skirt pixels moved to the 3 palette
+  entries Lass leaves unused so hair and skirt colour separately). Vito uses the Cooltrainer M picture and
+  sprite.
+- Teams (60, all three tiers; the automatic Easy): Lisia (Altaria ace, shiny Galarian Rapidash, Fairies),
+  Scott (the user's six, legendaries kept), Vito (Alakazam ace; the sixth, Medicham, is his grandmother
+  Vicky's: no reference has a sixth), Red (Pikachu ace), Leaf (Venusaur ace; Eevee with Eviolite), Blue
+  (Arcanine ace, HGSS team), Wally, Steven, the Elite Four as Champion, the eight leaders as Elite Four. Radical
+  legendaries for the match-call-only candidates: Red Zapdos, Leaf Moltres (her Masters partner), Blue
+  Articuno, Steven Registeel. Leader stand-ins use Rematch 4 on Normal but **Rematch 2 on Hard/Radical**
+  (Rematch 4 Hard is level 75-90; Rematch 2 Hard is 55-69, the Elite Four band), legendaries swapped for one of
+  the leader's other Pokémon.
+- **Reworked to the user's notes (2026-12-13, G11-a), applied:** champions only. Hard/Radical teams share no type
+  except the specialists (Wallace, the Elite Four, Steven as a Steel specialist). Red: Espeon for Lapras, Radical
+  Mewtwo (in place of Espeon; Zapdos overlapped Pikachu and Charizard). Leaf: sun (Ninetales; Radical Moltres with
+  Drought), Hitmonlee for Arcanine. Blue: Hard unchanged (Gyarados is Water/Dragon here), Radical Raikou for
+  Exeggutor (Articuno overlapped Pidgeot). Vito: Camerupt and Azumarill (Vivi Winstrate's lines) for Swellow and
+  Medicham. Wally: Magnezone and Whiscash for Flygon and Gallade. Lisia: Milotic, Pikachu Pop Star, Bellossom,
+  Glaceon with her Altaria and shiny Galarian Rapidash. Scott: Articuno Snow Cloak (snow is Glacia's). Steven:
+  sand (Tyranitar leads), Blastoise kept as the Fire answer (user), Armaldo (Hard) and Scizor (Radical) out.
+  Wallace: rain on Hard too (Pelipper leads). Glacia and Phoebe lead with Alolan Ninetales and Sableye on Hard.
+  **Normal for every champion, Wallace included, is the Hard team at IVs 20** (items and full EVs kept). No
+  champion fights in doubles. Applying also wrote two pending trainers.json edits that predated the rework:
+  Blastoise in Steven's Meteor Falls Hard/Radical teams and Sniper on Drake's Hard Kingdra.
+
+**User's review of Claude's choices (2026-12-11):**
+- The lobby no longer stops a champion at the Elite Four door. A champion may run the Elite Four as usual; on
+  reaching the champion room through Drake's door they walk to the champion's seat and a random challenger
+  follows them in: the same defence as after a League call, with no call (`JadeChampion_StartDefence` picks the
+  challenger when none is waiting). A won defence resets the Elite Four, as the Hall of Fame does.
+- Kept as built: the guide heals before a defence; a champion stays seated until beaten; absence crowns the
+  waiting challenger; challengers 85% candidates / 15% Elite Four; Vito's Medicham; the Radical legendaries;
+  Red's unconfirmed Pokémon.
+- Level curve: the Elite Four rooms' levels must always rise from the first room to the fourth, so a gym leader
+  standing in must match the gap. Built: at battle time the stand-in's team moves by whole levels so its ace
+  has the replaced member's ace level for the tier (`JadeChampion_GetStandInLevelShift`, applied after the
+  tier boost in `CreateNPCTrainerParty`). The members' aces rise in every tier (Normal 49/51/53/55, Hard and
+  Radical 54/56/58/61, Easy 44/46/48/50), so the stand-ins do too.
+- Claude's choices that follow (open to change): a champion who loses to an Elite Four member on that run loses
+  the title to them (the "an Elite Four member who beats the player after the first title is promoted" rule,
+  now that a champion meets them); the Elite Four greet a champion with `{CHAMP_HAIL}` before their intro line.
+- Dev shortcut: `jade.py play --champion` (KNOWLEDGE.md §5).
+
+**Claude's choices while building (open to change):**
+- A champion, once picked, stays seated until the player beats them: losing to the champion doesn't reroll.
+- Lost for absence: the challenger who was waiting becomes the champion (as with a lost defence).
+- Challengers: any of Wallace, Lisia, Scott, Vito, Wally, Red, Leaf, Blue, Steven (85%) or an Elite Four member
+  (15%). The champion the player just beat can call back.
+- Steps toward the call count everywhere except inside the League; the call itself rings only on a town, city
+  or route map (it waits until the player is outside).
+- At the League the guide (Gym guide sprite) meets the champion on entry, heals the party ("the nurse will
+  patch up your Pokémon") and leads them in; after a won defence the challenger leaves and the player is sent
+  back to the lobby with a fanfare. (The Elite Four door rule here was replaced by the user's review above.)
+- Trainer card: a red "CHAMPION" in place of "NAME:" on the player's own card (never on a link card).
+- "Champion {PLAYER}": a new `{CHAMP_HAIL}` placeholder opens a box with "Oh! CHAMPION {PLAYER}!" before the Mart
+  clerk's greeting, each gym leader's post-battle line, Birch's Pokédex rating and his lab aide's line;
+  `{PLAYER_TITLE}` ("CHAMPION {PLAYER}" or the name) is used in the League's lines; the Elite Four's intros
+  start with `{CHAMP_HAIL}` too (added after the review above).
+- The Hall of Fame: the champion the player beat leads them in; the rival/Birch scene plays on every win, as in
+  vanilla. Exp x1.15 is applied after every other exp bonus.
+
+**User's playtest (2026-12-11), fixed:** an error screen before every champion battle (the room-started
+battle had no `VAR_LAST_TALKED`); a challenger was called "CHAMPION" in battle text (now "CHALLENGER"); the
+door guards said "TRAINER" (now `{TRAINER_TITLE}`); the trainer card turns gold while champion; the rival and
+Birch scene only the first time (user's call); a second-long wait after sped-up send-outs (goal 1: the battle no
+longer waits for the cry at x2-x8, D7 row). Generated walking frames for every Emerald person that had
+standing frames only (the Elite Four, 7 gym leaders and 5 townsfolk; a promoted member slid to the Hall of Fame):
+`jade/tools/walk_frames.py`. User's note on the first preview: the side step must overlap the legs like Wallace's,
+with no split down the middle; fixed and approved by the user (2026-12-13).
+
+**Still open:** playtest the fixes.
+
+### 12. Riki's training: EVs and IVs (built 2026-12-14; not playtested)
+
+The user's design (2026-12-13/14): a trainer who changes EVs and IVs, in his own house. Code:
+`src/jade_riki.c`, `data/scripts/jade_riki.inc`, map `Route106_CoastHouse`, tests `test/jade_riki.c`. How it
+fits together: [flows/50-riki-training.md](flows/50-riki-training.md).
+
+- **Where:** a new house on Route 106's beach, just north of Dewford, its door at tile 66,16 (the first thing
+  on the way to Granite Cave). The user picked the spot and had the shore filled with sand so the house stands on
+  land (Route 106 rows 12-17 around x 64-70, drawn with the game's own shoreline tiles). Fisherman Ned moved
+  from 65,14 to 64,15 and the hidden Heart Scale from 68,15 to 70,18 (both were under the house). Inside: a
+  copy of Dewford House 1's room with the table and cushions taken out (`LAYOUT_ROUTE106_COAST_HOUSE`).
+- **Riki** (Black Belt): explains his training without the words EV and IV, then asks for a 1v1. The player
+  picks one Pokémon; the rest of the party sits out. His Ditto: Imposter, Shell Bell, all IVs 31, 252 HP EVs,
+  the same on every tier, at the level of the player's Pokémon. No whiteout; the fighter comes back healed.
+- **Won:** his services are free. **Lost:** no rematch; changing IVs costs ¥2,000 a stat (¥10,000 for all six)
+  until the player has been champion once, then a one-time congratulation and free for good, even if the
+  title is lost again.
+- **IVs:** pick a Pokémon, a stat (All, HP, Attack, Defense, Sp. Atk, Sp. Def, Speed), then full (31) or
+  none (0). The stats are recalculated at once; damage taken is kept; hyper training on that stat is cleared.
+- **EVs:** six sparring Pokémon appear after the trial (win or lose), always free: Walrein (HP), Shiftry
+  (Attack), Aggron (Defense), Gardevoir (Sp. Atk), Ludicolo (Sp. Def), Sceptile (Speed), each Gen 3 with a
+  natural yield of 3 in one stat. Lv1, Memento only, can't be caught, never leave. A free EV reset to 0 too.
+- **Budget** (checked in code): trainer flags were full (864), so Riki reuses the unused
+  `TRAINER_BRENDAN_PLACEHOLDER` id 853; flags 0x27E-0x283 were unused; objects in the room 7 of 16; no
+  save-layout change. `WE_FLAG_NO_CATCHING` is now its own flag (`FLAG_JADE_NO_CATCHING`); the rogue chase sets
+  it alongside `FLAG_JADE_CHASE_BATTLE`. A battle that can't be caught doesn't use a Nuzlocke area.
+
+**Still open:** playtest.
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
@@ -369,11 +640,20 @@ How it is built:
 | G5-d | Trainer AI | Hard: smart AI. Radical: smart AI plus prediction. Easy/Normal vanilla. Partners unchanged (user, 2026-12-07). |
 | G5-e | Easy | Weaker trainers only: levels −10%, IVs 0 (user, 2026-12-07). |
 | G5-g | Options menu | Read-only grey rows for difficulty and Nuzlocke (user, 2026-12-08). |
+| G5-i | Building tier teams | A local page (`jade.py trainers`) with drill-down columns group > trainer > team > Pokémon > field, editing down to moves, IVs and EVs (user, 2026-12-10). Claude's detail: Hard is the default tier; Normal can be edited too but the page says it is the vanilla game; abilities are limited to the species' own (the game refuses others). A Pokémon added on the page starts with IVs 0 on Easy, 20 on Normal (user, 2026-12-10), 31 on Hard and Radical; vanilla teams keep their own IVs. |
+| G5-j | Team rules for gym leaders, Elite Four, Champion | User, 2026-12-11, from the Roxanne teams: (1) illegal moves are fine when they fit the Pokémon (no punches without arms; Head Smash on Rock Head Aerodactyl is fine); (2) Normal never has a legendary or mythical, except in a leader's Rematch 4 (the last fight), where one joins Normal and so Easy at ace+1, replacing a Pokémon to keep the vanilla size (amended 2026-12-11); (3) every Radical post-game fight (Rematch 1 on) has exactly one legendary, one level above the ace, never Kyogre, Groudon or Rayquaza; (4) Normal (story trainers: gym leaders, Elite Four, rivals, Aqua/Magma admins and leaders, Wally; the IV and item parts don't apply to filler trainers such as grunts and regular trainers, user 2026-12-11, see G5-l): in first fights only the ace holds an item, in rematches every Pokémon does (amended 2026-12-11); no EVs, IVs 20, the vanilla team size, no repeated species; (5) Hard: every Pokémon a suitable item (Eviolite only for frail or defensive Pokémon such as Chansey; Radical may use it freely, amended 2026-12-11), IVs 31, an offensive or defensive EV spread that matches its moves; legendaries only from Rematch 3 (or level-70s teams); (6) Radical: Hard's rules plus unfair sets and combos (e.g. Sharpness Choice Kleavor); (7) evolved or early-evolved Pokémon need an anime/manga/media reference (TEAM_REFERENCES.md); (8) at most 2 Pokémon off the leader's type, each with a reason; (9) ace levels follow Roxanne's curve. Normal teams may now differ from vanilla (this replaces goal 2's Normal = vanilla for these trainers). Claude drafted the other 41 trainers (Steven included: post-game, one fight, Registeel on Hard and Radical) with `jade/tools/team_draft.py` (2026-12-11), levels from Roxanne's aces shifted by each leader's vanilla gap; Hard Rematch 4 ace = 81 (user confirmed by asking to fix Roxanne's Rematch 4 Hard to it). |
+| G5-k | Rival and Aqua/Magma teams | User, 2026-12-11: on **Easy** the rival has the starter **weak** to the player's (Normal/Hard/Radical keep vanilla's strong one); this needs no code, as each rival ID is named after the player's starter and gets its own Easy team. **May** uses her anime team (Beautifly, Skitty, Munchlax, Glaceon) and Sapphire's manga team with its nicknames (Chaka, Ronono, Phadodo, Tororo, Wailulu, Relili); **Brendan** uses Ruby's manga team with its nicknames (Zuzu, Nana, Coco, Popo, Mimi, Ruru, plus Plusle). The starter takes the manga nickname when it's the manga's line (May's Torchic line, Brendan's Mudkip line). Claude's choices, open to change: the reference teams replace vanilla in Normal too (vanilla size and levels); Easy is that Normal team at -10% with IVs 0; Normal admins keep their vanilla Pokémon and moves under rule 4 (Tabitha's second Mt. Chimney Numel becomes his manga Torkoal: no repeats); Hard/Radical admins use their manga/Masters Pokémon; Maxie and Tabitha bring 3 at Mossdeep (a multi battle); grunts keep the automatic tier boost. Drafted with `jade/tools/team_draft_story.py`. Courtney isn't in Emerald. |
+| G5-l | Grunt and Wally teams | User asked 2026-12-11 ("yes go ahead"); Claude's choices, open to change. **Grunts** (the 52 an Emerald script uses): **user, 2026-12-11: rules 4 and 5's IVs and items are for story trainers only (filler trainers such as grunts and regular trainers are excluded); grunts hold no items in any tier, IVs Easy 0, Normal 15, Hard/Radical 20. Every Poochyena/Mightyena and Zubat/Golbat is replaced in all tiers, in turn, by Murkrow, Sneasel and Alolan Rattata plus Qwilfish, Krabby and Carvanha for Aqua (user: Aqua needs Water types, no Cacnea) and Slugma, Houndour and Cacnea for Magma, evolved as far as the level allows.** Normal = the vanilla team with those swaps; Hard = vanilla +10% (evolved where the level allows) plus one Pokémon of the team's type, Radical plus two; at most 2 off-type (Aqua Water, Magma Fire/Ground). **Wally:** Mauville Hard is his manga Kirlia, Radical adds Kecleon; Victory Road (VR_1) uses his manga and Masters Pokémon at ace +10%; VR_2 (after the Hall of Fame) follows Roxanne's Rematch 1 curve plus his vanilla gap (Hard 66, Radical 69) and Radical has **Latios** at 70 (Claude's pick, no source); VR_3-VR_5 are unreachable and get no teams. Normal VR_2 holds only the ace's item, like Steven. Drafted with `jade/tools/team_draft_grunts.py`. |
+| G5-m | Strong and special trainer teams | User, 2026-12-11: same rules as gym leaders and rivals, **no legendaries for anyone**. Drafted by `jade/tools/team_draft_trainers.py` (Claude's choices, open to change) for the 82 Cooltrainers, Experts, Dragon Tamers and Winstrates and Gabby & Ty's 6 interviews. **Normal:** vanilla Pokémon, moves and size, IVs 20, no EVs; the ace holds a Sitrus Berry; rematch stages (and Gabby & Ty 2–6) give the others a type booster; a repeated species is swapped (Nicolas's first Altaria → Vibrava/Flygon, Carolina's first Manectric → Flaaffy), so the vanilla ace stays last. **Hard/Radical:** IVs 31, items and EVs to match the moves; Hard +1 and Radical +2 Pokémon (at most 6) from a pool per class (Cooltrainer: Hoenn and Johto mid-game picks; Expert: Fighting; Dragon Tamer: Dragon; Winstrate: early-route Pokémon); **Gabby & Ty** (one double-battle trainer; user, 2026-12-11: the team needs pairs that work together and an even size) get whole pairs instead: Hard 4 (Magnemite line spreading Discharge + Minun with Volt Absorb; Voltorb line with Soundproof and Electroweb + the Whismur line's spread sound moves as the ace pair), Radical 6 (adds Porygon line spreading Discharge + Plusle with Lightning Rod; Loudred/Exploud use Boomburst, which Soundproof Electrode ignores); Normal stays the vanilla 2; a rematch family keeps the same added Pokémon, evolved by level. No references exist for these trainers, so nothing evolves early: level evolutions only, trade and stone evolutions from Lv 30. Levels: route rematches open before the post-game, so every stage uses the first-fight rule (ace = vanilla ace +10%, the others up to 1 below). Experts and Dragon Tamers have at most 2 off-type. Hard Breloom has no Spore (Radical keeps it). The Frontier Brains are left out: their trainers.party entries are Lv 5 Beldum placeholders; their real teams come from the Frontier's own data. |
+| G5-n | "Everyone else" trainer teams | User, 2026-12-11: these are weaklings: **no items, no EVs, IVs 0**, and their Pokémon come from the wild Pokémon of the map they stand on, so the world fits together. Drafted by `jade/tools/team_draft_others.py` (Normal only; Easy/Hard/Radical stay the automatic boost) for the 602 trainers of the group that are fought somewhere. A vanilla Pokémon whose family lives on the map stays (moves included); any other becomes a family from that map that fits the class (Bird Keeper Flying, Fisherman fished, Swimmer/Tuber/swimming Triathlete surfed or fished, Hiker Rock/Ground...), preferring one that shares a type with the Pokémon it replaces, evolved by level (level evolutions only), with no moves listed (level-up moves). No repeats while the map has another option. A themed class keeps its vanilla Pokémon when nothing on the map fits (88, mostly Black Belts, Battle Girls, Ruin Maniacs and Aroma Ladies). Rematch stages use their first fight's map; gyms, the Trick House, the S.S. Tidal, the Abandoned Ship and other maps without wild Pokémon keep their species; the Seashore House uses Route 109. **User, 2026-12-11: happy with every draft (G5-j to G5-n); all applied to trainers.party and built.** |
+| G11 | Champion system | User, 2026-12-11: the design and answers under goal 11; "go ahead with placeholders" for art. Built the same day. The user's review of Claude's choices (same day): no Elite Four door block, a champion who runs the Elite Four meets a random challenger in the champion room; stand-in leaders must keep the rooms' levels rising (built as a level shift to the replaced member's ace); the rest kept. `play --champion` dev shortcut added. |
+| G11-a | Champion team rework | User, 2026-12-11/13 (applied 2026-12-13): champions only; Hard/Radical avoid type overlap except specialists (Wallace, the Elite Four and Steven, Steel); Red gets Espeon for Lapras and Mewtwo on Radical; Leaf loses Arcanine; some single-battle teams lead with a setup or defensive Pokémon; one weather each on Hard and Radical (rain Wallace, sun Leaf, snow Glacia, sand Steven); Normal champion teams = the Hard sets with IVs 20 (items and full EVs for all), **Wallace included** (an exception to goal 2's vanilla Normal); Steven keeps Blastoise as his Fire answer; no champion fights in doubles. Draft: `jade/reports/champion_rework_draft.py`. |
+| G12 | Riki's EV/IV training | User, 2026-12-13/14: Black Belt Riki in a new coast house on Route 106 at 66,16 (the shore filled with sand around it; Dewford spots rejected as too close to the other houses); a 1v1 against an Imposter Ditto (Shell Bell, IVs 31, 252 HP EVs, every tier) at the level of the player's Pokémon; no whiteout, fighter healed; no rematch after a loss; IVs ¥2,000 a stat, ¥10,000 for all, only after a lost trial and until champion once; EV sparring and the EV reset always free; partners Walrein, Shiftry, Aggron, Gardevoir, Ludicolo, Sceptile (Lv1, Memento). Playtest notes (2026-12-14): the partners appear in a white flash and idle (walk in place, look around); the Imposter animation must play on Ditto (upstream fix #11194 backported); the summary's skills page shows EVs on L, IVs on R, stats on A, with the controls in the top-right prompt. |
 | G5-h | Options menu | The rules aren't rows: A on a grey row opens a dialogue box (Nuzlocke: the rules, one per page; difficulty: its description) (user, 2026-12-08; replaces listing the rules as rows). |
 | G5-f | Settings screen | The vanilla tier is called "Normal". Difficulty and Nuzlocke rows both shown from goal 5 on; Nuzlocke has no effect until 5b (user, 2026-12-07). |
 | G2-b | Goal 2 timing | Batch 2 onwards waits until all mechanics are in place (user, 2026-12-07). |
 | G2-a | Trainer move fixes (goal 2) | Use the move closest to vanilla damage, even a Gen 4+ move the player can't teach in this game (Charge Beam, Shadow Claw, Giga Impact). |
-| D7 | Sound at anim speed x2–x8 | Music at normal speed; battle sound effects muted while a sped-up animation plays, unmuted after |
+| D7 | Sound at anim speed x2–x8 | Music at normal speed; battle sound effects muted while a sped-up animation plays, unmuted after. After the user's 2026-12-11 playtest (a second-long pause after every sped-up send-out): at x2–x8 the battle no longer waits for a send-out cry to end; the cry plays on (`BattleAnimSpeed_IsCryHolding`; x1, link and recorded battles still wait). |
 | Q-a | Lost Nuzlocke run | All Pokémon caught that run go to the park, as caught, Lv5 with their natural moveset. A new Nuzlocke run may catch one, Safari-style, 100% ball. Empty park and the starter event with a park Pokémon in the party must work. |
 | Q-b | What carries over | Keep name, gender, trainer ID, options; reset the rest incl. Pokédex; restart at the truck without Birch's speech (changed by N-6); non-Nuzlocke whiteouts stay vanilla; park outside the area rule. Gifts and the starter never go to the park. |
 | Q-c | Park outside Nuzlocke | Park Pokémon can only be caught in a Nuzlocke run after a lost Nuzlocke run. Non-Nuzlocke runs still see the park map, with no Pokémon. |
@@ -401,6 +681,9 @@ How it is built:
 | G3-g | Route 113's lost Cubone | A Lv24 Cubone stands at tile 53,4 of Route 113, shown with its own overworld sprite. Not a battle: talking to it asks whether to take it along (YES/NO; NO leaves it there to ask again). It has 31 Attack and 31 Defense IVs (the rest random) and knows Power-Up Punch, Rage, Bonemerang and Focus Energy. Power-Up Punch is not legal for Cubone; the user chose it anyway (user, 2026-12-09). As a gift it uses up Route 113's Nuzlocke area if still open (P-2). `FLAG_HIDE_ROUTE113_CUBONE` hides it once taken. Test: `test/jade_route113_cubone.c`. |
 | G3-h | Placed static encounters (to build in the apply step) | Rules (user, 2026-12-09): every static the user placed is a special encounter shown with its own overworld sprite. Placed legendaries and mythicals appear only after the Elite Four (`FLAG_SYS_GAME_CLEAR`), except Kanto Articuno, Zapdos and Moltres, which are there from the start; placed non-legendary statics are there from the start. The vanilla legendaries are unchanged (Regis as vanilla, Kyogre/Groudon/Rayquaza story). Running away leaves it there; one that is knocked out comes back after the player next beats the Elite Four, like Emerald's Groudon/Kyogre/Rayquaza; a caught one is gone. A "special move" replaces its fourth move (it keeps its three newest level-up moves) and legality is ignored, per the notes in placements.json: Articuno Calm Mind, Zapdos Hurricane, Moltres Eruption, Entei Thunder Fang, Raikou Charge Beam, Suicune Life Dew, Mewtwo Psystrike, Celebi Geomancy (stays Lv24 on purpose), Togekiss Mystical Fire with Serene Grace and its sprite facing right. Mauville City Porygon (Lv5, tile 4,13): it escaped the Game Corner and is seeking refuge, so it is a YES/NO gift like the Route 113 Cubone, not a battle; it knows Conversion, Reflect Type, Revelation Dance and Tackle and has Adaptability (not a Porygon ability). Only this Porygon gets it: the species data stays as it is. Built as ability slot 3 (`JADE_SPECIAL_ABILITY_NUM`; the box's `abilityNum` has 2 bits and vanilla uses 0–2), which `GetAbilityBySpecies` maps to a per-evolution-line table (`src/data/jade_special_abilities.h`), so only a Pokémon created with slot 3 has it, and it stays through evolution. No save layout change. Ability Patch and the Day Care don't pass it on. |
 | G3-i | Tickets, shops, found items, Treecko | Tickets (user, 2026-12-09), each after the Elite Four and opening its Lilycove ferry route: Eon Ticket from Dad in the post-game S.S. Ticket scene at home (Southern Island, the Lati not seen on TV); Old Sea Map from Mr. Briney, wherever he is moored (Faraway Island, Mew); Aurora Ticket from the Mossdeep Space Center 2F scientist (Birth Island, Deoxys); Mystic Ticket from the Mt. Pyre summit old lady (Navel Rock, Lugia and Ho-Oh). Saves already past Dad's scene don't get the Eon Ticket. Scripts: `data/scripts/jade_tickets.inc`; test: `test/jade_tickets.c`. Shops, always open (user, 2026-12-09): Slateport market's TM stall (11,47) also sells Galarica Cuff, Galarica Wreath, Peat Block, Deep Sea Scale, Deep Sea Tooth, Dragon Scale, Upgrade, Razor Claw and Razor Fang; the Lilycove Department Store 3F left clerk also sells all ten evolution stones, Electirizer, Magmarizer, Dubious Disc, Protector and Reaper Cloth. Found items: the placer gets an item mode, and the user places item balls and hidden items. Treecko: the user placed it (Route 120 grass). The user will add more statics, story and items of their own later, so those aren't flagged as missing. |
+| G6-c | Types, stats, abilities | User, 2026-12-10: the type changes listed under goal 6 are the only ones wanted, so they are hardcoded (no page UI); abilities get a UI on the movepool page, all three slots. Later the same day the user asked for base stats on the page too: sliders in steps of 5 with the original marked and a reset, so the stat changes moved into movepools.json. New base stats must apply to Pokémon already in a save at once, not at their next level-up, so the party is recalculated on load. Megas left as they are. |
+| G6-b | Fairy TMs | User, 2026-12-09: Dazzling Gleam, Play Rough, Moonblast and Draining Kiss become TM51-TM54 (added, nothing replaced), given by NPCs: Draining Kiss from Wanda's boyfriend, Play Rough from the Day Care Lady, Dazzling Gleam from Lisia at the end of her ORAS-style introduction (to be built with goal 7), Moonblast "at Meteor Falls" (Claude placed the ball on the B1F 1R lake island, late game; the user can move it in the placer). |
+| G6-a | How movepools are edited | The user edits them on a local page, not by typing (user, 2026-12-09): per Pokémon the current ORAS-based lists, a column of legally learnable moves, and a column of all moves that can be dropped in even when illegal, for thematic fits. Built as `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. |
 | G3-j | Evolution items in the world | User, 2026-12-09: Claude places them; at least 2 of each of the 30, existing vanilla finds count, none hidden, almost all before gym 6, each a reward (dead ends, behind trainers or HM obstacles, not by an entrance), nothing vanilla removed or moved. NPC gifts come on top of the NPC's usual reward, never instead of it, and no gym leader gives one except Wattson after TM Thunderbolt. Gifts: Trick House Master Linking Cord after puzzle 1, King's Rock after puzzle 2, Dubious Disc after puzzle 3 ("the most eccentric"); Mr. Stone the Upgrade on a visit after the Exp. Share; Steven Metal Coat (after TM Steel Wing); Capt. Stern Deep Sea Tooth (Oceanic Museum); Day Care Man Oval Stone; Pretty Petal Wailmer Pail girl Sun Stone; Wally's aunt (Wanda's house) Dawn Stone; Prof. Cozmo Moon Stone (after TM Return); Wattson Electirizer; Weather Institute scientist Ice Stone (after Castform). Prism Scale's second copy is kept for a side quest the user writes later. Item balls: see placements.json (note "evolution item"); the user moves them in the placer as they like. |
 | G10-a | Rogue Zorua arc, part 1 | The user's plot (2026-12-09), steps and rules under goal 10: a Zorua posing as Mew takes the player's TM case on Route 102, shows up after Scott in Petalburg and at the Woods' west entrance (20,34), waits at 38,35, turns into Zorua when talked to, battles (no catch, no run, HP floor 10% then flees) and returns the case and anything it stole with Thief. Lv8, max IVs, Naughty, Thief at first. The only Zorua in the region; caught for sure at the Victory Road entrance later. Nuzlocke: chase battles don't use the area's encounter, faints still kill. Woods scene from the west door only (user, 2026-12-09). Built 2026-12-09; a wild Pokémon can't steal with Thief in this engine, so there is nothing to give back besides the case. |
 | N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |

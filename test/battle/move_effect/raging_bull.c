@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Move Raging Bull changes it's type depending on the Tauros F
     enum Species speciesOpponent;
 
     PARAMETRIZE { speciesPlayer = SPECIES_TAUROS_PALDEA_COMBAT; speciesOpponent = SPECIES_CHARIZARD; }
-    PARAMETRIZE { speciesPlayer = SPECIES_TAUROS_PALDEA_BLAZE; speciesOpponent = SPECIES_BLASTOISE; }
+    PARAMETRIZE { speciesPlayer = SPECIES_TAUROS_PALDEA_BLAZE; speciesOpponent = SPECIES_WARTORTLE; } // Project Jade (G6-c): pure Water (Blastoise is Water/Steel)
     PARAMETRIZE { speciesPlayer = SPECIES_TAUROS_PALDEA_AQUA; speciesOpponent = SPECIES_VENUSAUR; }
 
     GIVEN {

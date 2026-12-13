@@ -218,7 +218,8 @@ def main():
             "natDex": int(s["natDexNum"]),
             "types": [enum_name(s["types"][0]), enum_name(s["types"][1])],
             "base": dict(zip(["hp", "atk", "def", "spa", "spd", "spe"], base)),
-            "abilities": [enum_name(s["abilities"][k]) for k in range(3)],
+            # const_name, not enum_name: ABILITY_TANGLED_FEET shares its value with ABILITIES_COUNT_GEN3.
+            "abilities": [const_name("enum Ability", "ABILITY_", int(s["abilities"][k])) for k in range(3)],
             "levelUp": lvl,
             "teachable": read_u16_list(s["teachableLearnset"], MOVE_UNAVAILABLE),
             "eggMoves": read_u16_list(s["eggMoveLearnset"], MOVE_UNAVAILABLE),

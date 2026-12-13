@@ -78,6 +78,21 @@ def icon_paths() -> dict[str, Path]:
                 current = name
             elif current and current not in out and name in files:
                 out[current] = ROOT / files[name]
+        # Families built by a macro paste the icon name together: `.iconSprite = gMonIcon_Unown ##letter`
+        # inside `#define UNOWN_MISC_INFO(letter, ...)`, used as `[SPECIES_UNOWN_B] = UNOWN_MISC_INFO(B, ...)`.
+        pasted: dict[str, tuple[str, int]] = {}
+        for m in re.finditer(r"^#define\s+(\w+)\(([^)]*)\)", text, re.M):
+            params = [p.strip() for p in m.group(2).split(",")]
+            end = text.find("\n\n", m.end())
+            ic = re.search(r"\.iconSprite\s*=\s*(gMonIcon_\w*?)\s*##\s*(\w+)", text[m.end():end if end > 0 else None])
+            if ic and ic.group(2) in params:
+                pasted[m.group(1)] = (ic.group(1), params.index(ic.group(2)))
+        for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*(\w+)\(([^)]*)\)", text):
+            if m.group(1) not in out and m.group(2) in pasted:
+                prefix, i = pasted[m.group(2)]
+                args = [a.strip() for a in m.group(3).split(",")]
+                if i < len(args) and prefix + args[i] in files:
+                    out[m.group(1)] = ROOT / files[prefix + args[i]]
     return out
 
 

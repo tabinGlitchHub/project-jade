@@ -22,4 +22,8 @@ u32 BattleAnimSpeed_GetExtraFrames(void);
 // hit flash, ball throws, send-outs, the battle intro and a Pokémon fainting.
 bool32 BattleAnimSpeed_IsAnimating(void);
 
+// For the send-out waits in the battle controllers, in place of IsCryPlayingOrClearCrySongs: TRUE while a cry
+// plays, except at x2/x4/x8 outside link and recorded battles, where the battle doesn't wait for the cry.
+bool32 BattleAnimSpeed_IsCryHolding(void);
+
 #endif // GUARD_BATTLE_ANIM_SPEED_H

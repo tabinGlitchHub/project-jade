@@ -75,6 +75,7 @@
 #include "constants/union_room.h"
 #include "constants/vars.h"
 #include "constants/jade_rogue.h"
+#include "constants/jade_champion.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
 #include "constants/bxpy.h" 
@@ -207,6 +208,7 @@ gStdScripts_End::
 	.include "data/maps/DewfordTown_Gym/scripts.inc"
 	.include "data/maps/DewfordTown_Hall/scripts.inc"
 	.include "data/maps/DewfordTown_House2/scripts.inc"
+	.include "data/maps/Route106_CoastHouse/scripts.inc"
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"
@@ -1748,3 +1750,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_tickets.inc" @ Project Jade (G3-i): post-game event tickets from NPCs
 	.include "data/scripts/jade_gifts.inc" @ Project Jade (G3-j): evolution items from thematic NPCs
 	.include "data/scripts/jade_rogue.inc" @ Project Jade (G10-a): the rogue Zorua side story
+	.include "data/scripts/jade_champion.inc" @ Project Jade (G11): the champion system
+	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106

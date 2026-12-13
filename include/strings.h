@@ -1609,6 +1609,9 @@ extern const u8 MatchCall_Text_Scott4[];
 extern const u8 MatchCall_Text_Scott5[];
 extern const u8 MatchCall_Text_Scott6[];
 extern const u8 MatchCall_Text_Scott7[];
+extern const u8 JadeChampion_Text_LeagueAwaitsChallenge[]; // Project Jade (G11)
+extern const u8 JadeChampion_Text_LeagueNoChallengers[];
+extern const u8 JadeChampion_Text_LeagueChallengerWaits[];
 extern const u8 MatchCall_Text_Roxanne_Preparing[];
 extern const u8 MatchCall_Text_Roxanne_PreparingPostGame[];
 extern const u8 MatchCall_Text_Roxanne_RematchReady[];

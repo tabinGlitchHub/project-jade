@@ -639,3 +639,19 @@ gSpecials::
 	@ Project Jade, goal 5b: the Littleroot park (src/jade_park.c)
 	def_special JadePark_IsOpen
 	def_special JadePark_ClearSpawns
+	@ Project Jade, goal 11: the champion system (src/jade_champion.c)
+	def_special JadeChampion_PickChampion
+	def_special JadeChampion_SetupChampionRoom
+	def_special JadeChampion_SetupE4Room
+	def_special JadeChampion_GetStandInState
+	def_special JadeChampion_SetRoomDefeated
+	def_special JadeChampion_OnChampionDefeated
+	def_special JadeChampion_BufferName
+	def_special JadeChampion_GetLeagueState
+	def_special JadeChampion_StartDefence
+	def_special JadeChampion_LoseTitleForAbsence
+	@ Project Jade, goal 12: Black Belt Riki on Route 106 (src/jade_riki.c)
+	def_special JadeRiki_StartTrial
+	def_special JadeRiki_EndTrial
+	def_special JadeRiki_SetIvSpecial
+	def_special JadeRiki_ResetEvsSpecial

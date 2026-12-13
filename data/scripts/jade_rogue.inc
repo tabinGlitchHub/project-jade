@@ -138,11 +138,13 @@ JadeRogue_EventScript_WoodsMew::
 	waitmoncry
 	closemessage
 	setflag FLAG_JADE_CHASE_BATTLE
+	setflag FLAG_JADE_NO_CATCHING @ WE_FLAG_NO_CATCHING (G12: its own flag now)
 	setflag FLAG_JADE_NO_RUNNING
 	setwildbattle SPECIES_ZORUA, 8
 	createmon 1, 0, SPECIES_ZORUA, 8, nature=NATURE_NAUGHTY, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, move1=MOVE_SCRATCH, move2=MOVE_LEER, move3=MOVE_PURSUIT, move4=MOVE_THIEF
 	dowildbattle
 	clearflag FLAG_JADE_CHASE_BATTLE
+	clearflag FLAG_JADE_NO_CATCHING
 	clearflag FLAG_JADE_NO_RUNNING
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, JadeRogue_EventScript_Release

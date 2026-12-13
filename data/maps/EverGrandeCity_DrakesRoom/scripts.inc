@@ -1,8 +1,15 @@
 EverGrandeCity_DrakesRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_DrakesRoom_JadeOnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_DrakesRoom_OnFrame
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_DrakesRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_SidneysRoom_OnWarp
 	.byte 0
+
+@ Project Jade (G11): the room's occupant may be a gym leader standing in (VAR_JADE_E4_LINEUP).
+EverGrandeCity_DrakesRoom_JadeOnTransition:
+	setvar VAR_0x8004, JADE_E4_ROOM_DRAKE
+	special JadeChampion_SetupE4Room
+	end
 
 @ Unused, Drake uses Sidneys identical OnWarp for some reason
 EverGrandeCity_DrakesRoom_OnWarp:
@@ -40,6 +47,9 @@ EverGrandeCity_DrakesRoom_EventScript_CloseDoor::
 EverGrandeCity_DrakesRoom_EventScript_Drake::
 	lock
 	faceplayer
+	setvar VAR_TEMP_2, JADE_E4_ROOM_DRAKE  @ Project Jade (G11): a gym leader standing in?
+	special JadeChampion_GetStandInState
+	goto_if_ne VAR_RESULT, 0, JadeChampion_EventScript_StandIn
 	goto_if_set FLAG_DEFEATED_ELITE_4_DRAKE, EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
@@ -56,13 +66,14 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	setvar VAR_0x8004, FANCOUNTER_DEFEATED_DRAKE
 	special Script_TryGainNewFanFromCounter
 	setflag FLAG_DEFEATED_ELITE_4_DRAKE
+	special JadeChampion_PickChampion  @ Project Jade (G11): the champion waiting in the next room
 	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
 	msgbox EverGrandeCity_DrakesRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 	release
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
-	.string "I am the last of the POKéMON LEAGUE\n"
+	.string "{CHAMP_HAIL}I am the last of the POKéMON LEAGUE\n"
 	.string "ELITE FOUR, DRAKE the DRAGON master!\p"
 	.string "In their natural state, POKéMON are\n"
 	.string "wild living things. They are free.\p"

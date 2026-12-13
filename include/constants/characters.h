@@ -270,6 +270,9 @@
 #define PLACEHOLDER_ID_KYOGRE        0xC
 #define PLACEHOLDER_ID_GROUDON       0xD
 #define PLACEHOLDER_ID_REGION        0xE
+#define PLACEHOLDER_ID_PLAYER_TITLE  0xF // Project Jade (G11)
+#define PLACEHOLDER_ID_CHAMP_HAIL    0x10 // Project Jade (G11)
+#define PLACEHOLDER_ID_TRAINER_TITLE 0x11 // Project Jade (G11)
 
 // battle placeholders are located in battle_message.h
 

@@ -6,6 +6,11 @@ unknown names, missing levels and moves a Pokémon can't learn.
 
 ## 1. Trainer teams (Showdown format)
 
+**Easiest: the team editor page.** Run `py jade/tools/jade.py trainers`, pick a group, a trainer and a tier,
+and edit each Pokémon (species, level, moves, ability, item, nature, IVs, EVs). It saves by itself to
+`jade/input/trainers.json`; tell me when you're done and I'll apply, build and test it. The page also
+imports and exports Showdown pastes. Or send a paste here:
+
 Put a header line with the trainer and the tier, then a normal Showdown export:
 
 ```
@@ -40,7 +45,17 @@ Rules:
 
 ## 2. Movepool changes
 
-One line per change, Showdown spelling:
+Easiest: `py jade/tools/jade.py movepool` opens a local page. Pick a Pokémon, then drag moves from
+"Could learn (legal)" or "All moves" into its level-up, TM/tutor or egg list (or use the Lv / TM / Egg
+buttons: an attack is then placed by power). Drop a move between two moves to give it a level between
+theirs, drag rows to reorder, × removes. Changes flow to the evolutions; "Families side by side" shows the
+whole line at once. D marks it reviewed and opens the next; Ctrl+Z undoes. It saves by itself to
+`jade/input/movepools.json`. Abilities: the three boxes at the top of the page (ability 1, ability 2,
+hidden); ↺ puts back the original ones. Base stats: the six sliders beside them move in steps of 5 and stop
+at the original value (▾); ↺ resets one, "↺ all" all six.
+Then `py jade/tools/jade.py movepools apply` and build (or ask me to).
+
+Or one line per change, Showdown spelling:
 
 ```
 Alakazam: level-up +Thunder Punch @ 28, -Kinesis

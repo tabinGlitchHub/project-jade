@@ -1,13 +1,16 @@
 EverGrandeCity_SidneysRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_SidneysRoom_JadeOnTransition
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_SidneysRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_SidneysRoom_OnWarp
-	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_SidneysRoom_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_SidneysRoom_OnFrame
 	.byte 0
 
-EverGrandeCity_SidneysRoom_OnTransition:
+@ Project Jade (G11): the room's occupant may be a gym leader standing in (VAR_JADE_E4_LINEUP).
+EverGrandeCity_SidneysRoom_JadeOnTransition:
 	setflag FLAG_MET_SCOTT_IN_EVERGRANDE
 	setflag FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT
+	setvar VAR_0x8004, JADE_E4_ROOM_SIDNEY
+	special JadeChampion_SetupE4Room
 	end
 
 EverGrandeCity_SidneysRoom_OnLoad:
@@ -45,6 +48,9 @@ EverGrandeCity_SidneysRoom_EventScript_WalkInCloseDoor::
 EverGrandeCity_SidneysRoom_EventScript_Sidney::
 	lock
 	faceplayer
+	setvar VAR_TEMP_2, JADE_E4_ROOM_SIDNEY  @ Project Jade (G11): a gym leader standing in?
+	special JadeChampion_GetStandInState
+	goto_if_ne VAR_RESULT, 0, JadeChampion_EventScript_StandIn
 	goto_if_set FLAG_DEFEATED_ELITE_4_SIDNEY, EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
@@ -65,7 +71,7 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Welcome, challenger!\n"
+	.string "{CHAMP_HAIL}Welcome, challenger!\n"
 	.string "I'm SIDNEY of the ELITE FOUR.\p"
 	.string "I like that look you're giving me.\n"
 	.string "I guess you'll give me a good match.\l"

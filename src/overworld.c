@@ -32,6 +32,7 @@
 #include "io_reg.h"
 #include "item.h"
 #include "item_icon.h"
+#include "jade_champion.h"
 #include "jade_dev.h"
 #include "jade_nuzlocke.h"
 #include "jade_run_settings.h"
@@ -1971,6 +1972,7 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
+        JadeChampion_OnWhiteOut(); // Project Jade (G11): a lost title defence, or an Elite Four member promoted
         if (JadeNuzlocke_TryLoseRun()) // Project Jade, goal 5b: with Nuzlocke on, a whiteout loses the run
             return;
         DoWhiteOut();

@@ -35,7 +35,7 @@ At x2/x4/x8 (Battle Scene OFF skips move animations and runs the rest at x8):
   encounter transition on the field (`battle_transition.c: IsFieldBattleTransitionRunning`), the battle
   intro (`battle_main.c: IsBattleIntroRunning`), a faint from its cry to the "fainted!" message
   (`DoFaintedEffectsBlock` states FAINT_ANIMATION/FAINT_MESSAGE).
-- **Normal pace:** music (mixed in VBlank), Pokémon cries (the intro still waits for them), the
+- **Normal pace:** music (mixed in VBlank), Pokémon cries (since the 2026-12-11 playtest a send-out at x2-x8 no longer waits for its cry to end: `BattleAnimSpeed_IsCryHolding`; x1, link and recorded battles still wait), the
   low-HP alarm, palette fades (one step per VBlank by design), text printing (extra passes skip the
   printers), message pauses and menus (no animation is playing then). The transition is limited by
   the frame budget: about 2.6x at x8.

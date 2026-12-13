@@ -1,9 +1,12 @@
 #include "global.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "item.h"
+#include "money.h"
 #include "pokemon.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
+#include "jade_champion.h"
 #include "constants/jade_rogue.h"
 
 // Project Jade: the "Jade battle test" debug script (data/scripts/debug.inc) sets up a quick
@@ -71,4 +74,86 @@ TEST("Jade rogue test setup leaves the vanilla state after the Pokédex, with Pe
     EXPECT_EQ(VarGet(VAR_PETALBURG_GYM_STATE), 0);
     EXPECT_EQ(VarGet(VAR_SCOTT_PETALBURG_ENCOUNTER), 0);
     EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_NONE);
+}
+
+// Project Jade (G11): `jade.py play --champion` starts outside the League with this setup, holding the title;
+// the debug menu's champion scripts call the dev tools in src/jade_champion.c.
+TEST("Jade champion test setup holds the title after the game is cleared, and its dev tools work")
+{
+    ZeroPlayerPartyMons();
+    gSaveBlock2Ptr->playerGender = MALE;
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeChampionTest_Setup;
+    );
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), PARTY_SIZE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), 75);
+    for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+        EXPECT(FlagGet(flag));
+    EXPECT(FlagGet(FLAG_SYS_GAME_CLEAR));
+    EXPECT(FlagGet(FLAG_ENTERED_ELITE_FOUR));
+    EXPECT(FlagGet(FLAG_SYS_POKENAV_GET));
+    EXPECT(FlagGet(FLAG_JADE_CHAMPION));
+    EXPECT(FlagGet(FLAG_JADE_CHAMPION_ONCE));
+    EXPECT(FlagGet(FLAG_ENABLE_LEAGUE_MATCH_CALL));
+    EXPECT(!FlagGet(FLAG_JADE_LEAGUE_PENDING));
+    EXPECT_EQ(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_WALLACE);
+    EXPECT(CheckBagHasItem(ITEM_FULL_RESTORE, 30));
+
+    JadeChampion_DevQueueChallenger(NULL);
+    EXPECT(FlagGet(FLAG_JADE_LEAGUE_PENDING));
+    EXPECT_GE(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_WALLACE);
+    EXPECT_LT(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_COUNT);
+    JadeChampion_DevAbsenceSoon(NULL);
+    EXPECT_EQ(VarGet(VAR_JADE_LEAGUE_STEPS), JADE_LEAGUE_ABSENCE_STEPS - 10);
+
+    JadeChampion_DevPromoteEliteFour(NULL);
+    EXPECT(!FlagGet(FLAG_JADE_CHAMPION));
+    EXPECT(!FlagGet(FLAG_JADE_LEAGUE_PENDING));
+    EXPECT_GE(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_FIRST_E4);
+    EXPECT_NE(JadeChampion_GetStandIn(VarGet(VAR_JADE_CHAMPION) - JADE_CHAMP_FIRST_E4), JADE_E4_ORIGINAL);
+
+    JadeChampion_DevNeverChampion(NULL);
+    EXPECT(!FlagGet(FLAG_JADE_CHAMPION_ONCE));
+    EXPECT(!FlagGet(FLAG_JADE_CHAMPION_FIXED));
+    EXPECT_EQ(VarGet(VAR_JADE_E4_LINEUP), 0);
+    JadeChampion_PickChampion();
+    EXPECT_LE(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_LAST_FTC);
+
+    JadeChampion_DevNeverChampion(NULL);
+    VarSet(VAR_JADE_CHAMPION, JADE_CHAMP_NONE);
+}
+
+// Project Jade (G12): `jade.py play --riki` starts on Route 106 at Riki's door with this setup: the vanilla
+// story state just after Mr. Briney's first sail to Dewford, with Riki not met yet.
+TEST("Jade Riki test setup leaves the vanilla state after the first sail to Dewford")
+{
+    ZeroPlayerPartyMons();
+    gSaveBlock2Ptr->playerGender = MALE;
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeRikiTest_Setup;
+    );
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), 4);
+    EXPECT(FlagGet(FLAG_BADGE01_GET));
+    EXPECT(!FlagGet(FLAG_BADGE02_GET));
+    EXPECT(FlagGet(FLAG_SYS_POKENAV_GET));
+    EXPECT(FlagGet(FLAG_RECOVERED_DEVON_GOODS));
+    EXPECT(!FlagGet(FLAG_DEVON_GOODS_STOLEN));
+    EXPECT(!FlagGet(FLAG_DELIVERED_STEVEN_LETTER));
+    EXPECT(!FlagGet(FLAG_DELIVERED_DEVON_GOODS));
+    EXPECT(CheckBagHasItem(ITEM_LETTER, 1));
+    EXPECT(CheckBagHasItem(ITEM_DEVON_PARTS, 1));
+    EXPECT_EQ(VarGet(VAR_PETALBURG_GYM_STATE), 3);
+    EXPECT_EQ(VarGet(VAR_RUSTBORO_CITY_STATE), 8);
+    EXPECT_EQ(VarGet(VAR_BOARD_BRINEY_BOAT_STATE), 0);
+    // Mr. Briney waits at Dewford's dock, not at his house or on Route 104.
+    EXPECT(!FlagGet(FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN));
+    EXPECT(FlagGet(FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY));
+    EXPECT(FlagGet(FLAG_HIDE_ROUTE_104_MR_BRINEY));
+    EXPECT(!FlagGet(FLAG_JADE_RIKI_MET));
+    EXPECT(!HasTrainerBeenFought(TRAINER_JADE_RIKI));
+    EXPECT_GE(GetMoney(&gSaveBlock1Ptr->money), 20000);
 }

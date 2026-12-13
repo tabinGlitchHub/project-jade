@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_speed.h"
+#include "jade_champion.h"
 #include "jade_difficulty.h"
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
@@ -2853,6 +2854,11 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariEscapeFactor = JadePark_IsParkBattle() ? 0 : 3; // a park Pokémon never flees
     gBattleStruct->wildVictorySong = 0;
     gBattleStruct->moneyMultiplier = 1;
+    if (JadeChampion_DoublesPrizeMoney()) // Project Jade (G11): the champion gets the Amulet Coin's effect
+    {
+        gBattleStruct->moneyMultiplier = 2;
+        gBattleStruct->moneyMultiplierItem = TRUE;
+    }
 
     gBattleStruct->givenExpMons[0] = 0;
     gBattleStruct->givenExpMons[1] = 0;

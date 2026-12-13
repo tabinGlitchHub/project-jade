@@ -8,7 +8,7 @@ gBirchDexRatingText_Cancel::
 	.string "POKéMON to make it worthwhile.$"
 
 gBirchDexRatingText_SoYouveSeenAndCaught::
-	.string "Hmhm…\p"
+	.string "{CHAMP_HAIL}Hmhm…\p"
 	.string "So, you've seen {STR_VAR_1} POKéMON,\n"
 	.string "and you've caught {STR_VAR_2} POKéMON…$"
 

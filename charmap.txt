@@ -352,6 +352,9 @@ MAXIE          = FD 0B
 KYOGRE         = FD 0C
 GROUDON        = FD 0D
 REGION         = FD 0E
+PLAYER_TITLE   = FD 0F @ Project Jade G11: champion title and player name
+CHAMP_HAIL     = FD 10 @ Project Jade G11: a greeting for the champion, empty otherwise
+TRAINER_TITLE  = FD 11 @ Project Jade G11: CHAMPION while champion, else TRAINER
 
 @ battle string placeholders
 

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Jade: trainer teams</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1d2330; --mute: #6b7280; --line: #dde1e7; --soft: #f0f2f5;
+    --new: #2f9e5b; --bad: #d0453a; --off: #d9822b; --hold: #fff4c2; --drop: #e7f0ff; --link: #2b6cd8;
+    --easy: #2f9e5b; --normal: #5b6472; --hard: #d9822b; --radical: #c2255c; --tier: var(--hard);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
+  body[data-tier=Easy] { --tier: var(--easy); } body[data-tier=Normal] { --tier: var(--normal); }
+  body[data-tier=Hard] { --tier: var(--hard); } body[data-tier=Radical] { --tier: var(--radical); }
+  button { font: inherit; color: inherit; }
+  kbd { font: 10px/1 system-ui, sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+        padding: 1px 4px; color: var(--mute); background: #fff; }
+  header { display: flex; gap: 12px; align-items: center; padding: 7px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; white-space: nowrap; }
+  #crumbs { display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; overflow: hidden; color: var(--mute); }
+  #crumbs a { color: var(--ink); text-decoration: none; padding: 1px 6px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+  #crumbs a:hover { background: var(--soft); }
+  #crumbs .sep { color: #b4bac4; }
+  .tierbar { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: auto; flex: none; }
+  .tierbar button { border: 0; background: #fff; padding: 4px 11px; cursor: pointer; display: flex; gap: 5px; align-items: center; }
+  .tierbar button + button { border-left: 1px solid var(--line); }
+  .tierbar button.on { color: #fff; }
+  .tierbar button[data-tier=Easy].on { background: var(--easy); } .tierbar button[data-tier=Normal].on { background: var(--normal); }
+  .tierbar button[data-tier=Hard].on { background: var(--hard); } .tierbar button[data-tier=Radical].on { background: var(--radical); }
+  .tierbar button kbd { border-color: transparent; background: transparent; color: inherit; opacity: .6; padding: 0; }
+  .hbtn { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 3px 9px; cursor: pointer; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+  .hbtn:hover:not(:disabled) { background: var(--soft); }
+  .hbtn:disabled { opacity: .4; cursor: default; }
+  #saved { color: var(--mute); white-space: nowrap; min-width: 150px; text-align: right; }
+  #saved.err { color: var(--bad); font-weight: 600; }
+  #banner { display: none; background: #ffe3e3; color: #8a1c1c; padding: 6px 14px; border-bottom: 1px solid #f1b0b0; }
+  #banner.on { display: block; }
+  header { grid-row: 1; } #banner { grid-row: 2; }
+  #cols { grid-row: 3; display: flex; min-height: 0; overflow-x: auto; overflow-y: hidden; }
+  .col { flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-right: 1px solid var(--line);
+         position: relative; }
+  .col:last-child { flex-grow: 1; }
+  .col.focus > .ch { box-shadow: inset 0 3px 0 var(--tier); }
+  .col > .ch { padding: 8px 10px 7px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .col > .ch .t { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+  .col > .ch .t .sub { font-weight: normal; color: var(--mute); }
+  .col > .ch .t .r { margin-left: auto; display: flex; gap: 4px; }
+  .col > .cb { overflow: auto; flex: 1; min-height: 0; padding: 4px 6px 14px; }
+  .col .railtx { display: none; }
+  .col.rail { width: 40px !important; cursor: pointer; background: #fafbfc; }
+  .col.rail > * { display: none !important; }
+  .col.rail .railtx { display: flex !important; writing-mode: vertical-rl; transform: rotate(180deg); align-items: center; gap: 8px;
+                      padding: 10px 0; margin: 0 auto; white-space: nowrap; color: var(--mute); font-weight: 600; }
+  .col.rail:hover { background: var(--soft); }
+  .col.rail .railtx b { color: var(--ink); }
+  input[type=search], input[type=text], input[type=number], select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+  input:focus, select:focus, button:focus-visible { outline: 2px solid #9cc3f5; outline-offset: 0; }
+  .it { border-radius: 7px; cursor: pointer; border: 1px solid transparent; }
+  .it:hover { background: var(--soft); }
+  .it.sel { background: var(--hold); border-color: #f0dd8a; }
+  .it.hl { outline: 2px solid #9cc3f5; outline-offset: -2px; }
+  .muted { color: var(--mute); }
+  .small { font-size: 11px; }
+  .pill { font-size: 10px; font-weight: 600; border-radius: 9px; padding: 0 6px; line-height: 16px; white-space: nowrap; display: inline-block; }
+  .pill.edited { background: #e6f6ec; color: #1e6b3d; }
+  .pill.own { background: #e7f0ff; color: #1d4f9e; }
+  .pill.auto { background: var(--soft); color: var(--mute); font-weight: normal; }
+  .ty { font-size: 10px; color: #fff; border-radius: 5px; padding: 0 5px; line-height: 15px; display: inline-block; text-align: center; min-width: 50px; }
+  /* groups */
+  .grp { padding: 7px 8px; display: grid; grid-template-columns: 1fr auto; gap: 1px 6px; margin-bottom: 2px; }
+  .grp .nm { font-weight: 600; }
+  .grp .n { color: var(--mute); text-align: right; font-variant-numeric: tabular-nums; }
+  .grp .prog { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mute); }
+  .grp .bar { flex: 1; height: 4px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+  .grp .bar i { display: block; height: 100%; background: var(--tier); }
+  .grp.chg .nm { color: #1e6b3d; }
+  .gfoot { margin: 10px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--mute); }
+  .gfoot b { color: var(--ink); }
+  .gfoot code { background: var(--soft); border-radius: 4px; padding: 0 4px; }
+  /* trainers */
+  .tr { display: grid; grid-template-columns: 44px 1fr auto; gap: 2px 8px; padding: 5px 6px; align-items: start; margin-bottom: 1px; }
+  .tr .pic { width: 44px; height: 44px; object-fit: cover; object-position: top; border-radius: 6px; background: var(--soft); }
+  .tr .l1 { display: flex; gap: 6px; align-items: center; }
+  .tr .l1 b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr .l2 { color: var(--mute); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr .lv { color: var(--mute); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; text-align: right; }
+  .tr .lv b { color: var(--ink); }
+  .mini { display: flex; gap: 0; margin-top: 1px; height: 32px; }
+  .mini img { width: 32px; height: 32px; image-rendering: pixelated; margin-right: -4px; }
+  .clshead { margin: 10px 4px 3px; font-weight: 600; color: var(--mute); font-size: 11px; display: flex; gap: 6px; }
+  .empty { color: var(--mute); padding: 12px 8px; }
+  /* team */
+  .thead { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+  .thead img { width: 64px; height: 64px; image-rendering: pixelated; object-fit: contain; }
+  .thead h2 { margin: 0; font-size: 17px; line-height: 1.2; }
+  .thead .meta { color: var(--mute); font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1px 9px; cursor: pointer; font-size: 12px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+  .chip:hover { background: var(--soft); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip .d { width: 6px; height: 6px; border-radius: 50%; background: var(--new); }
+  .tiers4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .tiers4 button { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 3px 4px; cursor: pointer; text-align: left; line-height: 1.25; }
+  .tiers4 button b { display: block; font-size: 12px; }
+  .tiers4 button span { font-size: 10px; color: var(--mute); }
+  .tiers4 button.on { border-color: var(--tier); box-shadow: inset 0 0 0 1px var(--tier); }
+  .tiers4 button .k-edited { color: var(--new); font-weight: 600; } .tiers4 button .k-own { color: var(--link); font-weight: 600; }
+  .note { font-size: 12px; border-radius: 7px; padding: 6px 8px; background: var(--soft); color: #3a4250; }
+  .note.auto { background: #fff8ec; color: #6b4300; }
+  .note.edited { background: #eaf7ef; color: #1e5b37; }
+  .note.normal { background: #f3f0ff; color: #3f2d86; }
+  .note button { margin-left: 6px; }
+  .note .cap { display: block; margin-top: 3px; font-weight: 600; }
+  .when { font-size: 12px; border-radius: 7px; padding: 6px 8px; margin-top: 6px; background: #eef5fb; color: #1d4466; border-left: 3px solid #5a9bd4; }
+  .when b { color: #123552; }
+  .when ul { margin: 3px 0 0; padding-left: 16px; }
+  .when li { margin: 1px 0; }
+  .mon { display: grid; grid-template-columns: 34px 1fr auto; gap: 0 8px; padding: 6px; margin: 4px 0; border: 1px solid var(--line); background: #fff; border-radius: 9px; }
+  .mon.sel { background: var(--hold); border-color: #e9cf63; }
+  .mon.chg { box-shadow: inset 3px 0 0 var(--new); }
+  .mon { position: relative; padding-left: 16px; cursor: grab; }
+  .mon .grip { position: absolute; left: 3px; top: 50%; transform: translateY(-50%); color: #b4bac4; font-size: 12px; line-height: 1; letter-spacing: -1px; }
+  .mon:hover .grip { color: var(--mute); }
+  .mon.dragging { opacity: .4; cursor: grabbing; }
+  .mon.db::before, .mon.da::after { content: ""; position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 2px; background: var(--link); }
+  .mon.db::before { top: -5px; } .mon.da::after { bottom: -5px; }
+  .addmon.da { border-color: var(--link); color: var(--link); background: var(--drop); }
+  .reorder { margin: 6px 2px 0; }
+  .mon > img { width: 32px; height: 32px; image-rendering: pixelated; margin-top: 2px; }
+  .mon .top { display: flex; align-items: baseline; gap: 6px; }
+  .mon .top b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mon .top .lvl { color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mon .sub { color: var(--mute); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mon .acts { display: flex; flex-direction: column; gap: 2px; }
+  .mvg { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; margin-top: 4px; }
+  .mvc { font-size: 11px; border-left: 3px solid var(--c, #ccc); padding: 0 4px; background: var(--soft); border-radius: 3px;
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 17px; }
+  .mvc.bad { color: #a14b00; background: #fff1e0; }
+  .mvc.none { color: #b4bac4; background: none; border-left-color: #e5e7eb; }
+  .x { border: none; background: none; color: var(--mute); cursor: pointer; font-size: 13px; padding: 0 3px; line-height: 1; border-radius: 4px; }
+  .x:hover { color: var(--bad); background: var(--soft); }
+  .x.dup:hover { color: var(--link); }
+  .addmon { width: 100%; border: 1px dashed #b9c0cb; background: none; border-radius: 9px; padding: 8px; cursor: pointer; color: var(--mute); margin-top: 4px; }
+  .addmon:hover:not(:disabled) { border-color: var(--link); color: var(--link); background: var(--drop); }
+  .addmon:disabled { opacity: .45; cursor: default; }
+  .sect { margin-top: 12px; }
+  .sect > .st { font-weight: 600; font-size: 12px; margin: 0 2px 5px; display: flex; gap: 6px; align-items: center; }
+  .sect > .st .muted { font-weight: normal; }
+  .bag { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .bagi { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 12px; padding: 0 2px 0 8px; background: #fff; font-size: 12px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  button.sm { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+  button.sm:hover:not(:disabled) { background: var(--soft); }
+  button.sm:disabled { opacity: .4; cursor: default; }
+  button.sm.warn { color: var(--bad); }
+  label.tog { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; font-size: 12px; }
+  .issues { margin-top: 3px; grid-column: 2 / -1; font-size: 11px; color: #a14b00; }
+  .issues .e { color: var(--bad); font-weight: 600; }
+  /* mon detail */
+  .mhead { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; }
+  .mhead img { width: 64px; height: 64px; image-rendering: pixelated; }
+  .mhead h2 { margin: 0; font-size: 17px; cursor: pointer; }
+  .mhead h2:hover { color: var(--link); }
+  .nav2 { display: flex; gap: 2px; }
+  .lvbox { display: flex; align-items: center; gap: 4px; }
+  .lvbox input { width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+  .lvbox button { width: 24px; height: 24px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  .lvbox button:hover { background: var(--soft); }
+  .row2 { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 2px 8px; cursor: pointer; font-size: 12px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .seg button:disabled { opacity: .35; cursor: default; }
+  .field { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; padding: 7px 8px; align-items: start; margin-bottom: 2px; }
+  .field > .k { color: var(--mute); font-size: 12px; padding-top: 1px; }
+  .field > .v { min-width: 0; }
+  .field > kbd { margin-top: 2px; }
+  .field .vmv { display: grid; gap: 2px; }
+  .field .def { color: var(--mute); }
+  .sbars { display: grid; grid-template-columns: 30px 1fr 34px; gap: 2px 6px; align-items: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .sbars .bar { height: 7px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+  .sbars .bar i { display: block; height: 100%; background: #8aa4c8; border-radius: 4px; }
+  .sbars .up { color: #c2410c; font-weight: 700; } .sbars .dn { color: #2563eb; font-weight: 700; }
+  .sbars .num { text-align: right; }
+  /* editors */
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .slot { border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px 4px 8px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center;
+          border-left: 4px solid var(--c, #e5e7eb); min-height: 40px; background: #fff; }
+  .slot.tg { outline: 2px solid var(--tier); outline-offset: -1px; }
+  .slot .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .mt { font-size: 11px; color: var(--mute); }
+  .slot.empty .nm { color: #b4bac4; font-weight: normal; }
+  .slot.bad .nm { color: #a14b00; }
+  .filters { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .filters input[type=search] { flex: 1 1 140px; }
+  .ml { display: grid; grid-template-columns: 54px 1fr 18px 30px 34px; gap: 6px; align-items: center; padding: 2px 4px; }
+  .ml .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ml .nm small { color: var(--mute); margin-left: 4px; }
+  .ml .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--mute); font-size: 12px; }
+  .ml .cat { font-size: 10px; color: var(--mute); text-align: center; }
+  .ml.known { background: #eaf7ef; }
+  .ml.known .nm::after { content: " ✓"; color: var(--new); font-weight: 700; }
+  .ml.illegal .nm { color: #a14b00; }
+  .ml .stab { font-weight: 700; }
+  .lhead { margin: 10px 4px 3px; font-weight: 600; font-size: 11px; color: var(--mute); display: flex; gap: 6px; }
+  .lhead.warnh { color: #a14b00; }
+  .desc { border-top: 1px solid var(--line); padding: 8px 10px; font-size: 12px; min-height: 64px; background: #fafbfc; }
+  .desc b { font-size: 13px; }
+  .desc .muted { margin-left: 4px; }
+  .sl { display: grid; grid-template-columns: 34px 1fr auto 74px; gap: 8px; align-items: center; padding: 3px 4px; }
+  .sl .k { font-weight: 600; }
+  .sl .cnt { text-align: right; font-variant-numeric: tabular-nums; }
+  .sl .cnt small { color: var(--mute); }
+  .spl { display: grid; grid-template-columns: 32px 1fr auto 40px; gap: 6px; align-items: center; padding: 0 4px; }
+  .spl img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .spl .bst { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .spl .tys { display: flex; gap: 2px; }
+  .spl .tys .ty { min-width: 0; width: 46px; }
+  .card { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; background: #fff; }
+  .card:hover { background: var(--soft); }
+  .card.on { border-color: var(--tier); box-shadow: inset 0 0 0 1px var(--tier); background: #fffdf5; }
+  .card .slotname { font-size: 11px; color: var(--mute); }
+  .card b { display: block; font-size: 14px; }
+  .card .d { color: #3a4250; font-size: 12px; margin-top: 2px; }
+  .ngrid { display: grid; grid-template-columns: 44px repeat(5, minmax(0, 1fr)); gap: 3px; font-size: 12px; }
+  .ngrid .h { color: var(--mute); text-align: center; font-size: 11px; align-self: end; }
+  .ngrid .rh { color: var(--mute); font-size: 11px; align-self: center; }
+  .ngrid button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 2px; cursor: pointer; }
+  .ngrid button:hover { background: var(--soft); }
+  .ngrid button.neu { color: var(--mute); }
+  .ngrid button.on { border-color: var(--tier); box-shadow: inset 0 0 0 1px var(--tier); font-weight: 600; background: #fffdf5; }
+  .st6 { display: grid; grid-template-columns: 34px 30px minmax(0, 1fr) 46px minmax(0, 1.4fr) 56px 40px; gap: 6px 6px; align-items: center; font-variant-numeric: tabular-nums; }
+  .st6 .h { color: var(--mute); font-size: 11px; }
+  .st6 .k { font-weight: 600; }
+  .st6 .b { color: var(--mute); text-align: right; }
+  .st6 input[type=number] { width: 100%; padding: 2px 3px; text-align: right; }
+  .st6 .fin { text-align: right; font-weight: 600; }
+  .st6 .fin.up { color: #c2410c; } .st6 .fin.dn { color: #2563eb; }
+  input[type=range] { width: 100%; accent-color: var(--tier); margin: 0; }
+  .evmeter { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-top: 3px; }
+  .evmeter i { display: block; height: 100%; background: var(--tier); }
+  .evmeter.over i { background: var(--bad); }
+  .presets { display: flex; flex-wrap: wrap; gap: 4px; }
+  /* overlays */
+  #finder, #modal { position: fixed; inset: 0; background: rgba(20, 24, 33, .35); display: none; align-items: flex-start; justify-content: center; padding-top: 9vh; z-index: 10; }
+  #finder.on, #modal.on { display: flex; }
+  .box { background: #fff; border-radius: 12px; width: min(640px, 94vw); box-shadow: 0 18px 50px rgba(0,0,0,.25); display: flex; flex-direction: column; max-height: 76vh; }
+  .box > input { margin: 12px; padding: 9px 12px; font-size: 15px; }
+  .box .res { overflow: auto; padding: 0 8px 10px; }
+  .box textarea { margin: 0 12px; height: 46vh; font: 12px/1.45 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+  .box .bt { display: flex; gap: 6px; padding: 10px 12px; align-items: center; }
+  .box .bt .sp { flex: 1; }
+  .box h3 { margin: 12px 12px 6px; font-size: 14px; }
+  .box .iss { margin: 6px 12px 0; color: #a14b00; font-size: 12px; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 7px 12px; border-radius: 8px;
+           opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 80vw; }
+  #toast.on { opacity: .94; }
+</style>
+</head>
+<body data-tier="Hard">
+<header>
+  <h1>Trainer teams</h1>
+  <nav id="crumbs"></nav>
+  <div class="tierbar" id="tierbar" title="Difficulty tier being edited (Alt+1 to Alt+4)">
+    <button data-tier="Easy">Easy <kbd>1</kbd></button><button data-tier="Normal">Normal <kbd>2</kbd></button>
+    <button data-tier="Hard">Hard <kbd>3</kbd></button><button data-tier="Radical">Radical <kbd>4</kbd></button>
+  </div>
+  <button class="hbtn" id="findbtn" title="Find any trainer by name, class, place or Pokémon">Find <kbd>Ctrl K</kbd></button>
+  <button class="hbtn" id="undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+  <button class="hbtn" id="redo" title="Redo (Ctrl+Y)" disabled>↷</button>
+  <span id="saved">loading…</span>
+</header>
+<div id="banner"></div>
+<main id="cols"></main>
+<div id="finder"><div class="box"><input type="search" id="q-find" placeholder="Trainer, class, place or Pokémon…" autocomplete="off"><div class="res" id="findres"></div></div></div>
+<div id="modal"><div class="box" id="modalbox"></div></div>
+<div id="toast"></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const clone = o => JSON.parse(JSON.stringify(o));
+const stable = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
+const TIERS = ["Easy", "Normal", "Hard", "Radical"];
+const STATS = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"], SK = ["hp", "atk", "def", "spa", "spd", "spe"];
+const TYPE_COLOR = { Normal: "#9a9a7a", Fire: "#e5662b", Water: "#4c7fe0", Electric: "#d9b20f", Grass: "#5ca43a",
+  Ice: "#5bbcbc", Fighting: "#b5302a", Poison: "#923d92", Ground: "#c9a24a", Flying: "#8a76d8", Psychic: "#e8507a",
+  Bug: "#8a9c1c", Rock: "#a8902f", Ghost: "#674f8c", Dragon: "#5a36e0", Dark: "#5f4b3e", Steel: "#8e8eab", Fairy: "#d97fa0",
+  Stellar: "#40b5a5", Mystery: "#888" };
+const BOOST = { Easy: "levels −10%, IVs 0", Hard: "levels +10%, IVs 31", Radical: "levels +20%, IVs 31, 252/252/6 EVs in its best stats" };
+const WIDTH = { groups: 214, trainers: 330, team: 370, mon: 340, edit: 470 };
+const RAIL = 40;
+
+let D, E, SP = {}, MV = {}, IT = {}, AB = {}, NAT = {}, TN = {}, FAM, TR;
+let fileHash = "", saveTimer = null, saving = false, dirty = false, conflict = false;
+const UNDO = [], REDO = [];
+const S = { g: null, f: null, v: 0, tier: "Hard", m: null, ed: null, focus: 0, slot: null, add: false };
+const Q = { tr: "", sp: "", mv: "", it: "", bag: "", sortTr: "level", mvAll: false, mvSort: "group", mvCat: "" , spType: "" };
+const scrolls = {};
+let hl = { key: null, i: 0 };       // keyboard highlight in an editor list
+
+// ------------------------------------------------------------------ data helpers
+const tname = t => TN[t] || String(t).replace("TYPE_", "");
+const typePill = t => `<span class="ty" style="background:${TYPE_COLOR[tname(t)] || "#888"}">${esc(tname(t))}</span>`;
+const spName = c => SP[c]?.n || c.replace("SPECIES_", "");
+const mvName = c => MV[c]?.n || c.replace("MOVE_", "");
+const itName = c => IT[c]?.n || c.replace("ITEM_", "");
+const abName = c => AB[c]?.n || c.replace("ABILITY_", "");
+const icon = c => `/icon/${encodeURIComponent(c)}.png`;
+const img = (c, cls = "") => `<img ${cls ? `class="${cls}"` : ""} src="${icon(c)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const bst = s => s.b.reduce((a, b) => a + b, 0);
+const curTid = () => FAM[S.f] ? FAM[S.f].v[Math.min(S.v, FAM[S.f].v.length - 1)] : null;
+
+function adjLevel(l, tier) {
+  if (tier === "Easy") { const c = Math.floor((l * 10 + 50) / 100); return l > c ? l - c : 1; }
+  if (tier === "Hard") return Math.min(100, l + Math.floor((l * 10 + 50) / 100));
+  if (tier === "Radical") return Math.min(100, l + Math.floor((l * 20 + 50) / 100));
+  return l;
+}
+function radicalEVs(spc) {   // src/jade_difficulty.c: game stat order HP Atk Def Spe SpA SpD, ties to the earlier stat
+  const b = SP[spc]?.b || [0, 0, 0, 0, 0, 0];
+  const game = [b[0], b[1], b[2], b[5], b[3], b[4]], ev = [0, 0, 0, 0, 0, 0];
+  for (const amt of [252, 252, 6]) {
+    let best = -1;
+    for (let i = 0; i < 6; i++) if (ev[i] === 0 && (best < 0 || game[i] > game[best])) best = i;
+    ev[best] = amt;
+  }
+  return [ev[0], ev[1], ev[2], ev[4], ev[5], ev[3]];
+}
+function boost(team, tier) {
+  if (tier === "Normal") return team;
+  return { items: [...team.items], double: team.double, mons: team.mons.map(m => ({ ...clone(m), level: adjLevel(m.level, tier),
+    ivs: Array(6).fill(tier === "Easy" ? 0 : 31), evs: tier === "Radical" ? radicalEVs(m.species) : (m.evs ? [...m.evs] : null) })) };
+}
+const baseTeam = (tid, tier) => TR[tid]?.orig[tier] || null;
+function team(tid, tier) {
+  const e = E.teams[tid]?.[tier];
+  if (e) return { t: e, kind: "edited" };
+  const o = baseTeam(tid, tier);
+  if (o) return { t: o, kind: tier === "Normal" ? "vanilla" : "own" };
+  return { t: boost(team(tid, "Normal").t, tier), kind: "auto" };
+}
+const reference = (tid, tier) => baseTeam(tid, tier) || boost(team(tid, "Normal").t, tier);
+const isChanged = (tid, tier) => !!E.teams[tid]?.[tier];
+const famChanged = (fid, tier) => FAM[fid].v.some(t => tier ? isChanged(t, tier) : !!E.teams[t]);
+const famCustom = (fid, tier) => FAM[fid].v.some(t => team(t, tier).kind !== (tier === "Normal" ? "vanilla" : "auto"));
+const ace = t => t.mons.reduce((a, m) => Math.max(a, m.level), 0);
+
+function defaultMoves(spc, level) {   // GiveBoxMonInitialMoveset: the last 4 distinct level-up moves at or below the level
+  const out = [];
+  for (const [lv, m] of SP[spc]?.lu || []) {
+    if (lv > level) break;
+    if (lv === 0 || out.includes(m)) continue;
+    if (out.length === 4) out.shift();
+    out.push(m);
+  }
+  return out;
+}
+const learnCache = new Map();
+function learnMap(spc, level) {       // move -> {how, ok}
+  const key = spc + "|" + level;
+  if (learnCache.has(key)) return learnCache.get(key);
+  const out = new Map(), s = SP[spc];
+  const put = (m, how, ok) => { const c = out.get(m); if (!c || (!c.ok && ok)) out.set(m, { how, ok }); };
+  if (s) {
+    for (const [lv, m] of s.lu) put(m, lv === 0 ? "on evolution" : "Lv " + lv, lv <= level);
+    for (const m of s.tm) put(m, "TM / tutor", true);
+    const seen = new Set([spc]), stack = [...s.pre];
+    while (stack.length) {
+      const p = stack.pop();
+      if (seen.has(p) || !SP[p]) continue;
+      seen.add(p);
+      for (const [lv, m] of SP[p].lu) if (lv > 0 && lv <= level) put(m, `${SP[p].n} Lv ${lv}`, true);
+      for (const m of SP[p].tm) put(m, `${SP[p].n} TM / tutor`, true);
+      stack.push(...SP[p].pre);
+    }
+    for (const x of seen) for (const m of SP[x]?.egg || []) put(m, "egg move", true);
+  }
+  learnCache.set(key, out);
+  return out;
+}
+function calcStats(m) {
+  const s = SP[m.species];
+  if (!s) return [0, 0, 0, 0, 0, 0];
+  const ev = m.evs || [0, 0, 0, 0, 0, 0], n = NAT[m.nature || "Hardy"];
+  return s.b.map((b, i) => {
+    const core = Math.floor((2 * b + m.ivs[i] + Math.floor(ev[i] / 4)) * m.level / 100);
+    if (i === 0) return b === 1 ? 1 : core + m.level + 10;
+    let v = core + 5;
+    if (n.plus === SK[i]) v = Math.floor(v * 110 / 100); else if (n.minus === SK[i]) v = Math.floor(v * 90 / 100);
+    return v;
+  });
+}
+function monIssues(m) {
+  const out = [], s = SP[m.species];
+  if (!s) return [{ e: true, t: "unknown species" }];
+  const lm = learnMap(m.species, m.level);
+  for (const mv of m.moves) {
+    const k = lm.get(mv);
+    if (!k) out.push({ t: `${mvName(mv)}: not legal for ${s.n}` });
+    else if (!k.ok) out.push({ t: `${mvName(mv)}: not legal yet (${k.how})` });
+  }
+  if (new Set(m.moves).size !== m.moves.length) out.push({ t: "the same move twice" });
+  if (!m.moves.length) out.push({ t: "no moves: the game gives its last 4 level-up moves" });
+  if (m.ability && !s.a.includes(m.ability)) out.push({ e: true, t: `${s.n} can't have ${abName(m.ability)}: the game refuses it` });
+  const evt = (m.evs || []).reduce((a, b) => a + b, 0);
+  if (evt > 510) out.push({ t: `EVs total ${evt} (a caught Pokémon stops at 510)` });
+  return out;
+}
+// IVs a new Pokémon starts with on the page (and the IV editor's "<tier> default" preset). Normal: 20 (user, 2026-12-10).
+const tierIVs = tier => Array(6).fill({ Easy: 0, Normal: 20 }[tier] ?? 31);
+function newMon(spc, t) {
+  const level = t.mons.length ? Math.max(...t.mons.map(m => m.level)) : 20;
+  return { species: spc, level, item: "", ability: "", nature: "", ivs: tierIVs(S.tier, t),
+           evs: S.tier === "Radical" ? radicalEVs(spc) : null, moves: defaultMoves(spc, level), gender: "", nickname: "", shiny: false };
+}
+
+// ------------------------------------------------------------------ editing
+function mutate(fn, msg) {
+  const tid = curTid(), tier = S.tier;
+  if (!tid) return;
+  const before = JSON.stringify(E.teams);
+  const cur = clone(team(tid, tier).t);
+  if (fn(cur) === false) return;
+  E.teams[tid] ??= {};
+  if (stable(cur) === stable(reference(tid, tier))) delete E.teams[tid][tier]; else E.teams[tid][tier] = cur;
+  if (!Object.keys(E.teams[tid]).length) delete E.teams[tid];
+  if (JSON.stringify(E.teams) === before) { render(); return; }
+  UNDO.push(before); REDO.length = 0;
+  if (UNDO.length > 300) UNDO.shift();
+  if (msg) toast(msg);
+  render(); save();
+}
+const mutMon = (fn, msg) => mutate(t => { const m = t.mons[S.m]; if (!m) return false; return fn(m, t); }, msg);
+function undoRedo(from, to) {
+  if (!from.length) return;
+  to.push(JSON.stringify(E.teams));
+  E.teams = JSON.parse(from.pop());
+  render(); save();
+  toast(from === UNDO ? "Undone" : "Redone");
+}
+
+// ------------------------------------------------------------------ saving
+function save() {
+  dirty = true;
+  setSaved("saving…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 350);
+}
+async function flush() {
+  if (saving || conflict) return;
+  saving = true; dirty = false;
+  try {
+    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", "X-Teams-Base": fileHash },
+                                         body: JSON.stringify({ version: 1, teams: E.teams }) });
+    if (r.status === 409) {
+      conflict = true;
+      banner("jade/input/trainers.json changed since this page loaded (another tab, or by hand). Reload the page: your last change was not saved.");
+      setSaved("not saved", true);
+    } else if (!r.ok) throw new Error(r.status);
+    else { fileHash = (await r.json()).fileHash; if (!dirty) setSaved(savedText()); }
+  } catch (e) { setSaved("save failed: is the server running?", true); }
+  saving = false;
+  if (dirty && !conflict) flush();
+}
+function savedText() {
+  const n = Object.values(E.teams).reduce((a, t) => a + Object.keys(t).length, 0);
+  return n ? `saved · ${n} team${n === 1 ? "" : "s"} changed` : "saved · no changes";
+}
+function setSaved(t, err) { const el = $("#saved"); el.textContent = t; el.classList.toggle("err", !!err); }
+function banner(t) { const b = $("#banner"); b.textContent = t; b.classList.toggle("on", !!t); }
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 1800); }
+
+// ------------------------------------------------------------------ columns
+function famsIn(g) {
+  const all = Object.keys(FAM);
+  if (g === "changed") return all.filter(f => famChanged(f));
+  return all.filter(f => FAM[f].g === g);
+}
+function colGroups() {
+  const tier = S.tier;
+  const groups = [...D.groups];
+  const nch = Object.keys(FAM).filter(f => famChanged(f)).length;
+  if (nch) groups.unshift(["changed", "Changed teams"]);
+  const rows = groups.map(([id, name]) => {
+    const fams = famsIn(id), n = fams.length, own = fams.filter(f => famCustom(f, tier)).length, ch = fams.filter(f => famChanged(f)).length;
+    const pct = n ? Math.round(own * 100 / n) : 0;
+    return `<div class="it grp ${S.g === id ? "sel" : ""} ${id === "changed" ? "chg" : ""}" data-g="${id}">
+      <span class="nm">${esc(name)}</span><span class="n">${n}</span>
+      <span class="prog"><span class="bar"><i style="width:${pct}%"></i></span>${tier === "Normal" ? `${own} of ${n} changed` : `${own} of ${n} with their own ${tier} team`}${ch && id !== "changed" ? ` · <span style="color:var(--new)">${ch} edited</span>` : ""}</span></div>`;
+  }).join("");
+  const per = TIERS.map(t => `${t} <b>${Object.values(E.teams).filter(x => x[t]).length}</b>`).join(" · ");
+  return { key: "groups", rail: "Groups", head: `<div class="t">Groups</div>`,
+           body: rows + `<div class="gfoot">Changed teams: ${per}<br>Saved to <code>jade/input/trainers.json</code>. Put them in the game with <code>py jade/tools/jade.py trainers apply</code>, then build.</div>` };
+}
+function trRows() {
+  const q = Q.tr.trim().toLowerCase();
+  let fams = famsIn(S.g);
+  if (q) fams = fams.filter(f => {
+    const F = FAM[f];
+    if ((F.name + " " + F.cls + " " + F.loc + " " + F.maps.join(" ") + " " + f).toLowerCase().includes(q)) return true;
+    return team(F.v[0], S.tier).t.mons.some(m => spName(m.species).toLowerCase().includes(q));
+  });
+  const key = f => Q.sortTr === "name" ? FAM[f].name : Q.sortTr === "class" ? FAM[f].cls + " " + String(FAM[f].ace).padStart(3, "0") : String(FAM[f].ace).padStart(3, "0") + FAM[f].name;
+  fams.sort((a, b) => key(a).localeCompare(key(b)));
+  if (!fams.length) return `<div class="empty">No trainer matches “${esc(Q.tr)}”.</div>`;
+  let lastCls = null, out = "";
+  for (const f of fams) {
+    const F = FAM[f];
+    if (Q.sortTr === "class" && F.cls !== lastCls) { out += `<div class="clshead">${esc(F.cls)}</div>`; lastCls = F.cls; }
+    const vt = F.v[F.v.includes(curTid()) && S.f === f ? S.v : 0];
+    const { t, kind } = team(vt, S.tier);
+    const ch = famChanged(f, S.tier), own = !ch && famCustom(f, S.tier);
+    out += `<div class="it tr ${S.f === f ? "sel" : ""}" data-f="${esc(f)}">
+      <img class="pic" src="/pic/${esc(F.pic)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div><div class="l1"><b>${esc(F.name)}</b>${ch ? `<span class="pill edited">edited</span>` : own ? `<span class="pill own">${S.tier === "Normal" ? "changed" : "own team"}</span>` : ""}</div>
+        <div class="l2">${esc(F.cls)}${F.loc ? " · " + esc(F.loc) : ""}${F.v.length > 1 ? ` · ${F.v.length} fights` : ""}</div>
+        <div class="mini">${t.mons.map(m => img(m.species)).join("")}</div></div>
+      <div class="lv">Lv <b>${ace(t)}</b>${kind === "auto" && S.tier !== "Normal" ? `<br><span class="small">auto</span>` : ""}</div></div>`;
+  }
+  return out;
+}
+function colTrainers() {
+  const name = S.g === "changed" ? "Changed teams" : (D.groups.find(g => g[0] === S.g) || [, ""])[1];
+  return { key: "trainers", rail: name, head: `<div class="t">${esc(name)}<span class="sub">${famsIn(S.g).length}</span></div>
+      <div class="filters"><input type="search" id="q-tr" placeholder="Filter by name, place, Pokémon  /" value="${esc(Q.tr)}" autocomplete="off">
+      <select id="sort-tr" title="Sort"><option value="level">By level</option><option value="name">By name</option><option value="class">By class</option></select></div>`,
+           body: `<div id="trl">${trRows()}</div>` };
+}
+function capNote(tid, t) {
+  const c = D.caps.find(x => x.tid === tid);
+  if (!c) return "";
+  if (S.tier === "Hard") return `<span class="cap">Hard level cap before badge ${c.badge}: Lv ${ace(t)}, this team's highest level.</span>`;
+  if (S.tier === "Radical") return `<span class="cap">Radical level cap before badge ${c.badge} is fixed at Lv ${c.radical}.</span>`;
+  return "";
+}
+// When a rematch family's fights happen, from the game's rules (src/battle_setup.c, src/gym_leader_rematch.c,
+// include/config/overworld.h OW_REMATCH_BADGE_COUNT, src/jade_difficulty.c level caps).
+function leaderLadder() {   // gym leaders' first fights (badge 1..8) and the Champion, with their vanilla aces
+  const out = D.caps.map(c => ({ badge: c.badge, tid: c.tid, name: D.trainers[c.tid]?.name || c.tid, ace: ace(team(c.tid, "Normal").t) }));
+  if (D.trainers.TRAINER_WALLACE) out.push({ badge: 9, tid: "TRAINER_WALLACE", name: "Wallace", ace: ace(team("TRAINER_WALLACE", "Normal").t) });
+  return out;
+}
+function levelBand(tid) {   // where this team's vanilla ace sits among the gym leaders' and Champion's aces
+  const a = ace(team(tid, "Normal").t), L = leaderLadder(), i = L.findIndex(l => l.ace >= a);
+  const who = l => `${l.name.replace("&", " & ")} (${l.badge === 9 ? "Champion" : "gym " + l.badge}, Lv ${l.ace})`;
+  const pre = `Vanilla ace Lv ${a}`;
+  if (i === -1) return `${pre}: above the Champion's Lv ${L.at(-1)?.ace}.`;
+  if (L[i].ace === a) return `${pre}: the same as ${who(L[i])}.`;
+  if (i === 0) return `${pre}: below ${who(L[0])}.`;
+  return `${pre}: between ${who(L[i - 1])} and ${who(L[i])}.`;
+}
+function playerCap(badges) {   // the player's Hard/Radical level cap while holding this many badges
+  const c = D.caps.find(x => x.badge === badges + 1);
+  if (!c) return "";
+  return `With ${badges} badges the player's level cap is Lv ${ace(team(c.tid, "Hard").t)} on Hard and Lv ${c.radical} on Radical (until ${D.trainers[c.tid]?.name || "the next leader"} is beaten).`;
+}
+function whenNote(F, i, tid) {
+  if (!F.rm) return "";
+  const n = D.rematchBadges, li = [], last = i === F.v.length - 1 && i > 0;
+  const chain = `Rematch 2 onwards: once Rematch 1 is won, talking to them again starts the next rematch straight away, with no wait and no extra badge.`;
+  let head;
+  if (F.rm === "route") {
+    if (i === 0) {
+      head = `<b>1st battle</b> · on ${esc(F.loc)}, on the way through.`;
+      li.push(`After the win they register in the PokéNav, which is what makes their rematches possible.`);
+    } else if (i === 1) {
+      head = `<b>Rematch 1</b> · on ${esc(F.loc)} again, once the player has <b>${n}+ badges</b> and the trainer is in the PokéNav.`;
+      li.push(`It turns up after the player walks 255 steps with ${n}+ badges: entering ${esc(F.loc)} then has a 31% chance per visit, or the trainer phones while the player is elsewhere.`);
+      li.push(`No later badge is required, so the player may have anywhere from ${n} badges to post-game.`);
+    } else {
+      head = `<b>Rematch ${i}</b> · straight after Rematch ${i - 1}: the player just talks to them again on ${esc(F.loc)}.`;
+      li.push(chain.replace("Rematch 2 onwards: o", "O"));
+      li.push(`So this team can come right after Rematch 1, with only ${n} badges.`);
+    }
+    if (i > 0) { const cap = playerCap(n); if (cap) li.push(`Worst case: ${cap}`); }
+  } else if (F.rm === "gym") {
+    const c = D.caps.find(x => x.tid === F.v[0]);
+    if (i === 0) head = `<b>Gym battle${c ? " " + c.badge : ""}</b> · the player has ${c ? c.badge - 1 : "?"} badge${c && c.badge === 2 ? "" : "s"}.`;
+    else if (i === 1) {
+      head = `<b>Rematch 1</b> · post-game only: the player has all 8 badges and has entered the Hall of Fame. <b>Double battle.</b>`;
+      li.push(`Every 20 trainer battles or 60 wild battles there is a 31% chance that a leader asks for a rematch through the PokéNav. Leaders with the fewest rematches are picked first.`);
+      li.push(F.v[0].startsWith("TRAINER_WATTSON")
+        ? `Wattson is only picked after his New Mauville errand (he gives TM Thunderbolt in Mauville).`
+        : `Wattson stays out of the picks until his New Mauville errand (TM Thunderbolt) is done.`);
+    } else {
+      head = `<b>Rematch ${i}</b> · post-game, straight after Rematch ${i - 1}: the player talks to the leader again in the Gym. <b>Double battle.</b>`;
+      li.push(chain.replace("Rematch 2 onwards: o", "O"));
+    }
+    if (i > 0) li.push(`No level cap: it ends when the player becomes Champion.`);
+  } else if (F.rm === "wally") {
+    if (i === 0) head = `<b>Post-game</b> · Wally waits at the Victory Road exit once the player has entered the Hall of Fame.`;
+    else {
+      head = `<b>Rematch ${i}</b> · probably unreachable.`;
+      li.push(`Wally's rematches start only when the game flags him as wanting one, and nothing in the code does that for him: he is a special PokéNav contact, left out of the step, phone-call and gym-leader rematch rolls. The later teams exist but likely can't be fought.`);
+    }
+    li.push(`No level cap: it ends when the player becomes Champion.`);
+  }
+  if (last && F.rm !== "wally") li.push(`This is the last team: after it, they keep using it for every rematch.`);
+  li.push(levelBand(tid));
+  return `<div class="when">${head}<ul>${li.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+function colTeam() {
+  const F = FAM[S.f], tid = curTid(), { t, kind } = team(tid, S.tier), ref = reference(tid, S.tier);
+  const variants = F.v.length > 1 ? `<div class="chips">${F.v.map((v, i) => `<button class="chip ${v === tid ? "on" : ""}" data-v="${i}">${famChanged(S.f) && E.teams[v] ? `<span class="d"></span>` : ""}${esc(F.vl[i])}</button>`).join("")}</div>` : "";
+  const tiers = `<div class="tiers4">${TIERS.map(tr => { const x = team(tid, tr);
+    const lab = { edited: "edited", own: "own team", vanilla: "vanilla", auto: "auto" }[x.kind];
+    return `<button data-tier="${tr}" class="${tr === S.tier ? "on" : ""}"><b>${tr}</b><span class="k-${x.kind}">${lab}</span> <span>· Lv ${ace(x.t)}</span></button>`; }).join("")}</div>`;
+  let note;
+  if (S.tier === "Normal") note = `<div class="note normal">${kind === "edited" ? "<b>Edited Normal team.</b> " : ""}Normal is the vanilla game: goal 2 only changes its moves. The other tiers start from this team.${kind === "edited" ? `<button class="sm" data-act="reset">Back to vanilla</button>` : ""}</div>`;
+  else if (kind === "auto") note = `<div class="note auto"><b>Automatic.</b> In ${S.tier} this trainer plays the Normal team with ${BOOST[S.tier]}, shown here. Change anything to give ${S.tier} its own team.${capNote(tid, t)}</div>`;
+  else note = `<div class="note edited"><b>${kind === "edited" ? "Own " + S.tier + " team (edited)." : "Own " + S.tier + " team."}</b> Played exactly as written: no automatic boost. The tier's AI and rules still apply.${kind === "edited" ? `<button class="sm" data-act="reset">${baseTeam(tid, S.tier) ? "Undo edits" : "Back to automatic"}</button>` : ""}${capNote(tid, t)}</div>`;
+  const mons = t.mons.map((m, i) => {
+    const iss = monIssues(m), r = ref.mons[i], chg = !r || stable(r) !== stable(m), lm = learnMap(m.species, m.level);
+    const mvs = [0, 1, 2, 3].map(k => { const mv = m.moves[k]; if (!mv) return `<span class="mvc none">—</span>`;
+      const ok = lm.get(mv)?.ok; return `<span class="mvc ${ok ? "" : "bad"}" style="--c:${TYPE_COLOR[tname(MV[mv]?.t)] || "#ccc"}" title="${esc(mvName(mv))}">${esc(mvName(mv))}</span>`; }).join("");
+    const sub = [m.item ? "@ " + itName(m.item) : "", m.ability ? abName(m.ability) : "", m.nature ? m.nature : ""].filter(Boolean).join(" · ");
+    return `<div class="mon it ${S.m === i ? "sel" : ""} ${chg && kind !== "auto" ? "chg" : ""}" data-m="${i}" draggable="true" title="Drag to reorder">
+      <span class="grip" aria-hidden="true">⋮⋮</span>${img(m.species)}<div><div class="top"><b>${esc(m.nickname ? `${m.nickname} (${spName(m.species)})` : spName(m.species))}</b><span class="lvl">Lv ${m.level}</span>${m.shiny ? `<span title="shiny">✦</span>` : ""}</div>
+      <div class="sub">${esc(sub) || "&nbsp;"}</div></div>
+      <div class="acts"><button class="x dup" data-act="dup" data-i="${i}" title="Duplicate" ${t.mons.length >= 6 ? "disabled" : ""}>⧉</button><button class="x" data-act="del" data-i="${i}" title="Remove (Delete)" ${t.mons.length <= 1 ? "disabled" : ""}>×</button></div>
+      <div class="mvg">${mvs}</div>
+      ${iss.length ? `<div class="issues">${iss.map(x => `<div class="${x.e ? "e" : ""}">◆ ${esc(x.t)}</div>`).join("")}</div>` : ""}</div>`;
+  }).join("");
+  const teamIss = t.double && t.mons.length < 2 ? `<div class="issues"><div class="e">◆ A double battle needs 2 Pokémon.</div></div>` : "";
+  const others = TIERS.filter(x => x !== S.tier);
+  const bag = `<div class="sect"><div class="st">Trainer's items <span class="muted">used in battle, up to 4</span></div><div class="bag">${t.items.map((it, i) => `<span class="bagi">${esc(itName(it))}<button class="x" data-act="bagdel" data-i="${i}">×</button></span>`).join("")}
+      <button class="sm" data-ed="bag" ${t.items.length >= 4 ? "disabled" : ""}>+ Item</button>
+      <label class="tog" style="margin-left:auto"><input type="checkbox" id="dbl" ${t.double ? "checked" : ""}> Double battle</label></div></div>`;
+  const tools = `<div class="sect"><div class="st">Team</div><div class="tools">
+      <select id="copyfrom" title="Replace this team with another tier's"><option value="">Copy team from…</option>${others.map(x => `<option value="${x}">${x} (${team(tid, x).kind === "auto" ? "automatic" : team(tid, x).kind})</option>`).join("")}${S.tier !== "Normal" ? `<option value="@auto">Automatic ${S.tier} (boosted Normal)</option>` : ""}</select>
+      <button class="sm" data-act="import">Import paste</button><button class="sm" data-act="export">Export</button></div></div>`;
+  return { key: "team", rail: `${F.name}${F.v.length > 1 ? " · " + F.vl[Math.min(S.v, F.v.length - 1)] : ""}`,
+    head: `<div class="thead"><img src="/pic/${esc(F.pic)}.png" alt="" onerror="this.style.visibility='hidden'"><div><h2>${esc(F.name)}</h2>
+      <div class="meta">${esc(F.cls)}${F.maps.length ? " · " + esc(F.maps.slice(0, 2).join(", ")) : F.loc ? " · " + esc(F.loc) : " · not battled on any map"}</div>
+      <div class="meta small">${esc(tid)}</div></div></div>${variants}${whenNote(F, F.v.indexOf(tid), tid)}${tiers}`,
+    body: note + (t.mons.length > 1 ? `<div class="small muted reorder">Drag the cards to reorder (levels stay as they are) · Alt+↑ / Alt+↓ moves the selected one</div>` : "") + mons + teamIss + `<button class="addmon" data-act="add" ${t.mons.length >= 6 ? "disabled" : ""}>+ Add Pokémon <kbd>+</kbd></button>` + bag + tools };
+}
+function statBars(m) {
+  const st = calcStats(m), n = NAT[m.nature || "Hardy"], top = Math.max(200, ...st);
+  return `<div class="sbars">${st.map((v, i) => `<span class="${n.plus === SK[i] ? "up" : n.minus === SK[i] ? "dn" : ""}">${STATS[i]}</span><span class="bar"><i style="width:${Math.round(v * 100 / top)}%"></i></span><span class="num">${v}</span>`).join("")}</div>`;
+}
+function colMon() {
+  const tid = curTid(), { t } = team(tid, S.tier);
+  if (S.add) return { key: "mon", rail: "New Pokémon", head: `<div class="t">New Pokémon</div>`, body: `<div class="empty">Choose its species in the next column. It starts at Lv ${t.mons.length ? Math.max(...t.mons.map(m => m.level)) : 20} with its level-up moves.</div>` };
+  const m = t.mons[S.m], s = SP[m.species], lm = learnMap(m.species, m.level);
+  const g = s.gr, gm = g === 255 ? "none" : g === 0 ? "M" : g === 254 ? "F" : "any";
+  const ab = m.ability || "", nat = NAT[m.nature || "Hardy"];
+  const ivs = m.ivs.every(v => v === m.ivs[0]) ? `all ${m.ivs[0]}` : m.ivs.map((v, i) => `${v} ${STATS[i]}`).join(" / ");
+  const evs = m.evs && m.evs.some(Boolean) ? m.evs.map((v, i) => v ? `${v} ${STATS[i]}` : "").filter(Boolean).join(" / ") : "none";
+  const field = (ed, k, v, key) => `<div class="it field ${S.ed === ed ? "sel" : ""}" data-ed="${ed}"><span class="k">${k}</span><div class="v">${v}</div><kbd>${key}</kbd></div>`;
+  const moves = `<div class="vmv">${[0, 1, 2, 3].map(k => { const mv = m.moves[k]; if (!mv) return `<span class="mvc none">empty</span>`;
+    const ok = lm.get(mv)?.ok; return `<span class="mvc ${ok ? "" : "bad"}" style="--c:${TYPE_COLOR[tname(MV[mv]?.t)] || "#ccc"}">${esc(mvName(mv))}</span>`; }).join("")}</div>`;
+  const iss = monIssues(m);
+  return { key: "mon", rail: `${spName(m.species)} · Lv ${m.level}`,
+    head: `<div class="mhead">${img(m.species)}<div><h2 data-ed="species" title="Change species (S)">${esc(s.n)}</h2><div class="chips">${s.t.filter((x, i, a) => a.indexOf(x) === i).map(typePill).join("")}<span class="muted small">BST ${bst(s)}</span></div></div>
+      <div class="nav2"><button class="sm" data-act="prev" title="Previous Pokémon ( [ )" ${S.m <= 0 ? "disabled" : ""}>◀</button><button class="sm" data-act="next" title="Next Pokémon ( ] )" ${S.m >= t.mons.length - 1 ? "disabled" : ""}>▶</button></div></div>
+      <div class="row2"><span class="lvbox">Lv <button data-act="lv-">−</button><input type="number" id="lv" min="1" max="100" value="${m.level}"><button data-act="lv+">+</button></span>
+      <span class="seg" title="Gender">${[["", "Random"], ["M", "♂"], ["F", "♀"]].map(([v, l]) => `<button data-act="gender" data-v="${v}" class="${(m.gender || "") === v ? "on" : ""}" ${v && gm !== "any" ? "disabled" : ""}>${l}</button>`).join("")}</span>
+      <label class="tog"><input type="checkbox" id="shiny" ${m.shiny ? "checked" : ""}> Shiny</label></div>
+      <input type="text" id="nick" maxlength="10" placeholder="Nickname (none)" value="${esc(m.nickname || "")}">`,
+    body: field("species", "Species", `<b>${esc(s.n)}</b> <span class="muted">· ${s.t.filter((x, i, a) => a.indexOf(x) === i).map(tname).join("/")}</span>`, "S")
+      + field("moves", "Moves", moves, "M")
+      + field("ability", "Ability", ab ? `<b>${esc(abName(ab))}</b>` : `<span class="def">default: ${esc(abName(s.a[0]))} (slot 1)</span>`, "A")
+      + field("item", "Held item", m.item ? `<b>${esc(itName(m.item))}</b>` : `<span class="def">none</span>`, "I")
+      + field("nature", "Nature", m.nature ? `<b>${esc(m.nature)}</b> ${nat.plus ? `<span class="muted">+${STATS[SK.indexOf(nat.plus)]} −${STATS[SK.indexOf(nat.minus)]}</span>` : `<span class="muted">neutral</span>`}` : `<span class="def">default: Hardy (neutral)</span>`, "N")
+      + field("stats", "IVs / EVs", `<div class="small">IVs ${esc(ivs)}<br>EVs ${esc(evs)}</div>`, "V")
+      + `<div class="sect"><div class="st">Stats at Lv ${m.level}</div>${statBars(m)}</div>`
+      + (iss.length ? `<div class="sect"><div class="st">Problems</div><div class="issues" style="margin:0">${iss.map(x => `<div class="${x.e ? "e" : ""}">◆ ${esc(x.t)}</div>`).join("")}</div></div>` : "") };
+}
+
+// ---- editors (the last column)
+const ED_TITLE = { species: "Species", moves: "Moves", ability: "Ability", item: "Held item", nature: "Nature", stats: "IVs and EVs", bag: "Trainer's items" };
+function curMon() { const t = team(curTid(), S.tier).t; return S.add ? null : t.mons[S.m]; }
+function spRows() {
+  const m = curMon(), q = Q.sp.trim().toLowerCase();
+  let list = D.species.filter(s => (!q || s.n.toLowerCase().includes(q) || s.c.toLowerCase().includes(q)) && (!Q.spType || s.t.includes(Q.spType)));
+  const fam = [];
+  if (m && !q) {   // its evolution line first
+    const line = new Set([m.species]);
+    let grew = true;
+    while (grew) { grew = false; for (const s of D.species) if (!line.has(s.c) && (s.pre.some(p => line.has(p)) || [...line].some(c => SP[c].pre.includes(s.c)))) { line.add(s.c); grew = true; } }
+    fam.push(...D.species.filter(s => line.has(s.c) && (!Q.spType || s.t.includes(Q.spType))));
+  }
+  const row = s => `<div class="it spl ${m && m.species === s.c ? "sel" : ""}" data-pick="${s.c}">${img(s.c)}<span><b>${esc(s.n)}</b></span><span class="tys">${s.t.filter((x, i, a) => a.indexOf(x) === i).map(typePill).join("")}</span><span class="bst">${bst(s)}</span></div>`;
+  return (fam.length > 1 ? `<div class="lhead">Its evolution line</div>${fam.map(row).join("")}<div class="lhead">All Pokémon</div>` : "")
+    + (list.length ? list.map(row).join("") : `<div class="empty">No Pokémon matches.</div>`);
+}
+function mvRows() {
+  const m = curMon(), s = SP[m.species], lm = learnMap(m.species, m.level), q = Q.mv.trim().toLowerCase();
+  const stab = new Set(s.t);
+  const okq = c => { const mv = MV[c]; return mv && (!q || mv.n.toLowerCase().includes(q)) && (!Q.mvCat || mv.k === Q.mvCat); };
+  const row = (c, how, bad) => { const mv = MV[c];
+    return `<div class="it ml ${m.moves.includes(c) ? "known" : ""} ${bad ? "illegal" : ""}" data-pick="${c}" data-how="${esc(how)}">
+      <span class="ty ${stab.has(mv.t) && mv.k !== "O" ? "stab" : ""}" style="background:${TYPE_COLOR[tname(mv.t)] || "#888"}">${esc(tname(mv.t))}</span>
+      <span class="nm">${esc(mv.n)}<small>${esc(how)}</small></span><span class="cat" title="${{ P: "physical", S: "special", O: "status" }[mv.k]}">${{ P: "P", S: "S", O: "–" }[mv.k]}</span>
+      <span class="num">${mv.p > 1 ? mv.p : mv.p === 1 ? "var" : "—"}</span><span class="num">${mv.a ? mv.a + "%" : "—"}</span></div>`; };
+  const sections = [["Level-up", []], ["TM and tutor", []], ["Egg moves", []], ["From earlier evolutions", []], ["Level-up, later (not legal yet)", []], ["Every other move (not legal)", []]];
+  for (const [c, k] of lm) {
+    if (!okq(c)) continue;
+    const i = !k.ok ? 4 : k.how.startsWith("Lv") || k.how === "on evolution" ? 0 : k.how === "TM / tutor" ? 1 : k.how === "egg move" ? 2 : 3;
+    sections[i][1].push([c, k.how]);
+  }
+  if (Q.mvAll || q) for (const mv of D.moves) if (!lm.has(mv.c) && okq(mv.c)) sections[5][1].push([mv.c, ""]);
+  const lvOf = h => h === "on evolution" ? 0 : parseInt(h.replace(/\D+/g, "")) || 0;
+  sections[0][1].sort((a, b) => lvOf(a[1]) - lvOf(b[1]));
+  sections[4][1].sort((a, b) => lvOf(a[1]) - lvOf(b[1]));
+  for (const i of [1, 2, 3, 5]) sections[i][1].sort((a, b) => mvName(a[0]).localeCompare(mvName(b[0])));
+  if (Q.mvSort === "power") {
+    const all = sections.flatMap(([n, l], i) => l.map(x => [...x, i >= 4]));
+    all.sort((a, b) => (MV[b[0]].p || 0) * (stab.has(MV[b[0]].t) ? 1.5 : 1) - (MV[a[0]].p || 0) * (stab.has(MV[a[0]].t) ? 1.5 : 1) || mvName(a[0]).localeCompare(mvName(b[0])));
+    return all.length ? all.map(([c, h, bad]) => row(c, h, bad)).join("") : `<div class="empty">No move matches.</div>`;
+  }
+  const out = sections.filter(([, l]) => l.length).map(([n, l], _, arr) => `<div class="lhead ${n.includes("not legal") ? "warnh" : ""}">${n} <span>${l.length}</span></div>` + l.map(([c, h]) => row(c, h, n.includes("not legal"))).join("")).join("");
+  return (out || `<div class="empty">No move matches.</div>`) + (!Q.mvAll && !q ? `<div class="empty"><button class="sm" data-act="mvall">Show every other move</button> (not legal for ${esc(s.n)})</div>` : "");
+}
+function itRows(bag) {
+  const q = (bag ? Q.bag : Q.it).trim().toLowerCase();
+  const m = curMon();
+  const pass = i => !q || i.n.toLowerCase().includes(q);
+  const row = i => `<div class="it spl ${!bag && m && m.item === i.c ? "sel" : ""}" style="grid-template-columns:1fr" data-pick="${i.c}" title="${esc(i.d)}"><span><b>${esc(i.n)}</b> <span class="muted small">${esc(i.d)}</span></span></div>`;
+  if (bag) {
+    const l = D.items.filter(i => i.battle && pass(i));
+    return l.length ? l.map(row).join("") : `<div class="empty">No item matches.</div>`;
+  }
+  const held = D.items.filter(i => i.hold && i.pocket !== "POCKET_BERRIES" && pass(i)).sort((a, b) => a.n.localeCompare(b.n));
+  const ber = D.items.filter(i => i.pocket === "POCKET_BERRIES" && pass(i));
+  const other = q ? D.items.filter(i => !i.hold && i.pocket !== "POCKET_BERRIES" && pass(i)) : [];
+  return (q ? "" : `<div class="it spl ${m && !m.item ? "sel" : ""}" style="grid-template-columns:1fr" data-pick=""><span class="muted">No item</span></div>`)
+    + (held.length ? `<div class="lhead">Held items <span>${held.length}</span></div>` + held.map(row).join("") : "")
+    + (ber.length ? `<div class="lhead">Berries <span>${ber.length}</span></div>` + ber.map(row).join("") : "")
+    + (other.length ? `<div class="lhead warnh">Other items (no effect when held)</div>` + other.map(row).join("") : "");
+}
+function colEdit() {
+  const tid = curTid(), { t } = team(tid, S.tier), m = curMon(), ed = S.add ? "species" : S.ed;
+  const head = (extra = "") => `<div class="t">${ED_TITLE[ed]}${m ? `<span class="sub">${esc(spName(m.species))}</span>` : ""}<span class="r"><button class="x" data-act="closeed" title="Close (Esc)">✕</button></span></div>${extra}`;
+  const typeOpts = Object.keys(D.types).filter(c => c !== "TYPE_NONE" && c !== "TYPE_MYSTERY" && c !== "TYPE_STELLAR").map(c => `<option value="${c}" ${Q.spType === c ? "selected" : ""}>${esc(tname(c))}</option>`).join("");
+  if (ed === "species") return { key: "edit", rail: "Species", head: head(`<div class="filters"><input type="search" id="q-sp" placeholder="Search Pokémon…" value="${esc(Q.sp)}" autocomplete="off"><select id="sp-type"><option value="">Any type</option>${typeOpts}</select></div>
+      <div class="small muted">${S.add ? "Pick one to add it." : "Its moves stay if all are legal for the new species, otherwise it gets the new one's level-up moves."}</div>`), body: `<div id="edl">${spRows()}</div>` };
+  if (ed === "moves") {
+    const lm = learnMap(m.species, m.level);
+    if (S.slot == null || S.slot > 3) S.slot = m.moves.length < 4 ? m.moves.length : null;
+    const slots = `<div class="slots">${[0, 1, 2, 3].map(k => { const c = m.moves[k], mv = MV[c], ok = c && lm.get(c)?.ok;
+      return `<div class="slot ${S.slot === k ? "tg" : ""} ${c ? "" : "empty"} ${c && !ok ? "bad" : ""}" data-slot="${k}" style="--c:${c ? TYPE_COLOR[tname(mv?.t)] || "#ccc" : "#e5e7eb"}">
+        <div><div class="nm">${c ? esc(mvName(c)) : "Empty"}</div><div class="mt">${c ? `${esc(tname(mv?.t))} · ${{ P: "physical", S: "special", O: "status" }[mv?.k]}${mv?.p > 1 ? " · " + mv.p : ""}${ok ? "" : " · not legal"}` : `slot ${k + 1}`}</div></div>
+        ${c ? `<button class="x" data-act="mvclear" data-i="${k}" title="Remove">×</button>` : ""}</div>`; }).join("")}</div>`;
+    return { key: "edit", rail: "Moves", head: head(slots + `<div class="small muted">${S.slot == null ? "All four slots are full: pick a slot to replace, then a move." : `A move goes in slot ${S.slot + 1}. Click a known move (✓) to take it off.`}</div>
+      <div class="filters"><input type="search" id="q-mv" placeholder="Search moves…" value="${esc(Q.mv)}" autocomplete="off">
+      <span class="seg">${[["", "All"], ["P", "Phys"], ["S", "Spec"], ["O", "Status"]].map(([v, l]) => `<button data-act="mvcat" data-v="${v}" class="${Q.mvCat === v ? "on" : ""}">${l}</button>`).join("")}</span>
+      <span class="seg">${[["group", "Grouped"], ["power", "By power"]].map(([v, l]) => `<button data-act="mvsort" data-v="${v}" class="${Q.mvSort === v ? "on" : ""}">${l}</button>`).join("")}</span></div>
+      <div class="tools"><button class="sm" data-act="mvdefault">Its level-up moves at Lv ${m.level}</button><button class="sm" data-act="mvnone">Clear all</button></div>`),
+      body: `<div id="edl">${mvRows()}</div>`, foot: `<div class="desc" id="mvdesc"><span class="muted">Hover a move for its description.</span></div>` };
+  }
+  if (ed === "ability") {
+    const s = SP[m.species], seen = new Set();
+    const cards = s.a.map((a, i) => { if (a === "ABILITY_NONE" || seen.has(a)) return ""; seen.add(a);
+      return `<div class="card ${m.ability === a ? "on" : ""}" data-pick="${a}"><span class="slotname">${["Slot 1", "Slot 2", "Hidden ability"][i]}</span><b>${esc(abName(a))}</b><div class="d">${esc(AB[a]?.d || "")}</div></div>`; }).join("");
+    return { key: "edit", rail: "Ability", head: head(), body: `<div class="card ${!m.ability ? "on" : ""}" data-pick=""><span class="slotname">No Ability line</span><b>Default: ${esc(abName(s.a[0]))}</b><div class="d">Trainer Pokémon without an ability use slot 1.</div></div>${cards}
+      <div class="empty small">Only ${esc(s.n)}'s own abilities: the game refuses any other on a trainer's Pokémon. Change ${esc(s.n)}'s abilities on the movepool page.</div>` };
+  }
+  if (ed === "item") return { key: "edit", rail: "Held item", head: head(`<div class="filters"><input type="search" id="q-it" placeholder="Search items…" value="${esc(Q.it)}" autocomplete="off"></div>`), body: `<div id="edl">${itRows(false)}</div>` };
+  if (ed === "bag") return { key: "edit", rail: "Trainer's items", head: `<div class="t">Trainer's items<span class="sub">${t.items.length} / 4</span><span class="r"><button class="x" data-act="closeed">✕</button></span></div>
+      <div class="bag">${t.items.map((it, i) => `<span class="bagi">${esc(itName(it))}<button class="x" data-act="bagdel" data-i="${i}">×</button></span>`).join("") || `<span class="muted small">none</span>`}</div>
+      <div class="filters"><input type="search" id="q-bag" placeholder="Search items the AI can use…" value="${esc(Q.bag)}" autocomplete="off"></div>`, body: `<div id="edl">${itRows(true)}</div>` };
+  if (ed === "nature") {
+    const rows = ["atk", "def", "spa", "spd", "spe"];
+    const cell = (p, n) => { const nat = D.natures.find(x => x[1] === p && x[2] === n) || D.natures.find(x => !x[1] && ["atk", "def", "spa", "spd", "spe"].indexOf(p) === ["Hardy", "Docile", "Bashful", "Quirky", "Serious"].indexOf(x[0]) && p === n);
+      const name = nat ? nat[0] : "";
+      return `<button class="${p === n ? "neu" : ""} ${(m.nature || "") === name && name ? "on" : ""}" data-pick="${name}">${esc(name)}</button>`; };
+    const lab = k => STATS[SK.indexOf(k)];
+    return { key: "edit", rail: "Nature", head: head(`<div class="small muted">Rows raise a stat by 10%, columns lower one.</div>`),
+      body: `<div class="ngrid"><span></span>${rows.map(k => `<span class="h">−${lab(k)}</span>`).join("")}${rows.map(p => `<span class="rh">+${lab(p)}</span>${rows.map(n => cell(p, n)).join("")}`).join("")}</div>
+      <div class="card ${!m.nature ? "on" : ""}" data-pick="" style="margin-top:10px"><b>No Nature line</b><div class="d">Trainer Pokémon without a nature are Hardy (neutral).</div></div>
+      <div class="sect"><div class="st">Stats at Lv ${m.level}</div>${statBars(m)}</div>` };
+  }
+  if (ed === "stats") {
+    const st = calcStats(m), ev = m.evs || [0, 0, 0, 0, 0, 0], tot = ev.reduce((a, b) => a + b, 0), n = NAT[m.nature || "Hardy"];
+    const rows = STATS.map((l, i) => `<span class="k">${l}</span><span class="b">${SP[m.species].b[i]}</span>
+      <input type="range" min="0" max="31" step="1" value="${m.ivs[i]}" data-iv="${i}" aria-label="${l} IV"><input type="number" min="0" max="31" value="${m.ivs[i]}" data-ivn="${i}" id="ivn${i}">
+      <input type="range" min="0" max="252" step="4" value="${ev[i]}" data-ev="${i}" aria-label="${l} EV"><input type="number" min="0" max="252" step="4" value="${ev[i]}" data-evn="${i}" id="evn${i}">
+      <span class="fin ${n.plus === SK[i] ? "up" : n.minus === SK[i] ? "dn" : ""}" data-fin="${i}">${st[i]}</span>`).join("");
+    const natOpts = `<option value="">Hardy (default)</option>` + D.natures.filter(x => x[1]).map(x => `<option value="${x[0]}" ${m.nature === x[0] ? "selected" : ""}>${x[0]} (+${STATS[SK.indexOf(x[1])]} −${STATS[SK.indexOf(x[2])]})</option>`).join("");
+    return { key: "edit", rail: "IVs / EVs", head: head(`<div class="filters"><label class="small muted">Nature</label><select id="natsel">${natOpts}</select><span class="muted small">Lv ${m.level}</span></div>`),
+      body: `<div class="st6"><span class="h">Stat</span><span class="h">Base</span><span class="h">IV</span><span></span><span class="h">EV</span><span></span><span class="h" style="text-align:right">Total</span>${rows}</div>
+      <div class="sect"><div class="st">EVs <span class="muted" id="evtot">${tot} / 510</span></div><div class="evmeter ${tot > 510 ? "over" : ""}" id="evbar"><i style="width:${Math.min(100, tot * 100 / 510)}%"></i></div></div>
+      <div class="sect"><div class="st">IV presets</div><div class="presets">
+        <button class="sm" data-act="ivp" data-v="31,31,31,31,31,31">All 31</button><button class="sm" data-act="ivp" data-v="0,0,0,0,0,0">All 0</button>
+        <button class="sm" data-act="ivp" data-v="31,0,31,31,31,31">0 Atk (special)</button><button class="sm" data-act="ivp" data-v="31,31,31,31,31,0">0 Spe (slow)</button>
+        <button class="sm" data-act="ivp" data-v="tier">${S.tier} default</button></div></div>
+      <div class="sect"><div class="st">EV presets</div><div class="presets">
+        <button class="sm" data-act="evp" data-v="">None</button>
+        <button class="sm" data-act="evp" data-v="4,252,0,0,0,252">252 Atk / 252 Spe</button><button class="sm" data-act="evp" data-v="4,0,0,252,0,252">252 SpA / 252 Spe</button>
+        <button class="sm" data-act="evp" data-v="252,252,4,0,0,0">252 HP / 252 Atk</button><button class="sm" data-act="evp" data-v="252,0,4,252,0,0">252 HP / 252 SpA</button>
+        <button class="sm" data-act="evp" data-v="252,0,252,0,4,0">252 HP / 252 Def</button><button class="sm" data-act="evp" data-v="252,0,4,0,252,0">252 HP / 252 SpD</button>
+        <button class="sm" data-act="evp" data-v="radical">Radical's automatic spread</button></div></div>
+      <div class="empty small">Changes save when you let go of a slider.</div>` };
+  }
+  return { key: "edit", rail: "", head: "", body: "" };
+}
+
+// ------------------------------------------------------------------ render and layout
+function columns() {
+  const out = [colGroups()];
+  if (S.g) out.push(colTrainers());
+  if (S.g && S.f && FAM[S.f]) {
+    out.push(colTeam());
+    const t = team(curTid(), S.tier).t;
+    if (S.m != null && S.m >= t.mons.length) S.m = t.mons.length ? t.mons.length - 1 : null;
+    if (S.add || S.m != null) {
+      out.push(colMon());
+      if (S.add || S.ed) out.push(colEdit());
+    }
+  }
+  return out;
+}
+function render() {
+  const main = $("#cols");
+  main.querySelectorAll(".col > .cb").forEach(el => scrolls[el.parentNode.dataset.key] = el.scrollTop);
+  const act = document.activeElement, actId = act && act.id, sel = act && act.selectionStart != null ? [act.selectionStart, act.selectionEnd] : null;
+  const cols = columns();
+  S.focus = Math.min(S.focus, cols.length - 1);
+  const folded = rails(cols.map(c => c.key));
+  main.innerHTML = cols.map((c, i) => `<section class="col ${i === S.focus ? "focus" : ""} ${folded.has(i) ? "rail" : ""}" data-key="${c.key}" data-i="${i}" style="width:${WIDTH[c.key]}px">
+      <div class="railtx"><b>${esc(c.rail)}</b></div><div class="ch">${c.head}</div><div class="cb">${c.body}</div>${c.foot || ""}</section>`).join("");
+  main.querySelectorAll(".col > .cb").forEach(el => { const k = el.parentNode.dataset.key; if (scrolls[k] != null) el.scrollTop = scrolls[k]; });
+  const st = $("#sort-tr"); if (st) st.value = Q.sortTr;
+  if (actId && document.getElementById(actId)) {
+    const el = document.getElementById(actId); el.focus({ preventScroll: true });
+    if (sel && el.setSelectionRange) try { el.setSelectionRange(...sel); } catch (e) {}
+  }
+  document.body.dataset.tier = S.tier;
+  document.querySelectorAll("#tierbar button").forEach(b => b.classList.toggle("on", b.dataset.tier === S.tier));
+  $("#undo").disabled = !UNDO.length; $("#redo").disabled = !REDO.length;
+  crumbs();
+  layout();
+  persist();
+  if (hl.key) applyHl();
+}
+// Which columns fold into rails: decided from the planned widths, never by unfolding and measuring,
+// so nothing moves on a redraw. The focused column and the last one always stay open.
+function rails(keys) {
+  const avail = $("#cols").clientWidth, keep = new Set([keys.length - 1, S.focus]), out = new Set();
+  let total = keys.reduce((a, k) => a + WIDTH[k], 0);
+  for (let i = 0; i < keys.length && total > avail; i++) {
+    if (keep.has(i)) continue;
+    out.add(i);
+    total -= WIDTH[keys[i]] - RAIL;
+  }
+  return out;
+}
+function layout() {
+  const main = $("#cols"), els = [...main.children], r = rails(els.map(e => e.dataset.key));
+  els.forEach((e, i) => e.classList.toggle("rail", r.has(i)));
+  if (main.scrollWidth > main.clientWidth) main.scrollLeft = main.scrollWidth;
+}
+function crumbs() {
+  const parts = [];
+  if (S.g) parts.push([S.g === "changed" ? "Changed teams" : D.groups.find(g => g[0] === S.g)?.[1], 1]);
+  if (S.f && FAM[S.f]) { const F = FAM[S.f]; parts.push([F.name + (F.v.length > 1 ? " · " + F.vl[Math.min(S.v, F.v.length - 1)] : ""), 2]); parts.push([S.tier, 2]); }
+  if (S.add) parts.push(["New Pokémon", 3]);
+  else if (S.m != null && S.f) { const m = team(curTid(), S.tier).t.mons[S.m]; if (m) parts.push([spName(m.species), 3]); }
+  if ((S.ed || S.add) && S.f) parts.push([ED_TITLE[S.add ? "species" : S.ed], 4]);
+  $("#crumbs").innerHTML = parts.map(([t, i], k) => `${k ? `<span class="sep">›</span>` : ""}<a data-crumb="${i}">${esc(t)}</a>`).join("");
+}
+function persist() {
+  const h = new URLSearchParams();
+  if (S.g) h.set("g", S.g); if (S.f) h.set("f", S.f); if (S.v) h.set("v", S.v); h.set("t", S.tier);
+  if (S.m != null) h.set("m", S.m); if (S.ed) h.set("e", S.ed);
+  history.replaceState(null, "", "#" + h.toString());
+}
+function restore() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (TIERS.includes(h.get("t"))) S.tier = h.get("t");
+  if (h.get("g") && (h.get("g") === "changed" || D.groups.some(g => g[0] === h.get("g")))) S.g = h.get("g");
+  if (h.get("f") && FAM[h.get("f")]) { S.f = h.get("f"); S.g = S.g || FAM[S.f].g; S.v = +h.get("v") || 0; }
+  if (S.f && h.get("m") != null) S.m = +h.get("m");
+  if (S.m != null && ED_TITLE[h.get("e")]) S.ed = h.get("e");
+  S.focus = [S.g, S.f, S.m != null, S.ed].filter(Boolean).length;
+}
+
+// ---- selection
+function selGroup(g) { if (S.g !== g) { S.g = g; S.f = null; S.m = null; S.ed = null; S.add = false; Q.tr = ""; } S.focus = 0; render(); }
+function selFam(f, focus = 1) { if (S.f !== f) { S.f = f; S.v = 0; S.m = null; S.ed = null; S.add = false; } S.focus = focus; render(); }
+function selMon(i, focus = 2) { S.m = i; S.add = false; S.slot = null; S.focus = focus; render(); }
+function openEd(ed) { S.ed = ed; S.add = false; S.slot = null; hl = { key: null, i: 0 }; S.focus = columns().length - 1; render(); const inp = document.querySelector("#cols .col:last-child .ch input[type=search]"); if (inp) inp.focus(); }
+function setTier(t) { S.tier = t; render(); }
+
+function setSpecies(c) {
+  if (S.add) {
+    const before = team(curTid(), S.tier).t.mons.length;
+    S.add = false;
+    mutate(t => { if (t.mons.length >= 6) return false; t.mons.push(newMon(c, t)); }, `${spName(c)} added with its level-up moves`);
+    S.m = before; S.ed = "moves"; S.slot = null; Q.sp = ""; S.focus = 4; render();
+    return;
+  }
+  mutMon(m => {
+    if (m.species === c) return false;
+    m.species = c;
+    if (m.ability && !SP[c].a.includes(m.ability)) m.ability = "";
+    const lm = learnMap(c, m.level);
+    if (!m.moves.every(x => lm.get(x)?.ok)) { m.moves = defaultMoves(c, m.level); toast(`Moves set to ${spName(c)}'s level-up moves at Lv ${m.level} (Ctrl+Z to undo)`); }
+    const g = SP[c].gr; if ((g === 255 || g === 0 || g === 254) && m.gender) m.gender = "";
+    if (m.evs && S.tier === "Radical" && stable(m.evs) === stable(radicalEVs(m.species))) m.evs = radicalEVs(c);
+  });
+}
+function pickMove(c) {
+  mutMon(m => {
+    const at = m.moves.indexOf(c);
+    if (at >= 0) { m.moves.splice(at, 1); S.slot = m.moves.length < 4 ? m.moves.length : null; return; }
+    if (S.slot == null) { toast("All four slots are full: pick a slot to replace first"); return false; }
+    if (S.slot >= m.moves.length) m.moves.push(c); else m.moves[S.slot] = c;
+    const empty = m.moves.length < 4 ? m.moves.length : null;
+    S.slot = empty;
+  });
+}
+
+// ------------------------------------------------------------------ events
+const cols = $("#cols");
+cols.addEventListener("pointerdown", e => {
+  const col = e.target.closest(".col");
+  if (!col) return;
+  const i = +col.dataset.i;
+  if (col.classList.contains("rail")) return;
+  if (S.focus !== i) { S.focus = i; cols.querySelectorAll(".col").forEach(c => c.classList.toggle("focus", +c.dataset.i === i)); }
+});
+cols.addEventListener("click", e => {
+  const rail = e.target.closest(".col.rail");
+  if (rail) { S.focus = +rail.dataset.i; return render(); }
+  const el = e.target.closest("[data-act],[data-g],[data-f],[data-v],[data-tier],[data-m],[data-ed],[data-pick],[data-slot]");
+  if (!el || !cols.contains(el) || el.closest(".col.rail")) return;   // body carries data-tier too
+  if (e.target.closest("select, input, textarea, label")) return;     // form controls act on change, not click
+  const d = el.dataset, colKey = el.closest(".col")?.dataset.key;
+  if (d.act) return action(d.act, el);
+  if (d.g != null) return selGroup(d.g);
+  if (d.f != null) return selFam(d.f);
+  if (d.v != null && colKey === "team") { S.v = +d.v; return render(); }
+  if (d.tier) return setTier(d.tier);
+  if (d.m != null) return selMon(+d.m);
+  if (d.ed) return openEd(d.ed);
+  if (d.slot != null) { S.slot = +d.slot; return render(); }
+  if (d.pick != null) return pick(d.pick);
+});
+function pick(v) {
+  const ed = S.add ? "species" : S.ed;
+  if (ed === "species") return setSpecies(v);
+  if (ed === "moves") return pickMove(v);
+  if (ed === "ability") return mutMon(m => { m.ability = v; });
+  if (ed === "item") return mutMon(m => { m.item = v; });
+  if (ed === "nature") return mutMon(m => { m.nature = v; });
+  if (ed === "bag") return mutate(t => { if (t.items.length >= 4) { toast("A trainer holds up to 4 items"); return false; } t.items.push(v); });
+}
+function action(a, el) {
+  const i = +el.dataset.i;
+  switch (a) {
+    case "reset": { const tid = curTid(); const before = JSON.stringify(E.teams);
+      if (E.teams[tid]) { delete E.teams[tid][S.tier]; if (!Object.keys(E.teams[tid]).length) delete E.teams[tid]; }
+      if (JSON.stringify(E.teams) !== before) { UNDO.push(before); REDO.length = 0; toast(`${S.tier} team reset (Ctrl+Z to undo)`); render(); save(); } return; }
+    case "dup": return mutate(t => { if (t.mons.length >= 6) return false; t.mons.splice(i + 1, 0, clone(t.mons[i])); S.m = i + 1; });
+    case "del": return mutate(t => { if (t.mons.length <= 1) return false; const n = spName(t.mons[i].species); t.mons.splice(i, 1);
+      if (S.m === i) { S.m = null; S.ed = null; } else if (S.m > i) S.m--; toast(`${n} removed (Ctrl+Z to undo)`); });
+    case "add": S.add = true; S.m = null; S.ed = null; Q.sp = ""; S.focus = 4; render(); $("#q-sp")?.focus(); return;
+    case "bagdel": return mutate(t => { t.items.splice(i, 1); });
+    case "closeed": S.ed = null; S.add = false; S.focus = Math.max(0, columns().length - 1); return render();
+    case "prev": case "next": { const t = team(curTid(), S.tier).t; const n = S.m + (a === "next" ? 1 : -1); if (n >= 0 && n < t.mons.length) { S.m = n; S.slot = null; render(); } return; }
+    case "lv-": case "lv+": return mutMon(m => { m.level = Math.max(1, Math.min(100, m.level + (a === "lv+" ? 1 : -1))); });
+    case "gender": return mutMon(m => { m.gender = el.dataset.v; });
+    case "mvclear": S.slot = i; return mutMon(m => { m.moves.splice(i, 1); S.slot = m.moves.length; });
+    case "mvdefault": return mutMon(m => { m.moves = defaultMoves(m.species, m.level); S.slot = null; });
+    case "mvnone": return mutMon(m => { m.moves = []; S.slot = 0; });
+    case "mvall": Q.mvAll = true; return render();
+    case "mvcat": Q.mvCat = el.dataset.v; return refreshList();
+    case "mvsort": Q.mvSort = el.dataset.v; return render();
+    case "ivp": return mutMon((m, t) => { m.ivs = el.dataset.v === "tier" ? tierIVs(S.tier, t) : el.dataset.v.split(",").map(Number); });
+    case "evp": return mutMon(m => { m.evs = el.dataset.v === "radical" ? radicalEVs(m.species) : el.dataset.v ? el.dataset.v.split(",").map(Number) : null; });
+    case "import": return openImport();
+    case "export": return openExport();
+  }
+}
+cols.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "sort-tr") { Q.sortTr = el.value; return render(); }
+  if (el.id === "sp-type") { Q.spType = el.value; return refreshList(); }
+  if (el.id === "lv") return mutMon(m => { m.level = Math.max(1, Math.min(100, parseInt(el.value) || m.level)); });
+  if (el.id === "shiny") return mutMon(m => { m.shiny = el.checked; });
+  if (el.id === "nick") return mutMon(m => { m.nickname = el.value.trim().slice(0, 10); });
+  if (el.id === "dbl") return mutate(t => { t.double = el.checked; });
+  if (el.id === "natsel") return mutMon(m => { m.nature = el.value; });
+  if (el.id === "copyfrom") {
+    const v = el.value, tid = curTid();
+    if (!v) return;
+    const src = v === "@auto" ? boost(team(tid, "Normal").t, S.tier) : team(tid, v).t;
+    return mutate(t => { t.items = [...src.items]; t.double = src.double; t.mons = clone(src.mons); }, `Copied the ${v === "@auto" ? "automatic" : v} team (Ctrl+Z to undo)`);
+  }
+  const iv = el.dataset.iv ?? el.dataset.ivn, ev = el.dataset.ev ?? el.dataset.evn;
+  if (iv != null) return mutMon(m => { m.ivs[+iv] = Math.max(0, Math.min(31, parseInt(el.value) || 0)); });
+  if (ev != null) return mutMon(m => { const v = evCap(m.evs, +ev, Math.max(0, Math.min(252, parseInt(el.value) || 0))); m.evs = m.evs ? [...m.evs] : [0, 0, 0, 0, 0, 0]; m.evs[+ev] = v; if (!m.evs.some(Boolean)) m.evs = null; });
+});
+// Highest EV stat i may take so the total stays at or under 510; a value already above that (an
+// imported or hand-written spread) is kept, so the stat can only go down from there.
+function evCap(evs, i, v) {
+  const e = evs || [0, 0, 0, 0, 0, 0], others = e.reduce((a, b) => a + b, 0) - e[i];
+  return Math.min(v, Math.max(e[i], 510 - others));
+}
+cols.addEventListener("input", e => {
+  const el = e.target;
+  const qs = { "q-tr": "tr", "q-sp": "sp", "q-mv": "mv", "q-it": "it", "q-bag": "bag" };
+  if (qs[el.id]) { Q[qs[el.id]] = el.value; hl = { key: el.id === "q-tr" || !el.value ? null : "ed", i: 0 }; return refreshList(); }
+  if (el.dataset.iv != null || el.dataset.ev != null) {   // live preview while dragging; saved on change
+    const m = clone(curMon()), i = +(el.dataset.iv ?? el.dataset.ev);
+    if (el.dataset.iv != null) { m.ivs[i] = +el.value; $("#ivn" + i).value = el.value; }
+    else {
+      const cap = evCap(m.evs, i, 252);   // the slider stops where the total would pass 510
+      if (+el.value > cap) { el.value = cap; if (+el.value > cap) el.value = +el.value - 4; }   // step 4 may snap up
+      m.evs = m.evs || [0, 0, 0, 0, 0, 0]; m.evs[i] = +el.value; $("#evn" + i).value = el.value;
+    }
+    const st = calcStats(m), tot = (m.evs || []).reduce((a, b) => a + b, 0);
+    cols.querySelectorAll("[data-fin]").forEach(f => f.textContent = st[+f.dataset.fin]);
+    $("#evtot").textContent = `${tot} / 510`;
+    $("#evbar").classList.toggle("over", tot > 510);
+    $("#evbar i").style.width = Math.min(100, tot * 100 / 510) + "%";
+  }
+});
+cols.addEventListener("mouseover", e => {
+  const r = e.target.closest(".ml");
+  if (r && $("#mvdesc")) showDesc(r.dataset.pick, r.dataset.how);
+});
+function showDesc(c, how) {
+  const mv = MV[c], el = $("#mvdesc");
+  if (!mv || !el) return;
+  el.innerHTML = `<b>${esc(mv.n)}</b><span class="muted">${esc(tname(mv.t))} · ${{ P: "physical", S: "special", O: "status" }[mv.k]} · power ${mv.p > 1 ? mv.p : mv.p === 1 ? "varies" : "—"} · accuracy ${mv.a ? mv.a + "%" : "—"} · ${mv.pp} PP${mv.pr ? ` · priority ${mv.pr > 0 ? "+" : ""}${mv.pr}` : ""}</span>
+    <div>${esc(mv.d)}</div>${how ? `<div class="muted small">Learned: ${esc(how)}</div>` : ""}`;
+}
+function refreshList() {
+  const tl = $("#trl"); if (tl) tl.innerHTML = trRows();
+  const el = $("#edl"); if (!el) return render();
+  const ed = S.add ? "species" : S.ed;
+  el.innerHTML = ed === "species" ? spRows() : ed === "moves" ? mvRows() : ed === "item" ? itRows(false) : ed === "bag" ? itRows(true) : el.innerHTML;
+  document.querySelectorAll("[data-act=mvcat]").forEach(b => b.classList.toggle("on", b.dataset.v === Q.mvCat));
+  if (hl.key) applyHl();
+}
+// drag to reorder the team
+// Moves one Pokémon to another place in the team. Only the order changes: levels and everything else stay.
+function moveMon(from, to) {
+  mutate(t => {
+    if (to < 0 || to >= t.mons.length || to === from) return false;
+    const order = [...t.mons.keys()];
+    order.splice(to, 0, order.splice(from, 1)[0]);
+    t.mons = order.map(i => t.mons[i]);
+    if (S.m != null) S.m = order.indexOf(S.m);
+  });
+}
+let dragFrom = null, dropAt = null;     // dropAt: insert position 0..n
+const clearDrop = () => cols.querySelectorAll(".db,.da").forEach(x => x.classList.remove("db", "da"));
+cols.addEventListener("dragstart", e => {
+  const m = e.target.closest(".mon"); if (!m) return;
+  dragFrom = +m.dataset.m; m.classList.add("dragging");
+  e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(dragFrom));
+});
+cols.addEventListener("dragend", () => { dragFrom = dropAt = null; clearDrop(); cols.querySelectorAll(".dragging").forEach(x => x.classList.remove("dragging")); });
+cols.addEventListener("dragover", e => {
+  if (dragFrom == null) return;
+  const m = e.target.closest(".mon"), add = e.target.closest(".addmon");
+  if (!m && !add) return;
+  e.preventDefault();
+  clearDrop();
+  if (add) { dropAt = cols.querySelectorAll(".mon").length; add.classList.add("da"); return; }
+  const r = m.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+  dropAt = +m.dataset.m + (after ? 1 : 0);
+  m.classList.add(after ? "da" : "db");
+});
+cols.addEventListener("drop", e => {
+  if (dragFrom == null || dropAt == null) return;
+  e.preventDefault();
+  const from = dragFrom, to = dropAt > from ? dropAt - 1 : dropAt;
+  dragFrom = dropAt = null; clearDrop();
+  moveMon(from, to);
+});
+$("#tierbar").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTier(b.dataset.tier); });
+$("#crumbs").addEventListener("click", e => {
+  const a = e.target.closest("[data-crumb]"); if (!a) return;
+  const i = +a.dataset.crumb;
+  if (i <= 1) { S.f = null; S.m = null; S.ed = null; S.add = false; }
+  if (i === 2) { S.m = null; S.ed = null; S.add = false; }
+  if (i === 3) { S.ed = null; }
+  S.focus = i; render();
+});
+$("#undo").onclick = () => undoRedo(UNDO, REDO);
+$("#redo").onclick = () => undoRedo(REDO, UNDO);
+window.addEventListener("resize", () => layout());
+
+// ---- keyboard
+function navItems(col) { return [...col.querySelectorAll(".cb .it, .ch .it")].filter(x => x.offsetParent); }
+function applyHl() {
+  const col = cols.querySelector(".col:last-child"); if (!col) return;
+  const items = [...col.querySelectorAll(".cb [data-pick]")];
+  items.forEach(x => x.classList.remove("hl"));
+  if (!items.length) return;
+  hl.i = Math.max(0, Math.min(items.length - 1, hl.i));
+  items[hl.i].classList.add("hl");
+  items[hl.i].scrollIntoView({ block: "nearest" });
+  if (items[hl.i].classList.contains("ml")) showDesc(items[hl.i].dataset.pick, items[hl.i].dataset.how);
+}
+document.addEventListener("keydown", e => {
+  if (e.target.type === "range" && !e.ctrlKey && !e.altKey) return;   // sliders keep their arrow keys
+  const tag = e.target.tagName, typing = (tag === "INPUT" && !["checkbox", "range"].includes(e.target.type)) || tag === "TEXTAREA" || tag === "SELECT";
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); return openFinder(); }
+  if ($("#finder").classList.contains("on") || $("#modal").classList.contains("on")) { if (e.key === "Escape") closeOverlays(); return; }
+  if ((e.ctrlKey || e.metaKey) && !typing && e.key.toLowerCase() === "z") { e.preventDefault(); return undoRedo(e.shiftKey ? REDO : UNDO, e.shiftKey ? UNDO : REDO); }
+  if ((e.ctrlKey || e.metaKey) && !typing && e.key.toLowerCase() === "y") { e.preventDefault(); return undoRedo(REDO, UNDO); }
+  if (e.altKey && !typing && (e.key === "ArrowUp" || e.key === "ArrowDown") && S.m != null && S.f) { e.preventDefault(); return moveMon(S.m, S.m + (e.key === "ArrowDown" ? 1 : -1)); }
+  if (e.altKey && "1234".includes(e.key)) { e.preventDefault(); return setTier(TIERS[+e.key - 1]); }
+  const colsEl = [...cols.querySelectorAll(".col")], col = colsEl[S.focus];
+  const isEdList = e.target.matches?.("#q-sp,#q-mv,#q-it,#q-bag");
+  if (isEdList || (!typing && col?.dataset.key === "edit" && col.querySelector("[data-pick]"))) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); hl.key = "ed"; hl.i += e.key === "ArrowDown" ? 1 : -1; return applyHl(); }
+    if (e.key === "Enter") { const x = col?.querySelector(".hl[data-pick]") || (isEdList ? col?.querySelector(".cb [data-pick]") : null); if (x) { e.preventDefault(); pick(x.dataset.pick); } return; }
+    if (e.key === "Escape") { if (e.target.value) { e.target.value = ""; e.target.dispatchEvent(new Event("input", { bubbles: true })); } else action("closeed", e.target); return; }
+  }
+  if (typing) {
+    if (e.key === "Escape") e.target.blur();
+    if (e.target.id === "q-tr" && (e.key === "ArrowDown" || e.key === "Enter")) { e.preventDefault(); const f = cols.querySelector("#trl .it"); if (f) selFam(f.dataset.f, 1); e.target.blur(); }
+    return;
+  }
+  if (e.key === "/") { const s = col?.querySelector("input[type=search]") || $("#q-tr"); if (s) { e.preventDefault(); s.focus(); s.select(); } return; }
+  if (e.key === "[" || e.key === "]") return S.m != null && action(e.key === "]" ? "next" : "prev", e.target);
+  if ((e.key === "Delete" || e.key === "Backspace") && S.m != null && ["team", "mon"].includes(col?.dataset.key)) { e.preventDefault(); return action("del", { dataset: { i: S.m } }); }
+  if ((e.key === "+" || e.key === "=") && S.f) return action("add", e.target);
+  if (col?.dataset.key === "mon" || (col?.dataset.key === "team" && S.m != null)) {
+    const k = { s: "species", m: "moves", a: "ability", i: "item", n: "nature", v: "stats" }[e.key.toLowerCase()];
+    if (k && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); return openEd(k); }
+  }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!col) return;
+    e.preventDefault();
+    const items = navItems(col), cur = items.findIndex(x => x.classList.contains("sel"));
+    const nx = items[Math.max(0, Math.min(items.length - 1, cur + (e.key === "ArrowDown" ? 1 : -1)))];
+    if (nx) { const keep = S.focus; nx.click(); S.focus = keep; render(); cols.querySelectorAll(".col")[S.focus]?.querySelector(".sel")?.scrollIntoView({ block: "nearest" }); }
+    return;
+  }
+  if (e.key === "ArrowRight" || e.key === "Enter") {
+    e.preventDefault();
+    if (S.focus < colsEl.length - 1) { S.focus++; render(); }
+    else if (col?.dataset.key === "groups" && !S.g) { const f = navItems(col)[0]; if (f) f.click(); }
+    else if (col?.dataset.key === "trainers" && !S.f) { const f = navItems(col)[0]; if (f) selFam(f.dataset.f, 2); }
+    else if (col?.dataset.key === "team" && S.m == null) selMon(0, 3);
+    else if (col?.dataset.key === "mon" && !S.ed) openEd("moves");
+    return;
+  }
+  if (e.key === "ArrowLeft" || e.key === "Escape") {
+    e.preventDefault();
+    if (e.key === "Escape" && (S.ed || S.add)) return action("closeed", e.target);
+    if (S.focus > 0) { S.focus--; render(); }
+    return;
+  }
+  if (col?.dataset.key === "trainers" && e.key.length === 1 && /\w/.test(e.key) && !e.ctrlKey && !e.altKey) { const s = $("#q-tr"); if (s) { s.focus(); } }
+});
+
+// ---- finder (Ctrl+K)
+function openFinder() { $("#finder").classList.add("on"); const i = $("#q-find"); i.value = ""; findRender(); i.focus(); }
+function closeOverlays() { $("#finder").classList.remove("on"); $("#modal").classList.remove("on"); }
+let findHl = 0, findList = [];
+function findRender() {
+  const q = $("#q-find").value.trim().toLowerCase();
+  const all = Object.keys(FAM);
+  findList = (q ? all.filter(f => { const F = FAM[f];
+      return (F.name + " " + F.cls + " " + F.loc + " " + F.maps.join(" ") + " " + f).toLowerCase().includes(q)
+        || F.v.some(v => team(v, "Normal").t.mons.some(m => spName(m.species).toLowerCase().includes(q))); })
+    : all.filter(f => ["e4", "gym", "rival"].includes(FAM[f].g))).sort((a, b) => FAM[a].ace - FAM[b].ace).slice(0, 60);
+  findHl = Math.min(findHl, Math.max(0, findList.length - 1));
+  const gname = g => D.groups.find(x => x[0] === g)?.[1] || "";
+  $("#findres").innerHTML = findList.map((f, i) => { const F = FAM[f], t = team(F.v[0], S.tier).t;
+    return `<div class="it tr ${i === findHl ? "hl" : ""}" data-find="${esc(f)}"><img class="pic" src="/pic/${esc(F.pic)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div><div class="l1"><b>${esc(F.name)}</b><span class="muted small">${esc(F.cls)}</span></div><div class="l2">${esc(gname(F.g))}${F.loc ? " · " + esc(F.loc) : ""}</div>
+      <div class="mini">${t.mons.map(m => img(m.species)).join("")}</div></div><div class="lv">Lv <b>${ace(t)}</b></div></div>`; }).join("") || `<div class="empty">No trainer matches.</div>`;
+}
+function findGo(f) { closeOverlays(); S.g = FAM[f].g; S.f = f; S.v = 0; S.m = null; S.ed = null; S.add = false; S.focus = 2; render(); }
+$("#q-find").addEventListener("input", () => { findHl = 0; findRender(); });
+$("#q-find").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); findHl = Math.max(0, Math.min(findList.length - 1, findHl + (e.key === "ArrowDown" ? 1 : -1))); findRender(); $("#findres .hl")?.scrollIntoView({ block: "nearest" }); }
+  if (e.key === "Enter" && findList[findHl]) findGo(findList[findHl]);
+});
+$("#findres").addEventListener("click", e => { const r = e.target.closest("[data-find]"); if (r) findGo(r.dataset.find); });
+$("#finder").addEventListener("click", e => { if (e.target.id === "finder") closeOverlays(); });
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeOverlays(); });
+$("#findbtn").onclick = openFinder;
+
+// ---- import / export
+async function openExport() {
+  const t = team(curTid(), S.tier).t;
+  const r = await fetch("/api/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mons: t.mons }) });
+  const text = (await r.json()).text;
+  $("#modalbox").innerHTML = `<h3>${esc(FAM[S.f].name)}: ${S.tier} team (Showdown format)</h3><textarea id="exptext" readonly>${esc(text)}</textarea>
+    <div class="bt"><span class="sp"></span><button class="sm" id="copyexp">Copy</button><button class="sm" id="closem">Close</button></div>`;
+  $("#modal").classList.add("on");
+  $("#exptext").focus(); $("#exptext").select();
+  $("#copyexp").onclick = () => copyText(text, $("#exptext"));
+  $("#closem").onclick = closeOverlays;
+}
+// The server writes the Windows clipboard itself: Vivaldi 8.2 never let this page write it, not even with a
+// selection and Ctrl+C. Then the browser's clipboard API, then execCommand; say so when all of them fail.
+async function copyText(text, ta) {
+  ta.focus(); ta.select();
+  try {
+    const r = await fetch("/api/clipboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    if (r.ok && (await r.json()).ok) return toast("Copied");
+  } catch (err) { console.warn("server clipboard failed:", err); }
+  try { await navigator.clipboard.writeText(text); return toast("Copied"); } catch (err) { console.warn("clipboard API refused:", err); }
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { console.warn("execCommand copy failed:", err); }
+  toast(ok ? "Copied" : "The browser blocked copying. The text is selected: press Ctrl+C, or open the page in a normal browser tab.");
+}
+function openImport() {
+  $("#modalbox").innerHTML = `<h3>Import a Showdown paste into ${esc(FAM[S.f].name)}'s ${S.tier} team</h3>
+    <textarea id="imptext" placeholder="Paste up to 6 Pokémon in Showdown format…"></textarea><div class="iss" id="impiss"></div>
+    <div class="bt"><span class="muted small">Replaces the whole team. Ctrl+Z undoes it.</span><span class="sp"></span><button class="sm" id="doimp">Replace team</button><button class="sm" id="closem">Cancel</button></div>`;
+  $("#modal").classList.add("on");
+  $("#imptext").focus();
+  $("#closem").onclick = closeOverlays;
+  $("#doimp").onclick = async () => {
+    const r = await fetch("/api/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: $("#imptext").value }) });
+    const res = await r.json();
+    if (!res.mons.length) { $("#impiss").textContent = res.issues.join(" · ") || "No Pokémon found in the paste."; return; }
+    closeOverlays();
+    S.m = null; S.ed = null;
+    mutate(t => { t.mons = res.mons; }, `Imported ${res.mons.length} Pokémon${res.issues.length ? ": " + res.issues.join("; ") : ""}`);
+  };
+}
+
+// ------------------------------------------------------------------ start
+async function start() {
+  try {
+    D = await (await fetch("/api/data")).json();
+  } catch (e) { setSaved("can't reach the server", true); return; }
+  E = { teams: D.edits.teams || {} };
+  fileHash = D.fileHash;
+  D.species.forEach(s => SP[s.c] = s); D.moves.forEach(m => MV[m.c] = m); D.items.forEach(i => IT[i.c] = i); D.abilities.forEach(a => AB[a.c] = a);
+  D.natures.forEach(([n, p, m]) => NAT[n] = { plus: p, minus: m });
+  TN = D.types; FAM = D.families; TR = D.trainers;
+  restore();
+  render();
+  setSaved("loaded");
+  setTimeout(() => { if ($("#saved").textContent === "loaded") setSaved(savedText()); }, 1500);
+}
+start();
+}
+</script>
+</body>
+</html>

@@ -1,8 +1,15 @@
 EverGrandeCity_PhoebesRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_PhoebesRoom_JadeOnTransition
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_PhoebesRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_PhoebesRoom_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_PhoebesRoom_OnFrame
 	.byte 0
+
+@ Project Jade (G11): the room's occupant may be a gym leader standing in (VAR_JADE_E4_LINEUP).
+EverGrandeCity_PhoebesRoom_JadeOnTransition:
+	setvar VAR_0x8004, JADE_E4_ROOM_PHOEBE
+	special JadeChampion_SetupE4Room
+	end
 
 EverGrandeCity_PhoebesRoom_OnWarp:
 	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_PhoebesRoom_EventScript_PlayerTurnNorth
@@ -39,6 +46,9 @@ EverGrandeCity_PhoebesRoom_EventScript_CloseDoor::
 EverGrandeCity_PhoebesRoom_EventScript_Phoebe::
 	lock
 	faceplayer
+	setvar VAR_TEMP_2, JADE_E4_ROOM_PHOEBE  @ Project Jade (G11): a gym leader standing in?
+	special JadeChampion_GetStandInState
+	goto_if_ne VAR_RESULT, 0, JadeChampion_EventScript_StandIn
 	goto_if_set FLAG_DEFEATED_ELITE_4_PHOEBE, EverGrandeCity_PhoebesRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_PhoebesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
@@ -59,7 +69,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
+	.string "{CHAMP_HAIL}Ahahaha!\p"
 	.string "I'm PHOEBE of the ELITE FOUR.\n"
 	.string "I did my training on MT. PYRE.\p"
 	.string "While I trained, I gained the ability\n"

@@ -1,12 +1,19 @@
 EverGrandeCity_PokemonLeague_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_PokemonLeague_1F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_PokemonLeague_1F_OnFrame
 	.byte 0
+
+@ Project Jade (G11): the guide meets a champion whose challenger is waiting.
+EverGrandeCity_PokemonLeague_1F_OnFrame:
+	map_script_2 VAR_TEMP_2, 2, JadeChampion_EventScript_LeagueIntercept
+	.2byte 0
 
 EverGrandeCity_PokemonLeague_1F_OnTransition:
 	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	call_if_unset FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
+	call JadeChampion_EventScript_LeagueLobbySetup  @ Project Jade (G11)
 	end
 
 EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor::
@@ -123,7 +130,7 @@ EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
 	.string "Beyond this point, only those TRAINERS\n"
 	.string "who have collected all the GYM BADGES\l"
 	.string "are permitted to enter.\p"
-	.string "TRAINER, let us confirm that you have\n"
+	.string "{TRAINER_TITLE}, let us confirm that you have\n"
 	.string "all the GYM BADGES.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
@@ -132,6 +139,6 @@ EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
 	.string "LEAGUE, you must return with them.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
-	.string "TRAINER! Believe in yourself and your\n"
+	.string "{TRAINER_TITLE}! Believe in yourself and your\n"
 	.string "POKéMON, and go forth!$"
 

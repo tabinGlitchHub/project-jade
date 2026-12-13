@@ -1,5 +1,5 @@
 gText_HowMayIServeYou::
-	.string "Welcome!\p"
+	.string "{CHAMP_HAIL}Welcome!\p"
 	.string "How may I serve you?$"
 
 gText_PleaseComeAgain::

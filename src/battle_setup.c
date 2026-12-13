@@ -61,6 +61,8 @@
 #include "constants/weather.h"
 #include "fishing.h"
 #include "bxpy.h"
+#include "jade_champion.h"
+#include "jade_riki.h"
 #include "jade_difficulty.h"
 #include "jade_park.h"
 
@@ -2266,7 +2268,7 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
 }
 
 // Project Jade, goal 5: jadeBoost is the difficulty boost for this opponent (JadeTier_GetTrainerBoost).
-static void CreateNPCTrainerPartyWithBoost(struct Pokemon *party, const struct Trainer *trainer, u32 jadeBoost)
+static void CreateNPCTrainerPartyWithBoost(struct Pokemon *party, const struct Trainer *trainer, u32 jadeBoost, s32 jadeLevelShift)
 {
     s32 i;
     u8 monsCount;
@@ -2284,6 +2286,7 @@ static void CreateNPCTrainerPartyWithBoost(struct Pokemon *party, const struct T
     struct TrainerGenerator *trainerGen = AllocZeroed(sizeof(struct TrainerGenerator));
     MakeTrainerGenerator(trainerGen, trainer);
     trainerGen->jadeBoostTier = jadeBoost;
+    trainerGen->jadeLevelShift = jadeLevelShift;
     DoTrainerPartyPool(trainer, monIndices, monsCount, gBattleTypeFlags);
 
     for (i = 0; i < monsCount; i++)
@@ -2296,16 +2299,18 @@ static void CreateNPCTrainerPartyWithBoost(struct Pokemon *party, const struct T
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
 {
-    CreateNPCTrainerPartyWithBoost(party, trainer, JADE_TIER_BOOST_NONE);
+    CreateNPCTrainerPartyWithBoost(party, trainer, JADE_TIER_BOOST_NONE, 0);
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 jadeBoost = JadeTier_GetTrainerBoost(trainerNum);
+    s32 jadeLevelShift = JadeChampion_GetStandInLevelShift(trainerNum); // Project Jade, goal 11
+    jadeLevelShift += JadeRiki_GetLevelShift(trainerNum); // Project Jade, goal 12: Ditto at the fighter's level
 
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
-        CreateNPCTrainerPartyWithBoost(party, GetTrainerStructFromId(trainerNum), jadeBoost);
+        CreateNPCTrainerPartyWithBoost(party, GetTrainerStructFromId(trainerNum), jadeBoost, jadeLevelShift);
         return;
     }
 
@@ -2318,7 +2323,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     tempTrainer.poolSize = origTrainer->poolSize;
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
-    CreateNPCTrainerPartyWithBoost(party, (const struct Trainer *)(&tempTrainer), jadeBoost);
+    CreateNPCTrainerPartyWithBoost(party, (const struct Trainer *)(&tempTrainer), jadeBoost, jadeLevelShift);
 }
 
 void CreateTrainerPartyForPlayer(void)

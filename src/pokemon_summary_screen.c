@@ -318,7 +318,7 @@ static void PrintTextOnWindow(u8 windowId, const u8 *string, u8 x, u8 y, u8 line
 static void PrintTextOnWindowWithFont(u8 windowId, const u8 *string, u8 x, u8 y, u8 lineSpacing, u8 colorId, u32 fontId);
 static const u8 *GetLetterGrade(u32 stat);
 static u8 AddWindowFromTemplateList(const struct WindowTemplate *template, u8 templateId);
-static u8 IncrementSkillsStatsMode(u8 mode);
+static u8 UNUSED IncrementSkillsStatsMode(u8 mode);
 static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY);
 u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat);
 static void UpdateMoveRelearnerState();
@@ -1772,6 +1772,19 @@ static void Task_HandleInput(u8 taskId)
         {
             ChangePage(taskId, 1);
         }
+        // Project Jade (G12): on the skills page L shows EVs and R IVs; A goes back to the stats.
+        // Before the A check, since the L=A button mode also reports L as A.
+        else if (sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS && ShouldShowIvEvPrompt()
+              && JOY_NEW(L_BUTTON | R_BUTTON))
+        {
+            u8 mode = JOY_NEW(L_BUTTON) ? SUMMARY_SKILLS_MODE_EVS : SUMMARY_SKILLS_MODE_IVS;
+            if (sMonSummaryScreen->skillsPageMode != mode)
+            {
+                sMonSummaryScreen->skillsPageMode = mode;
+                ShowMonSkillsInfo(taskId, mode);
+                PlaySE(SE_SELECT);
+            }
+        }
         else if (JOY_NEW(A_BUTTON))
         {
             if (sMonSummaryScreen->currPageIndex != PSS_PAGE_SKILLS)
@@ -1805,9 +1818,10 @@ static void Task_HandleInput(u8 taskId)
             }
             if (sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
             {
-                if (ShouldShowIvEvPrompt())
+                if (ShouldShowIvEvPrompt() && sMonSummaryScreen->skillsPageMode != SUMMARY_SKILLS_MODE_STATS)
                 {
-                    ShowMonSkillsInfo(taskId, IncrementSkillsStatsMode(sMonSummaryScreen->skillsPageMode));
+                    sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
+                    ShowMonSkillsInfo(taskId, SUMMARY_SKILLS_MODE_STATS);
                     PlaySE(SE_SELECT);
                 }
             }
@@ -1833,7 +1847,7 @@ static void Task_HandleInput(u8 taskId)
     }
 }
 
-static u8 IncrementSkillsStatsMode(u8 mode)
+static u8 UNUSED IncrementSkillsStatsMode(u8 mode)
 {
     switch (mode)
     {
@@ -4904,9 +4918,6 @@ static inline bool32 ShouldShowIvEvPrompt(void)
 static inline void ShowUtilityPrompt(s16 mode)
 {
     const u8* promptText = NULL;
-    const u8* gText_SkillPageIvs = COMPOUND_STRING("IVs");
-    const u8* gText_SkillPageEvs = COMPOUND_STRING("EVs");
-    const u8* gText_SkillPageStats = COMPOUND_STRING("STATS");
     const u8* gText_Rename = COMPOUND_STRING("RENAME");
 
     if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
@@ -4918,26 +4929,18 @@ static inline void ShowUtilityPrompt(s16 mode)
     }
     else if (sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
     {
+        // Project Jade (G12): the L/R/A controls instead of the next mode's name.
         if (ShouldShowIvEvPrompt())
         {
+            FillWindowPixelBuffer(PSS_LABEL_WINDOW_PROMPT_UTILITY, PIXEL_FILL(0));
+            PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_UTILITY);
             if (mode == SUMMARY_SKILLS_MODE_STATS)
-            {
-                if (P_SUMMARY_SCREEN_EV_ONLY)
-                    promptText = gText_SkillPageEvs;
-                else
-                    promptText = gText_SkillPageIvs;
-            }
-            else if (mode == SUMMARY_SKILLS_MODE_IVS)
-            {
-                if (P_SUMMARY_SCREEN_IV_ONLY)
-                    promptText = gText_SkillPageStats;
-                else
-                    promptText = gText_SkillPageEvs;
-            }
-            else if (mode == SUMMARY_SKILLS_MODE_EVS)
-            {
-                promptText = gText_SkillPageStats;
-            }
+                promptText = COMPOUND_STRING("{L_BUTTON}EV {R_BUTTON}IV");
+            else
+                promptText = COMPOUND_STRING("{A_BUTTON}STATS");
+            PrintTextOnWindow(PSS_LABEL_WINDOW_PROMPT_UTILITY, promptText,
+                              GetStringRightAlignXOffset(FONT_NORMAL, promptText, 62), 1, 0, 0);
+            return;
         }
     }
     else if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES

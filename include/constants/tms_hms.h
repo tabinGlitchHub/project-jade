@@ -51,7 +51,13 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    /* Project Jade (G6-b): Fairy TMs. TM51 from Lisia (her scene is still to come), TM52 the Day */ \
+    /* Care Lady, TM53 a Meteor Falls item ball, TM54 Wanda's boyfriend (data/scripts/jade_gifts.inc). */ \
+    F(DAZZLING_GLEAM) \
+    F(PLAY_ROUGH) \
+    F(MOONBLAST) \
+    F(DRAINING_KISS)
 
 #define FOREACH_HM(F) \
     F(CUT) \

@@ -6,6 +6,9 @@ EverGrandeCity_ChampionsRoom_MapScripts::
 
 EverGrandeCity_ChampionsRoom_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
+	call JadeChampion_EventScript_ChampionRoomSetup  @ Project Jade (G11): a champion through the Elite Four meets a challenger
+	special JadeChampion_SetupChampionRoom  @ Project Jade (G11): the champion (or challenger) sprite
+	call_if_set FLAG_JADE_DEFENDING, JadeChampion_EventScript_DefenceSetup
 	end
 
 EverGrandeCity_ChampionsRoom_OnWarp:
@@ -13,7 +16,14 @@ EverGrandeCity_ChampionsRoom_OnWarp:
 	.2byte 0
 
 EverGrandeCity_ChampionsRoom_EventScript_PlayerTurnNorth::
+	goto_if_unset FLAG_JADE_DEFENDING, EverGrandeCity_ChampionsRoom_EventScript_PlayerFaceNorth  @ Project Jade (G11)
+	goto_if_ne VAR_TEMP_4, 1, EverGrandeCity_ChampionsRoom_EventScript_PlayerTurnSouth
+EverGrandeCity_ChampionsRoom_EventScript_PlayerFaceNorth:
 	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+EverGrandeCity_ChampionsRoom_EventScript_PlayerTurnSouth:
+	turnobject LOCALID_PLAYER, DIR_SOUTH
 	end
 
 EverGrandeCity_ChampionsRoom_OnFrame:
@@ -21,6 +31,7 @@ EverGrandeCity_ChampionsRoom_OnFrame:
 	.2byte 0
 
 EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
+	goto_if_set FLAG_JADE_DEFENDING, JadeChampion_EventScript_Defence  @ Project Jade (G11): a title defence
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp4
 	waitmovement 0
@@ -37,20 +48,22 @@ EverGrandeCity_ChampionsRoom_Movement_PlayerApproachWallace:
 	walk_up
 	step_end
 
+@ Project Jade (G11): whoever holds the title (VAR_JADE_CHAMPION); Wallace keeps his own lines.
 EverGrandeCity_ChampionsRoom_EventScript_Wallace::
-	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
-	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
-	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	goto JadeChampion_EventScript_ChampionBattle
 	end
 
 EverGrandeCity_ChampionsRoom_EventScript_Defeated::
+	call_if_set FLAG_JADE_CHAMPION_ONCE, JadeChampion_EventScript_MarkTitleRegained  @ Project Jade (G11)
+	special JadeChampion_OnChampionDefeated  @ Project Jade (G11): the player takes the title
+	special JadeChampion_BufferName
 	playse SE_DOOR
 	setmetatile 6, 1, METATILE_EliteFour_OpenDoorChampion_Frame, FALSE
 	setmetatile 6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE
 	special DrawWholeMapView
 	msgbox EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 	closemessage
+	goto_if_eq VAR_TEMP_5, 1, JadeChampion_EventScript_StraightToHallOfFame  @ Project Jade (G11): rival and Birch only the first time
 	playse SE_DOOR
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, EverGrandeCity_ChampionsRoom_EventScript_PlayMayMusic
@@ -106,6 +119,7 @@ EverGrandeCity_ChampionsRoom_EventScript_BirchArrivesExitForHoF::
 	msgbox EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex, MSGBOX_DEFAULT
 	call ProfBirch_EventScript_RatePokedex
 	msgbox EverGrandeCity_ChampionsRoom_Text_BirchCongratulations, MSGBOX_DEFAULT
+	special JadeChampion_BufferName  @ Project Jade (G11): the Pokédex rating used the string vars
 	applymovement LOCALID_CHAMPIONS_ROOM_WALLACE, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	delay 20
@@ -252,7 +266,7 @@ EverGrandeCity_ChampionsRoom_Text_Defeat:
 	.string "TRAINER!$"
 
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
-	.string "WALLACE: The POKéMON you sent into\n"
+	.string "{STR_VAR_1}: The POKéMON you sent into\n"
 	.string "battle…\p"
 	.string "At times they danced like a spring\n"
 	.string "breeze, and at times they struck\l"
@@ -310,13 +324,13 @@ EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "Now, go proudly into the final room!$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceComeWithMe:
-	.string "WALLACE: {PLAYER}{KUN}…\p"
+	.string "{STR_VAR_1}: {PLAYER}{KUN}…\p"
 	.string "No, let me rephrase that properly.\p"
 	.string "The new CHAMPION!\p"
 	.string "Come with me.$"
 
 EverGrandeCity_ChampionsRoom_Text_WallaceWaitOutside:
-	.string "WALLACE: I'm sorry, but…\p"
+	.string "{STR_VAR_1}: I'm sorry, but…\p"
 	.string "From here on, only those TRAINERS who\n"
 	.string "have become CHAMPIONS may enter.\p"
 	.string "You'll have to wait outside with\n"

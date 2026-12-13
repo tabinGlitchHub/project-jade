@@ -21,7 +21,7 @@ Commands
     placements Write jade/input/placements.json into the game (goal 3): wild and
                time-of-day tables, placed statics and gifts (`apply`, or `check`).
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --champion, --riki, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -132,6 +132,11 @@ class GameData:
         self.move_by_const = {m["const"]: m for m in raw["moves"]}
         self.species = {s["id"]: s for s in raw["species"]}
         self.species_by_const = {s["const"]: s for s in raw["species"]}
+        self.prevos: dict[str, list[str]] = {}          # species const -> the species that evolve into it
+        for s in raw["species"]:
+            for e in s.get("evolutions") or []:
+                if s["const"] not in self.prevos.setdefault(e["target"], []):
+                    self.prevos[e["target"]].append(s["const"])
         self.abilities = {a["const"]: a for a in raw["abilities"]}
         self.ability_by_id = {a["id"]: a for a in raw["abilities"]}
         self.items = {i["const"]: i for i in raw["items"]}
@@ -171,19 +176,38 @@ class GameData:
 
     # ---- learnsets
     def base_form_chain(self, sp: dict) -> list[dict]:
-        """The species itself; egg moves come from the base of the family."""
-        return [sp]
+        """The species itself, then every earlier stage. Egg moves live on the base of the family
+        (Dragon Dance is in Larvitar's list, not Tyranitar's), so they must come from the chain."""
+        chain, stack = [sp], list(self.prevos.get(sp["const"], []))
+        seen = {sp["const"]}
+        while stack:
+            c = stack.pop()
+            if c in seen or c not in self.species_by_const:
+                continue
+            seen.add(c)
+            chain.append(self.species_by_const[c])
+            stack.extend(self.prevos.get(c, []))
+        return chain
 
     def legal_moves(self, sp: dict, level: int) -> dict[int, str]:
-        """move id -> how it is learned (level-up <= level, TM/tutor, egg)."""
+        """move id -> how it is learned (level-up <= level, TM/tutor, egg), earlier stages included.
+        Same rules as the team page's learnMap (jade/tools/teams/index.html)."""
         how: dict[int, str] = {}
+        chain = self.base_form_chain(sp)
         for lv, mv in sp["levelUp"]:
             if lv <= level and mv not in how:
                 how[mv] = f"Lv{lv}" if lv else "Evo"
         for mv in sp["teachable"]:
             how.setdefault(mv, "TM/Tutor")
-        for mv in sp["eggMoves"]:
-            how.setdefault(mv, "Egg")
+        for pre in chain[1:]:
+            for lv, mv in pre["levelUp"]:
+                if 0 < lv <= level:
+                    how.setdefault(mv, f"{pre['name']} Lv{lv}")
+            for mv in pre["teachable"]:
+                how.setdefault(mv, f"{pre['name']} TM/Tutor")
+        for s in chain:
+            for mv in s["eggMoves"]:
+                how.setdefault(mv, "Egg" if s is sp else f"{s['name']} egg")
         return how
 
     def default_moves(self, sp: dict, level: int) -> list[int]:
@@ -924,6 +948,47 @@ def cmd_placer(a):
     placer.serve(a.port, not a.no_open, a.file)
 
 
+def cmd_movepool(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import movepools
+    movepools.serve(a.port, not a.no_open, a.file)
+
+
+def cmd_movepools(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import movepools as mp
+    try:
+        changed = mp.run(apply=a.action == "apply", path=Path(a.file) if a.file else None)
+    except mp.ApplyError as e:
+        sys.exit(f"movepools: {e}")
+    verb = "changed" if a.action == "apply" else "would change"
+    print(f"{verb} {len(changed)} file(s)")
+    for c in changed:
+        print(f"    {c}")
+    for w in mp.evo_warnings(Path(a.file) if a.file else None):
+        print(f"warning: {w}")
+    if a.action == "apply" and changed:
+        print("next: py jade/tools/jade.py build (and check)")
+
+
+def cmd_trainers(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import teams
+    if a.action == "page":
+        teams.serve(a.port, not a.no_open, a.file)
+        return
+    try:
+        changed = teams.run(apply=a.action == "apply", path=Path(a.file) if a.file else None)
+    except teams.ApplyError as e:
+        sys.exit(f"trainers: {e}")
+    verb = "changed" if a.action == "apply" else "would change"
+    print(f"{verb} {len(changed)} team(s) in src/data/trainers.party")
+    for c in changed:
+        print(f"    {c}")
+    if a.action == "apply" and changed:
+        print("next: py jade/tools/jade.py build (and check)")
+
+
 # --- flows -----------------------------------------------------------------------------
 
 FLOWS_DIR = ROOT / "jade" / "docs" / "flows"
@@ -1076,7 +1141,7 @@ def find_mgba() -> Path:
 
 
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
-BOOT_MODES = {"battle": 1, "rogue": 2}  # include/jade_dev.h JADE_DEV_BOOT_*
+BOOT_MODES = {"battle": 1, "rogue": 2, "champion": 3, "riki": 4}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1084,7 +1149,9 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     """Copy the ROM to project-jade-<mode>.gba with gJadeDevBootMode set (src/jade_dev.c).
 
     battle: boots straight into the debug menu's "Jade battle test". rogue: a new game at Oldale's west
-    exit, set up for the rogue Zorua scenes (G10-a). Patching a copy, instead of a second compile, keeps it
+    exit, set up for the rogue Zorua scenes (G10-a). champion: outside the League, game cleared, holding the
+    champion title (G11), with test actions under R+Start > Scripts. riki: Route 106 at Riki's door (G12), the story
+    just after the first sail to Dewford. Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
     if not mapfile.exists():
@@ -1108,11 +1175,13 @@ def cmd_play(a):
     rom = OUT_DIR / "project-jade.gba"
     if not rom.exists():
         sys.exit("no ROM yet: run `jade build` (or `jade play --build`)")
-    if a.battle and a.rogue:
-        sys.exit("pick one of --battle and --rogue")
-    if a.battle or a.rogue:
-        rom = make_boot_rom(rom, "battle" if a.battle else "rogue")
-    # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav, -rogue.sav).
+    modes = [m for m in BOOT_MODES if getattr(a, m)]
+    if len(modes) > 1:
+        sys.exit("pick one of " + ", ".join("--" + m for m in BOOT_MODES))
+    if modes:
+        rom = make_boot_rom(rom, modes[0])
+    # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav, -rogue.sav,
+    # -champion.sav, -riki.sav).
     sav = rom.with_suffix(".sav")
     if a.fresh and sav.exists():
         bak = sav.with_name(sav.name + ".bak")
@@ -1204,12 +1273,33 @@ def main():
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--file", help="placements file to use instead of jade/input/placements.json")
     p.set_defaults(fn=cmd_placer)
+    p = sub.add_parser("movepool", help="goal 6: local web page to edit level-up, TM/tutor and egg moves (jade/input/movepools.json)")
+    p.add_argument("--port", type=int, default=8766)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--file", help="movepools file to use instead of jade/input/movepools.json")
+    p.set_defaults(fn=cmd_movepool)
+    p = sub.add_parser("movepools", help="goal 6: write jade/input/movepools.json into gen_6.h, egg_moves.h, all_learnables.json")
+    p.add_argument("action", choices=["apply", "check"], help="apply: write the files; check: only report")
+    p.add_argument("--file", help="movepools file to use instead of jade/input/movepools.json")
+    p.set_defaults(fn=cmd_movepools)
+    p = sub.add_parser("trainers", help="goal 5: local web page to build trainer teams per tier (jade/input/trainers.json); "
+                                        "'apply' writes them into trainers.party")
+    p.add_argument("action", nargs="?", default="page", choices=["page", "apply", "check"],
+                   help="page (default): open the editor; apply: write trainers.party; check: only report")
+    p.add_argument("--port", type=int, default=8767)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--file", help="teams file to use instead of jade/input/trainers.json")
+    p.set_defaults(fn=cmd_trainers)
     p = sub.add_parser("play", help="launch the built ROM in mGBA (quick test: KNOWLEDGE.md)")
     p.add_argument("--build", action="store_true", help="build first")
     p.add_argument("--battle", action="store_true",
                    help="boot straight into the test battle (out/project-jade-battle.gba, made from the built ROM)")
     p.add_argument("--rogue", action="store_true",
                    help="new game at Oldale's west exit for the rogue Zorua scenes (out/project-jade-rogue.gba)")
+    p.add_argument("--champion", action="store_true",
+                   help="new game outside the League holding the champion title (out/project-jade-champion.gba)")
+    p.add_argument("--riki", action="store_true",
+                   help="new game on Route 106 at Riki's door, just after the first sail to Dewford (out/project-jade-riki.gba)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")
     p.add_argument("--state", help="save state to load at start (only valid for the build it was made with)")
     p.set_defaults(fn=cmd_play)

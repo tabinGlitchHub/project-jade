@@ -67,8 +67,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 65,
-      "y": 14,
+      "x": 64,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -113,6 +113,13 @@
       "elevation": 0,
       "dest_map": "MAP_GRANITE_CAVE_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 66,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE106_COAST_HOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -135,8 +142,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 68,
-      "y": 15,
+      "x": 70,
+      "y": 18,
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_106_HEART_SCALE"

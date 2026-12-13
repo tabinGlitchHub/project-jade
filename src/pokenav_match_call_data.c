@@ -562,6 +562,23 @@ static const struct MatchCallStructTrainer sWallaceMatchCallHeader =
     }
 };
 
+// Project Jade (G11): the Pokemon League calls the champion about challengers (src/jade_champion.c). The last
+// entry whose flag is set is the one shown.
+static const struct MatchCallStructNPC sLeagueMatchCallHeader =
+{
+    .type = 0,
+    .mapSec = MAPSEC_EVER_GRANDE_CITY,
+    .flag = FLAG_ENABLE_LEAGUE_MATCH_CALL,
+    .desc = COMPOUND_STRING("HOENN LEAGUE"),
+    .name = COMPOUND_STRING("{PKMN} LEAGUE"),
+    .textData = (const match_call_text_data_t[]) {
+        { JadeChampion_Text_LeagueAwaitsChallenge, ALWAYS_AVAILABLE,         NO_FLAG_TO_SET },
+        { JadeChampion_Text_LeagueNoChallengers,   FLAG_JADE_CHAMPION,       NO_FLAG_TO_SET },
+        { JadeChampion_Text_LeagueChallengerWaits, FLAG_JADE_LEAGUE_PENDING, NO_FLAG_TO_SET },
+        MATCH_CALL_TEXT_END
+    }
+};
+
 static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_MR_STONE]   = {.npc    = &sMrStoneMatchCallHeader},
     [MC_HEADER_PROF_BIRCH] = {.birch  = &sProfBirchMatchCallHeader},
@@ -583,7 +600,8 @@ static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_PHOEBE]     = {.leader = &sPhoebeMatchCallHeader},
     [MC_HEADER_GLACIA]     = {.leader = &sGlaciaMatchCallHeader},
     [MC_HEADER_DRAKE]      = {.leader = &sDrakeMatchCallHeader},
-    [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader}
+    [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader},
+    [MC_HEADER_LEAGUE]     = {.npc    = &sLeagueMatchCallHeader},
 };
 
 static bool32 (*const sMatchCallGetEnabledFuncs[])(match_call_t) = {

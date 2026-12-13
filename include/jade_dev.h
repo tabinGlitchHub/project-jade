@@ -7,6 +7,8 @@
 #define JADE_DEV_BOOT_NONE   0
 #define JADE_DEV_BOOT_BATTLE 1 // `jade.py play --battle`: Route 101, the Jade battle test
 #define JADE_DEV_BOOT_ROGUE  2 // `jade.py play --rogue`: Oldale's west exit, the rogue Zorua scenes (G10-a)
+#define JADE_DEV_BOOT_CHAMPION 3 // `jade.py play --champion`: outside the League, holding the title (G11)
+#define JADE_DEV_BOOT_RIKI   4 // `jade.py play --riki`: Route 106 at Riki's door, just after the first sail to Dewford (G12)
 
 extern const volatile u8 gJadeDevBootMode;
 

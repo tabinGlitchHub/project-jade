@@ -30,6 +30,13 @@ flowchart TD
 
 Radical never falls back to a Hard team: a trainer without a Radical team gets the boosted Normal team.
 
+Exception to "Normal team, vanilla": every champion's Normal team (Wallace included, ROADMAP G11-a) is its Hard
+team at IVs 20, with its items and full EVs, at Normal levels (ace 58).
+
+Tier teams come from the team editor page (G5-i): `jade.py trainers` saves `jade/input/trainers.json`,
+`jade.py trainers apply` writes each as a `Difficulty:` block in trainers.party. On the page an automatic tier shows
+exactly the boosted team above, and editing it turns it into the tier's own team ("yes" branch: no boost).
+
 ## B. Rules during play
 
 ```mermaid

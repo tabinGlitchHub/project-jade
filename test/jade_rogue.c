@@ -66,7 +66,7 @@ TEST("Rogue Zorua: a chase battle can't be caught in and doesn't use up the area
 {
     u32 savedMapsec = gMapHeader.regionMapSectionId;
 
-    EXPECT_EQ(WE_FLAG_NO_CATCHING, FLAG_JADE_CHASE_BATTLE);
+    EXPECT_EQ(WE_FLAG_NO_CATCHING, FLAG_JADE_NO_CATCHING); // the chase script sets both (G12)
     FlagSet(FLAG_JADE_NUZLOCKE);
     FlagSet(FLAG_SYS_POKEDEX_GET);
     gMapHeader.regionMapSectionId = MAPSEC_PETALBURG_WOODS;
@@ -74,12 +74,14 @@ TEST("Rogue Zorua: a chase battle can't be caught in and doesn't use up the area
     gBattleTypeFlags = 0;
 
     FlagSet(FLAG_JADE_CHASE_BATTLE);
+    FlagSet(FLAG_JADE_NO_CATCHING);
     EXPECT(JadeRogue_IsChaseBattle());
     JadeNuzlocke_OnBattleStart();
     EXPECT(!JadeNuzlocke_IsAreaUsed(MAPSEC_PETALBURG_WOODS));
     EXPECT(!CanThrowBall());
 
     FlagClear(FLAG_JADE_CHASE_BATTLE);
+    FlagClear(FLAG_JADE_NO_CATCHING);
     EXPECT(!JadeRogue_IsChaseBattle());
     JadeNuzlocke_OnBattleStart(); // the next wild battle there is the area's first encounter
     EXPECT(JadeNuzlocke_IsAreaUsed(MAPSEC_PETALBURG_WOODS));

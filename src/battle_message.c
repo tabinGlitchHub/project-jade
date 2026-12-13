@@ -14,6 +14,7 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "jade_champion.h"
 #include "jade_nuzlocke.h"
 #include "link.h"
 #include "menu.h"
@@ -3072,6 +3073,8 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
         toCpy = gTrainerClasses[GetEreaderTrainerClassId()].name;
     else if (trainerId == TRAINER_LINK_OPPONENT)
         toCpy = gTrainerClasses[TRAINER_NONE].name;
+    else if (JadeChampion_GetOpponentClassName() != NULL) // Project Jade (G11): a title defence
+        toCpy = JadeChampion_GetOpponentClassName();
     else
         toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
 

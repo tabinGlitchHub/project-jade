@@ -124,7 +124,7 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
     s16 struggleDamage;
 
     GIVEN {
-        PLAYER(SPECIES_ZANGOOSE);
+        PLAYER(SPECIES_ZANGOOSE) { Ability(ABILITY_TOXIC_BOOST); } // Project Jade (G6): Jade's slot 1 is Sharpness, which boosts Cut
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CUT); }

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_anim_speed.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
 #include "battle_dome.h"
@@ -1360,7 +1361,7 @@ static void Intro_TryShinyAnimShowHealthbox(enum BattlerId battler)
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].waitForCry
         && gBattleSpritesDataPtr->healthBoxesData[battler].healthboxSlideInStarted
         && !gBattleSpritesDataPtr->healthBoxesData[GetPartnerBattler(battler)].waitForCry
-        && !IsCryPlayingOrClearCrySongs())
+        && !BattleAnimSpeed_IsCryHolding()) // Project Jade, goal 1
     {
         if (!gBattleSpritesDataPtr->healthBoxesData[battler].bgmRestored)
         {

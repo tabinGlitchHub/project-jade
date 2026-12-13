@@ -65,6 +65,15 @@ JadeGifts_EventScript_MrStone::
 @ Weather Institute 2F scientist, after Castform.
 	jade_gift JadeGifts_EventScript_WeatherScientistIceStone, FLAG_JADE_GIFT_ICE_STONE, ITEM_ICE_STONE, JadeGifts_Text_WeatherScientistIceStone
 
+@ Project Jade (G6-b): Fairy TMs. TM51 Dazzling Gleam comes from Lisia (her scene is still to come);
+@ TM53 Moonblast is an item ball in Meteor Falls (placements.json).
+
+@ Wanda's boyfriend, Wanda's house in Verdanturf: he is only there once Rusturf Tunnel is open.
+	jade_gift JadeGifts_EventScript_WandasBoyfriendDrainingKiss, FLAG_JADE_GIFT_TM_DRAINING_KISS, ITEM_TM_DRAINING_KISS, JadeGifts_Text_WandasBoyfriendDrainingKiss
+
+@ Day Care Lady, Route 117 Day Care, on any talk.
+	jade_gift JadeGifts_EventScript_DaycareLadyPlayRough, FLAG_JADE_GIFT_TM_PLAY_ROUGH, ITEM_TM_PLAY_ROUGH, JadeGifts_Text_DaycareLadyPlayRough
+
 JadeGifts_Text_TrickMasterLinkingCord:
 	.string "And something extra, from my trunk of\n"
 	.string "curiosities!\p"
@@ -144,3 +153,15 @@ JadeGifts_Text_WeatherScientistIceStone:
 	.string "a hailstorm.\p"
 	.string "We were studying it, but you've done\n"
 	.string "more than enough to earn it.$"
+
+JadeGifts_Text_WandasBoyfriendDrainingKiss:
+	.string "You're the one who broke through the\n"
+	.string "tunnel! WANDA and I owe you big.\p"
+	.string "Here, take this. It's a move all about\n"
+	.string "love. Well… love that steals your HP!$"
+
+JadeGifts_Text_DaycareLadyPlayRough:
+	.string "The POKéMON out back play rough with\n"
+	.string "each other all day long.\p"
+	.string "One of them dug this up while they\n"
+	.string "were romping around. Take it, dear!$"

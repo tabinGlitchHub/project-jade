@@ -2,6 +2,9 @@
 #include "test/battle.h"
 #include "battle_ai_util.h"
 
+// Project Jade (G6): vanilla Zigzagoon HP (base 38) at a level, with the tests' 0 IVs and EVs
+#define JADE_ZIGZAGOON_HP(lvl) ((2 * 38 * (lvl)) / 100 + (lvl) + 10)
+
 AI_DOUBLE_BATTLE_TEST("AI_FLAG_ATTACKS_PARTNER is willing to kill either the partner or the player")
 {
     ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
@@ -22,14 +25,14 @@ AI_DOUBLE_BATTLE_TEST("AI_FLAG_ATTACKS_PARTNER is willing to kill either the par
         ASSUME(GetMovePower(MOVE_MIGHTY_CLEAVE) == 95);
         ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseAttack == gSpeciesInfo[SPECIES_ZIGZAGOON].baseSpAttack);
         ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseDefense == gSpeciesInfo[SPECIES_ZIGZAGOON].baseSpDefense);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseHP == 38);
+        // Project Jade (G6): Jade Zigzagoon has base HP 60: each one below gets vanilla's HP (base 38) instead
         ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseAttack == 30);
         ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseDefense == 41);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_ATTACKS_PARTNER);
-        PLAYER(SPECIES_ZIGZAGOON) { Level(50); }
-        PLAYER(SPECIES_ZIGZAGOON) { Level(16); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Moves(move, MOVE_OVERDRIVE, MOVE_TACKLE); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Level(level); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_ZIGZAGOON) { Level(50); MaxHP(JADE_ZIGZAGOON_HP(50)); HP(JADE_ZIGZAGOON_HP(50)); }
+        PLAYER(SPECIES_ZIGZAGOON) { Level(16); MaxHP(JADE_ZIGZAGOON_HP(16)); HP(JADE_ZIGZAGOON_HP(16)); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); MaxHP(JADE_ZIGZAGOON_HP(50)); HP(JADE_ZIGZAGOON_HP(50)); Moves(move, MOVE_OVERDRIVE, MOVE_TACKLE); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(level); MaxHP(JADE_ZIGZAGOON_HP(level)); HP(JADE_ZIGZAGOON_HP(level)); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN {
             if (move == MOVE_MIGHTY_CLEAVE)

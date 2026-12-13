@@ -282,9 +282,9 @@ SINGLE_BATTLE_TEST("Normalize doesn't change Tera Blast's type when Terastallize
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TERA_BLAST) == EFFECT_TERA_BLAST);
         ASSUME(GetMoveType(MOVE_TERA_BLAST) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_MISDREAVUS, 0) == TYPE_GHOST);
+        ASSUME(GetSpeciesType(SPECIES_DUSKULL, 0) == TYPE_GHOST && GetSpeciesType(SPECIES_DUSKULL, 1) == TYPE_GHOST);
         PLAYER(SPECIES_SKITTY) { Ability(ABILITY_NORMALIZE); TeraType(TYPE_DARK); }
-        OPPONENT(SPECIES_MISDREAVUS);
+        OPPONENT(SPECIES_DUSKULL); // Project Jade (G6-c): pure Ghost (Misdreavus is Ghost/Fairy)
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); }
     } SCENE {

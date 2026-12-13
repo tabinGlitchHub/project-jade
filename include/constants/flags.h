@@ -689,13 +689,13 @@
 #define FLAG_JADE_ITEM_38 0x27A // Project Jade (G3-i, placements apply): Ice Stone on Shoal Cave Low Tide Ice Room, found
 #define FLAG_JADE_ITEM_39 0x27B // Project Jade (G3-i, placements apply): Protector on Route 114, found
 #define FLAG_JADE_ITEM_40 0x27C // Project Jade (G3-i, placements apply): Magmarizer on Mt Chimney, found
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
+#define FLAG_JADE_ITEM_41 0x27D // Project Jade (G3-i, placements apply): TM53 on Meteor Falls B 1F 1R, found
+#define FLAG_JADE_NO_CATCHING 0x27E // Project Jade (G12): WE_FLAG_NO_CATCHING; set by scripts for a wild battle that can't be caught (rogue chase, Riki's training Pokémon)
+#define FLAG_JADE_NO_WHITEOUT 0x27F // Project Jade (G12): B_FLAG_NO_WHITEOUT; set by scripts for a trainer battle that can't be lost for real (Riki's trial)
+#define FLAG_JADE_RIKI_MET 0x280 // Project Jade (G12): Riki (Route 106 coast house) has explained his training
+#define FLAG_JADE_RIKI_LOST 0x281 // Project Jade (G12): the player lost Riki's trial (his IV service costs money until FLAG_JADE_CHAMPION_ONCE)
+#define FLAG_JADE_RIKI_CONGRATS 0x282 // Project Jade (G12): Riki congratulated the player on becoming champion after a lost trial
+#define FLAG_JADE_RIKI_MONS_HIDE 0x283 // Project Jade (G12): Riki's six training Pokémon are hidden (until the trial is fought); set on map load
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag
 #define FLAG_UNUSED_0x286  0x286 // Unused Flag
@@ -736,14 +736,14 @@
 #define FLAG_JADE_GIFT_MOON_STONE 0x2A9 // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
 #define FLAG_JADE_GIFT_ELECTIRIZER 0x2AA // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
 #define FLAG_JADE_GIFT_ICE_STONE 0x2AB // Project Jade (G3-j): evolution item gift, data/scripts/jade_gifts.inc
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+#define FLAG_JADE_GIFT_TM_DRAINING_KISS 0x2AC // Project Jade (G6-b): Fairy TM gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_GIFT_TM_PLAY_ROUGH    0x2AD // Project Jade (G6-b): Fairy TM gift, data/scripts/jade_gifts.inc
+#define FLAG_JADE_CHAMPION 0x2AE // Project Jade (G11): holds the champion title now
+#define FLAG_JADE_CHAMPION_ONCE 0x2AF // Project Jade (G11): has held the title at least once
+#define FLAG_JADE_LEAGUE_PENDING 0x2B0 // Project Jade (G11): the League called: a challenger is waiting
+#define FLAG_JADE_CHAMPION_FIXED 0x2B1 // Project Jade (G11): the next champion is VAR_JADE_CHAMPION (the one who beat the player)
+#define FLAG_JADE_DEFENDING 0x2B2 // Project Jade (G11): a title defence is under way
+#define FLAG_ENABLE_LEAGUE_MATCH_CALL 0x2B3 // Project Jade (G11): the Pokemon League is a PokeNav contact
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
 #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
 #define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag

@@ -44,6 +44,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
+#include "jade_champion.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
@@ -810,6 +811,14 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         {
             ScriptContext_SetupScript(EventScript_VsSeekerChargingDone);
             return TRUE;
+        }
+        {
+            const u8 *jadeChampionScript = JadeChampion_GetStepScript(); // Project Jade (G11): the League's calls
+            if (jadeChampionScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeChampionScript);
+                return TRUE;
+            }
         }
     }
 

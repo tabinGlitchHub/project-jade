@@ -53,6 +53,7 @@ void SaveObjectEvents(void);
 void LoadObjectEvents(void);
 void CopyPartyAndObjectsToSave(void);
 void CopyPartyAndObjectsFromSave(void);
+void JadeSave_RefreshPartyStats(void);
 void LoadPlayerBag(void);
 void SavePlayerBag(void);
 void ApplyNewEncryptionKeyToHword(u16 *hWord, u32 newKey);

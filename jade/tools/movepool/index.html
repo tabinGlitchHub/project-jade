@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Jade: movepools</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1d2330; --mute: #6b7280; --line: #dde1e7;
+    --new: #2f9e5b; --gone: #b7791f; --bad: #d0453a; --off: #d9822b; --hold: #fff4c2; --drop: #e7f0ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; gap: 16px; align-items: center; padding: 8px 14px; background: var(--panel);
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; }
+  header .hint { color: var(--mute); font-size: 12px; }
+  header .hint code { background: #eef1f5; padding: 0 4px; border-radius: 4px; }
+  #saved { margin-left: auto; color: var(--mute); white-space: nowrap; }
+  #saved.err { color: var(--bad); font-weight: 600; }
+  main { display: grid; grid-template-columns: 250px 1fr; min-height: 0; }
+  #left { display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--panel); border-right: 1px solid var(--line); }
+  #lefttop { padding: 8px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); }
+  input[type=search], select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; min-width: 0; }
+  .seg { display: flex; gap: 3px; }
+  .seg button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1px 4px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+  .seg button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #splist { overflow: auto; padding: 4px 6px 10px; }
+  .sp { display: flex; align-items: center; gap: 5px; padding: 0 6px 0 2px; border-radius: 6px; cursor: pointer;
+        border-left: 4px solid transparent; }
+  .sp:hover { background: #f0f2f5; }
+  .sp.sel { background: var(--hold); }
+  .sp.changed { border-left-color: var(--new); }
+  .sp .dex { color: var(--mute); width: 28px; text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; }
+  .sp img, .head img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .sp .warn { margin-left: auto; color: var(--bad); font-size: 11px; }
+  #right { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+  .head { display: flex; gap: 12px; align-items: center; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .head img { width: 48px; height: 48px; }
+  .head h2 { margin: 0; font-size: 18px; }
+  .head .meta { color: var(--mute); font-size: 12px; }
+  .head .stats { display: flex; gap: 8px; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .head .stats b { font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px; padding: 10px; min-height: 0; }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0; }
+  .col > h3 { margin: 0; padding: 7px 10px; font-size: 13px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  .col > h3 .n { color: var(--mute); font-weight: normal; }
+  .col .tools { display: flex; gap: 5px; padding: 6px 8px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .col .tools input[type=search] { flex: 1; }
+  .scroll { overflow: auto; padding: 4px 6px 10px; min-height: 0; flex: 1; }
+  .sect { border: 1px dashed transparent; border-radius: 7px; padding: 4px; margin-bottom: 8px; }
+  .sect.over { border-color: #2b6cd8; background: var(--drop); }
+  .sect > .st { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 2px 2px 4px; }
+  .sect > .st .n { color: var(--mute); font-weight: normal; }
+  .sect > .st button { margin-left: auto; }
+  .sect .empty { color: var(--mute); font-size: 12px; padding: 4px; }
+  .sect .note { color: var(--mute); font-size: 11px; padding: 2px 4px; }
+  button.small { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 0 6px; cursor: pointer; font-size: 11px; }
+  button.small:hover { background: #eef1f5; }
+  .row { display: grid; grid-template-columns: 46px 1fr auto auto; gap: 6px; align-items: center; padding: 1px 2px; border-radius: 5px; }
+  .row:hover { background: #f5f6f8; }
+  .row.new .mv { box-shadow: inset 3px 0 0 var(--new); }
+  .row input.lv { width: 46px; padding: 1px 3px; border: 1px solid var(--line); border-radius: 5px; font: inherit; text-align: right; }
+  .row input.lv.evo { color: #7048e8; }
+  .x { border: none; background: none; color: var(--mute); cursor: pointer; font-size: 14px; padding: 0 4px; }
+  .x:hover { color: var(--bad); }
+  .mv { display: flex; align-items: center; gap: 5px; min-width: 0; padding-left: 4px; }
+  .mv .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ty { font-size: 10px; color: #fff; border-radius: 5px; padding: 0 4px; line-height: 15px; flex: none; width: 52px; text-align: center; }
+  .cat { font-size: 10px; color: var(--mute); width: 14px; flex: none; text-align: center; }
+  .pw { font-size: 11px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bad { color: var(--off); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .failtag { color: var(--bad); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 6px; padding: 0 0 0 4px; background: #fff; }
+  .chip.new { border-color: var(--new); box-shadow: inset 0 0 0 1px var(--new); }
+  .chip.gone { opacity: .55; text-decoration: line-through; }
+  .chip.locked .x { visibility: hidden; }
+  .gonelist { margin-top: 4px; font-size: 12px; color: var(--gone); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .gonelist .chip { border-color: #e9c98f; }
+  .lm { display: grid; grid-template-columns: 1fr auto; gap: 4px; align-items: center; padding: 1px 3px; border-radius: 5px; cursor: grab; user-select: none; }
+  .lm:hover { background: #f5f6f8; }
+  .lm.pick { background: var(--hold); }
+  .lm .how { grid-column: 1 / -1; font-size: 11px; color: var(--mute); padding-left: 62px; margin-top: -2px;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lm .add { display: flex; gap: 2px; }
+  .lm .add button { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 0 5px; cursor: pointer; font-size: 11px; }
+  .lm .add button:hover:not(:disabled) { background: var(--drop); border-color: #2b6cd8; }
+  .lm .add button:disabled { opacity: .3; cursor: default; }
+  .lm .legal { font-size: 10px; color: var(--new); font-weight: 600; }
+  .lm .illegal { font-size: 10px; color: var(--off); }
+  #banner { display: none; background: #ffe3e3; color: #8a1c1c; padding: 6px 14px; border-bottom: 1px solid #f1b0b0; }
+  #toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff;
+           padding: 6px 12px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.on { opacity: .92; }
+.inherit { background: #eef6ff; border: 1px solid #9cc3f5; border-radius: 7px; padding: 5px 6px; margin-bottom: 8px; }
+.inherit .st { display: flex; gap: 6px; align-items: center; font-weight: 600; margin-bottom: 4px; }
+.inherit .st button:first-of-type { margin-left: auto; }
+.inherit .chip.gone { text-decoration: none; border-color: #e9c98f; }
+.inherit .note { color: var(--mute); font-size: 11px; margin-top: 3px; }
+.fam { font-size: 12px; color: var(--mute); }
+.fam a { color: #2b6cd8; text-decoration: none; }
+.fam a.cur { color: var(--ink); font-weight: 600; }
+.fam a.ch { border-bottom: 2px solid var(--new); }
+.sp .pend { margin-left: auto; color: #2b6cd8; font-size: 11px; font-weight: 600; }
+.sp .pend + .warn { margin-left: 4px; }
+label.flow { font-size: 12px; white-space: nowrap; display: flex; align-items: center; gap: 4px; margin-left: auto; }
+label.flow + #saved { margin-left: 8px; }
+.evowarn { background: #fff4e6; border: 1px solid #f08c00; color: #7a3e00; border-radius: 6px; padding: 4px 8px; margin: 4px 0; font-size: 12px; }
+/* ---- review, family view, curve, drag order ---- */
+#progress { font-size: 12px; color: var(--mute); white-space: nowrap; }
+#progress b { color: var(--ink); }
+#lefttop select { width: 100%; }
+.sp.done .nm2 { color: var(--mute); }
+.sp .ok { color: var(--new); font-size: 12px; width: 12px; flex: none; }
+.head .acts { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+.head .acts button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 9px; cursor: pointer; font: inherit; }
+.head .acts button.on { background: #e6f6ec; border-color: var(--new); color: #1e6b3d; font-weight: 600; }
+.head .acts button:hover { background: #f0f2f5; }
+#curve { padding: 4px 14px 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#curve svg { display: block; width: 100%; height: 54px; }
+#curve .hints { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+#curve .hints span.w { color: #a14b00; }
+#curve .hints span.ok { color: var(--mute); }
+#right { grid-template-rows: auto auto 1fr; }
+.cols.famview { grid-template-columns: minmax(0, 1fr) 280px 280px; }
+#game.stages { display: flex; gap: 8px; overflow-x: auto; align-items: flex-start; }
+.stage.pane { flex: 1 0 250px; min-width: 250px; border: 1px solid var(--line); border-radius: 7px; padding: 4px; }
+.stage.pane.cur { border-color: #2b6cd8; box-shadow: 0 0 0 1px #2b6cd8; }
+.stagehead { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; padding: 2px 4px 4px; }
+.stagehead img { width: 32px; height: 32px; image-rendering: pixelated; }
+.stagehead .meta { color: var(--mute); font-weight: normal; font-size: 11px; }
+.stagehead .ok { color: var(--new); margin-left: auto; }
+/* side by side: type as a colour chip, power on hover, so names fit */
+.famview .ty { width: 9px; height: 13px; font-size: 0; padding: 0; border-radius: 3px; }
+.famview .lm .sub { padding-left: 30px; }
+.stage.pane .row { grid-template-columns: 40px 1fr auto; }
+.stage.pane .row .pw, .stage.pane .row .bad { display: none; }
+.stage.pane .row.illegal .nm { color: var(--off); }
+.stage.pane .row.fails .nm { color: var(--bad); font-weight: 700; }
+.stage.pane .row .failtag { display: none; }
+.stage.pane .row input.lv { width: 40px; }
+.stage.pane .sect > .st { flex-wrap: wrap; row-gap: 3px; }
+.row[draggable] { cursor: grab; }
+.row.dropbefore { box-shadow: 0 -3px 0 #2b6cd8; }
+.sect.dropend .rows { box-shadow: 0 3px 0 #2b6cd8; }
+.sect.dropauto > .st { background: var(--drop); border-radius: 5px; }
+.tmtag { font-size: 9px; font-weight: 700; color: #1971c2; border: 1px solid #a5c8f0; border-radius: 4px; padding: 0 3px; flex: none; }
+.has { font-size: 9px; font-weight: 700; color: #1e6b3d; background: #e6f6ec; border-radius: 4px; padding: 0 3px; flex: none; }
+.lm .sub { grid-column: 1 / -1; display: flex; gap: 8px; font-size: 11px; color: var(--mute); padding-left: 62px; margin-top: -2px; min-width: 0; }
+.lm .st3 { font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; color: #4b5563; }
+.lm .sub .lock { color: var(--mute); white-space: nowrap; }
+.lm .sub .lock.fails { color: var(--bad); font-weight: 600; }
+.sp .offl { margin-left: auto; color: var(--off); font-size: 11px; }
+.sp .offl + .warn, .sp .pend + .offl { margin-left: 4px; }
+.lm .sub .gen { color: #6b5bd2; }
+.lm .sub .how { padding: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv .legal, .mv .illegal, .mv .has { flex: none; }
+.newer { display: inline-flex; gap: 2px; margin-left: 4px; }
+.sect > .st .newer { margin-left: auto; }
+.sect > .st .newer button { margin-left: 0; }
+.sect > .st .newer + button { margin-left: 4px; }
+/* ---- abilities (G6-c) ---- */
+.abl { display: grid; grid-template-columns: repeat(3, 190px) auto; gap: 2px 8px; align-items: start; font-size: 12px; }
+.abl .lab { color: var(--mute); font-size: 11px; }
+.abl select { width: 190px; padding: 2px 4px; }
+.abl select.ch { border-color: var(--new); box-shadow: inset 0 0 0 1px var(--new); }
+.abl .d { color: var(--mute); font-size: 11px; line-height: 1.25; }
+.abl .d.fails { color: var(--bad); font-weight: 600; }
+.abl .rs { grid-row: 2; grid-column: 4; align-self: center; }
+.abl .fixed { grid-column: 1 / -1; color: var(--mute); }
+/* ---- base stat sliders ---- */
+.statp { display: grid; grid-template-columns: repeat(2, auto); gap: 1px 18px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.statp .sr { display: grid; grid-template-columns: 30px 230px 30px 30px 18px; align-items: center; gap: 4px; }
+.statp .sl { color: var(--mute); }
+.statp .v { text-align: right; font-weight: 600; }
+.statp .v.ch { color: var(--new); }
+.statp .dlt { font-size: 10px; color: var(--mute); }
+.statp .dlt.up { color: var(--new); } .statp .dlt.dn { color: var(--bad); }
+.statp .rail { position: relative; height: 22px; }
+.statp input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+.statp input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; margin-top: 0;
+  background: repeating-linear-gradient(to right, #b9c1cc 0 1px, transparent 1px calc(100% * 5 / 254)), #edf0f4; }
+.statp input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 16px; margin-top: -4px; border-radius: 4px; background: var(--ink); cursor: grab; }
+.statp input[type=range].ch::-webkit-slider-thumb { background: var(--new); }
+.statp input[type=range]::-moz-range-track { height: 8px; border-radius: 4px;
+  background: repeating-linear-gradient(to right, #b9c1cc 0 1px, transparent 1px calc(100% * 5 / 254)), #edf0f4; }
+.statp input[type=range]::-moz-range-thumb { width: 12px; height: 16px; border: 0; border-radius: 4px; background: var(--ink); }
+.statp .orig { position: absolute; top: 1px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid #c4a35a; transform: translateX(-4px); pointer-events: none; }
+.statp .rs { border: none; background: none; cursor: pointer; color: var(--mute); font-size: 13px; padding: 0; }
+.statp .rs:hover { color: var(--ink); }
+.statp .tot { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; color: var(--mute); margin-top: 1px; }
+.statp .tot b { color: var(--ink); }
+.statp .fixed { grid-column: 1 / -1; color: var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Movepools</h1>
+  <span class="hint">Drag moves into a list (drop between two moves to set the level, on the list title to place it by power),
+    drag rows to reorder. Abilities and base stats: at the top (sliders move in 5s, ▾ = original). Saves by itself. Ctrl+Z / Ctrl+Y undo, D = done and next.
+    Then <code>py jade/tools/jade.py movepools apply</code> and build.</span>
+  <label class="flow" title="Hide newer moves in the two right-hand columns">Moves up to
+    <select id="maxgen"><option value="9">Gen 9</option><option value="8">Gen 8</option><option value="7">Gen 7</option>
+      <option value="6">Gen 6</option><option value="5">Gen 5</option><option value="4">Gen 4</option><option value="3">Gen 3</option></select></label>
+  <span id="progress"></span>
+  <label class="flow" title="Show every stage of the family's level-up list next to each other"><input type="checkbox" id="famview"> Families side by side</label>
+  <label class="flow" title="When on, a change to a Pokémon is also made to its evolutions (levels shifted to fit their lists)"><input type="checkbox" id="flow"> Changes flow to evolutions</label>
+  <span id="saved">loading…</span>
+</header>
+<div id="banner"></div>
+<main>
+  <div id="left">
+    <div id="lefttop">
+      <input type="search" id="spq" placeholder="Find a Pokémon (name or dex no.)">
+      <select id="spfilter">
+        <option value="all">All Pokémon</option><option value="todo">Not reviewed yet</option><option value="done">Reviewed</option>
+        <option value="changed">Changed</option><option value="off">◆ Has illegal moves (allowed)</option><option value="bad">⚠ Has problems: a move that will fail, or a lost evolution move</option>
+        <option value="pend">↓ Waiting for its pre-evolution's changes</option>
+        <option value="abil">Abilities changed</option><option value="stats">Base stats changed</option>
+      </select>
+    </div>
+    <div id="splist"></div>
+  </div>
+  <div id="right">
+    <div class="head" id="head"></div>
+    <div id="curve"></div>
+    <div class="cols" id="cols">
+      <div class="col">
+        <h3>In this game <span class="n" id="gamecount"></span></h3>
+        <div class="scroll" id="game"></div>
+      </div>
+      <div class="col">
+        <h3>Could learn (legal) <span class="n" id="learncount"></span></h3>
+        <div class="tools">
+          <input type="search" id="lq" placeholder="Filter (name or type)">
+          <select id="lsort"><option value="lv">by level</option><option value="name">by name</option>
+            <option value="type">by type</option><option value="power">by power</option><option value="acc">by accuracy</option><option value="pp">by PP</option></select>
+        </div>
+        <div class="scroll" id="learn"></div>
+      </div>
+      <div class="col">
+        <h3>All moves <span class="n" id="allcount"></span></h3>
+        <div class="tools">
+          <input type="search" id="aq" placeholder="Search moves">
+          <select id="atype"><option value="">any type</option></select>
+          <select id="acat"><option value="">any kind</option><option>Physical</option><option>Special</option><option>Status</option></select>
+          <select id="asort"><option value="name">by name</option><option value="power">by power</option><option value="acc">by accuracy</option>
+            <option value="pp">by PP</option><option value="type">by type</option><option value="legal">legal first</option></select>
+        </div>
+        <div class="scroll" id="all"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+<script>
+const TYPE_COLOR = { Normal: "#9a9a7a", Fire: "#e5662b", Water: "#4c7fe0", Electric: "#d9b20f", Grass: "#5ca43a",
+  Ice: "#5bbcbc", Fighting: "#b5302a", Poison: "#923d92", Ground: "#c9a24a", Flying: "#8a76d8", Psychic: "#e8507a",
+  Bug: "#8a9c1c", Rock: "#a8902f", Ghost: "#674f8c", Dragon: "#5a36e0", Dark: "#5f4b3e", Steel: "#8e8eab", Fairy: "#d97fa0",
+  Stellar: "#40b5a5", Mystery: "#888" };
+const CAT = { Physical: "⚔", Special: "✦", Status: "•" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let D, MV = {}, SP = {}, ABL = {}, ablOptions = "", E, cur = null, fileHash = "", picked = null, saveTimer = null;
+let flow = localStorage.getItem("mpFlow") !== "0", famView = localStorage.getItem("mpFam") === "1";
+const TEACH = new Set(), UNIV = new Set();
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 3200); }
+
+async function load() {
+  const r = await fetch("/api/data");
+  D = await r.json();
+  D.moves.forEach(m => MV[m.c] = m);
+  D.species.forEach(s => SP[s.const] = s);
+  D.abilities.forEach(a => ABL[a.c] = a);
+  ablOptions = D.abilities.map(a => `<option value="${a.c}">${esc(a.n)}${a.d ? ` — ${esc(a.d)}` : ""}</option>`).join("");
+  D.teachMoves.forEach(m => TEACH.add(m));
+  D.universal.forEach(m => UNIV.add(m));
+  E = D.edits; fileHash = D.fileHash; E.abilities = E.abilities || {}; E.stats = E.stats || {};
+  lastState = JSON.stringify(E);
+  for (const t of [...new Set(D.moves.map(m => m.t))].sort()) $("atype").insertAdjacentHTML("beforeend", `<option>${t}</option>`);
+  $("saved").textContent = "loaded";
+  $("spfilter").value = localStorage.getItem("mpFilter") || "all";
+  select(location.hash.slice(1) && SP[location.hash.slice(1)] ? location.hash.slice(1) : D.species[0].const);
+}
+
+// ---------------------------------------------------------------- the species' lists, edits on top of the game data
+const levelUp = s => (s.levelSym && E.levelUp[s.levelSym]) || s.levelUp;
+const egg = s => (s.eggSym && E.egg[s.eggSym]) || s.egg;
+const teachCh = s => E.teachable[s.teachKey] || { add: [], remove: [] };
+function teachable(s) {
+  const ch = teachCh(s);
+  const set = new Set(s.teachable); ch.add.forEach(m => set.add(m)); ch.remove.forEach(m => set.delete(m));
+  return [...set];
+}
+function legalSet(s) {
+  const L = new Set(Object.keys(s.learnable));
+  s.orasLevelUp.forEach(([, m]) => L.add(m)); s.orasEgg.forEach(m => L.add(m));
+  s.teachable.forEach(m => L.add(m)); s.levelUp.forEach(([, m]) => L.add(m)); s.egg.forEach(m => L.add(m));
+  return L;
+}
+function inGame(s) { return new Set([...levelUp(s).map(r => r[1]), ...teachable(s), ...egg(s)]); }
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const sortLv = l => [...l].sort((a, b) => a[0] - b[0]);
+// Abilities: [slot 1, slot 2, hidden]. Only a change from the vanilla three is kept in E.abilities.
+const ablBase = s => s.vanillaAbilities || s.gameAbilities;
+const abilities = s => (E.abilities || {})[s.const] || ablBase(s);
+const ablChanged = s => !!(E.abilities || {})[s.const];
+const ablName = c => c === "ABILITY_NONE" ? "none" : (ABL[c] ? ABL[c].n : titleCase(c.replace("ABILITY_", "")));
+function ablFails(s, c) {
+  const k = ABL[c] && ABL[c].lock;
+  return !!k && !k.species.some(p => s.const === p || s.const.startsWith(p + "_"));
+}
+function putAbilities(s, slots) {
+  E.abilities = E.abilities || {};
+  if (same(slots, ablBase(s))) delete E.abilities[s.const]; else E.abilities[s.const] = slots;
+}
+// Sets one slot. With flow on, an evolution that had the same ability in that slot gets the new one too.
+function setAbility(s, slot, c) {
+  const before = abilities(s), after = [...before];
+  if (before[slot] === c) return;
+  after[slot] = c;
+  putAbilities(s, after);
+  const also = [];
+  if (flow) for (const d of descendants(s)) {
+    if (!d.vanillaAbilities || abilities(d)[slot] !== before[slot]) continue;
+    const a = [...abilities(d)]; a[slot] = c; putAbilities(d, a); also.push(d.name);
+  }
+  save(); renderAll();
+  toast(`${s.name}: ${["ability 1", "ability 2", "hidden ability"][slot]} is now ${ablName(c)}.${ablFails(s, c) ? ` ⚠ ${ABL[c].lock.text}.` : ""}${alsoMsg(also)}`);
+}
+function resetAbilities(s) {
+  putAbilities(s, ablBase(s));
+  save(); renderAll(); toast(`${s.name}: abilities back to ${ablBase(s).filter(a => a !== "ABILITY_NONE").map(ablName).join(" / ")}`);
+}
+// Base stats: E.stats[SPECIES] = [hp, atk, def, spa, spd, spe], kept only when different from vanilla.
+const STAT_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"], STAT_LABELS = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
+const statBase = s => s.vanillaBase || s.base;
+function stats(s) {
+  const e = (E.stats || {})[s.const];
+  return e ? Object.fromEntries(STAT_KEYS.map((k, i) => [k, e[i]])) : statBase(s);
+}
+const statsChanged = s => !!(E.stats || {})[s.const];
+const bst = st => STAT_KEYS.reduce((a, k) => a + st[k], 0);
+// A slider position -> a stat: multiples of 5, and the original value when it is within 2 of it.
+function snapStat(raw, orig) {
+  raw = Math.max(1, Math.min(255, Math.round(raw)));
+  if (Math.abs(raw - orig) <= 2) return orig;
+  return Math.max(5, Math.min(255, Math.round(raw / 5) * 5));
+}
+function setStat(s, k, v) {
+  const st = { ...stats(s), [k]: v };
+  E.stats = E.stats || {};
+  if (STAT_KEYS.every(x => st[x] === statBase(s)[x])) delete E.stats[s.const];
+  else E.stats[s.const] = STAT_KEYS.map(x => st[x]);
+  save(); renderAll();
+}
+function changed(s) {
+  return statsChanged(s) || ablChanged(s) || !same(sortLv(levelUp(s)), sortLv(s.orasLevelUp)) || (s.eggSym && !same([...egg(s)].sort(), [...s.orasEgg].sort()))
+    || (E.teachable[s.teachKey] && (teachCh(s).add.length || teachCh(s).remove.length));
+}
+function illegal(s) { const L = legalSet(s); return [...inGame(s)].filter(m => !L.has(m)); }
+// A move that will fail when s uses it (Burn Up without the Fire type, Dark Void on anyone but Darkrai...).
+function fails(s, c) {
+  const k = MV[c] && MV[c].lock; if (!k) return false;
+  if (k.type) return !sTypes(s).includes(k.type);
+  return !k.species.some(p => s.const === p || s.const.startsWith(p + "_"));
+}
+const failing = s => [...inGame(s)].filter(c => fails(s, c));
+function evoLost(s) { const lv = levelUp(s); return s.evoMoves.filter(e => !lv.some(r => r[1] === e.move)); }
+const isDone = s => (E.reviewed || []).includes(s.const);
+const isDmg = m => m && m.k !== "Status" && m.p > 1;
+
+// ---------------------------------------------------------------- edits
+function setLevelUp(s, list) { E.levelUp[s.levelSym] = sortLv(list); save(); }
+function setEgg(s, list) { E.egg[s.eggSym] = [...new Set(list)]; save(); }
+function teachEdit(s, move, on) {
+  const ch = E.teachable[s.teachKey] = E.teachable[s.teachKey] || { add: [], remove: [] };
+  const base = s.teachable.includes(move);
+  ch.add = ch.add.filter(m => m !== move); ch.remove = ch.remove.filter(m => m !== move);
+  if (on && !base) ch.add.push(move);
+  if (!on && base) ch.remove.push(move);
+  if (!ch.add.length && !ch.remove.length) delete E.teachable[s.teachKey];
+  save();
+}
+function setDone(list, on) {
+  const r = new Set(E.reviewed || []);
+  list.forEach(s => on ? r.add(s.const) : r.delete(s.const));
+  E.reviewed = [...r].sort(); save();
+}
+
+// Where a new move goes in the level-up list. An attack goes between the attacks around its power
+// (after the last weaker one, before the first stronger one); a status move at its level in other games.
+function guessLevel(s, move) {
+  const m = MV[move], list = sortLv(levelUp(s)).filter(r => r[1] !== move);
+  const last = list.length ? list[list.length - 1][0] : 1;
+  if (!isDmg(m)) {
+    const h = s.learnable[move];
+    return h && h.lv != null ? { lv: h.lv, why: "its level in other games" } : { lv: Math.min(100, last + 3), why: "end of the list" };
+  }
+  const d = list.filter(r => r[0] > 0 && isDmg(MV[r[1]]));
+  const j = d.findIndex(r => MV[r[1]].p > m.p);
+  if (j === -1) {
+    const a = d.length ? d[d.length - 1][0] : 1;
+    return { lv: Math.min(100, a + 4), why: d.length ? `strongest attack, after ${MV[d[d.length - 1][1]].n} (${MV[d[d.length - 1][1]].p})` : "first attack" };
+  }
+  const b = d[j][0], a = j > 0 ? d[j - 1][0] : 1;
+  return { lv: b - a >= 2 ? Math.round((a + b) / 2) : a,
+           why: `by power: ${j > 0 ? `after ${MV[d[j - 1][1]].n} (${MV[d[j - 1][1]].p}), ` : ""}before ${MV[d[j][1]].n} (${MV[d[j][1]].p})` };
+}
+// The level for a move dropped at position i of a sorted list (between rows i-1 and i).
+function levelAt(list, i) {
+  const a = i > 0 ? list[i - 1][0] : null, b = i < list.length ? list[i][0] : null;
+  if (a == null && b == null) return 1;
+  if (a == null) return b;
+  if (b == null) return Math.min(100, a + 3);
+  return b - a >= 2 ? Math.round((a + b) / 2) : a;
+}
+
+// ---------------------------------------------------------------- family: changes flow down to evolutions
+// Where a move added to `par` at level L goes in its evolution `d`: shift it like the ORAS lists shift the
+// move nearest to L that both learn (Bulbasaur Double-Edge 27 -> Ivysaur 31, so a move at 27 goes to 31).
+function mapLevel(par, d, L) {
+  if (L === 0) return 1;
+  const dl = new Map();      // move -> every level d learns it at (some moves are listed twice: Lv1 and Lv7)
+  d.orasLevelUp.forEach(([l, m]) => { if (l > 0) dl.set(m, [...(dl.get(m) || []), l]); });
+  let best = null;
+  for (const [l, m] of par.orasLevelUp) {
+    if (l <= 0 || !dl.has(m)) continue;
+    const dist = Math.abs(l - L);
+    const dLv = dl.get(m).reduce((x, y) => Math.abs(y - l) < Math.abs(x - l) ? y : x);
+    if (!best || dist < best.dist || (dist === best.dist && l < best.l)) best = { dist, l, off: dLv - l };
+  }
+  return Math.max(1, Math.min(100, L + (best ? best.off : 0)));
+}
+const lvMap = s => { const m = new Map(); levelUp(s).forEach(([l, c]) => { if (!m.has(c)) m.set(c, l); }); return m; };
+const orasLv = s => { const m = new Map(); s.orasLevelUp.forEach(([l, c]) => { if (!m.has(c)) m.set(c, l); }); return m; };
+function wantLevel(par, d, m) {
+  const pl = lvMap(par).get(m), po = orasLv(par).get(m), dO = orasLv(d).get(m);
+  return dO != null && pl === po ? dO : mapLevel(par, d, pl);
+}
+const descendants = s => { const out = [], q = [...(s.evos || [])]; while (q.length) { const x = SP[q.shift()]; if (x) { out.push(x); q.push(...(x.evos || [])); } } return out; };
+
+// Runs fn (an edit of s), then repeats what changed in s down its evolutions. Returns the names changed.
+function edit(s, fn) {
+  const before = { lv: lvMap(s), tm: new Set(teachable(s)) };
+  fn();
+  if (!flow || !s.evos || !s.evos.length) return [];
+  const after = { lv: lvMap(s), tm: new Set(teachable(s)) };
+  const lvMoves = [...new Set([...before.lv.keys(), ...after.lv.keys()])].filter(m => before.lv.get(m) !== after.lv.get(m));
+  const tmMoves = [...new Set([...before.tm, ...after.tm])].filter(m => before.tm.has(m) !== after.tm.has(m));
+  if (!lvMoves.length && !tmMoves.length) return [];
+  const touched = [], queue = s.evos.map(e => [s, e]);
+  while (queue.length) {
+    const [par, dc] = queue.shift(), d = SP[dc];
+    if (!d) continue;
+    let ch = false;
+    if (d.levelSym && d.levelSym !== par.levelSym && lvMoves.length) {
+      let list = sortLv(levelUp(d)).map(r => [...r]);
+      const pl = lvMap(par), pO = orasLv(par), dO = orasLv(d);
+      for (const m of lvMoves) {
+        const n = list.filter(r => r[1] === m).length;
+        if (pl.has(m)) {
+          const want = wantLevel(par, d, m);
+          if (!n) { list.push([want, m]); ch = true; }
+          else if (n === 1 && list.find(r => r[1] === m)[0] !== want) { list = list.map(r => r[1] === m ? [want, m] : r); ch = true; }
+        } else if (n && (pO.has(m) || !dO.has(m))) { list = list.filter(r => r[1] !== m); ch = true; }
+      }
+      if (ch) E.levelUp[d.levelSym] = sortLv(list);
+    }
+    if (d.teachKey && d.teachKey !== par.teachKey) {
+      const pt = new Set(teachable(par)), dt = new Set(teachable(d));
+      for (const m of tmMoves) {
+        if (UNIV.has(m) || pt.has(m) === dt.has(m)) continue;
+        teachEdit(d, m, pt.has(m)); ch = true;
+      }
+    }
+    if (ch) touched.push(d.name);
+    (d.evos || []).forEach(e => queue.push([d, e]));
+  }
+  if (touched.length) save();
+  return touched;
+}
+const alsoMsg = t => t.length ? ` Also: ${t.join(", ")}.` : "";
+
+// Changes made to the pre-evolution that this one doesn't have yet (made before it flowed, or with flow off).
+function pending(s) {
+  const par = SP[s.prevo];
+  if (!par) return [];
+  const out = [], skip = new Set((E.dismissed || {})[s.const] || []);
+  if (s.levelSym && s.levelSym !== par.levelSym) {
+    const curL = lvMap(s), pl = lvMap(par), pO = orasLv(par), sO = orasLv(s);
+    for (const [m] of pl) if (!pO.has(m) && !curL.has(m)) out.push({ k: "lv+", m, lv: mapLevel(par, s, pl.get(m)) });
+    for (const [m] of pO) if (!pl.has(m) && curL.has(m) && sO.has(m)) out.push({ k: "lv-", m });
+  }
+  if (s.teachKey && s.teachKey !== par.teachKey) {
+    const t = new Set(teachable(s));
+    teachCh(par).add.forEach(m => { if (!t.has(m)) out.push({ k: "tm+", m }); });
+    teachCh(par).remove.forEach(m => { if (t.has(m) && !UNIV.has(m)) out.push({ k: "tm-", m }); });
+  }
+  return out.filter(p => !skip.has(`${p.k}:${p.m}`));
+}
+function takePending(s, list) {   // call inside edit(s, ...) so it flows on to s's evolutions
+  let lv = levelUp(s).map(r => [...r]), lvCh = false;
+  for (const p of list) {
+    if (p.k === "lv+") { lv.push([p.lv, p.m]); lvCh = true; }
+    else if (p.k === "lv-") { lv = lv.filter(r => r[1] !== p.m); lvCh = true; }
+    else teachEdit(s, p.m, p.k === "tm+");
+  }
+  if (lvCh) setLevelUp(s, lv);
+}
+function skipPending(s, list) {
+  E.dismissed = E.dismissed || {};
+  const d = new Set(E.dismissed[s.const] || []);
+  list.forEach(p => d.add(`${p.k}:${p.m}`));
+  E.dismissed[s.const] = [...d].sort();
+  save();
+}
+// "Start from Gen N": this one and (with flow on) each evolution take their own Gen N list.
+function useGen(s, g) {
+  const who = [s, ...(flow ? descendants(s) : [])].filter(x => x.levelSym && x.newer && x.newer[g]);
+  const seen = new Set();
+  for (const x of who) { if (seen.has(x.levelSym)) continue; seen.add(x.levelSym); E.levelUp[x.levelSym] = sortLv(x.newer[g]); }
+  save();
+  return who.map(x => x.name);
+}
+
+function addTo(where, move, s = SP[cur], at = null) {
+  const m = MV[move]; if (!m) return;
+  if (where === "lv") {
+    if (!s.levelSym) return toast(`${s.name} has no level-up list`);
+    const list = sortLv(levelUp(s)).map(r => [...r]);
+    if (list.some(r => r[1] === move)) return toast(`${m.n} is already in ${s.name}'s level-up list`);
+    let lv, why;
+    if (at != null) { lv = levelAt(list, at); list.splice(at, 0, [lv, move]); why = "where you dropped it"; }
+    else { ({ lv, why } = guessLevel(s, move)); list.push([lv, move]); }
+    const t = edit(s, () => setLevelUp(s, list));
+    renderAll(move, s);
+    toast(`${m.n} → ${s.name} Lv${lv || " evo"} (${why}).${teachable(s).includes(move) ? " It's also a TM for it." : ""}${fails(s, move) ? ` ⚠ It will fail: ${m.lock.text}.` : ""}${alsoMsg(t)}`);
+    return;
+  } else if (where === "tm") {
+    if (!TEACH.has(move)) return toast(`${m.n} isn't a TM or tutor move in this game. Add it as level-up or egg instead.`);
+    if (teachable(s).includes(move)) return toast(`${m.n} is already teachable`);
+    const t = edit(s, () => teachEdit(s, move, true)); toast(`${m.n} can now be taught to ${s.name}.${alsoMsg(t)}`);
+  } else if (where === "egg") {
+    if (!s.eggSym) return toast(`${s.name} has no egg moves of its own. They come from its first stage.`);
+    if (egg(s).includes(move)) return toast(`${m.n} is already an egg move`);
+    setEgg(s, [...egg(s), move]); toast(`${m.n} added as an egg move`);
+  }
+  renderAll();
+}
+
+// ---------------------------------------------------------------- save, undo
+let undoStack = [], redoStack = [], lastState = null, cpOpen = false, restoring = false;
+function checkpoint() {          // one undo step per user action: every save in the same task shares it
+  if (restoring || cpOpen) return;
+  undoStack.push(lastState); if (undoStack.length > 300) undoStack.shift();
+  redoStack = []; cpOpen = true;
+  queueMicrotask(() => { cpOpen = false; lastState = JSON.stringify(E); });
+}
+function restore(from, to, word) {
+  if (!from.length) return toast(`Nothing to ${word}`);
+  to.push(JSON.stringify(E));
+  E = JSON.parse(from.pop()); lastState = JSON.stringify(E);
+  restoring = true; save(); restoring = false;
+  renderAll(); toast(word === "undo" ? "Undone" : "Redone");
+}
+function save() {
+  checkpoint();
+  $("saved").textContent = "saving…"; $("saved").className = "";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", "X-Movepools-Base": fileHash },
+                                         body: JSON.stringify(E) });
+    if (r.status === 409) {
+      $("saved").textContent = "not saved"; $("saved").className = "err";
+      $("banner").style.display = "block";
+      $("banner").textContent = "movepools.json was changed somewhere else since this page loaded. Reload the page (your last change here is lost).";
+      return;
+    }
+    if (!r.ok) { $("saved").textContent = "save failed"; $("saved").className = "err"; return; }
+    fileHash = (await r.json()).fileHash;
+    $("saved").textContent = "saved " + new Date().toLocaleTimeString();
+  }, 400);
+}
+
+// ---------------------------------------------------------------- rendering
+const titleCase = s => s.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+const typePill = t => `<span class="ty" style="background:${TYPE_COLOR[t] || "#888"}">${esc(t)}</span>`;
+const pw = m => m.k === "Status" ? `<span class="pw">${m.a ? m.a + "%" : "—"}</span>` : `<span class="pw">${m.p || "—"} / ${m.a || "—"}</span>`;
+const stats3 = (m, s) => `<span class="st3" title="power · accuracy · PP · generation">${isDmg(m) ? m.p : m.k === "Status" ? "status" : "var"} · ${m.a ? m.a + "%" : "—"} · ${m.pp}pp · <span class="gen">Gen ${m.g}</span></span>${m.lock ? (fails(s, m.c) ? `<span class="lock fails">⚠ fails for ${esc(s.name)}: ${esc(m.lock.text)}</span>` : `<span class="lock">(${esc(m.lock.text)})</span>`) : ""}`;
+const maxGen = () => +$("maxgen").value;
+const sTypes = s => [...new Set(s.types.map(t => titleCase(t.replace("TYPE_", ""))))];
+function mvCell(c, extra = "") {
+  const m = MV[c] || { n: c, t: "Mystery", k: "Status" };
+  return `<span class="mv" title="${esc(`${m.n}: ${m.t}, ${m.k}${m.p ? ", power " + m.p : ""}${m.a ? ", accuracy " + m.a : ""}, ${m.pp} PP`)}">${typePill(m.t)}<span class="cat">${CAT[m.k] || ""}</span><span class="nm">${esc(m.n)}</span>${extra}</span>`;
+}
+// Where the species already has a move: small tags.
+function hasTags(s, c) {
+  const t = [];
+  if (levelUp(s).some(r => r[1] === c)) t.push(`<span class="has" title="In its level-up list">Lv ✓</span>`);
+  if (teachable(s).includes(c)) t.push(`<span class="has" title="It can already learn this by TM or tutor">TM ✓</span>`);
+  if (egg(s).includes(c)) t.push(`<span class="has" title="Egg move">Egg ✓</span>`);
+  return t.join("");
+}
+
+function renderProgress() {
+  const n = (E.reviewed || []).filter(c => SP[c]).length;
+  $("progress").innerHTML = `Reviewed <b>${n}</b> / ${D.species.length}`;
+}
+
+function renderLeft() {
+  const q = $("spq").value.trim().toLowerCase(), f = $("spfilter").value;
+  const out = [];
+  for (const s of D.species) {
+    if (q && !(s.name.toLowerCase().includes(q) || String(s.dex) === q)) continue;
+    const ch = changed(s), off = illegal(s).length, bad = failing(s).length + evoLost(s).length, pend = pending(s).length, done = isDone(s);
+    if ((f === "changed" && !ch) || (f === "bad" && !bad) || (f === "off" && !off) || (f === "pend" && !pend) || (f === "abil" && !ablChanged(s)) || (f === "stats" && !statsChanged(s)) || (f === "todo" && done) || (f === "done" && !done)) continue;
+    out.push(`<div class="sp${s.const === cur ? " sel" : ""}${ch ? " changed" : ""}${done ? " done" : ""}" data-sp="${s.const}">
+      <span class="dex">${s.dex}</span><span class="ok">${done ? "✓" : ""}</span><img src="/icon/${s.const}.png" alt="" loading="lazy"><span class="nm2">${esc(s.name)}${s.form ? ` <span class="meta">(${s.form.replace(/^is|Form$/g, "")})</span>` : ""}</span>
+      ${pend ? `<span class="pend" title="its pre-evolution has changes it doesn't">↓${pend}</span>` : ""}${off ? `<span class="offl" title="moves it can't learn in any official game (allowed)">◆${off}</span>` : ""}${bad ? `<span class="warn" title="a move that will fail for it, or a move it needs to evolve is gone">⚠ ${bad}</span>` : ""}</div>`);
+  }
+  $("splist").innerHTML = out.join("") || `<div class="empty" style="padding:8px;color:var(--mute)">No Pokémon match.</div>`;
+  renderProgress();
+}
+
+function family(s) {      // the whole line, first stage first
+  let root = s; while (root.prevo && SP[root.prevo]) root = SP[root.prevo];
+  const out = [], q = [root];
+  while (q.length) { const x = q.shift(); out.push(x); (x.evos || []).forEach(e => SP[e] && q.push(SP[e])); }
+  return out;
+}
+function familyLine(s) {
+  const f = family(s);
+  if (f.length < 2) return "";
+  return `<div class="fam">${f.map(x => `<a href="#${x.const}" data-sp="${x.const}" class="${x.const === s.const ? "cur" : ""}${changed(x) ? " ch" : ""}">${isDone(x) ? "✓ " : ""}${esc(x.name)}${pending(x).length ? " ↓" : ""}</a>`).join(" › ")}</div>`;
+}
+
+function renderHead() {
+  const s = SP[cur], fam = famView ? family(s) : [s];
+  const allDone = fam.every(isDone);
+  $("head").innerHTML = `<img src="/icon/${s.const}.png" alt=""><div><h2>${esc(s.name)} <span class="meta">#${s.dex}</span></h2>
+    <div class="meta">${sTypes(s).map(typePill).join(" ")}</div></div>
+    ${ablHTML(s)}
+    ${statsHTML(s)}
+    <div>${s.sharedWith.length ? `<div class="meta">Same lists as: ${s.sharedWith.map(esc).join(", ")}</div>` : ""}
+    ${familyLine(s)}</div>
+    <div class="acts"><button id="donebtn" class="${allDone ? "on" : ""}" title="Mark ${famView && fam.length > 1 ? "the whole family" : "it"} reviewed and go to the next one not reviewed (key D)">${allDone ? "✓ Reviewed" : "Done → next (D)"}</button>
+      <button id="nextbtn" title="Next Pokémon not reviewed yet">Next not reviewed ›</button></div>`;
+  const a3 = abilities(s);
+  $("head").querySelectorAll("select[data-slot]").forEach(el => el.value = a3[+el.dataset.slot]);
+}
+
+function statsHTML(s) {
+  const st = stats(s), base = statBase(s);
+  if (!s.vanillaBase)
+    return `<div class="statp"><span class="fixed">${STAT_KEYS.map((k, i) => `${STAT_LABELS[i]} <b>${st[k]}</b>`).join(" · ")} = ${bst(st)}
+      (written in a way the page can't change)</span></div>`;
+  const pct = v => `calc(6px + (100% - 12px) * ${(v - 1) / 254})`;     // where value v sits on the rail (12px thumb)
+  const delta = (v, o) => v === o ? "" : `<span class="dlt ${v > o ? "up" : "dn"}">${v > o ? "+" : ""}${v - o}</span>`;
+  const rows = STAT_KEYS.map((k, i) => `<div class="sr" title="Original ${base[k]}. Moves in steps of 5; it stops at the original too.">
+      <span class="sl">${STAT_LABELS[i]}</span>
+      <span class="rail"><input type="range" min="1" max="255" step="1" value="${st[k]}" data-stat="${k}" class="${st[k] !== base[k] ? "ch" : ""}">
+        <span class="orig" style="left:${pct(base[k])}" title="original ${base[k]}"></span></span>
+      <span class="v${st[k] !== base[k] ? " ch" : ""}" data-v="${k}">${st[k]}</span><span data-d="${k}">${delta(st[k], base[k])}</span>
+      ${st[k] !== base[k] ? `<button class="rs" data-stat-reset="${k}" title="Back to ${base[k]}">↺</button>` : "<span></span>"}</div>`);
+  // Two columns: HP Atk Def on the left, SpA SpD Spe on the right.
+  const order = [0, 3, 1, 4, 2, 5].map(i => rows[i]).join("");
+  return `<div class="statp">${order}<div class="tot">Total <b data-bst>${bst(st)}</b>${bst(st) !== bst(base) ? ` <span>(original ${bst(base)}, ${bst(st) > bst(base) ? "+" : ""}${bst(st) - bst(base)})</span>` : ""}
+    ${statsChanged(s) ? `<button class="small" data-stats-reset="1" title="All six back to the original">↺ all</button>` : ""}</div></div>`;
+}
+
+function ablHTML(s) {
+  if (!s.vanillaAbilities)
+    return `<div class="abl"><span class="fixed">Abilities: ${s.gameAbilities.filter(a => a !== "ABILITY_NONE").map(ablName).join(" / ")}
+      (shared by all its forms, so they can't be changed here)</span></div>`;
+  const cur3 = abilities(s), base = ablBase(s), labels = ["Ability 1", "Ability 2", "Hidden ability"];
+  const none = ["", `<option value="ABILITY_NONE">— none (it always gets ability 1)</option>`, `<option value="ABILITY_NONE">— none</option>`];
+  const desc = (c, i) => {
+    if (c === "ABILITY_NONE") return i === 1 ? "Every one gets ability 1." : "";
+    const a = ABL[c]; if (!a) return "";
+    return ablFails(s, c) ? `<span class="d fails">⚠ ${esc(a.lock.text)}</span>` : `<span class="d">${esc(a.d)} <i>(Gen ${a.g})</i></span>`;
+  };
+  return `<div class="abl">${labels.map((l, i) => `<span class="lab">${l}${cur3[i] !== base[i] ? ` <span title="vanilla">· was ${esc(ablName(base[i]))}</span>` : ""}</span>`).join("")}<span></span>
+    ${cur3.map((c, i) => `<select data-slot="${i}" class="${c !== base[i] ? "ch" : ""}" title="${esc(c === "ABILITY_NONE" ? "" : (ABL[c]?.d || ""))}">${none[i]}${ablOptions}</select>`).join("")}
+    ${ablChanged(s) ? `<button class="small rs" data-abl-reset="1" title="Back to ${esc(base.filter(a => a !== "ABILITY_NONE").map(ablName).join(" / "))}">↺ original</button>` : "<span></span>"}
+    ${cur3.map((c, i) => `<span>${desc(c, i)}</span>`).join("")}</div>`;
+}
+
+// ---------------------------------------------------------------- level curve
+function renderCurve() {
+  const s = SP[cur], lv = sortLv(levelUp(s)).filter(r => MV[r[1]]), types = sTypes(s);
+  const from = s.fromLevel || 1, to = s.evoLevel || 100;
+  const maxL = Math.max(60, ...lv.map(r => r[0]));
+  const W = 1000, H = 54, X = l => 8 + (Math.max(l, 1) - 1) / (maxL - 1) * (W - 16);
+  const parts = [];
+  // the levels it is normally used at
+  parts.push(`<rect x="${X(from)}" y="0" width="${Math.max(2, X(Math.min(to, maxL)) - X(from))}" height="${H}" fill="#f3f7ff"/>`);
+  parts.push(`<line x1="8" x2="${W - 8}" y1="30" y2="30" stroke="#ccd3dd"/>`);
+  for (let l = 10; l <= maxL; l += 10) parts.push(`<text x="${X(l)}" y="52" font-size="9" fill="#9aa3af" text-anchor="middle">${l}</text>`);
+  for (const [gi, g] of D.milestones.entries()) {
+    const best = bestBy(s, lv, g.lv, types);
+    parts.push(`<g><title>${esc(`${g.name} (ace Lv${g.lv}): best STAB ${best.stab ? `${MV[best.stab].n} ${MV[best.stab].p}` : "none"}, best attack ${best.any ? `${MV[best.any].n} ${MV[best.any].p}` : "none"}`)}</title>
+      <line x1="${X(g.lv)}" x2="${X(g.lv)}" y1="2" y2="44" stroke="#c4a35a" stroke-dasharray="2 2"/>
+      <text x="${X(g.lv) + 2}" y="${gi % 2 ? 18 : 9}" font-size="9" fill="#8a6d1d">${esc(g.name.split(" ")[0])}</text></g>`);
+  }
+  if (s.evoLevel) parts.push(`<text x="${X(s.evoLevel) + 2}" y="44" font-size="9" fill="#2b6cd8">evolves ${s.evoLevel}</text>`);
+  for (const [l, c] of lv) {
+    const m = MV[c], x = X(l);
+    if (!isDmg(m)) { parts.push(`<rect x="${x - 1}" y="35" width="2" height="5" fill="#b0b7c3"><title>${esc(`Lv${l} ${m.n} (status)`)}</title></rect>`); continue; }
+    const r = 3 + Math.min(6, m.p / 25), stab = types.includes(m.t), col = TYPE_COLOR[m.t] || "#888";
+    parts.push(`<circle cx="${x}" cy="${30 - (m.p / 150) * 14}" r="${r}" fill="${stab ? col : "#fff"}" stroke="${col}" stroke-width="2"><title>${esc(`Lv${l} ${m.n}: ${m.t} ${m.k} ${m.p}${stab ? " (STAB)" : ""}`)}</title></circle>`);
+  }
+  const hints = curveHints(s, lv, types, from, to);
+  $("curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${parts.join("")}</svg>
+    <div class="hints">${hints.length ? hints.map(h => `<span class="w">⚠ ${esc(h)}</span>`).join("") : `<span class="ok">No gaps found. Filled dots = STAB, size = power, shaded = the levels it is normally used at; hover a gym line for its best moves by then.</span>`}</div>`;
+}
+function bestBy(s, lv, L, types) {
+  let stab = null, any = null;
+  for (const [l, c] of lv) {
+    const m = MV[c]; if (l > L || !isDmg(m)) continue;
+    if (!any || m.p > MV[any].p) any = c;
+    if (types.includes(m.t) && (!stab || m.p > MV[stab].p)) stab = c;
+  }
+  return { stab, any };
+}
+function curveHints(s, lv, types, from, to) {
+  const out = [], dmg = lv.filter(([, c]) => isDmg(MV[c]));
+  const stab = dmg.filter(([, c]) => types.includes(MV[c].t));
+  // STAB gaps inside the levels it is used at
+  const pts = stab.map(r => r[0]).filter(l => l <= to);
+  const firstUse = Math.max(from, 1);
+  const lastBefore = pts.filter(l => l <= firstUse);
+  const seq = [...(lastBefore.length ? [Math.max(...lastBefore)] : []), ...pts.filter(l => l > firstUse)];
+  if (!pts.length) out.push(`no STAB attack in its level-up list${s.evoLevel ? ` before it evolves (Lv${s.evoLevel})` : ""}`);
+  else if (!lastBefore.length && pts[0] - firstUse >= 8) out.push(`first STAB attack only at Lv${pts[0]}`);
+  for (let i = 1; i < seq.length; i++) if (seq[i] - seq[i - 1] >= 12) out.push(`no new STAB attack from Lv${seq[i - 1]} to Lv${seq[i]}`);
+  const end = Math.min(to, 60), lastStab = pts.length ? Math.max(...pts) : null;
+  if (lastStab != null && end - lastStab >= 15 && to > lastStab) out.push(`last new STAB attack at Lv${lastStab}`);
+  // physical / special against its stats
+  const phys = dmg.filter(([, c]) => MV[c].k === "Physical").length, spec = dmg.filter(([, c]) => MV[c].k === "Special").length;
+  const a = stats(s).atk, sa = stats(s).spa;
+  if (a - sa >= 20 && spec > phys) out.push(`${spec} of ${phys + spec} attacks are special, but Atk ${a} > SpA ${sa}`);
+  if (sa - a >= 20 && phys > spec) out.push(`${phys} of ${phys + spec} attacks are physical, but SpA ${sa} > Atk ${a}`);
+  return out;
+}
+
+// ---------------------------------------------------------------- the "In this game" column
+function stageHTML(s, full) {
+  const L = legalSet(s), oras = new Set(s.orasLevelUp.map(r => r[1])), lv = sortLv(levelUp(s)), tset = new Set(teachable(s));
+  const failTag = c => fails(s, c) ? `<span class="failtag" title="${esc(MV[c].lock.text)}">⚠ fails</span>` : "";
+  const badTag = c => failTag(c) || (L.has(c) ? "" : `<span class="bad" title="${esc(s.name)} can't learn this in any official game (allowed)">not legal</span>`);
+  const rows = lv.map(([l, c], i) => `<div class="row${oras.has(c) ? "" : " new"}${L.has(c) ? "" : " illegal"}${fails(s, c) ? " fails" : ""}" data-i="${i}" draggable="true" title="${fails(s, c) ? esc(`Will fail: ${MV[c].lock.text}`) : ""}">
+      <input class="lv${l === 0 ? " evo" : ""}" type="number" min="0" max="100" value="${l}" title="Level (0 = when it evolves)" data-move="${c}" data-i="${i}">
+      ${mvCell(c, tset.has(c) ? `<span class="tmtag" title="It can also learn this by TM or tutor">TM</span>` : "")}${badTag(c) || pw(MV[c] || {})}<button class="x" title="Remove" data-rm-lv="${i}">×</button></div>`).join("");
+  const goneLv = s.orasLevelUp.filter(([, c], i, a) => !lv.some(r => r[1] === c) && a.findIndex(r => r[1] === c) === i);
+  const gens = Object.keys(s.newer || {});
+  let html = `${inheritBox(s)}
+    <div class="sect" data-drop="lv"><div class="st" title="Drop a move here to place it by power">Level-up <span class="n">${lv.length}</span>
+      ${gens.length ? `<span class="newer" title="Replace with a newer game's list${flow ? " (its evolutions take theirs too)" : ""}">${gens.map(g => `<button class="small" data-gen="${g}" title="${esc((s.newer[g] || []).map(([l, c]) => `${l} ${MV[c]?.n || c}`).join(", "))}">Gen ${g}</button>`).join("")}</span>` : ""}
+      <button class="small" data-reset="lv" title="Back to the ORAS list">ORAS</button></div>
+      ${s.evoMoves.filter(e => !lv.some(r => r[1] === e.move)).map(e => `<div class="evowarn">⚠ ${esc(s.name)} evolves into ${esc(e.into)} only if it knows ${esc(MV[e.move]?.n || e.move)}: give it that move in this list.</div>`).join("")}
+      <div class="rows">${s.levelSym ? rows || `<div class="empty">Empty. Drop moves here.</div>` : `<div class="empty">No level-up list.</div>`}</div>
+      ${goneLv.length ? `<div class="gonelist">Removed from ORAS: ${goneLv.map(([l, c]) => `<span class="chip">${esc(MV[c]?.n || c)} <span class="pw">Lv${l}</span><button class="small" data-undo-lv="${c}" data-l="${l}">put back</button></span>`).join("")}</div>` : ""}
+      ${full ? `<div class="note">Level 0 = learned when it evolves. Green bar = not in ORAS. TM = it can also learn it by TM.</div>` : ""}</div>`;
+  if (full) {
+    const tlist = [...tset].sort((a, b) => (MV[a]?.n || a).localeCompare(MV[b]?.n || b));
+    const goneT = teachCh(s).remove;
+    const tchips = tlist.map(c => `<span class="chip${teachCh(s).add.includes(c) ? " new" : ""}${UNIV.has(c) ? " locked" : ""}" title="${UNIV.has(c) ? "Every Pokémon can learn this one" : ""}">${mvCell(c)}${badTag(c)}<button class="x" data-rm-tm="${c}" title="Remove">×</button></span>`).join("");
+    const el = egg(s), goneE = s.orasEgg.filter(c => !el.includes(c));
+    const echips = el.map(c => `<span class="chip${s.orasEgg.includes(c) ? "" : " new"}">${mvCell(c)}${badTag(c)}<button class="x" data-rm-egg="${c}" title="Remove">×</button></span>`).join("");
+    html += `
+    <div class="sect" data-drop="tm"><div class="st">TM / tutor <span class="n">${tlist.length}</span>
+      ${E.teachable[s.teachKey] ? `<button class="small" data-reset="tm">Undo TM changes</button>` : ""}</div>
+      <div class="chips">${tchips || `<div class="empty">None.</div>`}</div>
+      ${goneT.length ? `<div class="gonelist">Removed: ${goneT.map(c => `<span class="chip">${esc(MV[c]?.n || c)}<button class="small" data-undo-tm="${c}">put back</button></span>`).join("")}</div>` : ""}
+      <div class="note">Only moves that are TMs or tutors in this game can go here. Green = added.</div></div>
+    <div class="sect" data-drop="egg"><div class="st">Egg <span class="n">${el.length}</span>
+      ${s.eggSym ? `<button class="small" data-reset="egg">Reset to ORAS</button>` : ""}</div>
+      ${s.eggSym ? `<div class="chips">${echips || `<div class="empty">None. Drop moves here.</div>`}</div>
+        ${goneE.length ? `<div class="gonelist">Removed from ORAS: ${goneE.map(c => `<span class="chip">${esc(MV[c]?.n || c)}<button class="small" data-undo-egg="${c}">put back</button></span>`).join("")}</div>` : ""}`
+        : `<div class="empty">Egg moves belong to the first stage of the family.</div>`}</div>`;
+  }
+  return html;
+}
+function inheritBox(s) {
+  const pend = pending(s);
+  if (!pend.length) return "";
+  const label = p => `${p.k.startsWith("lv") ? "Lv" : "TM"} ${p.k.endsWith("+") ? "+" : "−"}${esc(MV[p.m]?.n || p.m)}${p.lv != null ? ` <span class="pw">${p.lv}</span>` : ""}`;
+  return `<div class="inherit"><div class="st">${esc(SP[s.prevo].name)} has ${pend.length} change${pend.length > 1 ? "s" : ""} ${esc(s.name)} doesn't
+      <button class="small" data-inh-all="1">Take all</button><button class="small" data-inh-skip-all="1">Skip all</button></div>
+    <div class="chips">${pend.map((p, i) => `<span class="chip ${p.k.endsWith("+") ? "new" : "gone"}">${label(p)}<button class="small" data-inh="${i}">take</button><button class="x" data-inh-skip="${i}" title="Skip: don't offer it again">×</button></span>`).join("")}</div>
+    <div class="note">Levels are shifted the way the two ORAS lists differ. Taking them also passes them on to its evolutions.</div></div>`;
+}
+function renderGame(focusMove, focusSp) {
+  const s = SP[cur];
+  $("cols").classList.toggle("famview", famView);
+  $("game").classList.toggle("stages", famView);
+  if (famView) {
+    const fam = family(s);
+    $("gamecount").textContent = `${fam.length} stage${fam.length > 1 ? "s" : ""}: level-up only (TM / egg: turn off "side by side")`;
+    $("game").innerHTML = fam.map(x => `<div class="stage pane${x.const === cur ? " cur" : ""}" data-sp="${x.const}">
+      <div class="stagehead" data-pick="${x.const}"><img src="/icon/${x.const}.png" alt="">${esc(x.name)}
+        <span class="meta">${x.fromLevel ? `from Lv${x.fromLevel}` : ""}${x.evoLevel ? ` · evolves Lv${x.evoLevel}` : ""}</span>${isDone(x) ? `<span class="ok">✓</span>` : ""}</div>
+      ${stageHTML(x, false)}</div>`).join("");
+  } else {
+    $("gamecount").textContent = `${inGame(s).size} moves`;
+    $("game").innerHTML = `<div class="stage" data-sp="${s.const}">${stageHTML(s, true)}</div>`;
+  }
+  if (focusMove) {
+    const sp = (focusSp || s).const;
+    const inp = $("game").querySelector(`.stage[data-sp="${sp}"] input.lv[data-move="${focusMove}"]`);
+    if (inp) { inp.focus(); inp.select(); inp.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  }
+}
+
+// ---------------------------------------------------------------- right columns
+function addButtons(c, s) {
+  return `<span class="add"><button data-add="lv" data-move="${c}" ${!s.levelSym || levelUp(s).some(r => r[1] === c) ? "disabled" : ""} title="Add to level-up (placed by power)">Lv</button><button data-add="tm" data-move="${c}" ${!TEACH.has(c) || teachable(s).includes(c) ? "disabled" : ""} title="${TEACH.has(c) ? "Add as TM/tutor" : "Not a TM or tutor in this game"}">TM</button><button data-add="egg" data-move="${c}" ${!s.eggSym || egg(s).includes(c) ? "disabled" : ""} title="Add as egg move">Egg</button></span>`;
+}
+const SORTS = {
+  name: (a, b) => a.n.localeCompare(b.n),
+  power: (a, b) => (isDmg(b) ? b.p : 0) - (isDmg(a) ? a.p : 0) || a.n.localeCompare(b.n),
+  acc: (a, b) => (b.a || 101) - (a.a || 101) || a.n.localeCompare(b.n),
+  pp: (a, b) => b.pp - a.pp || a.n.localeCompare(b.n),
+  type: (a, b) => a.t.localeCompare(b.t) || a.n.localeCompare(b.n),
+};
+function renderSide() {
+  const s = SP[cur], lvHas = new Set(levelUp(s).map(r => r[1]));
+  const q = $("lq").value.trim().toLowerCase();
+  // everything legal that isn't in its level-up list yet (TM / egg ones stay, tagged, so they can become level-up)
+  const mg = maxGen();
+  let items = Object.entries(s.learnable).filter(([c]) => !lvHas.has(c) && MV[c] && MV[c].g <= mg && (!q || MV[c].n.toLowerCase().includes(q) || MV[c].t.toLowerCase() === q));
+  const k = $("lsort").value;
+  items.sort((a, b) => k === "lv" ? ((a[1].lv ?? 999) - (b[1].lv ?? 999)) || MV[a[0]].n.localeCompare(MV[b[0]].n) : SORTS[k](MV[a[0]], MV[b[0]]));
+  $("learncount").textContent = items.length;
+  $("learn").innerHTML = items.map(([c, h]) => `<div class="lm${picked === c ? " pick" : ""}" draggable="true" data-move="${c}">
+      ${mvCell(c, hasTags(s, c))}${addButtons(c, s)}<div class="sub">${stats3(MV[c], s)}<span class="how" title="${esc(h.how)}">${esc(h.how)}</span></div></div>`).join("") || `<div class="empty" style="color:var(--mute);padding:6px">Nothing left: its level-up list has every legal move.</div>`;
+  const aq = $("aq").value.trim().toLowerCase(), at = $("atype").value, ac = $("acat").value, as = $("asort").value;
+  const L = legalSet(s);
+  const all = D.moves.filter(m => m.g <= mg && (!aq || m.n.toLowerCase().includes(aq)) && (!at || m.t === at) && (!ac || m.k === ac));
+  all.sort(as === "legal" ? (a, b) => (L.has(b.c) - L.has(a.c)) || a.n.localeCompare(b.n) : SORTS[as]);
+  $("allcount").textContent = all.length;
+  $("all").innerHTML = all.map(m => `<div class="lm${picked === m.c ? " pick" : ""}" draggable="true" data-move="${m.c}">
+      ${mvCell(m.c, hasTags(s, m.c) || (L.has(m.c) ? `<span class="legal">legal</span>` : `<span class="illegal">not legal</span>`))}
+      ${addButtons(m.c, s)}<div class="sub">${stats3(m, s)}</div></div>`).join("");
+}
+
+function renderAll(focusMove, focusSp) { renderLeft(); renderHead(); renderCurve(); renderGame(focusMove, focusSp); renderSide(); }
+function select(c) {
+  cur = c; picked = null; history.replaceState(null, "", "#" + c);
+  renderAll();
+  const el = $("splist").querySelector(".sp.sel"); if (el) el.scrollIntoView({ block: "nearest" });
+}
+function nextTodo(skip = new Set()) {      // the next Pokémon in dex order that isn't reviewed
+  const order = D.species.map(s => s.const), i = order.indexOf(cur);
+  const nx = [...order.slice(i + 1), ...order.slice(0, i + 1)].find(c => !isDone(SP[c]) && !skip.has(c));
+  if (nx) select(nx); else toast("Every Pokémon is reviewed");
+}
+function doneAndNext() {
+  const fam = famView ? family(SP[cur]) : [SP[cur]];
+  const on = !fam.every(isDone);
+  setDone(fam, on);
+  if (on) { toast(`${fam.map(x => x.name).join(", ")} reviewed`); nextTodo(new Set(fam.map(x => x.const))); }
+  else renderAll();
+}
+
+// ---------------------------------------------------------------- events
+$("splist").addEventListener("click", e => { const el = e.target.closest(".sp"); if (el) select(el.dataset.sp); });
+$("spq").addEventListener("input", renderLeft);
+$("spfilter").addEventListener("change", () => { localStorage.setItem("mpFilter", $("spfilter").value); renderLeft(); });
+["lq", "aq"].forEach(id => $(id).addEventListener("input", renderSide));
+["lsort", "atype", "acat", "asort"].forEach(id => $(id).addEventListener("change", renderSide));
+$("head").addEventListener("click", e => {
+  const a = e.target.closest("a[data-sp]"); if (a) { e.preventDefault(); select(a.dataset.sp); return; }
+  if (e.target.closest("#donebtn")) doneAndNext();
+  if (e.target.closest("#nextbtn")) nextTodo();
+  if (e.target.closest("[data-abl-reset]")) resetAbilities(SP[cur]);
+  const sr = e.target.closest("[data-stat-reset]");
+  if (sr) { const s = SP[cur]; setStat(s, sr.dataset.statReset, statBase(s)[sr.dataset.statReset]); }
+  if (e.target.closest("[data-stats-reset]")) { const s = SP[cur]; delete E.stats[s.const]; save(); renderAll(); toast(`${s.name}: base stats back to the original`); }
+});
+$("head").addEventListener("change", e => {
+  const el = e.target.closest("select[data-slot]");
+  if (el) setAbility(SP[cur], +el.dataset.slot, el.value);
+  const r = e.target.closest("input[data-stat]");
+  if (r) { const s = SP[cur], k = r.dataset.stat; setStat(s, k, snapStat(+r.value, statBase(s)[k])); }
+});
+$("head").addEventListener("input", e => {
+  const r = e.target.closest("input[data-stat]"); if (!r) return;
+  const s = SP[cur], k = r.dataset.stat, o = statBase(s)[k], v = snapStat(+r.value, o);
+  r.value = v;
+  const st = { ...stats(s), [k]: v };
+  $("head").querySelector(`[data-v="${k}"]`).textContent = v;
+  $("head").querySelector(`[data-d="${k}"]`).innerHTML = v === o ? "" : `<span class="dlt ${v > o ? "up" : "dn"}">${v > o ? "+" : ""}${v - o}</span>`;
+  $("head").querySelector("[data-bst]").textContent = bst(st);
+});
+
+for (const id of ["learn", "all"]) {
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button[data-add]");
+    if (b) { addTo(b.dataset.add, b.dataset.move); picked = null; return; }
+    const row = e.target.closest(".lm");
+    if (row) { picked = picked === row.dataset.move ? null : row.dataset.move; renderSide();
+               if (picked) toast(`${MV[picked].n} picked: click a list on the left (or a spot between two moves) to add it`); }
+  });
+  $(id).addEventListener("dblclick", e => { const row = e.target.closest(".lm"); if (row && !e.target.closest("button")) { addTo("lv", row.dataset.move); picked = null; } });
+  $(id).addEventListener("dragstart", e => {
+    const row = e.target.closest(".lm"); if (!row) return;
+    e.dataTransfer.setData("text/plain", row.dataset.move); e.dataTransfer.effectAllowed = "copy";
+  });
+}
+
+const game = $("game");
+const stageOf = el => SP[el.closest(".stage")?.dataset.sp] || SP[cur];
+let dragRow = null;     // { sp, i, move } while a level-up row is dragged
+game.addEventListener("dragstart", e => {
+  const row = e.target.closest(".row[draggable]"); if (!row || e.target.matches("input")) return;
+  const s = stageOf(row), i = +row.dataset.i;
+  dragRow = { sp: s.const, i, move: sortLv(levelUp(s))[i][1] };
+  e.dataTransfer.setData("text/plain", dragRow.move); e.dataTransfer.effectAllowed = "copyMove";
+});
+game.addEventListener("dragend", () => { dragRow = null; clearDrop(); });
+function clearDrop() { game.querySelectorAll(".dropbefore,.dropend,.dropauto,.over").forEach(x => x.classList.remove("dropbefore", "dropend", "dropauto", "over")); }
+// Where in a level-up section the pointer is: on the title (auto by power), before row i, or at the end.
+function dropSpot(sct, y, target) {
+  if (target.closest(".st")) return { auto: true };
+  const rows = [...sct.querySelectorAll(".rows > .row")];
+  const i = rows.findIndex(r => { const b = r.getBoundingClientRect(); return y < b.top + b.height / 2; });
+  return { i: i === -1 ? rows.length : i, row: i === -1 ? null : rows[i] };
+}
+game.addEventListener("dragover", e => {
+  const sct = e.target.closest(".sect"); if (!sct) return;
+  e.preventDefault(); clearDrop();
+  if (sct.dataset.drop !== "lv") { sct.classList.add("over"); return; }
+  const spot = dropSpot(sct, e.clientY, e.target);
+  if (spot.auto) sct.classList.add("dropauto");
+  else if (spot.row) spot.row.classList.add("dropbefore");
+  else sct.classList.add("dropend");
+  sct.classList.add("over");
+});
+game.addEventListener("dragleave", e => { if (!game.contains(e.relatedTarget)) clearDrop(); });
+game.addEventListener("drop", e => {
+  const sct = e.target.closest(".sect"); if (!sct) return;
+  e.preventDefault(); clearDrop();
+  const s = stageOf(sct), move = e.dataTransfer.getData("text/plain");
+  if (sct.dataset.drop !== "lv") { addTo(sct.dataset.drop, move, s); return; }
+  const spot = dropSpot(sct, e.clientY, e.target);
+  if (dragRow && dragRow.sp === s.const) {          // reorder inside one list
+    if (spot.auto) return;
+    const list = sortLv(levelUp(s)).map(r => [...r]);
+    let i = spot.i; const [r] = list.splice(dragRow.i, 1);
+    if (dragRow.i < i) i--;
+    const lv = levelAt(list, i); list.splice(i, 0, [lv, r[1]]);
+    const t = edit(s, () => setLevelUp(s, list));
+    dragRow = null; renderAll(r[1], s);
+    toast(`${MV[r[1]].n} → Lv${lv}${alsoMsg(t)}`);
+    return;
+  }
+  dragRow = null;
+  addTo("lv", move, s, spot.auto ? null : spot.i);
+});
+game.addEventListener("click", e => {
+  const pick = e.target.closest("[data-pick]");
+  if (pick) { select(pick.dataset.pick); return; }
+  const s = stageOf(e.target), b = e.target.closest("button");
+  if (!b) {
+    const sct = e.target.closest(".sect");
+    if (picked && sct && !e.target.closest("input")) {
+      const spot = sct.dataset.drop === "lv" ? dropSpot(sct, e.clientY, e.target) : { auto: true };
+      addTo(sct.dataset.drop, picked, s, spot.auto ? null : spot.i); picked = null; renderSide();
+    }
+    return;
+  }
+  const d = b.dataset;
+  let did = true, t = [];
+  if (d.gen) { t = useGen(s, d.gen); toast(`Gen ${d.gen} level-up list: ${t.join(", ")}`); renderAll(); return; }
+  t = edit(s, () => {
+    if (d.rmLv) setLevelUp(s, sortLv(levelUp(s)).filter((r, i) => i !== +d.rmLv));
+    else if (d.undoLv) setLevelUp(s, [...levelUp(s), [+d.l, d.undoLv]]);
+    else if (d.rmTm) teachEdit(s, d.rmTm, false);
+    else if (d.undoTm) teachEdit(s, d.undoTm, true);
+    else if (d.rmEgg) setEgg(s, egg(s).filter(m => m !== d.rmEgg));
+    else if (d.undoEgg) setEgg(s, [...egg(s), d.undoEgg]);
+    else if (d.reset === "lv") setLevelUp(s, s.orasLevelUp);
+    else if (d.reset === "egg") setEgg(s, s.orasEgg);
+    else if (d.reset === "tm") { delete E.teachable[s.teachKey]; save(); }
+    else if (d.inh != null) takePending(s, [pending(s)[+d.inh]]);
+    else if (d.inhAll != null) takePending(s, pending(s));
+    else if (d.inhSkip != null) skipPending(s, [pending(s)[+d.inhSkip]]);
+    else if (d.inhSkipAll != null) skipPending(s, pending(s));
+    else did = false;
+  });
+  if (!did) return;
+  if (t.length) toast(`Also changed: ${t.join(", ")}`);
+  renderAll();
+});
+game.addEventListener("change", e => {
+  const inp = e.target.closest("input.lv"); if (!inp) return;
+  const s = stageOf(inp), v = Math.max(0, Math.min(100, parseInt(inp.value, 10) || 0));
+  const t = edit(s, () => setLevelUp(s, sortLv(levelUp(s)).map((r, i) => i === +inp.dataset.i ? [v, r[1]] : r)));
+  if (t.length) toast(`Also changed: ${t.join(", ")}`);
+  renderAll(inp.dataset.move, s);
+});
+document.addEventListener("keydown", e => {
+  const tg = e.target instanceof Element ? e.target : document.body;
+  if ((e.ctrlKey || e.metaKey) && !tg.matches("input[type=search], input[type=number]")) {
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey) { e.preventDefault(); restore(undoStack, redoStack, "undo"); return; }
+    if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); restore(redoStack, undoStack, "redo"); return; }
+  }
+  if (tg.matches("input, select") || e.ctrlKey || e.metaKey || e.altKey) return;
+  const list = [...$("splist").querySelectorAll(".sp")].map(x => x.dataset.sp), i = list.indexOf(cur);
+  if (e.key === "ArrowDown" && i < list.length - 1) { select(list[i + 1]); e.preventDefault(); }
+  if (e.key === "ArrowUp" && i > 0) { select(list[i - 1]); e.preventDefault(); }
+  if (e.key === "d" || e.key === "D") { doneAndNext(); e.preventDefault(); }
+});
+$("maxgen").value = localStorage.getItem("mpMaxGen") || "9";
+$("maxgen").addEventListener("change", () => { localStorage.setItem("mpMaxGen", $("maxgen").value); renderSide(); });
+$("flow").checked = flow;
+$("flow").addEventListener("change", e => { flow = e.target.checked; localStorage.setItem("mpFlow", flow ? "1" : "0"); renderGame(); });
+$("famview").checked = famView;
+$("famview").addEventListener("change", e => { famView = e.target.checked; localStorage.setItem("mpFam", famView ? "1" : "0"); renderAll(); });
+load().catch(err => { $("saved").textContent = "couldn't load: " + err; $("saved").className = "err"; console.error(err); });
+</script>
+</body>
+</html>

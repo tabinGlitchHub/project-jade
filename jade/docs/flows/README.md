@@ -15,6 +15,7 @@ renders Mermaid in Markdown.
 | [21-nuzlocke-battle.md](21-nuzlocke-battle.md) | Encounter, catch and faint rules during a Nuzlocke run |
 | [30-frame-loop-speed.md](30-frame-loop-speed.md) | One frame of the main loop; where the battle animation speed adds passes |
 | [40-difficulty-tiers.md](40-difficulty-tiers.md) | What each difficulty tier changes: trainer teams, AI, battle rules, level cap |
+| [50-riki-training.md](50-riki-training.md) | Black Belt Riki on Route 106: the 1v1 trial, IV and EV services, sparring Pokémon |
 
 ## Conventions
 

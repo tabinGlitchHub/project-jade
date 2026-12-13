@@ -3,6 +3,7 @@
 #include "text.h"
 #include "strings.h"
 #include "union_room_chat.h"
+#include "jade_champion.h"
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
 EWRAM_DATA u8 gStringVar2[0x100] = {0};
@@ -544,6 +545,9 @@ const u8 *GetExpandedPlaceholder(u32 id)
         [PLACEHOLDER_ID_KYOGRE]       = ExpandPlaceholder_Kyogre,
         [PLACEHOLDER_ID_GROUDON]      = ExpandPlaceholder_Groudon,
         [PLACEHOLDER_ID_REGION]       = ExpandPlaceholder_Region,
+        [PLACEHOLDER_ID_PLAYER_TITLE] = JadeChampion_GetPlayerTitleText, // Project Jade (G11)
+        [PLACEHOLDER_ID_CHAMP_HAIL]   = JadeChampion_GetChampionHailText,
+        [PLACEHOLDER_ID_TRAINER_TITLE] = JadeChampion_GetTrainerTitleText,
     };
 
     if (id >= ARRAY_COUNT(funcs))

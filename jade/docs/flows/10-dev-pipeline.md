@@ -13,7 +13,7 @@ flowchart TD
     DU["dump: gdb reads the ELF<br/>→ jade/data/gamedata.json"]
     T["Data tools: learnset, validate,<br/>pss-audit, where, route"]
     C["jade check<br/>make check, ~11 min<br/>--filter test/x.c"]
-    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it<br/>jade play --rogue: Oldale, rogue Zorua test"]
+    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it<br/>jade play --rogue: Oldale, rogue Zorua test<br/>jade play --champion: League door, holding the title<br/>jade play --riki: Route 106, Riki's door"]
     P["commit / push<br/>only when the user asks"]
 
     E --> B --> S --> M --> O --> DU --> T
@@ -26,22 +26,26 @@ flowchart TD
         SD["Showdown paste<br/>=== TRAINER_X === + Difficulty:"]
         V["jade validate / apply --dry-run<br/>names, Level:, legal moves"]
         A["jade apply<br/>→ src/data/trainers.party<br/>header copied from Normal"]
-        MP["Movepool list<br/>Species: +Move @ level"]
-        LS["edit gen_6.h / all_learnables.json"]
+        TP["jade trainers<br/>local page: group › trainer › team › Pokémon › field<br/>→ jade/input/trainers.json"]
+        TA["jade trainers apply<br/>→ marked blocks in trainers.party<br/>(old block kept in a comment)"]
+        MP["jade movepool<br/>local page: level-up / TM / egg,<br/>legal + all moves<br/>→ jade/input/movepools.json"]
+        LS["jade movepools apply<br/>→ marked arrays in gen_6.h, egg_moves.h,<br/>all_learnables.json<br/>(warns: evolve-by-move lost)"]
         SD --> V --> A
         MP --> LS
+        TP --> TA
         PL["jade placer<br/>local page: wild slots, statics, items<br/>→ jade/input/placements.json<br/>(stale tab: save refused, reload)"]
         PA["jade placements apply<br/>vanilla wild table + placements<br/>→ wild_encounters.json, jade_statics.inc,<br/>map objects, hidden items, flags,<br/>generated test"]
         PL --> PA
     end
     A --> E
     LS --> E
+    TA --> E
     PA --> E
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class E,B,S,M,O,DU,T,C,SD,V,A,MP,LS,PL,PA,P done
+    class E,B,S,M,O,DU,T,C,SD,V,A,TP,TA,MP,LS,PL,PA,P done
     class G risk
 ```
 

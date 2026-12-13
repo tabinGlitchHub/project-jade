@@ -8,6 +8,7 @@ struct TrainerGenerator
     u8 isFrontier:1;
     u8 trainerClass;
     u8 jadeBoostTier; // Project Jade, goal 5: JADE_TIER_BOOST_NONE or a tier boost (include/jade_difficulty.h)
+    s8 jadeLevelShift; // Project Jade, goal 11: levels added after the boost (a gym leader in an Elite Four room)
     u8 name[TRAINER_NAME_LENGTH + 1];
     struct OriginalTrainerId otID;
     rng_value_t localRngState;

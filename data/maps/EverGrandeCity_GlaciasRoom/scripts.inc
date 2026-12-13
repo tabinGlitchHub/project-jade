@@ -1,8 +1,15 @@
 EverGrandeCity_GlaciasRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_GlaciasRoom_JadeOnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_GlaciasRoom_OnFrame
 	map_script MAP_SCRIPT_ON_LOAD, EverGrandeCity_GlaciasRoom_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_GlaciasRoom_OnWarp
 	.byte 0
+
+@ Project Jade (G11): the room's occupant may be a gym leader standing in (VAR_JADE_E4_LINEUP).
+EverGrandeCity_GlaciasRoom_JadeOnTransition:
+	setvar VAR_0x8004, JADE_E4_ROOM_GLACIA
+	special JadeChampion_SetupE4Room
+	end
 
 EverGrandeCity_GlaciasRoom_OnWarp:
 	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_GlaciasRoom_EventScript_PlayerTurnNorth
@@ -39,6 +46,9 @@ EverGrandeCity_GlaciasRoom_EventScript_CloseDoor::
 EverGrandeCity_GlaciasRoom_EventScript_Glacia::
 	lock
 	faceplayer
+	setvar VAR_TEMP_2, JADE_E4_ROOM_GLACIA  @ Project Jade (G11): a gym leader standing in?
+	special JadeChampion_GetStandInState
+	goto_if_ne VAR_RESULT, 0, JadeChampion_EventScript_StandIn
 	goto_if_set FLAG_DEFEATED_ELITE_4_GLACIA, EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
@@ -59,7 +69,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
-	.string "Welcome, my name is GLACIA\n"
+	.string "{CHAMP_HAIL}Welcome, my name is GLACIA\n"
 	.string "of the ELITE FOUR.\p"
 	.string "I've traveled from afar to HOENN\n"
 	.string "so that I may hone my ice skills.\p"

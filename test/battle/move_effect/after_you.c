@@ -57,7 +57,7 @@ DOUBLE_BATTLE_TEST("After You calculates correct turn order if only one Pokémon
     GIVEN {
         PLAYER(SPECIES_GRENINJA) { Speed(120); }
         PLAYER(SPECIES_REGIROCK) { Speed(10); }
-        OPPONENT(SPECIES_PIDGEOT) { Speed(100); }
+        OPPONENT(SPECIES_PIDGEOT) { HP(1); Speed(100); } // Project Jade (G6): Stone Edge must KO it (Jade Pidgeot is bulkier)
         OPPONENT(SPECIES_DRAGONITE) { Speed(60); }
     } WHEN {
         TURN {

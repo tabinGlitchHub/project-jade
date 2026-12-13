@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "item.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
 
@@ -21,6 +22,8 @@ static const u16 sGiftFlags[] =
     FLAG_JADE_GIFT_MOON_STONE,
     FLAG_JADE_GIFT_ELECTIRIZER,
     FLAG_JADE_GIFT_ICE_STONE,
+    FLAG_JADE_GIFT_TM_DRAINING_KISS,
+    FLAG_JADE_GIFT_TM_PLAY_ROUGH,
 };
 
 static void SetGiftFlags(bool32 set)
@@ -51,6 +54,8 @@ TEST("Evolution item gifts: an NPC who already gave theirs goes back to their us
         call JadeGifts_EventScript_CozmoMoonStone;
         call JadeGifts_EventScript_WattsonElectirizer;
         call JadeGifts_EventScript_WeatherScientistIceStone;
+        call JadeGifts_EventScript_WandasBoyfriendDrainingKiss;
+        call JadeGifts_EventScript_DaycareLadyPlayRough;
         setvar VAR_RESULT, 7;
     );
     EXPECT_EQ(gSpecialVar_Result, 7);
@@ -98,4 +103,14 @@ TEST("Evolution item gifts: Mr. Stone keeps the Upgrade for a visit after the Ex
     EXPECT_EQ(gSpecialVar_Result, 7);
     EXPECT(!FlagGet(FLAG_JADE_GIFT_UPGRADE));
     FlagClear(FLAG_TEMP_1);
+}
+
+TEST("Fairy TMs: TM51-TM54 teach Dazzling Gleam, Play Rough, Moonblast and Draining Kiss (G6-b)")
+{
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM51), MOVE_DAZZLING_GLEAM);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM52), MOVE_PLAY_ROUGH);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM53), MOVE_MOONBLAST);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM54), MOVE_DRAINING_KISS);
+    EXPECT(CanLearnTeachableMove(SPECIES_CLEFAIRY, MOVE_MOONBLAST));
+    EXPECT(CanLearnTeachableMove(SPECIES_MAWILE, MOVE_PLAY_ROUGH));
 }

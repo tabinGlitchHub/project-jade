@@ -258,6 +258,19 @@ void CopyPartyAndObjectsFromSave(void)
     LoadObjectEvents();
 }
 
+// Project Jade (G6-c): a party Pokémon keeps the stats it was last calculated with, and the game only
+// recalculates them at a level-up or a trip through the PC. When a new version changes a species' base
+// stats, a loaded save should show them at once, so the party is recalculated whenever a save is loaded.
+void JadeSave_RefreshPartyStats(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SANITY_IS_BAD_EGG))
+            CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
+    }
+}
+
 void LoadPlayerBag(void)
 {
     int i;

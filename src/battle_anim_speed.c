@@ -33,6 +33,7 @@
 #include "battle_main.h"
 #include "battle_transition.h"
 #include "main.h"
+#include "sound.h"
 #include "constants/battle_util.h"
 #include "constants/songs.h"
 
@@ -92,6 +93,18 @@ u32 BattleAnimSpeed_GetExtraFrames(void)
         return 0;
     }
     return (1u << speed) - 1;
+}
+
+// A send-out waits for the Pokémon's cry before the battle goes on. The cry plays at normal speed, so after a
+// sped-up send-out the battle sat still for most of a second (user's playtest, 2026-12-11). At x2/x4/x8 the
+// battle goes on while the cry finishes. Link battles keep the wait (lockstep), and so does x1.
+bool32 BattleAnimSpeed_IsCryHolding(void)
+{
+    if (!IsCryPlayingOrClearCrySongs())
+        return FALSE;
+    if (GetAnimSpeed() == OPTIONS_ANIM_SPEED_X1 || HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+        return TRUE;
+    return FALSE;
 }
 
 bool32 BattleAnimSpeed_MuteSfx(u32 songNum)

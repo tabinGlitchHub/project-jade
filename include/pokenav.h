@@ -209,6 +209,7 @@ enum
     MC_HEADER_GLACIA,
     MC_HEADER_DRAKE,
     MC_HEADER_WALLACE,
+    MC_HEADER_LEAGUE, // Project Jade (G11)
     MC_HEADER_COUNT
 };
 

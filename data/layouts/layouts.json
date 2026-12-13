@@ -9334,6 +9334,17 @@
       "border_filepath": "data/layouts/LittlerootPark/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootPark/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE106_COAST_HOUSE",
+      "name": "Route106_CoastHouse_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Route106_CoastHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route106_CoastHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -39,6 +39,7 @@ ROM, never as a ROM.
 | Level-up learnsets | `src/data/pokemon/level_up_learnsets/gen_N.h` | Which set is used: `P_LVL_UP_LEARNSETS` |
 | TM/tutor compatibility | `src/data/pokemon/all_learnables.json` → generated `teachable_learnsets.h` | Keys are species without `SPECIES_` |
 | Egg moves | `src/data/pokemon/egg_moves.h` | |
+| Movepool edits (goal 6) | `jade/input/movepools.json` (written by the `jade.py movepool` page) | `jade.py movepools apply` rewrites the arrays named there in `level_up_learnsets/gen_6.h` and `egg_moves.h` (declaration line marked `// Project Jade (G6)`) and the TM/tutor keys in `all_learnables.json`. Other arrays are left alone, so hand edits elsewhere survive; a hand edit to a marked array is overwritten. Its `abilities` key (SPECIES_X → [slot 1, slot 2, hidden]) replaces that species' `.abilities` in `species_info`, and `stats` (SPECIES_X → [HP, Atk, Def, SpA, SpD, Spe]) its six `.base*` lines (marked the same way; a marked entry no longer in the file goes back to vanilla). The page-only keys `dismissed` (skipped inherited changes per species) and `reviewed` (species marked done) are ignored by apply. Arrays are shared by forms (and some by whole families through species_info macros, e.g. Unown) |
 | TM list (which move is TM01…) | `include/constants/tms_hms.h` (`FOREACH_TM`) | |
 | Move data | `src/data/moves_info.h` (`gMovesInfo`) | `.category` = physical/special/status |
 | Move constants | `include/constants/moves.h` (`enum Move`) | |
@@ -51,7 +52,7 @@ ROM, never as a ROM.
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |
 | Event scripts | `data/maps/*/scripts.inc`, `data/scripts/*.inc` | Macro-assembly script language |
 | Text | `data/text/*.inc`, `src/strings.c`, `src/battle_message.c` | |
-| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB; a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
+| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB, and the Fairy TM gifts (G6-b) 0x2AC–0x2AD; a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
 | New game init | `src/new_game.c` (`NewGameInitData`) | Ends with `JadeRunSettings_ApplyPending()` (goal 5) |
 | New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
 | Options menu | `src/option_menu.c` | Scrolls (7 rows visible). Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
@@ -92,6 +93,107 @@ ROM, never as a ROM.
   boosts. AI: `GetAiFlags` ORs in `JadeTier_GetExtraAiFlags`. Set style: `battle_main.c` where
   `battleStyle` is read. Bag: `IsAllowedToUseBag`. Cap: `GetCurrentLevelCap` → `JadeTier_GetLevelCap`
   (`B_EXP_CAP_TYPE EXP_CAP_HARD`, but the cap is 100 on Easy/Normal, which changes nothing).
+
+### Team editor (goal 5, G5-i)
+- `jade.py trainers` serves the page; `jade.py trainers apply|check` writes `jade/input/trainers.json` into
+  `src/data/trainers.party`. The file holds whole teams per trainer and tier (`items`, `double`, `mons`).
+- A written block carries `/* Project Jade (G5): written from jade/input/trainers.json ... Before: */` after
+  its header: the replaced block indented by 4 spaces, or `Before: automatic` when the tier had none. Apply
+  restores that when the team leaves the file, so the comment is the only record of the original: don't
+  edit marked blocks by hand (the next apply overwrites them) and don't delete the comment.
+- The page reads the original from that comment, so it always compares with the pre-edit team.
+- Trainer Pokémon abilities must be one of the species' three: `SetCorrectAbilityNum` asserts otherwise.
+  No Ability line = slot 1 (`B_TRAINER_MON_RANDOM_ABILITY 0`); no Nature line = Hardy.
+- The team column's blue "when" box explains each rematch family's fights. **Rematch rules (vanilla Emerald, unchanged):**
+  - **Route trainers:** Rematch 1 needs `OW_REMATCH_BADGE_COUNT` (5) badges and the trainer registered in the
+    PokéNav. It comes from a 31% roll on entering their map after 255 steps, or from a phone call.
+  - **Gym leaders:** Rematch 1 is post-game only, from a 31% roll every 20 trainer or 60 wild battles, and it
+    is a double battle. Wattson only joins after his New Mauville errand.
+  - **After Rematch 1:** once it is won, talking to the trainer again starts the next stage straight away
+    (`WasSecondRematchWon`). So every later stage of a route trainer can come with only 5 badges. The last
+    stage repeats.
+  - **Wally (Victory Road):** VR_3–VR_5 look unreachable. Nothing sets his `trainerRematches` entry.
+- **Move legality** (page `learnMap` and `jade.py: GameData.legal_moves`, same rules): own level-up up to the
+  level, own TM/tutor, earlier stages' level-up and TM/tutor, and egg moves of the whole chain. Egg moves are
+  stored only on the family's base (`eggMoves` of Larvitar, not Tyranitar). Evolution `target`s in
+  gamedata.json are `SPECIES_` constants, not ids.
+- **Export > Copy** posts the text to `/api/clipboard`, and the Python server writes the Windows clipboard
+  (`teams.py: set_clipboard`). In the user's Vivaldi 8.2 the page could never write the clipboard, not even
+  with a selection and Ctrl+C, while Edge could. The browser clipboard API and `execCommand("copy")` remain
+  as fallbacks, and the page says so when all of them fail.
+
+### Champion system (goal 11)
+
+- **Logic** `src/jade_champion.c` (API and state in `include/jade_champion.h`, ids in
+  `include/constants/jade_champion.h`). `VAR_JADE_CHAMPION` holds a candidate id (1 Wallace ... 9 Steven, 10-13 the
+  Elite Four): the seated champion while `FLAG_JADE_CHAMPION_FIXED`, or the waiting challenger while the player
+  holds the title (`FLAG_JADE_CHAMPION`) and `FLAG_JADE_LEAGUE_PENDING`. `VAR_JADE_E4_LINEUP` keeps 4 bits per
+  Elite Four room: 0 its own member, 1-8 a gym leader standing in for a member who became champion.
+- **Battles**: `trainerbattle` takes a fixed trainer id, so `data/scripts/jade_champion.inc` has one branch per
+  candidate (champion room as challenger: `JadeChampion_EventScript_ChampionBattle`; title defence:
+  `JadeChampion_EventScript_Defence`) and per stand-in leader (`JadeChampion_EventScript_StandIn`). Each Elite
+  Four room script sets `VAR_TEMP_2` to its room and asks `JadeChampion_GetStandInState` first; Drake's room
+  (and a stand-in in it) calls `JadeChampion_PickChampion`, which does nothing for a player who holds the title:
+  the champion room's on-transition script then starts a defence against a random challenger
+  (`JadeChampion_EventScript_ChampionRoomSetup`). Entered through the door (`VAR_TEMP_4` = 1), the challenger
+  object is hidden by `FLAG_TEMP_12` until the player has walked to the seat, then `addobject` brings it in.
+- **Stand-in levels**: `CreateNPCTrainerParty` adds `JadeChampion_GetStandInLevelShift` to every level of a
+  gym leader seated in an Elite Four room (after the tier boost), so their ace has the replaced member's ace
+  level (`JadeTier_GetTrainerAceLevel`) and the rooms keep rising.
+- **Sprites**: the champion room's and Hall of Fame's champion object and each Elite Four room's object use
+  `OBJ_EVENT_GFX_VAR_1`, set on transition by `JadeChampion_SetupChampionRoom` / `JadeChampion_SetupE4Room`.
+  Every Emerald person that had standing frames only (the Elite Four, 7 gym leaders, 5 townsfolk) now has 9
+  frames made by `jade/tools/walk_frames.py` (pic tables use `overworld_ascending_frames`), so a promoted member
+  walks to the Hall of Fame instead of sliding. A new standing-only sprite: add it to the script's `SPRITES`.
+- **Hooks**: `TryStartStepCountScript` (League call / absence call), `CB2_WhiteOut` before `DoWhiteOut` (lost
+  defence; Elite Four promotion), `shop.c` (one more `>>`), `battle_main.c` (money multiplier 2 with the Amulet
+  Coin flag set, so a held coin adds nothing), `ApplyExperienceMultipliers`, `ComputeCaptureOdds`,
+  `trainer_card.c` (`PrintNameOnCardFront`), the PokéNav contact `MC_HEADER_LEAGUE`.
+- **Text placeholders**: `{PLAYER_TITLE}` (FD 0F) prints "CHAMPION name" while champion, else the name;
+  `{CHAMP_HAIL}` (FD 10) prints "Oh! CHAMPION name!" and a new box while champion, else nothing: put it at the
+  start of a line to greet the champion; `{TRAINER_TITLE}` (FD 11) prints "CHAMPION" while champion, else
+  "TRAINER" (the League's door guards). Field text only: battle strings read FD codes differently.
+- **Challenger class**: during a defence (`FLAG_JADE_DEFENDING`) battle text calls the opponent "CHALLENGER"
+  instead of their trainer class (`JadeChampion_GetOpponentClassName` in `BattleStringGetOpponentClassByTrainerId`).
+- **Room-started battles**: `trainerbattle` always runs `EventSnippet_RevealTrainer`, which moves
+  `VAR_LAST_TALKED`. A battle started by a map script (not by talking) must set `VAR_LAST_TALKED` to the
+  trainer's local id first, or debug builds stop on an "applymovement ... local id 0" error screen.
+- **Title regained**: the rival and Birch scene plays only for the first title (`FLAG_JADE_CHAMPION_ONCE` unset
+  before the win); later wins go straight to the Hall of Fame (`JadeChampion_EventScript_StraightToHallOfFame`).
+- **Trainer card**: the player's own card uses the gold (4-star) palette while champion.
+- **Trainers**: candidates are Class Champion (champion music and victory theme); stand-ins Class Elite Four.
+  Teams come from `jade/tools/team_draft_champions.py` → `trainers.json` → `trainers apply`. Trainer flag space
+  (864) is full: Riki (goal 12) took the unused id 853; 854 (`TRAINER_MAY_PLACEHOLDER`) is the last unused one,
+  after that another trainer ID needs flags moved, a save-layout change. Test builds don't load the real
+  trainer table, so `test/jade_champion.c` checks ids, not parties.
+
+### Riki's training (goal 12)
+- Map `Route106_CoastHouse` (door at Route 106 66,16), scripts `data/scripts/jade_riki.inc`, engine
+  `src/jade_riki.c`, flow [flows/50-riki-training.md](flows/50-riki-training.md).
+- **1v1 with the player's own pick:** `JadeRiki_StartTrial` copies the party to EWRAM and leaves the chosen
+  Pokémon alone in slot 0; `JadeRiki_EndTrial` heals it and puts it back in its slot. Riki's Ditto is Lv1 in
+  `trainers.party`; `JadeRiki_GetLevelShift` (added to the stand-in shift in `CreateNPCTrainerParty`) raises it
+  to the fighter's level. He has his own Easy/Hard/Radical blocks, so no tier boost applies.
+- **Switches now in use:** `B_FLAG_NO_WHITEOUT` = `FLAG_JADE_NO_WHITEOUT` (a lost trainer battle continues the
+  script, and the Nuzlocke doesn't kill in it); `WE_FLAG_NO_CATCHING` = `FLAG_JADE_NO_CATCHING` (set by scripts;
+  the rogue chase sets it too). Scripts clear both after the battle: the engine resets them only after a whiteout.
+- **New maps and shores:** a new map needs `map.json` + `scripts.inc` in `data/maps/<Name>/`, an entry at the end
+  of a group in `map_groups.json` (appending keeps old saves' map numbers), and an `.include` in
+  `data/event_scripts.s`. In the Dewford tileset the beach edge is drawn inside the edge tiles: top edges (284)
+  and inner corners (317 water top-left, 318 top-right) are sand cells (elevation 3); side edges (291 left,
+  293 right) and outer corners (283 top-left, 285 top-right) are water cells (elevation 1); open water is 368.
+- **The partners:** they come out in a white flash (`fadescreenspeed FADE_TO_WHITE` around the `addobject`s, with
+  `SE_BALL_OPEN`) and idle with `MOVEMENT_TYPE_JADE_IDLE` (new, `src/event_object_movement.c`): a slow walk in
+  place, so Pokémon sprites bob like a resting follower, turning a random way after about one cycle in six.
+- **Imposter animation (upstream fix backported):** in 1.18.0 Imposter's Transform animation played on
+  `gBattlerAttacker`, the player's Pokémon at the start of a battle, so the player's sprite changed and Ditto's
+  didn't. rh-hideout PR #11194 (commit 5a69f89ead, after 1.18.0) gives `playmoveanimation` attacker/target
+  arguments and sends the target to the controller; it is applied here unchanged. Expect it to merge cleanly
+  when a newer tag comes in. Test: `test/battle/ability/jade_imposter.c`.
+- **IVs and EVs in the summary:** expansion's own `P_SUMMARY_SCREEN_IV_EV_INFO`, `_TILESET` (the STATS label
+  turns into IVs/EVs) and `_VALUES` (numbers, not letter grades) are on. Jade changed the controls in
+  `src/pokemon_summary_screen.c`: on the skills page L shows EVs, R IVs, A the stats again; the top-right
+  prompt shows "L EV R IV" (or "A STATS"). L is checked before A, as the L=A button mode reports L as A too.
 
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
@@ -147,6 +249,21 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   from the `.map`; `src/jade_dev.c`), which skips the copyright screen, intro and title, starts a new
   game in Route 101's tall grass and runs the **Jade battle test** script at once. It always starts a
   new game; its battery save is `out/project-jade-battle.sav`. `jade play --rogue` does the same with mode 2 (`out/project-jade-rogue.gba`): a new game at Oldale's west exit, set up just after the Pokédex with Petalburg's Wally visit done (`Debug_EventScript_JadeRogueTest`), to try the rogue Zorua scenes (G10-a).
+- `jade play --champion` (mode 3, `out/project-jade-champion.gba`): a new game in Ever Grande City one step
+  south of the League's door, game cleared and **holding the champion title** (`Debug_EventScript_JadeChampionTest`):
+  a Lv75 party (Metagross, Salamence, Swampert, Gardevoir, Blaziken, Tyranitar), all badges, PokéNav with the
+  League's contact, 30 Full Restores, 15 Max Revives, 10 Max Elixirs, instant text and x8 animations; whiteouts
+  go to the League lobby. Run the Elite Four to meet a random challenger. R+Start > Scripts has the champion
+  test actions: **League call now** (a challenger calls and waits), **Absence in 10** (the waiting challenger
+  takes the title after 10 steps on a town, city or route), **E4 takes title** (a random Elite Four member
+  becomes champion and a gym leader fills the room), **Never champion** (back to before the first title, for
+  the first-time pick).
+- `jade play --riki` (mode 4, `out/project-jade-riki.gba`): a new game on Route 106 one step south of Riki's
+  door (G12), the story set to just after Mr. Briney's first sail to Dewford (`Debug_EventScript_JadeRikiTest`):
+  each block repeats a vanilla script's flags in story order (Wally's tutorial, Scott, Petalburg Woods,
+  Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
+  in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
+  Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
 - The same script by hand: title screen → **Select** (Quickstart: new game in the truck) →
   **R+Start** → Scripts → **Jade battle test**. The first run gives a Lv50 test party (Alakazam,
   Gyarados, Gardevoir with Psychic/Surf/Earthquake/Thunderbolt…), all 8 badges, 20 Ultra Balls,

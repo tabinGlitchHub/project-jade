@@ -939,9 +939,10 @@ AI_DOUBLE_BATTLE_TEST("AI sees random rolls correctly")
         ASSUME(GetMoveTarget(MOVE_DISCHARGE) == TARGET_FOES_AND_ALLY);
         ASSUME(GetMoveType(MOVE_DISCHARGE) == TYPE_ELECTRIC);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_SLAKING) { Moves(MOVE_DISCHARGE, MOVE_SCRATCH); }
+        // Project Jade (G6): vanilla Zigzagoon HP and Slaking Attack/Sp. Atk: Scratch KOs on the top 3 rolls, Discharge is the pick otherwise (IVs/EVs are 0 in tests)
+        PLAYER(SPECIES_ZIGZAGOON) { MaxHP(186); HP(186); }
+        PLAYER(SPECIES_ZIGZAGOON) { MaxHP(186); HP(186); }
+        OPPONENT(SPECIES_SLAKING) { Attack(325); SpAttack(195); Moves(MOVE_DISCHARGE, MOVE_SCRATCH); }
         OPPONENT(SPECIES_PIKACHU) { HP(1); Ability(ABILITY_LIGHTNING_ROD); Moves(MOVE_SCRATCH); }
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_SCRATCH); }

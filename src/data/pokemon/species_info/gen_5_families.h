@@ -6817,12 +6817,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 
     [SPECIES_ZOROARK] =
     {
-        .baseHP        = 60,
+        .baseHP        = 75, // Project Jade (G6): jade/input/movepools.json (was 60)
         .baseAttack    = 105,
-        .baseDefense   = 60,
+        .baseDefense   = 70, // Project Jade (G6): jade/input/movepools.json (was 60)
         .baseSpeed     = 105,
         .baseSpAttack  = 120,
-        .baseSpDefense = 60,
+        .baseSpDefense = 70, // Project Jade (G6): jade/input/movepools.json (was 60)
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 45,
         .expYield = 179,

@@ -296,21 +296,237 @@ Debug_EventScript_JadeRogueTest_Setup::
 	special HealPlayerParty
 	return
 
-Debug_EventScript_Script_2::
+@ `jade.py play --riki` (src/jade_dev.c): Route 106 at Riki's door (G12), the story just after Mr. Briney's
+@ first sail to Dewford. Each block repeats what the named vanilla script sets, in story order.
+Debug_EventScript_JadeRikiTest::
+	call Debug_EventScript_JadeRikiTest_Setup
+	msgbox Debug_Text_JadeRikiTest, MSGBOX_DEFAULT
 	release
 	end
 
+@ test/jade_riki.c
+Debug_EventScript_JadeRikiTest_Setup::
+	call Debug_EventScript_JadeRogueTest_Setup
+	@ Route101_EventScript_BirchsBag: the starter is Mudkip
+	setvar VAR_STARTER_MON, 2
+	@ PetalburgCity_Gym_EventScript_BeginWallyTutorial, PetalburgCity_EventScript_WallyTutorial and
+	@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial
+	setflag FLAG_VISITED_PETALBURG_CITY
+	setflag FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_PETALBURG_CITY_STATE, 3
+	setflag FLAG_HIDE_PETALBURG_CITY_WALLY
+	setflag FLAG_HIDE_PETALBURG_GYM_WALLY
+	setvar VAR_PETALBURG_GYM_STATE, 2
+	@ PetalburgCity_EventScript_Scott
+	setvar VAR_SCOTT_STATE, 1
+	setvar VAR_SCOTT_PETALBURG_ENCOUNTER, 1
+	@ Petalburg Woods: the Aqua grunt and the Devon researcher's Great Ball
+	settrainerflag TRAINER_GRUNT_PETALBURG_WOODS
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
+	setvar VAR_PETALBURG_WOODS_STATE, 1
+	additem ITEM_GREAT_BALL
+	@ RustboroCity_Gym_EventScript_RoxanneDefeated, RustboroCity_Gym_EventScript_RegisterRoxanne
+	setflag FLAG_VISITED_RUSTBORO_CITY
+	settrainerflag TRAINER_ROXANNE_1
+	setflag FLAG_DEFEATED_RUSTBORO_GYM
+	setflag FLAG_BADGE01_GET
+	setvar VAR_RUSTBORO_CITY_STATE, 1
+	addvar VAR_PETALBURG_GYM_STATE, 1
+	setvar VAR_0x8008, 1
+	call Common_EventScript_SetGymTrainers
+	additem ITEM_TM_ROCK_TOMB
+	setflag FLAG_RECEIVED_TM_ROCK_TOMB
+	@ Rustboro: the Devon Goods are stolen; Mr. Briney on Route 116
+	setflag FLAG_DEVON_GOODS_STOLEN
+	setflag FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN
+	setvar VAR_RUSTBORO_CITY_STATE, 3
+	setflag FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT
+	setvar VAR_ROUTE116_STATE, 2
+	setflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
+	setflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
+	@ RusturfTunnel: the grunt returns the goods
+	settrainerflag TRAINER_GRUNT_RUSTURF_TUNNEL
+	setvar VAR_RUSTURF_TUNNEL_STATE, 3
+	setflag FLAG_HIDE_RUSTURF_TUNNEL_AQUA_GRUNT
+	setflag FLAG_HIDE_RUSTURF_TUNNEL_BRINEY
+	setflag FLAG_HIDE_RUSTURF_TUNNEL_PEEKO
+	additem ITEM_DEVON_PARTS
+	clearflag FLAG_DEVON_GOODS_STOLEN
+	setflag FLAG_RECOVERED_DEVON_GOODS
+	setvar VAR_RUSTBORO_CITY_STATE, 4
+	setvar VAR_BRINEY_HOUSE_STATE, 1
+	setflag FLAG_HIDE_ROUTE_116_MR_BRINEY
+	@ Rustboro: the goods back to the Devon employee
+	setflag FLAG_RETURNED_DEVON_GOODS
+	setflag FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1
+	setvar VAR_RUSTBORO_CITY_STATE, 5
+	additem ITEM_GREAT_BALL
+	@ RustboroCity_DevonCorp_3F: the Letter and the PokéNav
+	additem ITEM_LETTER
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
+	setflag FLAG_HIDE_ROUTE_116_WANDAS_BOYFRIEND
+	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND
+	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDA
+	setvar VAR_BRINEY_LOCATION, 1
+	setvar VAR_DEVON_CORP_3F_STATE, 1
+	@ Rustboro: the scientist's Match Call
+	setvar VAR_ROUTE104_STATE, 1
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_HIDE_RUSTBORO_CITY_SCIENTIST
+	setvar VAR_RUSTBORO_CITY_STATE, 7
+	@ Route 104: May (the player picked Mudkip)
+	settrainerflag TRAINER_MAY_RUSTBORO_MUDKIP
+	setflag FLAG_REGISTER_RIVAL_POKENAV
+	setflag FLAG_ENABLE_RIVAL_MATCH_CALL
+	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
+	@ Route104_MrBrineysHouse: the sailing intro
+	setflag FLAG_LANDMARK_MR_BRINEY_HOUSE
+	setflag FLAG_MR_BRINEY_SAILING_INTRO
+	setvar VAR_RUSTBORO_CITY_STATE, 8
+	setvar VAR_ROUTE104_STATE, 2
+	setflag FLAG_HIDE_RUSTBORO_CITY_RIVAL
+	setflag FLAG_HIDE_ROUTE_104_RIVAL
+	@ Route104_EventScript_SailToDewfordDadCalls and Route104_EventScript_ArriveInDewford
+	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY
+	setflag FLAG_ENABLE_NORMAN_MATCH_CALL
+	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
+	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
+	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
+	setvar VAR_BOARD_BRINEY_BOAT_STATE, 0
+	setflag FLAG_VISITED_DEWFORD_TOWN
+	setrespawn HEAL_LOCATION_DEWFORD_TOWN
+	@ Test extras: a team around Dewford's level, money for Riki's paid training
+	givemon SPECIES_WINGULL, 15, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 16, ITEM_NONE
+	additem ITEM_SUPER_POTION, 3
+	addmoney 20000
+	special HealPlayerParty
+	return
+
+@ Project Jade (G11): champion test actions (R+Start > Scripts). src/jade_champion.c "dev tools".
+Debug_EventScript_Script_2::
+	callnative JadeChampion_DevQueueChallenger
+	goto_if_eq VAR_RESULT, FALSE, Debug_EventScript_JadeNotChampion
+	goto JadeChampion_EventScript_LeagueCall
+	end
+
 Debug_EventScript_Script_3::
+	callnative JadeChampion_DevAbsenceSoon
+	goto_if_eq VAR_RESULT, FALSE, Debug_EventScript_JadeNoChallenger
+	msgbox Debug_Text_JadeAbsenceSoon, MSGBOX_DEFAULT
 	release
 	end
 
 Debug_EventScript_Script_4::
+	callnative JadeChampion_DevPromoteEliteFour
+	special JadeChampion_BufferName
+	msgbox Debug_Text_JadeE4Promoted, MSGBOX_DEFAULT
 	release
 	end
 
 Debug_EventScript_Script_5::
+	callnative JadeChampion_DevNeverChampion
+	msgbox Debug_Text_JadeNeverChampion, MSGBOX_DEFAULT
 	release
 	end
+
+Debug_EventScript_JadeNotChampion:
+	msgbox Debug_Text_JadeNotChampion, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_JadeNoChallenger:
+	msgbox Debug_Text_JadeNoChallenger, MSGBOX_DEFAULT
+	release
+	end
+
+@ `jade.py play --champion` (src/jade_dev.c): outside the League, game cleared, holding the title.
+Debug_EventScript_JadeChampionTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	msgbox Debug_Text_JadeChampionTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_champion.c
+Debug_EventScript_JadeChampionTest_Setup::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	setflag FLAG_VISITED_EVER_GRANDE_CITY
+	setflag FLAG_LANDMARK_POKEMON_LEAGUE
+	setflag FLAG_ENTERED_ELITE_FOUR
+	setflag FLAG_SYS_GAME_CLEAR
+	setflag FLAG_IS_CHAMPION
+	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
+	givemon SPECIES_METAGROSS, 75, move1=MOVE_METEOR_MASH, move2=MOVE_EARTHQUAKE, move3=MOVE_ZEN_HEADBUTT, move4=MOVE_BULLET_PUNCH
+	givemon SPECIES_SALAMENCE, 75, move1=MOVE_DRAGON_DANCE, move2=MOVE_OUTRAGE, move3=MOVE_EARTHQUAKE, move4=MOVE_FIRE_FANG
+	givemon SPECIES_SWAMPERT, 75, move1=MOVE_WATERFALL, move2=MOVE_EARTHQUAKE, move3=MOVE_ICE_PUNCH, move4=MOVE_STEALTH_ROCK
+	givemon SPECIES_GARDEVOIR, 75, move1=MOVE_MOONBLAST, move2=MOVE_PSYCHIC, move3=MOVE_THUNDERBOLT, move4=MOVE_CALM_MIND
+	givemon SPECIES_BLAZIKEN, 75, move1=MOVE_FLARE_BLITZ, move2=MOVE_CLOSE_COMBAT, move3=MOVE_THUNDER_PUNCH, move4=MOVE_SWORDS_DANCE
+	givemon SPECIES_TYRANITAR, 75, move1=MOVE_STONE_EDGE, move2=MOVE_CRUNCH, move3=MOVE_EARTHQUAKE, move4=MOVE_DRAGON_DANCE
+	additem ITEM_FULL_RESTORE, 30
+	additem ITEM_MAX_REVIVE, 15
+	additem ITEM_MAX_ELIXIR, 10
+	setvar VAR_JADE_CHAMPION, JADE_CHAMP_WALLACE
+	setflag FLAG_JADE_CHAMPION
+	setflag FLAG_JADE_CHAMPION_ONCE
+	setflag FLAG_ENABLE_LEAGUE_MATCH_CALL
+	callnative Debug_JadeSetFastOptions
+	return
+
+Debug_Text_JadeRikiTest:
+	.string "Riki test: Route 106, at RIKI's door.\n"
+	.string "The story is just after the first\l"
+	.string "sail to DEWFORD. ¥20,000 for paid\l"
+	.string "training.$"
+
+Debug_Text_JadeChampionTest:
+	.string "Champion test: you hold the title.\p"
+	.string "Run the ELITE FOUR for a challenger,\n"
+	.string "or R+START > Scripts for calls,\l"
+	.string "promotions and a first title.$"
+
+Debug_Text_JadeAbsenceSoon:
+	.string "The challenger takes the title\n"
+	.string "in 10 steps outside.$"
+
+Debug_Text_JadeE4Promoted:
+	.string "{STR_VAR_1} is CHAMPION now.\n"
+	.string "A gym leader fills their room.$"
+
+Debug_Text_JadeNeverChampion:
+	.string "Reset to before the first title.\n"
+	.string "Beat DRAKE for a first-time pick.$"
+
+Debug_Text_JadeNotChampion:
+	.string "You don't hold the title.$"
+
+Debug_Text_JadeNoChallenger:
+	.string "No challenger is waiting.\n"
+	.string "Use League call now first.$"
 
 Debug_EventScript_Script_6::
 	release

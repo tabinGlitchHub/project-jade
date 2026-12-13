@@ -896,6 +896,8 @@ u8 LoadGameSave(u8 saveType)
         if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
             JadeNuzlocke_UpgradeSave(); // Project Jade, goal 5b: saves from before the catch records
         CopyPartyAndObjectsFromSave();
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
+            JadeSave_RefreshPartyStats(); // Project Jade (G6-c): new base stats apply to an old save at once
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
         break;

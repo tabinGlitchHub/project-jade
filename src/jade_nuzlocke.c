@@ -202,6 +202,8 @@ static bool32 IsAreaRuleBattle(void)
         return FALSE;
     if (JadeRogue_IsChaseBattle())
         return FALSE; // Project Jade (G10-a): a rogue chase battle can't be caught and doesn't use up the area
+    if (FlagGet(WE_FLAG_NO_CATCHING))
+        return FALSE; // Project Jade (G12): nor does any other battle that can't be caught (Riki's training Pokémon)
     if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | RECORDED_PLAYBACK_FLAG | BATTLE_TYPE_RECORDED_LINK
                         | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL))
         return FALSE;

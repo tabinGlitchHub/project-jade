@@ -102,6 +102,7 @@ void MakeTrainerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
     trainerGen->jadeBoostTier = JADE_TIER_BOOST_NONE;
+    trainerGen->jadeLevelShift = 0;
     StringCopyN(trainerGen->name, trainer->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = trainer->trainerClass;
     trainerGen->otID = OTID_STRUCT_RANDOM_NO_SHINY;
@@ -116,6 +117,7 @@ void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
     trainerGen->jadeBoostTier = JADE_TIER_BOOST_NONE;
+    trainerGen->jadeLevelShift = 0;
     StringCopyN(trainerGen->name, partner->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = partner->trainerClass;
     otID = Crc32B((const u8 *)partner, sizeof(struct Trainer));
@@ -138,7 +140,8 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         errorf("Unkwown trainer mon gender value %d", trainerMon->gender);
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
-    CreateMon(mon, trainerMon->species, JadeTier_AdjustLevel(trainerMon->lvl, trainer->jadeBoostTier), personality, trainer->otID);
+    s32 level = (s32)JadeTier_AdjustLevel(trainerMon->lvl, trainer->jadeBoostTier) + trainer->jadeLevelShift;
+    CreateMon(mon, trainerMon->species, (level < 1) ? 1 : min(level, MAX_LEVEL), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);
     if (trainerMon->ev) //ev in struct TrainerMon are stored in Showdown order not vanilla Emerald order
