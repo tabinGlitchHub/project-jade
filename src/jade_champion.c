@@ -444,7 +444,7 @@ const u8 *JadeChampion_GetOpponentClassName(void)
 }
 
 // ------------------------------------------------------------------ dev tools
-// The debug menu's champion scripts (data/scripts/debug.inc, `jade.py play --champion`), through callnative.
+// The debug menu's champion scripts (data/scripts/debug.inc), through callnative.
 
 // A challenger is waiting, as after the League's call (VAR_RESULT = FALSE if the player isn't champion).
 void JadeChampion_DevQueueChallenger(struct ScriptContext *ctx)

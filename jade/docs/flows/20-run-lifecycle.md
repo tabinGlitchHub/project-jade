@@ -8,9 +8,9 @@ All rules agreed 2026-12-07 (D3, D4, Q-a, Q-b, Q-c, Q-d, P-1, P-2); park details
 ```mermaid
 flowchart TD
     NG["New Game"] --> IN["Birch intro: name, gender"]
-    IN --> SM["Settings screen<br/>jade_run_settings.c<br/>Difficulty: Easy / Normal / Hard / Radical<br/>Nuzlocke: Off / On"]
+    IN --> SM["Settings screen<br/>jade_run_settings.c<br/>Difficulty: Easy / Normal / Hard / Radical<br/>Nuzlocke: Off / On<br/>DexNav: Off / On (Off only with Nuzlocke, G14)"]
     SM --> NGI["NewGameInitData<br/>new_game.c (wipes the save)"]
-    NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE<br/>locked for the whole run"]
+    NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE,<br/>DexNav off → FLAG_JADE_DEXNAV_OFF<br/>locked for the whole run"]
     LK --> TR["Moving truck → Littleroot"]
     TR -->|"optional, any time,<br/>map always open"| PARK["Littleroot park → C<br/>gatehouse on Littleroot's west side"]
     TR --> R101["Route 101: Birch event,<br/>pick starter<br/>battle_setup.c: CB2_GiveStarter"]

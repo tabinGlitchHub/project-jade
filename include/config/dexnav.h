@@ -1,15 +1,18 @@
 #ifndef GUARD_CONFIG_DEXNAV_H
 #define GUARD_CONFIG_DEXNAV_H
 
-#define DEXNAV_ENABLED                FALSE  // Whether or not DexNav is enabled. If TRUE, flags/vars below must all be non-zero
+#define DEXNAV_ENABLED                TRUE   // Project Jade (G14). Whether or not DexNav is enabled. If TRUE, flags/vars below must all be non-zero
+                                             // (Project Jade: except the detector mode's, which isn't used: the search spawns an overworld encounter)
 #define USE_DEXNAV_SEARCH_LEVELS      FALSE  /* WARNING: POSSIBLY EXCEEDS SAVEBLOCK SPACE! REQUIRES 1 BYTE PER SPECIES */
+                                             // Project Jade (G14): FALSE; search levels are kept 4 bits per wild species instead
+                                             // (SaveBlock3 jadeDexNavLevels, include/constants/jade_dexnav.h)
 
 // Flag/var defines
-#define DN_FLAG_SEARCHING             0 // Searching for mon
-#define DN_FLAG_DEXNAV_GET            0 // DexNav shows in start menu
-#define DN_FLAG_DETECTOR_MODE         0 // Allow player to find hidden mons
-#define DN_VAR_SPECIES                0 // Registered DexNav species
-#define DN_VAR_STEP_COUNTER           0 // Steps for finding hidden Pokémon
+#define DN_FLAG_SEARCHING             FLAG_JADE_DEXNAV_SEARCHING // Searching for mon (Project Jade: a special flag, not saved)
+#define DN_FLAG_DEXNAV_GET            FLAG_SYS_POKEDEX_GET // DexNav shows in start menu (Project Jade: comes with the Pokédex)
+#define DN_FLAG_DETECTOR_MODE         0 // Allow player to find hidden mons (Project Jade: not used)
+#define DN_VAR_SPECIES                VAR_JADE_DEXNAV_SPECIES // Registered DexNav species
+#define DN_VAR_STEP_COUNTER           0 // Steps for finding hidden Pokémon (Project Jade: not used)
 
 // Search parameters
 #define DEXNAV_TIMEOUT                  15  // 15 seconds is the time out. Max of 1092 seconds allowed

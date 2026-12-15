@@ -11,7 +11,7 @@ Decided once, when the wild battle starts (`JadeNuzlocke_OnBattleStart`).
 
 ```mermaid
 flowchart TD
-    W["Wild battle starts<br/>visible spawn, fishing, Rock Smash,<br/>static (Kecleon, legendaries…)"] --> NZ{"Nuzlocke on?"}
+    W["Wild battle starts<br/>visible spawn, DexNav target (G14),<br/>fishing, Rock Smash, static (Kecleon, legendaries…)"] --> NZ{"Nuzlocke on?"}
     NZ -->|"no"| NORMAL["Normal battle"]
     NZ -->|"yes"| DEX{"Has the Pokédex?<br/>FLAG_SYS_POKEDEX_GET (N-2)"}
     DEX -->|"no"| FREE["No area rule yet"]

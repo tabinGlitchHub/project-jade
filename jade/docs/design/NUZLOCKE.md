@@ -155,10 +155,10 @@ How it is built (2026-12-08, `src/jade_park.c`):
 | Nuzlocke on | `FLAG_JADE_NUZLOCKE` (0x20), built in goal 5 | |
 | Park pick used | `FLAG_JADE_PARK_PICKED` (0x21), cleared by the run reset | |
 
-SaveBlock3 is 1240 of its 1624 B (`test/save.c`), the expansion's spare block, so SaveBlock1 and
-SaveBlock2 keep their layout. Expansion features that also live there (DexNav search levels, item
-description flags, Apricorn trees, Safari saving) would need the 384 B left; DexNav search levels alone
-(1 B per species) don't fit. Saves from before the Nuzlocke data load with an empty park. Saves from the
+SaveBlock3 is 1464 of its 1624 B (`test/save.c`), the expansion's spare block, so SaveBlock1 and
+SaveBlock2 keep their layout. After the Nuzlocke fields come DexNav's search levels (goal 14: 4 bits for each
+of 448 wild-species slots, 224 B), since the expansion's own (1 B per species) don't fit. Other expansion
+features that also live there (item description flags, Apricorn trees, Safari saving) would need the 160 B left. Saves from before the Nuzlocke data load with an empty park. Saves from the
 first layout (species-only lists of 120, 2026-12-08) have no marker: on load they are converted, keeping
 species, counts, used areas and the lost-run flag. Their entries have `hasStats` FALSE, and the park gives
 those Pokémon a random nature and IVs as before.

@@ -328,7 +328,7 @@ static void BuildNormalStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEDEX);
 
-    if (DN_FLAG_DEXNAV_GET != 0 && FlagGet(DN_FLAG_DEXNAV_GET))
+    if (DexNav_IsAvailable()) // Project Jade (G14): with the Pokédex, unless switched off for a Nuzlocke run
         AddStartMenuAction(MENU_ACTION_DEXNAV);
 
     // Project Jade, goal 5b: a Littleroot park Pokémon can join before the starter (FLAG_SYS_POKEMON_GET).

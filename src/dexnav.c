@@ -49,7 +49,9 @@
 #include "text.h"
 #include "text_window.h"
 #include "wild_encounter.h"
+#include "wild_encounter_ow.h"
 #include "window.h"
+#include "constants/event_objects.h"
 #include "constants/species.h"
 #include "constants/maps.h"
 #include "constants/field_effects.h"
@@ -62,10 +64,11 @@
 
 #if DEXNAV_ENABLED
 STATIC_ASSERT(DN_FLAG_SEARCHING != 0, DNFlagSearching_Must_Not_Be_Zero);
-STATIC_ASSERT(DN_FLAG_DETECTOR_MODE != 0, DNFlagDetectorMode_Must_Not_Be_Zero);
 STATIC_ASSERT(DN_VAR_SPECIES != 0, DNVarSpecies_Must_Not_Be_Zero);
-STATIC_ASSERT(DN_VAR_STEP_COUNTER != 0, DNVarStepCounter_Must_Not_Be_Zero);
+// Project Jade (G14): no detector mode (hidden Pokémon), so DN_FLAG_DETECTOR_MODE and DN_VAR_STEP_COUNTER are 0.
 #endif
+
+#include "data/jade_dexnav_slots.h" // Project Jade (G14): gJadeDexNavSlotBySpecies
 
 // Defines
 enum WindowIds
@@ -107,6 +110,7 @@ struct DexNavSearch
     u8 starSpriteIds[3];
     u8 ownedIconSpriteId;
     u8 exclamationSpriteId;
+    u8 targetLocalId; // Project Jade (G14): the overworld encounter being searched for
     u32 startingTime;
     u8 hiddenSearch:1;
     u8 isHiddenMon:1;
@@ -136,6 +140,9 @@ EWRAM_DATA static struct DexNavSearch *sDexNavSearchDataPtr = NULL;
 EWRAM_DATA static struct DexNavGUI *sDexNavUiDataPtr = NULL;
 EWRAM_DATA static u8 *sBg1TilemapBuffer = NULL;
 EWRAM_DATA enum Species gDexNavSpecies = SPECIES_NONE;
+// Project Jade (G14): the searched Pokémon, kept from when the player meets it until its battle starts.
+EWRAM_DATA static struct DexNavBattleMon sDexNavBattleMon = {0};
+EWRAM_DATA static bool8 sDexNavBattleArmed = FALSE;
 
 //// Function Declarations
 //GUI
@@ -150,7 +157,6 @@ static u8 DexNavGetAbilityNum(enum Species species, u8 searchLevel);
 static u8 DexNavGeneratePotential(u8 searchLevel);
 static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType environment);
 static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType environment);
-static void CreateDexNavWildMon(enum Species species, u8 potential, u8 level, u8 abilityNum, enum Item item, enum Move *moves);
 static u8 GetPlayerDistance(s16 x, s16 y);
 static u8 DexNavPickTile(enum EncounterType environment, u8 xSize, u8 ySize, bool8 smallScan);
 static void DexNavProximityUpdate(void);
@@ -777,15 +783,107 @@ static void LoadSearchIconData(void)
     LoadCompressedSpriteSheetUsingHeap(&sHiddenMonIconSpriteSheet);
 }
 
+// Project Jade (G14): the search level for each count of DexNav Pokémon beaten or caught (4 bits per species
+// in SaveBlock3). The bonus tables in config/dexnav.h change at 5, 10, 25, 50 and 100: reached after 4, 6, 10,
+// 13 and 15 of a species.
+static const u8 sJadeSearchLevelByCount[JADE_DEXNAV_COUNT_MAX + 1] = {0, 1, 2, 3, 5, 7, 10, 13, 17, 21, 25, 32, 40, 50, 70, 100};
+
+u32 DexNav_GetSearchSlot(enum Species species)
+{
+    if (species >= NUM_SPECIES)
+        return 0;
+    return gJadeDexNavSlotBySpecies[species];
+}
+
+u32 DexNav_GetSearchCount(enum Species species)
+{
+    u32 slot = DexNav_GetSearchSlot(species);
+
+    if (slot == 0 || slot > JADE_DEXNAV_SLOTS)
+        return 0;
+    slot--;
+    return (gSaveBlock3Ptr->jadeDexNavLevels[slot / 2] >> ((slot % 2) * 4)) & 0xF;
+}
+
+void DexNav_SetSearchCount(enum Species species, u32 count)
+{
+    u32 slot = DexNav_GetSearchSlot(species);
+    u32 shift;
+
+    if (slot == 0 || slot > JADE_DEXNAV_SLOTS)
+        return;
+    slot--;
+    shift = (slot % 2) * 4;
+    count = min(count, JADE_DEXNAV_COUNT_MAX);
+    gSaveBlock3Ptr->jadeDexNavLevels[slot / 2] = (gSaveBlock3Ptr->jadeDexNavLevels[slot / 2] & ~(0xF << shift)) | (count << shift);
+}
+
+u32 DexNav_GetSearchLevel(enum Species species)
+{
+#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    return gSaveBlock3Ptr->dexNavSearchLevels[species];
+#else
+    return sJadeSearchLevelByCount[DexNav_GetSearchCount(species)];
+#endif
+}
+
 static u8 GetSearchLevel(enum Species species)
 {
-    u8 searchLevel;
-#if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    searchLevel = gSaveBlock3Ptr->dexNavSearchLevels[species];
-#else
-    searchLevel = 0;
-#endif
-    return searchLevel;
+    return DexNav_GetSearchLevel(species);
+}
+
+// Project Jade (G14): `jade.py play --dexnav` (Debug_EventScript_JadeDexNavTest_Setup). Every land, water and
+// hidden species of the current map, at any time of day, is marked seen (DexNav only searches for seen ones),
+// and gets a search count from sDebugSearchCounts in turn, so the search window's levels all show up.
+static void DebugPrepareAreaSpecies(const struct WildPokemonInfo *info, u32 slots, u16 *done, u32 *doneCount)
+{
+    static const u8 sDebugSearchCounts[] = {0, 2, 3, 5, JADE_DEXNAV_COUNT_MAX}; // levels 0, 2, 3, 7, 100
+    u32 i, j;
+
+    if (info == NULL)
+        return;
+    for (i = 0; i < slots; i++)
+    {
+        enum Species species = info->wildPokemon[i].species;
+
+        if (species == SPECIES_NONE)
+            continue;
+        for (j = 0; j < *doneCount; j++)
+        {
+            if (done[j] == species)
+                break;
+        }
+        if (j < *doneCount)
+            continue;
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+        DexNav_SetSearchCount(species, sDebugSearchCounts[*doneCount % ARRAY_COUNT(sDebugSearchCounts)]);
+        done[(*doneCount)++] = species;
+    }
+}
+
+void DexNav_DebugPrepareArea(struct ScriptContext *ctx)
+{
+    u16 done[TIMES_OF_DAY_COUNT * (NUM_LAND_MONS_ENCOUNTER_SLOTS + NUM_WATER_MONS_ENCOUNTER_SLOTS + NUM_HIDDEN_MONS_ENCOUNTER_SLOTS)];
+    u32 doneCount = 0;
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+    u32 time;
+
+    if (headerId == HEADER_NONE)
+        return;
+    for (time = 0; time < TIMES_OF_DAY_COUNT; time++)
+    {
+        const struct WildEncounterTypes *types = &gWildMonHeaders[headerId].encounterTypes[time];
+
+        DebugPrepareAreaSpecies(types->landMonsInfo, NUM_LAND_MONS_ENCOUNTER_SLOTS, done, &doneCount);
+        DebugPrepareAreaSpecies(types->waterMonsInfo, NUM_WATER_MONS_ENCOUNTER_SLOTS, done, &doneCount);
+        DebugPrepareAreaSpecies(types->hiddenMonsInfo, NUM_HIDDEN_MONS_ENCOUNTER_SLOTS, done, &doneCount);
+    }
+}
+
+// Project Jade (G14): DexNav comes with the Pokédex, unless the run is a Nuzlocke run with DexNav switched off.
+bool32 DexNav_IsAvailable(void)
+{
+    return DEXNAV_ENABLED && FlagGet(DN_FLAG_DEXNAV_GET) && !FlagGet(FLAG_JADE_DEXNAV_OFF);
 }
 
 static void SetUpDexNavSearch(void)
@@ -835,8 +933,39 @@ static void DexNavSearchBail(const u8 *script)
     ScriptContext_SetupScript(script);
 }
 
+// Project Jade (G14): rolls the target's shininess (with the chain's extra rolls) and gender, and spawns it.
+static bool32 SpawnSearchTarget(void)
+{
+    enum Species species = sDexNavSearchDataPtr->species;
+    enum Species shownSpecies = species;
+    u32 personality = Random32();
+    bool32 isShiny, isFemale;
+    u32 localId;
+    struct ObjectEvent *target;
+
+    gDexNavSpecies = species; // CalculateDexNavShinyRolls applies
+    isShiny = ComputePlayerShinyOdds(personality, READ_OTID_FROM_SAVE);
+    gDexNavSpecies = SPECIES_NONE;
+    if (species == SPECIES_UNOWN)
+        shownSpecies = GetUnownSpeciesId(personality);
+    isFemale = (GetGenderFromSpeciesAndPersonality(species, personality) == MON_FEMALE);
+
+    localId = OWE_SpawnDexNavTarget(shownSpecies, sDexNavSearchDataPtr->monLevel, isShiny, isFemale,
+                                    sDexNavSearchDataPtr->environment == ENCOUNTER_TYPE_WATER);
+    if (localId == LOCALID_NONE)
+        return FALSE;
+    sDexNavSearchDataPtr->targetLocalId = localId;
+    target = OWE_GetDexNavTarget(localId);
+    if (target == NULL)
+        return FALSE;
+    sDexNavSearchDataPtr->tileX = target->currentCoords.x;
+    sDexNavSearchDataPtr->tileY = target->currentCoords.y;
+    return TRUE;
+}
+
 static bool8 InitDexNavSearch(enum Species species, u32 environment)
 {
+    sDexNavBattleArmed = FALSE;
     sDexNavSearchDataPtr = AllocZeroed(sizeof(struct DexNavSearch));
     if (sDexNavSearchDataPtr == NULL)
     {
@@ -857,7 +986,15 @@ static bool8 InitDexNavSearch(enum Species species, u32 environment)
         return TRUE;
     }
 
-    if (sDexNavSearchDataPtr->monLevel == MON_LEVEL_NONEXISTENT || !TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 12, 12, FALSE))
+    // Project Jade (G14): instead of a rustling tile, every wild Pokémon here but the shinies leaves and the
+    // searched one appears as an overworld encounter. No new ones spawn while the search runs.
+    if (sDexNavSearchDataPtr->monLevel == MON_LEVEL_NONEXISTENT)
+    {
+        DexNavSearchBail(EventScript_NotFoundNearby);
+        return TRUE;
+    }
+    OWE_DespawnForDexNav();
+    if (!SpawnSearchTarget())
     {
         DexNavSearchBail(EventScript_NotFoundNearby);
         return TRUE;
@@ -949,6 +1086,9 @@ bool32 TryStartDexNavSearch(void)
 {
     u16 val = VarGet(DN_VAR_SPECIES);
 
+    if (!DexNav_IsAvailable())
+        return FALSE;
+
     if (FlagGet(DN_FLAG_SEARCHING) && sDexNavSearchDataPtr->hiddenSearch)
     {
         RevealHiddenSearch();
@@ -964,14 +1104,59 @@ bool32 TryStartDexNavSearch(void)
     return InitDexNavSearch(val & DEXNAV_MASK_SPECIES, val >> 14);
 }
 
-void EndDexNavSearch(void)
+// Project Jade (G14): the target leaves (despawnTarget) or, on a map change, stays as an ordinary wild Pokémon.
+// The target the player has just met (DexNav_OnEncounterEngaged) stays for its battle.
+static void EndSearch(bool32 despawnTarget)
 {
     if (!FlagGet(DN_FLAG_SEARCHING) || sDexNavSearchDataPtr == NULL)
+    {
+        FlagClear(DN_FLAG_SEARCHING);
         return;
+    }
     RemoveDexNavWindowAndGfx();
-    FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
+    if (!sDexNavBattleArmed || sDexNavBattleMon.localId != sDexNavSearchDataPtr->targetLocalId)
+        OWE_ReleaseDexNavTarget(sDexNavSearchDataPtr->targetLocalId, despawnTarget);
     FREE_AND_SET_NULL(sDexNavSearchDataPtr);
     FlagClear(DN_FLAG_SEARCHING);
+    OWE_PauseSpawnsAfterDexNav(despawnTarget); // on the same map, 5 s before the usual encounters come back
+}
+
+// Called when the player's field controls lock (any script, the start menu): the search ends.
+void EndDexNavSearch(void)
+{
+    EndSearch(TRUE);
+}
+
+// Project Jade (G14): the player walked into the target, it walked into the player, or the player pressed A
+// on it. Its DexNav data is kept for StartWildBattleWithOWE; the search then ends when the script locks.
+void DexNav_OnEncounterEngaged(u32 localId)
+{
+    if (!FlagGet(DN_FLAG_SEARCHING) || sDexNavSearchDataPtr == NULL || localId != sDexNavSearchDataPtr->targetLocalId)
+        return;
+
+    sDexNavBattleMon.species = sDexNavSearchDataPtr->species;
+    sDexNavBattleMon.heldItem = sDexNavSearchDataPtr->heldItem;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        sDexNavBattleMon.moves[i] = sDexNavSearchDataPtr->moves[i];
+    sDexNavBattleMon.level = sDexNavSearchDataPtr->monLevel;
+    sDexNavBattleMon.potential = sDexNavSearchDataPtr->potential;
+    sDexNavBattleMon.abilityNum = sDexNavSearchDataPtr->abilityNum;
+    sDexNavBattleMon.localId = localId;
+    sDexNavBattleArmed = TRUE;
+}
+
+// Project Jade (G14): StartWildBattleWithOWE. The overworld encounter's species, gender and shininess with the
+// DexNav level, perfect IVs, ability, held item and moves. FALSE if it isn't the DexNav target.
+bool32 DexNav_TryCreateBattleMon(u32 localId, enum Species species, u32 gender, bool32 isShiny)
+{
+    bool32 armed = sDexNavBattleArmed && sDexNavBattleMon.localId == localId;
+
+    sDexNavBattleArmed = FALSE;
+    if (!armed)
+        return FALSE;
+    DexNav_CreateBattleMon(&sDexNavBattleMon, species, gender, isShiny);
+    gDexNavSpecies = sDexNavBattleMon.species; // the chain and search level grow if it is beaten or caught
+    return TRUE;
 }
 
 static void EndDexNavSearchSetupScript(const u8 *script)
@@ -979,16 +1164,6 @@ static void EndDexNavSearchSetupScript(const u8 *script)
     gSaveBlock3Ptr->dexNavChain = 0;   //reset chain
     EndDexNavSearch();
     ScriptContext_SetupScript(script);
-}
-
-static u8 GetMovementProximityBySearchLevel(void)
-{
-    if (sDexNavSearchDataPtr->searchLevel < 20)
-        return 2;
-    else if (sDexNavSearchDataPtr->searchLevel < 50)
-        return 3;
-    else
-        return 4;
 }
 
 static void RevealHiddenMon(void)
@@ -1033,99 +1208,48 @@ static void RevealHiddenMon(void)
     DexNavUpdateDirectionArrow();
 }
 
+// Project Jade (G14): the target is an overworld encounter, so the battle starts when the player meets it
+// (TryTriggerOverworldWildEncounter). A step while running or on a bike makes it flee; walking (or creeping
+// with A) is fine at any distance. It also gets away when the player goes too far or takes too long.
 bool32 OnStep_DexNavSearch(void)
 {
+    struct ObjectEvent *target;
+    u32 frameCount;
+
     if (!FlagGet(DN_FLAG_SEARCHING) || sDexNavSearchDataPtr == NULL)
         return FALSE;
 
-    u32 frameCount = gMain.vblankCounter1 - sDexNavSearchDataPtr->startingTime;
+    target = OWE_GetDexNavTarget(sDexNavSearchDataPtr->targetLocalId);
+    if (target == NULL)
+    {
+        EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
+        return TRUE;
+    }
+    sDexNavSearchDataPtr->tileX = target->currentCoords.x;
+    sDexNavSearchDataPtr->tileY = target->currentCoords.y;
+
+    frameCount = gMain.vblankCounter1 - sDexNavSearchDataPtr->startingTime;
     DexNavProximityUpdate();
-    if (!sDexNavSearchDataPtr->hiddenSearch)    //update search window info only if revealed mon
-        DexNavUpdateSearchWindow(sDexNavSearchDataPtr->proximity, sDexNavSearchDataPtr->searchLevel);
 
     if (sDexNavSearchDataPtr->proximity > MAX_PROXIMITY)
     { // out of range
-        if (sDexNavSearchDataPtr->hiddenSearch)
-        {
-            EndDexNavSearch();
-            return FALSE;
-        }
-        else
-        {
-            EndDexNavSearchSetupScript(EventScript_LostSignal);
-            return TRUE;
-        }
+        EndDexNavSearchSetupScript(EventScript_LostSignal);
+        return TRUE;
     }
 
-    if (sDexNavSearchDataPtr->proximity <= CREEPING_PROXIMITY && !gPlayerAvatar.creeping && frameCount > 60)
-    { //should be creeping but player walks normally
-        if (sDexNavSearchDataPtr->hiddenSearch)
-        {
-            EndDexNavSearch();
-            return FALSE;
-        }
-        else
-        {
-            EndDexNavSearchSetupScript(EventScript_MovedTooFast);
-            return TRUE;
-        }
-    }
-
-    if (sDexNavSearchDataPtr->proximity <= SNEAKING_PROXIMITY && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE))
-    { // running/biking too close
-        //always do event script, even if player hasn't revealed a hidden mon. It's assumed they would be creeping towards it
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE))
+    { // running or biking: it flees
         EndDexNavSearchSetupScript(EventScript_MovedTooFast);
         return TRUE;
     }
 
     if (frameCount > DEXNAV_TIMEOUT * 60)
     { // player took too long
-        if (sDexNavSearchDataPtr->hiddenSearch)
-        {
-            EndDexNavSearch();
-            return FALSE;
-        }
-        else
-        {
-            EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
-            return TRUE;
-        }
-        return FALSE;
-    }
-
-    if (sDexNavSearchDataPtr->proximity < 1)
-    {
-        gDexNavSpecies = sDexNavSearchDataPtr->species;
-        CreateDexNavWildMon(sDexNavSearchDataPtr->species, sDexNavSearchDataPtr->potential, sDexNavSearchDataPtr->monLevel,
-                            sDexNavSearchDataPtr->abilityNum, sDexNavSearchDataPtr->heldItem, sDexNavSearchDataPtr->moves);
-
-        ScriptContext_SetupScript(EventScript_StartDexNavBattle);
-        FREE_AND_SET_NULL(sDexNavSearchDataPtr);
-        FlagClear(DN_FLAG_SEARCHING);
+        EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
         return TRUE;
     }
 
-    if (sDexNavSearchDataPtr->hiddenSearch && sDexNavSearchDataPtr->proximity < CREEPING_PROXIMITY)
-    {
-        RevealHiddenSearch();
-        return FALSE;
-    }
-
-    //Caves and water the Pokémon moves around
-    if ((sDexNavSearchDataPtr->environment == ENCOUNTER_TYPE_WATER || GetCurrentMapType() == MAP_TYPE_UNDERGROUND)
-        && sDexNavSearchDataPtr->proximity < GetMovementProximityBySearchLevel() && sDexNavSearchDataPtr->movementCount < 2
-        && !sDexNavSearchDataPtr->hiddenSearch)
-    {
-        FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
-
-        if (!TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 10, 10, TRUE))
-        {
-            EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
-            return TRUE;
-        }
-
-        sDexNavSearchDataPtr->movementCount++;
-    }
+    DexNavUpdateSearchWindow(sDexNavSearchDataPtr->proximity, sDexNavSearchDataPtr->searchLevel);
     return FALSE;
 }
 
@@ -1177,24 +1301,24 @@ static void DexNavUpdateSearchWindow(u8 proximity, u8 searchLevel)
 //////////////////////////////
 //// DEXNAV MON GENERATOR ////
 //////////////////////////////
-static void CreateDexNavWildMon(enum Species species, u8 potential, u8 level, u8 abilityNum, enum Item item, enum Move *moves)
+// Project Jade (G14): replaces CreateDexNavWildMon. Made like any overworld encounter's Pokémon
+// (StartWildBattleWithOWE), plus the DexNav rolls.
+void DexNav_CreateBattleMon(const struct DexNavBattleMon *dexNavMon, enum Species species, u32 gender, bool32 isShiny)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 personality = GetMonPersonality(species, gender, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+    u32 abilityNum = dexNavMon->abilityNum;
+    u32 item = dexNavMon->heldItem;
 
-    CreateWildMon(species, level);  // shiny rate bonus handled in CreateBoxMon
-    SetBoxMonPerfectIVs(&mon->box, min(3, potential)); // Will not exceed 3 Perfect IVs
-
-    //Set ability
+    ZeroEnemyPartyMons();
+    CreateMonWithIVs(mon, species, dexNavMon->level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    SetBoxMonPerfectIVs(&mon->box, min(3, dexNavMon->potential)); // Will not exceed 3 Perfect IVs
     SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
-
-    // Set Held Item
-    if (item)
+    if (item != ITEM_NONE)
         SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-
-    //Set moves
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
-        SetMonMoveSlot(mon, moves[i], i);
-
+        SetMonMoveSlot(mon, dexNavMon->moves[i], i);
+    SetMonData(mon, MON_DATA_IS_SHINY, &isShiny);
     CalculateMonStats(mon);
 }
 
@@ -1223,6 +1347,8 @@ static enum Move GetRandomEggMove(enum Species species)
     const u16 *eggMoveLearnset = GetSpeciesEggMoves(species);
     for (u32 i = 0; eggMoveLearnset[i] != MOVE_UNAVAILABLE; i++)
         numEggMoves++;
+    if (numEggMoves == 0)
+        return MOVE_NONE; // Project Jade (G14): search levels grow here, so species without egg moves reach this
 
     enum Move result = *(const u16 *)(RandomElementArray(RNG_DEXNAV_RANDOM_EGG_MOVE, eggMoveLearnset, sizeof(u16), numEggMoves));
     return result;
@@ -1275,7 +1401,11 @@ static void DexNavGenerateMoveset(enum Species species, u8 searchLevel, u8 encou
 
     // set first move slot to a random egg move if search level is good enough
     if (genMove)
-        moveDst[0] = GetRandomEggMove(GetEggSpecies(species));
+    {
+        enum Move eggMove = GetRandomEggMove(GetEggSpecies(species));
+        if (eggMove != MOVE_NONE)
+            moveDst[0] = eggMove;
+    }
 }
 
 static enum Item DexNavGenerateHeldItem(enum Species species, u8 searchLevel)
@@ -1832,7 +1962,7 @@ static void CB1_DexNavSearchCallback(void)
 
 static void Task_DexNavExitAndSearch(u8 taskId)
 {
-    DespawnAllOverworldWildEncounters(OWE_GENERATED, 0);
+    // Project Jade (G14): the wild Pokémon leave when the search starts (InitDexNavSearch), shinies staying.
     DexNavGuiFreeResources();
     DestroyTask(taskId);
     SetMainCallback1(CB1_DexNavSearchCallback);
@@ -2654,6 +2784,10 @@ void TryIncrementSpeciesSearchLevel()
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies] < 255)
         gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies]++;
+#else
+    // Project Jade (G14): 4 bits per species, capped at 15.
+    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
+        DexNav_SetSearchCount(gDexNavSpecies, DexNav_GetSearchCount(gDexNavSpecies) + 1);
 #endif
 }
 
@@ -2661,8 +2795,9 @@ void ResetDexNavSearch(void)
 {
     gSaveBlock3Ptr->dexNavChain = 0;    //reset dex nav chaining on new map
     VarSet(DN_VAR_STEP_COUNTER, 0); //reset hidden Pokémon step counter
-    if (FlagGet(DN_FLAG_SEARCHING))
-        EndDexNavSearch();   //moving to new map ends dexnav search
+    sDexNavBattleArmed = FALSE;
+    EndSearch(FALSE); // Project Jade (G14): moving to a new map ends the search; the target is left as it is
+    OWE_PauseSpawnsAfterDexNav(FALSE);
 }
 
 void IncrementDexNavChain(void)

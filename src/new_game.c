@@ -264,4 +264,5 @@ static void ResetDexNav(void)
     memset(gSaveBlock3Ptr->dexNavSearchLevels, 0, sizeof(gSaveBlock3Ptr->dexNavSearchLevels));
 #endif
     gSaveBlock3Ptr->dexNavChain = 0;
+    memset(gSaveBlock3Ptr->jadeDexNavLevels, 0, sizeof(gSaveBlock3Ptr->jadeDexNavLevels)); // Project Jade (G14)
 }

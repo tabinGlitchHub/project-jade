@@ -6,9 +6,9 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything is committed and pushed: `main` = `origin/main` at `c16050f627` (2026-12-14: movepools,
-  drafted teams, goal 11, goal 12 and its playtest fixes). Only `jade/input/trainers.before-draft.json` is left
-  untracked on purpose (a local backup; delete once the user is happy). `upstream/master` was fetched for the
+- **Git:** goals 5, 11 and 12 are pushed (`origin/main` at `08ec946694`). Goal 14 (DexNav) is committed on top,
+  not pushed. Goal 13 (soaring, a parallel session) is not committed yet. `jade/input/trainers.before-draft.json`
+  stays untracked on purpose (a local backup; delete once the user is happy). `upstream/master` was fetched for the
   Imposter fix; nothing else from it is merged. Commit or push only when the user asks. Before any push, check
   `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
 - **Build:** OK (2026-12-14, goal 12 and its playtest fixes included). EWRAM 87.65% used. One upstream warning
@@ -33,7 +33,36 @@ flight. Replace it at the end of each session.
 | **Goal 12 playtest fixes (2026-12-14)** | The partners appear in a white flash and idle with the new `MOVEMENT_TYPE_JADE_IDLE` (walk in place, random turns). Imposter's Transform animation played on the player's Pokémon: upstream fix #11194 backported, `test/battle/ability/jade_imposter.c` 2/2. Summary skills page: expansion's IV/EV view on (values, alternate STATS label), Jade controls L = EVs, R = IVs, A = stats, prompt top right. `play --riki` boot mode (mode 4) with a vanilla story setup through the first sail to Dewford. |
 | **Greetings** | `{PLAYER_TITLE}` and `{CHAMP_HAIL}` placeholders; the hail is on the Mart clerk, the 8 leaders' post-battle lines, Birch's Pokédex rating and his aide, and (since the review) the Elite Four's intros. |
 | **User's review of goal 11 (applied)** | No Elite Four door block: a champion who runs the Elite Four walks to the seat and a random challenger follows them in (`JadeChampion_EventScript_ChampionRoomSetup`, `TakeTheSeat`). Stand-in gym leaders are levelled at battle time to the replaced member's ace (`JadeChampion_GetStandInLevelShift`, `CreateNPCTrainerParty`). A champion who loses to an Elite Four member loses the title to them (Claude's choice). ROADMAP goal 11 "User's review". |
-| **`play --champion`** | Boot mode 3 (`src/jade_dev.c`, `Debug_EventScript_JadeChampionTest`): Ever Grande City at the League door, game cleared, holding the title, Lv75 party. Debug menu Scripts 2-5: League call now, Absence in 10, E4 takes title, Never champion. KNOWLEDGE §5. Tests: `test/jade_champion.c` 13, `test/jade_debug_battle_test.c` +1. |
+| **Champion test setup** | `Debug_EventScript_JadeChampionTest_Setup`: game cleared, holding the title, Lv75 party. Boot mode 3 (`play --champion`) became `play --dexnav` on 2026-12-15; goal 13's `play --soar` boots with this setup at the League door. Debug menu Scripts 2-5: League call now, Absence in 10, E4 takes title, Never champion. KNOWLEDGE §5. Tests: `test/jade_champion.c` 13, `test/jade_debug_battle_test.c` +1. |
+
+## Goal 14: DexNav (2026-12-15, a separate session while soaring continued; committed)
+
+The user asked for the expansion's DexNav, rewired for the overworld encounters, and chose option B plus the
+rules in ROADMAP decision G14. Built, and the ROM builds. Flow: [flows/70-dexnav.md](flows/70-dexnav.md);
+goal 14 in ROADMAP.
+
+- **Code:** `src/dexnav.c` (search start/step/end, `DexNav_*` API, 4-bit search levels),
+  `src/wild_encounter_ow.c` (`OWE_DespawnForDexNav`, `OWE_SpawnDexNavTarget`, `OWE_GetDexNavTarget`,
+  `OWE_ReleaseDexNavTarget`, `OWE_CATEGORY_DEXNAV`, engage hooks, the battle hook in `StartWildBattleWithOWE`),
+  `include/config/dexnav.h` (on), `src/start_menu.c`, `src/new_game.c`, the DEXNAV row in
+  `src/jade_run_settings.c` (rows frame now shares its edges with the header and help frames) and
+  `src/option_menu.c`.
+- **Save:** SaveBlock3 grows 1240 → 1464 B (`jadeDexNavLevels`, appended; old saves load it as 0). The user was
+  told.
+- **Flags/vars:** `FLAG_JADE_DEXNAV_OFF` 0x494, `FLAG_JADE_DEXNAV_SEARCHING` = special flag 0x4003 (not saved),
+  `VAR_JADE_DEXNAV_SPECIES` 0x40FF.
+- **Slots:** `jade/tools/dexnav_registry.py`, run by `placements apply`, appends new wild species to the
+  committed `src/data/jade_dexnav_slots.h` (the slot record; `jade/data/` is git-ignored). 359 of 448 used.
+  `test/jade_dexnav.c` fails if a wild species has no slot.
+- **Found, not fixed:** `jade/data/static_registry.json` (the statics' and items' flag assignments) is inside the
+  git-ignored `/jade/data/`, so it isn't committed; a fresh clone would hand out flags anew. Told the user.
+- **Follow-up (same day):** a search that ends on its map holds the usual encounters back for 5 s
+  (`OWE_PauseSpawnsAfterDexNav`, counted only while the player can move; a map change clears it).
+  `jade.py play --dexnav` (boot mode 3, `Debug_EventScript_JadeDexNavTest`) replaced `--champion`: Route 102's
+  grass, trainers beaten, every species seen with search levels 0/2/3/7/100 (`DexNav_DebugPrepareArea`). The
+  champion setup stays for `--soar`/`--lati`; goal 11's playtest now uses `--soar`. Tests: `test/jade_dexnav.c` 8.
+- **Next:** the user's playtest with `play --dexnav`. Check the spawn and the flee feel right, the 5 s return, the settings screen layout (5 rows), the
+  search window over the target, a shiny target, the A-explanation in Options.
 
 ## Next steps
 
@@ -44,9 +73,9 @@ flight. Replace it at the end of each session.
    - the summary skills page: L = EVs, R = IVs, A = stats, hint "L EV R IV" / "A STATS" top right, the STATS
      label switching to IVs/EVs.
    Still to try: a loss (no whiteout, paid IVs with the ¥20,000), the six sparring battles (EVs gained, can't be
-   caught, they stay), the EV reset, and the champion congratulation (`play --champion` with
+   caught, they stay), the EV reset, and the champion congratulation (`play --soar`, goal 13, with
    FLAG_JADE_RIKI_LOST set via the debug menu). Save a state before the trial to try both outcomes.
-1. **Playtest goal 11 with `py jade/tools/jade.py play --champion`.** Things only a playtest shows: the walk
+1. **Playtest goal 11 with `py jade/tools/jade.py play --soar`** (goal 13; it holds the champion title at the League door). Things only a playtest shows: the walk
    to the seat and the challenger appearing at the door, the lobby guide after a League call, the PokéNav
    calls, stand-in sprites and levels, the Hall of Fame with a non-Wallace champion, the reworked champion teams
    (weather leads, Normal difficulty with full EVs and items).

@@ -19,6 +19,7 @@
 #include "constants/berry.h"
 #include "constants/maps.h"
 #include "constants/mass_outbreak.h"
+#include "constants/jade_dexnav.h"
 #include "constants/pokemon.h"
 #include "constants/easy_chat.h"
 #include "constants/trainer_hill.h"
@@ -334,6 +335,9 @@ struct SaveBlock3
     u8 jadeParkCount;
     u8 jadeAreaUsed[JADE_AREA_BYTES];         // bit per map section: its first encounter is used up
     bool8 jadeRunLost;                        // the run was lost and saved; Continue opens the next run's settings
+    // Project Jade (G14): DexNav search levels, 4 bits per slot (include/constants/jade_dexnav.h). Saves from
+    // before it load all levels as 0.
+    u8 jadeDexNavLevels[JADE_DEXNAV_LEVEL_BYTES];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

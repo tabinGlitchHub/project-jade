@@ -24,7 +24,7 @@
 #include "constants/songs.h"
 
 // Project Jade, goals 5 and 5b: the new-game settings screen. It looks like the Options menu: a header,
-// the rows (difficulty with its four choices on a second line, Nuzlocke, Start) and a help box that
+// the rows (difficulty with its four choices on a second line, Nuzlocke, DexNav (G14), Start) and a help box that
 // explains the highlighted row. Birch's speech hands over to it; it hands over to CB2_NewGame.
 // After a lost Nuzlocke run (CB2_JadeRunLost) it first shows the "journey ends" text on a black screen,
 // then the same screen picks the next run's settings; NewGameInitData then keeps what a run carries over.
@@ -32,6 +32,7 @@
 #define tSelection data[0]
 #define tDifficulty data[1]
 #define tNuzlocke data[2]
+#define tDexNav data[3]
 
 enum
 {
@@ -45,8 +46,9 @@ enum
 #define YPOS_DIFFICULTY         0
 #define YPOS_DIFFICULTY_CHOICES 16
 #define YPOS_NUZLOCKE           32
-#define YPOS_START              48
-#define ROWS_WINDOW_TOP_PX      40 // tilemapTop 5
+#define YPOS_DEXNAV             48
+#define YPOS_START              64
+#define ROWS_WINDOW_TOP_PX      32 // tilemapTop 4
 
 #define FRAME_TILES   0x1A2
 #define FRAME_PALETTE 7
@@ -57,6 +59,7 @@ enum
 EWRAM_DATA static bool8 sHasPending = FALSE;
 EWRAM_DATA static u8 sPendingDifficulty = 0;
 EWRAM_DATA static bool8 sPendingNuzlocke = FALSE;
+EWRAM_DATA static bool8 sPendingDexNavOff = FALSE;
 EWRAM_DATA static bool8 sPendingNextRun = FALSE; // chosen on the lost-run screen
 EWRAM_DATA static bool8 sNextRunMode = FALSE;    // the screen is choosing the run after a lost one
 EWRAM_DATA static bool8 sShowStory = FALSE;      // show the lost-run text before the settings
@@ -71,6 +74,7 @@ static const u8 sText_Header[] = _("NEW GAME SETTINGS");
 static const u8 sText_HeaderNextRun[] = _("NEXT RUN SETTINGS");
 static const u8 sText_Difficulty[] = _("DIFFICULTY");
 static const u8 sText_Nuzlocke[] = _("NUZLOCKE");
+static const u8 sText_DexNav[] = _("DEXNAV");
 static const u8 sText_Start[] = _("START");
 
 static const u8 sText_Easy[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}EASY");
@@ -108,6 +112,17 @@ static const struct JadeRunSettingsHelp sNuzlockeHelp[] =
                COMPOUND_STRING("")},
     [TRUE]  = {COMPOUND_STRING("Fainted POKéMON are lost, one catch"),
                COMPOUND_STRING("per area. A whiteout ends the run.")},
+};
+
+// Project Jade (G14).
+static const struct JadeRunSettingsHelp sDexNavHelp[] =
+{
+    [FALSE] = {COMPOUND_STRING("No DEXNAV: catch only the POKéMON"),
+               COMPOUND_STRING("that appear by themselves.")},
+    [TRUE]  = {COMPOUND_STRING("Search for a chosen wild POKéMON"),
+               COMPOUND_STRING("with DEXNAV, from the POKéDEX on.")},
+    [JADE_DEXNAV_HELP_ALWAYS_ON] = {COMPOUND_STRING("DEXNAV can only be turned off"),
+                                    COMPOUND_STRING("in a NUZLOCKE run.")},
 };
 
 static const struct JadeRunSettingsHelp sStartHelp =
@@ -152,6 +167,23 @@ static const u8 *const sDifficultyNames[] =
 static const u8 sText_DifficultyBoxStart[] = _("This run's difficulty is ");
 static const u8 sText_DifficultyBoxEnd[] = _(".\p");
 static const u8 sText_NuzlockeOffBox[] = _("NUZLOCKE is off for this run.");
+// Project Jade (G14): the DEXNAV row's box, and how to use it.
+static const u8 sText_DexNavOffBox[] = _("DEXNAV is off for this NUZLOCKE run.");
+static const u8 sText_DexNavOnBox[] = _("DEXNAV is on for this run.\p"
+                                        "Once you have the POKéDEX, open\n"
+                                        "DEXNAV from the START menu.\p"
+                                        "Choose a POKéMON seen here: A\n"
+                                        "searches now, R registers it.\p"
+                                        "Then press R outside to search\n"
+                                        "for the registered POKéMON.\p"
+                                        "The other wild POKéMON leave\n"
+                                        "(shinies stay), and it appears.\p"
+                                        "Walk up to it to battle. If you\n"
+                                        "run or ride a BIKE, it flees!\p"
+                                        "Each one you beat or catch raises\n"
+                                        "the species' search level.\p"
+                                        "Higher levels bring egg moves,\n"
+                                        "hidden abilities, items and IVs.");
 
 // Goal 5b's rules, one page each (jade/docs/design/NUZLOCKE.md §2, built in src/jade_nuzlocke.c).
 static const u8 sText_NuzlockeOnBox[] = _("NUZLOCKE is on for this run.\n"
@@ -186,9 +218,9 @@ static const struct WindowTemplate sWindowTemplates[] =
     [WIN_ROWS] = {
         .bg = 0,
         .tilemapLeft = 2,
-        .tilemapTop = 5,
+        .tilemapTop = 4,
         .width = 26,
-        .height = 8,
+        .height = 10,
         .paletteNum = TEXT_PALETTE,
         .baseBlock = 2 + 26 * 2,
     },
@@ -199,7 +231,7 @@ static const struct WindowTemplate sWindowTemplates[] =
         .width = 26,
         .height = 4,
         .paletteNum = TEXT_PALETTE,
-        .baseBlock = 2 + 26 * 2 + 26 * 8,
+        .baseBlock = 2 + 26 * 2 + 26 * 10, // ends at FRAME_TILES
     },
     [WIN_STORY] = {
         .bg = 0,
@@ -235,18 +267,19 @@ static const struct BgTemplate sBgTemplates[] =
     }
 };
 
-void JadeRunSettings_SetPending(enum DifficultyLevel difficulty, bool32 nuzlocke)
+void JadeRunSettings_SetPending(enum DifficultyLevel difficulty, bool32 nuzlocke, bool32 dexNav)
 {
     sPendingDifficulty = difficulty;
     sPendingNuzlocke = nuzlocke;
+    sPendingDexNavOff = nuzlocke && !dexNav; // only a Nuzlocke run may switch DexNav off
     sPendingNextRun = FALSE;
     sHasPending = TRUE;
 }
 
 // The pending settings start the run after a lost one: NewGameInitData keeps the trainer ID and park.
-void JadeRunSettings_SetPendingNextRun(enum DifficultyLevel difficulty, bool32 nuzlocke)
+void JadeRunSettings_SetPendingNextRun(enum DifficultyLevel difficulty, bool32 nuzlocke, bool32 dexNav)
 {
-    JadeRunSettings_SetPending(difficulty, nuzlocke);
+    JadeRunSettings_SetPending(difficulty, nuzlocke, dexNav);
     sPendingNextRun = TRUE;
 }
 
@@ -269,6 +302,10 @@ void JadeRunSettings_ApplyPending(void)
         FlagSet(FLAG_JADE_NUZLOCKE);
     else
         FlagClear(FLAG_JADE_NUZLOCKE);
+    if (sPendingDexNavOff)
+        FlagSet(FLAG_JADE_DEXNAV_OFF);
+    else
+        FlagClear(FLAG_JADE_DEXNAV_OFF);
     if (JadeTier_ForcesSetStyle())
         gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
 }
@@ -286,6 +323,8 @@ const struct JadeRunSettingsHelp *JadeRunSettings_GetHelp(enum JadeRunSettingsRo
         return &sDifficultyHelp[value < PLAYER_DIFFICULTY_COUNT ? value : DIFFICULTY_NORMAL];
     case JADE_RUN_ROW_NUZLOCKE:
         return &sNuzlockeHelp[value != FALSE];
+    case JADE_RUN_ROW_DEXNAV:
+        return &sDexNavHelp[value < ARRAY_COUNT(sDexNavHelp) ? value : TRUE];
     default: // START: value is TRUE on the lost-run screen
         return value ? &sStartHelpNextRun : &sStartHelp;
     }
@@ -315,6 +354,10 @@ void JadeRun_BuildSettingMessage(u8 *dst, enum JadeRunSettingsRow row)
         dst = StringAppend(dst, help->line1);
         dst = StringAppend(dst, gText_NewLine);
         StringAppend(dst, help->line2);
+    }
+    else if (row == JADE_RUN_ROW_DEXNAV)
+    {
+        StringCopy(dst, FlagGet(FLAG_JADE_DEXNAV_OFF) ? sText_DexNavOffBox : sText_DexNavOnBox);
     }
     else
     {
@@ -389,11 +432,21 @@ static void DrawNuzlockeChoices(bool32 on)
     DrawChoice(sText_On, GetStringRightAlignXOffset(FONT_NORMAL, sText_On, 198), YPOS_NUZLOCKE, on);
 }
 
+// Project Jade (G14): without Nuzlocke only ON is shown, since DexNav can't be turned off.
+static void DrawDexNavChoices(bool32 on, bool32 nuzlocke)
+{
+    ClearRowArea(104, YPOS_DEXNAV, 26 * 8 - 104);
+    if (nuzlocke)
+        DrawChoice(sText_Off, 104, YPOS_DEXNAV, !on);
+    DrawChoice(sText_On, GetStringRightAlignXOffset(FONT_NORMAL, sText_On, 198), YPOS_DEXNAV, on || !nuzlocke);
+}
+
 static void DrawRowLabels(void)
 {
     FillWindowPixelBuffer(WIN_ROWS, PIXEL_FILL(1));
     AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Difficulty, 8, YPOS_DIFFICULTY + 1, TEXT_SKIP_DRAW, NULL);
     AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Nuzlocke, 8, YPOS_NUZLOCKE + 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_DexNav, 8, YPOS_DEXNAV + 1, TEXT_SKIP_DRAW, NULL);
     AddTextPrinterParameterized(WIN_ROWS, FONT_NORMAL, sText_Start, 8, YPOS_START + 1, TEXT_SKIP_DRAW, NULL);
 }
 
@@ -413,6 +466,8 @@ static void DrawHelp(u8 taskId)
         value = tDifficulty;
     else if (tSelection == JADE_RUN_ROW_NUZLOCKE)
         value = tNuzlocke;
+    else if (tSelection == JADE_RUN_ROW_DEXNAV)
+        value = tNuzlocke ? tDexNav : JADE_DEXNAV_HELP_ALWAYS_ON;
     else
         value = sNextRunMode;
     const struct JadeRunSettingsHelp *help = JadeRunSettings_GetHelp(tSelection, value);
@@ -438,6 +493,10 @@ static void HighlightRow(u32 row)
         top = YPOS_NUZLOCKE;
         bottom = YPOS_NUZLOCKE + 16;
         break;
+    case JADE_RUN_ROW_DEXNAV:
+        top = YPOS_DEXNAV;
+        bottom = YPOS_DEXNAV + 16;
+        break;
     default:
         top = YPOS_START;
         bottom = YPOS_START + 16;
@@ -460,10 +519,12 @@ static void DrawFrame(u32 top, u32 height)
     FillBgTilemapBufferRect(1, FRAME_TILES + 8, 28, top + height + 1, 1,  1,      FRAME_PALETTE);
 }
 
+// Project Jade (G14): the rows frame shares its top edge with the header's bottom edge and its bottom edge
+// with the help's top edge, so the five rows fit on the screen.
 static void DrawFrames(void)
 {
     DrawFrame(0, 2);  // header
-    DrawFrame(4, 8);  // rows
+    DrawFrame(3, 10); // rows
     DrawFrame(14, 4); // help
     CopyBgTilemapBufferToVram(1);
 }
@@ -579,8 +640,10 @@ static void CB2_SetUpScreen(void)
         if (tDifficulty >= PLAYER_DIFFICULTY_COUNT)
             tDifficulty = DIFFICULTY_NORMAL;
         tNuzlocke = sNextRunMode ? JadeRun_IsNuzlocke() : FALSE;
+        tDexNav = sNextRunMode ? !FlagGet(FLAG_JADE_DEXNAV_OFF) : TRUE;
         DrawDifficultyChoices(tDifficulty);
         DrawNuzlockeChoices(tNuzlocke);
+        DrawDexNavChoices(tDexNav, tNuzlocke);
         CopyWindowToVram(WIN_ROWS, COPYWIN_FULL);
         DrawHelp(taskId);
         HighlightRow(tSelection);
@@ -657,9 +720,9 @@ static void Task_RunSettingsInput(u8 taskId)
         {
             PlaySE(SE_SELECT);
             if (sNextRunMode)
-                JadeRunSettings_SetPendingNextRun(tDifficulty, tNuzlocke);
+                JadeRunSettings_SetPendingNextRun(tDifficulty, tNuzlocke, tDexNav);
             else
-                JadeRunSettings_SetPending(tDifficulty, tNuzlocke);
+                JadeRunSettings_SetPending(tDifficulty, tNuzlocke, tDexNav);
             sNextRunMode = FALSE;
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gTasks[taskId].func = Task_RunSettingsFadeOut;
@@ -693,6 +756,14 @@ static void Task_RunSettingsInput(u8 taskId)
     {
         tNuzlocke = !tNuzlocke;
         DrawNuzlockeChoices(tNuzlocke);
+        DrawDexNavChoices(tDexNav, tNuzlocke);
+        CopyWindowToVram(WIN_ROWS, COPYWIN_GFX);
+        DrawHelp(taskId);
+    }
+    else if (step != 0 && tSelection == JADE_RUN_ROW_DEXNAV && tNuzlocke)
+    {
+        tDexNav = !tDexNav;
+        DrawDexNavChoices(tDexNav, tNuzlocke);
         CopyWindowToVram(WIN_ROWS, COPYWIN_GFX);
         DrawHelp(taskId);
     }

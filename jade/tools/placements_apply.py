@@ -14,6 +14,8 @@ Run with `py jade/tools/jade.py placements apply` (or `placements check` to only
     keeps its flags for good (jade/data/static_registry.json), so saves stay right when the list changes;
   - src/data/jade_special_abilities.h: abilities a species line can't normally have (ability slot 3).
   - test/jade_statics_generated.c: checks the new-game and Hall of Fame scripts and slot 3 against this list.
+* the DexNav search-level slots (goal 14, jade/tools/dexnav_registry.py): src/data/jade_dexnav_slots.h
+  (append-only), for every land, water and hidden species of the tables.
 
 Static entry fields (placements.json "static" list; the placer keeps fields it doesn't know):
   map, species, level, kind (static | gift), x, y, elevation, note   from the placer
@@ -40,6 +42,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import availability as av
+import dexnav_registry
 
 ROOT = av.ROOT
 PLACEMENTS = ROOT / "jade" / "input" / "placements.json"
@@ -602,7 +605,12 @@ def run(apply: bool, placements_path: Path = PLACEMENTS) -> list[str]:
     built = build_statics(placements, species, moves, registry)
     built_items = build_items(placements, item_names, registry)
     built["items"] = built_items["plans"]
-    files = {WILD_JSON: wild_text(placements), STATIC_INC: script_text(built, labels),
+    wild = wild_text(placements)
+    try:
+        dexnav_files, dexnav_new = dexnav_registry.files(wild)  # goal 14: DexNav search-level slots
+    except dexnav_registry.RegistryError as e:
+        raise ApplyError(str(e))
+    files = {WILD_JSON: wild, **dexnav_files, STATIC_INC: script_text(built, labels),
              SPECIAL_ABILITIES_H: special_abilities_text(built["special_abilities"]),
              TEST_C: test_text(built),
              FLAGS_H: flags_text(registry, species, labels, item_names),
@@ -622,6 +630,8 @@ def run(apply: bool, placements_path: Path = PLACEMENTS) -> list[str]:
                       + f" ({'hidden item' if p['kind'] == 'hidden' else 'item ball'}) on {labels.get(p['map'], p['map'])}"
                       + f" at {p['x']},{p['y']}, flag 0x{p['flag']:X}"
                       + (f"; item balls hold at most {MAX_BALL_QUANTITY}" if p["kind"] == "ball" and p["quantity"] > MAX_BALL_QUANTITY else ""))
+    if dexnav_new:
+        report.append(f"{len(dexnav_new)} new DexNav search-level slot(s): {', '.join(dexnav_new)}")
     report += [f"  ! {x}" for x in built["problems"] + built_items["problems"]]
     changed = [path for path, text in files.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     if apply:

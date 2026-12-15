@@ -44,7 +44,7 @@ build from scratch takes about 2 minutes.
 py jade/tools/jade.py build            # incremental build -> out/project-jade.gba, then refreshes gamedata.json
 py jade/tools/jade.py build --clean    # full rebuild
 py jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file (exact .c path) or a test-name prefix, not a folder
-py jade/tools/jade.py play [--build] [--battle|--rogue|--champion|--riki]   # launch the ROM in mGBA; --battle boots into a test battle, --rogue into the rogue Zorua test, --champion outside the League holding the title, --riki at Riki's door after the first sail to Dewford (KNOWLEDGE.md §5)
+py jade/tools/jade.py play [--build] [--battle|--rogue|--dexnav|--riki]   # launch the ROM in mGBA; --battle boots into a test battle, --rogue into the rogue Zorua test, --dexnav into Route 102's grass with DexNav ready, --riki at Riki's door after the first sail to Dewford (KNOWLEDGE.md §5)
 ```
 
 - Always build with `DINFO=1` (jade.py does). It adds DWARF debug info to the ELF only, which

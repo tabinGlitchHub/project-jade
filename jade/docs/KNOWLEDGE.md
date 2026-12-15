@@ -47,6 +47,7 @@ ROM, never as a ROM.
 | Trainers | `src/data/trainers.party` | Showdown-style text, `Difficulty:` per variant |
 | Trainer AI flags | `include/constants/battle_ai.h` | Set per trainer with the `AI:` line |
 | Wild encounters | `src/data/wild_encounters.json` | **Generated**: `jade.py placements apply` writes it from the vanilla file (tag `expansion/1.18.0`) plus `jade/input/placements.json`, so don't edit it by hand or in Porymap's Wild tab. Change placements with `jade.py placer` (local drag-and-drop page), then apply and build. The same step writes the placed statics (`data/scripts/jade_statics.inc`, map objects, flags; G3-h) and the placed item balls and hidden items (map.json objects and bg_events, `FLAG_JADE_ITEM_<n>`; G3-i). Availability of the whole pool: `jade.py avail` (goal 3). Time-of-day tables are on (G3-e): an entry whose `base_label` ends in `_Day`, `_Evening` or `_Night` is that time's table; the plain one is morning and the fallback (`include/config/overworld.h`) |
+| DexNav (goal 14) | `src/dexnav.c`, `include/config/dexnav.h`, `include/constants/jade_dexnav.h`, `OWE_*DexNav*` in `src/wild_encounter_ow.c` | Rewired: the search despawns the map's wild Pokémon (shinies stay) and spawns the target as a generated OWE (`OWE_CATEGORY_DEXNAV`, no-despawn); running/biking ends it; meeting it (`DexNav_OnEncounterEngaged`) keeps its rolls for `StartWildBattleWithOWE`. Comes with the Pokédex (`DN_FLAG_DEXNAV_GET` = `FLAG_SYS_POKEDEX_GET`); `FLAG_JADE_DEXNAV_OFF` (0x494) from the new-game settings; `FLAG_JADE_DEXNAV_SEARCHING` is special flag 0x4003 (not saved); `VAR_JADE_DEXNAV_SPECIES` (0x40FF) the R-registered species. Search levels: slots in `src/data/jade_dexnav_slots.h` (committed, append-only; `placements apply` appends new wild species via `jade/tools/dexnav_registry.py`); 4 bits per slot in SaveBlock3. Flow: [flows/70-dexnav.md](flows/70-dexnav.md) |
 | Overworld wild encounters | `src/wild_encounter_ow.c`, `include/config/wild_encounter.h` (`WE_OWE_*`) | Every wild Pokémon on land and water is a visible spawn (goal 9). Shinies sparkle and don't despawn on their map (S-2, S-3); forced removals use `GetOWESlotToForceRemove`. Park hooks: `JadePark_` |
 | Shiny odds | `ComputePlayerShinyOdds` (pokemon.c), `P_JADE_SHINY_EXTRA_ROLLS` (`include/config/pokemon.h`) | 1 in 2,048 for the player's new Pokémon (S-1). Don't change `SHINY_ODDS`: it is the threshold every existing Pokémon's shininess is judged by |
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |
@@ -64,7 +65,7 @@ ROM, never as a ROM.
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
 | Main loop / sound | `src/main.c` (`VBlankIntr` → `m4aSoundMain`) | Music is serviced in VBlank |
 | Save layout | `include/global.h` (`SaveBlock1`, `SaveBlock2`) | Changing it breaks existing saves |
-| Spare save block | `include/global.h` `SaveBlock3` | Fields appended at its end load as 0 from older saves; 1624 B capacity (STATIC_ASSERT). Project Jade: Nuzlocke catch log and park list (6-byte `struct JadeParkMon` records, 100 each), used-area bits; 1240 B in all (`test/save.c`). Changing their layout needs a converter like `JadeNuzlocke_UpgradeSave` (marker `JADE_SAVE_MAGIC`). Expansion options that also use it (DexNav search levels, item description flags, Apricorn trees, Safari saving) must fit in what is left |
+| Spare save block | `include/global.h` `SaveBlock3` | Fields appended at its end load as 0 from older saves; 1624 B capacity (STATIC_ASSERT). Project Jade: Nuzlocke catch log and park list (6-byte `struct JadeParkMon` records, 100 each), used-area bits; then DexNav search levels (goal 14, 448 slots x 4 bits = 224 B); 1464 B in all (`test/save.c`). Changing their layout needs a converter like `JadeNuzlocke_UpgradeSave` (marker `JADE_SAVE_MAGIC`). Expansion options that also use it (item description flags, Apricorn trees, Safari saving; not `USE_DEXNAV_SEARCH_LEVELS`, 1 B per species) must fit in the 160 B left |
 | Pokémon data bits | `include/pokemon.h` `struct PokemonSubstruct0` | Project Jade uses the 6 + 2 bits that were `unused_02` / `unused_0A` for `MON_DATA_JADE_CATCH_ID` (the Nuzlocke catch log index). Check them when merging upstream: an expansion update may claim those bits |
 
 ## 4. Key mechanics for our goals
@@ -249,15 +250,21 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   from the `.map`; `src/jade_dev.c`), which skips the copyright screen, intro and title, starts a new
   game in Route 101's tall grass and runs the **Jade battle test** script at once. It always starts a
   new game; its battery save is `out/project-jade-battle.sav`. `jade play --rogue` does the same with mode 2 (`out/project-jade-rogue.gba`): a new game at Oldale's west exit, set up just after the Pokédex with Petalburg's Wally visit done (`Debug_EventScript_JadeRogueTest`), to try the rogue Zorua scenes (G10-a).
-- `jade play --champion` (mode 3, `out/project-jade-champion.gba`): a new game in Ever Grande City one step
-  south of the League's door, game cleared and **holding the champion title** (`Debug_EventScript_JadeChampionTest`):
-  a Lv75 party (Metagross, Salamence, Swampert, Gardevoir, Blaziken, Tyranitar), all badges, PokéNav with the
-  League's contact, 30 Full Restores, 15 Max Revives, 10 Max Elixirs, instant text and x8 animations; whiteouts
-  go to the League lobby. Run the Elite Four to meet a random challenger. R+Start > Scripts has the champion
-  test actions: **League call now** (a challenger calls and waits), **Absence in 10** (the waiting challenger
-  takes the title after 10 steps on a town, city or route), **E4 takes title** (a random Elite Four member
-  becomes champion and a gym leader fills the room), **Never champion** (back to before the first title, for
-  the first-time pick).
+- `jade play --dexnav` (mode 3, `out/project-jade-dexnav.gba`, goal 14): a new game in Route 102's middle patch
+  of tall grass (21, 9) with DexNav ready (`Debug_EventScript_JadeDexNavTest`): the rogue test's story (just after
+  the Pokédex) with Route 102's four trainers beaten and its rogue Zorua scene past, every species of the route
+  seen (`DexNav_DebugPrepareArea`), search levels 0, 2, 3, 7 and 100 in turn by species so each search-window tier
+  shows, Mudkip and Zigzagoon Lv10, a Lv15 Smeargle (False Swipe, Spore, Thunder Wave, Quick Attack), badge 1
+  for obedience, 30 Poké Balls, 10 Great Balls, 10 Super Potions, the Mach Bike (run or ride to make the target
+  flee), instant text and x8 animations. Mode 3 was `--champion` until 2026-12-15.
+- The **champion test setup** (`Debug_EventScript_JadeChampionTest_Setup`, no boot of its own since 2026-12-15): game
+  cleared and **holding the champion title**: a Lv75 party (Metagross, Salamence, Swampert, Gardevoir, Blaziken,
+  Tyranitar), all badges, PokéNav with the League's contact, 30 Full Restores, 15 Max Revives, 10 Max Elixirs,
+  instant text and x8 animations; whiteouts go to the League lobby. Run the Elite Four to meet a random
+  challenger. R+Start > Scripts has the champion test actions: **League call now** (a challenger calls and
+  waits), **Absence in 10** (the waiting challenger takes the title after 10 steps on a town, city or route),
+  **E4 takes title** (a random Elite Four member becomes champion and a gym leader fills the room), **Never
+  champion** (back to before the first title, for the first-time pick).
 - `jade play --riki` (mode 4, `out/project-jade-riki.gba`): a new game on Route 106 one step south of Riki's
   door (G12), the story set to just after Mr. Briney's first sail to Dewford (`Debug_EventScript_JadeRikiTest`):
   each block repeats a vanilla script's flags in story order (Wally's tutorial, Scott, Petalburg Woods,

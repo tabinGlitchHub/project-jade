@@ -21,7 +21,7 @@ Commands
     placements Write jade/input/placements.json into the game (goal 3): wild and
                time-of-day tables, placed statics and gifts (`apply`, or `check`).
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --champion, --riki, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -1141,7 +1141,7 @@ def find_mgba() -> Path:
 
 
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
-BOOT_MODES = {"battle": 1, "rogue": 2, "champion": 3, "riki": 4}  # include/jade_dev.h JADE_DEV_BOOT_*
+BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1149,8 +1149,8 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     """Copy the ROM to project-jade-<mode>.gba with gJadeDevBootMode set (src/jade_dev.c).
 
     battle: boots straight into the debug menu's "Jade battle test". rogue: a new game at Oldale's west
-    exit, set up for the rogue Zorua scenes (G10-a). champion: outside the League, game cleared, holding the
-    champion title (G11), with test actions under R+Start > Scripts. riki: Route 106 at Riki's door (G12), the story
+    exit, set up for the rogue Zorua scenes (G10-a). dexnav: Route 102's tall grass with every species seen and
+    DexNav ready (G14). riki: Route 106 at Riki's door (G12), the story
     just after the first sail to Dewford. Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
@@ -1181,7 +1181,7 @@ def cmd_play(a):
     if modes:
         rom = make_boot_rom(rom, modes[0])
     # mGBA loads the battery save next to the ROM: out/project-jade.sav (or project-jade-battle.sav, -rogue.sav,
-    # -champion.sav, -riki.sav).
+    # -dexnav.sav, -riki.sav).
     sav = rom.with_suffix(".sav")
     if a.fresh and sav.exists():
         bak = sav.with_name(sav.name + ".bak")
@@ -1296,8 +1296,8 @@ def main():
                    help="boot straight into the test battle (out/project-jade-battle.gba, made from the built ROM)")
     p.add_argument("--rogue", action="store_true",
                    help="new game at Oldale's west exit for the rogue Zorua scenes (out/project-jade-rogue.gba)")
-    p.add_argument("--champion", action="store_true",
-                   help="new game outside the League holding the champion title (out/project-jade-champion.gba)")
+    p.add_argument("--dexnav", action="store_true",
+                   help="new game in Route 102's tall grass, every species seen, DexNav ready (out/project-jade-dexnav.gba)")
     p.add_argument("--riki", action="store_true",
                    help="new game on Route 106 at Riki's door, just after the first sail to Dewford (out/project-jade-riki.gba)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")

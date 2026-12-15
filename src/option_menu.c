@@ -1,6 +1,7 @@
 #include "global.h"
 #include "option_menu.h"
 #include "bg.h"
+#include "event_data.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "main.h"
@@ -42,6 +43,7 @@ enum
     // at a time.
     MENUITEM_DIFFICULTY,
     MENUITEM_NUZLOCKE,
+    MENUITEM_DEXNAV, // Project Jade (G14)
     MENUITEM_CANCEL,
     MENUITEM_COUNT
 };
@@ -157,6 +159,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_DIFFICULTY] =
 static const u8 gText_OptionCancel[]   = _("CANCEL");
 static const u8 gText_OptionDifficulty[] = _("DIFFICULTY");
 static const u8 gText_OptionNuzlocke[] = _("NUZLOCKE");
+static const u8 gText_OptionDexNav[]   = _("DEXNAV");
 static const u8 gText_OptionOn[]       = _("ON");
 static const u8 gText_OptionOff[]      = _("OFF");
 
@@ -359,6 +362,8 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             ShowRunSettingMessage(taskId, JADE_RUN_ROW_DIFFICULTY);
         else if (gTasks[taskId].tMenuSelection == MENUITEM_NUZLOCKE)
             ShowRunSettingMessage(taskId, JADE_RUN_ROW_NUZLOCKE);
+        else if (gTasks[taskId].tMenuSelection == MENUITEM_DEXNAV)
+            ShowRunSettingMessage(taskId, JADE_RUN_ROW_DEXNAV);
     }
     else if (JOY_NEW(B_BUTTON))
     {
@@ -749,6 +754,8 @@ static void DrawOptionMenuTexts(void)
             DrawGreyedText(gText_OptionDifficulty, 8, RowY(row));
         else if (row == MENUITEM_NUZLOCKE)
             DrawGreyedText(gText_OptionNuzlocke, 8, RowY(row));
+        else if (row == MENUITEM_DEXNAV)
+            DrawGreyedText(gText_OptionDexNav, 8, RowY(row));
         else
             AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_OptionCancel, 8, RowY(row) + 1, TEXT_SKIP_DRAW, NULL);
     }
@@ -759,9 +766,11 @@ static void DrawRunSettingValues(void)
 {
     const u8 *difficulty = JadeRun_GetDifficultyName(GetCurrentDifficultyLevel());
     const u8 *nuzlocke = JadeRun_IsNuzlocke() ? gText_OptionOn : gText_OptionOff;
+    const u8 *dexNav = FlagGet(FLAG_JADE_DEXNAV_OFF) ? gText_OptionOff : gText_OptionOn;
 
     DrawGreyedText(difficulty, GetStringRightAlignXOffset(FONT_NORMAL, difficulty, 198), RowY(MENUITEM_DIFFICULTY));
     DrawGreyedText(nuzlocke, GetStringRightAlignXOffset(FONT_NORMAL, nuzlocke, 198), RowY(MENUITEM_NUZLOCKE));
+    DrawGreyedText(dexNav, GetStringRightAlignXOffset(FONT_NORMAL, dexNav, 198), RowY(MENUITEM_DEXNAV));
 }
 
 static void DrawAllOptionRows(u8 taskId)

@@ -564,7 +564,7 @@ How it is built:
 - Claude's choices that follow (open to change): a champion who loses to an Elite Four member on that run loses
   the title to them (the "an Elite Four member who beats the player after the first title is promoted" rule,
   now that a champion meets them); the Elite Four greet a champion with `{CHAMP_HAIL}` before their intro line.
-- Dev shortcut: `jade.py play --champion` (KNOWLEDGE.md §5).
+- Dev shortcut: `jade.py play --champion` until 2026-12-15, when boot mode 3 became `--dexnav`; the setup is `Debug_EventScript_JadeChampionTest_Setup` (KNOWLEDGE.md §5).
 
 **Claude's choices while building (open to change):**
 - A champion, once picked, stays seated until the player beats them: losing to the champion doesn't reroll.
@@ -624,6 +624,42 @@ fits together: [flows/50-riki-training.md](flows/50-riki-training.md).
 
 **Still open:** playtest.
 
+### 14. DexNav with the overworld encounters (built 2026-12-15; not playtested)
+
+The user asked (2026-12-15) for the expansion's DexNav, "rewired for our overworld encounters". 1.18.0 ships
+it switched off (`include/config/dexnav.h`): a menu of the map's species, then a search that makes a tile
+rustle and starts a scripted battle when the player sneaks onto it. Here the searched Pokémon is a visible
+overworld encounter instead. Flow: [flows/70-dexnav.md](flows/70-dexnav.md). Decision: G14 below.
+
+**Built:**
+- DexNav comes with the Pokédex (START menu; R searches for the species registered with R in DexNav).
+- A search sends every wild Pokémon on the map away except shinies, and no others spawn while it runs. The
+  searched one appears with its cry (or the shiny sparkle) on a free encounter tile on screen, 3-9 steps away,
+  wandering calmly.
+- A step while running or on a bike makes it flee. Walking, surfing or creeping (hold A) is fine.
+- When a search ends on its map (the target fled, got away or was battled, or the player stopped), the usual
+  encounters start appearing again after 5 seconds of free movement, unless a new search starts (user,
+  2026-12-15).
+- The search window at the top of the screen shows name, level, chain and an arrow; within 4 steps it adds,
+  by search level, the first move (over 1), ability and held item (over 2) and potential stars (over 4). The
+  search level itself is in the DexNav menu's info panel.
+- Test boot: `jade.py play --dexnav` (Route 102's grass, every species seen, a spread of search levels; it
+  replaced `--champion`, whose setup `--soar` keeps; KNOWLEDGE.md §5).
+- Walking into it (or it into the player, or A on it) starts its battle: the shown species, gender and shininess
+  with DexNav's level bonus, perfect IVs, Hidden Ability, egg move and held item.
+- The chain (consecutive DexNav Pokémon beaten or caught on one map) adds levels and shiny rolls, as upstream.
+- Search levels are saved 4 bits per wild species (SaveBlock3 +224 B; slots in `src/data/jade_dexnav_slots.h`,
+  append-only, kept up to date by `jade.py placements apply`). 15 battles with a species reach the top bonuses.
+- The new-game settings screen has a DEXNAV row: a Nuzlocke run may turn it off; Options shows it read-only and
+  A explains how to use DexNav.
+- Tests: `test/jade_dexnav.c`; the settings rows in `test/jade_difficulty.c`; `test/save.c` (1464 B).
+
+**Claude's choices (open to change):** the spawn distance (3-9 steps, on screen), the calm wander, fleeing at any
+distance, the count-to-level table (0, 1, 2, 3, 5, 7, 10, 13, 17, 21, 25, 32, 40, 50, 70, 100), upstream's
+15-second limit and 20-step range, 448 slots. Opening the START menu or any other script during a search ends it
+and the Pokémon leaves; on a map change it stays as an ordinary wild Pokémon. Detector mode (hidden Pokémon
+while walking) is off; no map has hidden tables.
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
@@ -649,6 +685,7 @@ fits together: [flows/50-riki-training.md](flows/50-riki-training.md).
 | G11 | Champion system | User, 2026-12-11: the design and answers under goal 11; "go ahead with placeholders" for art. Built the same day. The user's review of Claude's choices (same day): no Elite Four door block, a champion who runs the Elite Four meets a random challenger in the champion room; stand-in leaders must keep the rooms' levels rising (built as a level shift to the replaced member's ace); the rest kept. `play --champion` dev shortcut added. |
 | G11-a | Champion team rework | User, 2026-12-11/13 (applied 2026-12-13): champions only; Hard/Radical avoid type overlap except specialists (Wallace, the Elite Four and Steven, Steel); Red gets Espeon for Lapras and Mewtwo on Radical; Leaf loses Arcanine; some single-battle teams lead with a setup or defensive Pokémon; one weather each on Hard and Radical (rain Wallace, sun Leaf, snow Glacia, sand Steven); Normal champion teams = the Hard sets with IVs 20 (items and full EVs for all), **Wallace included** (an exception to goal 2's vanilla Normal); Steven keeps Blastoise as his Fire answer; no champion fights in doubles. Draft: `jade/reports/champion_rework_draft.py`. |
 | G12 | Riki's EV/IV training | User, 2026-12-13/14: Black Belt Riki in a new coast house on Route 106 at 66,16 (the shore filled with sand around it; Dewford spots rejected as too close to the other houses); a 1v1 against an Imposter Ditto (Shell Bell, IVs 31, 252 HP EVs, every tier) at the level of the player's Pokémon; no whiteout, fighter healed; no rematch after a loss; IVs ¥2,000 a stat, ¥10,000 for all, only after a lost trial and until champion once; EV sparring and the EV reset always free; partners Walrein, Shiftry, Aggron, Gardevoir, Ludicolo, Sceptile (Lv1, Memento). Playtest notes (2026-12-14): the partners appear in a white flash and idle (walk in place, look around); the Imposter animation must play on Ditto (upstream fix #11194 backported); the summary's skills page shows EVs on L, IVs on R, stats on A, with the controls in the top-right prompt. |
+| G14 | DexNav | User, 2026-12-15: the expansion's DexNav rewired to the overworld encounters (option B of Claude's report): when a species is selected for search, every other wild Pokémon on the map despawns except shinies and only the searched one spawns; running makes it flee, the player has to walk. A DexNav battle counts as the area's first encounter in a Nuzlocke run ("the player can't realistically improve the bonuses, as they are forced to catch the spawn anyway"); a Nuzlocke run can switch DexNav off, chosen at new game and read-only in Options afterwards. It comes with the Pokédex. No detector mode. Bonuses grow with saved search levels, compact (4 bits per wild species, SaveBlock3 +224 B). Same day: after a search ends (flee, battle), the usual encounters return after 5 s unless DexNav searches again; `play --dexnav` replaces `play --champion`. |
 | G5-h | Options menu | The rules aren't rows: A on a grey row opens a dialogue box (Nuzlocke: the rules, one per page; difficulty: its description) (user, 2026-12-08; replaces listing the rules as rows). |
 | G5-f | Settings screen | The vanilla tier is called "Normal". Difficulty and Nuzlocke rows both shown from goal 5 on; Nuzlocke has no effect until 5b (user, 2026-12-07). |
 | G2-b | Goal 2 timing | Batch 2 onwards waits until all mechanics are in place (user, 2026-12-07). |

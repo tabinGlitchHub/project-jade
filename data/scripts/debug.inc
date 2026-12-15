@@ -445,14 +445,47 @@ Debug_EventScript_JadeNoChallenger:
 	release
 	end
 
-@ `jade.py play --champion` (src/jade_dev.c): outside the League, game cleared, holding the title.
-Debug_EventScript_JadeChampionTest::
-	call Debug_EventScript_JadeChampionTest_Setup
-	msgbox Debug_Text_JadeChampionTest, MSGBOX_DEFAULT
+@ `jade.py play --dexnav` (src/jade_dev.c, goal 14): Route 102's middle patch of tall grass, 12 grass species.
+@ The story is the rogue test's (just after the Pokédex) with Route 102's trainers beaten and its rogue Zorua
+@ scene past, so nothing gets in the way. Every species of the route is seen, with search levels 0, 2, 3, 7 and
+@ 100 in turn (DexNav_DebugPrepareArea), so the search window shows each of its levels.
+Debug_EventScript_JadeDexNavTest::
+	call Debug_EventScript_JadeDexNavTest_Setup
+	msgbox Debug_Text_JadeDexNavTest, MSGBOX_DEFAULT
 	release
 	end
 
-@ test/jade_champion.c
+@ test/jade_dexnav.c
+Debug_EventScript_JadeDexNavTest_Setup::
+	call Debug_EventScript_JadeRogueTest_Setup
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_RETURNED
+	settrainerflag TRAINER_CALVIN_1
+	settrainerflag TRAINER_RICK
+	settrainerflag TRAINER_TIANA
+	settrainerflag TRAINER_ALLEN
+	@ Obedience up to Lv20
+	setflag FLAG_BADGE01_GET
+	givemon SPECIES_SMEARGLE, 15, move1=MOVE_FALSE_SWIPE, move2=MOVE_SPORE, move3=MOVE_THUNDER_WAVE, move4=MOVE_QUICK_ATTACK
+	additem ITEM_POKE_BALL, 25
+	additem ITEM_GREAT_BALL, 10
+	additem ITEM_SUPER_POTION, 10
+	additem ITEM_MACH_BIKE
+	clearflag FLAG_JADE_DEXNAV_OFF
+	callnative DexNav_DebugPrepareArea
+	callnative Debug_JadeSetFastOptions
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeDexNavTest:
+	.string "DexNav test: START > DEXNAV, pick\n"
+	.string "a POKéMON and press A to search.\p"
+	.string "Search levels are 0, 2, 3, 7 or 100\n"
+	.string "by species: the menu shows each.\p"
+	.string "Walk up to it. Running, or the MACH\n"
+	.string "BIKE from the bag, makes it flee.$"
+
+@ The cleared game holding the champion title (no boot of its own since --dexnav took mode 3).
+@ test/jade_debug_battle_test.c
 Debug_EventScript_JadeChampionTest_Setup::
 	call EventScript_JadeSkipIntro_SetState
 	setflag FLAG_SYS_POKEMON_GET
@@ -502,12 +535,6 @@ Debug_Text_JadeRikiTest:
 	.string "The story is just after the first\l"
 	.string "sail to DEWFORD. ¥20,000 for paid\l"
 	.string "training.$"
-
-Debug_Text_JadeChampionTest:
-	.string "Champion test: you hold the title.\p"
-	.string "Run the ELITE FOUR for a challenger,\n"
-	.string "or R+START > Scripts for calls,\l"
-	.string "promotions and a first title.$"
 
 Debug_Text_JadeAbsenceSoon:
 	.string "The challenger takes the title\n"

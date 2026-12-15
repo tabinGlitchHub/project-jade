@@ -177,7 +177,7 @@ TEST("Difficulty: Hard and Radical force Set style and block the bag in trainer 
 
 TEST("Settings screen: the chosen difficulty and Nuzlocke are applied once, after the new-game wipe")
 {
-    JadeRunSettings_SetPending(DIFFICULTY_RADICAL, TRUE);
+    JadeRunSettings_SetPending(DIFFICULTY_RADICAL, TRUE, TRUE);
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_RADICAL);
@@ -189,7 +189,7 @@ TEST("Settings screen: the chosen difficulty and Nuzlocke are applied once, afte
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_NORMAL);
 
-    JadeRunSettings_SetPending(DIFFICULTY_EASY, FALSE);
+    JadeRunSettings_SetPending(DIFFICULTY_EASY, FALSE, TRUE);
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_EASY);
     EXPECT(!JadeRun_IsNuzlocke());
@@ -210,6 +210,12 @@ TEST("Settings screen: every help line fits its box")
     for (u32 on = 0; on < 2; on++)
     {
         help = JadeRunSettings_GetHelp(JADE_RUN_ROW_NUZLOCKE, on);
+        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
+        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
+    }
+    for (u32 value = 0; value <= JADE_DEXNAV_HELP_ALWAYS_ON; value++) // off, on, on without Nuzlocke (G14)
+    {
+        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_DEXNAV, value);
         EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
         EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
     }
@@ -281,5 +287,30 @@ TEST("Options menu: the read-only rows fit, and A's dialogue box fits for every 
     FlagSet(FLAG_JADE_NUZLOCKE);
     JadeRun_BuildSettingMessage(message, JADE_RUN_ROW_NUZLOCKE);
     EXPECT_GT(ExpectMessageFitsBox(message), 5); // an intro page, then the rules
+    FlagClear(FLAG_JADE_NUZLOCKE);
+
+    // Goal 14: DEXNAV, on (with how to use it) or off.
+    FlagClear(FLAG_JADE_DEXNAV_OFF);
+    JadeRun_BuildSettingMessage(message, JADE_RUN_ROW_DEXNAV);
+    EXPECT_GT(ExpectMessageFitsBox(message), 5);
+    FlagSet(FLAG_JADE_DEXNAV_OFF);
+    JadeRun_BuildSettingMessage(message, JADE_RUN_ROW_DEXNAV);
+    EXPECT_EQ(ExpectMessageFitsBox(message), 1);
+    FlagClear(FLAG_JADE_DEXNAV_OFF);
+}
+
+TEST("Settings screen: DexNav can only be switched off in a Nuzlocke run (G14)")
+{
+    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE, FALSE);
+    JadeRunSettings_ApplyPending();
+    EXPECT(FlagGet(FLAG_JADE_DEXNAV_OFF));
+
+    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE, TRUE);
+    JadeRunSettings_ApplyPending();
+    EXPECT(!FlagGet(FLAG_JADE_DEXNAV_OFF));
+
+    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, FALSE, FALSE); // the row shows ON without Nuzlocke
+    JadeRunSettings_ApplyPending();
+    EXPECT(!FlagGet(FLAG_JADE_DEXNAV_OFF));
     FlagClear(FLAG_JADE_NUZLOCKE);
 }

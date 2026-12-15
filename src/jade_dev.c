@@ -1,6 +1,6 @@
 // Project Jade developer test tools. Only reachable in non-release builds (DEBUG_OVERWORLD_MENU).
 //
-// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--champion`, `--riki`) copies the built ROM to out/project-jade-battle.gba
+// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`) copies the built ROM to out/project-jade-battle.gba
 // (or -rogue.gba) and sets gJadeDevBootMode in the copy (its ROM address comes from the .map file), so that
 // ROM always matches the last build without a second compile. It skips the copyright screen, intro and
 // title screen and starts a new game:
@@ -10,10 +10,9 @@
 // - JADE_DEV_BOOT_ROGUE: at Oldale Town's west exit, with the story set to just after the Pokédex and
 //   Petalburg's Wally visit done (Debug_EventScript_JadeRogueTest), so the rogue Zorua scenes (G10-a) are
 //   a few steps away: Route 102, Scott in Petalburg, then Petalburg Woods by the west door.
-// - JADE_DEV_BOOT_CHAMPION: in Ever Grande City at the League's door, after the game is cleared and holding
-//   the champion title (Debug_EventScript_JadeChampionTest): a Lv75 party, badges, PokéNav with the League's
-//   number, healing items. R+Start > Scripts has the champion test actions (a League call now, the absence
-//   call in 10 steps, an Elite Four member takes the title, back to before the first title).
+// - JADE_DEV_BOOT_DEXNAV: in Route 102's middle patch of tall grass (Debug_EventScript_JadeDexNavTest, goal 14):
+//   the rogue test's story, the route's trainers beaten, every species of the route seen with a spread of
+//   search levels, Poké Balls, a False Swipe Smeargle and the Mach Bike (to make the target flee).
 // - JADE_DEV_BOOT_RIKI: on Route 106 outside Riki's house (G12), with the story set to just after Mr. Briney's
 //   first sail to Dewford (Debug_EventScript_JadeRikiTest): badge 1, the PokéNav, the Letter and Devon Goods,
 //   Lv10-16 Pokémon and ¥20,000 for the paid training.
@@ -36,7 +35,7 @@ const volatile u8 gJadeDevBootMode = JADE_DEV_BOOT_NONE;
 
 extern const u8 Debug_EventScript_Script_1[];
 extern const u8 Debug_EventScript_JadeRogueTest[];
-extern const u8 Debug_EventScript_JadeChampionTest[];
+extern const u8 Debug_EventScript_JadeDexNavTest[];
 extern const u8 Debug_EventScript_JadeRikiTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
@@ -45,9 +44,9 @@ extern const u8 Debug_EventScript_JadeRikiTest[];
 // Oldale Town, two steps from its west exit to Route 102.
 #define BOOT_ROGUE_X 2
 #define BOOT_ROGUE_Y 10
-// Ever Grande City, one step south of the Pokémon League's door.
-#define BOOT_CHAMPION_X 18
-#define BOOT_CHAMPION_Y 6
+// Route 102's middle patch of tall grass, away from its trainers and the rogue Zorua trigger (x 46).
+#define BOOT_DEXNAV_X 21
+#define BOOT_DEXNAV_Y 9
 // Route 106, one step south of Riki's door.
 #define BOOT_RIKI_X 66
 #define BOOT_RIKI_Y 17
@@ -87,9 +86,9 @@ static void FieldCB_BootRogue(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
-static void FieldCB_BootChampion(void)
+static void FieldCB_BootDexNav(void)
 {
-    ScriptContext_SetupScript(Debug_EventScript_JadeChampionTest);
+    ScriptContext_SetupScript(Debug_EventScript_JadeDexNavTest);
     ScriptContext_Stop();
     FieldCB_ContinueScriptHandleMusic();
 }
@@ -114,11 +113,11 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootRogue;
         return;
     }
-    if (gJadeDevBootMode == JADE_DEV_BOOT_CHAMPION)
+    if (gJadeDevBootMode == JADE_DEV_BOOT_DEXNAV)
     {
-        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, BOOT_DEXNAV_X, BOOT_DEXNAV_Y);
         WarpIntoMap();
-        gFieldCallback = FieldCB_BootChampion;
+        gFieldCallback = FieldCB_BootDexNav;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_RIKI)

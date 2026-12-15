@@ -4,6 +4,7 @@
 #include "battle_main.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
+#include "dexnav.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -68,6 +69,7 @@ enum __attribute__((packed)) CategoryOWE
     OWE_CATEGORY_MASS_OUTBREAK = ROAMER_COUNT,
     OWE_CATEGORY_FEEBAS,
     OWE_CATEGORY_WILD,
+    OWE_CATEGORY_DEXNAV, // Project Jade (G14): the Pokémon a DexNav search is looking for
     OWE_CATEGORY_UNDEFINED
 };
 
@@ -189,6 +191,8 @@ static void Task_OWEApproachForBattle(u8 taskId);
 static bool32 CheckValidOWESpecies(enum Species speciesId);
 
 static EWRAM_DATA u8 sOWESpawnCountdown = 0;
+// Project Jade (G14): frames left before overworld encounters spawn again after a DexNav search ends.
+static EWRAM_DATA u16 sDexNavSpawnPause = 0;
 
 struct AgeSort
 {
@@ -270,6 +274,13 @@ void UpdateOverworldWildEncounter(void)
     else if (sOWESpawnCountdown == OWE_NO_ENCOUNTER_SET)
     {
         SetMinimumOWESpawnTimer();
+    }
+
+    // Project Jade (G14): counts down only while the player can move and no search runs (the early return above).
+    if (sDexNavSpawnPause)
+    {
+        sDexNavSpawnPause--;
+        return;
     }
 
     if (sOWESpawnCountdown)
@@ -411,6 +422,13 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     if (JadePark_IsParkMap())
     {
         JadePark_StartBattle(localId, speciesId, gender, shiny);
+        return;
+    }
+
+    // Project Jade (G14): the DexNav target keeps its DexNav rolls (level, perfect IVs, ability, item, moves).
+    if (DexNav_TryCreateBattleMon(localId, speciesId, gender, shiny))
+    {
+        BattleSetup_StartWildBattle();
         return;
     }
 
@@ -684,6 +702,7 @@ void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct Objec
 
     gSpecialVar_LastTalked = wildMon->localId;
     gSelectedObjectEvent = GetObjectEventIdByLocalId(wildMon->localId);
+    DexNav_OnEncounterEngaged(wildMon->localId); // Project Jade (G14)
 
     // Stop the bobbing animation.
     if (wildMon->movementActionId >= MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN && wildMon->movementActionId <= MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_RIGHT)
@@ -695,6 +714,8 @@ void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct Objec
 const u8 *GetOverworlWildEncounterScript(u32 objectEventId)
 {
     const u8 *script;
+
+    DexNav_OnEncounterEngaged(gObjectEvents[objectEventId].localId); // Project Jade (G14): A pressed on it
     if (GetOverworldWildEncounterType(&gObjectEvents[objectEventId]) == OWE_MANUAL
      && (script = GetObjectEventScriptPointerByObjectEventId(objectEventId)) != NULL)
         return script;
@@ -1837,6 +1858,155 @@ bool32 CanRemoveObjectForOWEMovement(struct ObjectEvent *objectEvent)
         return FALSE;
 
     return TRUE;
+}
+
+// Project Jade (G14): DexNav's target (src/dexnav.c, jade/docs/flows/70-dexnav.md).
+
+#define DEXNAV_SPAWN_MIN_DISTANCE 3 // steps from the player
+#define DEXNAV_SPAWN_MAX_DISTANCE 9
+
+static bool32 IsDexNavTargetOWE(struct ObjectEvent *owe)
+{
+    return IsOverworldWildEncounter(owe, OWE_GENERATED) && GetOWECategory(owe) == OWE_CATEGORY_DEXNAV;
+}
+
+// A search starts: every generated wild Pokémon leaves except those that never despawn (shinies, S-2).
+void OWE_DespawnForDexNav(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *owe = &gObjectEvents[i];
+
+        if (IsOverworldWildEncounter(owe, OWE_GENERATED) && !HasOWENoDespawnFlag(owe))
+            RemoveObjectEvent(owe);
+    }
+}
+
+static bool32 IsDexNavSpawnTile(s32 x, s32 y, bool32 water, u32 playerElevation)
+{
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+    u32 elevation = MapGridGetElevationAt(x, y);
+
+    if (!AreCoordsInsidePlayerMap(x, y) || MapGridGetCollisionAt(x, y))
+        return FALSE;
+    if (elevation == ELEVATION_TRANSITION || elevation == ELEVATION_MULTI_LEVEL)
+        return FALSE;
+    if (water ? !MetatileBehavior_IsWaterWildEncounter(behavior) : !MetatileBehavior_IsLandWildEncounter(behavior))
+        return FALSE;
+    if (!water && IsElevationMismatchAt(playerElevation, x, y))
+        return FALSE;
+    return GetObjectEventIdByPosition(x, y, 0) == OBJECT_EVENTS_COUNT;
+}
+
+// A random encounter tile on screen, a few steps from the player (each such tile equally likely).
+static bool32 SelectDexNavSpawnTile(bool32 water, s32 *outX, s32 *outY)
+{
+    u32 playerElevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
+    u32 found = 0;
+    s16 playerX, playerY;
+
+    PlayerGetDestCoords(&playerX, &playerY);
+    for (s32 dy = -(OWE_SPAWN_HEIGHT_RADIUS); dy <= (OWE_SPAWN_HEIGHT_RADIUS); dy++)
+    {
+        for (s32 dx = -(OWE_SPAWN_WIDTH_RADIUS); dx <= (OWE_SPAWN_WIDTH_RADIUS); dx++)
+        {
+            u32 distance = abs(dx) + abs(dy);
+
+            if (distance < DEXNAV_SPAWN_MIN_DISTANCE || distance > DEXNAV_SPAWN_MAX_DISTANCE)
+                continue;
+            if (!IsDexNavSpawnTile(playerX + dx, playerY + dy, water, playerElevation))
+                continue;
+            if (Random() % ++found == 0)
+            {
+                *outX = playerX + dx;
+                *outY = playerY + dy;
+            }
+        }
+    }
+    return found != 0;
+}
+
+// Project Jade (G14): a search that ended (the target fled, got away or was battled, or the player stopped) keeps
+// the usual encounters away for OWE_DEXNAV_SPAWN_PAUSE frames of free movement; a new search keeps them away
+// anyway. FALSE clears the pause (a new map).
+void OWE_PauseSpawnsAfterDexNav(bool32 pause)
+{
+    sDexNavSpawnPause = pause ? OWE_DEXNAV_SPAWN_PAUSE : 0;
+}
+
+u16 OWE_GetDexNavSpawnPause(void)
+{
+    return sDexNavSpawnPause;
+}
+
+// Spawns the searched Pokémon as a generated overworld encounter that wanders calmly and doesn't despawn while
+// the search runs. Returns its local ID, or LOCALID_NONE if there is no tile or spawn slot for it.
+u32 OWE_SpawnDexNavTarget(enum Species species, u32 level, bool32 isShiny, bool32 isFemale, bool32 water)
+{
+    u32 spawnSlot = GetNextOWESpawnSlot();
+    u32 objectEventId;
+    struct ObjectEvent *owe;
+    s32 x = 0, y = 0;
+
+    if (!WE_OW_ENCOUNTERS || spawnSlot == OWE_INVALID_SPAWN_SLOT || !SelectDexNavSpawnTile(water, &x, &y)
+     || !CheckCanLoadOWE(species, isFemale, isShiny, x, y))
+        return LOCALID_NONE;
+
+    struct InfoOWE info = {
+        .speciesId = species,
+        .category = OWE_CATEGORY_DEXNAV,
+        .localId = GetLocalIdByOWESpawnSlot(spawnSlot),
+        .level = level,
+        .isShiny = isShiny,
+        .isFemale = isFemale,
+        .noDespawn = TRUE,
+    };
+    struct ObjectEventTemplate objectEventTemplate = {
+        .localId = info.localId,
+        .graphicsId = GetGraphicsIdForOWE(&info),
+        .x = x - MAP_OFFSET,
+        .y = y - MAP_OFFSET,
+        .elevation = MapGridGetElevationAt(x, y),
+        .movementType = MOVEMENT_TYPE_WANDER_AROUND_OWE,
+        .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
+    };
+
+    objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return LOCALID_NONE;
+
+    owe = &gObjectEvents[objectEventId];
+    owe->disableCoveringGroundEffects = TRUE;
+    owe->sOverworldEncounterLevel = level | OWE_NO_DESPAWN_FLAG;
+    owe->sOverworldEncounterCategory = OWE_CATEGORY_DEXNAV;
+    ObjectEventTurn(owe, gStandardDirections[Random() & 3]);
+    return info.localId;
+}
+
+struct ObjectEvent *OWE_GetDexNavTarget(u32 localId)
+{
+    u32 objectEventId = GetObjectEventIdByLocalId(localId);
+
+    if (objectEventId >= OBJECT_EVENTS_COUNT || !IsDexNavTargetOWE(&gObjectEvents[objectEventId]))
+        return NULL;
+    return &gObjectEvents[objectEventId];
+}
+
+// The search ended without a battle: the target flees (despawn), or after a map change it stays as an ordinary
+// wild Pokémon that may despawn.
+void OWE_ReleaseDexNavTarget(u32 localId, bool32 despawn)
+{
+    struct ObjectEvent *owe = OWE_GetDexNavTarget(localId);
+
+    if (owe == NULL)
+        return;
+    if (despawn)
+    {
+        RemoveObjectEvent(owe);
+        return;
+    }
+    owe->sOverworldEncounterLevel &= ~OWE_NO_DESPAWN_FLAG;
+    owe->sOverworldEncounterCategory = OWE_CATEGORY_WILD | (owe->sOverworldEncounterCategory & OWE_SAVED_MOVEMENT_STATE_FLAG);
 }
 
 #undef sOverworldEncounterLevel

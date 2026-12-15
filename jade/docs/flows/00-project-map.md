@@ -21,6 +21,7 @@ flowchart LR
     G10["G10 Side stories<br/>rogue Zorua part 1 built (G10-a)"]
     G11["G11 Champion title<br/>random Champion, League calls,<br/>perks, 1000-step penalty<br/>built"]
     G12["G12 Riki's training<br/>Route 106 coast house: 1v1 trial,<br/>IV/EV services, sparring Pokémon<br/>built"]
+    G14["G14 DexNav<br/>search spawns the Pokémon as a visible<br/>encounter; walk, don't run; search levels<br/>built"]
     CHK["In-game check<br/>by the user in mGBA"]
 
     G0 --> D
@@ -38,6 +39,7 @@ flowchart LR
     G3 --> G10
     G5 & G7 --> G11
     G5 & G11 --> G12
+    G9 & G5b --> G14
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -49,6 +51,7 @@ flowchart LR
     class G10 todo
     class G11 done
     class G12 done
+    class G14 done
     class G3 done
     class G5 done
     class G1 done
@@ -64,8 +67,9 @@ flowchart LR
 | G9, G4 | Built and tests pass. Waiting on the user's in-game check. G9 shinies (2026-12-08, S-1 to S-3): 1 in 2,048, sparkle and sound on appearing, never despawn while the player stays on their map, gone after their battle or when leaving the map. |
 | G5 | Done, checked in game 2026-12-08: settings screen, tier boosts, AI, Set style, no bag, level caps (G5-a to G5-g). Tier teams are built on the team editor page (G5-i, 2026-12-10): `jade.py trainers` → `jade/input/trainers.json` → `jade.py trainers apply`; teams drafted for every gym leader, the Elite Four, Wallace and Steven (G5-j, 2026-12-11; Roxanne and Brawly 1 Normal are the user's), for May, Brendan and the Aqua/Magma admins and leaders (G5-k: on Easy the rival has the starter weak to the player's), for Wally and every grunt (G5-l), for the strong trainers and Gabby & Ty (G5-m, no legendaries), and for everyone else (G5-n: no items, IVs 0, Pokémon from their map's wild table), applied and built 2026-12-11. Options shows the run's tier and Nuzlocke read-only; A explains them in a dialogue box (to check). Flow: [40-difficulty-tiers.md](40-difficulty-tiers.md). |
 | G5b | Built 2026-12-08: battle rules (deaths, release, catch log, nicknames, area rule, dupes, shinies), losing a run (park list, saves, next run's settings, run reset; the next run starts in Littleroot, intro done; playtested), the starter slot fix and the Littleroot park (placeholder map behind a gatehouse in Littleroot, its Pokémon appearing in the grass like overworld encounters from the whole park list, Safari battle with Ball / Run, Park Ball; park Pokémon keep the nature, IVs and shininess they had, N-10). Next: the user's park playtest, then the user redraws the map ([PARK_MAP.md](../PARK_MAP.md)). Design: [design/NUZLOCKE.md](../design/NUZLOCKE.md). Flows: [20-run-lifecycle.md](20-run-lifecycle.md), [21-nuzlocke-battle.md](21-nuzlocke-battle.md). |
-| G11 | Built 2026-12-11 (not playtested): a random Champion seated after the last Elite Four member (first time Wallace, Lisia, Scott, Vito, Wally; challengers also Red, Leaf, Blue, Steven, the Elite Four), the title on the trainer card, perks (Mart half price, double prize money, x1.15 exp, x1.1 catch), League calls (500 steps, 10%), title defences (after a League call, or a random challenger after running the Elite Four while champion: user, 2026-12-11), the 1,000-step absence penalty, promoted Elite Four with gym-leader stand-ins levelled to the member they replace. `jade.py play --champion` boots outside the League holding the title. `src/jade_champion.c`, `data/scripts/jade_champion.inc`, `test/jade_champion.c`. No save-layout change; trainer flag space is now full. |
+| G11 | Built 2026-12-11 (not playtested): a random Champion seated after the last Elite Four member (first time Wallace, Lisia, Scott, Vito, Wally; challengers also Red, Leaf, Blue, Steven, the Elite Four), the title on the trainer card, perks (Mart half price, double prize money, x1.15 exp, x1.1 catch), League calls (500 steps, 10%), title defences (after a League call, or a random challenger after running the Elite Four while champion: user, 2026-12-11), the 1,000-step absence penalty, promoted Elite Four with gym-leader stand-ins levelled to the member they replace. Its boot (`play --champion`) became `play --dexnav` on 2026-12-15. `src/jade_champion.c`, `data/scripts/jade_champion.inc`, `test/jade_champion.c`. No save-layout change; trainer flag space is now full. |
 | G12 | Built 2026-12-14 (not playtested): Black Belt Riki in a new coast house on Route 106 (door 66,16, north of Dewford). A 1v1 trial against his Imposter Ditto at the fighter's level, no whiteout; then IVs to 31/0 per stat or all (¥2,000/¥10,000 after a lost trial until champion once), a free EV reset, and six free Lv1 Memento sparring Pokémon for EVs. Trainer id 853 reused (was an unused placeholder), flags 0x27E-0x283: no save-layout change. [50-riki-training.md](50-riki-training.md) |
+| G14 | Built 2026-12-15 (not playtested): the expansion's DexNav, rewired. A search sends every wild Pokémon but shinies away and spawns the searched one as a visible encounter 3-9 steps away; running or biking makes it flee; walking into it starts its battle with the DexNav rolls. Comes with the Pokédex; a Nuzlocke run may switch it off at new game (read-only in Options); a DexNav battle uses the area like any wild battle. Search levels saved 4 bits per wild species (SaveBlock3 +224 B, 1464 of 1624). [70-dexnav.md](70-dexnav.md) |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |
 | G6b | Fairy TMs TM51-54 (G6-b; TM51 waits for Lisia, goal 7). Movepool page built (G6-a): `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. Types of 24 species hardcoded; abilities and base stats edited on the same page (G6-c). Dunsparce can't evolve (Hyper Drill is Gen 9 only); fix offered. |
 | G6a | ORAS (`GEN_6`) level-up learnsets replace Emerald's and the Fairy pass (D6). Trainers that used default moves now list their Emerald moves, so Normal is unchanged. |

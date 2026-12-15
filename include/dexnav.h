@@ -81,4 +81,30 @@ bool32 OnStep_DexNavSearch(void);
 
 extern enum Species gDexNavSpecies;
 
+// Project Jade (G14): DexNav works with the overworld encounters (jade/docs/flows/70-dexnav.md). A search
+// despawns every wild Pokémon on the map except shinies and spawns the searched one as an overworld
+// encounter near the player (OWE_SpawnDexNavTarget). Walking up to it starts its battle with the DexNav
+// bonuses; running or biking during the search makes it flee. Search levels are 4 bits per wild species.
+struct DexNavBattleMon
+{
+    u16 species;
+    u16 heldItem;
+    u16 moves[MAX_MON_MOVES];
+    u8 level;
+    u8 potential;   // perfect IVs, at most 3
+    u8 abilityNum;
+    u8 localId;     // the overworld encounter it belongs to
+};
+
+bool32 DexNav_IsAvailable(void);
+void DexNav_OnEncounterEngaged(u32 localId);
+bool32 DexNav_TryCreateBattleMon(u32 localId, enum Species species, u32 gender, bool32 isShiny);
+void DexNav_CreateBattleMon(const struct DexNavBattleMon *dexNavMon, enum Species species, u32 gender, bool32 isShiny);
+u32 DexNav_GetSearchSlot(enum Species species); // the species' slot + 1, 0 if it has none
+u32 DexNav_GetSearchCount(enum Species species); // DexNav Pokémon of the species beaten or caught, 0-15
+void DexNav_SetSearchCount(enum Species species, u32 count);
+u32 DexNav_GetSearchLevel(enum Species species); // the search level the bonuses use, 0-100
+struct ScriptContext;
+void DexNav_DebugPrepareArea(struct ScriptContext *ctx); // dev boot: area species seen, mixed search levels
+
 #endif // GUARD_DEXNAV_H
