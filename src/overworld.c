@@ -36,6 +36,7 @@
 #include "jade_dev.h"
 #include "jade_nuzlocke.h"
 #include "jade_run_settings.h"
+#include "jade_soar.h"
 #include "line_break.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -678,6 +679,7 @@ static void LoadCurrentMapData(void)
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    JadeSoar_OnMapLoaded(); // Project Jade (G13): a route's first visit makes it a soaring landing spot
 }
 
 static void LoadSaveblockMapHeader(void)

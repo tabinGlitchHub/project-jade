@@ -20,8 +20,11 @@ Commands
     route      List the encounter table of one map.
     placements Write jade/input/placements.json into the game (goal 3): wild and
                time-of-day tables, placed statics and gifts (`apply`, or `check`).
+    soarpaint  Local page to redraw the soaring map's gap fill by hand (goal 13),
+               with recommended tiles and patches; jade/input/soar_paint.json.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --fresh, --state FILE).
+    surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --soar, --lati, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -948,10 +951,55 @@ def cmd_placer(a):
     placer.serve(a.port, not a.no_open, a.file)
 
 
+def cmd_soarpaint(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import soarpaint
+    soarpaint.serve(a.port, not a.no_open, a.file)
+
+
 def cmd_movepool(a):
     sys.path.insert(0, str(JADE / "tools"))
     import movepools
     movepools.serve(a.port, not a.no_open, a.file)
+
+
+def cmd_tmgifts(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import tm_gifts
+    for line in tm_gifts.run(a.action == "apply") or ["nothing to change"]:
+        print(line)
+    if a.action == "apply":
+        print("next: py jade/tools/jade.py build (and check)")
+
+
+def cmd_tutors(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import tutor_apply
+    for line in tutor_apply.run(a.action == "apply") or ["nothing to change"]:
+        print(line)
+    if a.action == "apply":
+        print("next: py jade/tools/jade.py build (and check)")
+
+
+def cmd_tms(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import tm_list
+    changed = tm_list.run(a.action == "apply")
+    print(("changed: " if a.action == "apply" else "would change: ") + (", ".join(changed) or "nothing"))
+    if changed and a.action == "apply":
+        print("next: py jade/tools/jade.py build (and check)")
+
+
+def cmd_tutor(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import tutors
+    tutors.serve(a.port, not a.no_open, a.file)
+
+
+def cmd_surfedit(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import surfedit
+    surfedit.serve(a.port, not a.no_open)
 
 
 def cmd_movepools(a):
@@ -1141,7 +1189,7 @@ def find_mgba() -> Path:
 
 
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
-BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4}  # include/jade_dev.h JADE_DEV_BOOT_*
+BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1150,7 +1198,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
 
     battle: boots straight into the debug menu's "Jade battle test". rogue: a new game at Oldale's west
     exit, set up for the rogue Zorua scenes (G10-a). dexnav: Route 102's tall grass with every species seen and
-    DexNav ready (G14). riki: Route 106 at Riki's door (G12), the story
+    DexNav ready (G14). soar and lati: the cleared game holding the champion title (G11, G13). riki: Route 106 at Riki's door (G12), the story
     just after the first sail to Dewford. Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
@@ -1175,7 +1223,7 @@ def cmd_play(a):
     rom = OUT_DIR / "project-jade.gba"
     if not rom.exists():
         sys.exit("no ROM yet: run `jade build` (or `jade play --build`)")
-    modes = [m for m in BOOT_MODES if getattr(a, m)]
+    modes = [m for m in BOOT_MODES if getattr(a, m.replace("-", "_"))]
     if len(modes) > 1:
         sys.exit("pick one of " + ", ".join("--" + m for m in BOOT_MODES))
     if modes:
@@ -1278,6 +1326,24 @@ def main():
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--file", help="movepools file to use instead of jade/input/movepools.json")
     p.set_defaults(fn=cmd_movepool)
+    p = sub.add_parser("tms", help="goal 15: write the TM list (include/constants/tms_hms.h, src/data/jade_tm_items.h) from jade/input/tutor.json")
+    p.add_argument("action", nargs="?", choices=["apply", "check"], default="check")
+    p.set_defaults(fn=cmd_tms)
+    p = sub.add_parser("tmgifts", help="goal 15: write the NPC TM gifts (data/scripts/jade_tm_gifts.inc and the NPC hooks) from jade/input/tutor.json")
+    p.add_argument("action", nargs="?", choices=["apply", "check"], default="check")
+    p.set_defaults(fn=cmd_tmgifts)
+    p = sub.add_parser("tutors", help="goal 15: write the move tutors (data/scripts/jade_tutors.inc and their map objects) from jade/input/tutor.json")
+    p.add_argument("action", nargs="?", choices=["apply", "check"], default="check")
+    p.set_defaults(fn=cmd_tutors)
+    p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json)")
+    p.add_argument("--port", type=int, default=8771)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.set_defaults(fn=cmd_surfedit)
+    p = sub.add_parser("tutor", help="goal 15: local web page to choose the move tutor's extra moves (jade/input/tutor.json)")
+    p.add_argument("--port", type=int, default=8769)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--file", help="tutor file to use instead of jade/input/tutor.json")
+    p.set_defaults(fn=cmd_tutor)
     p = sub.add_parser("movepools", help="goal 6: write jade/input/movepools.json into gen_6.h, egg_moves.h, all_learnables.json")
     p.add_argument("action", choices=["apply", "check"], help="apply: write the files; check: only report")
     p.add_argument("--file", help="movepools file to use instead of jade/input/movepools.json")
@@ -1290,6 +1356,12 @@ def main():
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--file", help="teams file to use instead of jade/input/trainers.json")
     p.set_defaults(fn=cmd_trainers)
+    p = sub.add_parser("soarpaint", help="goal 13: local web page to redraw the soaring map's gap fill by hand "
+                                         "(jade/input/soar_paint.json)")
+    p.add_argument("--port", type=int, default=8768)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--file", help="paint file to use instead of jade/input/soar_paint.json")
+    p.set_defaults(fn=cmd_soarpaint)
     p = sub.add_parser("play", help="launch the built ROM in mGBA (quick test: KNOWLEDGE.md)")
     p.add_argument("--build", action="store_true", help="build first")
     p.add_argument("--battle", action="store_true",
@@ -1298,6 +1370,13 @@ def main():
                    help="new game at Oldale's west exit for the rogue Zorua scenes (out/project-jade-rogue.gba)")
     p.add_argument("--dexnav", action="store_true",
                    help="new game in Route 102's tall grass, every species seen, DexNav ready (out/project-jade-dexnav.gba)")
+    p.add_argument("--soar", action="store_true",
+                   help="new game outside the League, game cleared, every place visited, the Eon Flute (goal 13)")
+    p.add_argument("--lati", action="store_true",
+                   help="new game on Route 118 below Steven's ledge, game cleared, the Lati scene ahead (goal 13)")
+    p.add_argument("--surf-blob", action="store_true", help="as --surf with the old blue blob (halo hunt)")
+    p.add_argument("--surf", action="store_true",
+                   help="new game on Route 119's pool below a waterfall, all badges, six Pokémon to try as Surf mounts (goal 16)")
     p.add_argument("--riki", action="store_true",
                    help="new game on Route 106 at Riki's door, just after the first sail to Dewford (out/project-jade-riki.gba)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")

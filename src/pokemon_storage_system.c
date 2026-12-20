@@ -46,6 +46,8 @@
 #include "constants/pokemon_icon.h"
 #include "chooseboxmon.h"
 #include "party_menu.h"
+#include "jade_hm.h"
+#include "constants/field_move.h"
 
 /*
     NOTE: This file is large. Some general groups of functions have
@@ -6636,6 +6638,8 @@ static void GetRestrictedReleaseMoves(u16 *moves)
     *moves = MOVES_COUNT;
 }
 
+#define JADE_SURF_RELEASE_BIT (1 << 15)
+
 static void InitCanReleaseMonVars(void)
 {
     if (!AtLeastThreeUsableMons())
@@ -6670,6 +6674,10 @@ static void InitCanReleaseMonVars(void)
 
     GetRestrictedReleaseMoves(sStorage->restrictedMoveList);
     sStorage->restrictedReleaseMonMoves = GetMonData(&sStorage->tempMon, MON_DATA_KNOWN_MOVES, (u8 *)sStorage->restrictedMoveList);
+    // Project Jade: with no HM items, Surf is carried by whoever can learn it. The last Pokémon that can use Surf stays: that
+    // is one more "restricted move" (bit 15 of the mask), resolved by any other party or PC Pokémon that can use Surf.
+    if (JadeHm_MonCanUseFieldMove(&sStorage->tempMon, FIELD_MOVE_SURF))
+        sStorage->restrictedReleaseMonMoves |= JADE_SURF_RELEASE_BIT;
     if (sStorage->restrictedReleaseMonMoves != 0)
     {
         // Pokémon knows at least one restricted release move
@@ -6736,6 +6744,8 @@ static s8 RunCanReleaseMon(void)
             if (sStorage->releaseBoxId != TOTAL_BOXES_COUNT || sStorage->releaseBoxPos != i)
             {
                 knownMoves = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_KNOWN_MOVES, (u8 *)sStorage->restrictedMoveList);
+                if (JadeHm_MonCanUseFieldMove(&gParties[B_TRAINER_PLAYER][i], FIELD_MOVE_SURF))
+                    knownMoves |= JADE_SURF_RELEASE_BIT;
                 sStorage->restrictedReleaseMonMoves &= ~(knownMoves);
             }
         }
@@ -6761,6 +6771,8 @@ static s8 RunCanReleaseMon(void)
         for (i = 0; i < IN_BOX_COUNT; i++)
         {
             knownMoves = GetAndCopyBoxMonDataAt(sStorage->releaseCheckBoxId, sStorage->releaseCheckBoxPos, MON_DATA_KNOWN_MOVES, (u8 *)sStorage->restrictedMoveList);
+            if (JadeHm_BoxMonCanUseFieldMove(GetBoxedMonPtr(sStorage->releaseCheckBoxId, sStorage->releaseCheckBoxPos), FIELD_MOVE_SURF))
+                knownMoves |= JADE_SURF_RELEASE_BIT;
             if (knownMoves != 0 && !(sStorage->releaseBoxId == sStorage->releaseCheckBoxId
                                   && sStorage->releaseBoxPos == sStorage->releaseCheckBoxPos))
             {

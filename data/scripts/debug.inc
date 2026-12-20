@@ -484,8 +484,146 @@ Debug_Text_JadeDexNavTest:
 	.string "Walk up to it. Running, or the MACH\n"
 	.string "BIKE from the bag, makes it flee.$"
 
-@ The cleared game holding the champion title (no boot of its own since --dexnav took mode 3).
-@ test/jade_debug_battle_test.c
+@ `jade.py play --surf` (src/jade_dev.c, goal 16): Route 119's pool below the first waterfall (19,25-28) with all eight badges and six Pokémon with a mount sprite.
+@ The first one that can learn Surf is the mount when the player faces the water and presses A; any other can be picked
+@ from its party menu (SURF), so reordering the party is not needed. Lapras, Vaporeon, Tauros, Kingler, Wailord, Gyarados.
+Debug_EventScript_JadeSurfTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	givemon SPECIES_LAPRAS, 40, move1=MOVE_ICE_BEAM, move2=MOVE_SURF, move3=MOVE_PSYCHIC, move4=MOVE_THUNDERBOLT
+	givemon SPECIES_VAPOREON, 40, move1=MOVE_SURF, move2=MOVE_ICE_BEAM, move3=MOVE_SHADOW_BALL, move4=MOVE_ACID_ARMOR
+	givemon SPECIES_TAUROS, 40, move1=MOVE_EARTHQUAKE, move2=MOVE_BODY_SLAM, move3=MOVE_ROCK_SLIDE, move4=MOVE_IRON_HEAD
+	givemon SPECIES_KINGLER, 40, move1=MOVE_LIQUIDATION, move2=MOVE_X_SCISSOR, move3=MOVE_ROCK_SMASH, move4=MOVE_SWORDS_DANCE
+	givemon SPECIES_WAILORD, 40, move1=MOVE_SURF, move2=MOVE_WATER_SPOUT, move3=MOVE_ICE_BEAM, move4=MOVE_REST
+	givemon SPECIES_GYARADOS, 40, move1=MOVE_WATERFALL, move2=MOVE_DRAGON_DANCE, move3=MOVE_EARTHQUAKE, move4=MOVE_ICE_FANG
+	additem ITEM_REPEL, 5
+	setvar VAR_REPEL_STEP_COUNT, 250   @ no wild battles while testing
+	callnative UpdateFollowingPokemon   @ the party did not exist when the map loaded, so the follower was never made
+	callnative Debug_JadeSetFastOptions
+	special HealPlayerParty
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	msgbox Debug_Text_JadeSurfTest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_JadeSurfTest:
+	.string "Surf mount test. You are already\n"
+	.string "surfing on the first POKéMON.\p"
+	.string "To try another one, open its party\n"
+	.string "menu and pick SURF. Swim north to\n"
+	.string "the waterfall and press A.\p"
+	.string "Check: the foam, bobbing, the rider\n"
+	.string "in all four directions, landing, a\l"
+	.string "save and reload while surfing.$"
+
+@ `jade.py play --soar` (src/jade_dev.c, goal 13): the champion setup in Ever Grande, every place visited.
+Debug_EventScript_JadeSoarTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	msgbox Debug_Text_JadeSoarTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ Goal 13: after the cleared game of the champion test, what a full playthrough leaves for soaring: every
+@ town, route and special place visited, the Eon Flute, and the Lati partner (a Latios) in the party.
+Debug_EventScript_JadeSoarTest_Setup::
+	setflag FLAG_VISITED_LITTLEROOT_TOWN
+	setflag FLAG_VISITED_OLDALE_TOWN
+	setflag FLAG_VISITED_DEWFORD_TOWN
+	setflag FLAG_VISITED_LAVARIDGE_TOWN
+	setflag FLAG_VISITED_FALLARBOR_TOWN
+	setflag FLAG_VISITED_VERDANTURF_TOWN
+	setflag FLAG_VISITED_PACIFIDLOG_TOWN
+	setflag FLAG_VISITED_PETALBURG_CITY
+	setflag FLAG_VISITED_SLATEPORT_CITY
+	setflag FLAG_VISITED_MAUVILLE_CITY
+	setflag FLAG_VISITED_RUSTBORO_CITY
+	setflag FLAG_VISITED_FORTREE_CITY
+	setflag FLAG_VISITED_LILYCOVE_CITY
+	setflag FLAG_VISITED_MOSSDEEP_CITY
+	setflag FLAG_VISITED_SOOTOPOLIS_CITY
+	setflag FLAG_VISITED_EVER_GRANDE_CITY
+	setflag FLAG_JADE_VISITED_ROUTE101
+	setflag FLAG_JADE_VISITED_ROUTE102
+	setflag FLAG_JADE_VISITED_ROUTE103
+	setflag FLAG_JADE_VISITED_ROUTE104
+	setflag FLAG_JADE_VISITED_ROUTE105
+	setflag FLAG_JADE_VISITED_ROUTE106
+	setflag FLAG_JADE_VISITED_ROUTE107
+	setflag FLAG_JADE_VISITED_ROUTE108
+	setflag FLAG_JADE_VISITED_ROUTE109
+	setflag FLAG_JADE_VISITED_ROUTE110
+	setflag FLAG_JADE_VISITED_ROUTE111
+	setflag FLAG_JADE_VISITED_ROUTE112
+	setflag FLAG_JADE_VISITED_ROUTE113
+	setflag FLAG_JADE_VISITED_ROUTE114
+	setflag FLAG_JADE_VISITED_ROUTE115
+	setflag FLAG_JADE_VISITED_ROUTE116
+	setflag FLAG_JADE_VISITED_ROUTE117
+	setflag FLAG_JADE_VISITED_ROUTE118
+	setflag FLAG_JADE_VISITED_ROUTE119
+	setflag FLAG_JADE_VISITED_ROUTE120
+	setflag FLAG_JADE_VISITED_ROUTE121
+	setflag FLAG_JADE_VISITED_ROUTE122
+	setflag FLAG_JADE_VISITED_ROUTE123
+	setflag FLAG_JADE_VISITED_ROUTE124
+	setflag FLAG_JADE_VISITED_ROUTE125
+	setflag FLAG_JADE_VISITED_ROUTE126
+	setflag FLAG_JADE_VISITED_ROUTE127
+	setflag FLAG_JADE_VISITED_ROUTE128
+	setflag FLAG_JADE_VISITED_ROUTE129
+	setflag FLAG_JADE_VISITED_ROUTE130
+	setflag FLAG_JADE_VISITED_ROUTE131
+	setflag FLAG_JADE_VISITED_ROUTE132
+	setflag FLAG_JADE_VISITED_ROUTE133
+	setflag FLAG_JADE_VISITED_ROUTE134
+	setflag FLAG_LANDMARK_BATTLE_FRONTIER
+	setflag FLAG_LANDMARK_SOUTHERN_ISLAND
+	setflag FLAG_LANDMARK_SKY_PILLAR
+	special JadeSoar_DebugPartnerInParty
+	additem ITEM_EON_FLUTE
+	setflag FLAG_JADE_LATI_CHOSEN
+	clearflag FLAG_JADE_PARTNER_LATIAS
+	return
+
+Debug_Text_JadeSoarTest:
+	.string "Soaring test: every place visited.\p"
+	.string "Use the EON FLUTE from the bag (or\n"
+	.string "register it for SELECT) to fly.$"
+
+@ Goal 13: the Lati scene. The champion test's cleared game, on Route 118 below Steven's ledge, with his
+@ scene not seen yet (the champion setup never sets VAR_ROUTE118_STATE): walk up to meet Steven and the Latis.
+@ Not a vanilla state for this point of the story (the scene comes at about badge 5); it only shows the scene.
+Debug_EventScript_JadeLatiTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	setvar VAR_ROUTE118_STATE, 0
+	clearflag FLAG_HIDE_ROUTE_118_STEVEN
+	clearflag FLAG_JADE_LATI_CHOSEN
+	clearflag FLAG_JADE_PARTNER_LATIAS
+	msgbox Debug_Text_JadeLatiTest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_JadeLatiTest:
+	.string "Lati scene test: walk up to\n"
+	.string "meet STEVEN on the ledge.$"
+
+@ The cleared game holding the champion title, for --soar and --lati. test/jade_debug_battle_test.c
 Debug_EventScript_JadeChampionTest_Setup::
 	call EventScript_JadeSkipIntro_SetState
 	setflag FLAG_SYS_POKEMON_GET

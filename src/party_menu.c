@@ -48,6 +48,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "jade_hm.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -2983,6 +2984,13 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
                 break;
             }
         }
+    }
+
+    // Project Jade (goal 15): a Pokémon that can learn an HM move lists it, once the badge is earned
+    for (j = 0; j != FIELD_MOVES_COUNT; j++)
+    {
+        if (JadeHm_ShouldListInPartyMenu(&mons[slotId], j))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
     }
 
     if (!InBattlePike())

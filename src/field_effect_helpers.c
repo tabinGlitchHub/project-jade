@@ -6,6 +6,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "gpu_regs.h"
+#include "jade_surf.h"
 #include "metatile_behavior.h"
 #include "palette.h"
 #include "sound.h"
@@ -387,6 +388,10 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
         struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
         struct Sprite *linkedSprite = &gSprites[objectEvent->spriteId];
         sprite->oam.priority = linkedSprite->oam.priority;
+        // Project Jade: a shadow made before the weather took its palette slot (map load) has no valid palette; point it at the
+        // real one every frame, so it no longer depends on which slot happens to be free (bright outlines when a Surf mount held it)
+        if (IndexOfSpritePaletteTag(PALTAG_WEATHER) != 0xFF)
+            sprite->oam.paletteNum = IndexOfSpritePaletteTag(PALTAG_WEATHER);
         sprite->x = linkedSprite->x;
         #if OW_LARGE_OW_SUPPORT
         // Read 'live' size from linked sprite
@@ -1200,15 +1205,23 @@ u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
 
+    bool32 mount;
+
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    // Project Jade (G18-a): the Pokémon that used Surf, half submerged, instead of the blue blob
+    // (only for the player: an NPC follower on its own blob keeps the vanilla one)
+    spriteId = gFieldEffectArguments[2] == gPlayerAvatar.objectEventId ? JadeSurf_CreateMount(gFieldEffectArguments[0], gFieldEffectArguments[1]) : MAX_SPRITES;
+    mount = spriteId != MAX_SPRITES;
+    if (!mount)
+        spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        if (!mount)
+            sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
@@ -1258,6 +1271,8 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
     SynchronizeSurfPosition(playerObj, sprite);
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
+    if (JadeSurf_IsMountSprite(sprite)) // Project Jade (G18-a)
+        JadeSurf_UpdateMount(sprite, playerSprite, GetSurfBlob_BobState(sprite));
 }
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)

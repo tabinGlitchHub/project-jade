@@ -1,4 +1,4 @@
-# Session handoff (2026-12-14)
+# Session handoff (2026-12-20)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -6,19 +6,53 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** goals 5, 11 and 12 are pushed (`origin/main` at `08ec946694`). Goal 14 (DexNav) is committed on top,
-  not pushed. Goal 13 (soaring, a parallel session) is not committed yet. `jade/input/trainers.before-draft.json`
-  stays untracked on purpose (a local backup; delete once the user is happy). `upstream/master` was fetched for the
-  Imposter fix; nothing else from it is merged. Commit or push only when the user asks. Before any push, check
-  `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
-- **Build:** OK (2026-12-14, goal 12 and its playtest fixes included). EWRAM 87.65% used. One upstream warning
-  (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
-- **Tests:** full `check` passed 2026-12-14 with goal 12 and its playtest fixes: 5767 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 2 tera assumptions; 6189 total). `test/jade_riki.c` 6/6, `test/battle/ability/jade_imposter.c` 2/2.
-- **Teams:** `jade/input/trainers.json` now also holds the 20 goal 11 trainers (60 teams), applied to
-  `trainers.party`. Backups (untracked, delete once the user is happy): `jade/input/trainers.before-draft.json`,
-  and the scratchpad copy from before the champion teams.
+- **Git:** everything up to 2026-12-20 is committed and pushed to `origin/main` (goals 13 to 16 and the follow-ups below), so a
+  cloud session can work from GitHub. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
+  Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
+- **Build:** OK (2026-12-20; ROM 18.7 of 32 MB). One upstream warning (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
+- **Tests:** full `check` passed 2026-12-20: 5800 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 2 Tera
+  assumptions; 6222 total).
+- **Inputs synced:** `movepools apply` and `placements apply` ran after the user's last edits (2026-12-20). `tms`, `tutors`,
+  `tmgifts` have nothing to change. **`trainers check` reports 34 team slots whose ability the species no longer has** after the
+  user's ability edits in movepools.json: Flygon Levitate (21), Crobat Inner Focus (8), Dodrio Early Bird (5). trainers.party
+  still holds the old values; ask the user which abilities to use, then `trainers apply`.
+- **Backups kept in git on purpose** (user asked to commit everything): `jade/input/trainers.before-draft.json`,
+  `tutor.before-rearrange.json`, `soar_paint.before-design-*.json`. Delete when the user is happy.
 
-## Done this session
+## Sessions 2026-12-15 to 2026-12-20 (goal 15 follow-ups, goal 16 Surf mounts)
+
+All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G11-b, G3-k in ROADMAP.
+
+- **Surf mounts (goal 16):** `src/jade_surf.c`, `include/jade_surf.h`, `jade/tools/surf_mounts.py` (generator, `--apply` writes
+  `graphics/jade_surf/mounts/` and `src/data/jade_surf_mounts.h`), flow `flows/90-surf-mounts.md`. Foam is baked into the mount
+  picture (2 phases) in palette indices the Pokémon never uses. The user playtested `play --surf` (Route 119 pool, already
+  surfing, all badges, Repel): halo, double blob and foam lag fixed; the user confirmed "all looks good".
+- **Surf mount editor:** `py jade/tools/jade.py surfedit` (127.0.0.1:8771): player offset per direction (incl. sideways
+  `riderDx`), draw/erase in the species palette, swap which overworld frame each direction uses, preview with the D-pad. Saves
+  `jade/input/surf_edits.json`; "Save and apply" runs `surf_mounts.py --apply`, then build. The user reworked every species.
+- **Followers:** drawn 1-4 px lower so they stand on the player's ground line (`jade/tools/follower_drop.py` writes
+  `src/data/jade_follower_drop.h`; hook in `FollowerSetGraphics`/`RefreshFollowerGraphics`). Not playtested.
+- **Dev boots:** `play --surf` and `play --surf-blob` (old blob, for comparison).
+- **PC:** won't release the last Pokémon that can use Surf (G17-f). **Mulch:** the Wailmer Pail girl sells 8 mulches (G15-c).
+- **Champion moves:** 36 illegal moves added at level 1 (G11-b, `jade/tools/champ_lv1_moves.py`).
+- **Placements:** the user placed all TMs; `placements_apply.py` now knows `ITEM_TM_<MOVE>` names, statics get `heldItem`,
+  `ivs`, `specialMoves`, `anyMoves`, and at least two attacking moves (G3-k).
+
+## Next steps (user's order)
+
+1. Ask about the 34 trainer abilities above, then `trainers apply`, build, check.
+2. **Zorua plotline part 2** (goal 10): the capture at Victory Road; write the design with the user first.
+3. **Lisia's introduction** (goal 7, ORAS interviewers, ends with TM Dazzling Gleam). Ask before building.
+4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
+5. Playtests still waiting: goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.
+6. Smaller: soaring Mirage spots and region 5; Surf with fishing, save/reload while surfing, 64x64 mounts, female overworld sprites.
+7. Older open questions (expanded for the user 2026-12-20): Steven's (and Wally's VR_2) Normal team and the Rematch 4 legendary
+   rule; Roxanne Rematch 3 Normal Golems with only Explosion; G5-m rematches above the Hard cap (Nicolas's Salamence Lv54); G5-n
+   Hard/Radical boost raising the weak trainers' IVs to 31; the 88 themed Pokémon kept for class themes.
+
+## Earlier sessions (2026-12-11 to 2026-12-15)
+
+### Done that session (2026-12-11 to 2026-12-14)
 
 | Work | Where |
 |---|---|
@@ -33,9 +67,117 @@ flight. Replace it at the end of each session.
 | **Goal 12 playtest fixes (2026-12-14)** | The partners appear in a white flash and idle with the new `MOVEMENT_TYPE_JADE_IDLE` (walk in place, random turns). Imposter's Transform animation played on the player's Pokémon: upstream fix #11194 backported, `test/battle/ability/jade_imposter.c` 2/2. Summary skills page: expansion's IV/EV view on (values, alternate STATS label), Jade controls L = EVs, R = IVs, A = stats, prompt top right. `play --riki` boot mode (mode 4) with a vanilla story setup through the first sail to Dewford. |
 | **Greetings** | `{PLAYER_TITLE}` and `{CHAMP_HAIL}` placeholders; the hail is on the Mart clerk, the 8 leaders' post-battle lines, Birch's Pokédex rating and his aide, and (since the review) the Elite Four's intros. |
 | **User's review of goal 11 (applied)** | No Elite Four door block: a champion who runs the Elite Four walks to the seat and a random challenger follows them in (`JadeChampion_EventScript_ChampionRoomSetup`, `TakeTheSeat`). Stand-in gym leaders are levelled at battle time to the replaced member's ace (`JadeChampion_GetStandInLevelShift`, `CreateNPCTrainerParty`). A champion who loses to an Elite Four member loses the title to them (Claude's choice). ROADMAP goal 11 "User's review". |
-| **Champion test setup** | `Debug_EventScript_JadeChampionTest_Setup`: game cleared, holding the title, Lv75 party. Boot mode 3 (`play --champion`) became `play --dexnav` on 2026-12-15; goal 13's `play --soar` boots with this setup at the League door. Debug menu Scripts 2-5: League call now, Absence in 10, E4 takes title, Never champion. KNOWLEDGE §5. Tests: `test/jade_champion.c` 13, `test/jade_debug_battle_test.c` +1. |
+| **Champion test setup** | `Debug_EventScript_JadeChampionTest_Setup`: game cleared, holding the title, Lv75 party; `play --soar` boots with it at the League door (boot mode 3 is `--dexnav` since 2026-12-15). Debug menu Scripts 2-5: League call now, Absence in 10, E4 takes title, Never champion. KNOWLEDGE §5. Tests: `test/jade_champion.c` 13, `test/jade_debug_battle_test.c` +1. |
 
-## Goal 14: DexNav (2026-12-15, a separate session while soaring continued; committed)
+## Goal 13: soaring (later the same day, not committed)
+
+The user asked for ORAS-style soaring and gave the full design. It is recorded in ROADMAP goal 13 and its G13
+decision row; the flow is flows/60-soaring.md.
+
+**Built:**
+- **The 1/4 soaring map:** `jade/tools/soarmap.py --export`; preview page `out/soar/index.html`.
+- **The soaring screen:** `src/jade_soar.c`.
+- **The Eon Flute:** item 874; from the bag or Select, wherever Fly works.
+- **Landing:** "A Land" over a visited place, a black fade, then Fly's landing.
+- **Route visited flags.**
+- **Dev boot:** `play --soar` (mode 5).
+
+**The user's first playtest (same day), fixed:**
+- The Eon Flute showed a "decompression failed" screen and no Lati was drawn: the Lati picture is `.rlfast`,
+  now decoded per frame.
+- The name and "A Land" plates now use the map pop-up's look.
+- Soaring plays `MUS_ROUTE119`; B does nothing.
+
+**The Lati story, built after the user's answers (same day), not playtested:** `data/scripts/jade_soar.inc`.
+- At Steven's Route 118 scene the Latis swoop down and carry the player to Southern Island.
+- The Lati the player walks up to joins at Lv30; the other roams.
+- Steven gives the Eon Flute.
+- No Emerald TV roamer after the Hall of Fame; the Eon Ticket visit gives the Soul Dew.
+- The S.S. Tidal waits at Southern Island only with the ticket.
+- Dev boot: `play --lati` (mode 6).
+- Tests: `test/jade_soar.c`, 9/9.
+
+mGBA 0.10.5 runs no Lua from the command line, so nothing was seen in game.
+
+**The user's second playtest (same day), fixed:**
+- Gated places (Safari Zone) are only a marker at their gate.
+- Southern Island's bounds were a trap; every pocket now has a corridor to the mainland, checked by the tool.
+- The partner is the Lati the player chose (`FLAG_JADE_PARTNER_LATIAS`), in the party or the PC. There is no
+  gender rule.
+- Full sweep of the gap fill: island vote, rock reach, 2-cell shores, straightened coasts, per-tileset edges,
+  odd-coloured metatiles excluded.
+- Tests 9/9.
+
+**The user's third look (same day), built:**
+- The user will redraw the gap fill by hand instead of more auto-tiling: `py jade/tools/jade.py soarpaint`
+  opens the tile painter. It offers recommended tiles (fits the cell, used with, same kind) and patches
+  (buildings, repeated blocks, the user's own). It saves `jade/input/soar_paint.json`, and its "Export to
+  game" button runs `soarmap.py --export`; then build. Tested headless in Chromium: paint, pick, undo,
+  patches and zoom all worked with no script errors. The user hasn't used it yet.
+- The fog was removed again on the user's next look.
+
+**The user's fourth look (same day), done:** the learned fill drew sand specks, pond water and broken trees.
+- **Gap base:** each nearest map's border pattern (user's choice: "Map borders"). The user draws coasts in the
+  painter.
+- **Fog:** gone.
+- **Painter:** shortcuts that keep working after the toolbar is used, and walls shown as a red outline.
+- **Painter's "Try" (T):** fly over the current painting on a 240x160 screen with the game's camera, speeds
+  and walls. It shows how much of the screen is outside the walls. Tested headless.
+- **Painter's Walls tool (W):** moves the flight bounds; the maps stay flyable, and the area must stay one
+  piece. "Fits here" waits for the cursor to rest on a cell; Q pins it. Tested headless. The user has painted
+  262 cells so far, not exported.
+- **Region-map base:** Dewford looked strange because its border tile is a tree. Gaps now follow the region map's
+  land and sea; Dewford is an island. Also new: "Clear painting" and brush sizes 1x1 to 15x15. The user's cells
+  (2,998 by then) were kept and exported on top.
+- **Map seams:** the user found Route 107 blocking Dewford's sea exit and clipping its house. The cause was
+  vanilla's connection loops, which miss by 2 metatiles. `stitch()` now puts the break where it is least seen,
+  sliding along a seam, never overlapping: one slide at Route 103 -> 110. Dewford/107, Verdanturf/116 and
+  Fallarbor/114 were checked at full size. `ANCHOR` pins Littleroot so the painting can't slide; no painted cell
+  moved. The painter server must be restarted (the world is now 896x489).
+- **Painted park entrance in the overworld:** the user painted a red-roofed house west of Littleroot. It is now
+  a real map, `MAP_LITTLEROOT_PARK_ENTRANCE` (6x20, joined to Littleroot's west edge), whose door leads into the
+  park. Littleroot's old gate is grass. `jade/tools/paint_to_map.py MAP_X` copies painted cells onto any map.
+  Park tests rewritten; not playtested.
+- **Claude Design pack:** `py jade/tools/soar_design_pack.py` -> `out/soar_design_pack.zip` (about 17 MiB).
+  Brief: `jade/docs/design/SOAR_MAP_BRIEF.md`. The user takes it to Claude Design. What comes back
+  as zips is checked with `py jade/tools/soar_design_import.py ZIP`, then merged with `--apply`
+  (`soar_paint.json` is backed up first). After that, export, build and run the full check. The format is
+  `jade/docs/design/SOAR_MAP_HANDOVER.md`. A test on the user's own painting flagged 4 one-cell
+  ponds/islands and one Route 106 seam tile in it.
+- **Export:** 7,510 tiles, with the user's 3,061 painted cells.
+- **Claude Design's tiles 09 merged (2026-12-15, curated by Claude; ROADMAP goal 13):**
+  - Real maps untouched: the Route 103/110 touch-up is dropped.
+  - Gap grass and sand re-tiled as forest (rock only where rock was delivered).
+  - Specks fixed: sandbars to sea, tiny ponds to land.
+  - Region 5's seams blended; region 5 itself is still today's fill.
+  - The folder `out/soar_design_curated_09/` passes the importer with 0 errors.
+  - Paint backup: `jade/input/soar_paint.before-design-20261215-205905.json`.
+  - Export: 8,212 tiles. Build OK; full `check` passed: 5786 passed, 0 failed (6208 total).
+  - The re-tiling scripts live in the session scratchpad only: ask before reusing them for region 5.
+- **White haze outside the flight bounds (user, 2026-12-15):** `soarmap.py` paints the map white outside the
+  walls: 30% at the wall, solid white 8 metatiles out (`HAZE_EDGE`, `HAZE_RAMP`; `--no-haze` turns it off). The
+  painter's "Export to game" includes it. Export: 10,413 tiles (+70 KiB of ROM from the fade's tile variants).
+  Not seen in game yet: `play --soar`.
+
+**New files (untracked):**
+- `graphics/jade_soar/`;
+- `include/constants/jade_soar.h`, `include/jade_soar.h`;
+- `src/jade_soar.c`, `src/data/jade_soar_spots.h`;
+- `data/scripts/jade_soar.inc`;
+- `test/jade_soar.c`;
+- `jade/tools/soarmap.py`, `jade/tools/soarmap_page.html`;
+- `jade/tools/soarpaint.py`, `jade/tools/soarpaint/index.html` (and later `jade/input/soar_paint.json`);
+- `jade/docs/flows/60-soaring.md`.
+
+**Not built:**
+- **The Mirage spots:** their maps and the daily rotation. Each type starts with a copy of the user's Mirage
+  Tower pool, edited in the placer (user's decision).
+- **Polish:**
+  - the Lati in the take-off animation (it still uses the generic bird);
+  - an Eon Flute icon;
+  - the rider drawn behind the Lati's head when facing down.
+
+## Goal 14: DexNav (2026-12-15, a separate session while soaring continued; committed as `b115ba12c2`, not pushed)
 
 The user asked for the expansion's DexNav, rewired for the overworld encounters, and chose option B plus the
 rules in ROADMAP decision G14. Built, and the ROM builds. Flow: [flows/70-dexnav.md](flows/70-dexnav.md);
@@ -64,18 +206,58 @@ goal 14 in ROADMAP.
 - **Next:** the user's playtest with `play --dexnav`. Check the spawn and the flee feel right, the 5 s return, the settings screen layout (5 rows), the
   search window over the target, a shiny target, the A-explanation in Options.
 
-## Next steps
+## Goal 15: moves (2026-12-15, same day as goal 14; not committed, not playtested)
 
-0. **Playtest goal 12 again with `py jade/tools/jade.py play --riki`.** The user's first playtest (2026-12-14)
+The user asked for the expansion features to be switched on, then a move system: **inherent HMs, a move tutor, newer TMs, a relearner.**
+Flow and table of what is where: [flows/80-inherent-hms.md](flows/80-inherent-hms.md). Decisions G15-a, G15-b, G16-a, G17-a to G17-e in ROADMAP.
+
+**Config switches (G15-a):** berry upgrades, follower copy-wild, item descriptions (always), all battle particles, new terrain backgrounds,
+`B_FLAG_INVERSE_BATTLE` = `FLAG_JADE_INVERSE_BATTLE` (0x495, for a script to set). Mail stays (user). Left off: victory-catch, random trainer
+abilities, mining minigame, Megas, Dynamax, Tera (end).
+
+**The tutor page** `py jade/tools/jade.py tutor` (127.0.0.1:8769, `jade/input/tutor.json`) is the user's workspace for TMs (150 slots), three tutors
+and the NPC gifts (Gifts tab). After any change there run, in this order: `jade.py tms apply`, `jade.py tutors apply`, `jade.py tmgifts apply`, build.
+The user has laid out all 150 TMs and the three tutors (Rustboro House1, Mauville House2, Fortree House3); I regrouped the TMs by theme. The Gifts
+tab still holds my suggestions (the file has no `gifts` key until the user edits it); `tmgifts apply` used them.
+
+**Built:**
+- 150 TMs, `BAG_TMHM_COUNT` 150, one bit per TM in the save (`bag.tmBits`), the pocket in EWRAM; HM items gone; `jade_tm_items.h` generated.
+- Inherent HMs (`src/jade_hm.c`), Flash auto-lights a dark cave, Secret Power inherent, gym leaders explain it, HM givers give TMs.
+- Tutors (`data/scripts/jade_tutors.inc`, objects in the three houses), NPC TM gifts (`jade_tm_gifts.inc`, 18 NPCs + the Trick Master),
+  a TM already owned becomes a Rare Candy (`obtain_item.inc`), egg-move relearner after the Pokédex, placer lists TMs with a no-source filter.
+- Replacements for vanilla TMs the 150 dropped (ROADMAP G17-c).
+- Tests: `test/jade_hm.c`, `test/save.c` (SaveBlock1 15564 -> 15328).
+
+**Not done:**
+- Lisia's TM (Dazzling Gleam) and Moonblast's Meteor Falls ball; 76 TMs have no source (the user places them in the placer).
+- Tutor moves are **not** in the relearner (tutors sell them); say so if the user wants them.
+- Mulch has no source yet: the Wailmer Pail girl is meant to sell the 8 mulches (not built).
+- Mail and TV shows stay (not dropped).
+- The auto-use and tutors are untested in game: Flash on the first step in a dark cave, the party menu entries, the tutor menu and prices,
+  NPC gift hooks, the PC release limits for Surf (`pokemon_storage_system.c` still refuses to release the last Pokémon that knows Surf).
+
+## Next steps (as of 2026-12-15; superseded by the list at the top)
+
+0. **Goal 13:**
+   - The user playtests:
+     - `play --soar`: the flute, the Lati sprite, the plates, the music, landing.
+     - `jade.py soarpaint`: the gaps now hold Claude Design's tiles 09 (curated). Reload the page first. The user
+       touches up by hand, including the corner at x 246-252, y 40-48 (region 5 meets region 6's rock), then
+       Export to game and build.
+   - Region 5 (north-west, x 0-247, y 0-229) still needs a delivery from Claude Design.
+     - `play --lati`: walk up to Steven, the Latis' swoop, Southern Island, the choice, the roamer, the flute,
+       then fly home.
+   - Then build the Mirage spots.
+1. **Playtest goal 12 again with `py jade/tools/jade.py play --riki`.** The user's first playtest (2026-12-14)
    gave four notes, all fixed but not yet seen in game:
    - the partners' white flash and their idle (walk in place, random turns; they all start facing down);
    - Ditto's Transform animation on Ditto, with its sprite changing (upstream fix #11194);
    - the summary skills page: L = EVs, R = IVs, A = stats, hint "L EV R IV" / "A STATS" top right, the STATS
      label switching to IVs/EVs.
    Still to try: a loss (no whiteout, paid IVs with the ¥20,000), the six sparring battles (EVs gained, can't be
-   caught, they stay), the EV reset, and the champion congratulation (`play --soar`, goal 13, with
+   caught, they stay), the EV reset, and the champion congratulation (`play --soar` with
    FLAG_JADE_RIKI_LOST set via the debug menu). Save a state before the trial to try both outcomes.
-1. **Playtest goal 11 with `py jade/tools/jade.py play --soar`** (goal 13; it holds the champion title at the League door). Things only a playtest shows: the walk
+1. **Playtest goal 11 with `py jade/tools/jade.py play --soar`** (it holds the champion title at the League door). Things only a playtest shows: the walk
    to the seat and the challenger appearing at the door, the lobby guide after a League call, the PokéNav
    calls, stand-in sprites and levels, the Hall of Fame with a non-Wallace champion, the reworked champion teams
    (weather leads, Normal difficulty with full EVs and items).

@@ -9336,6 +9336,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_LITTLEROOT_PARK_ENTRANCE",
+      "name": "LittlerootParkEntrance_Layout",
+      "width": 6,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LittlerootParkEntrance/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootParkEntrance/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_ROUTE106_COAST_HOUSE",
       "name": "Route106_CoastHouse_Layout",
       "width": 10,

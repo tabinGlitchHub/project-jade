@@ -76,7 +76,7 @@ TEST("Jade rogue test setup leaves the vanilla state after the Pokédex, with Pe
     EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_NONE);
 }
 
-// Project Jade (G11): the cleared game holding the title (no boot of its own since `--dexnav` took mode 3);
+// Project Jade (G11): `jade.py play --soar` and `--lati` start from this setup, holding the title;
 // the debug menu's champion scripts call the dev tools in src/jade_champion.c.
 TEST("Jade champion test setup holds the title after the game is cleared, and its dev tools work")
 {

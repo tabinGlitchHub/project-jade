@@ -142,7 +142,7 @@ enum BagCounts
     BAG_ITEMS_COUNT = 30,
     BAG_KEYITEMS_COUNT = 30,
     BAG_POKEBALLS_COUNT = 16,
-    BAG_TMHM_COUNT = 64,
+    BAG_TMHM_COUNT = 150, // Project Jade (goal 15): the most TMs (see src/item.c: only a bit per TM is saved)
     BAG_BERRIES_COUNT = 46,
 };
 

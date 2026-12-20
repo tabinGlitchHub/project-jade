@@ -72,7 +72,7 @@ How the speed-up stays safe:
 Save: `optionsAnimSpeed:2` took 2 of SaveBlock2's 4 padding bits in the options word, so the layout
 is unchanged and old saves load at x1.
 
-### 2. Physical/special split and trainer move re-evaluation (paused after batch 1, G2-b)
+### 2. Physical/special split and trainer move re-evaluation (closed 2026-12-15: nothing left to fix, G15-b)
 
 - The split is on: `B_PHYSICAL_SPECIAL_SPLIT GEN_LATEST`, with modern move data (D1).
 - `jade.py pss-audit` lists every trainer Pokémon whose damaging moves are on its weaker attack stat
@@ -295,7 +295,7 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
   Colours (user, 2026-12-09: illegal moves are wanted sometimes): an illegal move is orange ("not legal", ◆ count
   in the list), never a warning; red ⚠ is only for real problems: a move that will fail for that Pokémon
   (e.g. Burn Up on a non-Fire type) or a lost evolution move. The list filters them separately.
-- Known gap: Dunsparce can't evolve. Dudunsparce needs Hyper Drill, which only Gen 9 learns (Lv32), and
+- Fixed 2026-12-15 (G6-d, Hyper Drill at Lv26). Was: Dunsparce can't evolve. Dudunsparce needs Hyper Drill, which only Gen 9 learns (Lv32), and
   Dunsparce's ORAS list doesn't have it. Dudunsparce is still caught wild (Route 114). Fix offered to the user.
 - Level-up: `src/data/pokemon/level_up_learnsets/gen_6.h` (ORAS learnsets are active, D6).
 - TM/tutor compatibility: `src/data/pokemon/all_learnables.json` → generated `teachable_learnsets.h`.
@@ -564,7 +564,7 @@ How it is built:
 - Claude's choices that follow (open to change): a champion who loses to an Elite Four member on that run loses
   the title to them (the "an Elite Four member who beats the player after the first title is promoted" rule,
   now that a champion meets them); the Elite Four greet a champion with `{CHAMP_HAIL}` before their intro line.
-- Dev shortcut: `jade.py play --champion` until 2026-12-15, when boot mode 3 became `--dexnav`; the setup is `Debug_EventScript_JadeChampionTest_Setup` (KNOWLEDGE.md §5).
+- Dev shortcut: `jade.py play --soar` boots at the League door holding the title (KNOWLEDGE.md §5; `--champion` gave way to `--dexnav` on 2026-12-15).
 
 **Claude's choices while building (open to change):**
 - A champion, once picked, stays seated until the player beats them: losing to the champion doesn't reroll.
@@ -624,6 +624,320 @@ fits together: [flows/50-riki-training.md](flows/50-riki-training.md).
 
 **Still open:** playtest.
 
+### 13. Soaring over Hoenn (map, screen and Lati story built 2026-12-14; first playtest fixed; Mirage spots to do)
+
+This is the user's idea (2026-12-14), "exactly like the soaring feature in ORAS". The player rides a
+Latios/Latias over a zoomed-out Hoenn, landing only where they have been on foot. Mirage places appear only on
+this map. Flow: [flows/60-soaring.md](flows/60-soaring.md). Decisions: G13 below.
+
+**The user's design (2026-12-14):**
+- 1/4 zoom, average colour, GBA limits.
+- Gaps filled automatically, not by hand, using shores and tile edges so they look hand-drawn.
+- Flight bounds that keep the player near routes and cities.
+- Over a visited, clear place, an "A Land" prompt; landing fades to black and back, then plays Fly's landing.
+- Soaring unlocks as in ORAS: a Steven cutscene, then the Latis' island. Both Latios and Latias are there; the
+  one the player approaches joins without a battle, and the other becomes a roaming legend.
+- The Eon Flute works wherever Fly does (not in caves), from the bag or Select. It plays the first half of
+  Fly, fades to black, then fades in to the soaring map.
+- Landing is allowed only at the marked places.
+- All the Mirage spots, active once the player can soar, appearing and disappearing by ORAS's rules.
+- All the off-grid places.
+
+**ORAS, for reference (Serebii):**
+- Steven gives the Eon Flute after Primal Groudon/Kyogre is caught or beaten; the player can "land at any time
+  above a route, island or town that you have already been to"; the shoulder buttons speed up and slow down
+  ([soar](https://www.serebii.net/omegarubyalphasapphire/soar.shtml)).
+- Mirage spots: "Once a day, you will find a random island on the outskirts"; "As each day passes, one island
+  disappears and the next island re-appears". There are 8 each of Mirage Cave, Forest, Island and Mountain,
+  plus Crescent Isle ([soar](https://www.serebii.net/omegarubyalphasapphire/soar.shtml),
+  [Crescent Isle](https://www.serebii.net/pokearth/hoenn/crescentisle.shtml),
+  [Mirage Island](https://www.serebii.net/pokearth/hoenn/mirageisland.shtml)).
+- Legendary spots (Nameless Cavern, Pathless Plain, Fabled Cave, Gnarled Den, Trackless Forest, the sky south
+  of Dewford) hold mostly Gen 4-6 Pokémon, outside Jade's pool (D2), so what lives at them is the user's to
+  place ([legendary](https://www.serebii.net/omegarubyalphasapphire/legendary.shtml)).
+
+**Built (2026-12-14):**
+- **The map:** `jade/tools/soarmap.py --export` (flow A). 49 outdoor maps plus Battle Frontier and Southern
+  Island pasted at their region-map place: 896x489 metatiles, 9,329 tiles, ~770 KiB of ROM.
+- **The places:** 54 marked places (16 towns and cities, Sootopolis included; 33 routes; Battle Frontier, Southern Island, Sky
+  Pillar, Mt. Pyre, Safari Zone at Route 121's gate), each with a clear landing tile.
+- **Visited routes:** new flags `FLAG_JADE_VISITED_ROUTE101..134` (0x284-0x29F, 0x2B4-0x2B9, were unused), set
+  on entering a route. Towns use the vanilla `FLAG_VISITED_*`. The off-grid places use landmark flags (Battle
+  Frontier, Southern Island, Sky Pillar) or their route's flag (Mt. Pyre, Safari Zone). No save-layout change.
+- **The soaring screen:** `src/jade_soar.c`, the Eon Flute (`ITEM_EON_FLUTE` 874), landing.
+  Dev boot `play --soar`. Tests: `test/jade_soar.c`, 6 of them.
+
+**First playtest (user, 2026-12-14) and fixes:**
+- **Fixed:**
+  - The Eon Flute showed a "decompression failed" screen and no Lati was drawn: Pokémon overworld pictures
+    are `.rlfast` with `OW_GFX_COMPRESS == OGC_FAST`, not LZ. They are now decoded frame by frame
+    (`LoadMountGfx`, with a test).
+  - The name and "A Land" plates now look like the map name pop-up of the place under the rider (its theme's
+    background, frame and palette; `MapNamePopUp_DrawThemedPlate` in `src/map_name_popup.c`). The name plate
+    sits where the pop-up does; "A Land" is in the bottom-right corner.
+- **Decided:**
+  - B does nothing while soaring (as built).
+  - Soaring has its own music: `MUS_ROUTE119`, the Route 119 / sea routes theme (the user's pick).
+  - The Lati event comes at Steven's Route 118 scene, "similar to ORAS". Emerald's scene: Steven jumps down a
+    ledge at Route 118 (43-45, 11), across the water, so the player has Surf and 5 badges;
+    `VAR_ROUTE118_STATE` becomes 1.
+  - The Lati is Lv30.
+- **Research:** Serebii places ORAS's Lv30 Lati on Southern Island; Steven gives the Mega Bracelet "after
+  rescuing Latios/Latias" ([Southern Island](https://www.serebii.net/pokearth/hoenn/southernisland.shtml)).
+  Serebii's Route 118 page doesn't mention the event, and its walkthrough page is gone (404).
+
+**Claude's choices, open to change:**
+- With no Lati chosen yet (a dev setup or an old save), the screen shows the first Lati in the party, else
+  Latios.
+- Route 122's marker is Mt. Pyre's: the sea round it has no other land.
+
+**Still to do:**
+- the Mirage spots: their maps and the daily rotation;
+- the Lati in the take-off animation;
+- an Eon Flute icon;
+- the rider sprite drawn behind the Lati's head when facing down;
+
+**The Lati story (user's answers 2026-12-14, built the same day, not playtested):**
+`data/scripts/jade_soar.inc`.
+- **Route 118:** after Steven's questions, Latios and Latias swoop down beside him. Steven sends the player
+  with them, and a fade takes the player to Southern Island's clearing. Vanilla's scene end is kept:
+  `VAR_ROUTE118_STATE` 1 and Steven hidden.
+  - A save already past the scene gets the Latis alone, on the same trigger tiles.
+- **Southern Island:**
+  - Steven stands by the player. Latios waits left of the pond (9,11) and Latias right of it (17,11).
+  - The path out is blocked until the player chooses.
+  - Talking to one asks "Will you travel with it?". Yes gives it at Lv30, with a nickname prompt; a full
+    party sends it to the PC. The other flies off and roams (`JadeSoar_StartRoamer`, Lv30).
+  - Steven gives the Eon Flute, tells the player to fly home with it, and leaves.
+  - `FLAG_LANDMARK_SOUTHERN_ISLAND` is set, so soaring can land there.
+- **Emerald's Latis, ORAS style:**
+  - After the Hall of Fame, Mom's TV news and its roamer are skipped once a Lati is chosen; the scene ends
+    as vanilla's does.
+  - The Eon stone, read with the Eon Ticket's ship enabled, gives the Soul Dew once instead of the Lv50
+    battle.
+- **Southern Island's dock:** the S.S. Tidal and its sailor appear only once the Eon Ticket's ship runs, so
+  soaring there early can't sail the player to Lilycove.
+- **Flags:**
+  - `FLAG_JADE_LATI_CHOSEN` 0x2BA;
+  - `FLAG_JADE_LATI_SCENE` 0x2BB;
+  - `FLAG_HIDE_JADE_LATIS` 0x2D9;
+  - `FLAG_JADE_RECEIVED_SOUL_DEW` 0x468;
+  - `FLAG_HIDE_JADE_SOUTHERN_ISLAND_SHIP` 0x470.
+
+  All five were unused. No save-layout change.
+- **Dev boot:** `play --lati` (mode 6) starts on Route 118 below Steven's ledge. It uses the champion test's
+  cleared game, not a vanilla badge-5 state: the Lv75 party of six sends the Lati to the PC.
+- **Texts:** Claude wrote the lines for Steven and the Latis; they are open to the user's edits.
+
+**Second playtest (user, 2026-12-14) and fixes:**
+- **Gated places:** places behind a gate are only marked at it, not drawn (user: the player has to go through
+  the gate anyway). The Safari Zone's maps are gone; its marker is at Route 121's gate. Mt. Pyre and Sky Pillar
+  were already markers only. Battle Frontier and Southern Island stay drawn as islands.
+- **Southern Island was a trap:** its flight bounds were a pocket cut off from the mainland. Every pocket now
+  joins the mainland by a flight corridor, and `soarmap.py` refuses bounds that aren't one piece.
+- **The wrong Lati:** the player chose Latias with a full party, so she went to the PC, and the screen fell back
+  to Latios for Brendan. The choice is now recorded (`FLAG_JADE_PARTNER_LATIAS` 0x472, was unused) and the
+  partner is found in the party or the PC. There is no gender rule.
+- **Glitched shorelines, full sweep of the gap fill:**
+  - Pasted islands are voted on by their own cells over a short reach, then sea, so Southern Island no longer
+    grows a fake landmass. Their beaches use Route 109's tileset.
+  - Gap rock stays within about 10 metatiles of a map's rock, with a wandering edge; further out is forest.
+    Wide flat plateaus with straight diagonal edges are gone.
+  - Shores are 2 cells of open ground between the sea and forest or rock. Coasts are straightened into
+    horizontal and vertical runs, and a slow noise layer makes far-off coasts wander.
+  - Edge metatiles come from the nearest map's own tileset first; mixing tilesets drew shores on both sides
+    and left specks. Odd-coloured metatiles (lava rock, red flowers, signs) are never used.
+  - Edge cells whose 4-neighbour pattern their tileset never draws take a neighbour's class.
+  - Checked on contact sheets of gap-filled edges across the map. What looked odd there was vanilla map
+    content, such as Route 115's diagonal beach.
+
+**Third look (user, 2026-12-14) and changes:**
+- **Hand-drawn gaps:** the shoreline sweep looked better, but many gap tiles were still wrong and there were
+  floating islands. The user asked for a tile painter to redraw the gaps by hand. `py jade/tools/jade.py
+  soarpaint` opens it (`jade/tools/soarpaint.py` + `soarpaint/index.html`). It saves to
+  `jade/input/soar_paint.json`, and `soarmap.py` lays those cells over its own fill.
+  - **Painting:** brush, rectangle, flood fill, pick (a cell or a block), erase (back to the automatic fill),
+    undo. "Lock maps" (on by default) leaves the real maps' cells alone.
+  - **Recommended tiles,** as the user asked: "Fits here" lists the tileset's metatiles that the real maps put
+    beside the four neighbours of the cell under the cursor. "Used with" lists what the maps put within 2 cells
+    of the brush tile. "Same kind" matches behaviour and look, so a sand tile gives other sand tiles.
+  - **Patches,** as the user asked: buildings (walls and roofs in one piece, up to 10x10) and blocks of up to 5x5
+    the maps repeat, per tileset and grouped by kind. Any picked block can be saved as the user's own patch.
+  - **"Export to game"** runs `soarmap.py --export`; a build follows.
+- **Walls are shown:** Southern Island's corridor worked, but the user had to feel along the invisible walls to
+  find it. Vanilla has a fog texture: the fog weather's `graphics/weather/fog_horizontal.png` with `fog.pal`.
+  The soaring map now lays it over every cell outside the flight bounds: 28% opaque at the wall, rising to 60%
+  six metatiles out, and modulated by the texture. The land still shows through. The cost is 16,110 tiles instead of 9,329
+  (+212 KiB of ROM). No Claude Design brief was needed.
+
+**Fourth look (user, 2026-12-14), in the painter:** the learned fill still drew sand specks, pond water and
+broken trees, because its four classes lump pond water with the sea and sand with grass, and it placed each
+quarter of a 2x2 tree on its own. Two changes:
+- **The gap base is back to map borders** (user's choice): every gap cell repeats its nearest map's border
+  pattern, lined up from that map's corner as the game does, so trees are whole. Seams between two maps' areas
+  are straight, and the user draws the coasts. The learned fill stays as `soarmap.py --fill auto`.
+- **No fog:** off by default, with `--fog` to turn it back on. The painter's "Walls" is a red outline, off by
+  default.
+
+The painter also got keyboard shortcuts, and they keep working after a dropdown, checkbox or button is used:
+- tools: B/1, R/2, F/3, I/4, E/5 (E again changes the eraser size);
+- picking and boxes: right mouse or Alt+click picks, Shift+drag fills a box;
+- tilesets and tabs: [ ] change the tileset, Tab switches Tileset and Patches;
+- toggles: G, W, M, P, L;
+- view and saving: 0 shows the whole map, Ctrl+S saves now, Esc cancels a box.
+
+The export has 7,522 tiles.
+
+**Try button (user, same day):** the painter's "Try" (T) flies over the map in the browser, from the middle of
+the view. It uses the GBA's 240x160 screen and copies `src/jade_soar.c`:
+- speeds 2 px a frame, 4 with R (Shift), 1 with L (Z), diagonals x181/256;
+- the camera centred on the rider and held on the map;
+- the bounds stop the rider, who slides along them;
+- the Lati and rider sprites, the markers and the name plate.
+
+It shows the painting as it is now, before Export, and the share of the screen outside the walls. O shades
+outside the walls and V draws the wall line.
+
+**Walls and "Fits here" (user, same day):**
+- **Moving the walls:** the user wants to move them in or out. The painter's Walls tool (W) paints the flight
+  bounds: drag to fly further, Shift+drag to pull a wall in, sizes up to 15x15, and "Reset walls". The edits
+  are saved as `bounds.add`/`bounds.remove` in `soar_paint.json`.
+- **Limits:**
+  - The real maps always stay flyable, so every landing spot and take-off point is inside.
+  - The picture's outer ring stays outside.
+  - The flight area must stay one piece. The page warns as soon as it splits, and `soarmap.py` refuses to
+    export until it's joined.
+- **"Fits here":** the list changed as the cursor crossed other cells on the way to it. Now it follows a cell
+  only once the cursor rests there (0.35 s, dashed box), and Q pins it (solid box).
+
+**Dewford and the region map (user, same day):** "dewford town map looks very strange, can you just revert
+everything back to vanilla map?" Dewford's own map is vanilla and none of the user's cells are on it. The
+strange part was the base fill: Dewford's border tile is a tree, so a block of forest grew round the island town.
+- **The gap base now follows Emerald's region map** (`FILL = "region"`). Each gap cell is land or sea as the
+  Town Map draws that spot, read through the nearest map's region-map section.
+  - Land is drawn with the nearest land map's border pattern, and sea with the nearest sea map's.
+  - Land is only allowed next to a map whose border is land, so sea routes grow no forest islands.
+  - Dewford is now an island in open sea, and the west coast is sea.
+- **"Clear painting"** removes every painted cell (Undo brings them back). The wall edits stay. Claude didn't
+  clear the user's 2,998 cells.
+- **Brush sizes:** a one-tile brush paints 1x1, 3x3, 5x5, 7x7 or 15x15. B again, or the , and . keys, change
+  the size.
+
+**Map seams (user, same day):** "dewford town again looks terrible, the rightmost house is clipped and the extra
+sand tile is blocking the way out of dewford town, how is this okay? and you said that you had verified it?" Claude
+had only looked at Dewford zoomed out. The cause was the placement: vanilla's connection loops miss by 2 metatiles,
+and the old search kept whichever placement it reached first. So Route 107 sat 2 rows off Dewford, Verdanturf
+overlapped Route 116, and Route 114's path missed Fallarbor's.
+- Now x and y are placed apart. A loop breaks by sliding two maps along their seam, never by overlapping them, at
+  the seam the player sees least.
+- Dewford/107, Verdanturf/116 and Fallarbor/114 line up, checked at full size.
+- The one slide is at Route 103 -> Route 110: its path steps 2 rows, a small cliff step too. It could have gone at
+  Petalburg -> Route 104, which looks slightly better, but that would have moved Routes 104-106 under 1,640 of the
+  user's painted sea cells. Lock off, the user can paint over the 103/110 seam.
+- Littleroot is pinned to its world cell, so later placement changes can't slide the painting. No painted cell
+  was moved.
+
+**Painting onto the overworld (user, same day):** "i have updated little root's tile maps, is it possible to use
+this tilemap for overworld? i like the new park entrance i made here". `jade/tools/paint_to_map.py MAP_X` copies the
+painter's cells on a map into that map. The house sat past Littleroot's west edge, so it got its own map (see N-8).
+Claude's choices, open to change:
+- A new map joined to Littleroot instead of widening Littleroot. Widening would have shifted every coordinate in
+  Littleroot's scripts, warps and heal points.
+- Arriving from the door, the player stands beside the park gate, not on it, so they don't walk on into the gate.
+- The sign reads "LITTLEROOT PARK".
+- The door-mat glow was painted one tile left of the door and left as drawn.
+
+**A redesign by Claude Design (user, same day):** "this is very boring, pack the current soaring map along with
+the entire tile set, labeled and grouped accordingly and make a plan with instructions and rule about seamless
+mapping for claude design ... the goal should be to provide a cohesive and unified global map resembling the
+world/town map."
+- The brief is [design/SOAR_MAP_BRIEF.md](design/SOAR_MAP_BRIEF.md): MUST/SHOULD seam rules, a region-by-region
+  look based on the Town Map, and a phased plan (zone map, then zone recipes, then tiles region by region, then a
+  seam audit). Deliveries come back in `soar_paint.json` format.
+- The pack (`soar_design_pack.py`) is built from the current game.
+- Claude's choices, open to change:
+  - Claude Design may improve the user's painted cells but keeps their coast shapes.
+  - Two real-map cells may be touched up: the Route 103/110 seam and Route 108's grey-backed rock.
+- **The handover (user, same day):** "also add what the expected output of claude design should be for you
+  integrate it seamlessly in a handover file". The spec is
+  [design/SOAR_MAP_HANDOVER.md](design/SOAR_MAP_HANDOVER.md): one zip per review step, with a manifest tied to the
+  pack by `pack_id`. `jade/tools/soar_design_import.py` checks it and merges it.
+  - It refuses a delivery that breaks a MUST rule:
+    - a real-map cell;
+    - a seam with a pairing vanilla never uses;
+    - 1-cell ponds or islands;
+    - bad ids;
+    - split bounds.
+  - It warns about SHOULD breaks.
+- **Claude Design's first questions (user, same day; answered by Claude at the user's request):**
+  - Route 130's Cave pairing is incidental (no Cave tile on it), so draw it as General + Mossdeep sea.
+  - Deliver the first two regions one at a time, then two chunks per review round, sea-heavy chunks first.
+  - Cells the camera never shows may be plain fill from the recipes.
+- **Claude Design's second round (a new session, same day; Claude's answers, all confirmed against the data):**
+  - **General next to General** counts in any pair. The importer and the General catalog were fixed: before,
+    they only looked at the cell's own pair, which would have flagged every forest in 9 tilesets.
+  - **Forest phase:** match each map's own phase at its edge, and change phase only where the forest breaks.
+    The importer's phase check, which used the maps' corners, was wrong and was removed.
+  - **Bounds:** never the outermost ring; no further out than today. The brief had wrongly said "out of the
+    48-cell margin".
+  - **Water:** ocean water for rivers and for water joined to the sea, pond water for still ponds, as vanilla does.
+  - **Painted cells:** the 67 now on Littleroot and its park entrance are not delivered. The lone cell at
+    (426, 217) may be overwritten.
+  - **Regions:** may be any rectangle. Region 1 is x 0, y 230, 248x259, which holds Routes 103, 104 and 108 whole.
+  - **The bay west of Littleroot** (the user's painting; the Town Map has land there): left to the user.
+- **Claude Design after phase 1:**
+  - **Map-edge tiles with no vanilla neighbour on their outer side:** the importer now skips them in the M3
+    seam test and lists them to check by eye. With all-pair General neighbours there are 15 such cells. Claude
+    Design counted 36 because it was working from the pack before the General catalog fix.
+  - **The two real-map touch-ups** (Route 108's rock at (192, 414), the Route 103/110 seam; soaring picture only):
+    Claude recommended using both. The user decides.
+- **Walkable and soarable bounds for Claude Design** (the user asked, because Claude Design couldn't tell walkable
+  space from the rest):
+  - `jade/tools/soar_walk.py` classes every real-map cell from its own data: collision, behaviour, and a walk
+    from doors and connections. The classes are walk, ledge, surf, blocked and scenery.
+  - `soar_bounds_pack.py` draws `bounds/` with flat-colour maps, a guide (`design/SOAR_BOUNDS_GUIDE.md`) and data.
+    It is included in the main pack, and alone as `out/soar_bounds_addon.zip`.
+  - New rules:
+    - M10 (MUST): a gap cell that shares a side with walkable ground is a blocked or water tile, judged by the
+      tile's role on vanilla maps. The importer refuses a delivery that breaks it.
+    - S9: cells 2-3 out are a barrier too. Nothing in the art follows the flight bounds' edge, and the band the
+      camera sees beyond the bounds must look finished.
+  - Today's map already passes M10: 0 of 317 cells break it.
+- **Claude Design's region 1 (tiles_03), checked by Claude:**
+  - **Route 108's grey pads** are vanilla shoal water, the same as round the Abandoned Ship. The touch-up is
+    dropped, which reverses Claude's earlier recommendation; the brief no longer offers it.
+  - **Catalog neighbour lists were cut** at the 12 or 24 most common neighbours, so Claude Design judged seams
+    against shorter lists than the importer uses. The catalogs now list every neighbour.
+  - **Three gap cells east of Route 101** (188, 319-321) sit beside the edge of a walkable grass patch. No
+    vanilla neighbour there is a barrier. The brief now allows `exceptions` with rule "M3", cell by cell: the
+    importer skips the seam test for those cells and still checks M10.
+
+- **Claude Design's tiles 09, reviewed and merged (user, 2026-12-15):** "it was largely unsuccessful in filling the
+  gaps appropriately ... carefully review each section and add to soaring map, leave the real world map untouched".
+  - The Route 103/110 touch-up (24 real-map cells) is dropped: real maps stay untouched.
+  - **Gap grass and sand become trees and rock (user):** walkable gap land was re-tiled as forest. Rock is used only
+    where the delivery already had rock. Coastal banks next to water stay.
+  - **Region 5 (north-west, not delivered): blend the seams only (user).** It keeps today's fill. The rows along
+    y=230 and the columns at x=248 were re-tiled so the two sides join (44 region-5 cells changed).
+  - Claude's choices, open to change:
+    - Thin sandbars, sand-only slivers and the broken strip south of the Battle Frontier became sea.
+    - Gap ponds under 15 cells became land.
+    - Forest follows the 2x2 phase of the forest around it.
+    - The handover's redraws of the user's painting in its 7 listed rectangles (marked "as you chose", including
+      the bay west of Littleroot) were kept. Keeping the old painting there would leave about 220 seams vanilla
+      never uses. The paint file before the merge is `jade/input/soar_paint.before-design-20261215-205905.json`.
+  - Tools: the curated folder is `out/soar_design_curated_09/`, checked with 0 errors (168 S2 warnings against
+    the delivery's 183; 9 S9, as delivered). The re-tiler scripts were scratch work and are not in the repo.
+
+**Claude's choices in the story, open to change:**
+- The roaming Lati is Lv30 like the partner (Emerald's roamer is Lv40).
+- Steven leaves on foot.
+- The Soul Dew needs the Eon Ticket's ship, as Serebii describes ORAS.
+
+**Still to do:** the Mirage spots. The user decided each spot type (cave, forest, island, mountain) starts with a
+copy of their Mirage Tower pool (1F-4F: Ditto, fossils, Paldean Tauros, Aerodactyl...), edited in the
+placer. Their maps and the daily rotation are not built.
+
 ### 14. DexNav with the overworld encounters (built 2026-12-15; not playtested)
 
 The user asked (2026-12-15) for the expansion's DexNav, "rewired for our overworld encounters". 1.18.0 ships
@@ -660,6 +974,21 @@ distance, the count-to-level table (0, 1, 2, 3, 5, 7, 10, 13, 17, 21, 25, 32, 40
 and the Pokémon leaves; on a map change it stays as an ordinary wild Pokémon. Detector mode (hidden Pokémon
 while walking) is off; no map has hidden tables.
 
+### 15. Move system: inherent HMs, move relearner, move tutor, newer TMs (built 2026-12-15; not playtested)
+
+Priority 1 (user, 2026-12-15). Flow and code map: [flows/80-inherent-hms.md](flows/80-inherent-hms.md). Decisions G16-a and G17-a.
+
+- **Inherent HMs.** The 8 HM items go. A Pokémon that can learn an HM move and is in the party uses it by itself:
+  auto-Surf, auto-Waterfall, auto-Dive (A on a dive tile with nothing in front), auto-Cut, auto-Strength, auto-Rock
+  Smash and so on. The moves also show in that Pokémon's party-menu list as if it knew them. Each unlocks with its
+  usual gym badge, and that gym's leader tells the player how it works.
+- **Damaging HMs become TMs** (user, 2026-12-15, so Surf and the rest stay as coverage moves). The old HM
+  gifters give the matching TM instead.
+- **Move relearner screen** (level-up, egg and tutor moves; no TM relearner) and a **move tutor** for extra moves such as
+  the elemental punches. Who the tutor is: open (not the Wailmer Pail girl, who is the mulch seller).
+- **More and newer-generation TMs.** Free TM slots after the swap: see the flow. Raising `BAG_TMHM_COUNT` changes the SaveBlock1 layout.
+- Built 2026-12-15 (flow 80 has the table of what is where). Still to do: Lisia's TM (Dazzling Gleam), Moonblast's Meteor Falls ball, the 76 TMs with no source (the user places them), mail stays (user decision), `tutors apply` / `tmgifts apply` / `tms apply` after any change on the tutor page.
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
@@ -685,6 +1014,7 @@ while walking) is off; no map has hidden tables.
 | G11 | Champion system | User, 2026-12-11: the design and answers under goal 11; "go ahead with placeholders" for art. Built the same day. The user's review of Claude's choices (same day): no Elite Four door block, a champion who runs the Elite Four meets a random challenger in the champion room; stand-in leaders must keep the rooms' levels rising (built as a level shift to the replaced member's ace); the rest kept. `play --champion` dev shortcut added. |
 | G11-a | Champion team rework | User, 2026-12-11/13 (applied 2026-12-13): champions only; Hard/Radical avoid type overlap except specialists (Wallace, the Elite Four and Steven, Steel); Red gets Espeon for Lapras and Mewtwo on Radical; Leaf loses Arcanine; some single-battle teams lead with a setup or defensive Pokémon; one weather each on Hard and Radical (rain Wallace, sun Leaf, snow Glacia, sand Steven); Normal champion teams = the Hard sets with IVs 20 (items and full EVs for all), **Wallace included** (an exception to goal 2's vanilla Normal); Steven keeps Blastoise as his Fire answer; no champion fights in doubles. Draft: `jade/reports/champion_rework_draft.py`. |
 | G12 | Riki's EV/IV training | User, 2026-12-13/14: Black Belt Riki in a new coast house on Route 106 at 66,16 (the shore filled with sand around it; Dewford spots rejected as too close to the other houses); a 1v1 against an Imposter Ditto (Shell Bell, IVs 31, 252 HP EVs, every tier) at the level of the player's Pokémon; no whiteout, fighter healed; no rematch after a loss; IVs ¥2,000 a stat, ¥10,000 for all, only after a lost trial and until champion once; EV sparring and the EV reset always free; partners Walrein, Shiftry, Aggron, Gardevoir, Ludicolo, Sceptile (Lv1, Memento). Playtest notes (2026-12-14): the partners appear in a white flash and idle (walk in place, look around); the Imposter animation must play on Ditto (upstream fix #11194 backported); the summary's skills page shows EVs on L, IVs on R, stats on A, with the controls in the top-right prompt. |
+| G13 | Soaring | User, 2026-12-14: 1/4 zoom, average colour, GBA limits (G13-a); gaps filled automatically, made to look hand-drawn with shores and tile edges, not painted (G13-b); flight bounds near routes and cities; an "A Land" prompt over a visited place, landing with a black fade then Fly's landing; unlocked as in ORAS by a Steven cutscene and the Latis' island, where the Lati approached joins without a battle and the other roams (G13-c, G13-d); the Eon Flute wherever Fly works, from the bag or Select, playing the first half of Fly; landing only at marked places, towns and routes alike (G13-e); every Mirage spot, active from the start of soaring, with ORAS's daily rule (G13-f); every off-grid place (G13-g). Built the same day (map, screen, flute, landing); story and Mirage spots to do. **First playtest (user, same day):** the Lati event comes at Steven's Route 118 scene, "similar to ORAS", and the Lati is Lv30; soaring has its own music; B does nothing while soaring; the name and "A Land" plates use the map name pop-up's look, not a white box; the Lati was missing and the Eon Flute showed a decompression error (fixed: the Lati picture is `.rlfast`). **Story answers (same day):** the Latis swoop down at Steven's Route 118 scene and carry the player to Southern Island; Emerald's own Latis go ORAS style (no TV roamer after the Hall of Fame; the Eon Ticket visit gives the Soul Dew); soaring plays `MUS_ROUTE119`; each Mirage spot type starts with a copy of the user's Mirage Tower pool, edited in the placer. **Second playtest (same day):** places behind a gate or door (the Safari Zone and the like) appear only as a marker at their gate, not as drawn maps; the partner is the Lati the player chose, never one picked by gender; Southern Island was a trap (its bounds cut off) and the gap-filled shorelines were glitched: all fixed. **Third look (same day):** the user redraws the gap fill by hand in a tile painter (`jade.py soarpaint`) with recommended tiles and patches, instead of more auto-tiling; the walls are shown, with the vanilla fog weather's texture over everything outside the flight bounds (no new art needed). **Fourth look (same day):** the gap base goes back to each nearest map's border pattern (no learned fill); the fog is removed. **Seams (same day):** vanilla's 2-metatile loop errors may only slide maps along an unseen seam (one at Route 103 -> 110), never block Dewford's exit or overlap Verdanturf; Littleroot pinned so the painting never slides. **White haze (user, 2026-12-15):** "i like the 'shade outside the wall' overlay ... add that in but with a fading white that goes completely white outside ... it shows true boundaries so player's don't keep hitting the wall": the map is painted white outside the flight bounds, 30% at the wall rising to solid white 8 metatiles out (`soarmap.py`, default; `--no-haze` turns it off). This replaces the fog, which stays off. |
 | G14 | DexNav | User, 2026-12-15: the expansion's DexNav rewired to the overworld encounters (option B of Claude's report): when a species is selected for search, every other wild Pokémon on the map despawns except shinies and only the searched one spawns; running makes it flee, the player has to walk. A DexNav battle counts as the area's first encounter in a Nuzlocke run ("the player can't realistically improve the bonuses, as they are forced to catch the spawn anyway"); a Nuzlocke run can switch DexNav off, chosen at new game and read-only in Options afterwards. It comes with the Pokédex. No detector mode. Bonuses grow with saved search levels, compact (4 bits per wild species, SaveBlock3 +224 B). Same day: after a search ends (flee, battle), the usual encounters return after 5 s unless DexNav searches again; `play --dexnav` replaces `play --champion`. |
 | G5-h | Options menu | The rules aren't rows: A on a grey row opens a dialogue box (Nuzlocke: the rules, one per page; difficulty: its description) (user, 2026-12-08; replaces listing the rules as rows). |
 | G5-f | Settings screen | The vanilla tier is called "Normal". Difficulty and Nuzlocke rows both shown from goal 5 on; Nuzlocke has no effect until 5b (user, 2026-12-07). |
@@ -704,7 +1034,7 @@ while walking) is off; no map has hidden tables.
 | N-5 | The starter and Route 101 (Nuzlocke) | The starter doesn't use up Route 101: its first wild encounter can still be caught (user's playtest, 2026-12-08). |
 | N-6 | Where the next run starts | Not the truck: in the middle of Littleroot Town, as if the intro were done (clock set, rival met), with Birch's rescue next. Skips the clock and the rival again (user's playtest, 2026-12-08). |
 | N-7 | The park map | For now a temporary empty square the size of Littleroot with some grass; the user redraws it later in Porymap (user, 2026-12-08). |
-| N-8 | The park entrance | A gate, instead of walking off Littleroot's west edge (user, 2026-12-08). Changed after the playtest (user, 2026-12-09): the placeholder hut and its gatehouse map looked bad, so the gate is now an open-sided gate building with no inside map. It sits in Littleroot's bottom-left corner (x 0–2, y 15–18); the player walks left into its open right side and comes out of the same gate in the park, with one warp each way. The attendant stands in the park beside the gate. The user restyles or moves it in Porymap ([PARK_MAP.md](PARK_MAP.md)). A walkable pond with water Pokémon in the park is a later cycle (user, 2026-12-09). |
+| N-8 | The park entrance | A gate, instead of walking off Littleroot's west edge (user, 2026-12-08). Changed after the playtest (user, 2026-12-09): the placeholder hut and its gatehouse map looked bad, so the gate is now an open-sided gate building with no inside map. It sits in Littleroot's bottom-left corner (x 0–2, y 15–18); the player walks left into its open right side and comes out of the same gate in the park, with one warp each way. The attendant stands in the park beside the gate. The user restyles or moves it in Porymap ([PARK_MAP.md](PARK_MAP.md)). A walkable pond with water Pokémon in the park is a later cycle (user, 2026-12-09). **Changed again (user, 2026-12-14):** the user painted a new entrance in the soaring painter, a red-roofed house in a clearing west of Littleroot, and asked for it in the overworld. It is a new 6x20 map, `MAP_LITTLEROOT_PARK_ENTRANCE`, joined to Littleroot's west edge; the house door leads into the park, which the player leaves through its gate as before. Littleroot's gate and sign became grass as painted; the park sign moved to the user's new sign. |
 | N-9 | Which park Pokémon appear, and when | Any species of the park list, appearing while the player is in the park, with no need to leave and come back; more than 12 species must be possible (user, 2026-12-08). Claude's details: the expansion's overworld encounters, on tall grass, up to 4 at once, the oldest replaced every 4 seconds, all wandering calmly. |
 | S-1 | Shiny odds | 1 in 2,048 for every new Pokémon of the player's (wild, gift, egg) instead of 1 in 8,192 (user, 2026-12-08). Claude's detail: done with extra rolls, so the shiny threshold itself and the shininess of existing and trainers' Pokémon don't change. |
 | S-2 | How long a shiny overworld Pokémon stays | Never despawns while the player is on its map, stays through a save, is gone after its battle (run or knocked out) and when the player leaves the map (user, 2026-12-08). Claude's details: an NPC walking into it is blocked; if every overworld Pokémon out is a shiny and an object slot or sprite palette must be freed, the oldest shiny still goes (a missing NPC could block the story); park shinies take turns like the other park entries. |
@@ -724,6 +1054,22 @@ while walking) is off; no map has hidden tables.
 | G3-j | Evolution items in the world | User, 2026-12-09: Claude places them; at least 2 of each of the 30, existing vanilla finds count, none hidden, almost all before gym 6, each a reward (dead ends, behind trainers or HM obstacles, not by an entrance), nothing vanilla removed or moved. NPC gifts come on top of the NPC's usual reward, never instead of it, and no gym leader gives one except Wattson after TM Thunderbolt. Gifts: Trick House Master Linking Cord after puzzle 1, King's Rock after puzzle 2, Dubious Disc after puzzle 3 ("the most eccentric"); Mr. Stone the Upgrade on a visit after the Exp. Share; Steven Metal Coat (after TM Steel Wing); Capt. Stern Deep Sea Tooth (Oceanic Museum); Day Care Man Oval Stone; Pretty Petal Wailmer Pail girl Sun Stone; Wally's aunt (Wanda's house) Dawn Stone; Prof. Cozmo Moon Stone (after TM Return); Wattson Electirizer; Weather Institute scientist Ice Stone (after Castform). Prism Scale's second copy is kept for a side quest the user writes later. Item balls: see placements.json (note "evolution item"); the user moves them in the placer as they like. |
 | G10-a | Rogue Zorua arc, part 1 | The user's plot (2026-12-09), steps and rules under goal 10: a Zorua posing as Mew takes the player's TM case on Route 102, shows up after Scott in Petalburg and at the Woods' west entrance (20,34), waits at 38,35, turns into Zorua when talked to, battles (no catch, no run, HP floor 10% then flees) and returns the case and anything it stole with Thief. Lv8, max IVs, Naughty, Thief at first. The only Zorua in the region; caught for sure at the Victory Road entrance later. Nuzlocke: chase battles don't use the area's encounter, faints still kill. Woods scene from the west door only (user, 2026-12-09). Built 2026-12-09; a wild Pokémon can't steal with Thief in this engine, so there is nothing to give back besides the case. |
 | N-10 | What a park Pokémon keeps | Its nature, IVs and shininess, as they were when it died or when the run was lost, so resources spent on them (mints, Hyper Training, IV items) aren't wasted. Every catch goes to the park, dead or alive (confirms Q-a). Still a fresh Lv5 with its natural moves (user, 2026-12-08). Claude's details: a hyper-trained stat counts as 31; the species stays as caught; old saves are converted and their entries get random stats. |
+| G15-a | Expansion features switched on | User, 2026-12-15: berry upgrades (`OW_BERRY_MUTATIONS`, `MOISTURE`, `MULCH_USAGE`, `WEEDS`, `PESTS`, `SIX_STAGES` TRUE; `ALWAYS_WATERABLE` and `IMMORTAL` stay FALSE; no save change, the BerryTree struct already has the fields); `OW_FOLLOWERS_COPY_WILD_PKMN` TRUE (Ditto, Zorua and other Transform/Illusion/Imposter followers copy wild Pokémon); `OW_SHOW_ITEM_DESCRIPTIONS` ALWAYS (Claude's choice: FIRST_TIME grows SaveBlock3); all 16 `B_NEW_*_PARTICLE`/palette switches TRUE; `B_FLAG_INVERSE_BATTLE` = `FLAG_JADE_INVERSE_BATTLE` (0x495, cleared after every battle) so a script can set it before a trainer battle (an inverse-challenge trainer is planned). `B_NEW_TERRAIN_BACKGROUNDS` TRUE (user approved after `out/terrain_backgrounds.png`, 2026-12-15). Left off: victory-catch, random trainer abilities, mining minigame (explained, no decision yet), Megas and Dynamax (not yet), Tera (towards the end). Mulch has no source in Emerald: nothing sells or gives it yet. |
+| G15-b | Priorities after goal 14 | User, 2026-12-15: next is a move tutor and newer-generation TMs plan; Lisia (goal 7) is top 3; rogue Pokémon battles (goal 11 responsibility) top 4. Goal 2 (split fixes): `pss_batch.py` finds 0 hits to fix on the current Normal teams, so it is closed. |
+| G18-a | Surf mounts | User, 2026-12-16: replace Surf's blue blob with the Pokémon itself, half submerged, the rider on its back; facing down the rider sits behind its head so more of the Pokémon shows; only a slightly higher rider on small Pokémon; the mount is the first Pokémon that used Surf. The user approves the sprites before they go into the game. Tool: `py jade/tools/surf_mounts.py` writes `out/surf_mounts/` (mounts/<species>.png, ripples.png, meta.json, review sheets); it changes nothing in graphics/ or src/. Not integrated. |
+| G18-a | Surf mounts | User, 2026-12-16: the Pokémon that used Surf replaces the blue blob, half submerged, the rider on its back and behind its head facing down, a slightly higher rider on small ones, the first Pokémon that used Surf; the user approved the sprite sheets (several rounds of per-species fixes, kept in the tables of `jade/tools/surf_mounts.py`) and then asked to put them in. Built 2026-12-16: `src/jade_surf.c`, `graphics/jade_surf/`, `src/data/jade_surf_mounts.h`, `test/jade_surf.c`, `play --surf`; 129 species, +224 KB of ROM; flow 90. Not seen in game. |
+| G18-b | Surf mount fine-tuning | User, 2026-12-16/17: every mount sprite reworked by hand in `jade.py surfedit` (player position per direction, pixels, the picture each direction uses; `jade/input/surf_edits.json`). The foam is part of the mount picture (two phases), not sprites of its own: separate foam sprites starved the shadows on Route 119 (bright halos). Lugia raised 8 px before the water cuts it (`RAISE` in `surf_mounts.py`). Followers are drawn 1-4 px lower so they stand on the player's ground line (`follower_drop.py`, Lapras 2 px; art ending at row 26 or higher is left alone as a flier). |
+| G11-b | Champion team moves | User, 2026-12-17: every move in a goal-11 team (champions and the leaders as Elite Four) that the species can't learn at that level is added to its level-1 moves (36 moves, 33 species; `jade/tools/champ_lv1_moves.py`, then `movepools apply`). A move it learned later moves to level 1. |
+| G17-f | Last Surf user | User, 2026-12-17: the PC refuses to release the last Pokémon (party or boxes) that can use Surf, knowing it or able to learn it (`pokemon_storage_system.c`, vanilla's "came back" sequence). Surf only. |
+| G15-c | Mulch shop | User, 2026-12-17: the Wailmer Pail girl (Route 104 flower shop) sells all eight mulches at the Gen 6 price, ¥200 (what `items.h` already held), offered after the pail on every visit. |
+| G3-k | Static encounter moves | User, 2026-12-17: every placed static has at least two attacking moves unless its entry lists `moves` or sets `anyMoves` (`ensure_attackers` in `placements_apply.py`: status moves the entry didn't ask for are swapped for the best STAB, then strongest, 70%+ accurate attacks it learns by level or TM). Statics can also hold an item (`heldItem`) and have set IVs (`ivs`). Alolan Ninetales (Shoal Cave): Blizzard, Moonblast, Hail, Aurora Veil, Icy Rock, 31 Sp. Atk/Speed/Sp. Def. Meteor Falls B1F ball: TM Moonblast; Mossdeep's (67,7): TM Hidden Power. |
+| G17-e | Duplicate TMs | User, 2026-12-15: a TM the player already has (from a gift, an item ball or a hidden item) becomes a Rare Candy. Built in `obtain_item.inc` (`special JadeBag_ConvertOwnedTm`). |
+| G17-d | TM gifts | User, 2026-12-15: before the game side is built, assign some TMs as NPC gifts. Claude suggested 21 thematic ones on top of the 8 decided (HM replacements and Natural Gift): Brine (Mr. Briney), Scorching Sands (glass maker), Bulldoze (Tunneler), Grassy Terrain (Berry Master), Mega Drain (Lotad and Seedot house), Curse (Mt. Pyre old woman), Incinerate (herb shop), Low Kick (Winstrates), Stored Power (Space Center), Power Gem (Cozmo), Fury Cutter (Pokémon School), Flash Cannon (Devon Corp.), Volt Switch (Lanette), U-turn (bike shop), Baby-Doll Eyes (Fan Club), Amnesia (Fortree House4), Payback / Fling / Nasty Plot (Trick Master after puzzles 4, 6, 8), Chilling Water (Seashore house), Liquidation (Mossdeep fisherman). They are edited on the Gifts tab of `py jade/tools/jade.py tutor`; the TMs left with no source (77 of 150) are for the placer. Endeavor at ¥10 is intentional: a nod to the FEAR strategy (user). |
+| G17-c | TM list, tutors, TM pocket | User, 2026-12-15: 150 TMs (not 229) stored as 2-byte entries in SaveBlock1 (150 x 2 = 300 B, 44 B more than now); the user also asked to drop mail and TV shows, held until confirmed because the space is no longer needed (flow 80 section F); at most 3 tutors across the region, taking money, with an even Physical / Special / Status split; Granite Cave's Hiker gives Natural Gift as TM026 (tentative, Earthquake moves to TM062). The user then filled all 150 slots, and on 2026-12-15 Claude regrouped them by theme and weather partners (field moves TM001-007, weather and terrain 008-019, setup 020-028, then one block per type; Natural Gift is now TM053); backup `jade/input/tutor.before-rearrange.json`; the user lays the TM numbers and the tutor moves out on `py jade/tools/jade.py tutor` (150 fixed slots, drag or type a number, a move can't be picked twice). Built 2026-12-15, nothing reads `jade/input/tutor.json` yet. |
+| G17-b | Inherent HM details | User, 2026-12-15: the vanilla way, so the player chooses on purpose (the existing prompts stay); the first eligible Pokémon in party order is the user; with a Flash-capable Pokémon in the party a dark cave lights on the first step in with the Flash animation, otherwise nothing happens; raise the TM pocket (`BAG_TMHM_COUNT`) to the newest generation's count by growing SaveBlock1, old saves may break (nothing is live); be careful with the SaveBlock1 budget (308 B free, flow 80 section F has the options). The Wailmer Pail girl sells the 8 mulches (to build). |
+| G17-a | Inherent HMs | User, 2026-12-15: remove the HM items; a party Pokémon that can learn the move uses it automatically after the matching badge (the leader explains it). The move appears in the party menu list as if known. Gifters of the damaging HMs (Cut, Surf, Strength, Rock Smash, Waterfall, Fly, Dive) give the TM instead, so the moves stay usable in battle. Flash has no damage and gets no TM (open: what its gifter gives). Second priority after goal 15 is the Zorua plotline (goal 10 part 2); Lisia is third, rogue Pokémon battles fourth. |
+| G16-a | Move relearner and move tutor | User, 2026-12-15: a move relearner screen (the expansion's `P_ENABLE_MOVE_RELEARNERS` family; the summary-screen level-up relearner is already on). The move tutor only teaches extra moves such as the elemental punches. Corrected the same day: the Pretty Petal Wailmer Pail girl is not the tutor, she is the mulch seller (her soft nature does not fit teaching punches); the tutor NPC is open. The tutor's moves are chosen on `py jade/tools/jade.py tutor`. More and newer-generation TMs wanted (goal 6 follow-up). No TM relearner (`P_TM_MOVES_RELEARNER` stays FALSE; user, 2026-12-15): the relearner covers level-up, egg and tutor moves. To plan: tutor move list and prices, new TM numbers (the bag's TM pocket holds 64, 62 used). Not built. |
+| G6-d | Dunsparce | User, 2026-12-15: Hyper Drill added to Dunsparce's level-up list at Lv26 (between Roost 25 and Glare 28) through movepools.json, so Dudunsparce can evolve. The apply also wrote Flygon's abilities from the page (Sand Force / Sand Veil / Sand Stream), an edit that was waiting. |
 
 
 ## Open questions

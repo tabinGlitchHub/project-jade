@@ -1,0 +1,147 @@
+#include "global.h"
+#include "test/test.h"
+#include "event_data.h"
+#include "fieldmap.h"
+#include "item.h"
+#include "item_use.h"
+#include "decompress.h"
+#include "jade_soar.h"
+#include "overworld.h"
+#include "constants/items.h"
+#include "constants/jade_soar.h"
+#include "constants/maps.h"
+
+// Project Jade, goal 13 (G13): soaring (flows/60-soaring.md). The soaring screen itself is checked in game;
+// these check its data (jade/tools/soarmap.py --export) and the rules around it.
+
+TEST("Soaring: every marked place lies inside the flight bounds (G13)")
+{
+    u32 i;
+    s32 px, py;
+
+    for (i = 0; i < JadeSoar_NumSpots(); i++)
+    {
+        JadeSoar_GetSpotPos(i, &px, &py);
+        EXPECT(JadeSoar_IsInsideBounds(px, py));
+        EXPECT_EQ(JadeSoar_SpotAt(px, py), (s32)i);
+    }
+}
+
+TEST("Soaring: the far corners of the picture are outside the flight bounds (G13)")
+{
+    EXPECT(!JadeSoar_IsInsideBounds(0, 0));
+    EXPECT(!JadeSoar_IsInsideBounds(JADE_SOAR_MAP_WIDTH * 8 - 1, JADE_SOAR_MAP_HEIGHT * 8 - 1));
+    EXPECT(!JadeSoar_IsInsideBounds(-1, 100));
+    EXPECT(!JadeSoar_IsInsideBounds(100, JADE_SOAR_WORLD_HEIGHT * JADE_SOAR_PX_PER_METATILE));
+}
+
+TEST("Soaring: every landing tile is inside its map and not a wall (G13)")
+{
+    u32 i;
+
+    for (i = 0; i < JadeSoar_NumSpots(); i++)
+    {
+        u16 map;
+        s32 x, y;
+        const struct MapLayout *layout;
+        JadeSoar_GetSpotLand(i, &map, &x, &y);
+        layout = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(map), MAP_NUM(map))->mapLayout;
+        EXPECT(x >= 0 && x < layout->width);
+        EXPECT(y >= 0 && y < layout->height);
+        EXPECT_EQ(layout->map[y * layout->width + x] & MAPGRID_COLLISION_MASK, 0);
+    }
+}
+
+TEST("Soaring: a place can be landed on once it has been visited (G13)")
+{
+    s32 px, py, spot;
+
+    JadeSoar_GetSpotPos(0, &px, &py); // Littleroot Town
+    spot = JadeSoar_SpotAt(px + 3, py - 3);
+    EXPECT_EQ(spot, 0);
+    FlagClear(FLAG_VISITED_LITTLEROOT_TOWN);
+    EXPECT(!JadeSoar_IsSpotLandable(spot));
+    FlagSet(FLAG_VISITED_LITTLEROOT_TOWN);
+    EXPECT(JadeSoar_IsSpotLandable(spot));
+    EXPECT(!JadeSoar_IsSpotLandable(-1));
+}
+
+TEST("Soaring: entering a route marks it visited, and soaring starts above the player (G13)")
+{
+    s32 px, py;
+
+    FlagClear(FLAG_JADE_VISITED_ROUTE110);
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE110);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE110);
+    gSaveBlock1Ptr->pos.x = 10;
+    gSaveBlock1Ptr->pos.y = 50;
+    JadeSoar_OnMapLoaded();
+    EXPECT(FlagGet(FLAG_JADE_VISITED_ROUTE110));
+    JadeSoar_GetStartPos(&px, &py);
+    EXPECT(JadeSoar_IsInsideBounds(px, py));
+
+    // a place that isn't drawn on the soaring map starts from its marked spot
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_SOOTOPOLIS_CITY);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_SOOTOPOLIS_CITY);
+    JadeSoar_GetStartPos(&px, &py);
+    EXPECT(JadeSoar_IsInsideBounds(px, py));
+    EXPECT_NE(JadeSoar_SpotAt(px, py), -1);
+}
+
+TEST("Soaring: the Eon Flute is a key item used in the field (G13)")
+{
+    EXPECT_EQ(GetItemPocket(ITEM_EON_FLUTE), POCKET_KEY_ITEMS);
+    EXPECT(GetItemFieldFunc(ITEM_EON_FLUTE) == ItemUseOutOfBattle_EonFlute);
+}
+
+TEST("Soaring: the Latios and Latias pictures decode into the mount's six frames (G13)")
+{
+    // Pokémon overworld pics are ".rlfast" with OW_GFX_COMPRESS == OGC_FAST; LoadMountGfx in src/jade_soar.c
+    // decodes them frame by frame (they were once read as LZ data: a decompression error and no Lati)
+    extern const u32 gObjectEventPic_Latios[];
+    extern const u32 gObjectEventPic_Latias[];
+    const u32 *pics[] = {gObjectEventPic_Latios, gObjectEventPic_Latias};
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(pics); i++)
+    {
+        EXPECT(!IsCompressedData(pics[i]));
+        EXPECT_EQ(GetRlFastUncompSize((const u8 *)pics[i]), 32 * 32 / 2);
+        EXPECT_GE(GetRlFastUncompFrames((const u8 *)pics[i]), 6);
+    }
+}
+
+TEST("Soaring: the Lati the player didn't choose roams Hoenn at the partner's level (G13)")
+{
+    u32 i;
+
+    for (i = 0; i < ROAMER_COUNT; i++)
+        gSaveBlock1Ptr->roamer[i].active = FALSE;
+    gSpecialVar_0x8004 = SPECIES_LATIAS;
+    JadeSoar_StartRoamer();
+    EXPECT(gSaveBlock1Ptr->roamer[0].active);
+    EXPECT_EQ(gSaveBlock1Ptr->roamer[0].species, SPECIES_LATIAS);
+    EXPECT_EQ(gSaveBlock1Ptr->roamer[0].level, 30);
+    gSaveBlock1Ptr->roamer[0].active = FALSE;
+}
+
+TEST("Soaring: the partner is the Lati the player chose, wherever it is kept, never one picked by gender (G13)")
+{
+    gSaveBlock2Ptr->playerGender = MALE;
+    ZeroPlayerPartyMons();
+    CalculatePlayerPartyCount();
+    FlagSet(FLAG_JADE_LATI_CHOSEN);
+    FlagSet(FLAG_JADE_PARTNER_LATIAS);
+    EXPECT_EQ(JadeSoar_GetPartnerSpecies(), SPECIES_LATIAS);       // in the PC (a full party sends it there)
+
+    // a Latios caught later in the party doesn't take her place
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_LATIOS, 40, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    CalculatePlayerPartyCount();
+    EXPECT_EQ(JadeSoar_GetPartnerSpecies(), SPECIES_LATIAS);
+
+    FlagClear(FLAG_JADE_PARTNER_LATIAS);
+    EXPECT_EQ(JadeSoar_GetPartnerSpecies(), SPECIES_LATIOS);
+    FlagClear(FLAG_JADE_LATI_CHOSEN);
+    ZeroPlayerPartyMons();
+    CalculatePlayerPartyCount();
+}

@@ -42,7 +42,7 @@ Route114_EventScript_RoarGentleman::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_ROAR, Route114_EventScript_ReceivedRoar
 	msgbox Route114_Text_AllMyMonDoesIsRoarTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_TM_ROAR
+	giveitem ITEM_TM_SNARL
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_ROAR
 	msgbox Route114_Text_ExplainRoar, MSGBOX_DEFAULT
@@ -180,8 +180,8 @@ Route114_Text_AllMyMonDoesIsRoarTakeThis:
 	.string "this TM away…$"
 
 Route114_Text_ExplainRoar:
-	.string "TM05 contains ROAR.\n"
-	.string "A ROAR sends POKéMON scurrying.$"
+	.string "That TM contains SNARL.\n"
+	.string "A SNARL rattles the foes' SP. ATK.$"
 
 Route114_Text_Poochyena:
 	.string "Bow! Bowwow!$"

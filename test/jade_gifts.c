@@ -26,6 +26,8 @@ static const u16 sGiftFlags[] =
     FLAG_JADE_GIFT_TM_PLAY_ROUGH,
 };
 
+#include "jade_tm_gift_flags.h" // Project Jade (G17-d): the flags of the generated TM gifts (jade.py tmgifts apply)
+
 static void SetGiftFlags(bool32 set)
 {
     u32 i;
@@ -35,6 +37,13 @@ static void SetGiftFlags(bool32 set)
             FlagSet(sGiftFlags[i]);
         else
             FlagClear(sGiftFlags[i]);
+    }
+    for (i = 0; i < ARRAY_COUNT(sJadeTmGiftFlags); i++)
+    {
+        if (set)
+            FlagSet(sJadeTmGiftFlags[i]);
+        else
+            FlagClear(sJadeTmGiftFlags[i]);
     }
 }
 
@@ -105,12 +114,13 @@ TEST("Evolution item gifts: Mr. Stone keeps the Upgrade for a visit after the Ex
     FlagClear(FLAG_TEMP_1);
 }
 
-TEST("Fairy TMs: TM51-TM54 teach Dazzling Gleam, Play Rough, Moonblast and Draining Kiss (G6-b)")
+TEST("Fairy TMs: the TMs teach Dazzling Gleam, Play Rough, Moonblast and Draining Kiss (G6-b)")
 {
-    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM51), MOVE_DAZZLING_GLEAM);
-    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM52), MOVE_PLAY_ROUGH);
-    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM53), MOVE_MOONBLAST);
-    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM54), MOVE_DRAINING_KISS);
+    // Goal 15: the TM numbers are the user's to arrange (the tutor page), so the items are found by move.
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM_DAZZLING_GLEAM), MOVE_DAZZLING_GLEAM);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM_PLAY_ROUGH), MOVE_PLAY_ROUGH);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM_MOONBLAST), MOVE_MOONBLAST);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM_DRAINING_KISS), MOVE_DRAINING_KISS);
     EXPECT(CanLearnTeachableMove(SPECIES_CLEFAIRY, MOVE_MOONBLAST));
     EXPECT(CanLearnTeachableMove(SPECIES_MAWILE, MOVE_PLAY_ROUGH));
 }

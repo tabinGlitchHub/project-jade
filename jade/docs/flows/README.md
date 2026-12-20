@@ -16,7 +16,10 @@ renders Mermaid in Markdown.
 | [30-frame-loop-speed.md](30-frame-loop-speed.md) | One frame of the main loop; where the battle animation speed adds passes |
 | [40-difficulty-tiers.md](40-difficulty-tiers.md) | What each difficulty tier changes: trainer teams, AI, battle rules, level cap |
 | [50-riki-training.md](50-riki-training.md) | Black Belt Riki on Route 106: the 1v1 trial, IV and EV services, sparring Pokémon |
+| [60-soaring.md](60-soaring.md) | Goal 13: ORAS-style soaring: making the 1/4 map, the soaring screen and landing, the story still to build |
 | [70-dexnav.md](70-dexnav.md) | Goal 14: DexNav with the overworld encounters: the search, fleeing, the battle, saved search levels, the Nuzlocke switch |
+| [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
+| [80-inherent-hms.md](80-inherent-hms.md) | Goal 15 (planned): inherent HMs, move relearner, move tutor, newer TMs |
 
 ## Conventions
 

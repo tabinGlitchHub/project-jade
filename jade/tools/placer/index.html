@@ -567,16 +567,19 @@ function renderDetail(c) {
 let LM = localStorage.getItem("placerLeft") === "items" ? "items" : "mons";
 let heldItem = null;  // an item picked up from the Items list: click a map tile or a map's Items box to place it
 const IF = Object.assign({ q: "", show: "evo" }, JSON.parse(localStorage.getItem("placerItemFilters") || "{}"));
-const ITEM_SHOW = { evo: "Evolution items", none: "No source yet", placed: "Placed by you", all: "All items" };
+const ITEM_SHOW = { evo: "Evolution items", tm: "TMs", tmnone: "TMs, no source", none: "No source yet", placed: "Placed by you", all: "All items" };
 function renderLeftTabs() {
   $("#lefttabs").replaceChildren(...[["mons", "Pokémon"], ["items", "Items"]].map(([k, v]) =>
     el("button", { class: LM === k ? "on" : "", onclick: () => { LM = k; localStorage.setItem("placerLeft", k); renderFilters(); renderList(); renderLeftDetail(); } }, v)));
 }
+const isTm = c => c.startsWith("ITEM_TM_") && c !== "ITEM_TM_CASE";
 const itemSrc = c => ((cur.itemSources || {})[c] || []).filter(s => !s.endsWith("placed)"));
 const itemPlaced = c => P.items.filter(x => x.item === c);
 function itemMatches(it, show = IF.show) {
   if (IF.q && !it.name.toLowerCase().includes(IF.q.toLowerCase())) return false;
   if (show === "evo") return !!(D.evoItems || {})[it.const];
+  if (show === "tm") return isTm(it.const);
+  if (show === "tmnone") return isTm(it.const) && !itemSrc(it.const).length && !itemPlaced(it.const).length;
   if (show === "none") return !itemSrc(it.const).length && !itemPlaced(it.const).length;
   if (show === "placed") return itemPlaced(it.const).length > 0;
   return true;
@@ -628,6 +631,10 @@ function renderLeftDetail() {
   else $("#detail").replaceChildren(el("span", { class: "help" }, "Click a Pokémon to see where it is now and why it can't be had. Drag it onto the map or a slot, or click it and then click a slot."));
 }
 function addItem(map, c, x, y, elevation) {
+  // A second copy of an owned TM becomes a Rare Candy (JadeBag_ConvertOwnedTm): one source each is enough.
+  if (isTm(c) && (itemSrc(c).length || itemPlaced(c).length) &&
+      !confirm(`${itemName(c)} already has a source (${itemSrc(c).concat(itemPlaced(c).map(() => "placed by you")).join("; ")}).\n\nA second copy becomes a Rare Candy once the player owns the TM. Place it anyway?`))
+    return;
   const entry = { map, item: c, kind: "ball", quantity: 1, note: "" };
   if (x !== undefined) Object.assign(entry, { x, y, elevation });
   P.items.push(entry);

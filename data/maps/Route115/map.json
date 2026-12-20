@@ -165,7 +165,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_FOCUS_PUNCH",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_FOCUS_BLAST",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH"
     },
@@ -352,6 +352,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_DAWN_STONE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_34"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_51",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_ROOST",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_51"
     }
   ],
   "warp_events": [

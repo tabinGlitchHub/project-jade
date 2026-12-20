@@ -1144,7 +1144,7 @@ struct Bag
     struct ItemSlot items[BAG_ITEMS_COUNT];
     struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+    u8 tmBits[(BAG_TMHM_COUNT + 7) / 8]; // Project Jade (goal 15): bit n set = TM(n+1) owned; the pocket the bag works on is in EWRAM (src/item.c)
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 

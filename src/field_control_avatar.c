@@ -12,6 +12,7 @@
 #include "event_scripts.h"
 #include "fieldmap.h"
 #include "field_control_avatar.h"
+#include "jade_hm.h"
 #include "field_message_box.h"
 #include "field_move.h"
 #include "field_effect.h"
@@ -686,6 +687,8 @@ static bool32 TrySetupDiveEmergeScript(void)
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+    if (JadeHm_TryAutoFlash() == TRUE) // Project Jade (goal 15): a Pokémon that can use Flash lights a dark cave
+        return TRUE;
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)

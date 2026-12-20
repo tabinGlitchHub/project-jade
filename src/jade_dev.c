@@ -1,6 +1,6 @@
 // Project Jade developer test tools. Only reachable in non-release builds (DEBUG_OVERWORLD_MENU).
 //
-// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`) copies the built ROM to out/project-jade-battle.gba
+// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`, `--soar`, `--lati`) copies the built ROM to out/project-jade-battle.gba
 // (or -rogue.gba) and sets gJadeDevBootMode in the copy (its ROM address comes from the .map file), so that
 // ROM always matches the last build without a second compile. It skips the copyright screen, intro and
 // title screen and starts a new game:
@@ -16,6 +16,12 @@
 // - JADE_DEV_BOOT_RIKI: on Route 106 outside Riki's house (G12), with the story set to just after Mr. Briney's
 //   first sail to Dewford (Debug_EventScript_JadeRikiTest): badge 1, the PokéNav, the Letter and Devon Goods,
 //   Lv10-16 Pokémon and ¥20,000 for the paid training.
+// - JADE_DEV_BOOT_SOAR: in Ever Grande City at the League's door, the game cleared and holding the champion
+//   title (Debug_EventScript_JadeChampionTest_Setup: a Lv75 party, badges, PokéNav with the League's number,
+//   healing items; R+Start > Scripts has the champion test actions), plus every town, route and special place
+//   visited, the Eon Flute and a Lv50 Latios in the party (Debug_EventScript_JadeSoarTest, goal 13).
+// - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
+//   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
 #include "global.h"
 #include "event_data.h"
@@ -29,6 +35,8 @@
 #include "string_util.h"
 #include "task.h"
 #include "constants/maps.h"
+#include "constants/species.h"
+#include "constants/vars.h"
 
 // Only jade.py sets this, in the copied ROM. volatile, so the compiler never folds the value in.
 const volatile u8 gJadeDevBootMode = JADE_DEV_BOOT_NONE;
@@ -37,6 +45,9 @@ extern const u8 Debug_EventScript_Script_1[];
 extern const u8 Debug_EventScript_JadeRogueTest[];
 extern const u8 Debug_EventScript_JadeDexNavTest[];
 extern const u8 Debug_EventScript_JadeRikiTest[];
+extern const u8 Debug_EventScript_JadeSoarTest[];
+extern const u8 Debug_EventScript_JadeLatiTest[];
+extern const u8 Debug_EventScript_JadeSurfTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -44,12 +55,21 @@ extern const u8 Debug_EventScript_JadeRikiTest[];
 // Oldale Town, two steps from its west exit to Route 102.
 #define BOOT_ROGUE_X 2
 #define BOOT_ROGUE_Y 10
+// Ever Grande City, one step south of the Pokémon League's door.
+#define BOOT_CHAMPION_X 18
+#define BOOT_CHAMPION_Y 6
 // Route 102's middle patch of tall grass, away from its trainers and the rogue Zorua trigger (x 46).
 #define BOOT_DEXNAV_X 21
 #define BOOT_DEXNAV_Y 9
 // Route 106, one step south of Riki's door.
 #define BOOT_RIKI_X 66
 #define BOOT_RIKI_Y 17
+// Route 118, two steps below Steven's trigger tiles (43-45, 11).
+#define BOOT_LATI_X 44
+#define BOOT_LATI_Y 13
+// Route 109, a shore tile with open water three tiles south (checked in jade/tools/mapview.py's water set).
+#define BOOT_SURF_X 18
+#define BOOT_SURF_Y 31
 // Route 101's state after Prof. Birch's rescue, so its story triggers stay off.
 #define ROUTE101_STATE_AFTER_RESCUE 3
 
@@ -100,6 +120,27 @@ static void FieldCB_BootRiki(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootLati(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeLatiTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootSurf(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSurfTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootSoar(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 // From CB2_NewGame, before the map loads: start where the boot mode's test is instead of the moving truck.
 void JadeDev_OnNewGame(void)
 {
@@ -118,6 +159,30 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, BOOT_DEXNAV_X, BOOT_DEXNAV_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootDexNav;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SURF || gJadeDevBootMode == JADE_DEV_BOOT_SURF_BLOB)
+    {
+        // The start tile is water, so the map load itself puts the player into Surf: the mount must be chosen before it.
+        if (gJadeDevBootMode != JADE_DEV_BOOT_SURF_BLOB)
+            VarSet(VAR_JADE_SURF_MON, SPECIES_LAPRAS);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), WARP_ID_NONE, BOOT_SURF_X, BOOT_SURF_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSurf;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SOAR)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSoar;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_LATI)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, BOOT_LATI_X, BOOT_LATI_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootLati;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_RIKI)

@@ -35,6 +35,7 @@ JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_18_CAUGHT, JadeStatic_EventScript_18_Show
 	call_if_unset FLAG_JADE_STATIC_19_CAUGHT, JadeStatic_EventScript_19_Show
 	call_if_unset FLAG_JADE_STATIC_20_CAUGHT, JadeStatic_EventScript_20_Show
+	call_if_unset FLAG_JADE_STATIC_21_CAUGHT, JadeStatic_EventScript_21_Show
 	return
 
 @ Snorlax Lv30, Route 115 tile 13,9: battle, from the start.
@@ -162,7 +163,7 @@ JadeStatic_EventScript_5::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_JIRACHI, 40
-	createmon 1, 0, SPECIES_JIRACHI, 40, move1=MOVE_PSYCHIC, move2=MOVE_REFRESH, move3=MOVE_ZEN_HEADBUTT, move4=MOVE_DOUBLE_EDGE
+	createmon 1, 0, SPECIES_JIRACHI, 40, move1=MOVE_METEOR_BEAM, move2=MOVE_MISTY_EXPLOSION, move3=MOVE_ZEN_HEADBUTT, move4=MOVE_MOONBLAST
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_5_Caught
@@ -274,7 +275,7 @@ JadeStatic_EventScript_9::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_SWAMPERT, 40
-	createmon 1, 0, SPECIES_SWAMPERT, 40, move1=MOVE_MUD_BOMB, move2=MOVE_ROCK_SLIDE, move3=MOVE_PROTECT, move4=MOVE_MUDDY_WATER
+	createmon 1, 0, SPECIES_SWAMPERT, 40, move1=MOVE_MUD_BOMB, move2=MOVE_ROCK_SLIDE, move3=MOVE_PROTECT, move4=MOVE_WATERFALL
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_9_Caught
@@ -377,7 +378,7 @@ JadeStatic_EventScript_11::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_ARTICUNO, 50
-	createmon 1, 0, SPECIES_ARTICUNO, 50, move1=MOVE_AGILITY, move2=MOVE_ICE_BEAM, move3=MOVE_REFLECT, move4=MOVE_CALM_MIND
+	createmon 1, 0, SPECIES_ARTICUNO, 50, move1=MOVE_BRAVE_BIRD, move2=MOVE_ICE_BEAM, move3=MOVE_REFLECT, move4=MOVE_CALM_MIND
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_11_Caught
@@ -433,7 +434,7 @@ JadeStatic_EventScript_13::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_ENTEI, 50
-	createmon 1, 0, SPECIES_ENTEI, 50, move1=MOVE_FLAMETHROWER, move2=MOVE_SWAGGER, move3=MOVE_FIRE_FANG, move4=MOVE_THUNDER_FANG
+	createmon 1, 0, SPECIES_ENTEI, 50, move1=MOVE_FLAMETHROWER, move2=MOVE_FLARE_BLITZ, move3=MOVE_FIRE_FANG, move4=MOVE_THUNDER_FANG
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_13_Caught
@@ -461,7 +462,7 @@ JadeStatic_EventScript_14::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_RAIKOU, 50
-	createmon 1, 0, SPECIES_RAIKOU, 50, move1=MOVE_REFLECT, move2=MOVE_CRUNCH, move3=MOVE_THUNDER_FANG, move4=MOVE_CHARGE_BEAM
+	createmon 1, 0, SPECIES_RAIKOU, 50, move1=MOVE_CRUNCH, move2=MOVE_RISING_VOLTAGE, move3=MOVE_THUNDER_FANG, move4=MOVE_CHARGE_BEAM
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_14_Caught
@@ -489,7 +490,7 @@ JadeStatic_EventScript_15::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_SUICUNE, 50
-	createmon 1, 0, SPECIES_SUICUNE, 50, move1=MOVE_MIST, move2=MOVE_MIRROR_COAT, move3=MOVE_ICE_FANG, move4=MOVE_LIFE_DEW
+	createmon 1, 0, SPECIES_SUICUNE, 50, move1=MOVE_AQUA_RING, move2=MOVE_MIRROR_COAT, move3=MOVE_ICE_FANG, move4=MOVE_LIFE_DEW
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_15_Caught
@@ -601,7 +602,7 @@ JadeStatic_EventScript_19::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_CELEBI, 24
-	createmon 1, 0, SPECIES_CELEBI, 24, move1=MOVE_HEAL_BELL, move2=MOVE_SAFEGUARD, move3=MOVE_MAGICAL_LEAF, move4=MOVE_GEOMANCY
+	createmon 1, 0, SPECIES_CELEBI, 24, move1=MOVE_LEAF_TORNADO, move2=MOVE_MAGICAL_LEAF, move3=MOVE_DRAINING_KISS, move4=MOVE_GEOMANCY
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_19_Caught
@@ -616,7 +617,7 @@ JadeStatic_EventScript_19_Gone::
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-@ Kleavor Lv25, Petalburg Woods tile 44,12: battle, from the start.
+@ Kleavor Lv20, Petalburg Woods tile 44,12: battle, from the start.
 JadeStatic_EventScript_20_Show::
 	clearflag FLAG_JADE_STATIC_20_HIDE
 	return
@@ -628,8 +629,8 @@ JadeStatic_EventScript_20::
 	playmoncry SPECIES_KLEAVOR, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_KLEAVOR, 25
-	createmon 1, 0, SPECIES_KLEAVOR, 25, move1=MOVE_DOUBLE_HIT, move2=MOVE_STEALTH_ROCK, move3=MOVE_AIR_SLASH, move4=MOVE_SWORDS_DANCE
+	setwildbattle SPECIES_KLEAVOR, 20
+	createmon 1, 0, SPECIES_KLEAVOR, 20, move1=MOVE_AERIAL_ACE, move2=MOVE_DOUBLE_HIT, move3=MOVE_STEALTH_ROCK, move4=MOVE_AIR_SLASH
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_20_Caught
@@ -641,6 +642,34 @@ JadeStatic_EventScript_20_Caught::
 	setflag FLAG_JADE_STATIC_20_CAUGHT
 JadeStatic_EventScript_20_Gone::
 	setflag FLAG_JADE_STATIC_20_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Ninetales Lv47, Shoal Cave High Tide Inner Room tile 26,13: battle, from the start.
+JadeStatic_EventScript_21_Show::
+	clearflag FLAG_JADE_STATIC_21_HIDE
+	return
+
+JadeStatic_EventScript_21::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_NINETALES_ALOLA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_NINETALES_ALOLA, 47
+	createmon 1, 0, SPECIES_NINETALES_ALOLA, 47, item=ITEM_ICY_ROCK, spAtkIv=31, speedIv=31, spDefIv=31, move1=MOVE_BLIZZARD, move2=MOVE_MOONBLAST, move3=MOVE_HAIL, move4=MOVE_AURORA_VEIL
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_21_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_21_Gone
+	release
+	end
+
+JadeStatic_EventScript_21_Caught::
+	setflag FLAG_JADE_STATIC_21_CAUGHT
+JadeStatic_EventScript_21_Gone::
+	setflag FLAG_JADE_STATIC_21_HIDE
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

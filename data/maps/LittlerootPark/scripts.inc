@@ -1,8 +1,9 @@
 @ Project Jade, goal 5b: the Littleroot park (src/jade_park.c, jade/docs/design/NUZLOCKE.md §5).
 @ A placeholder map, to be redesigned in Porymap (jade/docs/PARK_MAP.md). Its Pokémon are generated
-@ overworld encounters: they appear on its tall grass, so the map needs no objects for them. Its one
-@ warp is the gate's open left side (15,6), joined to the gate's open right side in Littleroot (2,18): the
-@ player walks left into one and out of the other (non-animated door warps). The attendant stands beside it.
+@ overworld encounters: they appear on its tall grass, so the map needs no objects for them. The way in is
+@ the house door on MAP_LITTLEROOT_PARK_ENTRANCE (west of Littleroot, user-painted 2026-12-14), which puts the
+@ player on (14,6) beside the gate; walking right into the gate's open side (15,6) leads back out of that door.
+@ The attendant stands beside it.
 
 LittlerootPark_MapScripts::
 	.byte 0

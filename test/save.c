@@ -4,8 +4,8 @@
 
 // If you would like to ensure save compatibility, update the values below with those for your hack. You can find these through the debug menu.
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
-// Project Jade: 15564 = Gen 1-3 species pool (smaller dexSeen/dexCaught arrays). Vanilla expansion: 15568.
-#define T_SAVEBLOCK1_SIZE 15564
+// Project Jade: 15564 = Gen 1-3 species pool (smaller dexSeen/dexCaught arrays); 15328 since goal 15 (the TM pocket is a bit per TM, 19 B instead of 256). Vanilla expansion: 15568.
+#define T_SAVEBLOCK1_SIZE 15328
 #define T_SAVEBLOCK2_SIZE 3884
 // Project Jade: 1240 = goal 5b Nuzlocke fields appended at the end (layout marker, catch log and park of 100
 // six-byte records each, area bits, run lost). Vanilla expansion: 4. Saves from before them load the new fields

@@ -1,73 +1,163 @@
 #ifndef GUARD_CONSTANTS_TMS_HMS_H
 #define GUARD_CONSTANTS_TMS_HMS_H
 
+// Project Jade (goal 15): written by `py jade/tools/jade.py tms apply` from jade/input/tutor.json. Do not edit by hand.
+// The HMs are gone: a party Pokémon that can learn their moves uses them by itself (src/jade_hm.c), and the damaging
+// ones are TMs now.
+
 #define FOREACH_TM(F) \
-    F(FOCUS_PUNCH) \
-    F(DRAGON_CLAW) \
-    F(WATER_PULSE) \
-    F(CALM_MIND) \
-    F(ROAR) \
-    F(TOXIC) \
-    F(HAIL) \
-    F(BULK_UP) \
-    F(BULLET_SEED) \
-    F(HIDDEN_POWER) \
+    F(CUT) \
+    F(ROCK_SMASH) \
+    F(STRENGTH) \
+    F(SURF) \
+    F(FLY) \
+    F(DIVE) \
+    F(WATERFALL) \
     F(SUNNY_DAY) \
-    F(TAUNT) \
-    F(ICE_BEAM) \
-    F(BLIZZARD) \
-    F(HYPER_BEAM) \
-    F(LIGHT_SCREEN) \
-    F(PROTECT) \
-    F(RAIN_DANCE) \
-    F(GIGA_DRAIN) \
-    F(SAFEGUARD) \
-    F(FRUSTRATION) \
     F(SOLAR_BEAM) \
-    F(IRON_TAIL) \
-    F(THUNDERBOLT) \
+    F(SOLAR_BLADE) \
+    F(RAIN_DANCE) \
     F(THUNDER) \
-    F(EARTHQUAKE) \
-    F(RETURN) \
-    F(DIG) \
-    F(PSYCHIC) \
-    F(SHADOW_BALL) \
-    F(BRICK_BREAK) \
+    F(HAIL) \
+    F(BLIZZARD) \
+    F(SANDSTORM) \
+    F(SCORCHING_SANDS) \
+    F(ELECTRIC_TERRAIN) \
+    F(GRASSY_TERRAIN) \
+    F(MISTY_TERRAIN) \
+    F(SWORDS_DANCE) \
+    F(NASTY_PLOT) \
+    F(CALM_MIND) \
+    F(WORK_UP) \
+    F(AMNESIA) \
+    F(STORED_POWER) \
+    F(IRON_DEFENSE) \
+    F(BODY_PRESS) \
+    F(ROCK_POLISH) \
+    F(PROTECT) \
     F(DOUBLE_TEAM) \
     F(REFLECT) \
-    F(SHOCK_WAVE) \
-    F(FLAMETHROWER) \
-    F(SLUDGE_BOMB) \
-    F(SANDSTORM) \
-    F(FIRE_BLAST) \
-    F(ROCK_TOMB) \
-    F(AERIAL_ACE) \
-    F(TORMENT) \
-    F(FACADE) \
-    F(SECRET_POWER) \
+    F(LIGHT_SCREEN) \
+    F(MIST) \
     F(REST) \
-    F(ATTRACT) \
-    F(THIEF) \
-    F(STEEL_WING) \
-    F(SKILL_SWAP) \
-    F(SNATCH) \
+    F(ROOST) \
+    F(MOONLIGHT) \
+    F(DRAGON_CLAW) \
+    F(SHADOW_CLAW) \
+    F(NIGHT_SLASH) \
+    F(X_SCISSOR) \
+    F(FURY_CUTTER) \
+    F(CROSS_POISON) \
+    F(LOW_KICK) \
+    F(BRICK_BREAK) \
+    F(SEISMIC_TOSS) \
+    F(POWER_UP_PUNCH) \
+    F(FOCUS_BLAST) \
+    F(HYPER_BEAM) \
+    F(BODY_SLAM) \
+    F(FACADE) \
+    F(RETURN) \
+    F(NATURAL_GIFT) \
+    F(HIDDEN_POWER) \
+    F(THUNDERBOLT) \
+    F(DISCHARGE) \
+    F(SHOCK_WAVE) \
+    F(VOLT_SWITCH) \
+    F(ELECTROWEB) \
+    F(NUZZLE) \
+    F(THUNDER_WAVE) \
+    F(FLAMETHROWER) \
+    F(FIRE_BLAST) \
     F(OVERHEAT) \
-    /* Project Jade (G6-b): Fairy TMs. TM51 from Lisia (her scene is still to come), TM52 the Day */ \
-    /* Care Lady, TM53 a Meteor Falls item ball, TM54 Wanda's boyfriend (data/scripts/jade_gifts.inc). */ \
+    F(INFERNO) \
+    F(INCINERATE) \
+    F(MYSTICAL_FIRE) \
+    F(BURNING_JEALOUSY) \
+    F(WILL_O_WISP) \
+    F(LIQUIDATION) \
+    F(SCALD) \
+    F(WATER_PULSE) \
+    F(BRINE) \
+    F(CHILLING_WATER) \
+    F(ICE_BEAM) \
+    F(ICY_WIND) \
+    F(ICE_SPINNER) \
+    F(ICE_SHARD) \
+    F(TRIPLE_AXEL) \
+    F(GIGA_DRAIN) \
+    F(MEGA_DRAIN) \
+    F(ENERGY_BALL) \
+    F(SEED_BOMB) \
+    F(BULLET_SEED) \
+    F(GRASS_KNOT) \
+    F(TRAILBLAZE) \
+    F(PSYCHIC) \
+    F(SKILL_SWAP) \
+    F(SHADOW_BALL) \
+    F(SHADOW_SNEAK) \
+    F(HEX) \
+    F(CURSE) \
+    F(SLUDGE_BOMB) \
+    F(SLUDGE_WAVE) \
+    F(GUNK_SHOT) \
+    F(POISON_JAB) \
+    F(CLEAR_SMOG) \
+    F(TOXIC) \
+    F(VENOSHOCK) \
+    F(TOXIC_SPIKES) \
+    F(DARK_PULSE) \
+    F(SNARL) \
+    F(BRUTAL_SWING) \
+    F(THIEF) \
+    F(PAYBACK) \
+    F(FLING) \
+    F(TAUNT) \
     F(DAZZLING_GLEAM) \
-    F(PLAY_ROUGH) \
     F(MOONBLAST) \
-    F(DRAINING_KISS)
+    F(PLAY_ROUGH) \
+    F(DRAINING_KISS) \
+    F(DISARMING_VOICE) \
+    F(BABY_DOLL_EYES) \
+    F(ATTRACT) \
+    F(DRAGON_PULSE) \
+    F(DRAGON_RUSH) \
+    F(DRAGON_TAIL) \
+    F(BREAKING_SWIPE) \
+    F(DUAL_CHOP) \
+    F(IRON_HEAD) \
+    F(IRON_TAIL) \
+    F(FLASH_CANNON) \
+    F(SMART_STRIKE) \
+    F(HEAVY_SLAM) \
+    F(GYRO_BALL) \
+    F(STEEL_WING) \
+    F(EARTHQUAKE) \
+    F(BULLDOZE) \
+    F(DIG) \
+    F(HIGH_HORSEPOWER) \
+    F(STOMPING_TANTRUM) \
+    F(MUD_SHOT) \
+    F(STONE_EDGE) \
+    F(ROCK_TOMB) \
+    F(ROCK_BLAST) \
+    F(ROLLOUT) \
+    F(POWER_GEM) \
+    F(SMACK_DOWN) \
+    F(AIR_SLASH) \
+    F(AIR_CUTTER) \
+    F(AERIAL_ACE) \
+    F(ACROBATICS) \
+    F(PLUCK) \
+    F(TAILWIND) \
+    F(DEFOG) \
+    F(U_TURN) \
+    F(BUG_BITE) \
+    F(LUNGE) \
+    F(SKITTER_SMACK) \
+    F(SIGNAL_BEAM) \
+    F(INFESTATION)
 
-#define FOREACH_HM(F) \
-    F(CUT) \
-    F(FLY) \
-    F(SURF) \
-    F(STRENGTH) \
-    F(FLASH) \
-    F(ROCK_SMASH) \
-    F(WATERFALL) \
-    F(DIVE)
+#define FOREACH_HM(F)
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

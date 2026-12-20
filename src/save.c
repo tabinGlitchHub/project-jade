@@ -9,6 +9,7 @@
 #include "overworld.h"
 #include "hall_of_fame.h"
 #include "jade_nuzlocke.h"
+#include "item.h"
 #include "pokemon_storage_system.h"
 #include "trainer_hill.h"
 #include "link.h"
@@ -779,6 +780,7 @@ u8 TrySavingData(u8 saveType)
         return SAVE_STATUS_ERROR;
     }
 
+    JadeBag_PackTms(); // Project Jade (goal 15): the TM pocket lives in EWRAM; the save keeps a bit per TM
     HandleSavingData(saveType);
     if (!gDamagedSaveSectors)
     {
@@ -896,6 +898,8 @@ u8 LoadGameSave(u8 saveType)
         if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
             JadeNuzlocke_UpgradeSave(); // Project Jade, goal 5b: saves from before the catch records
         CopyPartyAndObjectsFromSave();
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
+            JadeBag_UnpackTms(); // Project Jade (goal 15)
         if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
             JadeSave_RefreshPartyStats(); // Project Jade (G6-c): new base stats apply to an old save at once
         gSaveFileStatus = status;

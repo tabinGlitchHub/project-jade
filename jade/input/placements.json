@@ -7068,12 +7068,33 @@
     {
       "map": "MAP_PETALBURG_WOODS",
       "species": "SPECIES_KLEAVOR",
-      "level": 25,
+      "level": 20,
       "kind": "static",
       "note": "",
       "x": 44,
       "y": 12,
       "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM",
+      "species": "SPECIES_NINETALES_ALOLA",
+      "level": 47,
+      "kind": "static",
+      "note": "has a special move hail and aurora veil, is holding Icy rock and has max sp.Atk , Spd and sp.Def IVs",
+      "x": 26,
+      "y": 13,
+      "elevation": 5,
+      "specialMoves": [
+        "MOVE_HAIL",
+        "MOVE_AURORA_VEIL"
+      ],
+      "heldItem": "ITEM_ICY_ROCK",
+      "ivs": {
+        "spAtk": 31,
+        "speed": 31,
+        "spDef": 31
+      },
+      "noteDone": true
     }
   ],
   "wild_times": {
@@ -8214,19 +8235,689 @@
       "kind": "ball",
       "quantity": 1,
       "note": "evolution item",
-      "x": 8,
-      "y": 13,
+      "x": 30,
+      "y": 28,
       "elevation": 3
     },
     {
       "map": "MAP_METEOR_FALLS_B1F_1R",
-      "item": "ITEM_TM53",
+      "item": "ITEM_TM_MOONBLAST",
       "kind": "ball",
       "quantity": 1,
       "note": "fairy TM (G6-b)",
       "x": 15,
       "y": 12,
       "elevation": 4
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_TM_TRAILBLAZE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 35,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_TM_ENERGY_BALL",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 25,
+      "y": 82,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_TM_GRASS_KNOT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 21,
+      "y": 121,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_CHIMNEY",
+      "item": "ITEM_TM_INFERNO",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 28,
+      "y": 24,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_1F",
+      "item": "ITEM_TM_WILL_O_WISP",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 19,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_SUMMIT",
+      "item": "ITEM_TM_MYSTICAL_FIRE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 10,
+      "y": 26,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_SUMMIT",
+      "item": "ITEM_TM_HEX",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 36,
+      "y": 26,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "item": "ITEM_TM_SEISMIC_TOSS",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 37,
+      "y": 6,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "item": "ITEM_TM_ICY_WIND",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 30,
+      "y": 76,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE115",
+      "item": "ITEM_TM_ROOST",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 10,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE114",
+      "item": "ITEM_TM_ROLLOUT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 12,
+      "y": 25,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE113",
+      "item": "ITEM_TM_HIGH_HORSEPOWER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 42,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_TM_DUAL_CHOP",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 35,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_TM_STONE_EDGE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 30,
+      "y": 102,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_TM_WORK_UP",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 13,
+      "y": 108,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_FIERY_PATH",
+      "item": "ITEM_TM_SCALD",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 19,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_JAGGED_PASS",
+      "item": "ITEM_TM_ROCK_BLAST",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 10,
+      "y": 24,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "item": "ITEM_TM_SKITTER_SMACK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 30,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE125",
+      "item": "ITEM_TM_TRIPLE_AXEL",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 10,
+      "y": 22,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM",
+      "item": "ITEM_TM_ICE_SHARD",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 12,
+      "y": 27,
+      "elevation": 4
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
+      "item": "ITEM_TM_ICE_SPINNER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 17,
+      "y": 28,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE123",
+      "item": "ITEM_TM_STOMPING_TANTRUM",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 49,
+      "y": 6,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE123",
+      "item": "ITEM_TM_TOXIC_SPIKES",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 85,
+      "y": 14,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_FORTREE_CITY_DECORATION_SHOP",
+      "item": "ITEM_TM_MISTY_TERRAIN",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 4,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_TM_SWORDS_DANCE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 35,
+      "y": 9,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_TM_IRON_DEFENSE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 35,
+      "y": 10,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_TM_SOLAR_BLADE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 2,
+      "y": 79,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE121",
+      "item": "ITEM_TM_SLUDGE_WAVE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 18,
+      "y": 14,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE121",
+      "item": "ITEM_TM_SHADOW_SNEAK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 67,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_LILYCOVE_CITY",
+      "item": "ITEM_TM_BURNING_JEALOUSY",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 29,
+      "y": 23,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_LILYCOVE_CITY",
+      "item": "ITEM_TM_MOONLIGHT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 61,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE124",
+      "item": "ITEM_TM_BREAKING_SWIPE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 60,
+      "y": 41,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE125",
+      "item": "ITEM_TM_GYRO_BALL",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 53,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MOSSDEEP_CITY",
+      "item": "ITEM_TM_HIDDEN_POWER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 67,
+      "y": 7,
+      "elevation": 9
+    },
+    {
+      "map": "MAP_MOSSDEEP_CITY",
+      "item": "ITEM_TM_ROCK_POLISH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 59,
+      "y": 22,
+      "elevation": 7
+    },
+    {
+      "map": "MAP_ROUTE127",
+      "item": "ITEM_TM_DRAGON_RUSH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 59,
+      "y": 69,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE127",
+      "item": "ITEM_TM_DRAGON_PULSE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 52,
+      "y": 22,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_GRANITE_CAVE_STEVENS_ROOM",
+      "item": "ITEM_TM_IRON_HEAD",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 10,
+      "y": 10,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_GRANITE_CAVE_B2F",
+      "item": "ITEM_TM_HEAVY_SLAM",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 25,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE105",
+      "item": "ITEM_TM_LUNGE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 7,
+      "y": 56,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE108",
+      "item": "ITEM_TM_TAILWIND",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 46,
+      "y": 13,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE109",
+      "item": "ITEM_TM_GUNK_SHOT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 33,
+      "y": 8,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_PETALBURG_WOODS",
+      "item": "ITEM_TM_INFESTATION",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 4,
+      "y": 18,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_PETALBURG_WOODS",
+      "item": "ITEM_TM_BUG_BITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 41,
+      "y": 27,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP",
+      "item": "ITEM_TM_SEED_BOMB",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 4,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_TM_ELECTRIC_TERRAIN",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 21,
+      "y": 15,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_TM_DISCHARGE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 1,
+      "y": 24,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE110",
+      "item": "ITEM_TM_SIGNAL_BEAM",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 34,
+      "y": 72,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE110",
+      "item": "ITEM_TM_AIR_CUTTER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 26,
+      "y": 90,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE133",
+      "item": "ITEM_TM_THUNDER_WAVE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 15,
+      "y": 11,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE133",
+      "item": "ITEM_TM_NUZZLE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 42,
+      "y": 32,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SKY_PILLAR_4F",
+      "item": "ITEM_TM_NIGHT_SLASH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 13,
+      "y": 13,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SKY_PILLAR_TOP",
+      "item": "ITEM_TM_AIR_SLASH",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 7,
+      "y": 16,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_VICTORY_ROAD_1F",
+      "item": "ITEM_TM_SMACK_DOWN",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 18,
+      "y": 27,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_VICTORY_ROAD_1F",
+      "item": "ITEM_TM_DRAGON_TAIL",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 25,
+      "y": 21,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_VICTORY_ROAD_B1F",
+      "item": "ITEM_TM_POISON_JAB",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 43,
+      "y": 14,
+      "elevation": 4
+    },
+    {
+      "map": "MAP_VICTORY_ROAD_B2F",
+      "item": "ITEM_TM_X_SCISSOR",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 44,
+      "y": 22,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE128",
+      "item": "ITEM_TM_DEFOG",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 74,
+      "y": 12,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE128",
+      "item": "ITEM_TM_CLEAR_SMOG",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 71,
+      "y": 29,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_RUSTURF_TUNNEL",
+      "item": "ITEM_TM_DISARMING_VOICE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 18,
+      "y": 15,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE117",
+      "item": "ITEM_TM_ELECTROWEB",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 15,
+      "y": 16,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_TM_PLUCK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 16,
+      "y": 21,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_3F",
+      "item": "ITEM_TM_SHADOW_CLAW",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 12,
+      "y": 4,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_TM_BODY_PRESS",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 26,
+      "y": 60,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE114",
+      "item": "ITEM_TM_CROSS_POISON",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 20,
+      "y": 43,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE114",
+      "item": "ITEM_TM_VENOSHOCK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 21,
+      "y": 57,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_METEOR_FALLS_1F_2R",
+      "item": "ITEM_TM_SMART_STRIKE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "",
+      "x": 8,
+      "y": 2,
+      "elevation": 3
     }
   ]
 }

@@ -4,6 +4,7 @@ Route111_WinstrateFamilysHouse_MapScripts::
 Route111_WinstrateFamilysHouse_EventScript_Victor::
 	lock
 	faceplayer
+	call JadeTmGift_winstrate
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTOR
 	msgbox Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou, MSGBOX_DEFAULT
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection

@@ -341,61 +341,81 @@ static bool32 IsObjectAt(const struct MapHeader *header, s32 x, s32 y)
     return FALSE;
 }
 
-// N-8: the gate is open on its town-facing side. Walking left into (2,18) in Littleroot puts the
-// player on the park's gate tile (15,6), and the door tile walks them one more step left into the
-// park; walking right out of the park does the same in reverse.
-TEST("Park gate: Littleroot (2,18) and the park's (15,6) are walk-in doors that lead to each other")
+static const struct WarpEvent *FindWarpTo(const struct MapHeader *header, u32 mapGroup, u32 mapNum, s32 x, s32 y)
 {
-    const struct MapHeader *town = GetHeader(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN));
-    const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
-    const struct WarpEvent *townWarp = NULL, *parkWarp;
     u32 i;
 
-    for (i = 0; i < town->events->warpCount; i++)
+    for (i = 0; i < header->events->warpCount; i++)
     {
-        if (town->events->warps[i].mapGroup == MAP_GROUP(MAP_LITTLEROOT_PARK)
-         && town->events->warps[i].mapNum == MAP_NUM(MAP_LITTLEROOT_PARK))
-            townWarp = &town->events->warps[i];
+        const struct WarpEvent *warp = &header->events->warps[i];
+        if (warp->mapGroup == mapGroup && warp->mapNum == mapNum && (x < 0 || (warp->x == x && warp->y == y)))
+            return warp;
     }
-    ASSUME(townWarp != NULL);
-    EXPECT_EQ(townWarp->x, 2);
-    EXPECT_EQ(townWarp->y, 18);
-
-    ASSUME(townWarp->warpId < park->events->warpCount);
-    parkWarp = &park->events->warps[townWarp->warpId];
-    EXPECT_EQ(parkWarp->x, 15);
-    EXPECT_EQ(parkWarp->y, 6);
-    EXPECT_EQ(parkWarp->mapGroup, MAP_GROUP(MAP_LITTLEROOT_TOWN));
-    EXPECT_EQ(parkWarp->mapNum, MAP_NUM(MAP_LITTLEROOT_TOWN));
-    ASSUME(parkWarp->warpId < town->events->warpCount);
-    EXPECT(&town->events->warps[parkWarp->warpId] == townWarp);
-
-    EXPECT_EQ(GetBehavior(town, 2, 18), MB_NON_ANIMATED_DOOR);
-    EXPECT_EQ(GetBehavior(park, 15, 6), MB_NON_ANIMATED_DOOR);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, 2, 18)), 0);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 15, 6)), 0);
-
-    // The step after arriving: right of the town gate, left of the park gate.
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, 3, 18)), 0);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 14, 6)), 0);
-    EXPECT(!IsObjectAt(town, 3, 18));
-    EXPECT(!IsObjectAt(park, 14, 6));
+    return NULL;
 }
 
-TEST("Park gate: the rest of each gate building is solid")
+// The entrance (user, 2026-12-14): a house the user painted west of Littleroot, on its own 6x20 map joined to
+// Littleroot's west edge. Its door (3,12) leads into the park beside the gate, on (14,6); walking right into the
+// park's open gate (15,6) leads back out of the house door. Littleroot has no gate or warp to the park any more.
+TEST("Park entrance: Littleroot's west edge joins the entrance map, with no gate of its own")
 {
     const struct MapHeader *town = GetHeader(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN));
+    const struct MapHeader *entrance = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE));
+    bool32 joined = FALSE;
+    s32 x, y;
+    u32 i;
+
+    for (i = 0; i < town->connections->count; i++)
+    {
+        const struct MapConnection *c = &town->connections->connections[i];
+        if (c->direction == CONNECTION_WEST && c->mapGroup == MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE)
+         && c->mapNum == MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE) && c->offset == 0)
+            joined = TRUE;
+    }
+    EXPECT(joined);
+    EXPECT_EQ(entrance->regionMapSectionId, MAPSEC_LITTLEROOT_TOWN);
+    EXPECT_EQ(entrance->mapLayout->height, town->mapLayout->height);
+    EXPECT(FindWarpTo(town, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), -1, -1) == NULL);
+    // where the gate stood is open ground now
+    for (y = 15; y <= 18; y++)
+        for (x = 0; x <= 2; x++)
+            EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, x, y)), 0);
+}
+
+TEST("Park entrance: the house door and the park's gate lead to each other")
+{
+    const struct MapHeader *entrance = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE));
+    const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
+    const struct WarpEvent *door, *arrive, *gate;
+
+    door = FindWarpTo(entrance, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), 3, 12);
+    ASSUME(door != NULL);
+    EXPECT_EQ(GetBehavior(entrance, 3, 12), MB_ANIMATED_DOOR);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(entrance, 3, 13)), 0);   // the step out of the door
+
+    // Arriving through the house door, the player appears on (14,6) and doesn't move: a door tile there would
+    // walk them on, up into the gate building.
+    ASSUME(door->warpId < park->events->warpCount);
+    arrive = &park->events->warps[door->warpId];
+    EXPECT_EQ(arrive->x, 14);
+    EXPECT_EQ(arrive->y, 6);
+    EXPECT_EQ(GetBehavior(park, 14, 6), MB_NORMAL);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 14, 6)), 0);
+    EXPECT(!IsObjectAt(park, 14, 6));
+
+    gate = FindWarpTo(park, MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE), 15, 6);
+    ASSUME(gate != NULL);
+    EXPECT_EQ(GetBehavior(park, 15, 6), MB_NON_ANIMATED_DOOR);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 15, 6)), 0);
+    ASSUME(gate->warpId < entrance->events->warpCount);
+    EXPECT(&entrance->events->warps[gate->warpId] == door);
+}
+
+TEST("Park gate: the rest of the park's gate building is solid")
+{
     const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
     s32 x, y;
 
-    for (y = 15; y <= 18; y++)
-    {
-        for (x = 0; x <= 2; x++)
-        {
-            if (x != 2 || y != 18)
-                EXPECT_NE(UNPACK_COLLISION(GetBlock(town, x, y)), 0);
-        }
-    }
     for (y = 3; y <= 6; y++)
     {
         for (x = 15; x <= 17; x++)

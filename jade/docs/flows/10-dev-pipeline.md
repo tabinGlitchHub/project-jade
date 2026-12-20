@@ -13,7 +13,7 @@ flowchart TD
     DU["dump: gdb reads the ELF<br/>→ jade/data/gamedata.json"]
     T["Data tools: learnset, validate,<br/>pss-audit, where, route"]
     C["jade check<br/>make check, ~11 min<br/>--filter test/x.c"]
-    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it<br/>jade play --rogue: Oldale, rogue Zorua test<br/>jade play --dexnav: Route 102 grass, DexNav ready<br/>jade play --riki: Route 106, Riki's door"]
+    G["jade play → mGBA in-game check<br/>Select on title = quick start<br/>R+Start → Scripts → Jade battle test<br/>jade play --battle: boots into it<br/>jade play --rogue: Oldale, rogue Zorua test<br/>jade play --dexnav: Route 102 grass, DexNav ready<br/>jade play --soar: League door, holding the title, Eon Flute<br/>jade play --riki: Route 106, Riki's door"]
     P["commit / push<br/>only when the user asks"]
 
     E --> B --> S --> M --> O --> DU --> T

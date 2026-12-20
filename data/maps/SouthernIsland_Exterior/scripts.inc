@@ -4,6 +4,7 @@ SouthernIsland_Exterior_MapScripts::
 
 SouthernIsland_Exterior_OnTransition:
 	setflag FLAG_LANDMARK_SOUTHERN_ISLAND
+	call JadeSoar_EventScript_SouthernIslandShip @ Project Jade (G13)
 	end
 
 SouthernIsland_Exterior_EventScript_Sailor::

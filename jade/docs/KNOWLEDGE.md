@@ -60,7 +60,7 @@ ROM, never as a ROM.
 | Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
 | Nuzlocke rules | `src/jade_nuzlocke.c` | Goal 5b. Hooks: `BattleStartClearSetData` and `ReturnFromBattleToOverworld` (battle_main.c), `DoFaintedEffectsBlock` and `Cmd_trygivecaughtmonnick` (battle_script_commands.c), `BufferStringBattle` (battle_message.c), `GetBallThrowableState` and the Revive check (item_use.c), the `ScriptGive*` gifts, `LoadPlayerParty` |
 | Losing a Nuzlocke run | `src/jade_nuzlocke.c`, `src/jade_run_settings.c` (`CB2_JadeRunLost`), `data/scripts/jade_nuzlocke.inc` (the next run's intro skip) | Hooks: `CB2_WhiteOut`, `CB2_NewGame`, `CB2_ContinueSavedGame` (overworld.c), start, middle and end of `NewGameInitData` (new_game.c) |
-| Littleroot park | `src/jade_park.c`, `data/maps/LittlerootPark` (placeholder map, attendant inside), open-sided gate: Littleroot walk-in tile (2,18) ↔ park (15,6), gate blocks are `gTileset_Petalburg` metatiles 656–659 | Its Pokémon are the expansion's generated overworld encounters: park hooks in `wild_encounter_ow.c` (look for `JadePark_`) make them from the park list's records (species, nature, IVs, shininess) and start the park battle. Specials `JadePark_IsOpen`, `JadePark_ClearSpawns` (end of `data/specials.inc`). The battle is a Safari battle with a third action set, `SAFARI_ACTIONS_JADE_PARK` (`safari_zone.c`, `battle_safari.c`, `battle_controller_safari.c`, `battle_interface.c`, `battle_main.c`); `BattleSetup_StartJadeParkBattle` (battle_setup.c); Park Ball guaranteed in `ComputeBallData`. Starter slot fix in `CB2_GiveStarter`. Map how-to: [PARK_MAP.md](PARK_MAP.md) |
+| Littleroot park | `src/jade_park.c`, `data/maps/LittlerootPark` (placeholder map, attendant inside), entrance: the house door (3,12) on `MAP_LITTLEROOT_PARK_ENTRANCE` (a 6x20 map joined to Littleroot's west edge) → park (14,6); the park's open gate (15,6) → that door; gate blocks are `gTileset_Petalburg` metatiles 656–659 | Its Pokémon are the expansion's generated overworld encounters: park hooks in `wild_encounter_ow.c` (look for `JadePark_`) make them from the park list's records (species, nature, IVs, shininess) and start the park battle. Specials `JadePark_IsOpen`, `JadePark_ClearSpawns` (end of `data/specials.inc`). The battle is a Safari battle with a third action set, `SAFARI_ACTIONS_JADE_PARK` (`safari_zone.c`, `battle_safari.c`, `battle_controller_safari.c`, `battle_interface.c`, `battle_main.c`); `BattleSetup_StartJadeParkBattle` (battle_setup.c); Park Ball guaranteed in `ComputeBallData`. Starter slot fix in `CB2_GiveStarter`. Map how-to: [PARK_MAP.md](PARK_MAP.md) |
 | Battle engine | `src/battle_*.c`, `data/battle_scripts_*.s` | |
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
 | Main loop / sound | `src/main.c` (`VBlankIntr` → `m4aSoundMain`) | Music is serviced in VBlank |
@@ -196,6 +196,85 @@ ROM, never as a ROM.
   `src/pokemon_summary_screen.c`: on the skills page L shows EVs, R IVs, A the stats again; the top-right
   prompt shows "L EV R IV" (or "A STATS"). L is checked before A, as the L=A button mode reports L as A too.
 
+### Soaring (goal 13)
+- Flow [flows/60-soaring.md](flows/60-soaring.md).
+- **The map is generated:** `py -X utf8 jade/tools/soarmap.py --export` writes:
+  - `graphics/jade_soar/` (tiles, map, palettes, bounds);
+  - `include/constants/jade_soar.h`;
+  - `src/data/jade_soar_spots.h`.
+
+  Re-run it after editing an outdoor map's layout, connections or Fly point. Without `--export` it only writes
+  the preview page `out/soar/index.html`.
+- **Hand-drawn cells:** the user redraws the gap fill in `py jade/tools/jade.py soarpaint` (port 8768). It
+  saves `jade/input/soar_paint.json`: tileset pairs by name plus `[x, y, tileset, metatile]` cells, and the
+  user's patches. `Grid.apply_paint` lays the cells over the fill before rendering, so a change to the
+  automatic fill never undoes them. The file is the user's: don't hand-edit it while their page is open.
+  `--no-paint` leaves the cells out. The page's "Try" view copies `src/jade_soar.c`'s `Fly()`, camera and
+  sprite offsets in JavaScript. Keep the two in step when the screen's movement changes.
+- **Wall edits:** `soar_paint.json` `bounds.add` / `bounds.remove` (`[x, y]` metatiles), applied by
+  `apply_bounds` after `Grid.bounds`. Map cells are forced inside and the outer ring outside.
+  `check_one_piece` stops the export when the area splits. The tests need spots inside and corners outside.
+- **Claude Design pack:** `py jade/tools/soar_design_pack.py` writes `out/soar_design_pack/` and a zip of it
+  (git-ignored: it holds Emerald's graphics). It contains:
+  - the map at full size in chunks, at 1/4 zoom, and annotated;
+  - masks: real maps, bounds, painted, visible;
+  - every cell as data;
+  - the Town Map and its fit to the world;
+  - per tileset pair: every metatile sheet, grouped and labelled, with a catalog of vanilla neighbours and
+    patches.
+
+  The brief, [design/SOAR_MAP_BRIEF.md](design/SOAR_MAP_BRIEF.md), is copied in as README.md. Claude Design
+  returns `soar_paint.json`-format files.
+- **What Claude Design hands back:** [design/SOAR_MAP_HANDOVER.md](design/SOAR_MAP_HANDOVER.md), in the pack as
+  `HANDOVER_SPEC.md` with the pack's `pack_id` filled in, plus `handover_template/`.
+  - A delivery is a zip: `manifest.json` (schema `jade-soar-handover/1`, pack_id, phase, regions, exceptions,
+    new neighbours), `HANDOVER.md`, the zone map, recipes, and per region a cell file plus previews.
+  - `py jade/tools/soar_design_import.py ZIP` checks it and writes `jade/reports/soar_design_import_*.md` and
+    previews in `out/soar_design_import/`.
+  - `--apply` backs up `soar_paint.json`, then merges.
+  - `pack_id` hashes the world's size and every real-map cell, with tileset pairs by name. A map edit changes it,
+    and old deliveries are then refused.
+  - `stitch()` returns maps in discovery order, so pair numbering is the same every run (a set made it vary).
+- **Painted cells onto a real map:** `py jade/tools/paint_to_map.py MAP_X [--dry-run]` writes the painter's
+  cells that sit on that map into its `map.bin`, if they use the map's own tilesets. Collision and elevation
+  come from how vanilla uses each metatile (this map, then same tilesets, then same primary); a metatile used
+  both ways is made solid. Cells beyond a map's edge need a map there first (Littleroot's park entrance got
+  its own 6x20 map, `MAP_LITTLEROOT_PARK_ENTRANCE`).
+- **Map placement:** `stitch()` places x and y apart. Vanilla's connection loops miss by 2 metatiles, so one
+  connection per loop can't hold. A break may slide two maps along their seam or leave a gap across it, never
+  overlap them, and the set the player sees least wins (`_seam_weight`: 10 per walkable cell along the seam, 1
+  per water cell). `KEEP_SEAMS` forbids the breaks that would move maps under the user's painting, so the one
+  slide is Route 103 -> 110. `ANCHOR` pins Littleroot's world cell because `soar_paint.json` stores world
+  cells; `world()` stops rather than shift the origin.
+- **Gap base:** `FILL = "region"`. `Grid.region_fill` reads land or sea off the region map (`region_land()`,
+  the placer's crop: grid cell (0,0) at pixel (8,8)) through the nearest map's region-map section. It then
+  draws each gap cell with the nearest land or sea map's `border.bin` pattern, lined up from that map's corner
+  like `GetBorderBlockAt`. `--fill border` uses the nearest map's pattern only; `--fill auto` uses the old
+  learned fill.
+- **Fog:** `fog()` lays the fog weather's texture over cells outside the flight bounds. It's off since the
+  user said to remove it; `--fog` turns it back on.
+- **The screen:** `src/jade_soar.c`.
+  - BG1 is a 32x32 ring. Each cell owns VRAM tile slot `(ty&31)*32+(tx&31)` and is refilled as the camera
+    moves.
+  - BG0 holds the text windows (palette 15).
+  - Positions are in 1/16 px; the bounds are 1 bit per metatile.
+- **The Eon Flute** (`ITEM_EON_FLUTE`, `ItemUseOutOfBattle_EonFlute`) works where
+  `Overworld_MapTypeAllowsTeleportAndFly` allows. Take-off reuses `FLDEFF_USE_FLY`'s first half;
+  `gSkipShowMonAnim` is set when no Lati is in the party.
+- **Landing:** `SetWarpDestination`, `WarpIntoMap`, `CB2_LoadMap`, then `SetFieldCallbackFlyIntoMap` (new in
+  `field_effect.c`) plays Fly's landing.
+- **Visited places:** `JadeSoar_OnMapLoaded` (called at the end of `LoadCurrentMapData`) sets
+  `FLAG_JADE_VISITED_ROUTE*` on entering a route. Towns use the vanilla `FLAG_VISITED_*`.
+- **Pokémon overworld pictures** (`gObjectEventPic_<Species>`) are `INCGFX_COMP`. With
+  `OW_GFX_COMPRESS == OGC_FAST` that means `.rlfast`, decoded per frame with `RlFastUncomp`, not LZ: decoding
+  them with `DecompressDataWithHeaderWram` gives the blue "decompression failed" screen.
+- **Plates in the pop-up's look:** `MapNamePopUp_DrawThemedPlate(window, mapsec, frameTile)` in
+  `src/map_name_popup.c` draws any 3-tile-high window with a place's GEN_3 pop-up theme (background, frame,
+  palette).
+- **The Lati story:** `data/scripts/jade_soar.inc`, hooked into Route 118's Steven scene, Southern Island
+  (interior and exterior) and the post-Hall-of-Fame TV scene in `players_house.inc`. The roamer uses
+  `TryAddRoamer` (`ROAMER_COUNT` is 1).
+
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
 level (`GiveBoxMonInitialMoveset`), so a learnset change would also change its trainer's moves.
@@ -256,8 +335,8 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   seen (`DexNav_DebugPrepareArea`), search levels 0, 2, 3, 7 and 100 in turn by species so each search-window tier
   shows, Mudkip and Zigzagoon Lv10, a Lv15 Smeargle (False Swipe, Spore, Thunder Wave, Quick Attack), badge 1
   for obedience, 30 Poké Balls, 10 Great Balls, 10 Super Potions, the Mach Bike (run or ride to make the target
-  flee), instant text and x8 animations. Mode 3 was `--champion` until 2026-12-15.
-- The **champion test setup** (`Debug_EventScript_JadeChampionTest_Setup`, no boot of its own since 2026-12-15): game
+  flee), instant text and x8 animations. Mode 3 was `--champion` until 2026-12-15; `--soar` has its setup.
+- The **champion test setup** (`Debug_EventScript_JadeChampionTest_Setup`, used by `--soar` and `--lati`): game
   cleared and **holding the champion title**: a Lv75 party (Metagross, Salamence, Swampert, Gardevoir, Blaziken,
   Tyranitar), all badges, PokéNav with the League's contact, 30 Full Restores, 15 Max Revives, 10 Max Elixirs,
   instant text and x8 animations; whiteouts go to the League lobby. Run the Elite Four to meet a random
@@ -271,6 +350,12 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
   in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
   Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
+- `jade play --soar` (mode 5, `out/project-jade-soar.gba`): the champion setup in Ever Grande City one step south
+  of the League's door (game cleared, holding the title; goal 11's playtest uses it), plus every town, route and off-grid place visited, a Lv50 Latios in the last party slot and the
+  Eon Flute (`Debug_EventScript_JadeSoarTest`). Use the flute from the bag, or register it to Select.
+- `jade play --lati` (mode 6, `out/project-jade-lati.gba`): the champion setup on Route 118, two steps below
+  Steven's ledge, with his scene not seen yet (`Debug_EventScript_JadeLatiTest`). Walk up for Steven, the Latis
+  and Southern Island. The party is full, so the Lati goes to the PC.
 - The same script by hand: title screen → **Select** (Quickstart: new game in the truck) →
   **R+Start** → Scripts → **Jade battle test**. The first run gives a Lv50 test party (Alakazam,
   Gyarados, Gardevoir with Psychic/Surf/Earthquake/Thunderbolt…), all 8 badges, 20 Ultra Balls,

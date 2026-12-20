@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jade: soaring map preview</title>
+<style>
+  :root { --bg:#16181d; --panel:#1f232a; --line:#2f353f; --text:#e6e8eb; --dim:#9aa3ae; --accent:#7cc4a0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { display:grid; grid-template-columns: auto 1fr; gap:20px; padding:20px; align-items:start; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.sub { margin:0 0 14px; color:var(--dim); max-width:720px; }
+  canvas#screen { width:720px; height:480px; image-rendering:pixelated; display:block; border:2px solid var(--line); border-radius:4px; background:#000; }
+  .hud { display:flex; justify-content:space-between; color:var(--dim); margin-top:6px; font-variant-numeric:tabular-nums; width:720px; }
+  .hud b { color:var(--text); font-weight:600; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; margin-bottom:14px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:0 0 8px; font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  button.opt { background:#272c34; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px 10px; cursor:pointer; font:inherit; }
+  button.opt.on { background:var(--accent); color:#0d1a13; border-color:var(--accent); font-weight:600; }
+  canvas#mini { width:100%; image-rendering:pixelated; cursor:crosshair; border:1px solid var(--line); border-radius:4px; display:block; }
+  .keys { color:var(--dim); width:720px; }
+  kbd { background:#272c34; border:1px solid var(--line); border-radius:3px; padding:0 5px; font:12px ui-monospace, monospace; color:var(--text); }
+  label.chk { color:var(--dim); cursor:pointer; user-select:none; display:block; margin-bottom:4px; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; margin-right:12px; color:var(--dim); }
+  .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; border:1px solid #000; }
+  #today { color:var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Soaring map preview</h1>
+    <p class="sub">The real 240×160 GBA screen at 3×, at the chosen zoom (1/4, average colour, GBA colour limits).
+      The rider is a stand-in until the Latios/Latias sprite exists, and Mirage spots are drawn as plain circles
+      here; in game they would be island sprites.</p>
+    <canvas id="screen" width="240" height="160"></canvas>
+    <div class="hud"><span>Over: <b id="where">-</b></span><span id="pos"></span></div>
+    <p class="keys"><kbd>←↑→↓</kbd> / <kbd>WASD</kbd> fly · hold <kbd>Shift</kbd> to speed up · <kbd>Z</kbd> / <kbd>Enter</kbd> = A (land) ·
+      click the minimap to jump · <kbd>B</kbd> flight bounds · <kbd>N</kbd> next day</p>
+  </section>
+  <section>
+    <div class="panel">
+      <h2>Options</h2>
+      <div class="row"><button class="opt on" id="gba">GBA colours</button><button class="opt" id="raw">raw</button></div>
+      <label class="chk"><input type="checkbox" id="visited" checked> every place visited (off: only Littleroot)</label>
+      <label class="chk"><input type="checkbox" id="showBounds" checked> shade outside the flight bounds</label>
+      <label class="chk"><input type="checkbox" id="labels"> names on every marker</label>
+      <div class="row" style="margin-top:6px"><button class="opt" id="nextDay">Next day</button>
+        <span>Today's Mirage spot: <b id="today"></b></span></div>
+      <div class="legend">
+        <span><i style="background:#ff6b6b"></i>town/city</span><span><i style="background:#ffffff"></i>route</span>
+        <span><i style="background:#4dabf7"></i>special</span><span><i style="background:#e599f7"></i>Mirage (today)</span>
+        <span><i style="background:#ffd43b"></i>legendary spot</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Whole world</h2>
+      <canvas id="mini"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Numbers</h2>
+      <div id="numbers" class="keys" style="width:auto"></div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const DATA = /*DATA*/null;
+const W = DATA.world.width, H = DATA.world.height, PX = 4;
+const build = DATA.builds.zoom4_avg;
+const state = { gba: true, bounds: true, labels: false, everything: true, x: 0, y: 0, dir: 0, flip: false, t: 0,
+                fade: 0, fading: 0, landed: null, today: 0 };
+const daily = DATA.spots.filter(s => s.daily);
+state.today = Math.floor(Math.random() * daily.length);
+const start = DATA.spots.find(s => s.name === "Littleroot Town");
+state.x = start.x; state.y = start.y;
+
+// flight bounds, run-length rows starting with "outside"
+const inside = new Uint8Array(W * H);
+DATA.bounds.forEach((runs, y) => { let x = 0, v = 0; for (const n of runs) { if (v) inside.fill(1, y * W + x, y * W + x + n); x += n; v ^= 1; } });
+const ok = (x, y) => x >= 0 && y >= 0 && x < W && y < H && inside[Math.floor(y) * W + Math.floor(x)] === 1;
+
+const images = {};
+function img(name) { if (!images[name]) { const i = new Image(); i.src = name; images[name] = i; } return images[name]; }
+const player = img("player.png");
+
+// shade outside the bounds: one pixel per metatile, scaled up when drawn
+const shade = document.createElement("canvas"); shade.width = W; shade.height = H;
+{ const c = shade.getContext("2d"), d = c.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) if (!inside[i]) { d.data[i * 4 + 3] = 110; }
+  c.putImageData(d, 0, 0); }
+
+const COL = { town: "#ff6b6b", route: "#ffffff", special: "#4dabf7", legend: "#ffd43b", sky: "#ffd43b" };
+const MIRAGE_COL = "#e599f7";
+const isMirage = s => s.daily;
+function visible(s) { return !s.daily || s === daily[state.today]; }
+function visited(s) { return state.everything || s.name === "Littleroot Town" || !s.flag; }
+function landable(s) { return visible(s) && s.kind !== "sky" && visited(s); }
+
+// ---------------------------------------------------------------- controls
+const $ = id => document.getElementById(id);
+$("gba").onclick = () => { state.gba = true; $("gba").classList.add("on"); $("raw").classList.remove("on"); };
+$("raw").onclick = () => { state.gba = false; $("raw").classList.add("on"); $("gba").classList.remove("on"); };
+$("visited").onchange = e => state.everything = e.target.checked;
+$("showBounds").onchange = e => state.bounds = e.target.checked;
+$("labels").onchange = e => state.labels = e.target.checked;
+function nextDay() { let n; do { n = Math.floor(Math.random() * daily.length); } while (n === state.today && daily.length > 1); state.today = n; showToday(); }
+function showToday() { const s = daily[state.today]; $("today").textContent = `${s.name} (${s.kind})`; }
+$("nextDay").onclick = nextDay; showToday();
+
+const keys = new Set();
+addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)) e.preventDefault();
+  keys.add(k);
+  if (k === "b") { state.bounds = !state.bounds; $("showBounds").checked = state.bounds; }
+  if (k === "n") nextDay();
+  if ((k === "z" || k === "enter") && !state.fading) {
+    if (state.landed) { state.fading = 1; state.next = "sky"; return; }     // back up from the "landed" card
+    const s = spotUnder();
+    if (s && landable(s)) { state.landing = s; state.fading = 1; state.next = "ground"; }
+  }
+});
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+addEventListener("blur", () => keys.clear());
+
+const fmt = n => n.toLocaleString();
+$("numbers").innerHTML = `Map ${build.width_px}×${build.height_px} px (${(build.width_px / 240).toFixed(1)} × ${(build.height_px / 160).toFixed(1)} screens),
+  ${fmt(build.unique_tiles)} unique tiles after the GBA limits, about ${Math.round((build.rom_bytes_tiles + build.rom_bytes_map) / 1024)} KiB of ROM.<br>
+  Spots: ${DATA.spots.filter(s => s.kind === "town").length} towns/cities, ${DATA.spots.filter(s => s.kind === "route").length} routes,
+  ${DATA.spots.filter(s => s.kind === "special").length} special places, ${daily.length} daily Mirage spots, ${DATA.spots.filter(s => s.kind === "legend" || s.kind === "sky").length} legendary spots.`;
+
+// ---------------------------------------------------------------- spots
+function spotUnder() {
+  let best = null, bd = 1e9;
+  for (const s of DATA.spots) {
+    if (!visible(s)) continue;
+    const r = s.map === null ? 7 : 3.5;                       // a Mirage island is bigger than a marker
+    const d = Math.hypot(s.x - state.x, s.y - state.y);
+    if (d <= r && d < bd) { best = s; bd = d; }
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------- minimap
+const mini = $("mini"), mctx = mini.getContext("2d");
+mini.width = W; mini.height = H;
+mini.onclick = e => {
+  const r = mini.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  if (ok(x, y)) { state.x = x; state.y = y; }
+};
+function drawMini() {
+  const m = img("zoom4_avg_gba.png");
+  if (!m.complete) return;
+  mctx.imageSmoothingEnabled = true;
+  mctx.drawImage(m, 0, 0, W, H);
+  mctx.imageSmoothingEnabled = false;
+  if (state.bounds) mctx.drawImage(shade, 0, 0);
+  for (const s of DATA.spots) {
+    if (!visible(s)) continue;
+    mctx.fillStyle = isMirage(s) ? MIRAGE_COL : COL[s.kind];
+    mctx.fillRect(s.x - 3, s.y - 3, 6, 6);
+  }
+  const vw = 240 / PX, vh = 160 / PX;
+  mctx.strokeStyle = "#fff"; mctx.lineWidth = 2;
+  mctx.strokeRect(state.x - vw / 2, state.y - vh / 2, vw, vh);
+}
+
+// ---------------------------------------------------------------- frame loop
+const screen = $("screen"), ctx = screen.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+function step() {
+  state.t++;
+  if (state.fading) {                                         // 16-frame fades like the game's
+    state.fade = Math.max(0, Math.min(16, state.fade + state.fading));
+    if (state.fade === 16 && state.fading > 0) {               // fully black: swap scenes, then fade in
+      state.landed = state.next === "ground" ? state.landing : null;
+      state.fading = -1;
+    } else if (state.fade === 0 && state.fading < 0) state.fading = 0;
+    return;
+  }
+  if (state.landed) return;
+  let dx = 0, dy = 0;
+  if (keys.has("arrowleft") || keys.has("a")) dx--;
+  if (keys.has("arrowright") || keys.has("d")) dx++;
+  if (keys.has("arrowup") || keys.has("w")) dy--;
+  if (keys.has("arrowdown") || keys.has("s")) dy++;
+  if (dx || dy) {
+    const sp = 2 * (keys.has("shift") ? 2 : 1) / PX * (dx && dy ? Math.SQRT1_2 : 1);
+    const nx = state.x + dx * sp, ny = state.y + dy * sp;
+    if (ok(nx, ny)) { state.x = nx; state.y = ny; }
+    else if (dx && ok(nx, state.y)) state.x = nx;              // slide along the edge
+    else if (dy && ok(state.x, ny)) state.y = ny;
+    if (dx) { state.dir = 2; state.flip = dx > 0; } else { state.dir = dy < 0 ? 1 : 0; state.flip = false; }
+  }
+}
+function box(x, y, w, h) {                                    // a GBA-ish window: white, dark border
+  ctx.fillStyle = "#283038"; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = "#f8f8f8"; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+}
+function text(s, x, y, col = "#303840") {
+  ctx.font = "bold 9px ui-monospace, monospace"; ctx.textBaseline = "top";
+  ctx.fillStyle = "#c0c8d0"; ctx.fillText(s, x + 1, y + 1);
+  ctx.fillStyle = col; ctx.fillText(s, x, y);
+}
+function draw() {
+  const map = img(state.gba ? "zoom4_avg_gba.png" : "zoom4_avg_raw.png");
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 240, 160);
+  const cx = Math.round(Math.min(Math.max(state.x * PX - 120, 0), W * PX - 240));
+  const cy = Math.round(Math.min(Math.max(state.y * PX - 80, 0), H * PX - 160));
+  if (state.landed) {
+    text(`Landed: ${state.landed.name}`, 30, 60, "#fff");
+    const l = state.landed.land;
+    text(l ? `${l.map.replace("MAP_", "")} ${l.x},${l.y}` : "(a Mirage spot map)", 30, 74, "#aab");
+    text("then the fly-in landing plays", 30, 92, "#778");
+    text("A: fly again", 30, 120, "#778");
+  } else {
+    if (map.complete && map.naturalWidth) ctx.drawImage(map, cx, cy, 240, 160, 0, 0, 240, 160);
+    if (state.bounds) ctx.drawImage(shade, cx / PX, cy / PX, 240 / PX, 160 / PX, 0, 0, 240, 160);
+    for (const s of DATA.spots) {
+      if (!visible(s)) continue;
+      const x = s.x * PX - cx, y = s.y * PX - cy;
+      if (x < -40 || y < -40 || x > 280 || y > 200) continue;
+      const col = isMirage(s) ? MIRAGE_COL : COL[s.kind];
+      if (s.map === null) {                                    // Mirage / legendary area
+        ctx.globalAlpha = .35; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x, y, 7 * PX, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = col; ctx.setLineDash([3, 2]); ctx.stroke(); ctx.setLineDash([]);
+      } else {
+        const v = visited(s);
+        ctx.fillStyle = "#000"; ctx.fillRect(x - 3, y - 3, 7, 7);
+        ctx.fillStyle = v ? col : "#666"; ctx.fillRect(x - 2, y - 2, 5, 5);
+      }
+      if (state.labels) text(s.name, x + 6, y - 4, "#fff");
+    }
+    if (player.complete) {
+      const bob = Math.floor(state.t / 16) % 2;
+      const sx = Math.round(state.x * PX - cx) - 16, sy = Math.round(state.y * PX - cy) - 24 - bob;
+      ctx.save();
+      if (state.flip) { ctx.translate(sx + 32, sy); ctx.scale(-1, 1); ctx.drawImage(player, state.dir * 32, 0, 32, 32, 0, 0, 32, 32); }
+      else ctx.drawImage(player, state.dir * 32, 0, 32, 32, sx, sy, 32, 32);
+      ctx.restore();
+    }
+    const s = spotUnder();
+    if (s) {
+      const name = s.name.length > 30 ? s.name.slice(0, 29) + "…" : s.name;
+      box(2, 2, Math.min(236, 10 + name.length * 5.6), 15); text(name, 6, 5);
+      if (landable(s)) { box(186, 142, 52, 16); text("A Land", 193, 145); }
+    }
+  }
+  if (state.fade) { ctx.fillStyle = `rgba(0,0,0,${state.fade / 16})`; ctx.fillRect(0, 0, 240, 160); }
+  const under = spotUnder();
+  $("where").textContent = under ? `${under.name}${under.flag ? " · " + under.flag : ""}` : "-";
+  $("pos").textContent = `metatile ${Math.floor(state.x)}, ${Math.floor(state.y)}`;
+  drawMini();
+}
+let last = performance.now(), acc = 0;
+function loop(now) {
+  acc += Math.min(now - last, 100); last = now;
+  while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; }
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

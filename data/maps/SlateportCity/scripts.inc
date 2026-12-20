@@ -538,7 +538,7 @@ SlateportCity_EventScript_PowerTMClerk::
 	.align 2
 SlateportCity_Pokemart_PowerTMs:
 	.2byte ITEM_TM_HIDDEN_POWER
-	.2byte ITEM_TM_SECRET_POWER
+	.2byte ITEM_TM_BODY_SLAM
 	.2byte ITEM_GALARICA_CUFF
 	.2byte ITEM_GALARICA_WREATH
 	.2byte ITEM_PEAT_BLOCK

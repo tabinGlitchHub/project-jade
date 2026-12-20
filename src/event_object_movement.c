@@ -2237,10 +2237,20 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
 }
 
 // Set graphics & sprite for a follower object event by species & shininess.
+#include "data/jade_follower_drop.h"
+
+// Project Jade: how far down a following Pokémon's picture is moved so it stands on the player's ground line (see
+// jade/tools/follower_drop.py): its picture often ends a few rows above the player's feet and it looked like it floated.
+static u32 JadeFollowerDrop(enum Species species)
+{
+    return species < ARRAY_COUNT(sJadeFollowerDrop) ? sJadeFollowerDrop[species] : 0;
+}
+
 static void FollowerSetGraphics(struct ObjectEvent *objEvent, enum Species species, bool32 shiny, bool32 female)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
     ObjectEventSetGraphics(objEvent, graphicsInfo);
+    gSprites[objEvent->spriteId].centerToCornerVecY += JadeFollowerDrop(species);
     objEvent->graphicsId = GetGraphicsIdForMon(species, shiny, female);
     objEvent->disableFloorGroundEffects = (GetObjectEventGraphicsInfo(objEvent->graphicsId)->tracks == TRACKS_NONE);
     if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC) // Use palette from species palette table
@@ -2285,7 +2295,7 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     objEvent->inanimate = graphicsInfo->inanimate;
     objEvent->disableFloorGroundEffects = (GetObjectEventGraphicsInfo(objEvent->graphicsId)->tracks == TRACKS_NONE);
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
-    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1) + JadeFollowerDrop(species);
 
     if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {

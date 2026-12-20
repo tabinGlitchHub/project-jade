@@ -27,6 +27,9 @@ JadeGifts_EventScript_TrickMaster::
 	call_if_ge VAR_TRICK_HOUSE_LEVEL, 1, JadeGifts_EventScript_TrickMasterLinkingCord
 	call_if_ge VAR_TRICK_HOUSE_LEVEL, 2, JadeGifts_EventScript_TrickMasterKingsRock
 	call_if_ge VAR_TRICK_HOUSE_LEVEL, 3, JadeGifts_EventScript_TrickMasterDubiousDisc
+	call_if_ge VAR_TRICK_HOUSE_LEVEL, 8, JadeTmGift_trick8
+	call_if_ge VAR_TRICK_HOUSE_LEVEL, 6, JadeTmGift_trick6
+	call_if_ge VAR_TRICK_HOUSE_LEVEL, 4, JadeTmGift_trick4
 	return
 
 	jade_gift JadeGifts_EventScript_TrickMasterLinkingCord, FLAG_JADE_GIFT_LINKING_CORD, ITEM_LINKING_CORD, JadeGifts_Text_TrickMasterLinkingCord

@@ -9,6 +9,7 @@ Route123_BerryMastersHouse_OnTransition:
 Route123_BerryMastersHouse_EventScript_BerryMaster::
 	lock
 	faceplayer
+	call JadeTmGift_berrymaster
 	dotimebasedevents
 	goto_if_set FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY, Route123_BerryMastersHouse_EventScript_ReceivedBerryToday
 	msgbox Route123_BerryMastersHouse_Text_YoureDeservingOfBerry, MSGBOX_DEFAULT

@@ -451,6 +451,7 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	delay 20
 	msgbox PlayersHouse_1F_Text_DadShouldStayLonger, MSGBOX_DEFAULT
 	closemessage
+	goto_if_set FLAG_JADE_LATI_CHOSEN, JadeSoar_EventScript_SkipLatiTV @ Project Jade (G13): the other Lati already roams
 	setflag FLAG_SYS_TV_LATIAS_LATIOS
 	special TurnOnTVScreen
 	delay 60

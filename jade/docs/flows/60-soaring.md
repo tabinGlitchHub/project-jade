@@ -1,0 +1,127 @@
+# 60 Soaring (ORAS-style flying over Hoenn)
+
+Goal 13 (the user's idea, 2026-12-14; decisions G13-a..g in [ROADMAP.md](../ROADMAP.md)). The map, the soaring
+screen and the Lati story are built and pass their tests. The user's first playtest of the screen is fixed;
+the story hasn't been playtested. The Mirage spots are not built yet.
+
+Files:
+- tile painter `py jade/tools/jade.py soarpaint` (`jade/tools/soarpaint.py`, `soarpaint/index.html`), saving
+  `jade/input/soar_paint.json`;
+- tool `jade/tools/soarmap.py`; `--export` writes `graphics/jade_soar/*.bin`, `include/constants/jade_soar.h`
+  and `src/data/jade_soar_spots.h`. Re-run it after a map edit.
+- preview page `out/soar/index.html`;
+- engine `src/jade_soar.c`;
+- tests `test/jade_soar.c`;
+- dev boots `py jade/tools/jade.py play --soar` (soaring) and `--lati` (the Route 118 scene);
+- story `data/scripts/jade_soar.inc`.
+
+## A. Making the soaring map (built)
+
+```mermaid
+flowchart TD
+    CON["map.json connections from Littleroot"] --> W["world(): 52 outdoor maps on one grid,<br/>Littleroot pinned at 168,330 so painted cells stay put:<br/>896x490 metatiles"]
+    W --> MM["Vanilla's loops miss by 2 metatiles; x and y placed apart,<br/>breaks slide along a seam, never overlap,<br/>least-seen seam wins: one slide at Route 103 -> 110<br/>(Dewford/107, Verdanturf/116, Fallarbor/114 line up)"]
+    W --> ISL["Off-grid islands pasted at their region-map place,<br/>sea all round: Battle Frontier, Southern Island.<br/>Gated places (Safari Zone, Mt. Pyre, Sky Pillar):<br/>a marker at the gate only"]
+    W --> CLS["Each metatile classed water / land / tree / rock"]
+    CLS --> GAP["Gaps: mainland class vote over 5 blur radii + 3 noise octaves;<br/>islands their own short vote; rock only near map rock;<br/>coasts straightened; 2 cells of shore before forest or rock"]
+    W --> BORD["Gap base: land or sea as Emerald's region map<br/>draws it (through the nearest map's section);<br/>land = nearest land map's border pattern,<br/>sea = nearest sea map's; lined up from that map's corner"]
+    BORD --> PAINT
+    PAINT --> PACK["soar_design_pack.py: map, masks, Town Map fit,<br/>every tileset grouped + vanilla neighbours,<br/>bounds/: walkable + soarable maps (soar_bounds_pack.py,<br/>design/SOAR_BOUNDS_GUIDE.md; alone: soar_bounds_addon.zip)<br/>→ Claude Design (brief: design/SOAR_MAP_BRIEF.md)<br/>returns handover zips (design/SOAR_MAP_HANDOVER.md)"]
+    PACK --> IMP["soar_design_import.py: pack_id, MUST rules (M3 seams, M10 barrier<br/>behind the player's ground...) → refuse;<br/>SHOULD rules → warn; --apply backs up and merges<br/>into soar_paint.json → export, build, check.<br/>Tiles 09 merged 2026-12-15, curated: no real-map cells,<br/>gap grass → forest, region 5 still today's fill (seams blended)"]
+    GAP --> EDGE["Edge metatiles learned per tileset from the real maps<br/>(class + 8 neighbours), nearest map's tileset first;<br/>odd-coloured metatiles never used"]
+    GAP --> ROCK["Rock: height map, a cliff face under each step"]
+    EDGE -.->|"--fill auto only"| PAINT["The user's hand-drawn cells on top<br/>(jade/input/soar_paint.json, from jade.py soarpaint)"]
+    ROCK -.-> PAINT
+    PAINT --> R["render(): each metatile shrunk to 4 px (1/4 zoom),<br/>average colour (G13-a)"]
+    B --> FOG["White haze outside the bounds (default; --no-haze):<br/>30% at the wall, solid white 8 metatiles out.<br/>The old fog texture: --fog"]
+    FOG --> Q
+    R --> Q["gba_quantize(): RGB555, 8x8 4bpp tiles,<br/>15 palettes x 15 colours (palette 15 for text)<br/>10,413 tiles with tiles 09 and the haze"]
+    W --> B["Flight bounds: 12 metatiles round every map<br/>and Mirage spot; every pocket joined to the mainland<br/>by a corridor (one piece, checked)"]
+    W --> SP["Spots: towns (Fly points), routes (a clear tile),<br/>Sootopolis, Battle Frontier, Southern Island,<br/>Sky Pillar, Mt. Pyre, Safari Zone"]
+    Q --> EX["--export: graphics/jade_soar/*.bin,<br/>constants + spots header"]
+    B --> EX
+    SP --> EX
+    EX --> PG["Preview page out/soar/index.html:<br/>fly, A to land, bounds, next day"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
+    classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
+    classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
+    class CON,W,MM,ISL,CLS,BORD,PAINT,R,Q,B,SP,EX,PG,FOG done
+    class GAP,EDGE,ROCK todo
+```
+
+The tile painter (`py jade/tools/jade.py soarpaint`, page on port 8768) shows the stitched world with the
+base fill (map borders), the walls (a red outline) and the landing spots. It paints whole metatiles from the maps' tilesets and offers
+recommended tiles (fits the cell's neighbours, used with the brush tile, same kind) and patches (buildings and
+repeated blocks). It saves every stroke, and its "Export to game" button runs `soarmap.py --export`. "Try" (T)
+flies over the current painting on a 240x160 screen with the game's camera, speeds and walls. It shows how much
+of the screen is outside the walls. The Walls tool (W) moves the flight bounds. The maps stay flyable and the
+area must stay one piece, which both the page and `soarmap.py` check.
+
+The partner on the soaring screen is the Lati the player chose (`FLAG_JADE_PARTNER_LATIAS`), found in the party
+or the PC.
+
+Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
+marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots.
+
+## B. Soaring in game
+
+```mermaid
+flowchart TD
+    STORY["Steven's Route 118 scene (after Surf, 5 badges):<br/>the Latis swoop down and carry the player<br/>to Southern Island (G13-c)"] --> PICK["Latios and Latias both there:<br/>the one approached joins at Lv30, no battle (G13-d)"]
+    PICK --> ROAM["The other flies off and roams (Lv30);<br/>no Emerald TV roamer after the Hall of Fame"]
+    ROAM --> SOUL["Eon Ticket visit: the Soul Dew<br/>by the stone (ORAS style)"]
+    PICK --> FLUTE["Steven gives the Eon Flute (key item)"]
+    FLUTE --> USE{"Bag or Select:<br/>Fly allowed here?<br/>(not caves, not indoors)"}
+    USE -->|"no"| NO["Dad's advice: can't use it here"]
+    USE -->|"yes"| OUT["First half of Fly (the bird swoops in), fade to black"]
+    OUT --> SCR["Soaring screen: streamed BG map,<br/>rider on Latios/Latias centred, 8 directions,<br/>R faster, L slower, held inside the bounds"]
+    SCR --> SPOT{"Over a marked place?"}
+    SPOT -->|"name plate in the place's<br/>pop-up theme"| VIS{"Visited on foot?<br/>towns FLAG_VISITED_*,<br/>routes FLAG_JADE_VISITED_ROUTE*"}
+    VIS -->|"no"| GREY["Marker grey, no prompt"]
+    VIS -->|"yes"| A["'A Land' shown"]
+    A -->|"A"| LAND["Fade to black, warp to the spot's<br/>landing tile, Fly's landing animation"]
+    SCR --> MUS["Soaring music: MUS_ROUTE119;<br/>B does nothing"]
+    SCR --> MIR["Mirage spots: one a day, ORAS daily rotation (G13-f);<br/>each type starts with the Mirage Tower pool"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
+    classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
+    classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
+    class FLUTE,USE,NO,OUT,SCR,SPOT,VIS,GREY,A,LAND,MUS done
+    class STORY,PICK,ROAM,SOUL done
+    class MIR todo
+```
+
+**Built:**
+- the Eon Flute (`ITEM_EON_FLUTE` 874; the Poké Flute icon for now);
+- the take-off and the soaring screen;
+- landing;
+- 34 route visited flags, set on entering a route (`JadeSoar_OnMapLoaded`).
+
+- the Lati story (`data/scripts/jade_soar.inc`): Route 118, Southern Island, the roamer, the Soul Dew; the
+  S.S. Tidal hidden at Southern Island until the Eon Ticket.
+
+**Not built yet:**
+- the Mirage spots (their places are already in the preview);
+- the Lati in the take-off animation (it still uses the generic bird);
+- the Eon Flute's own icon.
+
+The partner is the Lati the player chose on Southern Island, in the party or the PC (no gender rule).
+
+## C. Streaming the map (how the screen works)
+
+- The map is 448x253 cells of 8x8 px and 8,491 unique tiles. VRAM holds 1,024 tiles, so BG1 is a 32x32 ring.
+- Each ring cell owns one VRAM tile slot. When the camera brings a new cell into view, the tile is copied
+  into the cell's slot and the cell's tilemap entry is written (`LoadCell`, `slotCell[]` keeps which world
+  cell is loaded).
+- BG0 holds the plates: the place name (10x3, where the field pop-up sits) and "A Land" (6x3, bottom
+  right). They use the pop-up theme of the place under the rider, loaded into palette 15, with the frame's 30
+  tiles at BG0 tile 0x40 (`MapNamePopUp_DrawThemedPlate`).
+- The Lati's picture is `.rlfast` (`OW_GFX_COMPRESS == OGC_FAST`), decoded one frame at a time.
+- Sprites:
+  - the mount and the rider: the player's surfing pic over the Lati's overworld pic;
+  - up to 24 place markers, grey when the place isn't visited yet.

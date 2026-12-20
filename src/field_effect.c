@@ -6,6 +6,7 @@
 #include "field_camera.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
+#include "jade_surf.h"
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
@@ -1548,6 +1549,12 @@ static void Task_UseFly(u8 taskId)
 }
 
 #undef taskState
+
+// Project Jade (G13): landing from the soaring screen plays Fly's landing animation.
+void SetFieldCallbackFlyIntoMap(void)
+{
+    gFieldCallback = FieldCallback_FlyIntoMap;
+}
 
 static void FieldCallback_FlyIntoMap(void)
 {
@@ -3339,6 +3346,7 @@ u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
+    JadeSurf_RememberMount(gFieldEffectArguments[0]); // Project Jade (G18-a): the Pokémon that used Surf is the mount
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
     return FALSE;

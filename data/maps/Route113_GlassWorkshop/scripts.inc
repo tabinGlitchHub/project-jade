@@ -23,6 +23,7 @@ Route113_GlassWorkshop_EventScript_ReenterWorkshopAfterSootSack::
 Route113_GlassWorkshop_EventScript_GlassWorker::
 	lock
 	faceplayer
+	call JadeTmGift_glass
 	goto_if_ge VAR_GLASS_WORKSHOP_STATE, 10, Route113_GlassWorkshop_EventScript_GiveItemAfterNoRoom
 	goto_if_eq VAR_GLASS_WORKSHOP_STATE, 2, Route113_GlassWorkshop_EventScript_CheckCollectedAsh
 	goto_if_eq VAR_GLASS_WORKSHOP_STATE, 1, Route113_GlassWorkshop_EventScript_ExplainSootSack

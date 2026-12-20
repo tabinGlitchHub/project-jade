@@ -7,6 +7,10 @@ Route116_TunnelersRestHouse_OnTransition:
 	end
 
 Route116_TunnelersRestHouse_EventScript_Tunneler1::
+	lock
+	faceplayer
+	call JadeTmGift_tunneler
+	release
 	msgbox Route116_TunnelersRestHouse_Text_WeHadToStopBoring, MSGBOX_NPC
 	end
 

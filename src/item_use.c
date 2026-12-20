@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_use.h"
+#include "jade_soar.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -310,6 +311,26 @@ static void ItemUseOnFieldCB_Bike(u8 taskId)
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
     DestroyTask(taskId);
+}
+
+// Project Jade (G13): the Eon Flute. Outdoors (where Fly works) it starts Fly's take-off, then soaring.
+static void ItemUseOnFieldCB_EonFlute(u8 taskId)
+{
+    DestroyTask(taskId);
+    JadeSoar_StartFromField();
+}
+
+void ItemUseOutOfBattle_EonFlute(u8 taskId)
+{
+    if (JadeSoar_CanUseHere())
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_EonFlute;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else
+    {
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    }
 }
 
 static bool32 CanFish(void)

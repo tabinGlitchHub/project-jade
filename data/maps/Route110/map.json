@@ -516,6 +516,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_UPGRADE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_30"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_89",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 34,
+      "y": 72,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_SIGNAL_BEAM",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_89"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_90",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 26,
+      "y": 90,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_AIR_CUTTER",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_90"
     }
   ],
   "warp_events": [

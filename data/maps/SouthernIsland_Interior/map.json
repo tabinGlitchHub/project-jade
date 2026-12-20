@@ -41,6 +41,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_SOUTHERN_ISLAND_UNCHOSEN_EON_DUO_MON"
+    },
+    {
+      "local_id": "LOCALID_JADE_EON_STEVEN",
+      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "x": 14,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeSoar_EventScript_EonSteven",
+      "flag": "FLAG_HIDE_JADE_LATIS"
+    },
+    {
+      "local_id": "LOCALID_JADE_EON_LATIOS",
+      "graphics_id": "OBJ_EVENT_GFX_LATIOS",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeSoar_EventScript_EonLatios",
+      "flag": "FLAG_HIDE_JADE_LATIS"
+    },
+    {
+      "local_id": "LOCALID_JADE_EON_LATIAS",
+      "graphics_id": "OBJ_EVENT_GFX_LATIAS",
+      "x": 17,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeSoar_EventScript_EonLatias",
+      "flag": "FLAG_HIDE_JADE_LATIS"
     }
   ],
   "warp_events": [
@@ -59,7 +101,26 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_5",
+      "var_value": "2",
+      "script": "JadeSoar_EventScript_EonIslandStay"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_5",
+      "var_value": "2",
+      "script": "JadeSoar_EventScript_EonIslandStay"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

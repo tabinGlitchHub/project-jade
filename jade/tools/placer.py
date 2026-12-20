@@ -21,6 +21,7 @@ from pathlib import Path
 
 import availability as av
 import mapview
+import tm_list
 
 ROOT = av.ROOT
 PAGE = Path(__file__).resolve().parent / "placer" / "index.html"
@@ -36,7 +37,7 @@ FORM_LABEL = {"isAlolanForm": "Alola", "isGalarianForm": "Galar", "isHisuianForm
 NEEDED_FORMS = ["SPECIES_ZIGZAGOON_GALAR", "SPECIES_MEOWTH_GALAR", "SPECIES_CORSOLA_GALAR",
                 "SPECIES_FARFETCHD_GALAR", "SPECIES_MR_MIME_GALAR", "SPECIES_WOOPER_PALDEA"]
 # Bumped when the page needs something new from the server; the page asks for a restart if it is older.
-SERVER_VERSION = 6  # 4: saves carry the file hash they were based on (stale pages get 409); 5: items; 6: evoItems
+SERVER_VERSION = 7  # 4: saves carry the file hash they were based on (stale pages get 409); 5: items; 6: evoItems
 METHOD_LABEL = {"land_mons": "Grass / cave", "water_mons": "Surf", "rock_smash_mons": "Rock Smash",
                 "fishing_mons": "Fishing"}
 
@@ -210,13 +211,38 @@ def static_data(w: av.World) -> dict:
         "neededForms": NEEDED_FORMS,
         "giftMaps": gift_maps,
         # Items for item balls and hidden items (G3-i): every real item, by name.
-        "items": sorted(({"const": c, "name": n} for c, n in w.item_name.items()
-                         if c != "ITEM_NONE" and n and not n.startswith("?")), key=lambda i: i["name"].lower()),
+        "items": page_items(w),
         "evoItems": evo_items(w),
         "serverVersion": SERVER_VERSION,
         # Hours of each time of day for OW_TIMES_OF_DAY = GEN_6 (include/constants/rtc.h, the "<= GEN_6" block).
         "timeHours": {"morning": "4:00-11:00", "day": "11:00-18:00", "evening": "18:00-21:00", "night": "21:00-4:00"},
     }
+
+
+def tm_items(w: av.World) -> dict[str, dict]:
+    """Goal 15: the TM items under the names the scripts use. gamedata lists them as ITEM_TM01.. with names TM001..; the game's
+    scripts and the source scan say ITEM_TM_<MOVE>. The page shows "TM053 Natural Gift" (the slot is the TM's number)."""
+    out = {}
+    by_const = {m["const"]: m for m in w.moves.values()}
+    for n, mv in enumerate(tm_list.load_list(), 1):
+        old = f"ITEM_TM{n:02d}" if n < 100 else f"ITEM_TM{n}"
+        move = by_const.get(mv, {}).get("name", mv.removeprefix("MOVE_").title())
+        out[old] = {"const": "ITEM_TM_" + mv.removeprefix("MOVE_"), "name": f"TM{n:03d} {move}"}
+    return out
+
+
+def page_items(w: av.World) -> list[dict]:
+    tms = tm_items(w)
+    items = []
+    for c, n in w.item_name.items():
+        if c == "ITEM_NONE" or not n or n.startswith("?"):
+            continue
+        if re.fullmatch(r"ITEM_TM\d+", c):
+            if c in tms:
+                items.append(tms[c])
+            continue
+        items.append({"const": c, "name": n})
+    return sorted(items, key=lambda i: i["name"].lower())
 
 
 def status(w: av.World, placements: dict | None) -> dict:

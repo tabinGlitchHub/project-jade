@@ -4,6 +4,7 @@ SlateportCity_PokemonFanClub_MapScripts::
 SlateportCity_PokemonFanClub_EventScript_Chairman::
 	lock
 	faceplayer
+	call JadeTmGift_fanclub
 	goto_if_unset FLAG_ENTERED_CONTEST, SlateportCity_PokemonFanClub_EventScript_ChairmanNotEnteredContest
 	call_if_unset FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN, SlateportCity_PokemonFanClub_EventScript_MeetChairman
 	switch VAR_SLATEPORT_FAN_CLUB_STATE

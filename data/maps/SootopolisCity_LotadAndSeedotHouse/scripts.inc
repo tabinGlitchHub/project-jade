@@ -46,6 +46,10 @@ SootopolisCity_LotadAndSeedotHouse_EventScript_NoRoomForElixir1::
 	end
 
 SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother::
+	lock
+	faceplayer
+	call JadeTmGift_lotad
+	release
 	special GetLotadSizeRecordInfo
 	lock
 	faceplayer

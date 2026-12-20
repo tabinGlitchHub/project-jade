@@ -12,7 +12,7 @@ flowchart TD
     SM --> NGI["NewGameInitData<br/>new_game.c (wipes the save)"]
     NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE,<br/>DexNav off → FLAG_JADE_DEXNAV_OFF<br/>locked for the whole run"]
     LK --> TR["Moving truck → Littleroot"]
-    TR -->|"optional, any time,<br/>map always open"| PARK["Littleroot park → C<br/>gatehouse on Littleroot's west side"]
+    TR -->|"optional, any time,<br/>map always open"| PARK["Littleroot park → C<br/>house west of Littleroot"]
     TR --> R101["Route 101: Birch event,<br/>pick starter<br/>battle_setup.c: CB2_GiveStarter"]
     R101 --> HAS{"Party already holds<br/>a park Pokémon?"}
     HAS -->|"yes"| FIX["Move starter to slot 1<br/>before CB2_StartFirstBattle<br/>JadePark_PutStarterFirst"]
@@ -60,7 +60,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    GATE["Littleroot open-sided gate: walk left<br/>into (2,18) → park (15,6)<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
+    GATE["House west of Littleroot (entrance map, user-painted):<br/>door (3,12) → park (14,6);<br/>park gate (15,6) → back out the door<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
     EN --> RUNTYPE{"This run's mode"}
     RUNTYPE -->|"not Nuzlocke (Q-c)"| QUIET["Nothing appears<br/>attendant: 'quiet'"]
     RUNTYPE -->|"Nuzlocke"| EMP{"Park list empty?<br/>(fresh New Game, or the<br/>lost run caught nothing)"}

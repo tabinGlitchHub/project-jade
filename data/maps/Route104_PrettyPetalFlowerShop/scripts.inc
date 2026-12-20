@@ -65,7 +65,7 @@ Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl::
 	goto_if_unset FLAG_RECEIVED_WAILMER_PAIL, Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail
 	call JadeGifts_EventScript_FlowerShopSunStone @ Project Jade (G3-j)
 	msgbox Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
-	release
+	goto Route104_PrettyPetalFlowerShop_EventScript_OfferMulch
 	end
 
 Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail::
@@ -75,8 +75,45 @@ Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail::
 	msgbox Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_WAILMER_PAIL
 	call JadeGifts_EventScript_FlowerShopSunStone @ Project Jade (G3-j)
+	goto Route104_PrettyPetalFlowerShop_EventScript_OfferMulch
+	end
+
+@ Project Jade (G3-j follow-up): the Wailmer Pail girl also sells MULCH (decision G16-b). All eight kinds at their Gen 6 price (200),
+@ which is what src/data/items.h already holds.
+Route104_PrettyPetalFlowerShop_EventScript_OfferMulch::
+	msgbox Route104_PrettyPetalFlowerShop_Text_OfferMulch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route104_PrettyPetalFlowerShop_EventScript_NoMulch
+	message gText_PlayerWhatCanIDoForYou
+	waitmessage
+	pokemart Route104_PrettyPetalFlowerShop_Pokemart_Mulch
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
+
+Route104_PrettyPetalFlowerShop_EventScript_NoMulch::
+	msgbox Route104_PrettyPetalFlowerShop_Text_NoMulch, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+Route104_PrettyPetalFlowerShop_Pokemart_Mulch:
+	.2byte ITEM_GROWTH_MULCH
+	.2byte ITEM_DAMP_MULCH
+	.2byte ITEM_STABLE_MULCH
+	.2byte ITEM_GOOEY_MULCH
+	.2byte ITEM_RICH_MULCH
+	.2byte ITEM_SURPRISE_MULCH
+	.2byte ITEM_BOOST_MULCH
+	.2byte ITEM_AMAZE_MULCH
+	pokemartlistend
+
+Route104_PrettyPetalFlowerShop_Text_OfferMulch:
+	.string "I sell MULCH for BERRY plants, too.\n"
+	.string "Would you like some?$"
+
+Route104_PrettyPetalFlowerShop_Text_NoMulch:
+	.string "Just ask whenever your BERRY plants\n"
+	.string "need a little help.$"
 
 Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl::
 	lock

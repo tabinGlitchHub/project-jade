@@ -651,7 +651,11 @@ gSpecials::
 	def_special JadeChampion_StartDefence
 	def_special JadeChampion_LoseTitleForAbsence
 	@ Project Jade, goal 12: Black Belt Riki on Route 106 (src/jade_riki.c)
+	def_special JadeSoar_DebugPartnerInParty
+	def_special JadeSoar_StartRoamer
 	def_special JadeRiki_StartTrial
 	def_special JadeRiki_EndTrial
 	def_special JadeRiki_SetIvSpecial
 	def_special JadeRiki_ResetEvsSpecial
+	def_special JadeBag_ConvertOwnedTm
+	def_special JadeBag_ConvertOwnedTmHidden

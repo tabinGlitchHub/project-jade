@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE101",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_LITTLEROOT_PARK_ENTRANCE",
+      "offset": 0,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -151,13 +156,6 @@
       "elevation": 0,
       "dest_map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
       "dest_warp_id": "0"
-    },
-    {
-      "x": 2,
-      "y": 18,
-      "elevation": 0,
-      "dest_map": "MAP_LITTLEROOT_PARK",
-      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -275,14 +273,6 @@
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "LittlerootTown_EventScript_MaysHouseSign"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 17,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "LittlerootTown_EventScript_ParkSign"
     }
   ]
 }

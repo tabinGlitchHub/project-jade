@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soaring map painter</title>
+<style>
+  :root { --bg:#16181d; --panel:#1f232b; --line:#323844; --text:#e6e8ec; --dim:#9aa3b2; --accent:#5aa9ff; --warn:#ffb454; --bad:#ff6b6b; --ok:#6bd68a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:13px/1.35 system-ui, "Segoe UI", sans-serif; }
+  body { display:grid; grid-template-rows:auto 1fr auto; grid-template-columns:1fr 340px; height:100vh; }
+  header { grid-column:1 / 3; display:flex; gap:6px; align-items:center; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0 10px 0 0; font-weight:600; }
+  .grp { display:flex; gap:2px; align-items:center; padding-right:8px; margin-right:4px; border-right:1px solid var(--line); }
+  .grp:last-child { border-right:0; }
+  button, select { background:#2a303b; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:4px 8px; font:inherit; cursor:pointer; }
+  button:hover { border-color:#4a5262; }
+  button.on { background:#24405f; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  label.tg { display:flex; gap:4px; align-items:center; color:var(--dim); cursor:pointer; padding:0 4px; user-select:none; }
+  #save { color:var(--dim); min-width:120px; }
+  #save.bad { color:var(--bad); }
+  #view { position:relative; overflow:hidden; background:#0d0f12; }
+  #cv { position:absolute; inset:0; image-rendering:pixelated; cursor:crosshair; }
+  aside { background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  aside section { padding:8px 10px; border-bottom:1px solid var(--line); }
+  aside h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--dim); margin:0 0 6px; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+  aside h2 small { text-transform:none; letter-spacing:0; font-weight:400; }
+  #brushBox { display:flex; gap:10px; align-items:flex-start; }
+  #brushCv { background:#0d0f12; border:1px solid var(--line); image-rendering:pixelated; flex:none; }
+  #brushInfo { color:var(--dim); font-size:12px; word-break:break-word; }
+  .recs { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:6px; min-height:34px; }
+  .recs canvas { width:32px; height:32px; image-rendering:pixelated; border:1px solid transparent; border-radius:3px; cursor:pointer; background:#0d0f12; }
+  .recs canvas:hover { border-color:var(--accent); }
+  .rec { position:relative; }
+  .rec span { position:absolute; right:1px; bottom:1px; font-size:9px; background:rgba(0,0,0,.7); padding:0 2px; border-radius:2px; pointer-events:none; }
+  .sub { color:var(--dim); font-size:11px; margin:2px 0 3px; }
+  .tabs { display:flex; gap:2px; padding:6px 10px 0; }
+  .tabs button { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  #tabBody { flex:1; min-height:0; display:flex; flex-direction:column; }
+  #tilesTab, #patchTab { flex:1; min-height:0; display:flex; flex-direction:column; padding:6px 10px; gap:6px; }
+  #palWrap { flex:1; overflow:auto; background:#0d0f12; border:1px solid var(--line); }
+  #palCv { display:block; image-rendering:pixelated; cursor:pointer; }
+  #patchList { flex:1; overflow:auto; }
+  .pgroup { color:var(--dim); font-size:11px; text-transform:uppercase; margin:8px 0 4px; }
+  .patches { display:flex; flex-wrap:wrap; gap:6px; }
+  .patch { background:#0d0f12; border:1px solid var(--line); border-radius:4px; padding:3px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .patch:hover { border-color:var(--accent); }
+  .patch canvas { image-rendering:pixelated; }
+  .patch span { font-size:10px; color:var(--dim); max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  footer { grid-column:1 / 3; padding:4px 10px; background:var(--panel); border-top:1px solid var(--line); color:var(--dim); font-size:12px; display:flex; gap:16px; white-space:nowrap; overflow:hidden; }
+  #modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:10; }
+  #modal > div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 18px; width:min(720px, 92vw); max-height:86vh; overflow:auto; }
+  #modal pre { background:#0d0f12; padding:8px; border-radius:5px; white-space:pre-wrap; font-size:11px; max-height:50vh; overflow:auto; }
+  #modal h3 { margin:0 0 8px; }
+  kbd { background:#2a303b; border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:11px; }
+  #help td { padding:2px 8px 2px 0; vertical-align:top; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); font-size:15px; color:var(--dim); z-index:20; }
+  #try { position:fixed; inset:0; background:rgba(5,6,8,.88); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; z-index:15; }
+  #try .bar { display:flex; gap:10px; align-items:center; color:var(--dim); flex-wrap:wrap; justify-content:center; }
+  #tryCv { image-rendering:pixelated; border:2px solid #333; background:#000; }
+  #tryInfo { color:var(--text); font-size:13px; min-height:18px; }
+  #banner { display:none; background:#5a2a2a; color:#fff; padding:6px 10px; grid-column:1 / 3; }
+</style>
+</head>
+<body>
+<div id="loading">Loading the soaring map…</div>
+<header>
+  <h1>Soaring map painter</h1>
+  <div class="grp" id="tools">
+    <button data-tool="brush" title="Brush: paint the brush (B or 1). Shift+drag fills a box.">Brush <kbd>B</kbd></button>
+    <button data-tool="rect" title="Rectangle: fill a box with the brush (R or 2)">Rect <kbd>R</kbd></button>
+    <button data-tool="fill" title="Fill: flood the area of the same metatile (F or 3)">Fill <kbd>F</kbd></button>
+    <button data-tool="pick" title="Pick: click a cell, or drag a box, to take it as the brush (I or 4). Right mouse or Alt+click picks with any tool.">Pick <kbd>I</kbd></button>
+    <button data-tool="erase" title="Erase: give cells back to the base fill (E or 5; E again changes the size)">Erase <kbd>E</kbd></button>
+    <button data-tool="walls" title="Walls: drag to let the rider fly further (moves the wall out); Shift+drag pulls the wall in (W or 6). The real maps always stay flyable.">Walls <kbd>W</kbd></button>
+    <select id="eraseSize" title="Size for a one-tile brush, the eraser and the wall tool (press the tool's key again, or , and .)"><option value="1">1×1</option><option value="3">3×3</option><option value="5">5×5</option><option value="7">7×7</option><option value="15">15×15</option></select>
+    <button id="resetWalls" title="Put every wall back where the tool computed it">Reset walls</button>
+  </div>
+  <div class="grp">
+    <button id="zoomOut" title="Zoom out (-)">−</button>
+    <span id="zoomLbl" style="min-width:44px;text-align:center"></span>
+    <button id="zoomIn" title="Zoom in (+)">+</button>
+  </div>
+  <div class="grp">
+    <label class="tg" title="Show the soaring map's 1/4 drawing at every zoom (G)"><input type="checkbox" id="tgGame">Game look</label>
+    <label class="tg" title="Outline the flight bounds: where the rider is stopped (always shown with the Walls tool)"><input type="checkbox" id="tgWalls">Wall line</label>
+    <label class="tg" title="Outline the real maps (M)"><input type="checkbox" id="tgMaps" checked>Map edges</label>
+    <label class="tg" title="Mark cells you have painted (P)"><input type="checkbox" id="tgMarks">Mark painted</label>
+    <label class="tg" title="Leave the real maps' cells alone: paint only the gaps (L)"><input type="checkbox" id="tgLock" checked>Lock maps</label>
+  </div>
+  <div class="grp">
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+    <button id="clearPaint" title="Remove all your painted cells (the wall edits stay); Undo brings them back">Clear painting</button>
+  </div>
+  <div class="grp">
+    <span id="save">loaded</span>
+    <button id="tryBtn" title="Fly over the map as the game shows it, from the middle of this view (T)">Try ▶ <kbd>T</kbd></button>
+    <button id="export" title="Write the map into the game's data (soarmap.py --export); then build">Export to game</button>
+    <button id="helpBtn" title="Controls (H)">?</button>
+  </div>
+</header>
+<div id="banner"></div>
+<div id="view"><canvas id="cv"></canvas></div>
+<aside>
+  <section>
+    <h2>Brush <small id="brushSize"></small></h2>
+    <div id="brushBox"><canvas id="brushCv" width="96" height="96"></canvas><div id="brushInfo"></div></div>
+    <div style="margin-top:6px;display:flex;gap:4px">
+      <button id="savePatch" title="Keep this brush in My patches">Save as patch</button>
+    </div>
+  </section>
+  <section>
+    <h2>Recommended <small id="recPair"></small></h2>
+    <div class="sub" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span id="fitsLbl">Fits here: rest the cursor on a cell</span><button id="pinBtn" title="Keep the list on the cell under the cursor (Q)" style="padding:1px 6px">Pin <kbd>Q</kbd></button></div>
+    <div class="recs" id="recFits"></div>
+    <div class="sub">Used with the brush tile on the maps</div>
+    <div class="recs" id="recCo"></div>
+    <div class="sub">Same kind (behaviour and look)</div>
+    <div class="recs" id="recKind"></div>
+  </section>
+  <div class="tabs"><button id="tabTiles" class="on">Tileset</button><button id="tabPatches">Patches</button></div>
+  <div id="tabBody">
+    <div id="tilesTab">
+      <div style="display:flex;gap:6px;align-items:center">
+        <select id="pairSel" style="flex:1"></select>
+        <label class="tg" title="Darken metatiles no map uses"><input type="checkbox" id="tgDim" checked>dim unused</label>
+      </div>
+      <div class="sub">Click a metatile, or drag a box for a multi-tile brush.</div>
+      <div id="palWrap"><canvas id="palCv"></canvas></div>
+    </div>
+    <div id="patchTab" style="display:none">
+      <div style="display:flex;gap:6px;align-items:center">
+        <select id="patchTheme" style="flex:1">
+          <option value="">All kinds</option><option value="mine">My patches</option><option value="building">Buildings</option>
+          <option value="trees">Trees</option><option value="ground">Ground</option><option value="water">Water</option><option value="rock">Rock</option>
+        </select>
+      </div>
+      <div class="sub">Patches for the tileset above: blocks the real maps repeat, and buildings.</div>
+      <div id="patchList"></div>
+    </div>
+  </div>
+</aside>
+<footer><span id="stCell"></span><span id="stWhat"></span><span id="stTile"></span><span id="stCount"></span>
+  <span style="margin-left:auto">B brush (B again: size) · R rect · F fill · I pick · E erase · W walls · Q pin fits · right-click/Alt pick · Shift+drag box · T try · ? all keys</span></footer>
+<div id="modal"><div id="modalBody"></div></div>
+<div id="try">
+  <div class="bar"><b style="color:var(--text)">Try it</b>
+    <span><kbd>←↑→↓</kbd> or <kbd>WASD</kbd> fly · hold <kbd>Shift</kbd> faster (R) · hold <kbd>Z</kbd> slower (L) · <kbd>Esc</kbd> back to painting</span></div>
+  <div class="bar">
+    <select id="tryMon"><option value="latias">Latias</option><option value="latios">Latios</option></select>
+    <select id="tryRider"><option value="brendan">Brendan</option><option value="may">May</option></select>
+    <label class="tg"><input type="checkbox" id="tryShade">Shade outside the walls <kbd>O</kbd></label>
+    <label class="tg"><input type="checkbox" id="tryLine">Wall line <kbd>V</kbd></label>
+    <button id="tryClose">Back to painting</button>
+  </div>
+  <canvas id="tryCv" width="240" height="160"></canvas>
+  <div id="tryInfo"></div>
+  <div class="bar sub">The GBA screen (240×160), the camera and the walls as src/jade_soar.c has them, with your painting as it is now (the game's colours come after Export).</div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CLS = ["water", "ground", "trees", "rock"];
+const ZOOMS = [1, 2, 4, 8, 16, 32];
+const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];     // N E S W, as the server's adjacency
+let D, W, H, PR;                                     // data, world size, atlas slots per row
+let basePair, baseMid, isMap, autoIn;
+const boundOv = new Map();                           // cell -> 1 (flyable) / 0 (wall): the user's wall edits
+let fitCell = null, fitPinned = false, dwell = 0;    // the cell "Fits here" is about
+const paint = new Map();                             // cell index -> [pair, mid]
+let myPatches = [];
+let fileHash = "none";
+const atlas16 = [], atlas4 = [], atlas4Data = [];
+let world4, w4ctx, wallC, wallCtx, shadeC, shadeCtx, markC, markCtx;
+const cam = { x: 0, y: 0, z: 4 };
+let tool = "brush";
+let brush = null;                                    // {w, h, cells: [[p, m] | null]}
+let palPair = 0;
+let hover = null;                                    // [x, y]
+const undoStack = [], redoStack = [];
+let stroke = null;                                   // Map idx -> {before, after}
+let drag = null;
+let dirty = false, saveTimer = null, saving = false;
+let needDraw = true;
+
+// ------------------------------------------------------------------ helpers
+function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+const bit = (u8, i) => (u8[i >> 3] >> (i & 7)) & 1;
+const inB = i => boundOv.has(i) ? boundOv.get(i) : bit(autoIn, i);   // may the rider fly over cell i?
+const cur = i => paint.get(i) || [basePair[i], baseMid[i]];
+const same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+const P = p => D.pairs[p];
+function mapAt(x, y) { return D.maps.find(m => x >= m.x && x < m.x + m.w && y >= m.y && y < m.y + m.h); }
+function loadImg(src) { return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; }); }
+function canPaint(i) { return !($("tgLock").checked && bit(isMap, i)); }
+
+// ------------------------------------------------------------------ load
+async function load() {
+  const r = await fetch("/api/data");
+  D = await r.json();
+  W = D.W; H = D.H; PR = D.perRow;
+  basePair = new Uint16Array(b64(D.basePair).buffer);
+  baseMid = new Uint16Array(b64(D.baseMid).buffer);
+  isMap = b64(D.isMap); autoIn = b64(D.inside);
+  fileHash = D.fileHash;
+  const imgs = await Promise.all(D.pairs.flatMap((_, p) => [loadImg(`/atlas/${p}_16.png`), loadImg(`/atlas/${p}_4.png`)]));
+  D.pairs.forEach((_, p) => {
+    atlas16[p] = imgs[2 * p]; atlas4[p] = imgs[2 * p + 1];
+    const c = document.createElement("canvas"); c.width = atlas4[p].width; c.height = atlas4[p].height;
+    const x = c.getContext("2d"); x.drawImage(atlas4[p], 0, 0);
+    atlas4Data[p] = x.getImageData(0, 0, c.width, c.height);
+  });
+  // the user's file: tileset names -> this session's pair numbers
+  const keyOf = k => k.join("|");
+  const sess = new Map(D.pairs.map((p, i) => [keyOf(p.key), i]));
+  const f = D.paint || {};
+  const map = (f.tilesets || []).map(k => sess.has(keyOf(k)) ? sess.get(keyOf(k)) : -1);
+  let dropped = 0;
+  for (const [x, y, t, m] of f.cells || []) {
+    const p = map[t];
+    if (p === undefined || p < 0 || x < 0 || y < 0 || x >= W || y >= H) { dropped++; continue; }
+    paint.set(y * W + x, [p, m]);
+  }
+  myPatches = (f.patches || []).map(pt => ({ name: pt.name, w: pt.w, h: pt.h,
+    cells: pt.cells.map(c => c && map[c[0]] >= 0 ? [map[c[0]], c[1]] : null) }));
+  for (const [x, y] of (f.bounds || {}).add || []) { const i = y * W + x; if (x > 0 && y > 0 && x < W - 1 && y < H - 1 && !bit(autoIn, i)) boundOv.set(i, 1); }
+  for (const [x, y] of (f.bounds || {}).remove || []) { const i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && bit(autoIn, i) && !bit(isMap, i)) boundOv.set(i, 0); }
+  if (dropped) banner(`${dropped} painted cells use a tileset no map has any more; they are left out (and dropped at the next save).`);
+  buildWorld4(); buildWalls(); buildMarks();
+  // pairs dropdown
+  $("pairSel").innerHTML = D.pairs.map((p, i) => `<option value="${i}">${p.name}</option>`).join("");
+  // start over Littleroot
+  const lr = D.maps.find(m => m.id === "MAP_LITTLEROOT_TOWN") || D.maps[0];
+  resize();
+  cam.z = 8;
+  cam.x = lr.x + lr.w / 2 - $("cv").width / cam.z / 2;
+  cam.y = lr.y + lr.h / 2 - $("cv").height / cam.z / 2;
+  setPalPair(basePair[(lr.y + 2) * W + lr.x + 2]);
+  setBrush({ w: 1, h: 1, cells: [[basePair[(lr.y + 2) * W + lr.x + 2], baseMid[(lr.y + 2) * W + lr.x + 2]]] });
+  setTool("brush");
+  updateZoomLbl(); updateCount(); updateUndo();
+  $("loading").style.display = "none";
+  needDraw = true;
+}
+
+function buildWorld4() {
+  world4 = document.createElement("canvas"); world4.width = W * 4; world4.height = H * 4;
+  w4ctx = world4.getContext("2d");
+  const img = w4ctx.createImageData(W * 4, H * 4), out = img.data, rw = W * 16;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const [p, m] = cur(y * W + x), src = atlas4Data[p], sw = src.width * 4, sd = src.data;
+    const sx = (m % PR) * 4, sy = Math.floor(m / PR) * 4;
+    for (let dy = 0; dy < 4; dy++) {
+      let so = (sy + dy) * sw + sx * 4, o = (y * 4 + dy) * rw + x * 16;
+      for (let k = 0; k < 16; k++) out[o + k] = sd[so + k];
+    }
+  }
+  w4ctx.putImageData(img, 0, 0);
+}
+function drawCell4(i) {
+  const [p, m] = cur(i), x = i % W, y = Math.floor(i / W);
+  w4ctx.drawImage(atlas4[p], (m % PR) * 4, Math.floor(m / PR) * 4, 4, 4, x * 4, y * 4, 4, 4);
+}
+function buildWalls() {                              // the wall line (last flyable cells) and the shade outside
+  wallC = document.createElement("canvas"); wallC.width = W; wallC.height = H; wallCtx = wallC.getContext("2d");
+  shadeC = document.createElement("canvas"); shadeC.width = W; shadeC.height = H; shadeCtx = shadeC.getContext("2d");
+  const wi = wallCtx.createImageData(W, H), si = shadeCtx.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) {
+    if (!inB(i)) { si.data[4 * i + 3] = 120; continue; }
+    if (isEdge(i)) { wi.data[4 * i] = 255; wi.data[4 * i + 1] = 70; wi.data[4 * i + 2] = 70; wi.data[4 * i + 3] = 255; }
+  }
+  wallCtx.putImageData(wi, 0, 0); shadeCtx.putImageData(si, 0, 0);
+  wallCtx.fillStyle = "#ff4646"; shadeCtx.fillStyle = "rgba(0,0,0,.47)";
+}
+function isEdge(i) {
+  const x = i % W, y = Math.floor(i / W);
+  return DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx < 0 || ny < 0 || nx >= W || ny >= H || !inB(ny * W + nx); });
+}
+function wallPx(i) {                                  // redraw cell i of both wall canvases
+  const x = i % W, y = Math.floor(i / W);
+  wallCtx.clearRect(x, y, 1, 1); shadeCtx.clearRect(x, y, 1, 1);
+  if (!inB(i)) shadeCtx.fillRect(x, y, 1, 1); else if (isEdge(i)) wallCtx.fillRect(x, y, 1, 1);
+}
+function buildMarks() {
+  markC = document.createElement("canvas"); markC.width = W; markC.height = H;
+  markCtx = markC.getContext("2d"); markCtx.fillStyle = "#ff3df2";
+  for (const i of paint.keys()) markCtx.fillRect(i % W, Math.floor(i / W), 1, 1);
+}
+
+// ------------------------------------------------------------------ drawing
+function resize() {
+  const v = $("view"), c = $("cv");
+  c.width = v.clientWidth; c.height = v.clientHeight;
+  needDraw = true;
+}
+function draw() {
+  needDraw = false;
+  const c = $("cv"), g = c.getContext("2d"), z = cam.z, vw = c.width, vh = c.height;
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = "#0d0f12"; g.fillRect(0, 0, vw, vh);
+  const x0 = Math.max(0, Math.floor(cam.x)), y0 = Math.max(0, Math.floor(cam.y));
+  const x1 = Math.min(W, Math.ceil(cam.x + vw / z)), y1 = Math.min(H, Math.ceil(cam.y + vh / z));
+  const ox = (x0 - cam.x) * z, oy = (y0 - cam.y) * z;
+  if (z < 8 || $("tgGame").checked) {
+    g.imageSmoothingEnabled = z < 4;
+    g.drawImage(world4, cam.x * 4, cam.y * 4, vw / z * 4, vh / z * 4, 0, 0, vw, vh);
+    g.imageSmoothingEnabled = false;
+  } else {
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const [p, m] = cur(y * W + x);
+      g.drawImage(atlas16[p], (m % PR) * 16, Math.floor(m / PR) * 16, 16, 16,
+                  Math.round(ox + (x - x0) * z), Math.round(oy + (y - y0) * z), z, z);
+    }
+  }
+  if (tool === "walls") {
+    g.drawImage(shadeC, cam.x, cam.y, vw / z, vh / z, 0, 0, vw, vh);
+  }
+  if ($("tgWalls").checked || tool === "walls") {
+    g.globalAlpha = 0.55;
+    g.drawImage(wallC, cam.x, cam.y, vw / z, vh / z, 0, 0, vw, vh);
+    g.globalAlpha = 1;
+  }
+  if ($("tgMarks").checked) {
+    g.globalAlpha = 0.45;
+    g.drawImage(markC, cam.x, cam.y, vw / z, vh / z, 0, 0, vw, vh);
+    g.globalAlpha = 1;
+  }
+  if (z >= 16) {                                    // cell grid
+    g.strokeStyle = "rgba(0,0,0,.18)"; g.lineWidth = 1; g.beginPath();
+    for (let x = x0; x <= x1; x++) { const sx = Math.round((x - cam.x) * z) + .5; g.moveTo(sx, 0); g.lineTo(sx, vh); }
+    for (let y = y0; y <= y1; y++) { const sy = Math.round((y - cam.y) * z) + .5; g.moveTo(0, sy); g.lineTo(vw, sy); }
+    g.stroke();
+  }
+  if ($("tgMaps").checked) {
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1; g.setLineDash([4, 3]);
+    for (const m of D.maps) g.strokeRect(Math.round((m.x - cam.x) * z) + .5, Math.round((m.y - cam.y) * z) + .5, m.w * z, m.h * z);
+    g.setLineDash([]);
+  }
+  // landing spots
+  g.font = "11px system-ui"; g.textBaseline = "middle";
+  for (const s of D.spots) {
+    const sx = (s.x - cam.x) * z, sy = (s.y - cam.y) * z;
+    if (sx < -60 || sy < -20 || sx > vw + 60 || sy > vh + 20) continue;
+    g.fillStyle = s.kind === "town" ? "#ffd54a" : s.kind === "route" ? "#7fd4ff" : s.kind === "special" ? "#ff9b5a" : "#c49bff";
+    g.beginPath(); g.arc(sx, sy, Math.max(3, z * .6), 0, 7); g.fill();
+    g.strokeStyle = "#000"; g.stroke();
+    if (z >= 4) { g.fillStyle = "rgba(0,0,0,.6)"; const tw = g.measureText(s.name).width; g.fillRect(sx + 7, sy - 7, tw + 6, 14); g.fillStyle = "#fff"; g.fillText(s.name, sx + 10, sy); }
+  }
+  // the cell "Fits here" is about
+  if (fitCell) {
+    g.strokeStyle = "#ffd54a"; g.lineWidth = 2; g.setLineDash(fitPinned ? [] : [3, 3]);
+    g.strokeRect((fitCell[0] - cam.x) * z, (fitCell[1] - cam.y) * z, z, z); g.setLineDash([]);
+  }
+  // the brush or the box under the cursor
+  if (drag && (drag.kind === "rect" || drag.kind === "pickbox")) {
+    const [ax, ay, bx, by] = box(drag.start, drag.end);
+    g.strokeStyle = drag.kind === "rect" ? "#5aa9ff" : "#ffd54a"; g.lineWidth = 2;
+    g.strokeRect((ax - cam.x) * z, (ay - cam.y) * z, (bx - ax + 1) * z, (by - ay + 1) * z);
+  } else if (hover) {
+    const [hx, hy] = hover;
+    let w = 1, h = 1, sx = hx, sy = hy;
+    if (tool === "brush" && brush) { w = brush.w; h = brush.h; }
+    if (bigBrush()) { const r = +$("eraseSize").value; w = h = r; sx = hx - (r >> 1); sy = hy - (r >> 1); }
+    if (tool === "erase" || tool === "walls") { const r = +$("eraseSize").value; w = h = r; sx = hx - (r >> 1); sy = hy - (r >> 1); }
+    if (tool === "brush" && brush && z >= 8 && !bigBrush()) {
+      g.globalAlpha = .6;
+      brush.cells.forEach((c, k) => { if (!c) return; const bx = sx + k % brush.w, by = sy + Math.floor(k / brush.w);
+        g.drawImage(atlas16[c[0]], (c[1] % PR) * 16, Math.floor(c[1] / PR) * 16, 16, 16, (bx - cam.x) * z, (by - cam.y) * z, z, z); });
+      g.globalAlpha = 1;
+    }
+    g.strokeStyle = tool === "erase" ? "#ff6b6b" : tool === "walls" ? "#ffd54a" : "#fff"; g.lineWidth = 1;
+    g.strokeRect(Math.round((sx - cam.x) * z) + .5, Math.round((sy - cam.y) * z) + .5, w * z, h * z);
+  }
+}
+function loop() { if (needDraw) draw(); requestAnimationFrame(loop); }
+
+// ------------------------------------------------------------------ editing
+function setCell(i, v) {                              // v: [p, m] or null (back to the automatic fill)
+  const before = paint.get(i) || null;
+  if (same(before, v) || (!before && !v)) return;
+  if (!stroke.has(i)) stroke.set(i, { before, after: v });
+  else stroke.get(i).after = v;
+  apply(i, v);
+}
+function apply(k, v) {                                 // k < 0: a wall edit of cell -k-1
+  if (k < 0) { applyB(-k - 1, v); return; }
+  const i = k;
+  if (v) paint.set(i, v); else paint.delete(i);
+  drawCell4(i);
+  const x = i % W, y = Math.floor(i / W);
+  if (v) markCtx.fillRect(x, y, 1, 1); else markCtx.clearRect(x, y, 1, 1);
+}
+function canBound(i, v) {
+  const x = i % W, y = Math.floor(i / W);
+  if (x <= 0 || y <= 0 || x >= W - 1 || y >= H - 1) return false;    // the picture's outer ring stays outside
+  return v === 1 || !bit(isMap, i);                                  // the real maps always stay flyable
+}
+function setBound(i, v) {                              // v: 1 flyable, 0 wall
+  if (!canBound(i, v)) return;
+  const before = boundOv.has(i) ? boundOv.get(i) : null, after = v === bit(autoIn, i) ? null : v;
+  if (before === after) return;
+  const k = -i - 1;
+  if (!stroke.has(k)) stroke.set(k, { before, after }); else stroke.get(k).after = after;
+  applyB(i, after);
+}
+function applyB(i, v) {
+  if (v === null) boundOv.delete(i); else boundOv.set(i, v);
+  wallPx(i);
+  const x = i % W, y = Math.floor(i / W);
+  for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < H) wallPx(ny * W + nx); }
+  wallsChanged = true;
+}
+function wallsAt(x, y, add) {
+  const r = +$("eraseSize").value, h = r >> 1;
+  for (let dy = -h; dy <= h; dy++) for (let dx = -h; dx <= h; dx++) {
+    const cx = x + dx, cy = y + dy;
+    if (cx >= 0 && cy >= 0 && cx < W && cy < H) setBound(cy * W + cx, add ? 1 : 0);
+  }
+}
+let wallsChanged = false;
+function checkPieces() {                               // the flight area must stay one piece, or the rider is trapped
+  const lab = new Int32Array(W * H), sizes = [0], sums = [[0, 0]];
+  let n = 0;
+  for (let s0 = 0; s0 < W * H; s0++) {
+    if (lab[s0] || !inB(s0)) continue;
+    n++; sizes.push(0); sums.push([0, 0]);
+    const q = [s0]; lab[s0] = n;
+    while (q.length) {
+      const i = q.pop(), x = i % W, y = (i - x) / W;
+      sizes[n]++; sums[n][0] += x; sums[n][1] += y;
+      if (x > 0 && !lab[i - 1] && inB(i - 1)) { lab[i - 1] = n; q.push(i - 1); }
+      if (x < W - 1 && !lab[i + 1] && inB(i + 1)) { lab[i + 1] = n; q.push(i + 1); }
+      if (y > 0 && !lab[i - W] && inB(i - W)) { lab[i - W] = n; q.push(i - W); }
+      if (y < H - 1 && !lab[i + W] && inB(i + W)) { lab[i + W] = n; q.push(i + W); }
+    }
+  }
+  if (n <= 1) { stickyBanner(""); return; }
+  let main = 1; for (let k = 2; k <= n; k++) if (sizes[k] > sizes[main]) main = k;
+  const others = []; for (let k = 1; k <= n; k++) if (k !== main) others.push([Math.round(sums[k][0] / sizes[k]), Math.round(sums[k][1] / sizes[k]), sizes[k]]);
+  stickyBanner(`The flight area is in ${n} pieces, cut off from each other (the rider would be stuck in one or never reach it): ` +
+    others.map(([x, y, c]) => `<a href="#" data-go="${x},${y}">${c} cells near ${x}, ${y}</a>`).join(", ") +
+    `. Join them with the Walls tool (or Undo); Export refuses until then.`);
+}
+function stickyBanner(html) {
+  const b = $("banner"); b.innerHTML = html; b.style.display = html ? "block" : "none"; b.dataset.sticky = html ? "1" : "";
+}
+$("banner").addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault();
+  const [x, y] = a.dataset.go.split(",").map(Number), c = $("cv");
+  cam.x = x - c.width / cam.z / 2; cam.y = y - c.height / cam.z / 2; needDraw = true;
+});
+function beginStroke() { stroke = new Map(); }
+function endStroke() {
+  if (wallsChanged) { wallsChanged = false; checkPieces(); }
+  if (stroke && stroke.size) { undoStack.push(stroke); if (undoStack.length > 300) undoStack.shift(); redoStack.length = 0; changed(); }
+  stroke = null; updateUndo();
+}
+function changed() { dirty = true; updateCount(); setSave("unsaved…"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 700); needDraw = true; recommend(); }
+function undo() { const s = undoStack.pop(); if (!s) return; for (const [i, e] of s) apply(i, e.before); redoStack.push(s); afterUndo(); }
+function redo() { const s = redoStack.pop(); if (!s) return; for (const [i, e] of s) apply(i, e.after); undoStack.push(s); afterUndo(); }
+function afterUndo() { if (wallsChanged) { wallsChanged = false; checkPieces(); } changed(); updateUndo(); }
+function updateUndo() { $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; }
+function updateCount() { $("stCount").textContent = `${paint.size} painted cells` + (boundOv.size ? ` · ${boundOv.size} wall cells moved` : ""); }
+
+function stampAt(x, y) {                               // the brush with its top-left on (x, y)
+  brush.cells.forEach((c, k) => {
+    if (!c) return;
+    const cx = x + k % brush.w, cy = y + Math.floor(k / brush.w);
+    if (cx < 0 || cy < 0 || cx >= W || cy >= H) return;
+    const i = cy * W + cx;
+    if (canPaint(i)) setCell(i, c);
+  });
+}
+function tiled(x, y, ax, ay) {                         // brush cell for (x, y) with the pattern starting at (ax, ay)
+  const bx = ((x - ax) % brush.w + brush.w) % brush.w, by = ((y - ay) % brush.h + brush.h) % brush.h;
+  return brush.cells[by * brush.w + bx];
+}
+function bigBrush() { return tool === "brush" && brush && brush.w * brush.h === 1 && +$("eraseSize").value > 1; }
+function brushStep(x, y) {
+  if (bigBrush()) {                                    // one tile, painted size x size round the cursor
+    const r = +$("eraseSize").value, h = r >> 1, c = brush.cells[0];
+    if (!c) return;
+    for (let dy = -h; dy <= h; dy++) for (let dx = -h; dx <= h; dx++) {
+      const cx = x + dx, cy = y + dy;
+      if (cx >= 0 && cy >= 0 && cx < W && cy < H && canPaint(cy * W + cx)) setCell(cy * W + cx, c);
+    }
+    return;
+  }
+  // stamps snap to a grid from where the stroke began, so a dragged 2x2 tree brush tiles instead of overlapping
+  const s = drag.start, gx = s[0] + Math.floor((x - s[0]) / brush.w) * brush.w, gy = s[1] + Math.floor((y - s[1]) / brush.h) * brush.h;
+  const key = gx + "," + gy;
+  if (drag.done.has(key)) return;
+  drag.done.add(key); stampAt(gx, gy);
+}
+function eraseAt(x, y) {
+  const r = +$("eraseSize").value, h = r >> 1;
+  for (let dy = -h; dy <= h; dy++) for (let dx = -h; dx <= h; dx++) {
+    const cx = x + dx, cy = y + dy;
+    if (cx >= 0 && cy >= 0 && cx < W && cy < H) setCell(cy * W + cx, null);
+  }
+}
+function fillAt(x, y) {
+  const start = y * W + x, target = cur(start);
+  if (!canPaint(start)) return;
+  const seen = new Uint8Array(W * H), q = [start]; seen[start] = 1;
+  let n = 0;
+  while (q.length && n < 60000) {
+    const i = q.pop(); n++;
+    const cx = i % W, cy = Math.floor(i / W), c = tiled(cx, cy, x, y);
+    if (c) setCell(i, c);
+    for (const [dx, dy] of DIRS) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const j = ny * W + nx;
+      if (!seen[j] && canPaint(j) && same(cur(j), target) && !(stroke.has(j))) { seen[j] = 1; q.push(j); }
+    }
+  }
+}
+function box(a, b) { return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; }
+function rectFill(a, b) {
+  const [x0, y0, x1, y1] = box(a, b);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * W + x, c = tiled(x, y, x0, y0); if (c && canPaint(i)) setCell(i, c); }
+}
+function pickBox(a, b) {
+  const [x0, y0, x1, y1] = box(a, b), w = x1 - x0 + 1, h = y1 - y0 + 1;
+  if (w * h > 400) { banner("That box is bigger than 20×20 cells; pick a smaller one."); return; }
+  const cells = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cells.push(cur(y * W + x).slice());
+  setBrush({ w, h, cells });
+  setPalPair(cells[0][0], cells[0][1]);
+}
+
+// ------------------------------------------------------------------ mouse on the map
+function cellAt(e) {
+  const r = $("cv").getBoundingClientRect();
+  return [Math.floor(cam.x + (e.clientX - r.left) / cam.z), Math.floor(cam.y + (e.clientY - r.top) / cam.z)];
+}
+let spaceDown = false;
+$("cv").addEventListener("contextmenu", e => e.preventDefault());
+$("cv").addEventListener("mousedown", e => {
+  const c = cellAt(e);
+  if (e.button === 1 || (e.button === 0 && spaceDown)) { drag = { kind: "pan", sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y }; e.preventDefault(); return; }
+  if (e.button === 2 || (e.button === 0 && (tool === "pick" || e.altKey))) { drag = { kind: "pickbox", start: c, end: c }; e.preventDefault(); return; }
+  if (e.button !== 0 || c[0] < 0 || c[1] < 0 || c[0] >= W || c[1] >= H) return;
+  beginStroke();
+  if (tool === "walls") { drag = { kind: "walls", add: !e.shiftKey }; wallsAt(...c, drag.add); }
+  else if (tool === "rect" || (tool === "brush" && e.shiftKey)) { drag = { kind: "rect", start: c, end: c }; }
+  else if (tool === "brush") { drag = { kind: "brush", start: c, done: new Set() }; brushStep(...c); }
+  else if (tool === "erase") { drag = { kind: "erase" }; eraseAt(...c); }
+  else if (tool === "fill") { fillAt(...c); endStroke(); }
+  needDraw = true;
+});
+window.addEventListener("mousemove", e => {
+  if (drag && drag.kind === "pan") {
+    cam.x = drag.cx - (e.clientX - drag.sx) / cam.z; cam.y = drag.cy - (e.clientY - drag.sy) / cam.z; needDraw = true; return;
+  }
+  if (e.target !== $("cv") && !drag) return;
+  const c = cellAt(e);
+  if (!hover || hover[0] !== c[0] || hover[1] !== c[1]) {
+    hover = c; status(); needDraw = true;
+    // "Fits here" follows the cursor only once it rests on a cell, so moving over to the list doesn't change it
+    if (!fitPinned) { clearTimeout(dwell); dwell = setTimeout(() => { if (hover && !fitPinned && !drag) { fitCell = hover.slice(); recommend(); needDraw = true; } }, 350); }
+  }
+  if (!drag) return;
+  if (drag.kind === "brush") brushStep(...c);
+  else if (drag.kind === "erase") eraseAt(...c);
+  else if (drag.kind === "walls") wallsAt(...c, drag.add);
+  else if (drag.kind === "rect" || drag.kind === "pickbox") drag.end = c;
+  needDraw = true;
+});
+window.addEventListener("mouseup", e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.kind === "pickbox") pickBox(d.start, d.end);
+  else if (d.kind === "rect") { rectFill(d.start, d.end); endStroke(); }
+  else if (d.kind === "brush" || d.kind === "erase" || d.kind === "walls") endStroke();
+  needDraw = true;
+});
+$("cv").addEventListener("mouseleave", () => { hover = null; clearTimeout(dwell); needDraw = true; });
+function pinFits() {
+  if (fitPinned) fitPinned = false;
+  else if (hover) { fitCell = hover.slice(); fitPinned = true; }
+  else if (fitCell) fitPinned = true;
+  $("pinBtn").classList.toggle("on", fitPinned); recommend(); needDraw = true;
+}
+$("pinBtn").onclick = pinFits;
+$("cv").addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = $("cv").getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  zoomTo(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(cam.z) + (e.deltaY < 0 ? 1 : -1)))], mx, my);
+}, { passive: false });
+function zoomTo(z, mx, my) {
+  const c = $("cv"); if (mx === undefined) { mx = c.width / 2; my = c.height / 2; }
+  const wx = cam.x + mx / cam.z, wy = cam.y + my / cam.z;
+  cam.z = z; cam.x = wx - mx / z; cam.y = wy - my / z; updateZoomLbl(); needDraw = true;
+}
+function updateZoomLbl() { $("zoomLbl").textContent = `${cam.z / 16 * 100}%`; }
+
+function status() {
+  if (!hover) return;
+  const [x, y] = hover;
+  if (x < 0 || y < 0 || x >= W || y >= H) { $("stCell").textContent = ""; return; }
+  const i = y * W + x, m = mapAt(x, y), [p, mid] = cur(i);
+  $("stCell").textContent = `cell ${x}, ${y}`;
+  $("stWhat").textContent = (m ? `${m.name}${$("tgLock").checked ? " (locked)" : ""}` : "gap") +
+    (paint.has(i) ? " · painted" : m ? "" : " · base fill") + (inB(i) ? "" : " · outside the walls") + (boundOv.has(i) ? " · wall moved" : "");
+  $("stTile").textContent = `${P(p).name} #${mid} · ${P(p).beh[mid] || "?"}`;
+}
+
+// ------------------------------------------------------------------ brush and recommendations
+function setBrush(b) {
+  brush = b;
+  const c = $("brushCv"), g = c.getContext("2d"), s = Math.max(1, Math.min(32, Math.floor(96 / Math.max(b.w, b.h))));
+  c.width = Math.max(32, b.w * s); c.height = Math.max(32, b.h * s);
+  g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
+  b.cells.forEach((v, k) => { if (v) g.drawImage(atlas16[v[0]], (v[1] % PR) * 16, Math.floor(v[1] / PR) * 16, 16, 16, (k % b.w) * s, Math.floor(k / b.w) * s, s, s); });
+  $("brushSize").textContent = `${b.w}×${b.h}`;
+  const v = b.cells.find(Boolean);
+  if (b.w * b.h === 1 && v) {
+    const p = P(v[0]);
+    $("brushInfo").innerHTML = `<b>${p.name}</b><br>#${v[1]} · ${p.beh[v[1]] || "?"}<br>${p.cls[v[1]] !== undefined ? CLS[p.cls[v[1]]] : "not on any map"}${p.use[v[1]] ? ` · ${p.use[v[1]]} cells on the maps` : ""}`;
+  } else $("brushInfo").textContent = `${b.cells.filter(Boolean).length} metatiles${b.name ? " · " + b.name : ""}`;
+  if (tool === "pick" || tool === "erase") setTool("brush");
+  recommend(); drawPalette(); needDraw = true;
+}
+function tileCanvas(p, m, label, title) {
+  const wrap = document.createElement("div"); wrap.className = "rec";
+  const c = document.createElement("canvas"); c.width = 16; c.height = 16;
+  const g = c.getContext("2d"); g.drawImage(atlas16[p], (m % PR) * 16, Math.floor(m / PR) * 16, 16, 16, 0, 0, 16, 16);
+  c.title = title || `${P(p).name} #${m} · ${P(p).beh[m] || "?"}`;
+  c.onclick = () => { setPalPair(p, m); setBrush({ w: 1, h: 1, cells: [[p, m]] }); };
+  wrap.appendChild(c);
+  if (label) { const s = document.createElement("span"); s.textContent = label; wrap.appendChild(s); }
+  return wrap;
+}
+let recTimer = 0;
+function recommend() { cancelAnimationFrame(recTimer); recTimer = requestAnimationFrame(doRecommend); }
+function nearestIn(p, q, m) {                         // the metatile of pair p that looks most like (q, m)
+  const key = `${p}|${q}|${m}`;
+  if (nearestIn.cache.has(key)) return nearestIn.cache.get(key);
+  const src = P(q), col = src.colour[m], beh = src.beh[m];
+  let best = null, bd = 1e9;
+  for (const k of Object.keys(P(p).use)) {
+    const c = P(p).colour[k]; const d = (c[0] - col[0]) ** 2 + (c[1] - col[1]) ** 2 + (c[2] - col[2]) ** 2 + (P(p).beh[k] === beh ? 0 : 900);
+    if (d < bd) { bd = d; best = +k; }
+  }
+  nearestIn.cache.set(key, best); return best;
+}
+nearestIn.cache = new Map();
+function doRecommend() {
+  const p = palPair, info = P(p);
+  $("recPair").textContent = info.name;
+  // fits here: candidates scored by how often the maps put each of the hovered cell's four neighbours beside them
+  const fits = $("recFits"); fits.innerHTML = "";
+  if (fitCell && fitCell[0] >= 0 && fitCell[1] >= 0 && fitCell[0] < W && fitCell[1] < H) {
+    const [x, y] = fitCell, nb = DIRS.map(([dx, dy]) => {
+      const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) return null;
+      const [q, m] = cur(ny * W + nx); return q === p ? m : nearestIn(p, q, m);
+    });
+    const scored = [];
+    for (const [c, sides] of Object.entries(info.adj)) {
+      let hit = 0, score = 0;
+      nb.forEach((m, d) => { if (m === null) return; const n = sides[d][m]; if (n) { hit++; score += Math.log1p(n); } });
+      if (hit) scored.push([+c, hit, score]);
+    }
+    scored.sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+    $("fitsLbl").textContent = `Fits cell ${x}, ${y}` + (fitPinned ? " · pinned" : "");
+    for (const [c, hit] of scored.slice(0, 18)) fits.appendChild(tileCanvas(p, c, `${hit}/4`));
+    if (!scored.length) fits.innerHTML = `<span class="sub">no metatile of this tileset sits next to these on any map</span>`;
+  } else $("fitsLbl").textContent = "Fits here: rest the cursor on a cell";
+  const co = $("recCo"), kind = $("recKind"); co.innerHTML = ""; kind.innerHTML = "";
+  const v = brush && brush.w * brush.h === 1 ? brush.cells[0] : null;
+  if (!v) { co.innerHTML = kind.innerHTML = `<span class="sub">for a one-tile brush</span>`; return; }
+  const bp = P(v[0]);
+  for (const [m] of (bp.co[v[1]] || []).slice(0, 18)) co.appendChild(tileCanvas(v[0], m));
+  if (!co.children.length) co.innerHTML = `<span class="sub">no map uses this metatile</span>`;
+  const col = bp.colour[v[1]], cls = bp.cls[v[1]], beh = bp.beh[v[1]];
+  const like = [];
+  for (const k of Object.keys(bp.use)) {
+    const m = +k; if (m === v[1]) continue;
+    const c = bp.colour[m], d = (c[0] - col[0]) ** 2 + (c[1] - col[1]) ** 2 + (c[2] - col[2]) ** 2;
+    const pen = (bp.beh[m] === beh ? 0 : 2500) + (bp.cls[m] === cls ? 0 : 2500);
+    like.push([m, d + pen]);
+  }
+  like.sort((a, b) => a[1] - b[1]);
+  for (const [m] of like.slice(0, 18)) kind.appendChild(tileCanvas(v[0], m));
+}
+
+// ------------------------------------------------------------------ tileset palette
+const PAL_COLS = 8, PAL_S = 32;
+let palSlots = [], palDrag = null, palSel = null;
+function setPalPair(p, m) {
+  if (palPair !== p) { palPair = p; $("pairSel").value = p; drawPatches(); }
+  palSel = m === undefined ? null : m;
+  drawPalette();
+  if (m !== undefined) { const k = palSlots.indexOf(m); if (k >= 0) { const wrap = $("palWrap"), y = Math.floor(k / PAL_COLS) * PAL_S; if (y < wrap.scrollTop || y > wrap.scrollTop + wrap.clientHeight - PAL_S) wrap.scrollTop = y - wrap.clientHeight / 2; } }
+  recommend();
+}
+function drawPalette() {
+  const info = P(palPair), mids = info.mids;
+  // primary then secondary, each starting on a fresh row: tilesets are drawn 8 metatiles wide
+  palSlots = [];
+  let secondary = false;
+  for (const m of mids) {
+    if (m >= 512 && !secondary) { secondary = true; while (palSlots.length % PAL_COLS) palSlots.push(null); }
+    palSlots.push(m);
+  }
+  const c = $("palCv"), rows = Math.ceil(palSlots.length / PAL_COLS);
+  c.width = PAL_COLS * PAL_S; c.height = rows * PAL_S;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  g.fillStyle = "#0d0f12"; g.fillRect(0, 0, c.width, c.height);
+  const dim = $("tgDim").checked;
+  palSlots.forEach((m, k) => {
+    if (m === null) return;
+    const x = (k % PAL_COLS) * PAL_S, y = Math.floor(k / PAL_COLS) * PAL_S;
+    g.drawImage(atlas16[palPair], (m % PR) * 16, Math.floor(m / PR) * 16, 16, 16, x, y, PAL_S, PAL_S);
+    if (dim && !info.use[m]) { g.fillStyle = "rgba(13,15,18,.6)"; g.fillRect(x, y, PAL_S, PAL_S); }
+  });
+  // the brush's tiles from this tileset
+  if (brush) {
+    g.strokeStyle = "#ffd54a"; g.lineWidth = 2;
+    for (const v of brush.cells) if (v && v[0] === palPair) { const k = palSlots.indexOf(v[1]); if (k >= 0) g.strokeRect((k % PAL_COLS) * PAL_S + 1, Math.floor(k / PAL_COLS) * PAL_S + 1, PAL_S - 2, PAL_S - 2); }
+  }
+  if (palDrag) {
+    const [a, b] = [palDrag.a, palDrag.b], x0 = Math.min(a % PAL_COLS, b % PAL_COLS), x1 = Math.max(a % PAL_COLS, b % PAL_COLS),
+      y0 = Math.min(Math.floor(a / PAL_COLS), Math.floor(b / PAL_COLS)), y1 = Math.max(Math.floor(a / PAL_COLS), Math.floor(b / PAL_COLS));
+    g.strokeStyle = "#5aa9ff"; g.strokeRect(x0 * PAL_S + 1, y0 * PAL_S + 1, (x1 - x0 + 1) * PAL_S - 2, (y1 - y0 + 1) * PAL_S - 2);
+  }
+}
+function palSlotAt(e) { const r = $("palCv").getBoundingClientRect(); return Math.floor((e.clientY - r.top) / PAL_S) * PAL_COLS + Math.max(0, Math.min(PAL_COLS - 1, Math.floor((e.clientX - r.left) / PAL_S))); }
+$("palCv").addEventListener("mousedown", e => { const k = palSlotAt(e); if (palSlots[k] === undefined) return; palDrag = { a: k, b: k }; drawPalette(); });
+$("palCv").addEventListener("mousemove", e => {
+  if (palDrag) { palDrag.b = palSlotAt(e); drawPalette(); }
+  const m = palSlots[palSlotAt(e)]; $("palCv").title = m === null || m === undefined ? "" : `#${m} · ${P(palPair).beh[m] || "?"}${P(palPair).use[m] ? ` · ${P(palPair).use[m]} cells on the maps` : " · unused"}`;
+});
+window.addEventListener("mouseup", () => {
+  if (!palDrag) return;
+  const { a, b } = palDrag; palDrag = null;
+  const x0 = Math.min(a % PAL_COLS, b % PAL_COLS), x1 = Math.max(a % PAL_COLS, b % PAL_COLS),
+    y0 = Math.min(Math.floor(a / PAL_COLS), Math.floor(b / PAL_COLS)), y1 = Math.max(Math.floor(a / PAL_COLS), Math.floor(b / PAL_COLS));
+  const cells = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const m = palSlots[y * PAL_COLS + x]; cells.push(m === null || m === undefined ? null : [palPair, m]); }
+  if (cells.some(Boolean)) setBrush({ w: x1 - x0 + 1, h: y1 - y0 + 1, cells });
+});
+$("pairSel").onchange = () => setPalPair(+$("pairSel").value);
+$("tgDim").onchange = drawPalette;
+
+// ------------------------------------------------------------------ patches
+function patchCanvas(pt) {
+  const c = document.createElement("canvas"), s = Math.max(4, Math.min(16, Math.floor(104 / Math.max(pt.w, pt.h))));
+  c.width = pt.w * s; c.height = pt.h * s;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  pt.cells.forEach((v, k) => { if (v) g.drawImage(atlas16[v[0]], (v[1] % PR) * 16, Math.floor(v[1] / PR) * 16, 16, 16, (k % pt.w) * s, Math.floor(k / pt.w) * s, s, s); });
+  return c;
+}
+function drawPatches() {
+  const list = $("patchList"), theme = $("patchTheme").value; list.innerHTML = "";
+  const groups = [];
+  const mine = myPatches.map((pt, k) => ({ ...pt, mineIdx: k, label: pt.name }));
+  if (!theme || theme === "mine") groups.push(["My patches", mine]);
+  const srv = P(palPair).patches.map(pt => ({ ...pt, cells: pt.cells.map(m => [palPair, m]),
+    label: `${pt.w}×${pt.h} · seen ${pt.count}×` }));
+  if (!theme || theme === "building") groups.push(["Buildings", srv.filter(p => p.kind === "building")]);
+  for (const t of ["trees", "ground", "water", "rock"]) if (!theme || theme === t) groups.push([`Repeated ${t}`, srv.filter(p => p.kind === "common" && p.theme === t)]);
+  for (const [name, items] of groups) {
+    if (!items.length && name !== "My patches") continue;
+    const h = document.createElement("div"); h.className = "pgroup"; h.textContent = `${name} (${items.length})`; list.appendChild(h);
+    const box = document.createElement("div"); box.className = "patches"; list.appendChild(box);
+    if (!items.length) { box.innerHTML = `<span class="sub">Pick a box on the map (right-drag) or in the tileset, then "Save as patch".</span>`; continue; }
+    for (const pt of items) {
+      const d = document.createElement("div"); d.className = "patch"; d.title = pt.label + (pt.mineIdx !== undefined ? " (right-click to delete)" : "");
+      d.appendChild(patchCanvas(pt));
+      const s = document.createElement("span"); s.textContent = pt.label; d.appendChild(s);
+      d.onclick = () => setBrush({ w: pt.w, h: pt.h, cells: pt.cells.map(c => c && c.slice()), name: pt.label });
+      if (pt.mineIdx !== undefined) d.oncontextmenu = e => { e.preventDefault(); if (confirm(`Delete the patch "${pt.name}"?`)) { myPatches.splice(pt.mineIdx, 1); drawPatches(); dirty = true; save(); } };
+      box.appendChild(d);
+    }
+  }
+}
+$("patchTheme").onchange = drawPatches;
+$("savePatch").onclick = () => {
+  if (!brush) return;
+  const name = prompt("Name for this patch:", brush.name || `${brush.w}×${brush.h} patch`);
+  if (!name) return;
+  myPatches.push({ name, w: brush.w, h: brush.h, cells: brush.cells.map(c => c && c.slice()) });
+  dirty = true; save(); showTab("patches"); $("patchTheme").value = "mine"; drawPatches();
+};
+function showTab(t) {
+  $("tilesTab").style.display = t === "tiles" ? "" : "none"; $("patchTab").style.display = t === "patches" ? "" : "none";
+  $("tabTiles").classList.toggle("on", t === "tiles"); $("tabPatches").classList.toggle("on", t === "patches");
+  if (t === "patches") drawPatches();
+}
+$("tabTiles").onclick = () => showTab("tiles");
+$("tabPatches").onclick = () => showTab("patches");
+
+// ------------------------------------------------------------------ saving and export
+function setSave(t, bad) { $("save").textContent = t; $("save").classList.toggle("bad", !!bad); }
+function banner(t) { const b = $("banner"); if (b.dataset.sticky) return; b.textContent = t; b.style.display = t ? "block" : "none"; if (t) setTimeout(() => { if (b.textContent === t) b.style.display = "none"; }, 9000); }
+async function save() {
+  if (saving) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); return; }
+  if (!dirty) return;
+  saving = true; dirty = false; setSave("saving…");
+  const cells = [];
+  for (const [i, [p, m]] of paint) cells.push([i % W, Math.floor(i / W), p, m]);
+  cells.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  const body = { version: 1, tilesets: D.pairs.map(p => p.key), cells,
+    patches: myPatches.map(pt => ({ name: pt.name, w: pt.w, h: pt.h, cells: pt.cells })),
+    bounds: { add: [], remove: [] } };
+  for (const [i, v] of [...boundOv].sort((a, b) => a[0] - b[0])) body.bounds[v ? "add" : "remove"].push([i % W, Math.floor(i / W)]);
+  try {
+    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", "X-Paint-Base": fileHash }, body: JSON.stringify(body) });
+    if (r.status === 409) { setSave("file changed elsewhere: reload", true); banner("soar_paint.json was changed outside this page. Reload the page to get it (your unsaved strokes would be lost)."); saving = false; return; }
+    if (!r.ok) throw new Error(r.status);
+    fileHash = (await r.json()).fileHash;
+    setSave(dirty ? "unsaved…" : "saved");
+  } catch (e) { dirty = true; setSave("save failed: is the server running?", true); }
+  saving = false;
+}
+window.addEventListener("beforeunload", e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ""; } });
+function modal(html) { $("modalBody").innerHTML = html; $("modal").style.display = html ? "flex" : "none"; }
+$("modal").onclick = e => { if (e.target === $("modal")) modal(""); };
+$("export").onclick = async () => {
+  await save();
+  if (!confirm("Write the soaring map into the game's data now? (soarmap.py --export, about a minute)\nAfterwards build the ROM to see it.")) return;
+  await fetch("/api/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  $("export").disabled = true;
+  modal(`<h3>Exporting…</h3><p class="sub">Generating the map with your cells and quantising it for the GBA. This takes about a minute.</p>`);
+  const poll = async () => {
+    const s = await (await fetch("/api/export")).json();
+    if (s.running) { setTimeout(poll, 1500); return; }
+    $("export").disabled = false;
+    modal(`<h3>${s.ok ? "Exported" : "Export failed"}</h3>` +
+      (s.ok ? `<p>The game's copy of the map is written (graphics/jade_soar/). Build and play it with:<br><kbd>py jade/tools/jade.py play --build --soar</kbd></p>` : "") +
+      `<pre>${(s.log || "").replace(/[<&]/g, c => c === "<" ? "&lt;" : "&amp;")}</pre><button onclick="modal('')">Close</button>`);
+  };
+  setTimeout(poll, 1500);
+};
+$("helpBtn").onclick = help;
+function help() {
+  modal(`<h3>Controls</h3><table id="help">
+  <tr><td><kbd>B</kbd> or <kbd>1</kbd> Brush</td><td>Paint the brush. A one-tile brush paints 1×1 up to 15×15 round the cursor: <kbd>B</kbd> again, or <kbd>,</kbd> <kbd>.</kbd>, changes the size. A multi-tile brush tiles from where you start dragging. <kbd>Shift</kbd>+drag fills a box instead.</td></tr>
+  <tr><td><kbd>R</kbd> or <kbd>2</kbd> Rect</td><td>Drag a box; it fills with the brush.</td></tr>
+  <tr><td><kbd>F</kbd> or <kbd>3</kbd> Fill</td><td>Floods the connected area of the same metatile (up to 60,000 cells).</td></tr>
+  <tr><td><kbd>I</kbd> or <kbd>4</kbd> Pick</td><td>Click a cell to take it as the brush; drag a box to take a block (up to 20×20). With any tool: right mouse, or <kbd>Alt</kbd>+click.</td></tr>
+  <tr><td><kbd>E</kbd> or <kbd>5</kbd> Erase</td><td>Gives cells back to the base fill. <kbd>E</kbd> again: 1×1, 3×3, 7×7.</td></tr>
+  <tr><td><kbd>W</kbd> or <kbd>6</kbd> Walls</td><td>Move the walls: drag to let the rider fly further, <kbd>Shift</kbd>+drag to pull a wall in. <kbd>W</kbd> again changes the size. Outside is shaded while the tool is on. The real maps always stay flyable, and the flight area must stay one piece (a warning shows if it splits). "Reset walls" puts them all back.</td></tr>
+  <tr><td><kbd>Q</kbd> Pin</td><td>"Fits here" follows the cell the cursor rests on (dashed box). <kbd>Q</kbd> pins it to that cell (solid box), so you can move around and pick; <kbd>Q</kbd> again unpins.</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next tileset.</td></tr>
+  <tr><td><kbd>Tab</kbd></td><td>Tileset ↔ Patches.</td></tr>
+  <tr><td><kbd>G</kbd> <kbd>M</kbd> <kbd>P</kbd> <kbd>L</kbd></td><td>Game look, map edges, mark painted, lock maps.</td></tr>
+  <tr><td>Wheel, <kbd>+</kbd> <kbd>-</kbd>, <kbd>0</kbd></td><td>Zoom; <kbd>0</kbd> shows the whole map. At 25% and below you see the soaring map's own 1/4 drawing; <kbd>G</kbd> shows it at every zoom.</td></tr>
+  <tr><td>Middle drag, <kbd>Space</kbd>+drag, arrows</td><td>Move around.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Undo / redo, save now (it also saves by itself after each stroke).</td></tr>
+  <tr><td><kbd>T</kbd> Try</td><td>Fly over the map from the middle of the view, on the GBA's 240×160 screen with the game's camera, speed and walls. <kbd>Esc</kbd> comes back.</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Cancel the box you are dragging; close this window.</td></tr>
+  <tr><td>Recommended</td><td><b>Fits</b>: the tileset's metatiles that the real maps put beside the four neighbours of the chosen cell (the box; 4/4 = every side seen). <b>Used with</b>: what the maps put within 2 cells of the brush tile. <b>Same kind</b>: same behaviour and look (a sand tile gives other sand tiles). Click one to take it.</td></tr>
+  <tr><td>Patches</td><td>Buildings and blocks the real maps repeat, for the tileset chosen above, and your own (Save as patch).</td></tr>
+  <tr><td>Lock maps</td><td>On: only the filled gaps can be painted. Off: the real maps' cells too (only on the soaring map; the routes themselves don't change).</td></tr>
+  <tr><td>Wall line</td><td>A red line on the last cells the rider can fly over. The game doesn't show it.</td></tr>
+  </table><p class="sub">Every stroke saves to jade/input/soar_paint.json. "Export to game" writes the map into the game's data; then build.</p>
+  <button onclick="modal('')">Close</button>`);
+}
+
+// ------------------------------------------------------------------ toolbar and keys
+function setTool(t) {
+  tool = t; document.querySelectorAll("#tools button").forEach(b => b.classList.toggle("on", b.dataset.tool === t));
+  $("eraseSize").style.display = t === "erase" || t === "walls" || t === "brush" ? "" : "none"; $("resetWalls").style.display = t === "walls" ? "" : "none"; needDraw = true;
+}
+$("clearPaint").onclick = () => {
+  if (!paint.size || !confirm(`Remove all ${paint.size} painted cells? (Undo brings them back.)`)) return;
+  beginStroke();
+  for (const [i, v] of [...paint]) { stroke.set(i, { before: v, after: null }); apply(i, null); }
+  endStroke();
+};
+$("resetWalls").onclick = () => {
+  if (!boundOv.size || !confirm(`Put all ${boundOv.size} moved wall cells back?`)) return;
+  beginStroke();
+  for (const [i, v] of [...boundOv]) { stroke.set(-i - 1, { before: v, after: null }); applyB(i, null); }
+  endStroke();
+};
+document.querySelectorAll("#tools button").forEach(b => b.onclick = () => setTool(b.dataset.tool));
+$("zoomIn").onclick = () => zoomTo(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(cam.z) + 1)]);
+$("zoomOut").onclick = () => zoomTo(ZOOMS[Math.max(0, ZOOMS.indexOf(cam.z) - 1)]);
+$("undo").onclick = undo; $("redo").onclick = redo;
+for (const id of ["tgGame", "tgWalls", "tgMaps", "tgMarks", "tgLock"]) $(id).onchange = () => { needDraw = true; status(); };
+// A clicked button, checkbox or dropdown keeps no focus, so the keys below always reach the map.
+document.addEventListener("change", e => { if (e.target.tagName === "SELECT" || e.target.type === "checkbox") e.target.blur(); });
+document.addEventListener("click", e => { const b = e.target.closest("button, label.tg"); if (b) b.blur(); });
+function toggle(id) { $(id).checked = !$(id).checked; needDraw = true; status(); }
+function fitAll() {
+  const c = $("cv"), z = [...ZOOMS].reverse().find(v => W * v <= c.width && H * v <= c.height) || ZOOMS[0];
+  cam.z = z; cam.x = W / 2 - c.width / z / 2; cam.y = H / 2 - c.height / z / 2; updateZoomLbl(); needDraw = true;
+}
+const TOOL_KEYS = { b: "brush", 1: "brush", r: "rect", 2: "rect", f: "fill", 3: "fill", i: "pick", 4: "pick", e: "erase", 5: "erase", w: "walls", 6: "walls" };
+window.addEventListener("resize", resize);
+window.addEventListener("keydown", e => {
+  if (TRY.on) return;
+  const t = e.target;
+  if ((t.tagName === "INPUT" && t.type !== "checkbox") || t.tagName === "TEXTAREA") return;
+  if (t !== document.body && t.blur) t.blur();
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (e.ctrlKey && k === "y") { e.preventDefault(); redo(); return; }
+  if (e.ctrlKey && k === "s") { e.preventDefault(); dirty = true; save(); return; }
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (k in TOOL_KEYS) {
+    if (TOOL_KEYS[k] === tool && (k === "e" || k === "w" || k === "b") && (tool === "erase" || tool === "walls" || tool === "brush")) {
+      const sel = $("eraseSize"); sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length; needDraw = true;
+    } else setTool(TOOL_KEYS[k]);
+  }
+  else if (k === " ") { spaceDown = true; $("cv").style.cursor = "grab"; }
+  else if (k === "[" || k === "]") { const n = D.pairs.length; setPalPair((palPair + (k === "]" ? 1 : n - 1)) % n); }
+  else if (k === "tab") showTab($("tilesTab").style.display === "none" ? "tiles" : "patches");
+  else if (k === "q") pinFits();
+  else if (k === "," || k === ".") { const sel = $("eraseSize"), n = sel.options.length; sel.selectedIndex = Math.max(0, Math.min(n - 1, sel.selectedIndex + (k === "." ? 1 : -1))); needDraw = true; }
+  else if (k === "g") toggle("tgGame"); else if (k === "m") toggle("tgMaps");
+  else if (k === "p") toggle("tgMarks"); else if (k === "l") toggle("tgLock");
+  else if (k === "h" || k === "?") help();
+  else if (k === "escape") { modal(""); if (drag && (drag.kind === "rect" || drag.kind === "pickbox")) { drag = null; if (stroke) endStroke(); needDraw = true; } }
+  else if (k === "+" || k === "=") $("zoomIn").onclick(); else if (k === "-") $("zoomOut").onclick();
+  else if (k === "0") fitAll();
+  else if (k === "t") tryStart();
+  else if (k.startsWith("arrow")) {
+    const st = 64 / cam.z * 4; if (k === "arrowleft") cam.x -= st; if (k === "arrowright") cam.x += st; if (k === "arrowup") cam.y -= st; if (k === "arrowdown") cam.y += st;
+    needDraw = true;
+  } else return;
+  e.preventDefault();
+});
+window.addEventListener("keyup", e => { if (e.key === " ") { spaceDown = false; $("cv").style.cursor = "crosshair"; } });
+
+// ------------------------------------------------------------------ try: the soaring screen in the browser
+// Mirrors src/jade_soar.c: positions in 1/16 px, SPEED 32 (R 64, L 16, diagonals x181/256), the camera centred and
+// held on the map, the rider stopped by the bounds and sliding along them, the mount and rider sprites.
+const TRY = { on: false, x: 0, y: 0, dir: 0, timer: 0, keys: new Set(), acc: 0, last: 0, img: {}, pushing: false, outC: null };
+const SPD = 32, SPD_FAST = 64, SPD_SLOW = 16, SPOT_R = 14, SW = 240, SH = 160;
+function insidePx(px, py) {
+  const mx = Math.floor(px / 4), my = Math.floor(py / 4);
+  if (px < 0 || py < 0 || mx >= W || my >= H) return false;
+  return !!inB(my * W + mx);
+}
+function nearestInside(x, y) {
+  x = Math.max(0, Math.min(W - 1, x)); y = Math.max(0, Math.min(H - 1, y));
+  for (let r = 0; r < Math.max(W, H); r++)
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && inB(ny * W + nx)) return [nx, ny];
+    }
+  return [x, y];
+}
+function trySprite(name) {
+  if (!TRY.img[name]) TRY.img[name] = loadImg(`/sprite/${name}.png`);
+  return TRY.img[name];
+}
+async function tryStart() {
+  const c = $("cv");
+  const [mx, my] = nearestInside(Math.floor(cam.x + c.width / cam.z / 2), Math.floor(cam.y + c.height / cam.z / 2));
+  Object.assign(TRY, { x: (mx * 4 + 2) * 16, y: (my * 4 + 2) * 16, dir: 0, timer: 0, acc: 0, last: 0 });
+  TRY.keys.clear();
+  TRY.mount = await trySprite($("tryMon").value); TRY.rider = await trySprite($("tryRider").value);
+  const scale = Math.max(1, Math.floor(Math.min((innerWidth - 40) / SW, (innerHeight - 170) / SH)));
+  $("tryCv").style.width = SW * scale + "px"; $("tryCv").style.height = SH * scale + "px";
+  $("try").style.display = "flex"; TRY.on = true;
+  requestAnimationFrame(tryLoop);
+}
+function tryStop() { TRY.on = false; $("try").style.display = "none"; TRY.keys.clear(); needDraw = true; }
+function held(...ks) { return ks.some(k => TRY.keys.has(k)); }
+function tryStep() {
+  let dx = 0, dy = 0, speed = SPD;
+  if (held("arrowleft", "a")) dx = -1; else if (held("arrowright", "d")) dx = 1;
+  if (held("arrowup", "w")) dy = -1; else if (held("arrowdown", "s")) dy = 1;
+  if (held("shift")) speed = SPD_FAST; else if (held("z")) speed = SPD_SLOW;
+  if (dx && dy) speed = Math.floor(speed * 181 / 256);
+  if (dx) TRY.dir = dx < 0 ? 2 : 3; else if (dy) TRY.dir = dy < 0 ? 1 : 0;
+  const nx = TRY.x + dx * speed, ny = TRY.y + dy * speed, ox = TRY.x, oy = TRY.y;
+  if (insidePx(nx >> 4, ny >> 4)) { TRY.x = nx; TRY.y = ny; }
+  else if (dx && insidePx(nx >> 4, TRY.y >> 4)) TRY.x = nx;
+  else if (dy && insidePx(TRY.x >> 4, ny >> 4)) TRY.y = ny;
+  TRY.pushing = (dx || dy) && (TRY.x !== ox + dx * speed || TRY.y !== oy + dy * speed);
+  TRY.timer++;
+}
+function tryDraw() {
+  const g = $("tryCv").getContext("2d"), mapW = Math.ceil(W * 4 / 8) * 8, mapH = Math.ceil(H * 4 / 8) * 8;
+  const px = TRY.x >> 4, py = TRY.y >> 4;
+  const camX = Math.min(Math.max(px - SW / 2, 0), mapW - SW), camY = Math.min(Math.max(py - SH / 2, 0), mapH - SH);
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = "#000"; g.fillRect(0, 0, SW, SH);
+  g.drawImage(world4, camX, camY, SW, SH, 0, 0, SW, SH);
+  if ($("tryShade").checked) g.drawImage(shadeC, camX / 4, camY / 4, SW / 4, SH / 4, 0, 0, SW, SH);
+  if ($("tryLine").checked) { g.globalAlpha = .8; g.drawImage(wallC, camX / 4, camY / 4, SW / 4, SH / 4, 0, 0, SW, SH); g.globalAlpha = 1; }
+  // markers and the plate of the place under the rider
+  let near = null;
+  for (const s of D.spots) {
+    const sx = Math.round(s.x * 4) - camX, sy = Math.round(s.y * 4) - camY;
+    if (!["town", "route", "special"].includes(s.kind)) continue;     // Mirage spots aren't built yet
+    if (sx < -8 || sy < -8 || sx > SW + 8 || sy > SH + 8) continue;
+    g.fillStyle = s.kind === "town" ? "#ffd54a" : s.kind === "route" ? "#7fd4ff" : s.kind === "special" ? "#ff9b5a" : "#c49bff";
+    g.beginPath(); g.arc(sx, sy, 3, 0, 7); g.fill(); g.strokeStyle = "#000"; g.lineWidth = 1; g.stroke();
+    const d = (s.x * 4 - px) ** 2 + (s.y * 4 - py) ** 2;
+    if (d <= SPOT_R * SPOT_R && (!near || d < near[1])) near = [s, d];
+  }
+  // the Lati and the rider (centred sprites; left frames flipped for right)
+  const frame = [0, 2, 4, 4][TRY.dir], flap = (TRY.timer >> 3) & 1, bob = (TRY.timer >> 4) & 1, sx = px - camX, sy = py - camY;
+  const put = (img, f, x, y) => {
+    g.save(); g.translate(x, y); if (TRY.dir === 3) g.scale(-1, 1);
+    g.drawImage(img, f * 32, 0, 32, 32, -16, -16, 32, 32); g.restore();
+  };
+  put(TRY.mount, frame + flap, sx, sy + 2 - bob);
+  put(TRY.rider, frame, sx, sy - 8 - bob);
+  if (near) {
+    g.font = "bold 9px system-ui"; g.textBaseline = "middle";
+    const name = near[0].name.toUpperCase(), tw = Math.min(72, g.measureText(name).width);
+    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(8, 8, 80, 24); g.strokeStyle = "#555"; g.strokeRect(8.5, 8.5, 79, 23);
+    g.fillStyle = "#333"; g.fillText(name, 8 + (80 - tw) / 2, 20, 72);
+    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(184, 128, 48, 24); g.strokeRect(184.5, 128.5, 47, 23);
+    g.fillStyle = "#333"; g.fillText("A Land", 190, 140);
+  }
+  // how much of the screen is outside the walls (sampled every 4 px, one sample per metatile)
+  let out = 0, n = 0;
+  for (let y = 0; y < SH; y += 4) for (let x = 0; x < SW; x += 4) { n++; if (!insidePx(camX + x + 2, camY + y + 2)) out++; }
+  $("tryInfo").textContent = `Outside the walls on screen: ${Math.round(out / n * 100)}%` +
+    (TRY.pushing ? " · against a wall" : "") + ` · metatile ${px >> 2}, ${py >> 2}` + (near ? ` · over ${near[0].name}` : "");
+}
+function tryLoop(t) {
+  if (!TRY.on) return;
+  if (!TRY.last) TRY.last = t;
+  TRY.acc = Math.min(TRY.acc + (t - TRY.last), 250); TRY.last = t;
+  while (TRY.acc >= 1000 / 60) { tryStep(); TRY.acc -= 1000 / 60; }
+  tryDraw();
+  requestAnimationFrame(tryLoop);
+}
+window.addEventListener("keydown", e => {
+  if (!TRY.on) return;
+  const k = e.key.toLowerCase();
+  if (e.target.blur && e.target !== document.body) e.target.blur();
+  if (k === "escape" || k === "t") { tryStop(); e.preventDefault(); return; }
+  if (k === "o") $("tryShade").checked = !$("tryShade").checked;
+  else if (k === "v") $("tryLine").checked = !$("tryLine").checked;
+  else TRY.keys.add(k);
+  e.preventDefault();
+});
+window.addEventListener("keyup", e => { if (TRY.on) TRY.keys.delete(e.key.toLowerCase()); });
+window.addEventListener("blur", () => TRY.keys.clear());
+$("tryBtn").onclick = tryStart;
+$("tryClose").onclick = tryStop;
+$("tryMon").onchange = async () => { TRY.mount = await trySprite($("tryMon").value); };
+$("tryRider").onchange = async () => { TRY.rider = await trySprite($("tryRider").value); };
+
+load().then(() => requestAnimationFrame(loop)).catch(e => { $("loading").textContent = "Could not load: " + e; console.error(e); });
+</script>
+</body>
+</html>

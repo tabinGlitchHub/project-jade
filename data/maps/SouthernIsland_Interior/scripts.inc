@@ -1,7 +1,13 @@
 SouthernIsland_Interior_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SouthernIsland_Interior_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Interior_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SouthernIsland_Interior_OnFrame @ Project Jade (G13)
 	.byte 0
+
+@ Project Jade (G13): the player arrives carried by the Latis (data/scripts/jade_soar.inc).
+SouthernIsland_Interior_OnFrame:
+	map_script_2 VAR_TEMP_5, 1, JadeSoar_EventScript_EonIslandArrive
+	.2byte 0
 
 SouthernIsland_Interior_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_TryRemoveLati
@@ -14,6 +20,7 @@ SouthernIsland_Interior_EventScript_TryRemoveLati::
 	return
 
 SouthernIsland_Interior_OnTransition:
+	call JadeSoar_EventScript_EonIslandSetup @ Project Jade (G13)
 	call_if_eq VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatios
 	call_if_ne VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatias
 	call SouthernIsland_Interior_EventScript_SetUpPlayerGfx
@@ -50,6 +57,7 @@ SouthernIsland_Interior_EventScript_TryLatiEncounter::
 	end
 
 SouthernIsland_Interior_EventScript_Lati::
+	goto_if_set FLAG_JADE_LATI_CHOSEN, JadeSoar_EventScript_EonStone @ Project Jade (G13): ORAS style, the Soul Dew
 	goto_if_set FLAG_TEMP_2, SouthernIsland_Interior_EventScript_Sign
 	goto_if_set FLAG_DEFEATED_LATIAS_OR_LATIOS, SouthernIsland_Interior_EventScript_Sign
 	goto_if_set FLAG_CAUGHT_LATIAS_OR_LATIOS, SouthernIsland_Interior_EventScript_Sign

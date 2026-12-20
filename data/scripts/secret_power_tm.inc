@@ -3,15 +3,16 @@ Route111_Text_MakingRoomUseTMToMakeYourOwn:
 	.string "What am I doing?\p"
 	.string "I'm thinking about making my own room\n"
 	.string "here using a POKéMON move.\p"
-	.string "I know! I'll give you this TM.\n"
-	.string "Will you use it to make your own room?$"
+	.string "I know! Take this TM, and I'll show\n"
+	.string "you how to make your own room!$"
 
 Route111_Text_ExplainSecretPower:
 	.string "Find a big tree that looks like it might\n"
 	.string "drop some vines.\p"
-	.string "Use SECRET POWER in front of the tree.\n"
-	.string "Some vines should get free and drop\l"
-	.string "down, so you can climb the tree.\p"
+	.string "Any POKéMON that can learn SECRET\n"
+	.string "POWER will do. Use it in front of the\l"
+	.string "tree. Some vines should get free and\l"
+	.string "drop down, so you can climb it.\p"
 	.string "You'll find a lot of space for putting\n"
 	.string "your favorite things.\p"
 	.string "It'll be your own secret room…\n"
@@ -43,7 +44,7 @@ Route111_EventScript_SecretPowerMan::
 	end
 
 Route111_EventScript_GiveSecretPower::
-	giveitem ITEM_TM_SECRET_POWER
+	giveitem ITEM_TM_MUD_SHOT
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_NoRoomForSecretPower
 	msgbox Route111_Text_ExplainSecretPower, MSGBOX_DEFAULT
 	closemessage

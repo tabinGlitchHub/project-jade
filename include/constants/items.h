@@ -812,6 +812,58 @@ enum __attribute__((packed)) Item
     ITEM_TM98 = 679,
     ITEM_TM99 = 680,
     ITEM_TM100 = 681,
+    // Project Jade (goal 15): TM101-TM150 take the ids after the last item. They are listed here, before the
+    // ITEM_TM_<MOVE> aliases below, which need them. TM numbers are positions in FOREACH_TM (tms_hms.h).
+    ITEM_TM101 = 875,
+    ITEM_TM102 = 876,
+    ITEM_TM103 = 877,
+    ITEM_TM104 = 878,
+    ITEM_TM105 = 879,
+    ITEM_TM106 = 880,
+    ITEM_TM107 = 881,
+    ITEM_TM108 = 882,
+    ITEM_TM109 = 883,
+    ITEM_TM110 = 884,
+    ITEM_TM111 = 885,
+    ITEM_TM112 = 886,
+    ITEM_TM113 = 887,
+    ITEM_TM114 = 888,
+    ITEM_TM115 = 889,
+    ITEM_TM116 = 890,
+    ITEM_TM117 = 891,
+    ITEM_TM118 = 892,
+    ITEM_TM119 = 893,
+    ITEM_TM120 = 894,
+    ITEM_TM121 = 895,
+    ITEM_TM122 = 896,
+    ITEM_TM123 = 897,
+    ITEM_TM124 = 898,
+    ITEM_TM125 = 899,
+    ITEM_TM126 = 900,
+    ITEM_TM127 = 901,
+    ITEM_TM128 = 902,
+    ITEM_TM129 = 903,
+    ITEM_TM130 = 904,
+    ITEM_TM131 = 905,
+    ITEM_TM132 = 906,
+    ITEM_TM133 = 907,
+    ITEM_TM134 = 908,
+    ITEM_TM135 = 909,
+    ITEM_TM136 = 910,
+    ITEM_TM137 = 911,
+    ITEM_TM138 = 912,
+    ITEM_TM139 = 913,
+    ITEM_TM140 = 914,
+    ITEM_TM141 = 915,
+    ITEM_TM142 = 916,
+    ITEM_TM143 = 917,
+    ITEM_TM144 = 918,
+    ITEM_TM145 = 919,
+    ITEM_TM146 = 920,
+    ITEM_TM147 = 921,
+    ITEM_TM148 = 922,
+    ITEM_TM149 = 923,
+    ITEM_TM150 = 924,
 
     ITEM_HM01 = 682,
     ITEM_HM02 = 683,
@@ -829,12 +881,9 @@ enum __attribute__((packed)) Item
      *   ITEM_HM_CUT = ITM_HM01,
      *   ... */
     #define ENUM_TM(n, id) CAT(ITEM_TM_, id) = CAT(ITEM_TM, n),
-    #define ENUM_HM(n, id) CAT(ITEM_HM_, id) = CAT(ITEM_HM, n),
     #define TO_TMHM_NUMS(a, ...) (__VA_ARGS__)
     RECURSIVELY(R_ZIP(ENUM_TM, TO_TMHM_NUMS NUMBERS_256, (FOREACH_TM(APPEND_COMMA))))
-    RECURSIVELY(R_ZIP(ENUM_HM, TO_TMHM_NUMS NUMBERS_256, (FOREACH_HM(APPEND_COMMA))))
     #undef ENUM_TM
-    #undef ENUM_HM
     #undef TO_TMHM_NUMS
 
     // Charms
@@ -1051,8 +1100,9 @@ enum __attribute__((packed)) Item
     ITEM_BAXCALIBRITE = 871,
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
+    ITEM_EON_FLUTE = 874, // Project Jade (G13): soaring on Latios/Latias
 
-    ITEMS_COUNT,
+    ITEMS_COUNT = ITEM_TM150 + 1, // Project Jade (goal 15): after TM150
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

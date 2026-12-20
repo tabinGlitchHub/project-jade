@@ -4,7 +4,9 @@
 #include "event_data.h"
 #include "event_scripts.h"
 #include "field_effect.h"
+#include "field_move.h"
 #include "fldeff.h"
+#include "jade_hm.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "map_preview_screen.h"
@@ -90,12 +92,36 @@ bool32 SetUpFieldMove_Flash(void)
     return FALSE;
 }
 
-static void FieldCallback_Flash(void)
+static void StartFlashFieldMove(u32 slot)
 {
     u8 taskId = CreateFieldMoveTask();
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = slot;
     gTasks[taskId].data[8] = (uintptr_t)FldEff_UseFlash >> 16;
     gTasks[taskId].data[9] = (uintptr_t)FldEff_UseFlash;
+}
+
+static void FieldCallback_Flash(void)
+{
+    StartFlashFieldMove(GetCursorSelectionMonId());
+}
+
+// Project Jade (goal 15): on a step in a dark cave, the first Pokémon in the party that can use Flash lights it,
+// with the same animation as using it from the party menu. Nothing happens without one, or before the badge.
+bool32 JadeHm_TryAutoFlash(void)
+{
+    u32 slot;
+
+    if (gMapHeader.cave != TRUE || FlagGet(FLAG_SYS_USE_FLASH) || gSaveBlock1Ptr->flashLevel == 0)
+        return FALSE;
+    if (!IsFieldMoveUnlocked(FIELD_MOVE_FLASH))
+        return FALSE;
+    slot = JadeHm_FindFieldMoveUser(FIELD_MOVE_FLASH);
+    if (slot == PARTY_SIZE)
+        return FALSE;
+
+    gSpecialVar_Result = slot;
+    StartFlashFieldMove(slot);
+    return TRUE;
 }
 
 static void FldEff_UseFlash(void)

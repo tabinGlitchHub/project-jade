@@ -1,0 +1,1190 @@
+{
+ "MOVE_CUT": {
+  "price": 3000,
+  "lines": [
+   "A basic cutting",
+   "attack. Cuts down",
+   "thin trees."
+  ]
+ },
+ "MOVE_ROCK_SMASH": {
+  "price": 3000,
+  "lines": [
+   "A punch that may",
+   "lower Defense.",
+   "Smashes boulders."
+  ]
+ },
+ "MOVE_STRENGTH": {
+  "price": 3000,
+  "lines": [
+   "A mighty attack.",
+   "Moves big",
+   "boulders."
+  ]
+ },
+ "MOVE_SURF": {
+  "price": 3000,
+  "lines": [
+   "Rides a big wave",
+   "at all foes.",
+   "Crosses water."
+  ]
+ },
+ "MOVE_FLY": {
+  "price": 3000,
+  "lines": [
+   "Flies up, then",
+   "strikes next turn.",
+   "Soars to towns."
+  ]
+ },
+ "MOVE_DIVE": {
+  "price": 3000,
+  "lines": [
+   "Dives, then hits",
+   "next turn. Lets",
+   "you dive deep."
+  ]
+ },
+ "MOVE_WATERFALL": {
+  "price": 3000,
+  "lines": [
+   "A swift charge",
+   "that may flinch.",
+   "Climbs waterfalls."
+  ]
+ },
+ "MOVE_SUNNY_DAY": {
+  "price": 2000,
+  "lines": [
+   "Boosts the power",
+   "of Fire-type moves",
+   "for 5 turns."
+  ]
+ },
+ "MOVE_SOLAR_BEAM": {
+  "price": 3000,
+  "lines": [
+   "Absorbs sunlight in",
+   "the 1st turn, then",
+   "attacks next turn."
+  ]
+ },
+ "MOVE_SOLAR_BLADE": {
+  "price": 3000,
+  "lines": [
+   "Gathers light, then",
+   "slashes. No charge",
+   "in the sun."
+  ]
+ },
+ "MOVE_RAIN_DANCE": {
+  "price": 2000,
+  "lines": [
+   "Boosts the power",
+   "of Water-type",
+   "moves for 5 turns."
+  ]
+ },
+ "MOVE_THUNDER": {
+  "price": 5500,
+  "lines": [
+   "Strikes the foe",
+   "with a thunderbolt.",
+   "It may paralyze."
+  ]
+ },
+ "MOVE_HAIL": {
+  "price": 3000,
+  "lines": [
+   "Boosts the",
+   "Defense of Ice-",
+   "types for 5 turns."
+  ]
+ },
+ "MOVE_BLIZZARD": {
+  "price": 5500,
+  "lines": [
+   "A snow-and-wind",
+   "attack that may",
+   "cause frostbite."
+  ]
+ },
+ "MOVE_SANDSTORM": {
+  "price": 2000,
+  "lines": [
+   "Causes a sandstorm",
+   "that hits",
+   "over 5 turns."
+  ]
+ },
+ "MOVE_SCORCHING_SANDS": {
+  "price": 3000,
+  "lines": [
+   "Hurls scorching",
+   "sand. May burn",
+   "the foe."
+  ]
+ },
+ "MOVE_ELECTRIC_TERRAIN": {
+  "price": 3000,
+  "lines": [
+   "Charges the field.",
+   "Boosts Electric",
+   "moves."
+  ]
+ },
+ "MOVE_GRASSY_TERRAIN": {
+  "price": 3000,
+  "lines": [
+   "Grass covers the",
+   "field. Boosts Grass",
+   "moves."
+  ]
+ },
+ "MOVE_MISTY_TERRAIN": {
+  "price": 3000,
+  "lines": [
+   "Mist covers the",
+   "field. Weakens",
+   "Dragon moves."
+  ]
+ },
+ "MOVE_SWORDS_DANCE": {
+  "price": 3000,
+  "lines": [
+   "A fierce dance",
+   "that sharply",
+   "boosts Attack."
+  ]
+ },
+ "MOVE_NASTY_PLOT": {
+  "price": 3000,
+  "lines": [
+   "Plots wicked deeds",
+   "to sharply boost",
+   "Sp. Atk."
+  ]
+ },
+ "MOVE_CALM_MIND": {
+  "price": 3000,
+  "lines": [
+   "Raises Sp. Atk and",
+   "Sp. Def by focusing",
+   "the mind."
+  ]
+ },
+ "MOVE_WORK_UP": {
+  "price": 3000,
+  "lines": [
+   "Fires up the user",
+   "to boost Attack",
+   "and Sp. Atk."
+  ]
+ },
+ "MOVE_AMNESIA": {
+  "price": 3000,
+  "lines": [
+   "Forgets worries to",
+   "sharply boost",
+   "Sp. Def."
+  ]
+ },
+ "MOVE_STORED_POWER": {
+  "price": 3000,
+  "lines": [
+   "Gets stronger for",
+   "each stat boost",
+   "the user has."
+  ]
+ },
+ "MOVE_IRON_DEFENSE": {
+  "price": 3000,
+  "lines": [
+   "Hardens the body",
+   "to sharply boost",
+   "Defense."
+  ]
+ },
+ "MOVE_BODY_PRESS": {
+  "price": 3000,
+  "lines": [
+   "Slams its body in.",
+   "Uses Defense, not",
+   "Attack."
+  ]
+ },
+ "MOVE_ROCK_POLISH": {
+  "price": 3000,
+  "lines": [
+   "Polishes the body",
+   "to sharply boost",
+   "Speed."
+  ]
+ },
+ "MOVE_PROTECT": {
+  "price": 3000,
+  "lines": [
+   "Negates all damage,",
+   "but may fail if used",
+   "in succession."
+  ]
+ },
+ "MOVE_DOUBLE_TEAM": {
+  "price": 2000,
+  "lines": [
+   "Creates illusory",
+   "copies to raise",
+   "evasiveness."
+  ]
+ },
+ "MOVE_REFLECT": {
+  "price": 3000,
+  "lines": [
+   "Creates a wall of",
+   "light that weakens",
+   "physical attacks."
+  ]
+ },
+ "MOVE_LIGHT_SCREEN": {
+  "price": 3000,
+  "lines": [
+   "Creates a wall of",
+   "light that reduces",
+   "special damage."
+  ]
+ },
+ "MOVE_MIST": {
+  "price": 3000,
+  "lines": [
+   "A mist protects",
+   "the team from",
+   "stat drops."
+  ]
+ },
+ "MOVE_REST": {
+  "price": 3000,
+  "lines": [
+   "The user sleeps for",
+   "2 turns to restore",
+   "health and status."
+  ]
+ },
+ "MOVE_ROOST": {
+  "price": 3000,
+  "lines": [
+   "Rests on land to",
+   "restore half of",
+   "its HP."
+  ]
+ },
+ "MOVE_MOONLIGHT": {
+  "price": 3000,
+  "lines": [
+   "Restores HP. The",
+   "weather changes",
+   "the amount."
+  ]
+ },
+ "MOVE_DRAGON_CLAW": {
+  "price": 3000,
+  "lines": [
+   "Hooks and slashes",
+   "the foe with long,",
+   "sharp claws."
+  ]
+ },
+ "MOVE_SHADOW_CLAW": {
+  "price": 3000,
+  "lines": [
+   "Slashes with a claw",
+   "from shadows. High",
+   "critical hit."
+  ]
+ },
+ "MOVE_NIGHT_SLASH": {
+  "price": 3000,
+  "lines": [
+   "Slashes the foe",
+   "when it is off",
+   "guard. High crit."
+  ]
+ },
+ "MOVE_X_SCISSOR": {
+  "price": 3000,
+  "lines": [
+   "Slashes the foe",
+   "with crossed claws",
+   "or blades."
+  ]
+ },
+ "MOVE_FURY_CUTTER": {
+  "price": 3000,
+  "lines": [
+   "Cuts the foe. Grows",
+   "stronger if used",
+   "in a row."
+  ]
+ },
+ "MOVE_CROSS_POISON": {
+  "price": 3000,
+  "lines": [
+   "Slashes with a",
+   "poison blade. May",
+   "poison."
+  ]
+ },
+ "MOVE_LOW_KICK": {
+  "price": 3000,
+  "lines": [
+   "A low kick that is",
+   "stronger against",
+   "heavy foes."
+  ]
+ },
+ "MOVE_BRICK_BREAK": {
+  "price": 3000,
+  "lines": [
+   "Destroys barriers",
+   "like Light Screen",
+   "and causes damage."
+  ]
+ },
+ "MOVE_SEISMIC_TOSS": {
+  "price": 3000,
+  "lines": [
+   "Tosses the foe.",
+   "Damage equals the",
+   "user's level."
+  ]
+ },
+ "MOVE_POWER_UP_PUNCH": {
+  "price": 3000,
+  "lines": [
+   "A punch that raises",
+   "Attack when it",
+   "hits."
+  ]
+ },
+ "MOVE_FOCUS_BLAST": {
+  "price": 3000,
+  "lines": [
+   "Focus, then blast.",
+   "May lower the",
+   "foe's Sp. Def."
+  ]
+ },
+ "MOVE_HYPER_BEAM": {
+  "price": 7500,
+  "lines": [
+   "Powerful, but needs",
+   "recharging the",
+   "next turn."
+  ]
+ },
+ "MOVE_BODY_SLAM": {
+  "price": 3000,
+  "lines": [
+   "Slams the whole",
+   "body into the foe.",
+   "May paralyze."
+  ]
+ },
+ "MOVE_FACADE": {
+  "price": 3000,
+  "lines": [
+   "Boosts power when",
+   "poisoned, burned,",
+   "or paralyzed."
+  ]
+ },
+ "MOVE_RETURN": {
+  "price": 1000,
+  "lines": [
+   "The more the user",
+   "likes you, the more",
+   "powerful this move."
+  ]
+ },
+ "MOVE_NATURAL_GIFT": {
+  "price": 3000,
+  "lines": [
+   "Power and type",
+   "vary with the",
+   "held Berry."
+  ]
+ },
+ "MOVE_HIDDEN_POWER": {
+  "price": 3000,
+  "lines": [
+   "The type",
+   "varies among",
+   "different Pokémon."
+  ]
+ },
+ "MOVE_THUNDERBOLT": {
+  "price": 3000,
+  "lines": [
+   "A powerful electric",
+   "attack that may",
+   "cause paralysis."
+  ]
+ },
+ "MOVE_DISCHARGE": {
+  "price": 3000,
+  "lines": [
+   "Lets loose a flare",
+   "of electricity.",
+   "May paralyze."
+  ]
+ },
+ "MOVE_SHOCK_WAVE": {
+  "price": 3000,
+  "lines": [
+   "Zaps the foe with a",
+   "jolt of electricity",
+   "that never misses."
+  ]
+ },
+ "MOVE_VOLT_SWITCH": {
+  "price": 3000,
+  "lines": [
+   "Hits, then returns",
+   "to switch out."
+  ]
+ },
+ "MOVE_ELECTROWEB": {
+  "price": 3000,
+  "lines": [
+   "Snares the foe in",
+   "electric webbing.",
+   "Lowers Speed."
+  ]
+ },
+ "MOVE_NUZZLE": {
+  "price": 3000,
+  "lines": [
+   "Nuzzles the foe",
+   "with charged",
+   "cheeks. Paralyzes."
+  ]
+ },
+ "MOVE_THUNDER_WAVE": {
+  "price": 3000,
+  "lines": [
+   "A weak jolt that",
+   "paralyzes the foe."
+  ]
+ },
+ "MOVE_FLAMETHROWER": {
+  "price": 3000,
+  "lines": [
+   "Looses a stream of",
+   "fire that may burn",
+   "the foe."
+  ]
+ },
+ "MOVE_FIRE_BLAST": {
+  "price": 5500,
+  "lines": [
+   "A powerful fire",
+   "attack that may",
+   "burn the foe."
+  ]
+ },
+ "MOVE_OVERHEAT": {
+  "price": 3000,
+  "lines": [
+   "Enables full-power",
+   "attack, but harshly",
+   "lowers Sp. Atk."
+  ]
+ },
+ "MOVE_INFERNO": {
+  "price": 3000,
+  "lines": [
+   "Engulfs the foe in",
+   "intense fire.",
+   "Always burns."
+  ]
+ },
+ "MOVE_INCINERATE": {
+  "price": 3000,
+  "lines": [
+   "Burns the foe and",
+   "burns up Berries."
+  ]
+ },
+ "MOVE_MYSTICAL_FIRE": {
+  "price": 3000,
+  "lines": [
+   "Breathes a magical",
+   "fire. Lowers the",
+   "foe's Sp. Atk."
+  ]
+ },
+ "MOVE_BURNING_JEALOUSY": {
+  "price": 3000,
+  "lines": [
+   "Burns foes whose",
+   "stats were boosted",
+   "this turn."
+  ]
+ },
+ "MOVE_WILL_O_WISP": {
+  "price": 3000,
+  "lines": [
+   "A sinister flame",
+   "that inflicts a",
+   "burn."
+  ]
+ },
+ "MOVE_LIQUIDATION": {
+  "price": 3000,
+  "lines": [
+   "Slams with water.",
+   "May lower the",
+   "foe's Defense."
+  ]
+ },
+ "MOVE_SCALD": {
+  "price": 3000,
+  "lines": [
+   "Shoots boiling",
+   "water. May burn",
+   "the foe."
+  ]
+ },
+ "MOVE_WATER_PULSE": {
+  "price": 3000,
+  "lines": [
+   "Generates an",
+   "ultrasonic wave",
+   "that may confuse."
+  ]
+ },
+ "MOVE_BRINE": {
+  "price": 3000,
+  "lines": [
+   "Hits hard if the",
+   "foe is at half",
+   "HP or less."
+  ]
+ },
+ "MOVE_CHILLING_WATER": {
+  "price": 3000,
+  "lines": [
+   "Splashes chilly",
+   "water. Lowers the",
+   "foe's Attack."
+  ]
+ },
+ "MOVE_ICE_BEAM": {
+  "price": 3000,
+  "lines": [
+   "Fires an icy cold",
+   "beam that may",
+   "cause frostbite."
+  ]
+ },
+ "MOVE_ICY_WIND": {
+  "price": 3000,
+  "lines": [
+   "A chilling wind",
+   "that lowers the",
+   "foe's Speed."
+  ]
+ },
+ "MOVE_ICE_SPINNER": {
+  "price": 3000,
+  "lines": [
+   "Spins ice at the",
+   "foe. Removes any",
+   "terrain."
+  ]
+ },
+ "MOVE_ICE_SHARD": {
+  "price": 3000,
+  "lines": [
+   "Flings a shard of",
+   "ice. Always goes",
+   "first."
+  ]
+ },
+ "MOVE_TRIPLE_AXEL": {
+  "price": 3000,
+  "lines": [
+   "Kicks three times,",
+   "getting stronger",
+   "each hit."
+  ]
+ },
+ "MOVE_GIGA_DRAIN": {
+  "price": 3000,
+  "lines": [
+   "Recovers half the",
+   "HP of the damage ",
+   "this move inflicts."
+  ]
+ },
+ "MOVE_MEGA_DRAIN": {
+  "price": 3000,
+  "lines": [
+   "Absorbs HP from",
+   "the foe. Restores",
+   "half of damage."
+  ]
+ },
+ "MOVE_ENERGY_BALL": {
+  "price": 3000,
+  "lines": [
+   "Draws power from",
+   "nature. May lower",
+   "Sp. Def."
+  ]
+ },
+ "MOVE_SEED_BOMB": {
+  "price": 3000,
+  "lines": [
+   "Slams a barrage",
+   "of hard seeds",
+   "onto the foe."
+  ]
+ },
+ "MOVE_BULLET_SEED": {
+  "price": 3000,
+  "lines": [
+   "Shoots 2 to 5 seeds",
+   "in a row to strike",
+   "the foe."
+  ]
+ },
+ "MOVE_GRASS_KNOT": {
+  "price": 3000,
+  "lines": [
+   "Trips the foe with",
+   "grass. Heavy foes",
+   "take more."
+  ]
+ },
+ "MOVE_TRAILBLAZE": {
+  "price": 3000,
+  "lines": [
+   "Charges through",
+   "grass. Boosts the",
+   "user's Speed."
+  ]
+ },
+ "MOVE_PSYCHIC": {
+  "price": 2000,
+  "lines": [
+   "A powerful psychic",
+   "attack that may",
+   "lower Sp. Def."
+  ]
+ },
+ "MOVE_SKILL_SWAP": {
+  "price": 3000,
+  "lines": [
+   "Switches Abilities",
+   "with the foe on the",
+   "turn this is used."
+  ]
+ },
+ "MOVE_SHADOW_BALL": {
+  "price": 3000,
+  "lines": [
+   "Hurls a dark lump",
+   "at the foe. It may",
+   "lower Sp. Def."
+  ]
+ },
+ "MOVE_SHADOW_SNEAK": {
+  "price": 3000,
+  "lines": [
+   "Extends the user's",
+   "shadow to strike",
+   "first."
+  ]
+ },
+ "MOVE_HEX": {
+  "price": 3000,
+  "lines": [
+   "Doubles in power",
+   "if the foe has a",
+   "status problem."
+  ]
+ },
+ "MOVE_CURSE": {
+  "price": 3000,
+  "lines": [
+   "Ghosts curse the",
+   "foe for half HP.",
+   "Others boost Atk."
+  ]
+ },
+ "MOVE_SLUDGE_BOMB": {
+  "price": 1000,
+  "lines": [
+   "Hurls sludge at the",
+   "foe. It may poison",
+   "the foe."
+  ]
+ },
+ "MOVE_SLUDGE_WAVE": {
+  "price": 3000,
+  "lines": [
+   "A wave of sludge.",
+   "May poison the",
+   "foes."
+  ]
+ },
+ "MOVE_GUNK_SHOT": {
+  "price": 3000,
+  "lines": [
+   "Shoots filthy",
+   "garbage. May",
+   "poison the foe."
+  ]
+ },
+ "MOVE_POISON_JAB": {
+  "price": 3000,
+  "lines": [
+   "Stabs with a",
+   "poisoned jab. May",
+   "poison the foe."
+  ]
+ },
+ "MOVE_CLEAR_SMOG": {
+  "price": 3000,
+  "lines": [
+   "Hits with a smog.",
+   "Resets the foe's",
+   "stat changes."
+  ]
+ },
+ "MOVE_TOXIC": {
+  "price": 3000,
+  "lines": [
+   "Poisons the foe",
+   "with a toxin that",
+   "gradually worsens."
+  ]
+ },
+ "MOVE_VENOSHOCK": {
+  "price": 3000,
+  "lines": [
+   "Doubles in power",
+   "if the foe is",
+   "poisoned."
+  ]
+ },
+ "MOVE_TOXIC_SPIKES": {
+  "price": 3000,
+  "lines": [
+   "Scatters poison",
+   "spikes. Poisons",
+   "foes that land."
+  ]
+ },
+ "MOVE_DARK_PULSE": {
+  "price": 3000,
+  "lines": [
+   "Releases a horrible",
+   "aura. May make",
+   "the foe flinch."
+  ]
+ },
+ "MOVE_SNARL": {
+  "price": 3000,
+  "lines": [
+   "Yells and rants.",
+   "Lowers the foes'",
+   "Sp. Atk."
+  ]
+ },
+ "MOVE_BRUTAL_SWING": {
+  "price": 3000,
+  "lines": [
+   "Swings its body",
+   "around wildly to",
+   "hit all around."
+  ]
+ },
+ "MOVE_THIEF": {
+  "price": 3000,
+  "lines": [
+   "While attacking,",
+   "it steals the",
+   "foe's held item."
+  ]
+ },
+ "MOVE_PAYBACK": {
+  "price": 3000,
+  "lines": [
+   "Doubles in power",
+   "if the user moves",
+   "after the foe."
+  ]
+ },
+ "MOVE_FLING": {
+  "price": 3000,
+  "lines": [
+   "Flings the held",
+   "item at the foe.",
+   "Effect varies."
+  ]
+ },
+ "MOVE_TAUNT": {
+  "price": 3000,
+  "lines": [
+   "The foe can only",
+   "use attack moves",
+   "for 3 turns."
+  ]
+ },
+ "MOVE_DAZZLING_GLEAM": {
+  "price": 3000,
+  "lines": [
+   "Emits a bright",
+   "flash that hits",
+   "all foes."
+  ]
+ },
+ "MOVE_MOONBLAST": {
+  "price": 3000,
+  "lines": [
+   "Borrows the power",
+   "of the moon. May",
+   "lower Sp. Atk."
+  ]
+ },
+ "MOVE_PLAY_ROUGH": {
+  "price": 3000,
+  "lines": [
+   "Plays rough with",
+   "the foe. May lower",
+   "Attack."
+  ]
+ },
+ "MOVE_DRAINING_KISS": {
+  "price": 3000,
+  "lines": [
+   "An energy-draining",
+   "kiss. Restores",
+   "3/4 of damage."
+  ]
+ },
+ "MOVE_DISARMING_VOICE": {
+  "price": 3000,
+  "lines": [
+   "Lets out a charming",
+   "cry that never",
+   "misses."
+  ]
+ },
+ "MOVE_BABY_DOLL_EYES": {
+  "price": 3000,
+  "lines": [
+   "Stares with big",
+   "eyes. Lowers the",
+   "foe's Attack."
+  ]
+ },
+ "MOVE_ATTRACT": {
+  "price": 3000,
+  "lines": [
+   "Makes it tough for",
+   "the opposite",
+   "gender to attack."
+  ]
+ },
+ "MOVE_DRAGON_PULSE": {
+  "price": 3000,
+  "lines": [
+   "Shakes the air with",
+   "a draconic pulse."
+  ]
+ },
+ "MOVE_DRAGON_RUSH": {
+  "price": 3000,
+  "lines": [
+   "Charges with great",
+   "menace. May make",
+   "the foe flinch."
+  ]
+ },
+ "MOVE_DRAGON_TAIL": {
+  "price": 3000,
+  "lines": [
+   "Knocks the foe",
+   "away and drags in",
+   "another one."
+  ]
+ },
+ "MOVE_BREAKING_SWIPE": {
+  "price": 3000,
+  "lines": [
+   "Swings its tail.",
+   "Lowers the foes'",
+   "Attack."
+  ]
+ },
+ "MOVE_DUAL_CHOP": {
+  "price": 3000,
+  "lines": [
+   "Chops the foe",
+   "twice with hard",
+   "attacks."
+  ]
+ },
+ "MOVE_IRON_HEAD": {
+  "price": 3000,
+  "lines": [
+   "Slams the foe with",
+   "a hard head. May",
+   "make it flinch."
+  ]
+ },
+ "MOVE_IRON_TAIL": {
+  "price": 3000,
+  "lines": [
+   "Slams the foe with",
+   "a hard tail. It may",
+   "lower Defense."
+  ]
+ },
+ "MOVE_FLASH_CANNON": {
+  "price": 3000,
+  "lines": [
+   "Releases a blast",
+   "of light. May",
+   "lower Sp. Def."
+  ]
+ },
+ "MOVE_SMART_STRIKE": {
+  "price": 3000,
+  "lines": [
+   "Stabs with a sharp",
+   "horn. Never",
+   "misses."
+  ]
+ },
+ "MOVE_HEAVY_SLAM": {
+  "price": 3000,
+  "lines": [
+   "Slams with a heavy",
+   "body. Heavier",
+   "means stronger."
+  ]
+ },
+ "MOVE_GYRO_BALL": {
+  "price": 3000,
+  "lines": [
+   "Spins fast. Slower",
+   "users hit the",
+   "harder."
+  ]
+ },
+ "MOVE_STEEL_WING": {
+  "price": 3000,
+  "lines": [
+   "Slams into the",
+   "foe. This may",
+   "raise Defense."
+  ]
+ },
+ "MOVE_EARTHQUAKE": {
+  "price": 3000,
+  "lines": [
+   "Causes a quake",
+   "that hits all",
+   "other Pokémon."
+  ]
+ },
+ "MOVE_BULLDOZE": {
+  "price": 3000,
+  "lines": [
+   "Stomps the ground",
+   "to hit all. Lowers",
+   "Speed."
+  ]
+ },
+ "MOVE_DIG": {
+  "price": 2000,
+  "lines": [
+   "Digs underground",
+   "the 1st turn, then",
+   "strikes next turn."
+  ]
+ },
+ "MOVE_HIGH_HORSEPOWER": {
+  "price": 3000,
+  "lines": [
+   "A full-body strike",
+   "with no side",
+   "effects."
+  ]
+ },
+ "MOVE_STOMPING_TANTRUM": {
+  "price": 3000,
+  "lines": [
+   "Stronger if the",
+   "last move failed."
+  ]
+ },
+ "MOVE_MUD_SHOT": {
+  "price": 3000,
+  "lines": [
+   "Hurls mud. Lowers",
+   "the foe's Speed."
+  ]
+ },
+ "MOVE_STONE_EDGE": {
+  "price": 3000,
+  "lines": [
+   "Stabs with sharp",
+   "stones. High",
+   "critical hit."
+  ]
+ },
+ "MOVE_ROCK_TOMB": {
+  "price": 3000,
+  "lines": [
+   "Stops the foe from",
+   "moving with rocks.",
+   "May lower Speed."
+  ]
+ },
+ "MOVE_ROCK_BLAST": {
+  "price": 3000,
+  "lines": [
+   "Hurls boulders 2",
+   "to 5 times in a",
+   "row."
+  ]
+ },
+ "MOVE_ROLLOUT": {
+  "price": 3000,
+  "lines": [
+   "Rolls for 5 turns,",
+   "growing stronger",
+   "each hit."
+  ]
+ },
+ "MOVE_POWER_GEM": {
+  "price": 3000,
+  "lines": [
+   "Fires a ray of",
+   "light from gems."
+  ]
+ },
+ "MOVE_SMACK_DOWN": {
+  "price": 3000,
+  "lines": [
+   "Throws a rock to",
+   "ground Flying foes."
+  ]
+ },
+ "MOVE_AIR_SLASH": {
+  "price": 3000,
+  "lines": [
+   "Slashes with air.",
+   "May make the foe",
+   "flinch."
+  ]
+ },
+ "MOVE_AIR_CUTTER": {
+  "price": 3000,
+  "lines": [
+   "Cuts with razor",
+   "wind. High critical",
+   "hit ratio."
+  ]
+ },
+ "MOVE_AERIAL_ACE": {
+  "price": 3000,
+  "lines": [
+   "An extremely fast",
+   "attack that can't",
+   "be avoided."
+  ]
+ },
+ "MOVE_ACROBATICS": {
+  "price": 3000,
+  "lines": [
+   "Nimble strikes.",
+   "Stronger without",
+   "a held item."
+  ]
+ },
+ "MOVE_PLUCK": {
+  "price": 3000,
+  "lines": [
+   "Pecks the foe and",
+   "eats its Berry."
+  ]
+ },
+ "MOVE_TAILWIND": {
+  "price": 3000,
+  "lines": [
+   "A whirlwind that",
+   "doubles the team's",
+   "Speed."
+  ]
+ },
+ "MOVE_DEFOG": {
+  "price": 3000,
+  "lines": [
+   "A strong wind that",
+   "lowers evasion and",
+   "clears hazards."
+  ]
+ },
+ "MOVE_U_TURN": {
+  "price": 3000,
+  "lines": [
+   "Hits, then returns",
+   "to switch out."
+  ]
+ },
+ "MOVE_BUG_BITE": {
+  "price": 3000,
+  "lines": [
+   "Bites the foe and",
+   "eats its Berry."
+  ]
+ },
+ "MOVE_LUNGE": {
+  "price": 3000,
+  "lines": [
+   "Lunges at the foe.",
+   "Lowers its Attack."
+  ]
+ },
+ "MOVE_SKITTER_SMACK": {
+  "price": 3000,
+  "lines": [
+   "Skitters behind,",
+   "smacks. Lowers",
+   "Sp. Atk."
+  ]
+ },
+ "MOVE_SIGNAL_BEAM": {
+  "price": 3000,
+  "lines": [
+   "A strange beam.",
+   "May confuse the",
+   "foe."
+  ]
+ },
+ "MOVE_INFESTATION": {
+  "price": 3000,
+  "lines": [
+   "Infests the foe.",
+   "Traps it for 4-5",
+   "turns."
+  ]
+ }
+}

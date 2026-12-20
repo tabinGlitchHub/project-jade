@@ -35,8 +35,15 @@
       "x": 15,
       "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_LITTLEROOT_TOWN",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_LITTLEROOT_PARK_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_LITTLEROOT_PARK_ENTRANCE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

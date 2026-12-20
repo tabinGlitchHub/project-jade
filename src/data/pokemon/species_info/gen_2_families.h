@@ -929,8 +929,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_FURRET] =
     {
-        .baseHP        = 85,
-        .baseAttack    = 76,
+        .baseHP        = 95, // Project Jade (G6): jade/input/movepools.json (was 85)
+        .baseAttack    = 95, // Project Jade (G6): jade/input/movepools.json (was 76)
         .baseDefense   = 64,
         .baseSpeed     = 90,
         .baseSpAttack  = 45,
@@ -1076,11 +1076,11 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_NOCTOWL] =
     {
-        .baseHP        = 100,
-        .baseAttack    = 50,
+        .baseHP        = 115, // Project Jade (G6): jade/input/movepools.json (was 100)
+        .baseAttack    = 40, // Project Jade (G6): jade/input/movepools.json (was 50)
         .baseDefense   = 50,
-        .baseSpeed     = 70,
-        .baseSpAttack  = P_UPDATED_STATS >= GEN_7 ? 86 : 76,
+        .baseSpeed     = 90, // Project Jade (G6): jade/input/movepools.json (was 70)
+        .baseSpAttack  = 100, // Project Jade (G6): jade/input/movepools.json (was 86)
         .baseSpDefense = 96,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 90,
@@ -1318,9 +1318,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
     [SPECIES_SPINARAK] =
     {
         .baseHP        = 40,
-        .baseAttack    = 60,
+        .baseAttack    = 70, // Project Jade (G6): jade/input/movepools.json (was 60)
         .baseDefense   = 40,
-        .baseSpeed     = 30,
+        .baseSpeed     = 45, // Project Jade (G6): jade/input/movepools.json (was 30)
         .baseSpAttack  = 40,
         .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
@@ -1332,7 +1332,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_SWARM, ABILITY_INSOMNIA, ABILITY_SNIPER },
+        .abilities = { ABILITY_LIMBER, ABILITY_GUTS, ABILITY_SNIPER }, // Project Jade (G6): jade/input/movepools.json
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Spinarak"),
         .cryId = CRY_SPINARAK,
@@ -1391,11 +1391,11 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_ARIADOS] =
     {
-        .baseHP        = 70,
-        .baseAttack    = 90,
+        .baseHP        = 105, // Project Jade (G6): jade/input/movepools.json (was 70)
+        .baseAttack    = 110, // Project Jade (G6): jade/input/movepools.json (was 90)
         .baseDefense   = 70,
-        .baseSpeed     = 40,
-        .baseSpAttack  = 60,
+        .baseSpeed     = 90, // Project Jade (G6): jade/input/movepools.json (was 40)
+        .baseSpAttack  = 45, // Project Jade (G6): jade/input/movepools.json (was 60)
         .baseSpDefense = P_UPDATED_STATS >= GEN_7 ? 70 : 60,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 90,
@@ -1412,7 +1412,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_SWARM, ABILITY_INSOMNIA, ABILITY_SNIPER },
+        .abilities = { ABILITY_LIMBER, ABILITY_GUTS, ABILITY_SNIPER }, // Project Jade (G6): jade/input/movepools.json
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Ariados"),
         .cryId = CRY_ARIADOS,
@@ -1467,11 +1467,11 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_CHINCHOU
     [SPECIES_CHINCHOU] =
     {
-        .baseHP        = 75,
+        .baseHP        = 90, // Project Jade (G6): jade/input/movepools.json (was 75)
         .baseAttack    = 38,
         .baseDefense   = 38,
         .baseSpeed     = 67,
-        .baseSpAttack  = 56,
+        .baseSpAttack  = 65, // Project Jade (G6): jade/input/movepools.json (was 56)
         .baseSpDefense = 56,
         .types = MON_TYPES(TYPE_WATER, TYPE_ELECTRIC),
         .catchRate = 190,
@@ -1539,12 +1539,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_LANTURN] =
     {
-        .baseHP        = 125,
+        .baseHP        = 140, // Project Jade (G6): jade/input/movepools.json (was 125)
         .baseAttack    = 58,
         .baseDefense   = 58,
         .baseSpeed     = 67,
-        .baseSpAttack  = 76,
-        .baseSpDefense = 76,
+        .baseSpAttack  = 90, // Project Jade (G6): jade/input/movepools.json (was 76)
+        .baseSpDefense = 90, // Project Jade (G6): jade/input/movepools.json (was 76)
         .types = MON_TYPES(TYPE_WATER, TYPE_ELECTRIC),
         .catchRate = 75,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 161 : 156,

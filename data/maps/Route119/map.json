@@ -615,6 +615,62 @@
       "trainer_sight_or_berry_tree_id": "ITEM_PRISM_SCALE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_28"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_42",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 35,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_TRAILBLAZE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_42"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_43",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 25,
+      "y": 82,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_ENERGY_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_43"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_44",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 21,
+      "y": 121,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_GRASS_KNOT",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_44"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_103",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 16,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_PLUCK",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_103"
     }
   ],
   "warp_events": [

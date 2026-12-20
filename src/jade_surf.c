@@ -1,0 +1,217 @@
+#include "global.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "field_effect_helpers.h"
+#include "field_weather.h"
+#include "jade_surf.h"
+#include "pokemon.h"
+#include "sprite.h"
+#include "task.h"
+#include "constants/map_types.h"
+#include "constants/rgb.h"
+
+// Project Jade, goal 16 (G18-a): Surf mounts. See jade_surf.h and flows/80-inherent-hms.md's neighbour, flows/90-surf-mounts.md.
+
+#define TAG_JADE_SURF_MOUNT_PAL 0xD7A1
+#define SHINY_BIT 0x8000
+
+// Directions as the blob's animations number them.
+enum { DIR_S, DIR_N, DIR_W, DIR_E };
+
+#include "data/jade_surf_mounts.h"
+
+
+// Every direction has two pictures, the foam's two phases (the foam is part of the mount's picture: a sprite of its own cost a
+// slot of the 64 and 8 tiles, and on a crowded map that starved the shadows, which showed as bright halos under every object).
+static const union AnimCmd sAnimFaceSouth[] = { ANIMCMD_FRAME(0, 16), ANIMCMD_FRAME(1, 16), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnimFaceNorth[] = { ANIMCMD_FRAME(2, 16), ANIMCMD_FRAME(3, 16), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnimFaceWest[] = { ANIMCMD_FRAME(4, 16), ANIMCMD_FRAME(5, 16), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnimFaceEastFlipped[] = { ANIMCMD_FRAME(4, 16, .hFlip = TRUE), ANIMCMD_FRAME(5, 16, .hFlip = TRUE), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnimFaceEastOwn[] = { ANIMCMD_FRAME(6, 16), ANIMCMD_FRAME(7, 16), ANIMCMD_JUMP(0) };
+static const union AnimCmd *const sAnimsFlipped[] = { sAnimFaceSouth, sAnimFaceNorth, sAnimFaceWest, sAnimFaceEastFlipped };
+static const union AnimCmd *const sAnimsOwnEast[] = { sAnimFaceSouth, sAnimFaceNorth, sAnimFaceWest, sAnimFaceEastOwn };
+
+static EWRAM_DATA struct SpriteFrameImage sMountImages[8] = {0};
+static EWRAM_DATA struct SpriteTemplate sMountTemplate = {0};
+static EWRAM_DATA u8 sMountSpriteId = 0;
+static EWRAM_DATA const struct JadeSurfMount *sMount = NULL;     // the mount being drawn
+// The two palettes are loaded by the first update, once the weather has taken its own palette slot (see TryLoadPalettes).
+static EWRAM_DATA const u16 *sMountPalette = NULL;
+static EWRAM_DATA bool8 sPalettesPending = FALSE;
+
+const struct JadeSurfMount *JadeSurf_Find(enum Species species)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSurfMounts); i++)
+    {
+        if (sJadeSurfMounts[i].species == species)
+            return &sJadeSurfMounts[i];
+    }
+    return NULL;
+}
+
+void JadeSurf_RememberMount(u32 partySlot)
+{
+    struct Pokemon *mon;
+    u32 value;
+
+    if (partySlot >= PARTY_SIZE)
+        return;
+    mon = &gParties[B_TRAINER_PLAYER][partySlot];
+    value = GetMonData(mon, MON_DATA_SPECIES);
+    if (IsMonShiny(mon))
+        value |= SHINY_BIT;
+    VarSet(VAR_JADE_SURF_MON, value);
+}
+
+const struct JadeSurfMount *JadeSurf_GetCurrent(enum Species *species, bool32 *shiny)
+{
+    u32 value = VarGet(VAR_JADE_SURF_MON);
+
+    *species = value & ~SHINY_BIT;
+    *shiny = (value & SHINY_BIT) != 0;
+    return JadeSurf_Find(*species);
+}
+
+u32 JadeSurf_GetMountCount(void)
+{
+    return ARRAY_COUNT(sJadeSurfMounts);
+}
+
+const struct JadeSurfMount *JadeSurf_GetMountAt(u32 index)
+{
+    return &sJadeSurfMounts[index];
+}
+
+bool32 JadeSurf_IsMountSprite(struct Sprite *sprite)
+{
+    return sprite->images == sMountImages;
+}
+
+// The mount's centre is lower than the blob's by this much: the mount hangs `size / 5` below the player's frame (as the review
+// sheets draw it), plus half the extra size of a 64x64 frame; the blob's centre is 8 below the player's.
+static s32 MountYAdjust(const struct JadeSurfMount *mount)
+{
+    return mount->size / 5 + (mount->size - 32) / 2 - 8;
+}
+
+// Sprite palettes are only 16 slots and a crowded map (Route 119) fills them. When the player is already surfing as the map
+// loads, the mount is made before the weather takes its slot; if the mount took the last one the weather had none and every
+// shadow was drawn with a stray palette (bright blue outlines under the player and the objects). So the mount waits, hidden,
+// until the weather palette exists, and only then takes its own.
+static bool32 TryLoadPalettes(void)
+{
+    u32 paletteNum;
+    u16 palette[16];
+
+    if (!sPalettesPending)
+        return TRUE;
+    if (IndexOfSpritePaletteTag(PALTAG_WEATHER) == 0xFF)
+        return FALSE;
+    FreeSpritePaletteByTag(TAG_JADE_SURF_MOUNT_PAL);
+    // The foam has no palette of its own (a second slot starved the shadows of a crowded map): its two colours are written into
+    // indices of the Pokémon's palette that its frames never use (or, when it has none to spare, the foam borrows the nearest
+    // colour the Pokémon has).
+    CpuCopy16(sMountPalette, palette, sizeof(palette));
+    if (sMount->foamOver & 1)
+        palette[sMount->foamIdx[0]] = RGB(31, 31, 31);
+    if (sMount->foamOver & 2)
+        palette[sMount->foamIdx[1]] = RGB(21, 26, 31);
+    paletteNum = LoadSpritePalette(&(struct SpritePalette){ .data = palette, .tag = TAG_JADE_SURF_MOUNT_PAL });
+    if (paletteNum >= 16)
+        return FALSE;
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    sPalettesPending = FALSE;
+    return TRUE;
+}
+
+// Gives the palette slot back once the mount sprite is gone (landed, Dive): a slot held for good starves other things on a
+// crowded map.
+static void Task_JadeSurfWatch(u8 taskId)
+{
+    struct Sprite *sprite = &gSprites[sMountSpriteId];
+
+    if (!sprite->inUse || !JadeSurf_IsMountSprite(sprite))
+    {
+        FreeSpritePaletteByTag(TAG_JADE_SURF_MOUNT_PAL);
+        sPalettesPending = FALSE;
+        DestroyTask(taskId);
+    }
+}
+
+u32 JadeSurf_CreateMount(s16 x, s16 y)
+{
+    enum Species species;
+    bool32 shiny;
+    const struct JadeSurfMount *mount = JadeSurf_GetCurrent(&species, &shiny);
+    const void *palette;
+    u32 frameBytes, spriteId;
+
+    if (mount == NULL || gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+        return MAX_SPRITES;     // no sprite for it, or Dive: the old blob
+    palette = shiny ? gSpeciesInfo[species].overworldShinyPalette : gSpeciesInfo[species].overworldPalette;
+    if (palette == NULL)
+        return MAX_SPRITES;
+
+    // the species' own overworld palette, in a slot of its own, loaded by the first update (TryLoadPalettes)
+    sMountPalette = palette;
+    sPalettesPending = TRUE;
+
+    sMount = mount;
+    frameBytes = mount->size * mount->size / 2;
+    for (u32 i = 0; i < mount->frames * 2; i++)
+    {
+        sMountImages[i].data = (const u8 *)mount->gfx + i * frameBytes;
+        sMountImages[i].size = frameBytes;
+    }
+    sMountTemplate = (struct SpriteTemplate){
+        .tileTag = TAG_NONE,
+        .paletteTag = TAG_JADE_SURF_MOUNT_PAL,
+        .oam = mount->size == 64 ? &gObjectEventBaseOam_64x64 : &gObjectEventBaseOam_32x32,
+        .anims = mount->frames == 4 ? sAnimsOwnEast : sAnimsFlipped,
+        .images = sMountImages,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = UpdateSurfBlobFieldEffect,
+    };
+    spriteId = CreateSpriteAtEndUnchecked(&sMountTemplate, x, y + MountYAdjust(mount), 150);
+    if (spriteId == MAX_SPRITES)
+    {
+        sPalettesPending = FALSE;
+    }
+    else
+    {
+        gSprites[spriteId].invisible = TRUE;
+        sMountSpriteId = spriteId;
+        if (!FuncIsActiveTask(Task_JadeSurfWatch))
+            CreateTask(Task_JadeSurfWatch, 0xFF);
+    }
+    return spriteId;
+}
+
+void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState)
+{
+    u32 dir = mount->animNum;
+
+    if (dir > DIR_E || sMount == NULL)
+        return;
+    if (!TryLoadPalettes())
+    {
+        mount->invisible = TRUE;
+        return;
+    }
+    mount->invisible = FALSE;
+    mount->x2 = -sMount->riderDx[dir];
+    mount->oam.paletteNum = IndexOfSpritePaletteTag(TAG_JADE_SURF_MOUNT_PAL);
+    if (bobState == BOB_PLAYER_AND_MON)
+    {
+        // the blob's update has put the blob at the player's centre + 8 and the player at the blob's bob: move the mount to
+        // where the review sheets draw it and the rider by this Pokémon's offset
+        mount->y += MountYAdjust(sMount);
+        playerSprite->y2 += sMount->riderDy[dir];
+    }
+    // facing down the Pokémon is in front of the rider (its head); in the other views the rider is in front of it
+    // (a lower subpriority is drawn in front)
+    if (dir == DIR_S)
+        mount->subpriority = playerSprite->subpriority > 0 ? playerSprite->subpriority - 1 : 0;
+    else
+        mount->subpriority = playerSprite->subpriority < 255 ? playerSprite->subpriority + 1 : 255;
+}

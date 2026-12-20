@@ -720,3 +720,74 @@ static void LoadMapNamePopUpWindowBg(void)
         BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
     }
 }
+
+// Project Jade (G13): the GEN_3 pop-up's look on another screen's window (the soaring map's name and "A Land"
+// plates). The window (3 tiles high, up to 10 wide) gets the theme of mapsec: its background bitmap, the frame's
+// 30 tiles (loaded at frameTile of the window's BG, drawn round the window) and the theme palette in the
+// window's palette slot. A narrower window takes the two ends of the background and of the frame's edges, so
+// both corners stay as drawn. The caller prints the text and copies the window to VRAM.
+#define PLATE_TOP_LEFT    0
+#define PLATE_TOP_RIGHT   (TILE_TOP_EDGE_END - TILE_TOP_EDGE_START)
+#define PLATE_BOT_LEFT    (TILE_BOT_EDGE_START - TILE_TOP_EDGE_START)
+#define PLATE_BOT_RIGHT   (TILE_BOT_EDGE_END - TILE_TOP_EDGE_START)
+#define PLATE_MAX_WIDTH   10
+
+static u32 PlateEdgeTile(u32 i, u32 width)
+{
+    // middle edge tile i (0-based) of a window `width` tiles wide: the first half from the edge's start, the
+    // rest from its end
+    return i < width / 2 ? 1 + i : 1 + PLATE_MAX_WIDTH - (width - i);
+}
+
+void MapNamePopUp_DrawThemedPlate(u8 windowId, mapsec_u16_t mapsec, u16 frameTile)
+{
+    u32 bg = GetWindowAttribute(windowId, WINDOW_BG);
+    u32 x = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT);
+    u32 y = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP);
+    u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH);
+    u32 pal = GetWindowAttribute(windowId, WINDOW_PALETTE_NUM);
+    u32 theme, i, half;
+
+    if (mapsec >= KANTO_MAPSEC_START)
+    {
+        if (mapsec > KANTO_MAPSEC_END)
+            mapsec -= KANTO_MAPSEC_COUNT;
+        else
+            mapsec = 0;
+    }
+    if (width > PLATE_MAX_WIDTH)
+        width = PLATE_MAX_WIDTH;
+    theme = sMapSectionToThemeId[mapsec];
+    LoadBgTiles(bg, sMapPopUp_OutlineTable[theme], 0x400, frameTile);
+    LoadPalette(sMapPopUp_PaletteTable[theme], BG_PLTT_ID(pal), PLTT_SIZE_4BPP);
+
+    half = width / 2 * 8;
+    BlitBitmapRectToWindow(windowId, sMapPopUp_Table[theme], 0, 0, 80, 24, 0, 0, half, 24);
+    BlitBitmapRectToWindow(windowId, sMapPopUp_Table[theme], 80 - (width * 8 - half), 0, 80, 24, half, 0, width * 8 - half, 24);
+    PutWindowTilemap(windowId);
+
+    FillBgTilemapBufferRect(bg, frameTile + PLATE_TOP_LEFT, x - 1, y - 1, 1, 1, pal);
+    FillBgTilemapBufferRect(bg, frameTile + PLATE_TOP_RIGHT, x + width, y - 1, 1, 1, pal);
+    FillBgTilemapBufferRect(bg, frameTile + PLATE_BOT_LEFT, x - 1, y + 3, 1, 1, pal);
+    FillBgTilemapBufferRect(bg, frameTile + PLATE_BOT_RIGHT, x + width, y + 3, 1, 1, pal);
+    for (i = 0; i < width; i++)
+    {
+        FillBgTilemapBufferRect(bg, frameTile + PlateEdgeTile(i, width), x + i, y - 1, 1, 1, pal);
+        FillBgTilemapBufferRect(bg, frameTile + PLATE_BOT_LEFT + PlateEdgeTile(i, width), x + i, y + 3, 1, 1, pal);
+    }
+    for (i = 0; i < 3; i++)
+    {
+        FillBgTilemapBufferRect(bg, frameTile + TILE_LEFT_EDGE_TOP - TILE_TOP_EDGE_START + 2 * i, x - 1, y + i, 1, 1, pal);
+        FillBgTilemapBufferRect(bg, frameTile + TILE_RIGHT_EDGE_TOP - TILE_TOP_EDGE_START + 2 * i, x + width, y + i, 1, 1, pal);
+    }
+}
+
+void MapNamePopUp_ClearThemedPlate(u8 windowId)
+{
+    u32 bg = GetWindowAttribute(windowId, WINDOW_BG);
+
+    FillBgTilemapBufferRect(bg, 0, GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) - 1,
+                            GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) - 1,
+                            GetWindowAttribute(windowId, WINDOW_WIDTH) + 2, 5, 0);
+    CopyBgTilemapBufferToVram(bg);
+}

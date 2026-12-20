@@ -5,6 +5,7 @@ Route118_MapScripts::
 	.byte 0
 
 Route118_OnTransition:
+	setflag FLAG_HIDE_JADE_LATIS @ Project Jade (G13): the Latis only fly in during the scene
 	call GabbyAndTy_EventScript_UpdateLocation
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_EAST, AbnormalWeather_StartGroudonWeather
@@ -95,6 +96,7 @@ Route118_EventScript_StevenTrigger::
 	delay 30
 	msgbox Route118_Text_StevenQuestions, MSGBOX_DEFAULT
 	closemessage
+	goto_if_unset FLAG_JADE_LATI_CHOSEN, JadeSoar_EventScript_Route118Latis @ Project Jade (G13): the Latis come for the player
 	call_if_eq VAR_0x8008, 0, Route118_EventScript_StevenExit0
 	call_if_eq VAR_0x8008, 1, Route118_EventScript_StevenExit1
 	call_if_eq VAR_0x8008, 2, Route118_EventScript_StevenExit2

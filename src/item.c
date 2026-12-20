@@ -39,6 +39,10 @@ static enum Item SanitizeBagItemId(enum Item itemId);
 
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
+// Project Jade (goal 15): TMs are reusable, so the save keeps one bit per TM (SaveBlock1 bag.tmBits) instead of a slot each.
+// The bag code works on this ordinary pocket; it is rebuilt from the bits after a load and written back before a save.
+EWRAM_DATA static struct ItemSlot sTmPocket[BAG_TMHM_COUNT] = {0};
+
 #include "data/pokemon/item_effects.h"
 #include "data/items.h"
 
@@ -154,7 +158,7 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->bag.items);
     InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bag.keyItems);
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
-    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock1Ptr->bag.TMsHMs);
+    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, sTmPocket);
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
 }
 
@@ -553,6 +557,37 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    memset(sTmPocket, 0, sizeof(sTmPocket));
+}
+
+// Project Jade (goal 15): write the owned TMs into the save's bits. Called before every save.
+void JadeBag_PackTms(void)
+{
+    memset(gSaveBlock1Ptr->bag.tmBits, 0, sizeof(gSaveBlock1Ptr->bag.tmBits));
+    for (u32 i = 0; i < BAG_TMHM_COUNT; i++)
+    {
+        u32 index = GetItemTMHMIndex(sTmPocket[i].itemId);
+
+        if (index >= 1 && index <= NUM_TECHNICAL_MACHINES)
+            gSaveBlock1Ptr->bag.tmBits[(index - 1) / 8] |= 1 << ((index - 1) % 8);
+    }
+}
+
+// Project Jade (goal 15): rebuild the TM pocket from the save's bits, in TM order. Called after a load.
+void JadeBag_UnpackTms(void)
+{
+    u32 slot = 0;
+
+    memset(sTmPocket, 0, sizeof(sTmPocket));
+    for (u32 n = 1; n <= NUM_TECHNICAL_MACHINES && slot < BAG_TMHM_COUNT; n++)
+    {
+        if (gSaveBlock1Ptr->bag.tmBits[(n - 1) / 8] & (1 << ((n - 1) % 8)))
+        {
+            struct ItemSlot owned = { .itemId = gTMHMItemMoveIds[n].itemId, .quantity = 1 };
+
+            BagPocket_SetSlotData(&gBagPockets[POCKET_TM_HM], slot++, owned);
+        }
+    }
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)

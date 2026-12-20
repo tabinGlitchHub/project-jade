@@ -93,7 +93,9 @@ placeholder map holds the mechanism.
 - **Who may catch:** only a Nuzlocke run that follows a lost Nuzlocke run, and exactly **one** park
   Pokémon in that run (run flag `PARK_PICKED`). A non-Nuzlocke run sees an empty park (Q-c). So does a
   Nuzlocke run started from a fresh New Game, because the park list starts empty.
-- **Entrance (N-8):** a gatehouse on Littleroot's west side. Its door leads into a gate building with an
+- **Entrance (N-8, now):** a house west of Littleroot, drawn by the user (2026-12-14), on a small map joined
+  to Littleroot's west edge. Its door leads into the park; the park's open gate leads back out of it.
+- **Entrance (N-8, first design):** a gatehouse on Littleroot's west side. Its door leads into a gate building with an
   attendant, and the gate's other door leads into the park. The park is its own map, joined by warps
   only, so it can be any size.
 - **Spawns (N-9):** while the player is in the park, if the run is Nuzlocke, the list isn't empty and no
