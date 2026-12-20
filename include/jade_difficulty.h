@@ -14,6 +14,10 @@ struct Pokemon;
 
 // TrainerGenerator.jadeBoostTier: JADE_TIER_BOOST_NONE, or the tier whose boost applies + 1.
 #define JADE_TIER_BOOST_NONE 0
+// Set on top of the tier for a weak trainer (G5-n): on Hard their Pokémon get IVs 10 instead of 31 (user, 2026-12-20).
+#define JADE_TIER_BOOST_WEAK 0x80
+#define JADE_WEAK_HARD_IVS 10
+#define JADE_TIER_BOOST_TIER(boost) ((boost) & ~JADE_TIER_BOOST_WEAK)
 
 u32 JadeTier_GetTrainerBoost(u16 trainerId);
 u32 JadeTier_AdjustLevel(u32 level, u32 boost);

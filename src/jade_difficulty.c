@@ -10,6 +10,18 @@
 
 // Project Jade, goal 5: difficulty tier rules. Summary in include/jade_difficulty.h.
 
+#include "data/jade_weak_trainers.h"
+
+static bool32 IsWeakTrainer(u16 trainerId)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeWeakTrainers); i++)
+    {
+        if (sJadeWeakTrainers[i] == trainerId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 IsBoostTier(enum DifficultyLevel tier)
 {
     return tier == DIFFICULTY_EASY || tier == DIFFICULTY_HARD || tier == DIFFICULTY_RADICAL;
@@ -31,7 +43,7 @@ u32 JadeTier_GetTrainerBoost(u16 trainerId)
         return JADE_TIER_BOOST_NONE;
     if (GetTrainerDifficultyLevel(SanitizeTrainerId(trainerId)) == tier)
         return JADE_TIER_BOOST_NONE;
-    return tier + 1;
+    return (tier + 1) | (IsWeakTrainer(SanitizeTrainerId(trainerId)) ? JADE_TIER_BOOST_WEAK : 0);
 }
 
 // Level change in percent, rounded to the nearest level (Lv15: Easy 13, Hard 17, Radical 18).
@@ -39,7 +51,7 @@ u32 JadeTier_AdjustLevel(u32 level, u32 boost)
 {
     u32 change;
 
-    switch (boost)
+    switch (JADE_TIER_BOOST_TIER(boost))
     {
     case DIFFICULTY_EASY + 1:
         change = (level * 10 + 50) / 100;
@@ -60,11 +72,19 @@ u32 JadeTier_AdjustLevel(u32 level, u32 boost)
 void JadeTier_AdjustMon(struct Pokemon *mon, u32 boost)
 {
     u32 i, value;
+    bool32 weak = (boost & JADE_TIER_BOOST_WEAK) != 0;
 
+    boost = JADE_TIER_BOOST_TIER(boost);
     if (boost == JADE_TIER_BOOST_NONE)
         return;
 
-    value = (boost == DIFFICULTY_EASY + 1) ? 0 : MAX_PER_STAT_IVS;
+    // Easy 0, Hard and Radical 31; a weak trainer (G5-n) gets 10 on Hard (and no EVs, which Hard never gives)
+    if (boost == DIFFICULTY_EASY + 1)
+        value = 0;
+    else if (weak && boost == DIFFICULTY_HARD + 1)
+        value = JADE_WEAK_HARD_IVS;
+    else
+        value = MAX_PER_STAT_IVS;
     for (i = 0; i < NUM_STATS; i++)
         SetMonData(mon, MON_DATA_HP_IV + i, &value);
 

@@ -1033,6 +1033,11 @@ def cmd_trainers(a):
     print(f"{verb} {len(changed)} team(s) in src/data/trainers.party")
     for c in changed:
         print(f"    {c}")
+    if a.action == "apply":
+        import weak_trainers
+        if weak_trainers.write():
+            print("    src/data/jade_weak_trainers.h (the weak trainers, G5-n)")
+            changed = True
     if a.action == "apply" and changed:
         print("next: py jade/tools/jade.py build (and check)")
 

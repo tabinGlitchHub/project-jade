@@ -38,7 +38,8 @@ const struct JadeSurfMount *JadeSurf_GetCurrent(enum Species *species, bool32 *s
 u32 JadeSurf_CreateMount(s16 x, s16 y);
 bool32 JadeSurf_IsMountSprite(struct Sprite *sprite);
 // Called by UpdateSurfBlobFieldEffect after the blob's own update, for a mount sprite.
-void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState);
+// hasPlayerOffset: fishing froze the player's offset (SetSurfBlob_PlayerOffset), which already holds the rider's seat.
+void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState, bool32 hasPlayerOffset);
 
 // For the tests: the table's size and its entries.
 u32 JadeSurf_GetMountCount(void);

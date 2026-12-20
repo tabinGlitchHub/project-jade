@@ -314,3 +314,19 @@ TEST("Settings screen: DexNav can only be switched off in a Nuzlocke run (G14)")
     EXPECT(!FlagGet(FLAG_JADE_DEXNAV_OFF));
     FlagClear(FLAG_JADE_NUZLOCKE);
 }
+
+TEST("Difficulty: a weak trainer (G5-n) gets IVs 10 and no EVs on Hard, IVs 31 on Radical")
+{
+    struct Pokemon mon;
+
+    GenerateFirstMon(&mon, 4, (DIFFICULTY_HARD + 1) | JADE_TIER_BOOST_WEAK);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_LEVEL), 6);   // the level boost is the same
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HP_IV + i), JADE_WEAK_HARD_IVS);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HP_EV + i), 0);
+    }
+    GenerateFirstMon(&mon, 4, (DIFFICULTY_RADICAL + 1) | JADE_TIER_BOOST_WEAK);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SPEED_IV), MAX_PER_STAT_IVS);
+    EXPECT_EQ(JadeTier_AdjustLevel(15, (DIFFICULTY_HARD + 1) | JADE_TIER_BOOST_WEAK), 17);
+}

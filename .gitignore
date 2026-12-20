@@ -79,5 +79,7 @@ Pokemon - Emerald Version*/
 # Build outputs, downloaded tools, generated data
 /out/
 /external/
-/jade/data/
+# generated per machine (static_registry.json is tracked: it keeps the placed statics' and items' flags stable)
+/jade/data/gamedata.json
+/jade/data/sync_state.json
 __pycache__/

@@ -1,7 +1,13 @@
 #include "global.h"
 #include "test/test.h"
 #include "event_data.h"
+#include "field_effect.h"
+#include "field_effect_helpers.h"
+#include "field_weather.h"
 #include "jade_surf.h"
+#include "sprite.h"
+#include "task.h"
+#include "constants/event_object_movement.h"
 #include "pokemon.h"
 
 // Project Jade, goal 16 (G18-a): the Surf mounts (src/jade_surf.c, flows/90-surf-mounts.md).
@@ -98,4 +104,65 @@ TEST("Surf mounts: the table is well formed (G18-a)")
         for (u32 j = i + 1; j < count; j++)
             EXPECT(m->species != JadeSurf_GetMountAt(j)->species);
     }
+}
+
+u32 FldEff_SurfBlob(void);
+
+TEST("Surf mounts: fishing while surfing keeps the rider where it sits (G18-a)")
+{
+    static const u16 sPalette[16] = {0};
+    struct Sprite *player, *mount;
+    u32 playerId, mountId;
+    s32 seat, frozen;
+
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    // The mount takes its palette once the weather has its own (src/jade_surf.c, TryLoadPalettes).
+    LoadSpritePalette(&(struct SpritePalette){ .data = sPalette, .tag = PALTAG_WEATHER });
+    VarSet(VAR_JADE_SURF_MON, SPECIES_LAPRAS);
+    playerId = CreateSprite(&gDummySpriteTemplate, 100, 100, 0);
+    gPlayerAvatar.objectEventId = 0;
+    gObjectEvents[0].spriteId = playerId;
+    gObjectEvents[0].movementDirection = DIR_SOUTH;
+    gObjectEvents[0].currentCoords.x = 10;
+    gObjectEvents[0].currentCoords.y = 10;
+    gFieldEffectArguments[0] = 10;
+    gFieldEffectArguments[1] = 10;
+    gFieldEffectArguments[2] = 0;
+    mountId = FldEff_SurfBlob();
+    ASSUME(mountId != MAX_SPRITES);
+    EXPECT(JadeSurf_IsMountSprite(&gSprites[mountId]));
+    ASSUME(IndexOfSpritePaletteTag(PALTAG_WEATHER) != 0xFF);
+    SetSurfBlob_BobState(mountId, BOB_PLAYER_AND_MON);
+    player = &gSprites[playerId];
+    mount = &gSprites[mountId];
+    seat = JadeSurf_Find(SPECIES_LAPRAS)->riderDy[0];
+
+    // Surfing: the rider bobs with the Pokémon, at its seat.
+    for (u32 i = 0; i < 40; i++)
+    {
+        mount->callback(mount);
+        EXPECT_EQ(player->y2, mount->y2 + seat);
+    }
+    // Casting the rod (fishing.c) freezes the player's offset where it is; the seat is already in it.
+    frozen = player->y2;
+    SetSurfBlob_PlayerOffset(mountId, TRUE, frozen);
+    for (u32 i = 0; i < 40; i++)
+    {
+        mount->callback(mount);
+        EXPECT_EQ(player->y2, frozen + mount->y2);
+    }
+    // Reeling in: back to the seat.
+    SetSurfBlob_PlayerOffset(mountId, FALSE, 0);
+    for (u32 i = 0; i < 40; i++)
+    {
+        mount->callback(mount);
+        EXPECT_EQ(player->y2, mount->y2 + seat);
+    }
+    EXPECT(!mount->invisible);
+    DestroySprite(mount);
+    DestroySprite(player);
+    // Landing destroys the mount: its watcher gives the palette slot back and ends.
+    RunTasks();
+    EXPECT_EQ(IndexOfSpritePaletteTag(0xD7A1), 0xFF);
 }

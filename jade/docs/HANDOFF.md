@@ -12,12 +12,10 @@ flight. Replace it at the end of each session.
 - **Build:** OK (2026-12-20; ROM 18.7 of 32 MB). One upstream warning (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
 - **Tests:** full `check` passed 2026-12-20: 5800 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 2 Tera
   assumptions; 6222 total).
-- **Inputs synced:** `movepools apply` and `placements apply` ran after the user's last edits (2026-12-20). `tms`, `tutors`,
-  `tmgifts` have nothing to change. **`trainers check` reports 34 team slots whose ability the species no longer has** after the
-  user's ability edits in movepools.json: Flygon Levitate (21), Crobat Inner Focus (8), Dodrio Early Bird (5). trainers.party
-  still holds the old values; ask the user which abilities to use, then `trainers apply`.
-- **Backups kept in git on purpose** (user asked to commit everything): `jade/input/trainers.before-draft.json`,
-  `tutor.before-rearrange.json`, `soar_paint.before-design-*.json`. Delete when the user is happy.
+- **Inputs synced (2026-12-20):** movepools, placements and trainers applied after the user's last edits; the 34 stale trainer
+  abilities were re-picked (G6-e); Steven's Lati (G5-o). Not committed since `cdf84d6089`.
+- **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
+  older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
 ## Sessions 2026-12-15 to 2026-12-20 (goal 15 follow-ups, goal 16 Surf mounts)
 
@@ -40,15 +38,13 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
 
 ## Next steps (user's order)
 
-1. Ask about the 34 trainer abilities above, then `trainers apply`, build, check.
+1. Commit when the user asks (Steven's Lati, the abilities, the docs).
 2. **Zorua plotline part 2** (goal 10): the capture at Victory Road; write the design with the user first.
 3. **Lisia's introduction** (goal 7, ORAS interviewers, ends with TM Dazzling Gleam). Ask before building.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.
 6. Smaller: soaring Mirage spots and region 5; Surf with fishing, save/reload while surfing, 64x64 mounts, female overworld sprites.
-7. Older open questions (expanded for the user 2026-12-20): Steven's (and Wally's VR_2) Normal team and the Rematch 4 legendary
-   rule; Roxanne Rematch 3 Normal Golems with only Explosion; G5-m rematches above the Hard cap (Nicolas's Salamence Lv54); G5-n
-   Hard/Radical boost raising the weak trainers' IVs to 31; the 88 themed Pokémon kept for class themes.
+7. The older team questions are all answered (G5-o).
 
 ## Earlier sessions (2026-12-11 to 2026-12-15)
 

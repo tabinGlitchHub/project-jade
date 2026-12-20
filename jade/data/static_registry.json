@@ -1,0 +1,551 @@
+{
+  "statics": {
+    "MAP_ROUTE115|SPECIES_SNORLAX": {
+      "id": 1,
+      "hide": 37,
+      "caught": 38
+    },
+    "MAP_DESERT_UNDERPASS|SPECIES_RHYPERIOR": {
+      "id": 2,
+      "hide": 39,
+      "caught": 40
+    },
+    "MAP_UNDERWATER_SEALED_CHAMBER|SPECIES_KINGDRA": {
+      "id": 3,
+      "hide": 41,
+      "caught": 42
+    },
+    "MAP_FORTREE_CITY|SPECIES_SLAKOTH": {
+      "id": 4,
+      "hide": 43,
+      "caught": 44
+    },
+    "MAP_METEOR_FALLS_B1F_2R|SPECIES_JIRACHI": {
+      "id": 5,
+      "hide": 45,
+      "caught": 46
+    },
+    "MAP_ARTISAN_CAVE_B1F|SPECIES_ARTICUNO_GALAR": {
+      "id": 6,
+      "hide": 47,
+      "caught": 48
+    },
+    "MAP_ARTISAN_CAVE_B1F|SPECIES_ZAPDOS_GALAR": {
+      "id": 7,
+      "hide": 49,
+      "caught": 50
+    },
+    "MAP_ARTISAN_CAVE_B1F|SPECIES_MOLTRES_GALAR": {
+      "id": 8,
+      "hide": 51,
+      "caught": 52
+    },
+    "MAP_UNDERWATER_ROUTE126|SPECIES_SWAMPERT": {
+      "id": 9,
+      "hide": 53,
+      "caught": 54
+    },
+    "MAP_MAUVILLE_CITY|SPECIES_PORYGON": {
+      "id": 10,
+      "hide": 55,
+      "caught": 56
+    },
+    "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM|SPECIES_ARTICUNO": {
+      "id": 11,
+      "hide": 57,
+      "caught": 58
+    },
+    "MAP_ROUTE133|SPECIES_ZAPDOS": {
+      "id": 12,
+      "hide": 59,
+      "caught": 60
+    },
+    "MAP_SCORCHED_SLAB|SPECIES_ENTEI": {
+      "id": 13,
+      "hide": 61,
+      "caught": 62
+    },
+    "MAP_ROUTE120|SPECIES_RAIKOU": {
+      "id": 14,
+      "hide": 63,
+      "caught": 64
+    },
+    "MAP_ROUTE109|SPECIES_SUICUNE": {
+      "id": 15,
+      "hide": 65,
+      "caught": 66
+    },
+    "MAP_MT_CHIMNEY|SPECIES_MOLTRES": {
+      "id": 16,
+      "hide": 67,
+      "caught": 68
+    },
+    "MAP_MT_PYRE_6F|SPECIES_MEWTWO": {
+      "id": 17,
+      "hide": 69,
+      "caught": 70
+    },
+    "MAP_SOOTOPOLIS_CITY|SPECIES_TOGEKISS": {
+      "id": 18,
+      "hide": 71,
+      "caught": 72
+    },
+    "MAP_CAVE_OF_ORIGIN_B1F|SPECIES_CELEBI": {
+      "id": 19,
+      "hide": 73,
+      "caught": 74
+    },
+    "MAP_PETALBURG_WOODS|SPECIES_KLEAVOR": {
+      "id": 20,
+      "hide": 75,
+      "caught": 76
+    },
+    "MAP_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM|SPECIES_NINETALES_ALOLA": {
+      "id": 21,
+      "hide": 1145,
+      "caught": 1171
+    }
+  },
+  "items": {
+    "MAP_ROUTE119|ITEM_BLACK_AUGURITE": {
+      "id": 1,
+      "flag": 78
+    },
+    "MAP_PETALBURG_WOODS|ITEM_BLACK_AUGURITE": {
+      "id": 2,
+      "flag": 79
+    },
+    "MAP_ROUTE116|ITEM_GALARICA_CUFF": {
+      "id": 3,
+      "flag": 84
+    },
+    "MAP_ROUTE104|ITEM_GALARICA_CUFF": {
+      "id": 4,
+      "flag": 85
+    },
+    "MAP_ROUTE117|ITEM_GALARICA_WREATH": {
+      "id": 5,
+      "flag": 104
+    },
+    "MAP_ROUTE103|ITEM_GALARICA_WREATH": {
+      "id": 6,
+      "flag": 233
+    },
+    "MAP_ROUTE123|ITEM_PEAT_BLOCK": {
+      "id": 7,
+      "flag": 426
+    },
+    "MAP_ROUTE120|ITEM_PEAT_BLOCK": {
+      "id": 8,
+      "flag": 427
+    },
+    "MAP_ROUTE120|ITEM_RAZOR_CLAW": {
+      "id": 9,
+      "flag": 474
+    },
+    "MAP_JAGGED_PASS|ITEM_RAZOR_CLAW": {
+      "id": 10,
+      "flag": 478
+    },
+    "MAP_ROUTE111|ITEM_RAZOR_FANG": {
+      "id": 11,
+      "flag": 479
+    },
+    "MAP_ROUTE112|ITEM_RAZOR_FANG": {
+      "id": 12,
+      "flag": 480
+    },
+    "MAP_ROUTE113|ITEM_METAL_COAT": {
+      "id": 13,
+      "flag": 481
+    },
+    "MAP_ROUTE114|ITEM_SHINY_STONE": {
+      "id": 14,
+      "flag": 482
+    },
+    "MAP_ROUTE121|ITEM_SHINY_STONE": {
+      "id": 15,
+      "flag": 483
+    },
+    "MAP_GRANITE_CAVE_B2F|ITEM_DUSK_STONE": {
+      "id": 16,
+      "flag": 612
+    },
+    "MAP_MT_PYRE_EXTERIOR|ITEM_DUSK_STONE": {
+      "id": 17,
+      "flag": 613
+    },
+    "MAP_GRANITE_CAVE_B1F|ITEM_LINKING_CORD": {
+      "id": 18,
+      "flag": 614
+    },
+    "MAP_RUSTURF_TUNNEL|ITEM_PROTECTOR": {
+      "id": 19,
+      "flag": 615
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_ELECTIRIZER": {
+      "id": 20,
+      "flag": 616
+    },
+    "MAP_FIERY_PATH|ITEM_MAGMARIZER": {
+      "id": 21,
+      "flag": 617
+    },
+    "MAP_ROUTE119_WEATHER_INSTITUTE_2F|ITEM_DUBIOUS_DISC": {
+      "id": 22,
+      "flag": 618
+    },
+    "MAP_MT_PYRE_5F|ITEM_REAPER_CLOTH": {
+      "id": 23,
+      "flag": 619
+    },
+    "MAP_ABANDONED_SHIP_ROOMS_B1F|ITEM_REAPER_CLOTH": {
+      "id": 24,
+      "flag": 620
+    },
+    "MAP_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS|ITEM_DEEP_SEA_SCALE": {
+      "id": 25,
+      "flag": 621
+    },
+    "MAP_SEAFLOOR_CAVERN_ROOM1|ITEM_DEEP_SEA_SCALE": {
+      "id": 26,
+      "flag": 622
+    },
+    "MAP_ROUTE108|ITEM_DEEP_SEA_TOOTH": {
+      "id": 27,
+      "flag": 623
+    },
+    "MAP_ROUTE119|ITEM_PRISM_SCALE": {
+      "id": 28,
+      "flag": 624
+    },
+    "MAP_ROUTE106|ITEM_OVAL_STONE": {
+      "id": 29,
+      "flag": 625
+    },
+    "MAP_ROUTE110|ITEM_UPGRADE": {
+      "id": 30,
+      "flag": 626
+    },
+    "MAP_ROUTE118|ITEM_THUNDER_STONE": {
+      "id": 31,
+      "flag": 627
+    },
+    "MAP_ROUTE105|ITEM_WATER_STONE": {
+      "id": 32,
+      "flag": 628
+    },
+    "MAP_SAFARI_ZONE_NORTHWEST|ITEM_LEAF_STONE": {
+      "id": 33,
+      "flag": 629
+    },
+    "MAP_ROUTE115|ITEM_DAWN_STONE": {
+      "id": 34,
+      "flag": 630
+    },
+    "MAP_ROUTE111|ITEM_FIRE_STONE": {
+      "id": 35,
+      "flag": 631
+    },
+    "MAP_METEOR_FALLS_1F_1R|ITEM_DRAGON_SCALE": {
+      "id": 36,
+      "flag": 632
+    },
+    "MAP_METEOR_FALLS_1F_2R|ITEM_DRAGON_SCALE": {
+      "id": 37,
+      "flag": 633
+    },
+    "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM|ITEM_ICE_STONE": {
+      "id": 38,
+      "flag": 634
+    },
+    "MAP_ROUTE114|ITEM_PROTECTOR": {
+      "id": 39,
+      "flag": 635
+    },
+    "MAP_MT_CHIMNEY|ITEM_MAGMARIZER": {
+      "id": 40,
+      "flag": 636
+    },
+    "MAP_METEOR_FALLS_B1F_1R|ITEM_TM53": {
+      "id": 41,
+      "flag": 637
+    },
+    "MAP_ROUTE119|ITEM_TM_TRAILBLAZE": {
+      "id": 42,
+      "flag": 1174
+    },
+    "MAP_ROUTE119|ITEM_TM_ENERGY_BALL": {
+      "id": 43,
+      "flag": 1196
+    },
+    "MAP_ROUTE119|ITEM_TM_GRASS_KNOT": {
+      "id": 44,
+      "flag": 1197
+    },
+    "MAP_MT_CHIMNEY|ITEM_TM_INFERNO": {
+      "id": 45,
+      "flag": 1198
+    },
+    "MAP_MT_PYRE_1F|ITEM_TM_WILL_O_WISP": {
+      "id": 46,
+      "flag": 1199
+    },
+    "MAP_MT_PYRE_SUMMIT|ITEM_TM_MYSTICAL_FIRE": {
+      "id": 47,
+      "flag": 1200
+    },
+    "MAP_MT_PYRE_SUMMIT|ITEM_TM_HEX": {
+      "id": 48,
+      "flag": 1201
+    },
+    "MAP_ROUTE104|ITEM_TM_SEISMIC_TOSS": {
+      "id": 49,
+      "flag": 1202
+    },
+    "MAP_ROUTE104|ITEM_TM_ICY_WIND": {
+      "id": 50,
+      "flag": 1203
+    },
+    "MAP_ROUTE115|ITEM_TM_ROOST": {
+      "id": 51,
+      "flag": 1204
+    },
+    "MAP_ROUTE114|ITEM_TM_ROLLOUT": {
+      "id": 52,
+      "flag": 1205
+    },
+    "MAP_ROUTE113|ITEM_TM_HIGH_HORSEPOWER": {
+      "id": 53,
+      "flag": 1206
+    },
+    "MAP_ROUTE111|ITEM_TM_DUAL_CHOP": {
+      "id": 54,
+      "flag": 1207
+    },
+    "MAP_ROUTE111|ITEM_TM_STONE_EDGE": {
+      "id": 55,
+      "flag": 1208
+    },
+    "MAP_ROUTE111|ITEM_TM_WORK_UP": {
+      "id": 56,
+      "flag": 1209
+    },
+    "MAP_FIERY_PATH|ITEM_TM_SCALD": {
+      "id": 57,
+      "flag": 1210
+    },
+    "MAP_JAGGED_PASS|ITEM_TM_ROCK_BLAST": {
+      "id": 58,
+      "flag": 1211
+    },
+    "MAP_ROUTE116|ITEM_TM_SKITTER_SMACK": {
+      "id": 59,
+      "flag": 1212
+    },
+    "MAP_ROUTE125|ITEM_TM_TRIPLE_AXEL": {
+      "id": 60,
+      "flag": 1213
+    },
+    "MAP_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM|ITEM_TM_ICE_SHARD": {
+      "id": 61,
+      "flag": 1214
+    },
+    "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM|ITEM_TM_ICE_SPINNER": {
+      "id": 62,
+      "flag": 1215
+    },
+    "MAP_ROUTE123|ITEM_TM_STOMPING_TANTRUM": {
+      "id": 63,
+      "flag": 1216
+    },
+    "MAP_ROUTE123|ITEM_TM_TOXIC_SPIKES": {
+      "id": 64,
+      "flag": 1217
+    },
+    "MAP_FORTREE_CITY_DECORATION_SHOP|ITEM_TM_MISTY_TERRAIN": {
+      "id": 65,
+      "flag": 1218
+    },
+    "MAP_ROUTE120|ITEM_TM_SWORDS_DANCE": {
+      "id": 66,
+      "flag": 1219
+    },
+    "MAP_ROUTE120|ITEM_TM_IRON_DEFENSE": {
+      "id": 67,
+      "flag": 1220
+    },
+    "MAP_ROUTE120|ITEM_TM_SOLAR_BLADE": {
+      "id": 68,
+      "flag": 1221
+    },
+    "MAP_ROUTE121|ITEM_TM_SLUDGE_WAVE": {
+      "id": 69,
+      "flag": 1222
+    },
+    "MAP_ROUTE121|ITEM_TM_SHADOW_SNEAK": {
+      "id": 70,
+      "flag": 1223
+    },
+    "MAP_LILYCOVE_CITY|ITEM_TM_BURNING_JEALOUSY": {
+      "id": 71,
+      "flag": 1224
+    },
+    "MAP_LILYCOVE_CITY|ITEM_TM_MOONLIGHT": {
+      "id": 72,
+      "flag": 1225
+    },
+    "MAP_ROUTE124|ITEM_TM_BREAKING_SWIPE": {
+      "id": 73,
+      "flag": 1226
+    },
+    "MAP_ROUTE125|ITEM_TM_GYRO_BALL": {
+      "id": 74,
+      "flag": 1227
+    },
+    "MAP_MOSSDEEP_CITY|ITEM_TM_MOONBLAST": {
+      "id": 75,
+      "flag": 1228
+    },
+    "MAP_MOSSDEEP_CITY|ITEM_TM_ROCK_POLISH": {
+      "id": 76,
+      "flag": 1229
+    },
+    "MAP_ROUTE127|ITEM_TM_DRAGON_RUSH": {
+      "id": 77,
+      "flag": 1230
+    },
+    "MAP_ROUTE127|ITEM_TM_DRAGON_PULSE": {
+      "id": 78,
+      "flag": 1231
+    },
+    "MAP_GRANITE_CAVE_STEVENS_ROOM|ITEM_TM_IRON_HEAD": {
+      "id": 79,
+      "flag": 1232
+    },
+    "MAP_GRANITE_CAVE_B2F|ITEM_TM_HEAVY_SLAM": {
+      "id": 80,
+      "flag": 1233
+    },
+    "MAP_ROUTE105|ITEM_TM_LUNGE": {
+      "id": 81,
+      "flag": 1234
+    },
+    "MAP_ROUTE108|ITEM_TM_TAILWIND": {
+      "id": 82,
+      "flag": 1235
+    },
+    "MAP_ROUTE109|ITEM_TM_GUNK_SHOT": {
+      "id": 83,
+      "flag": 1236
+    },
+    "MAP_PETALBURG_WOODS|ITEM_TM_INFESTATION": {
+      "id": 84,
+      "flag": 1237
+    },
+    "MAP_PETALBURG_WOODS|ITEM_TM_BUG_BITE": {
+      "id": 85,
+      "flag": 1238
+    },
+    "MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP|ITEM_TM_SEED_BOMB": {
+      "id": 86,
+      "flag": 1239
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_TM_ELECTRIC_TERRAIN": {
+      "id": 87,
+      "flag": 1240
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_TM_DISCHARGE": {
+      "id": 88,
+      "flag": 1241
+    },
+    "MAP_ROUTE110|ITEM_TM_SIGNAL_BEAM": {
+      "id": 89,
+      "flag": 1242
+    },
+    "MAP_ROUTE110|ITEM_TM_AIR_CUTTER": {
+      "id": 90,
+      "flag": 1243
+    },
+    "MAP_ROUTE133|ITEM_TM_THUNDER_WAVE": {
+      "id": 91,
+      "flag": 1244
+    },
+    "MAP_ROUTE133|ITEM_TM_NUZZLE": {
+      "id": 92,
+      "flag": 1245
+    },
+    "MAP_SKY_PILLAR_4F|ITEM_TM_NIGHT_SLASH": {
+      "id": 93,
+      "flag": 1246
+    },
+    "MAP_SKY_PILLAR_TOP|ITEM_TM_AIR_SLASH": {
+      "id": 94,
+      "flag": 1247
+    },
+    "MAP_VICTORY_ROAD_1F|ITEM_TM_SMACK_DOWN": {
+      "id": 95,
+      "flag": 1248
+    },
+    "MAP_VICTORY_ROAD_1F|ITEM_TM_DRAGON_TAIL": {
+      "id": 96,
+      "flag": 1249
+    },
+    "MAP_VICTORY_ROAD_B1F|ITEM_TM_POISON_JAB": {
+      "id": 97,
+      "flag": 1250
+    },
+    "MAP_VICTORY_ROAD_B2F|ITEM_TM_X_SCISSOR": {
+      "id": 98,
+      "flag": 1251
+    },
+    "MAP_ROUTE128|ITEM_TM_DEFOG": {
+      "id": 99,
+      "flag": 1252
+    },
+    "MAP_ROUTE128|ITEM_TM_CLEAR_SMOG": {
+      "id": 100,
+      "flag": 1253
+    },
+    "MAP_RUSTURF_TUNNEL|ITEM_TM_DISARMING_VOICE": {
+      "id": 101,
+      "flag": 1254
+    },
+    "MAP_ROUTE117|ITEM_TM_ELECTROWEB": {
+      "id": 102,
+      "flag": 1255
+    },
+    "MAP_ROUTE119|ITEM_TM_PLUCK": {
+      "id": 103,
+      "flag": 1256
+    },
+    "MAP_MT_PYRE_3F|ITEM_TM_SHADOW_CLAW": {
+      "id": 104,
+      "flag": 1257
+    },
+    "MAP_ROUTE111|ITEM_TM_BODY_PRESS": {
+      "id": 105,
+      "flag": 1258
+    },
+    "MAP_ROUTE114|ITEM_TM_CROSS_POISON": {
+      "id": 106,
+      "flag": 1259
+    },
+    "MAP_ROUTE114|ITEM_TM_VENOSHOCK": {
+      "id": 107,
+      "flag": 1260
+    },
+    "MAP_METEOR_FALLS_1F_2R|ITEM_TM_SMART_STRIKE": {
+      "id": 108,
+      "flag": 1261
+    },
+    "MAP_METEOR_FALLS_B1F_1R|ITEM_TM_MOONBLAST": {
+      "id": 109,
+      "flag": 1262
+    },
+    "MAP_MOSSDEEP_CITY|ITEM_TM_HIDDEN_POWER": {
+      "id": 110,
+      "flag": 1263
+    }
+  }
+}

@@ -462,7 +462,7 @@ Timid Nature
 
 Kingler
 Level: 35
-Ability: Hyper Cutter
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
@@ -2161,7 +2161,7 @@ Jolly Nature
 
 Kingler
 Level: 29
-Ability: Hyper Cutter
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
@@ -4276,7 +4276,7 @@ Timid Nature
 
 Crobat @ Sitrus Berry
 Level: 45
-Ability: Inner Focus
+Ability: Merciless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -5358,7 +5358,7 @@ Timid Nature
 
 Voltorb @ Magnet
 Level: 18
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5438,7 +5438,7 @@ Timid Nature
 
 Voltorb @ Focus Sash
 Level: 18
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5549,7 +5549,7 @@ Timid Nature
 
 Voltorb @ Magnet
 Level: 29
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5629,7 +5629,7 @@ Timid Nature
 
 Voltorb @ Focus Sash
 Level: 29
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5740,7 +5740,7 @@ Timid Nature
 
 Electrode @ Magnet
 Level: 32
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5820,7 +5820,7 @@ Timid Nature
 
 Electrode @ Focus Sash
 Level: 32
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -5931,7 +5931,7 @@ Timid Nature
 
 Electrode @ Magnet
 Level: 35
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -6011,7 +6011,7 @@ Timid Nature
 
 Electrode @ Focus Sash
 Level: 35
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -6122,7 +6122,7 @@ Timid Nature
 
 Electrode @ Magnet
 Level: 39
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -6202,7 +6202,7 @@ Timid Nature
 
 Electrode @ Focus Sash
 Level: 39
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -6313,7 +6313,7 @@ Timid Nature
 
 Electrode @ Magnet
 Level: 42
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -6393,7 +6393,7 @@ Timid Nature
 
 Electrode @ Focus Sash
 Level: 42
-Ability: Soundproof
+Ability: Static
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -8903,7 +8903,7 @@ Adamant Nature
 
 Dodrio @ Sharp Beak
 Level: 45
-Ability: Early Bird
+Ability: Anger Point
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -8984,7 +8984,7 @@ Adamant Nature
 
 Dodrio @ Choice Band
 Level: 45
-Ability: Early Bird
+Ability: Reckless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -21677,7 +21677,7 @@ Modest Nature
 
 Flygon @ Life Orb
 Level: 60
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -21759,7 +21759,7 @@ Modest Nature
 
 Flygon @ Choice Scarf
 Level: 60
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -22905,7 +22905,7 @@ Adamant Nature
 
 Flygon @ Choice Scarf
 Level: 32
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31042,7 +31042,7 @@ Impish Nature
 
 Flygon @ Soft Sand
 Level: 47
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31100,7 +31100,7 @@ Adamant Nature
 
 Flygon @ Choice Scarf
 Level: 47
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31227,7 +31227,7 @@ Adamant Nature
 
 Flygon @ Soft Sand
 Level: 50
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31296,7 +31296,7 @@ Jolly Nature
 
 Flygon @ Choice Scarf
 Level: 50
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31412,7 +31412,7 @@ Adamant Nature
 
 Flygon @ Soft Sand
 Level: 53
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -31481,7 +31481,7 @@ Modest Nature
 
 Flygon @ Choice Scarf
 Level: 53
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -38500,7 +38500,7 @@ Timid Nature
 
 Flygon @ Soft Sand
 Level: 48
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -38571,7 +38571,7 @@ Timid Nature
 
 Flygon @ Choice Scarf
 Level: 48
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -44343,7 +44343,7 @@ Timid Nature
 
 Kingler
 Level: 39
-Ability: Hyper Cutter
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
@@ -44630,7 +44630,7 @@ Bold Nature
 
 Flygon @ Choice Scarf
 Level: 56
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -44752,7 +44752,7 @@ Modest Nature
 
 Kingler
 Level: 33
-Ability: Hyper Cutter
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
@@ -45772,7 +45772,7 @@ Modest Nature
 
 Crobat @ Sitrus Berry
 Level: 56
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -48198,7 +48198,7 @@ Jolly Nature
 
 Crobat @ Sitrus Berry
 Level: 42
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -52067,7 +52067,7 @@ Timid Nature
 
 Flygon @ Soft Sand
 Level: 64
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -52138,7 +52138,7 @@ Timid Nature
 
 Flygon @ Choice Scarf
 Level: 67
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -58989,7 +58989,7 @@ Multi Party: Half
 
 Crobat @ Sitrus Berry
 Level: 46
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -66190,7 +66190,7 @@ Bold Nature
 
 Flygon @ Choice Scarf
 Level: 64
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -66459,7 +66459,7 @@ Jolly Nature
 
 Flygon @ Choice Scarf
 Level: 72
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -66728,7 +66728,7 @@ Jolly Nature
 
 Flygon @ Choice Scarf
 Level: 93
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -67014,7 +67014,7 @@ Jolly Nature
 
 Flygon @ Choice Scarf
 Level: 97
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -67281,7 +67281,7 @@ Modest Nature
 
 Crobat @ Sitrus Berry
 Level: 64
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -67565,7 +67565,7 @@ Modest Nature
 
 Crobat @ Sitrus Berry
 Level: 72
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -67847,7 +67847,7 @@ Modest Nature
 
 Crobat @ Sitrus Berry
 Level: 93
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -68131,7 +68131,7 @@ Modest Nature
 
 Crobat @ Sitrus Berry
 Level: 97
-Ability: Inner Focus
+Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -70538,13 +70538,14 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Air Cutter
 - Toxic
 
-Claydol
-Level: 75
+Latios
+Level: 79
+Ability: Levitate
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Reflect
-- Light Screen
-- Ancient Power
-- Earthquake
+- Fiery Dance
+- Recover
+- Dragon Pulse
+- Psychic
 
 Aggron
 Level: 76
@@ -70637,16 +70638,16 @@ Sassy Nature
 - Giga Drain
 - Stealth Rock
 
-Registeel @ Leftovers
+Latios @ Soul Dew
 Level: 86
-Ability: Clear Body
+Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Careful Nature
-- Iron Head
-- Body Press
-- Iron Defense
-- Toxic
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fiery Dance
+- Recover
+- Dragon Pulse
+- Psychic
 
 Metagross @ Life Orb
 Level: 86
@@ -70708,16 +70709,16 @@ Adamant Nature
 - Earthquake
 - Ice Punch
 
-Registeel @ Chesto Berry
+Latios @ Soul Dew
 Level: 87
-Ability: Clear Body
+Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
-Impish Nature
-- Iron Defense
-- Amnesia
-- Body Press
-- Rest
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fiery Dance
+- Recover
+- Dragon Pulse
+- Psychic
 
 Blastoise @ Assault Vest
 Level: 87
@@ -75006,7 +75007,7 @@ Timid Nature
 
 Dodrio @ Choice Band
 Level: 56
-Ability: Early Bird
+Ability: Reckless
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -75088,7 +75089,7 @@ Timid Nature
 
 Dodrio @ Choice Band
 Level: 62
-Ability: Early Bird
+Ability: Reckless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -75170,7 +75171,7 @@ Timid Nature
 
 Dodrio @ Choice Scarf
 Level: 62
-Ability: Early Bird
+Ability: Reckless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -76600,7 +76601,7 @@ Modest Nature
 
 Flygon @ Life Orb
 Level: 57
-Ability: Levitate
+Ability: Sand Veil
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -76682,7 +76683,7 @@ Modest Nature
 
 Flygon @ Life Orb
 Level: 63
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -76764,7 +76765,7 @@ Modest Nature
 
 Flygon @ Choice Scarf
 Level: 63
-Ability: Levitate
+Ability: Sand Veil
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature

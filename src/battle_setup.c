@@ -2302,7 +2302,42 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     CreateNPCTrainerPartyWithBoost(party, trainer, JADE_TIER_BOOST_NONE, 0);
 }
 
+// Project Jade (user, 2026-12-20): Steven's legendary is the Lati the player didn't choose on Southern Island (goal 13).
+// trainers.party gives him Latios; a player whose partner is Latios meets Latias, with her own moves.
+static void JadeSteven_SwapLati(struct Pokemon *party, u16 trainerNum)
+{
+    static const u16 sLatiasMoves[MAX_MON_MOVES] = { MOVE_STORED_POWER, MOVE_RECOVER, MOVE_DRAGON_PULSE, MOVE_COSMIC_POWER };
+
+    if (trainerNum != TRAINER_STEVEN || !FlagGet(FLAG_JADE_LATI_CHOSEN) || FlagGet(FLAG_JADE_PARTNER_LATIAS))
+        return;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = SPECIES_LATIAS;
+
+        if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_LATIOS)
+            continue;
+        SetMonData(&party[i], MON_DATA_SPECIES, &species);
+        for (u32 j = 0; j < MAX_MON_MOVES; j++)
+        {
+            u16 move = sLatiasMoves[j];
+            u8 pp = GetMovePP(move);
+
+            SetMonData(&party[i], MON_DATA_MOVE1 + j, &move);
+            SetMonData(&party[i], MON_DATA_PP1 + j, &pp);
+        }
+        CalculateMonStats(&party[i]);
+    }
+}
+
+static void CreateNPCTrainerPartyInner(struct Pokemon *party, u16 trainerNum);
+
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+{
+    CreateNPCTrainerPartyInner(party, trainerNum);
+    JadeSteven_SwapLati(party, trainerNum);
+}
+
+static void CreateNPCTrainerPartyInner(struct Pokemon *party, u16 trainerNum)
 {
     u32 jadeBoost = JadeTier_GetTrainerBoost(trainerNum);
     s32 jadeLevelShift = JadeChampion_GetStandInLevelShift(trainerNum); // Project Jade, goal 11

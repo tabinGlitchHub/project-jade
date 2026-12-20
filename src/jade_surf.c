@@ -187,7 +187,7 @@ u32 JadeSurf_CreateMount(s16 x, s16 y)
     return spriteId;
 }
 
-void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState)
+void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState, bool32 hasPlayerOffset)
 {
     u32 dir = mount->animNum;
 
@@ -206,7 +206,9 @@ void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 
         // the blob's update has put the blob at the player's centre + 8 and the player at the blob's bob: move the mount to
         // where the review sheets draw it and the rider by this Pokémon's offset
         mount->y += MountYAdjust(sMount);
-        playerSprite->y2 += sMount->riderDy[dir];
+        // While fishing the player's offset is frozen (fishing.c) with the seat already in it: adding it again lifted the rider.
+        if (!hasPlayerOffset)
+            playerSprite->y2 += sMount->riderDy[dir];
     }
     // facing down the Pokémon is in front of the rider (its head); in the other views the rider is in front of it
     // (a lower subpriority is drawn in front)

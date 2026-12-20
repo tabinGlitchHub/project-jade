@@ -1272,7 +1272,7 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
     if (JadeSurf_IsMountSprite(sprite)) // Project Jade (G18-a)
-        JadeSurf_UpdateMount(sprite, playerSprite, GetSurfBlob_BobState(sprite));
+        JadeSurf_UpdateMount(sprite, playerSprite, GetSurfBlob_BobState(sprite), GetSurfBlob_HasPlayerOffset(sprite));
 }
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)

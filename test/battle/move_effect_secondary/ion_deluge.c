@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Plasma Fists type-changing effect does not override Pixilate
 SINGLE_BATTLE_TEST("Plasma Fists type-changing effect is applied after Normalize")
 {
     GIVEN {
-        PLAYER(SPECIES_KRABBY);
+        PLAYER(SPECIES_KRABBY) { Ability(ABILITY_SHELL_ARMOR); } // Project Jade: Krabby's first ability is Tough Claws here (movepools), which KOs Skitty
         OPPONENT(SPECIES_SKITTY) { Ability(ABILITY_NORMALIZE); }
     } WHEN {
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_EMBER); }
