@@ -157,3 +157,31 @@ TEST("Jade Riki test setup leaves the vanilla state after the first sail to Dewf
     EXPECT(!HasTrainerBeenFought(TRAINER_JADE_RIKI));
     EXPECT_GE(GetMoney(&gSaveBlock1Ptr->money), 20000);
 }
+
+// Project Jade (goal 7): `jade.py play --lisia` starts in Slateport below the north exit with this setup: the
+// vanilla story just after the Devon Parts went to Capt. Stern and Scott's talk outside the museum.
+TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are delivered")
+{
+    ZeroPlayerPartyMons();
+    gSaveBlock2Ptr->playerGender = MALE;
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeLisiaTest_Setup;
+    );
+
+    EXPECT(FlagGet(FLAG_BADGE01_GET));
+    EXPECT(FlagGet(FLAG_BADGE02_GET));
+    EXPECT(!FlagGet(FLAG_BADGE03_GET));
+    EXPECT(FlagGet(FLAG_DELIVERED_STEVEN_LETTER));
+    EXPECT(FlagGet(FLAG_DELIVERED_DEVON_GOODS));
+    EXPECT(!CheckBagHasItem(ITEM_LETTER, 1));
+    EXPECT(!CheckBagHasItem(ITEM_DEVON_PARTS, 1));
+    EXPECT_EQ(VarGet(VAR_PETALBURG_GYM_STATE), 4);
+    EXPECT_EQ(VarGet(VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE), 2);
+    EXPECT_EQ(VarGet(VAR_SCOTT_STATE), 2);
+    // Mr. Briney waits on Route 109, not in Dewford.
+    EXPECT(FlagGet(FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN));
+    EXPECT(!FlagGet(FLAG_HIDE_ROUTE_109_MR_BRINEY));
+    EXPECT(!FlagGet(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM));
+    EXPECT(!CheckBagHasItem(ITEM_TM_DAZZLING_GLEAM, 1));
+}

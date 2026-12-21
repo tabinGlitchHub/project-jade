@@ -7182,6 +7182,15 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (IsBattleMoveSpecial(move) && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
+    case HOLD_EFFECT_CONDENSED_WILL: // Project Jade (G10-c): Atk and Sp. Atk, as Eviolite picks the species
+        {
+            enum Species species = gBattleMons[battlerAtk].species;
+            if (gBattleMons[battlerAtk].volatiles.transformed && gBattleMons[battlerAtk].volatiles.transformedMonSpecies != SPECIES_NONE)
+                species = gBattleMons[battlerAtk].volatiles.transformedMonSpecies;
+            if (IsCondensedWillSpecies(species))
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        }
+        break;
     default:
         break;
     }
@@ -7351,6 +7360,15 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
             if (gBattleMons[battlerDef].volatiles.transformed && gBattleMons[battlerDef].volatiles.transformedMonSpecies != SPECIES_NONE)
                 species = gBattleMons[battlerDef].volatiles.transformedMonSpecies;
             if (CanEvolve(species))
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        }
+        break;
+    case HOLD_EFFECT_CONDENSED_WILL: // Project Jade (G10-c): Def and Sp. Def
+        {
+            enum Species species = gBattleMons[battlerDef].species;
+            if (gBattleMons[battlerDef].volatiles.transformed && gBattleMons[battlerDef].volatiles.transformedMonSpecies != SPECIES_NONE)
+                species = gBattleMons[battlerDef].volatiles.transformedMonSpecies;
+            if (IsCondensedWillSpecies(species))
                 modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         }
         break;

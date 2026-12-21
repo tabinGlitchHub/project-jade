@@ -1,4 +1,4 @@
-# Session handoff (2026-12-20)
+# Session handoff (2026-12-21)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -6,16 +6,57 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything up to 2026-12-20 is committed and pushed to `origin/main` (goals 13 to 16 and the follow-ups below), so a
-  cloud session can work from GitHub. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
+- **Git:** everything up to 2026-12-21 is committed and pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
+  introduction and contest entry, Condensed Will, the Lisia/Zinnia sprites, the quest drafts), so a cloud session can work
+  from GitHub. `.claude/` (local Claude settings) stays untracked. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
   Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
-- **Build:** OK (2026-12-20; ROM 18.7 of 32 MB). One upstream warning (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
-- **Tests:** full `check` passed 2026-12-20: 5800 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 2 Tera
-  assumptions; 6222 total).
+- **Build:** OK (2026-12-21; ROM 18.7 of 32 MB). One upstream warning (`SwapFusionMonMoves` unused in `party_menu.c`) is not ours.
+- **Tests:** full `check` passed 2026-12-21 (after the playtest fix): 5811 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, 3
+  assumptions; 6234 total). The `leek.c` assumption is explained: it assumes Farfetch'd's vanilla base Speed 60, and the
+  user's movepool page set it to 100 (G6-c), so the test skips itself. Not a bug.
 - **Inputs synced (2026-12-20):** movepools, placements and trainers applied after the user's last edits; the 34 stale trainer
-  abilities were re-picked (G6-e); Steven's Lati (G5-o). Not committed since `cdf84d6089`.
+  abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-21 (goal 7: Lisia's introduction)
+
+Built, tested headless, and the Fan Club version **playtested and approved by the user** ("the walk feels fine, lock it in"): `py jade/tools/jade.py play --lisia` (mode 10) boots in Slateport one step
+below the north exit with the Devon Parts delivered; walk up one step. Decision G7-a, ROADMAP goal 7, KNOWLEDGE §4
+"Lisia's introduction".
+
+- **The scene:** `data/scripts/jade_lisia.inc`, hooked into `SlateportCity_OnTransition`; 10 objects and 5 coord events
+  (x 16-20, y 5) in Slateport's `map.json`. ORAS's "Lisia's Miraculous Contest Scouting", restaged (user's second
+  request) as a fan meet-up outside the POKéMON FAN CLUB with a reporter and cameraman: Ace Trainers hear about it and
+  run off, the player walks 38 steps down the city into the crowd's front row (4,29), the reporter interviews Lisia,
+  Lisia and Ali perform, "Eenie… meenie… miney…",
+  she announces the player and gives TM Dazzling Gleam (`JadeGifts_EventScript_LisiaDazzlingGleam`,
+  `FLAG_JADE_GIFT_TM_DAZZLING_GLEAM` = 0x4F9, was unused), then the shoot packs up behind a fade.
+- **Research:** the earlier session's fetches were interrupted; this one read Bulbapedia's Lisia/Quotes, Dragon Quill's ORAS
+  transcript and the ORAS wiki through the epctex fetch tool. Bulbapedia only answers with `jsRender: true` (403 without);
+  Serebii's Slateport page has no dialogue. Sources are in the script header and ROADMAP goal 7.
+- **Tests:** `test/jade_gifts.c` (+3: the trigger's gate, the gift's "already gave" path), `test/jade_debug_battle_test.c`
+  (+1: the `--lisia` setup is vanilla's state after the museum).
+- **User's first playtest (2026-12-21):** walking out north restarted the game. Cause: the two Ace Trainers used
+  `OBJ_EVENT_GFX_COOLTRAINER_M/F`, FRLG sprites with no graphics in Emerald (NULL pointer, reset). Now
+  `OBJ_EVENT_GFX_MAN_3`/`WOMAN_5`; new `test/jade_map_objects.c` fails on any map object without graphics. The user also
+  asked about the Contest Hall: Emerald has none in Slateport (the Battle Tent replaced it).
+- **Headless replay (how the crash was found):** a scratch copy of the WSL tree with the boot mode hardcoded, the debug
+  script `goto`ing the scene, A pressed every 20 frames in `ReadKeys`, and `DebugPrintf("S %x %d")` per script command in
+  `RunScriptCommand`; run `timeout 120 stdbuf -oL ./tools/mgba/mgba-rom-test -l 70 pokeemerald.gba` (without `stdbuf`
+  the log's tail is lost when `timeout` kills it). The last traced command shows where it died; addresses from
+  `pokeemerald.map`. After the fix the whole scene ran to `end`. It shows no pictures, so looks still need the user.
+- **Fan Club rework (same day):** 10 objects now (a reporter, `OBJ_EVENT_GFX_REPORTER_M`, joins). The Ace Trainers
+  are added below the north exit, removed once off-screen and their templates moved into the crowd with
+  `setobjectxyperm`. The headless replay (plus a dump of `gObjectEvents` at `playbgm` and `releaseall`) shows the player
+  on 4,29 with all 10 show objects spawned in place, and none left at the end. Reporter lines are Jade's own.
+- **Lisia as a contest opponent (G7-b):** `CONTEST_OPPONENT_LISIA` in `src/data/contest_opponents.h`, Master Rank Beauty,
+  Altaria "ALI" with Sunny Day, Flamethrower, Dazzling Gleam, Round (research and reasoning in the entry's comment and
+  ROADMAP G7-b). `trainerGfxId` widened to u16. `test/jade_contest.c` (+3). Not seen in a contest yet: reaching Master
+  Rank needs a save that has won Hyper Rank; she is one of 8 in the Master Beauty pool (11 after the postgame), so she
+  shows up in about a third of entries.
+- **What only a playtest shows:** the crowd appearing off screen as the camera walks down, the length of the walk, the Ace Trainers' run, text
+  fitting the box, MUS_CONTEST as the show music, Ali's sprite (the Altaria follower picture) beside Lisia.
 
 ## Sessions 2026-12-15 to 2026-12-20 (goal 15 follow-ups, goal 16 Surf mounts)
 
@@ -39,10 +80,15 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
 ## Next steps (user's order)
 
 1. Commit when the user asks (Steven's Lati, the abilities, the docs).
+2. **Quest system (G19-a):** the authoring page `jade.py quests` is built (tested headless: quests, conditions, stages,
+   cutscene beats, map picking, encounters, save). Next: the user writes quests; then the game side (save array, script
+   commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
+   For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
+   story threads, every field of the quest maker, limits, and the format to hand ideas back in).
 2. **Zorua plotline part 2** (goal 10): the capture at Victory Road; write the design with the user first.
-3. **Lisia's introduction** (goal 7, ORAS interviewers, ends with TM Dazzling Gleam). Ask before building.
+3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
-5. Playtests still waiting: goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.
+5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.
 6. Smaller: soaring Mirage spots and region 5; Surf with fishing, save/reload while surfing, 64x64 mounts, female overworld sprites.
 7. The older team questions are all answered (G5-o).
 
@@ -55,7 +101,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
 | **Goal 11 built** (user: "go ahead with placeholders") | `src/jade_champion.c`, `include/jade_champion.h`, `include/constants/jade_champion.h`, `data/scripts/jade_champion.inc`, the League maps (lobby, Elite Four rooms, champion room, Hall of Fame), hooks in `field_control_avatar.c`, `overworld.c`, `shop.c`, `battle_main.c`, `battle_script_commands.c`, `trainer_card.c`, `string_util.c`, the PokéNav League contact, `test/jade_champion.c` (10 tests). How it works: KNOWLEDGE §4 "Champion system". Design, build notes and Claude's open choices: ROADMAP goal 11. |
 | **Champion teams** | `jade/tools/team_draft_champions.py`: hand-written Lisia, Scott (the user's six), Vito, Red, Leaf, Blue; derived Wally, Steven, the Elite Four as champion and the 8 gym leaders as Elite Four. Sources: TEAM_REFERENCES "Champion candidates". |
 | **Trainer IDs** | 9 new (855-863) + 9 renamed unused vanilla IDs; Red/Leaf now Class Champion. Trainer flag space (864) is full. |
-| **Champion art** | Battle pictures `graphics/trainers/front_pics/lisia.png` and `scott.png` from the user's images (64x64, watermark dropped, 15 colours); Lisia's overworld sprite `graphics/object_events/pics/people/lisia.png` + `palettes/lisia.pal` (Lass recoloured), `OBJ_EVENT_GFX_LISIA`. Preview sheet: `out/jade_sprite_preview.png`. |
+| **Champion art** | Battle pictures `graphics/trainers/front_pics/lisia.png` and `scott.png` from the user's images (64x64, watermark dropped, 15 colours); Overworld sprites from the user's AI sheets, cleaned by `jade/art/drafts/ow_sprites/ow_fix.py` (2026-12-21): Lisia `OBJ_EVENT_GFX_LISIA` (replaces the Lass recolour) and Zinnia `OBJ_EVENT_GFX_ZINNIA` (not placed on any map yet). Preview sheet: `out/jade_sprite_preview.png`. |
 | **Playtest fixes (user, 2026-12-11)** | Error screen before champion battles (`VAR_LAST_TALKED` set before room-started battles); "CHALLENGER" in defence battle text; `{TRAINER_TITLE}` on the League guards; gold trainer card while champion; rival/Birch scene only for the first title; no wait for send-out cries at x2-x8 (`BattleAnimSpeed_IsCryHolding`). ROADMAP goal 11 "User's playtest". |
 | **Walking frames for 16 standing-only people** (user: side steps must overlap like Wallace's, no split; "do that for all characters lacking a walking animation") | `jade/tools/walk_frames.py` built 6 walking frames for the Elite Four, 7 gym leaders (Juan, Norman and Wallace already walk), Cook, Old Man, Game Boy kid, Mystery Event deliveryman, Union Room attendant; pngs now 144x32, pic tables `overworld_ascending_frames`. Side step: the whole leg shape moved forward/back over the darker far leg, soles apart. User approved the GIFs (2026-12-13); rerun the script without `--write` on vanilla pngs for previews. |
 | **Champion team rework (user's notes, applied 2026-12-13)** | ROADMAP G11-a and goal 11: no shared types on Hard/Radical except specialists, one weather each (rain Wallace, sun Leaf, snow Glacia, sand Steven), setup/defensive leads, Normal = the Hard team at IVs 20 for every champion (Wallace too), no doubles. `jade/tools/team_draft_champions.py --write --champions` then `jade.py trainers apply`; the approved draft is kept in `jade/reports/champion_rework_draft.py`. Also applied two pending trainers.json edits (Steven's Meteor Falls Blastoise, Drake's Kingdra Sniper). |

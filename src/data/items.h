@@ -14726,6 +14726,28 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeFlute,
         .iconPalette = gItemIconPalette_PokeFlute,
     },
+
+    // Project Jade (G10-c): Zorua's held item, one copy in the game. Atk, Def, Sp. Atk and Sp. Def x1.5 and no
+    // evolving, only on base-stage Pokemon that evolve (IsCondensedWillSpecies). Price 0: can't be sold;
+    // the bag doesn't offer Toss for it (item_menu.c).
+    [ITEM_CONDENSED_WILL] =
+    {
+        .name = ITEM_NAME("Condensed Will"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_CONDENSED_WILL,
+        .holdEffectParam = 50,
+        .description = COMPOUND_STRING(
+            "Stops evolution.\n"
+            "Ups attack and\n"
+            "defense stats."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 40,
+        .iconPic = gItemIcon_CondensedWill,
+        .iconPalette = gItemIconPalette_CondensedWill,
+    },
 };
 
 #undef ITEM_NAME

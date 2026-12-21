@@ -11,7 +11,7 @@ Decided once, when the wild battle starts (`JadeNuzlocke_OnBattleStart`).
 
 ```mermaid
 flowchart TD
-    W["Wild battle starts<br/>visible spawn, DexNav target (G14),<br/>fishing, Rock Smash, static (Kecleon, legendaries…)"] --> NZ{"Nuzlocke on?"}
+    W["Wild battle starts<br/>visible spawn, DexNav target (G14),<br/>fishing, Rock Smash, static (Kecleon, legendaries…),<br/>quest encounter: rogue, event (N-11, todo)"] --> NZ{"Nuzlocke on?"}
     NZ -->|"no"| NORMAL["Normal battle"]
     NZ -->|"yes"| DEX{"Has the Pokédex?<br/>FLAG_SYS_POKEDEX_GET (N-2)"}
     DEX -->|"no"| FREE["No area rule yet"]
@@ -61,7 +61,7 @@ Notes:
   `gSaveBlock3Ptr->jadeAreaUsed`. The bits reset with the run.
 - The dupes clause uses this run's Pokédex caught flags. The Pokédex resets with the run (Q-b).
 - The starter uses no area, so Route 101's first encounter can still be caught (N-5). Statics are wild
-  battles and follow chart A. A gift uses up its area if the area is still open, and is still given if
+  battles and follow chart A; so will the quest encounters (rogue, event: N-11, not built yet). A gift uses up its area if the area is still open, and is still given if
   not (P-2).
 - Dead Pokémon are released after the battle (P-1). The park comes from the catch log, so they don't
   need storing, and players keep all 14 PC boxes. Just before the release the log entry takes the nature

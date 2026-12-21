@@ -1326,7 +1326,7 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
+#define FLAG_JADE_GIFT_TM_DAZZLING_GLEAM                            0x4F9 // Project Jade (goal 7, G6-b): Lisia's Slateport scene is done and she gave TM Dazzling Gleam (data/scripts/jade_lisia.inc)
 #define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB

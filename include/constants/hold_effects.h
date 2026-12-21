@@ -136,6 +136,8 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    // Project Jade (G10-c)
+    HOLD_EFFECT_CONDENSED_WILL,
     HOLD_EFFECT_COUNT
 };
 

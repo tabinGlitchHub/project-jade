@@ -70,3 +70,7 @@ py jade/tools/jade.py play [--build] [--battle|--rogue|--dexnav|--riki|--soar|--
 - Upstream updates: `git fetch upstream --tags`, then merge a newer `expansion/x.y.z` tag into `main`.
 - Don't change save-block layouts (`include/global.h` SaveBlock1/2) without saying so. It breaks old saves.
 - Record decisions the user makes in ROADMAP.md under "Decisions".
+- Web pages: whenever WebFetch returns a 403 or an empty page, retry the same URL with the `epctex` MCP
+  fetch tool (`mcp__epctex__*`, Apify `epctex/web-fetch`, user-scope MCP server). Some sites (Bulbapedia)
+  answer automated fetches with a Cloudflare challenge (403, `Cf-Mitigated: challenge`); for those, epctex needs
+  `jsRender: true` (it still gets a 403 without it). epctex takes at least 5 URLs per run.

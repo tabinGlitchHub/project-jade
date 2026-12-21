@@ -90,7 +90,7 @@ struct ContestPokemon
     enum Species species;
     u8 nickname[POKEMON_NAME_LENGTH + 1];
     u8 trainerName[PLAYER_NAME_LENGTH + 1];
-    u8 trainerGfxId;
+    u16 trainerGfxId; // Project Jade: was u8, too small for new sprites (OBJ_EVENT_GFX_LISIA is past 255)
     u32 aiFlags;
     u8 whichRank:2;
     u8 aiPool_Cool:1;

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quests</title>
+<style>
+  :root { color-scheme: dark; --bg:#16191e; --panel:#20242b; --panel2:#262b33; --line:#353b45; --text:#e6e9ee; --dim:#98a1ae; --accent:#4cc38a; --warn:#f0b24c; --bad:#ef6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px system-ui, sans-serif; display:flex; flex-direction:column; height:100vh; }
+  header { display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 14px 0 0; }
+  .tab { padding:6px 12px; border-radius:4px; cursor:pointer; color:var(--dim); }
+  .tab.on { background:var(--panel2); color:var(--text); }
+  #unsaved { color:var(--warn); font-weight:600; }
+  #status { color:var(--accent); }
+  main { flex:1; display:flex; min-height:0; }
+  #side { width:270px; background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  #side .tools { padding:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  #list { overflow:auto; flex:1; }
+  .grp { padding:6px 10px 2px; color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .item { padding:5px 10px; cursor:pointer; display:flex; justify-content:space-between; gap:6px; }
+  .item:hover { background:#2a3039; }
+  .item.sel { background:#2f4d3e; }
+  .item .w { color:var(--warn); font-size:12px; }
+  #edit { flex:1; overflow:auto; padding:14px 18px 60px; }
+  button { background:#2c323b; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:4px 10px; cursor:pointer; font:inherit; }
+  button:hover { background:#38404b; }
+  button.primary { background:#2f6f50; border-color:#3f8f66; }
+  button.small { padding:1px 7px; font-size:12px; }
+  button.danger { border-color:#6b3a3a; }
+  input, select, textarea { background:#14171b; border:1px solid var(--line); color:var(--text); border-radius:4px; padding:4px 6px; font:inherit; }
+  textarea { width:100%; min-height:54px; resize:vertical; }
+  input[type=number] { width:70px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0; }
+  .row > label { color:var(--dim); font-size:12px; }
+  .field { display:flex; flex-direction:column; gap:3px; margin:6px 0; }
+  .field > span { color:var(--dim); font-size:12px; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:6px; margin:10px 0; }
+  details > summary { padding:8px 12px; cursor:pointer; font-weight:600; }
+  details > .body { padding:4px 12px 12px; }
+  .card { background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:8px 0; }
+  .card h4 { margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .cond { border-left:3px solid #3e6b8f; padding-left:8px; }
+  .citem { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:4px 0; background:#1b1f25; padding:4px 6px; border-radius:4px; }
+  .dim { color:var(--dim); font-size:12px; }
+  .ptr { display:inline-flex; gap:6px; align-items:center; background:#1b2330; border:1px solid #31445e; padding:2px 6px; border-radius:4px; font-size:12px; }
+  .beat { display:grid; grid-template-columns: 22px 150px 130px 1fr auto; gap:6px; align-items:start; padding:5px; border-bottom:1px solid var(--line); }
+  .beat:last-child { border-bottom:0; }
+  .beat .n { color:var(--dim); padding-top:5px; }
+  .hint { color:var(--dim); font-size:12px; margin:2px 0 6px; }
+  .warns { color:var(--warn); font-size:12px; }
+  /* map modal */
+  #mapModal { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; z-index:30; }
+  #mapModal .box { position:absolute; inset:24px; background:var(--panel); border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; }
+  #mapModal .top { display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #mapWrap { flex:1; overflow:auto; position:relative; background:#0c0e11; }
+  #mapCanvas { image-rendering:pixelated; cursor:crosshair; display:block; }
+  #mapInfo { padding:6px 12px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; min-height:28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quests</h1>
+  <span class="tab on" data-tab="quests">Quests</span>
+  <span class="tab" data-tab="encounters">World encounters</span>
+  <span style="flex:1"></span>
+  <span id="unsaved"></span><span id="status"></span>
+  <button id="save" class="primary">Save (Ctrl+S)</button>
+</header>
+<main>
+  <div id="side">
+    <div class="tools">
+      <input id="search" placeholder="Search…" style="flex:1;min-width:120px">
+      <button id="add" class="small">+ New</button>
+      <button id="dup" class="small">Duplicate</button>
+      <button id="del" class="small danger">Delete</button>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div id="edit"></div>
+</main>
+
+<div id="mapModal"><div class="box">
+  <div class="top">
+    <b id="mmTitle">Pick on the map</b>
+    <input id="mmMap" list="dl-maps" placeholder="Map…" style="width:260px">
+    <label class="dim">Mode</label>
+    <select id="mmMode"><option value="tile">one tile</option><option value="tiles">several tiles (area)</option><option value="path">path (in order)</option></select>
+    <label class="dim">Zoom</label><input id="mmZoom" type="range" min="1" max="4" value="2">
+    <label class="dim"><input type="checkbox" id="mmBlocked"> show walls</label>
+    <label class="dim"><input type="checkbox" id="mmObjs" checked> show NPCs and objects</label>
+    <span style="flex:1"></span>
+    <button id="mmClear">Clear</button><button id="mmUndo">Undo</button><button id="mmDone" class="primary">Done</button>
+  </div>
+  <div id="mapWrap"><canvas id="mapCanvas"></canvas></div>
+  <div id="mapInfo">Click a tile to pick it. Right-click removes. Numbers are the map's objects (#n as Porymap counts them).</div>
+</div></div>
+
+<datalist id="dl-maps"></datalist><datalist id="dl-species"></datalist><datalist id="dl-items"></datalist><datalist id="dl-moves"></datalist>
+<datalist id="dl-abilities"></datalist><datalist id="dl-trainers"></datalist><datalist id="dl-music"></datalist><datalist id="dl-sounds"></datalist>
+<datalist id="dl-sprites"></datalist><datalist id="dl-quests"></datalist><datalist id="dl-encs"></datalist>
+
+<script>
+// ---------- data ----------
+let D=null, F={version:1,quests:[],encounters:[]}, fileHash='', tab='quests', sel=0, dirty=false;
+const $=id=>document.getElementById(id);
+const LABEL={};   // const -> display name, for maps/species/items/...
+function h(tag, attrs={}, ...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(k==='class') e.className=v; else if(k==='style') e.style.cssText=v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2),v);
+    else if(v!==undefined && v!==null && v!==false) e.setAttribute(k, v===true?'':v);
+  }
+  for(const k of kids.flat()) if(k!==null && k!==undefined && k!==false) e.append(k.nodeType?k:document.createTextNode(k));
+  return e;
+}
+function touch(){ dirty=true; $('unsaved').textContent='● unsaved changes'; refreshList(); }
+function slug(s){ return (s||'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40); }
+
+// A text input bound to obj[key]. kind: text | number | area | select(options) | list (datalist id)
+function bind(obj, key, kind='text', opts={}){
+  let e;
+  if(kind==='area'){ e=h('textarea',{placeholder:opts.ph||'', rows:opts.rows||3}); e.value=obj[key]??''; }
+  else if(kind==='select'){ e=h('select'); for(const o of opts.options){ const [v,l]=Array.isArray(o)?o:[o,o]; e.append(h('option',{value:v},l)); } const first=Array.isArray(opts.options[0])?opts.options[0][0]:opts.options[0]; e.value=obj[key]??first; if(obj[key]===undefined) obj[key]=e.value; }
+  else if(kind==='check'){ e=h('input',{type:'checkbox'}); e.checked=!!obj[key]; e.onchange=()=>{obj[key]=e.checked; touch(); opts.after&&opts.after();}; return e; }
+  else if(kind==='number'){ e=h('input',{type:'number', min:opts.min, max:opts.max, step:opts.step||1}); e.value=obj[key]??''; }
+  else if(kind==='list'){ e=h('input',{list:'dl-'+opts.list, placeholder:opts.ph||'', style:opts.style||'width:220px'}); e.value=obj[key]?(LABEL[obj[key]]||obj[key]):''; }
+  else { e=h('input',{placeholder:opts.ph||'', style:opts.style||''}); e.value=obj[key]??''; }
+  const read=()=>{
+    if(kind==='number') obj[key]=e.value===''?null:Number(e.value);
+    else if(kind==='list'){ obj[key]=fromLabel(opts.list,e.value); }
+    else obj[key]=e.value;
+    touch(); opts.after&&opts.after();
+  };
+  e.addEventListener(kind==='select'?'change':'change', read);
+  return e;
+}
+const BYLABEL={};
+function fromLabel(list, text){ const m=(BYLABEL[list]||{})[text]; return m!==undefined?m:text.trim(); }
+function field(label, input, hint){ return h('label',{class:'field'}, h('span',{},label), input, hint?h('span',{class:'hint'},hint):null); }
+
+function fillLists(){
+  const add=(id, arr, f)=>{ const dl=$('dl-'+id); dl.innerHTML=''; BYLABEL[id]={};
+    for(const x of arr){ const [c,l]=f(x); LABEL[c]=l; BYLABEL[id][l]=c; dl.append(h('option',{value:l})); } };
+  add('maps', D.maps, m=>[m.id, m.label]);
+  add('species', D.species, s=>[s.const, s.name]);
+  add('items', D.items, i=>[i.const, i.name]);
+  add('moves', D.moves, m=>[m.const, m.name]);
+  add('abilities', D.abilities, a=>[a.const, a.name]);
+  add('trainers', D.trainers, t=>[t, t.replace('TRAINER_','')]);
+  add('music', D.music, m=>[m, m]);
+  add('sounds', D.sounds, m=>[m, m]);
+  add('sprites', D.sprites, s=>[s, s.replace('OBJ_EVENT_GFX_','')]);
+  refreshRefLists();
+}
+function refreshRefLists(){
+  const dq=$('dl-quests'); dq.innerHTML=''; BYLABEL.quests={};
+  for(const q of F.quests){ const l=`${q.title||q.id} (${q.id})`; BYLABEL.quests[l]=q.id; LABEL[q.id]=l; dq.append(h('option',{value:l})); }
+  const de=$('dl-encs'); de.innerHTML=''; BYLABEL.encs={};
+  for(const e of F.encounters){ const l=`${e.name||e.id} (${e.id})`; BYLABEL.encs[l]=e.id; LABEL[e.id]=l; de.append(h('option',{value:l})); }
+}
+
+// ---------- conditions ----------
+// type: [label, fields]; field = [key, kind, opts]
+const C={
+  badge:        ['Has badge count ≥', [['count','number',{min:0,max:8}]]],
+  champion:     ['Champion', [['when','select',{options:[['ever','has been champion at least once'],['now','holds the title now'],['never','has never been champion']]}]]],
+  gameClear:    ['Elite Four beaten (game clear)', []],
+  quest:        ['Quest state', [['quest','list',{list:'quests',ph:'quest'}],['state','select',{options:['active','done','failed','not started','paused']}],['stage','number',{min:0,ph:'stage ≥'}]]],
+  mapVisited:   ['Map visited', [['map','list',{list:'maps'}]]],
+  firstVisit:   ['First visit to map', [['map','list',{list:'maps'}]]],
+  onMap:        ['Player is on map', [['map','list',{list:'maps'}]]],
+  reachTile:    ['Player reaches tile(s)', [['ptr','pointer',{}]]],
+  talkTo:       ['Talk to NPC', [['ptr','object',{}]]],
+  defeatTrainer:['Defeat trainer', [['trainer','list',{list:'trainers'}]]],
+  defeatMon:    ['Defeat / catch Pokémon', [['how','select',{options:['defeat','catch','defeat or catch']}],['species','list',{list:'species'}],['enc','list',{list:'encs',ph:'or a world encounter'}],['count','number',{min:1,ph:'times'}]]],
+  hasItem:      ['Has item', [['item','list',{list:'items'}],['qty','number',{min:1}]]],
+  hasMon:       ['Has Pokémon', [['species','list',{list:'species'}],['where','select',{options:['in party','party or PC','as the lead']}]]],
+  partySize:    ['Party size ≥', [['count','number',{min:1,max:6}]]],
+  money:        ['Money ≥', [['amount','number',{min:0,step:100}]]],
+  timeOfDay:    ['Time of day', [['time','select',{options:['morning','day','evening','night']}]]],
+  weekday:      ['Day of week', [['day','select',{options:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']}]]],
+  weather:      ['Weather on the map', [['weather','select',{options:()=>D.weathers}]]],
+  steps:        ['Steps since stage start', [['op','select',{options:['≥','≤']}],['steps','number',{min:0}]]],
+  days:         ['Days since stage start', [['op','select',{options:['≥','≤']}],['days','number',{min:0}]]],
+  chance:       ['Random chance %', [['pct','number',{min:1,max:100}]]],
+  lostBattle:   ['Player loses a battle', [['which','select',{options:['any battle','the stage\'s battle']}]]],
+  whiteout:     ['Player whites out', []],
+  leftArea:     ['Player leaves the area', [['maps','text',{ph:'maps they must stay in, comma-separated',style:'width:320px'}]]],
+  faintMon:     ['A party Pokémon faints', []],
+  difficulty:   ['Difficulty is', [['tier','select',{options:['Easy','Normal','Hard','Radical']}]]],
+  nuzlocke:     ['Nuzlocke mode', [['on','select',{options:['on','off']}]]],
+  flag:         ['Story flag set', [['flag','text',{ph:'FLAG_…',style:'width:260px'}],['set','select',{options:['set','not set']}]]],
+  varCmp:       ['Story var', [['var','text',{ph:'VAR_…',style:'width:220px'}],['op','select',{options:['=','≥','≤','≠']}],['value','number',{}]]],
+  custom:       ['Other (describe in the note)', [['text','text',{ph:'what must happen',style:'width:360px'}]]],
+};
+function condEditor(holder, key, title, hint){
+  holder[key]=holder[key]||{mode:'all',items:[],note:''};
+  const c=holder[key];
+  const box=h('div',{class:'cond'});
+  const draw=()=>{
+    box.innerHTML='';
+    box.append(h('div',{class:'row'}, h('b',{},title), h('select',{onchange:e=>{c.mode=e.target.value;touch();}}, h('option',{value:'all',selected:c.mode==='all'},'all of these'), h('option',{value:'any',selected:c.mode==='any'},'any of these'))));
+    if(hint) box.append(h('div',{class:'hint'},hint));
+    c.items.forEach((it,i)=>{
+      const def=C[it.type]||C.custom;
+      const row=h('div',{class:'citem'}, h('span',{},def[0]));
+      for(const [k,kind,o] of def[1]){
+        if(kind==='pointer'){ it[k]=it[k]||{map:'',tiles:[],mode:'tiles'}; row.append(pointerChip(it[k],'tiles')); continue; }
+        if(kind==='object'){ it[k]=it[k]||{map:'',tiles:[],mode:'tile'}; row.append(pointerChip(it[k],'tile',true)); continue; }
+        const opts={...o}; if(typeof opts.options==='function') opts.options=opts.options();
+        row.append(bind(it,k,kind,opts));
+      }
+      row.append(h('button',{class:'small danger',onclick:()=>{c.items.splice(i,1);touch();draw();}},'×'));
+      box.append(row);
+    });
+    const add=h('select',{onchange:e=>{ if(!e.target.value) return; c.items.push({type:e.target.value}); touch(); draw(); }}, h('option',{value:''},'+ add condition…'), ...Object.entries(C).map(([k,v])=>h('option',{value:k},v[0])));
+    box.append(h('div',{class:'row'},add));
+    box.append(field('Note (anything the pickers can\'t say)', bind(c,'note','area',{rows:2})));
+  };
+  draw(); return box;
+}
+
+// ---------- map pointers ----------
+// pointer = {map, tiles:[[x,y]...], mode:'tile'|'tiles'|'path', obj?:n, label?}
+function pointerChip(p, defMode, pickObject){
+  const s=h('span',{class:'ptr'});
+  const draw=()=>{
+    s.innerHTML='';
+    const what=p.map?(LABEL[p.map]||p.map):'no map';
+    const t=p.tiles&&p.tiles.length?(p.mode==='path'?`path of ${p.tiles.length}`:p.tiles.length===1?`(${p.tiles[0][0]},${p.tiles[0][1]})`:`${p.tiles.length} tiles`):'no tile';
+    s.append(h('span',{}, `${what} · ${t}`+(p.obj?` · object #${p.obj}${p.objGfx?' '+p.objGfx.replace('OBJ_EVENT_GFX_',''):''}`:'')));
+    s.append(h('button',{class:'small',onclick:()=>openMap(p, p.mode||defMode, pickObject, draw)},'Pick on map'));
+  };
+  draw(); return s;
+}
+
+let MM=null;   // map modal state
+const imgCache={}, infoCache={};
+async function mapInfo(id){ if(!infoCache[id]) infoCache[id]=await (await fetch('/api/map/'+id)).json(); return infoCache[id]; }
+function mapImg(id){ if(!imgCache[id]){ const im=new Image(); im.src='/mapimg/'+id+'.png'; imgCache[id]=new Promise(r=>{im.onload=()=>r(im); im.onerror=()=>r(null);}); } return imgCache[id]; }
+function openMap(p, mode, pickObject, after){
+  MM={p, work:{map:p.map||'', tiles:(p.tiles||[]).map(t=>[...t]), obj:p.obj||null, objGfx:p.objGfx||''}, mode:p.mode||mode, pickObject, after, hist:[]};
+  $('mmMode').value=MM.mode; $('mmMode').disabled=!!pickObject;
+  $('mmTitle').textContent=pickObject?'Pick an NPC (or a tile)':'Pick on the map';
+  $('mmMap').value=MM.work.map?(LABEL[MM.work.map]||MM.work.map):'';
+  $('mapModal').style.display='block';
+  drawMap();
+}
+async function drawMap(){
+  const cv=$('mapCanvas'), ctx=cv.getContext('2d');
+  const id=MM.work.map; if(!id){ cv.width=400; cv.height=60; ctx.fillStyle='#999'; ctx.fillText('Choose a map above.',10,30); return; }
+  const [im,info]=await Promise.all([mapImg(id), mapInfo(id)]);
+  if(!im){ cv.width=400; cv.height=60; ctx.fillStyle='#f66'; ctx.fillText('No preview for this map.',10,30); return; }
+  const z=Number($('mmZoom').value); MM.z=z; MM.info=info;
+  cv.width=im.width*z; cv.height=im.height*z; ctx.imageSmoothingEnabled=false; ctx.drawImage(im,0,0,cv.width,cv.height);
+  const T=16*z;
+  ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=1;
+  for(let x=0;x<=info.width;x++){ ctx.beginPath(); ctx.moveTo(x*T+.5,0); ctx.lineTo(x*T+.5,cv.height); ctx.stroke(); }
+  for(let y=0;y<=info.height;y++){ ctx.beginPath(); ctx.moveTo(0,y*T+.5); ctx.lineTo(cv.width,y*T+.5); ctx.stroke(); }
+  if($('mmBlocked').checked){ ctx.fillStyle='rgba(230,60,60,.28)'; for(let y=0;y<info.height;y++) for(let x=0;x<info.width;x++) if(info.blocked[y][x]) ctx.fillRect(x*T,y*T,T,T); }
+  if($('mmObjs').checked){
+    ctx.font=`bold ${Math.max(10,6*z)}px sans-serif`;
+    for(const o of info.objects){ ctx.strokeStyle=o.trainer?'#ff9a3c':'#7fb8ff'; ctx.lineWidth=2; ctx.strokeRect(o.x*T+2,o.y*T+2,T-4,T-4);
+      ctx.fillStyle='#000a'; ctx.fillRect(o.x*T,o.y*T-12*Math.min(z,2),String(o.n).length*8+8,12*Math.min(z,2)); ctx.fillStyle='#fff'; ctx.fillText('#'+o.n,o.x*T+2,o.y*T-2); }
+  }
+  const tiles=MM.work.tiles;
+  tiles.forEach((t,i)=>{ ctx.fillStyle=MM.mode==='path'?'rgba(255,214,60,.55)':'rgba(76,195,138,.55)'; ctx.fillRect(t[0]*T,t[1]*T,T,T);
+    if(MM.mode==='path'){ ctx.fillStyle='#000'; ctx.font=`bold ${6*z}px sans-serif`; ctx.fillText(String(i+1),t[0]*T+3,t[1]*T+T-4); } });
+  if(MM.mode==='path' && tiles.length>1){ ctx.strokeStyle='#ffd63c'; ctx.lineWidth=2; ctx.beginPath(); tiles.forEach((t,i)=>{ const x=t[0]*T+T/2,y=t[1]*T+T/2; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke(); }
+  if(MM.work.obj){ const o=info.objects.find(o=>o.n===MM.work.obj); if(o){ ctx.strokeStyle='#4cc38a'; ctx.lineWidth=4; ctx.strokeRect(o.x*T,o.y*T,T,T); } }
+}
+function tileAt(ev){ const r=$('mapCanvas').getBoundingClientRect(); const T=16*MM.z; return [Math.floor((ev.clientX-r.left)/T), Math.floor((ev.clientY-r.top)/T)]; }
+$('mapCanvas').addEventListener('mousemove',ev=>{ if(!MM||!MM.info) return; const [x,y]=tileAt(ev); const o=MM.info.objects.find(o=>o.x===x&&o.y===y);
+  $('mapInfo').textContent=`Tile (${x},${y})`+(MM.info.blocked[y]&&MM.info.blocked[y][x]?' · wall':'')+(MM.info.water[y]&&MM.info.water[y][x]?' · water':'')+(o?` · object #${o.n} ${o.gfx.replace('OBJ_EVENT_GFX_','')}${o.localId?' ('+o.localId+')':''} · script ${o.script}${o.trainer?' · trainer':''}`:''); });
+$('mapCanvas').addEventListener('click',ev=>{ if(!MM||!MM.info) return; const [x,y]=tileAt(ev); MM.hist.push(JSON.stringify(MM.work));
+  const o=MM.info.objects.find(o=>o.x===x&&o.y===y);
+  if(MM.pickObject){ MM.work.tiles=[[x,y]]; MM.work.obj=o?o.n:null; MM.work.objGfx=o?o.gfx:''; }
+  else if(MM.mode==='tile') MM.work.tiles=[[x,y]];
+  else if(MM.mode==='tiles'){ const i=MM.work.tiles.findIndex(t=>t[0]===x&&t[1]===y); if(i>=0) MM.work.tiles.splice(i,1); else MM.work.tiles.push([x,y]); }
+  else MM.work.tiles.push([x,y]);
+  drawMap(); });
+$('mapCanvas').addEventListener('contextmenu',ev=>{ ev.preventDefault(); if(!MM) return; const [x,y]=tileAt(ev); MM.hist.push(JSON.stringify(MM.work)); MM.work.tiles=MM.work.tiles.filter(t=>!(t[0]===x&&t[1]===y)); drawMap(); });
+$('mmMap').onchange=()=>{ MM.work.map=fromLabel('maps',$('mmMap').value); MM.work.tiles=[]; MM.work.obj=null; drawMap(); };
+$('mmMode').onchange=()=>{ MM.mode=$('mmMode').value; drawMap(); };
+for(const id of ['mmZoom','mmBlocked','mmObjs']) $(id).onchange=drawMap;
+$('mmClear').onclick=()=>{ MM.hist.push(JSON.stringify(MM.work)); MM.work.tiles=[]; MM.work.obj=null; drawMap(); };
+$('mmUndo').onclick=()=>{ const s=MM.hist.pop(); if(s){ MM.work=JSON.parse(s); drawMap(); } };
+$('mmDone').onclick=()=>{ Object.assign(MM.p,{map:MM.work.map, tiles:MM.work.tiles, mode:MM.mode}); if(MM.pickObject){ MM.p.obj=MM.work.obj; MM.p.objGfx=MM.work.objGfx; }
+  $('mapModal').style.display='none'; touch(); MM.after&&MM.after(); MM=null; };
+addEventListener('keydown',e=>{ if(e.key==='Escape' && MM){ $('mapModal').style.display='none'; MM=null; } });
+
+// ---------- cutscene beats ----------
+const ACTORS=[['player','Player'],['giver','Quest giver'],['object','Map object #'],['newNpc','New NPC (sprite)'],['pokemon','Pokémon (overworld)'],['follower','Following Pokémon'],['camera','Camera'],['screen','Screen / sound']];
+const ACTIONS={
+  say:['Says text',[['text','area',{ph:'dialogue (one box per blank line)'}]]],
+  walk:['Walks a path',[['path','pointer','path'],['speed','select',{options:['normal','slow','fast','run','jump']}]]],
+  face:['Faces',[['dir','select',{options:['up','down','left','right','the player','the giver']}]]],
+  emote:['Shows emote',[['emote','select',{options:()=>D.emotes}]]],
+  appear:['Appears at',[['at','pointer','tile'],['sprite','list',{list:'sprites',ph:'sprite (new NPC)'}],['species','list',{list:'species',ph:'or a Pokémon'}],['fx','select',{options:['none','fade in','white flash','from off-screen','poof']}]]],
+  vanish:['Disappears',[['fx','select',{options:['none','fade out','white flash','runs off-screen','poof']}]]],
+  cry:['Pokémon cry',[['species','list',{list:'species'}]]],
+  pan:['Camera moves to',[['to','pointer','tile'],['frames','number',{min:1,ph:'frames'}]]],
+  shake:['Screen shakes',[['strength','select',{options:['light','medium','strong']}],['frames','number',{min:1}]]],
+  fade:['Screen fades',[['how','select',{options:['to black','from black','to white','from white','flash']}]]],
+  music:['Music',[['song','list',{list:'music'}],['how','select',{options:['play','fade to','stop / restore map music']}]]],
+  sound:['Sound effect',[['se','list',{list:'sounds'}]]],
+  wait:['Waits',[['frames','number',{min:1,ph:'frames (60 = 1 s)'}]]],
+  battle:['Battle',[['kind','select',{options:['trainer','world encounter','wild Pokémon']}],['trainer','list',{list:'trainers'}],['enc','list',{list:'encs'}],['species','list',{list:'species'}],['level','number',{min:1,max:100}]]],
+  giveItem:['Gives item',[['item','list',{list:'items'}],['qty','number',{min:1}]]],
+  takeItem:['Takes item',[['item','list',{list:'items'}],['qty','number',{min:1}]]],
+  giveMon:['Gives Pokémon',[['species','list',{list:'species'}],['level','number',{min:1,max:100}]]],
+  warp:['Warps to',[['to','pointer','tile']]],
+  choice:['Asks yes / no',[['question','text',{style:'width:300px'}],['yes','text',{ph:'if yes…',style:'width:200px'}],['no','text',{ph:'if no…',style:'width:200px'}]]],
+  setStage:['Quest moves to stage',[['stage','number',{min:1}]]],
+  custom:['Something else (describe)',[]],
+};
+function beatsEditor(cs){
+  cs.beats=cs.beats||[];
+  const box=h('div');
+  const draw=()=>{
+    box.innerHTML='';
+    cs.beats.forEach((b,i)=>{
+      const actor=h('div',{}, bind(b,'actor','select',{options:ACTORS, after:draw}));
+      if(b.actor==='object'){ b.obj=b.obj||{map:cs.map||'',tiles:[],mode:'tile'}; actor.append(pointerChip(b.obj,'tile',true)); }
+      if(b.actor==='newNpc') actor.append(bind(b,'sprite','list',{list:'sprites',ph:'sprite',style:'width:140px'}));
+      if(b.actor==='pokemon') actor.append(bind(b,'species','list',{list:'species',ph:'species',style:'width:140px'}));
+      const params=h('div',{});
+      const def=ACTIONS[b.action]||ACTIONS.custom;
+      for(const [k,kind,o] of def[1]){
+        if(kind==='pointer'){ b[k]=b[k]||{map:cs.map||'',tiles:[],mode:o}; params.append(h('div',{},pointerChip(b[k],o))); continue; }
+        const opts={...(o||{})}; if(typeof opts.options==='function') opts.options=opts.options();
+        params.append(h('div',{style:'margin-bottom:3px'}, bind(b,k,kind,opts)));
+      }
+      params.append(bind(b,'note','text',{ph:'note for Claude (how it should feel, timing, …)',style:'width:100%'}));
+      box.append(h('div',{class:'beat'}, h('span',{class:'n'},String(i+1)), actor, bind(b,'action','select',{options:Object.entries(ACTIONS).map(([k,v])=>[k,v[0]]), after:draw}), params,
+        h('div',{}, h('button',{class:'small',title:'up',onclick:()=>{ if(i){ [cs.beats[i-1],cs.beats[i]]=[cs.beats[i],cs.beats[i-1]]; touch(); draw(); } }},'↑'),
+                    h('button',{class:'small',title:'down',onclick:()=>{ if(i<cs.beats.length-1){ [cs.beats[i+1],cs.beats[i]]=[cs.beats[i],cs.beats[i+1]]; touch(); draw(); } }},'↓'),
+                    h('button',{class:'small',title:'duplicate',onclick:()=>{ cs.beats.splice(i+1,0,JSON.parse(JSON.stringify(b))); touch(); draw(); }},'⧉'),
+                    h('button',{class:'small danger',onclick:()=>{ cs.beats.splice(i,1); touch(); draw(); }},'×'))));
+    });
+    box.append(h('div',{class:'row'}, h('button',{class:'small',onclick:()=>{ cs.beats.push({actor:'player',action:'say'}); touch(); draw(); }},'+ beat')));
+  };
+  draw(); return box;
+}
+function cutsceneCard(list, i, redraw){
+  const cs=list[i];
+  return h('div',{class:'card'},
+    h('h4',{}, h('span',{},'Cutscene '+(i+1)+(cs.name?': '+cs.name:'')), h('button',{class:'small danger',onclick:()=>{ list.splice(i,1); touch(); redraw(); }},'remove')),
+    h('div',{class:'row'}, h('label',{},'Name'), bind(cs,'name','text',{ph:'e.g. Zorua shows the way'}),
+      h('label',{},'Plays'), bind(cs,'trigger','select',{options:['when the stage starts','on stepping on a tile','on talking to an NPC','after a battle','when the stage succeeds','when the stage fails','on entering the map','other (note)']}),
+      h('label',{},'Main map'), bind(cs,'map','list',{list:'maps',ph:'map (default for pointers)'})),
+    h('div',{class:'row'}, h('label',{},'Trigger tile / NPC'), (()=>{ cs.at=cs.at||{map:cs.map||'',tiles:[],mode:'tiles'}; return pointerChip(cs.at,'tiles'); })()),
+    beatsEditor(cs),
+    field('What the scene should feel like (note)', bind(cs,'note','area',{rows:2})));
+}
+
+// ---------- quest editor ----------
+function newQuest(){
+  return {id:'QUEST_NEW_'+(F.quests.length+1), category:'side', title:'', summary:'', description:'', visibility:'visible',
+          giver:{kind:'existing', npc:{map:'',tiles:[],mode:'tile'}}, unlock:{mode:'all',items:[],note:''},
+          pause:{mode:'all',items:[],note:''}, pausable:false, failable:false, onFail:'restart_stage', redoAfterFail:true,
+          repeat:{mode:'none',cooldownDays:0}, fetch:null, stages:[], rewards:{items:[],money:0,mons:[],unlockQuests:[],note:''}, notes:''};
+}
+function questWarnings(q){
+  const w=[];
+  if(!q.title) w.push('no title');
+  if(!q.stages.length && !q.fetch) w.push('no stages');
+  q.stages.forEach((s,i)=>{ if(!s.objective) w.push(`stage ${i+1}: no objective`); if(!s.success||!(s.success.items.length||s.success.note)) w.push(`stage ${i+1}: no success condition`); });
+  if(new Set(F.quests.map(x=>x.id)).size!==F.quests.length) w.push('two quests share an id');
+  return w;
+}
+function sec(title, body, open=true){ return h('details',open?{open:true}:{}, h('summary',{},title), h('div',{class:'body'}, body)); }
+
+function editQuest(q){
+  const ed=$('edit'); ed.innerHTML='';
+  const warns=questWarnings(q);
+  ed.append(h('div',{class:'row'}, h('h2',{style:'margin:0'}, q.title||'(untitled quest)'), h('span',{class:'warns'}, warns.length?'⚠ '+warns.join(' · '):'')));
+  // basics
+  const giverBox=h('div');
+  const drawGiver=()=>{ giverBox.innerHTML=''; const g=q.giver;
+    giverBox.append(h('div',{class:'row'}, h('label',{},'Quest giver'), bind(g,'kind','select',{options:[['existing','an NPC already on a map'],['new','a new NPC'],['none','nobody (it just starts)'],['item','an item / sign / object']], after:drawGiver})));
+    if(g.kind==='existing'){ g.npc=g.npc||{map:'',tiles:[],mode:'tile'}; giverBox.append(h('div',{class:'row'}, pointerChip(g.npc,'tile',true))); }
+    if(g.kind==='new'){ g.at=g.at||{map:'',tiles:[],mode:'tile'}; giverBox.append(h('div',{class:'row'}, h('label',{},'Name'), bind(g,'name'), h('label',{},'Sprite'), bind(g,'sprite','list',{list:'sprites'}), h('label',{},'Facing'), bind(g,'facing','select',{options:['down','up','left','right']}), h('label',{},'Moves'), bind(g,'movement','select',{options:['stands still','looks around','wanders','walks in place']}), pointerChip(g.at,'tile'))); }
+    if(g.kind==='item'){ g.at=g.at||{map:'',tiles:[],mode:'tile'}; giverBox.append(h('div',{class:'row'}, h('label',{},'What'), bind(g,'what','text',{ph:'notice board, letter, PokéNav call…'}), pointerChip(g.at,'tile'))); }
+    giverBox.append(field('What the giver says when offering it', bind(g,'offer','area',{rows:2})));
+  };
+  drawGiver();
+  ed.append(sec('Quest', [
+    h('div',{class:'row'}, h('label',{},'Id'), bind(q,'id','text',{style:'width:240px',after:()=>{ q.id=slug(q.id).startsWith('QUEST_')?slug(q.id):'QUEST_'+slug(q.id); refreshRefLists(); }}),
+      h('label',{},'Section'), bind(q,'category','select',{options:[['main','Main quest'],['side','Side quest'],['request','Request']], after:()=>editQuest(q)}),
+      h('label',{},'In the log'), bind(q,'visibility','select',{options:[['visible','shown once unlocked'],['teaser','shown as ??? before it starts'],['hidden','hidden until it starts']]})),
+    field('Title', bind(q,'title','text',{style:'width:420px',after:()=>{ if(q.id.startsWith('QUEST_NEW_')) q.id='QUEST_'+slug(q.title); refreshRefLists(); }})),
+    field('Log line (short, shown in the list)', bind(q,'summary','text',{style:'width:100%'})),
+    field('Description (the details page)', bind(q,'description','area',{rows:4})),
+    giverBox]));
+  // unlock / pause / fail / repeat
+  ed.append(sec('When it unlocks', condEditor(q,'unlock','Unlocks when','Leave empty for "from the start". Example: champion → has been champion at least once.')));
+  const rules=h('div');
+  rules.append(h('div',{class:'row'}, h('label',{},'Pausable'), bind(q,'pausable','check',{after:()=>editQuest(q)}), h('span',{class:'dim'},'e.g. champion quests pause while the player doesn\'t hold the title')));
+  if(q.pausable) rules.append(condEditor(q,'pause','Paused while'));
+  rules.append(h('div',{class:'row'}, h('label',{},'Can fail'), bind(q,'failable','check',{after:()=>editQuest(q)})));
+  if(q.failable) rules.append(h('div',{class:'row'}, h('label',{},'On fail'), bind(q,'onFail','select',{options:[['restart_stage','restart the stage'],['restart_quest','restart the quest'],['end','the quest ends failed']]}), h('label',{},'Can be redone after failing'), bind(q,'redoAfterFail','check'), h('span',{class:'dim'},'(each stage has its own fail conditions below)')));
+  q.repeat=q.repeat||{mode:'none',cooldownDays:0};
+  rules.append(h('div',{class:'row'}, h('label',{},'Repeat'), bind(q.repeat,'mode','select',{options:[['none','once'],['after_done','again after it is done'],['daily','once a day'],['weekly','once a week']]}), h('label',{},'Cooldown (days)'), bind(q.repeat,'cooldownDays','number',{min:0})));
+  ed.append(sec('Pause, fail and repeat', rules, q.pausable||q.failable||q.repeat.mode!=='none'));
+  // fetch form
+  ed.append(sec('Fetch / request form', fetchEditor(q), !!q.fetch));
+  // stages
+  const st=h('div');
+  const drawStages=()=>{ st.innerHTML=''; q.stages.forEach((s,i)=>st.append(stageCard(q,i,drawStages)));
+    st.append(h('div',{class:'row'}, h('button',{onclick:()=>{ q.stages.push({objective:'',pointers:[],success:{mode:'all',items:[],note:''},fail:{mode:'any',items:[],note:''},cutscenes:[],encounters:[],note:''}); touch(); drawStages(); }},'+ stage'))); };
+  drawStages();
+  ed.append(sec(`Stages (${q.stages.length})`, st));
+  // rewards
+  ed.append(sec('Rewards', rewardsEditor(q.rewards=q.rewards||{items:[],money:0,mons:[],unlockQuests:[],note:''})));
+  ed.append(sec('Notes for Claude', bind(q,'notes','area',{rows:4,ph:'anything else: tone, references, things to avoid…'})));
+}
+function stageCard(q,i,redraw){
+  const s=q.stages[i];
+  const ptrs=h('div');
+  const drawP=()=>{ ptrs.innerHTML=''; s.pointers.forEach((p,j)=>ptrs.append(h('div',{class:'row'}, bind(p,'label','text',{ph:'what is here (shown on the map)',style:'width:220px'}), pointerChip(p,'tiles'), h('button',{class:'small danger',onclick:()=>{ s.pointers.splice(j,1); touch(); drawP(); }},'×'))));
+    ptrs.append(h('button',{class:'small',onclick:()=>{ s.pointers.push({map:'',tiles:[],mode:'tiles',label:''}); touch(); drawP(); }},'+ map pointer')); };
+  drawP();
+  const css=h('div');
+  const drawC=()=>{ css.innerHTML=''; s.cutscenes.forEach((c,j)=>css.append(cutsceneCard(s.cutscenes,j,drawC)));
+    css.append(h('button',{class:'small',onclick:()=>{ s.cutscenes.push({name:'',trigger:'when the stage starts',map:'',beats:[],note:''}); touch(); drawC(); }},'+ cutscene')); };
+  drawC();
+  const encs=h('div');
+  const drawE=()=>{ encs.innerHTML=''; s.encounters.forEach((id,j)=>{ const o={v:id}; encs.append(h('div',{class:'row'}, bind(o,'v','list',{list:'encs',after:()=>{ s.encounters[j]=o.v; }}), h('button',{class:'small danger',onclick:()=>{ s.encounters.splice(j,1); touch(); drawE(); }},'×'))); });
+    encs.append(h('button',{class:'small',onclick:()=>{ s.encounters.push(''); touch(); drawE(); }},'+ link a world encounter')); };
+  drawE();
+  return h('div',{class:'card'},
+    h('h4',{}, h('span',{},`Stage ${i+1}`), h('span',{},
+      h('button',{class:'small',onclick:()=>{ if(i){ [q.stages[i-1],q.stages[i]]=[q.stages[i],q.stages[i-1]]; touch(); redraw(); } }},'↑'),
+      h('button',{class:'small',onclick:()=>{ if(i<q.stages.length-1){ [q.stages[i+1],q.stages[i]]=[q.stages[i],q.stages[i+1]]; touch(); redraw(); } }},'↓'),
+      h('button',{class:'small danger',onclick:()=>{ if(confirm('Delete this stage?')){ q.stages.splice(i,1); touch(); redraw(); } }},'delete'))),
+    field('Objective (the line in the log and the current objective)', bind(s,'objective','text',{style:'width:100%',ph:'e.g. Follow the strange Mew into Petalburg Woods'})),
+    h('div',{class:'field'}, h('span',{},'Map pointers (where to go; shown on the PokéNav map)'), ptrs),
+    condEditor(s,'success','Succeeds when'),
+    q.failable||(s.fail&&s.fail.items.length)?condEditor(s,'fail','Fails when','Steps/days count from the start of this stage.'):h('div',{class:'hint'},'Turn on "Can fail" above to give this stage fail conditions.'),
+    h('div',{class:'field'}, h('span',{},'Cutscenes'), css),
+    h('div',{class:'field'}, h('span',{},'World encounters this stage uses'), encs),
+    field('Note', bind(s,'note','area',{rows:2})));
+}
+function fetchEditor(q){
+  const box=h('div');
+  const draw=()=>{ box.innerHTML='';
+    if(!q.fetch){ box.append(h('button',{onclick:()=>{ q.fetch={kind:'items',variants:[{items:[],mon:{},reward:''}],deliverTo:'giver',consume:true,validity:{mode:'none',value:0},expiredOutcome:'fail',dialogue:{}}; touch(); draw(); }},'+ make this a fetch / delivery quest')); return; }
+    const f=q.fetch;
+    box.append(h('div',{class:'row'}, h('label',{},'They want'), bind(f,'kind','select',{options:[['items','items'],['mon','a Pokémon to show'],['monGive','a Pokémon to give away'],['any','items or a Pokémon (per variant)']], after:draw}),
+      h('label',{},'Deliver to'), bind(f,'deliverTo','select',{options:[['giver','the giver'],['other','another NPC']], after:draw}),
+      h('label',{},'Items are used up'), bind(f,'consume','check'),
+      h('button',{class:'small danger',onclick:()=>{ if(confirm('Remove the fetch form?')){ q.fetch=null; touch(); draw(); } }},'remove form')));
+    if(f.deliverTo==='other'){ f.to=f.to||{map:'',tiles:[],mode:'tile'}; box.append(h('div',{class:'row'}, h('label',{},'Who'), pointerChip(f.to,'tile',true))); }
+    f.validity=f.validity||{mode:'none',value:0};
+    box.append(h('div',{class:'row'}, h('label',{},'Valid for'), bind(f.validity,'mode','select',{options:[['none','no limit'],['steps','a number of steps'],['days','a number of days'],['untilMapLeft','until the player leaves the map']]}), bind(f.validity,'value','number',{min:0}),
+      h('label',{},'When it runs out'), bind(f,'expiredOutcome','select',{options:[['fail','it fails (can be redone if allowed)'],['reroll','a new request replaces it'],['nothing','nothing (it waits)']]})));
+    box.append(h('div',{class:'hint'},'Variants: for a repeatable request one is picked at random each time. A single variant = always the same request.'));
+    f.variants.forEach((v,i)=>{
+      const it=h('div');
+      const drawI=()=>{ it.innerHTML=''; (v.items=v.items||[]).forEach((x,j)=>it.append(h('div',{class:'row'}, bind(x,'item','list',{list:'items'}), h('label',{},'×'), bind(x,'qty','number',{min:1}), h('button',{class:'small danger',onclick:()=>{ v.items.splice(j,1); touch(); drawI(); }},'×'))));
+        it.append(h('button',{class:'small',onclick:()=>{ v.items.push({item:'',qty:1}); touch(); drawI(); }},'+ item')); };
+      drawI();
+      v.mon=v.mon||{};
+      const mon=h('div',{class:'row'}, h('label',{},'Pokémon'), bind(v.mon,'species','list',{list:'species',ph:'species (or empty = any)'}),
+        h('label',{},'Lv ≥'), bind(v.mon,'minLevel','number',{min:1,max:100}), h('label',{},'Nature'), bind(v.mon,'nature','select',{options:['',...D.natures]}),
+        h('label',{},'Ability'), bind(v.mon,'ability','list',{list:'abilities',style:'width:150px'}), h('label',{},'Holding'), bind(v.mon,'item','list',{list:'items',style:'width:150px'}),
+        h('label',{},'Knows'), bind(v.mon,'move','list',{list:'moves',style:'width:150px'}), h('label',{},'Shiny'), bind(v.mon,'shiny','select',{options:['either','yes','no']}),
+        h('label',{},'Caught by the player'), bind(v.mon,'ownOT','check'), h('label',{},'Caught on'), bind(v.mon,'caughtOn','list',{list:'maps',style:'width:160px'}),
+        h('label',{},'Type'), bind(v.mon,'type','text',{ph:'e.g. Water',style:'width:90px'}), h('label',{},'Other'), bind(v.mon,'other','text',{ph:'IVs, nickname, ribbon…'}));
+      box.append(h('div',{class:'card'}, h('h4',{}, 'Variant '+(i+1), h('button',{class:'small danger',onclick:()=>{ f.variants.splice(i,1); touch(); draw(); }},'×')),
+        f.kind!=='mon'&&f.kind!=='monGive'?h('div',{class:'field'},h('span',{},'Items'),it):null,
+        f.kind!=='items'?mon:null,
+        h('div',{class:'row'}, h('label',{},'Reward for this variant'), bind(v,'reward','text',{ph:'e.g. 3× Rare Candy, ¥2000',style:'width:360px'}))));
+    });
+    box.append(h('button',{class:'small',onclick:()=>{ f.variants.push({items:[],mon:{},reward:''}); touch(); draw(); }},'+ variant'));
+    f.dialogue=f.dialogue||{};
+    box.append(h('div',{class:'card'}, h('h4',{},'Dialogue'),
+      ...[['ask','Asking'],['reminder','Reminder (talked to again before delivering)'],['wrong','Wrong item / Pokémon'],['success','Delivered'],['expired','Ran out of time'],['cooldown','Already done today / waiting']].map(([k,l])=>field(l, bind(f.dialogue,k,'area',{rows:2})))));
+  };
+  draw(); return box;
+}
+function rewardsEditor(r){
+  const box=h('div');
+  const draw=()=>{ box.innerHTML='';
+    (r.items=r.items||[]).forEach((x,j)=>box.append(h('div',{class:'row'}, h('label',{},'Item'), bind(x,'item','list',{list:'items'}), h('label',{},'×'), bind(x,'qty','number',{min:1}), h('button',{class:'small danger',onclick:()=>{ r.items.splice(j,1); touch(); draw(); }},'×'))));
+    (r.mons=r.mons||[]).forEach((x,j)=>box.append(h('div',{class:'row'}, h('label',{},'Pokémon'), bind(x,'species','list',{list:'species'}), h('label',{},'Lv'), bind(x,'level','number',{min:1,max:100}), bind(x,'note','text',{ph:'nature, moves, shiny…'}), h('button',{class:'small danger',onclick:()=>{ r.mons.splice(j,1); touch(); draw(); }},'×'))));
+    (r.unlockQuests=r.unlockQuests||[]).forEach((id,j)=>{ const o={v:id}; box.append(h('div',{class:'row'}, h('label',{},'Starts quest'), bind(o,'v','list',{list:'quests',after:()=>{ r.unlockQuests[j]=o.v; }}), h('button',{class:'small danger',onclick:()=>{ r.unlockQuests.splice(j,1); touch(); draw(); }},'×'))); });
+    box.append(h('div',{class:'row'}, h('button',{class:'small',onclick:()=>{ r.items.push({item:'',qty:1}); touch(); draw(); }},'+ item'),
+      h('button',{class:'small',onclick:()=>{ r.mons.push({species:'',level:5}); touch(); draw(); }},'+ Pokémon'),
+      h('button',{class:'small',onclick:()=>{ r.unlockQuests.push(''); touch(); draw(); }},'+ follow-up quest'),
+      h('label',{},'Money'), bind(r,'money','number',{min:0,step:100})));
+    box.append(field('Other rewards (features, titles, totem access…)', bind(r,'note','area',{rows:2})));
+  };
+  draw(); return box;
+}
+
+// ---------- world encounters ----------
+function newEnc(){ return {id:'ENC_NEW_'+(F.encounters.length+1), name:'', kind:'rogue', species:'', level:30, at:{map:'',tiles:[],mode:'tile'}, facing:'down',
+  appear:{mode:'all',items:[],note:''}, respawn:'once', moves:['','','',''], ability:'', item:'', nature:'', ivs:[null,null,null,null,null,null], shiny:false,
+  totem:{atk:0,def:0,speed:0,spatk:0,spdef:0,acc:0,evas:0}, aura:true, rules:{catchable:true,canRun:true,hpFloor:0,fleeAtFloor:false,music:''}, after:'gone', quest:{id:'',stage:null}, text:'', note:''}; }
+function encWarnings(e){ const w=[]; if(!e.species) w.push('no species'); if(!e.at||!e.at.map||!e.at.tiles.length) w.push('not placed'); return w; }
+function editEnc(e){
+  const ed=$('edit'); ed.innerHTML='';
+  const w=encWarnings(e);
+  ed.append(h('div',{class:'row'}, h('h2',{style:'margin:0'}, e.name||LABEL[e.species]||'(new encounter)'), h('span',{class:'warns'}, w.length?'⚠ '+w.join(' · '):'')));
+  ed.append(sec('Encounter', [
+    h('div',{class:'row'}, h('label',{},'Id'), bind(e,'id','text',{style:'width:220px',after:()=>{ e.id=slug(e.id).startsWith('ENC_')?slug(e.id):'ENC_'+slug(e.id); refreshRefLists(); }}),
+      h('label',{},'Name'), bind(e,'name','text',{ph:'e.g. Cycling Road Ursaring',after:refreshRefLists}),
+      h('label',{},'Kind'), bind(e,'kind','select',{options:[['rogue','rogue (trouble-maker)'],['totem','totem (boosted, aura)'],['event','event / story Pokémon']]})),
+    h('div',{class:'row'}, h('label',{},'Species'), bind(e,'species','list',{list:'species'}), h('label',{},'Level'), bind(e,'level','number',{min:1,max:100}),
+      h('label',{},'Where'), pointerChip(e.at,'tile'), h('label',{},'Facing'), bind(e,'facing','select',{options:['down','up','left','right']})),
+    field('What the player reads before the battle', bind(e,'text','area',{rows:2,ph:'e.g. An enormous URSARING blocks the road!'}))]));
+  ed.append(sec('When it appears', [condEditor(e,'appear','Appears when','Example: first visit to Route 110 → "First visit to map".'),
+    h('div',{class:'row'}, h('label',{},'After that'), bind(e,'respawn','select',{options:[['once','appears once (gone for good after the battle)'],['until_beaten','stays until beaten'],['until_caught','stays until caught'],['daily','comes back every day'],['always','always there while the condition holds']]}))]));
+  const mv=h('div',{class:'row'}, h('label',{},'Moves'), ...[0,1,2,3].map(i=>{ const o={v:e.moves[i]}; return bind(o,'v','list',{list:'moves',style:'width:150px',ph:'level-up default',after:()=>{ e.moves[i]=o.v; }}); }));
+  const ivs=h('div',{class:'row'}, h('label',{},'IVs'), ...['HP','Atk','Def','Spe','SpA','SpD'].map((n,i)=>{ const o={v:e.ivs[i]}; return h('span',{}, n+' ', bind(o,'v','number',{min:0,max:31,after:()=>{ e.ivs[i]=o.v; }})); }), h('span',{class:'dim'},'(empty = random)'));
+  ed.append(sec('Set', [mv, h('div',{class:'row'}, h('label',{},'Ability'), bind(e,'ability','list',{list:'abilities'}), h('label',{},'Item'), bind(e,'item','list',{list:'items'}),
+    h('label',{},'Nature'), bind(e,'nature','select',{options:['',...D.natures]}), h('label',{},'Shiny'), bind(e,'shiny','check')), ivs]));
+  const t=e.totem=e.totem||{};
+  ed.append(sec('Totem boost and look', [
+    h('div',{class:'row'}, ...[['atk','Atk'],['def','Def'],['speed','Speed'],['spatk','Sp. Atk'],['spdef','Sp. Def'],['acc','Accuracy'],['evas','Evasion']].map(([k,l])=>h('span',{}, l+' +', bind(t,k,'number',{min:0,max:6})))),
+    h('div',{class:'row'}, h('label',{},'Aura flare when the boost applies'), bind(e,'aura','check'), h('span',{class:'dim'},'(the expansion\'s totem animation and message)')),
+    field('How it should look in the overworld', bind(e,'look','area',{rows:2,ph:'e.g. bigger sprite, red glow, sparkles, dark tint…'}))], e.kind==='totem'));
+  const r=e.rules=e.rules||{};
+  ed.append(sec('Battle rules', [h('div',{class:'row'}, h('label',{},'Can be caught'), bind(r,'catchable','check'), h('label',{},'Player can run'), bind(r,'canRun','check'),
+    h('label',{},'HP floor %'), bind(r,'hpFloor','number',{min:0,max:99}), h('label',{},'Flees at the floor'), bind(r,'fleeAtFloor','check'),
+    h('label',{},'Music'), bind(r,'music','list',{list:'music',ph:'default wild music'}), h('label',{},'Double battle'), bind(r,'double','check')),
+    h('div',{class:'row'}, h('label',{},'After the battle'), bind(e,'after','select',{options:[['gone','it is gone'],['returns','it returns (respawn rule)'],['flees','it flees and shows up elsewhere (note)'],['joins','it joins the player']]}),
+      h('label',{},'Advances quest'), bind(e.quest=e.quest||{},'id','list',{list:'quests',ph:'quest (optional)'}), h('label',{},'to stage'), bind(e.quest,'stage','number',{min:1}))]));
+  ed.append(sec('Notes for Claude', bind(e,'note','area',{rows:3})));
+}
+
+// ---------- list, tabs, save ----------
+function items(){ return tab==='quests'?F.quests:F.encounters; }
+function refreshList(){
+  const q=$('search').value.toLowerCase(), L=$('list'); L.innerHTML='';
+  if(tab==='quests'){
+    for(const [cat,label] of [['main','Main quest'],['side','Side quests'],['request','Requests']]){
+      const xs=F.quests.map((x,i)=>[x,i]).filter(([x])=>x.category===cat && (!q || (x.title+x.id).toLowerCase().includes(q)));
+      L.append(h('div',{class:'grp'},`${label} (${xs.length})`));
+      for(const [x,i] of xs){ const w=questWarnings(x); L.append(h('div',{class:'item'+(i===sel?' sel':''),onclick:()=>{ sel=i; refreshList(); editQuest(x); }}, h('span',{}, x.title||x.id), w.length?h('span',{class:'w',title:w.join('\n')},'⚠'):null)); }
+    }
+  } else {
+    for(const [kind,label] of [['totem','Totems'],['rogue','Rogues'],['event','Event Pokémon']]){
+      const xs=F.encounters.map((x,i)=>[x,i]).filter(([x])=>x.kind===kind && (!q || (x.name+x.id+x.species).toLowerCase().includes(q)));
+      L.append(h('div',{class:'grp'},`${label} (${xs.length})`));
+      for(const [x,i] of xs){ const w=encWarnings(x); L.append(h('div',{class:'item'+(i===sel?' sel':''),onclick:()=>{ sel=i; refreshList(); editEnc(x); }}, h('span',{}, x.name||LABEL[x.species]||x.id), w.length?h('span',{class:'w',title:w.join('\n')},'⚠'):null)); }
+    }
+  }
+}
+function showCurrent(){ const xs=items(); if(!xs.length){ $('edit').innerHTML=''; $('edit').append(h('p',{class:'dim'}, tab==='quests'?'No quests yet: press + New.':'No world encounters yet: press + New.')); return; }
+  sel=Math.min(sel,xs.length-1); (tab==='quests'?editQuest:editEnc)(xs[sel]); }
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); tab=t.dataset.tab; sel=0; refreshList(); showCurrent(); });
+$('search').oninput=refreshList;
+$('add').onclick=()=>{ const xs=items(); xs.push(tab==='quests'?newQuest():newEnc()); sel=xs.length-1; touch(); refreshRefLists(); showCurrent(); };
+$('dup').onclick=()=>{ const xs=items(); if(!xs.length) return; const c=JSON.parse(JSON.stringify(xs[sel])); c.id+='_COPY'; xs.splice(sel+1,0,c); sel++; touch(); refreshRefLists(); showCurrent(); };
+$('del').onclick=()=>{ const xs=items(); if(!xs.length) return; if(!confirm('Delete "'+(xs[sel].title||xs[sel].name||xs[sel].id)+'"?')) return; xs.splice(sel,1); touch(); refreshRefLists(); showCurrent(); };
+async function save(){
+  const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:F,fileHash})});
+  const j=await r.json();
+  if(j.conflict){ $('status').textContent='The file changed on disk: reload the page (your edits here would overwrite it).'; return; }
+  fileHash=j.fileHash; dirty=false; $('unsaved').textContent=''; $('status').textContent='Saved to jade/input/quests.json'; setTimeout(()=>$('status').textContent='',3000);
+}
+$('save').onclick=save;
+addEventListener('keydown',e=>{ if(e.ctrlKey && e.key==='s'){ e.preventDefault(); save(); } });
+addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+(async()=>{
+  D=await (await fetch('/api/data')).json();
+  F=D.file; fileHash=D.fileHash; F.quests=F.quests||[]; F.encounters=F.encounters||[];
+  fillLists(); refreshList(); showCurrent();
+})();
+</script>
+</body>
+</html>

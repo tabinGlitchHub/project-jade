@@ -17,7 +17,7 @@ flowchart LR
     G5b["G5b Nuzlocke + lost runs<br/>+ Littleroot park"]
     G2["G2 PSS move rework<br/>gyms → E4 → rivals → routes<br/>batch 1 done, rest paused"]
     G3["G3 Availability<br/>all 430 species obtainable"]
-    G7["G7 Custom trainers<br/>sprites + teams"]
+    G7["G7 Custom trainers<br/>sprites + teams<br/>Lisia's intro built 2026-12-21"]
     G10["G10 Side stories<br/>rogue Zorua part 1 built (G10-a)"]
     G11["G11 Champion title<br/>random Champion, League calls,<br/>perks, 1000-step penalty<br/>built"]
     G12["G12 Riki's training<br/>Route 106 coast house: 1v1 trial,<br/>IV/EV services, sparring Pokémon<br/>built"]
@@ -76,7 +76,8 @@ flowchart LR
 | G14 | Built 2026-12-15 (not playtested): the expansion's DexNav, rewired. A search sends every wild Pokémon but shinies away and spawns the searched one as a visible encounter 3-9 steps away; running or biking makes it flee; walking into it starts its battle with the DexNav rolls. Comes with the Pokédex; a Nuzlocke run may switch it off at new game (read-only in Options); a DexNav battle uses the area like any wild battle. Search levels saved 4 bits per wild species (SaveBlock3 +224 B, 1464 of 1624). [70-dexnav.md](70-dexnav.md) |
 | G16 | Built 2026-12-16 (not seen in game): Surf mounts. The Pokémon that used Surf, half submerged with foam, carries the player (behind its head facing down, on its back otherwise); 129 species, made by `jade/tools/surf_mounts.py`; the old blob for the rest and for Dive. `play --surf`. [90-surf-mounts.md](90-surf-mounts.md) |
 | G15 | Planned 2026-12-15, nothing built (priority 1): the HM items go and a party Pokémon that can learn an HM move uses it by itself after the badge (listed in the party menu too); damaging HMs become TMs; a move relearner screen (level-up, egg, tutor; no TM relearner); a tutor (the Wailmer Pail girl); newer TMs. [80-inherent-hms.md](80-inherent-hms.md) |
+| G7 | Lisia's introduction (G7-a) built 2026-12-21, playtested and approved by the user: ORAS's Slateport show restaged as a filmed fan meet-up outside the POKéMON FAN CLUB, on leaving by the north exit after the Devon Parts are delivered; she gives TM Dazzling Gleam. `data/scripts/jade_lisia.inc`, `jade.py play --lisia`. Her battle/champion sprites and teams are done (G11, ART-1). She also enters Master Rank Beauty contests (G7-b, `CONTEST_OPPONENT_LISIA`). |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |
-| G6b | Fairy TMs TM51-54 (G6-b; TM51 waits for Lisia, goal 7). Movepool page built (G6-a): `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. Types of 24 species hardcoded; abilities and base stats edited on the same page (G6-c). Dunsparce can't evolve (Hyper Drill is Gen 9 only); fix offered. |
+| G6b | Fairy TMs TM51-54 (G6-b; TM51 from Lisia's Slateport show, goal 7, built 2026-12-21). Movepool page built (G6-a): `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. Types of 24 species hardcoded; abilities and base stats edited on the same page (G6-c). Dunsparce can't evolve (Hyper Drill is Gen 9 only); fix offered. |
 | G6a | ORAS (`GEN_6`) level-up learnsets replace Emerald's and the Fairy pass (D6). Trainers that used default moves now list their Emerald moves, so Normal is unchanged. |
 | G2 | Batch 1 (first gyms, Elite Four, Wallace) applied: 4 moves changed. Batch 2 analysed; paused until the mechanics are in place (G2-b). |

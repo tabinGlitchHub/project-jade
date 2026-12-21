@@ -24,6 +24,7 @@ static const u16 sGiftFlags[] =
     FLAG_JADE_GIFT_ICE_STONE,
     FLAG_JADE_GIFT_TM_DRAINING_KISS,
     FLAG_JADE_GIFT_TM_PLAY_ROUGH,
+    FLAG_JADE_GIFT_TM_DAZZLING_GLEAM,
 };
 
 #include "jade_tm_gift_flags.h" // Project Jade (G17-d): the flags of the generated TM gifts (jade.py tmgifts apply)
@@ -65,6 +66,7 @@ TEST("Evolution item gifts: an NPC who already gave theirs goes back to their us
         call JadeGifts_EventScript_WeatherScientistIceStone;
         call JadeGifts_EventScript_WandasBoyfriendDrainingKiss;
         call JadeGifts_EventScript_DaycareLadyPlayRough;
+        call JadeGifts_EventScript_LisiaDazzlingGleam;
         setvar VAR_RESULT, 7;
     );
     EXPECT_EQ(gSpecialVar_Result, 7);
@@ -123,4 +125,55 @@ TEST("Fairy TMs: the TMs teach Dazzling Gleam, Play Rough, Moonblast and Drainin
     EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM_DRAINING_KISS), MOVE_DRAINING_KISS);
     EXPECT(CanLearnTeachableMove(SPECIES_CLEFAIRY, MOVE_MOONBLAST));
     EXPECT(CanLearnTeachableMove(SPECIES_MAWILE, MOVE_PLAY_ROUGH));
+}
+
+// Project Jade (goal 7): Lisia's show in Slateport (data/scripts/jade_lisia.inc). Slateport's OnTransition arms the
+// north exit's trigger (VAR_TEMP_9) once the Devon Parts are delivered and until she has given TM Dazzling Gleam;
+// the show's people stay hidden (FLAG_TEMP_1D, FLAG_TEMP_1E) until the scene shows them.
+static u32 RunLisiaSetup(bool32 delivered, bool32 gotTm)
+{
+    u32 armed;
+    bool32 wasDelivered = FlagGet(FLAG_DELIVERED_DEVON_GOODS);
+
+    if (delivered)
+        FlagSet(FLAG_DELIVERED_DEVON_GOODS);
+    else
+        FlagClear(FLAG_DELIVERED_DEVON_GOODS);
+    if (gotTm)
+        FlagSet(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM);
+    else
+        FlagClear(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM);
+    VarSet(VAR_TEMP_9, 0);
+    FlagClear(FLAG_TEMP_1D);
+    FlagClear(FLAG_TEMP_1E);
+    RUN_OVERWORLD_SCRIPT(
+        call JadeLisia_EventScript_SlateportSetup;
+    );
+    EXPECT(FlagGet(FLAG_TEMP_1D));
+    EXPECT(FlagGet(FLAG_TEMP_1E));
+    armed = VarGet(VAR_TEMP_9);
+    VarSet(VAR_TEMP_9, 0);
+    FlagClear(FLAG_TEMP_1D);
+    FlagClear(FLAG_TEMP_1E);
+    FlagClear(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM);
+    if (wasDelivered)
+        FlagSet(FLAG_DELIVERED_DEVON_GOODS);
+    else
+        FlagClear(FLAG_DELIVERED_DEVON_GOODS);
+    return armed;
+}
+
+TEST("Lisia: her Slateport show waits for the Devon Parts to be delivered (goal 7)")
+{
+    EXPECT_EQ(RunLisiaSetup(FALSE, FALSE), 0);
+}
+
+TEST("Lisia: her Slateport show is armed after the Devon Parts are delivered (goal 7)")
+{
+    EXPECT_EQ(RunLisiaSetup(TRUE, FALSE), 1);
+}
+
+TEST("Lisia: her Slateport show plays once, until she gave TM Dazzling Gleam (goal 7)")
+{
+    EXPECT_EQ(RunLisiaSetup(TRUE, TRUE), 0);
 }

@@ -1,6 +1,6 @@
 # 80 Inherent HMs, move relearner, move tutor, newer TMs
 
-Goal 15, built 2026-12-15 except the Lisia pieces (decisions G16-a, G17-a to G17-d in [ROADMAP.md](../ROADMAP.md)); **not playtested**.
+Goal 15, built 2026-12-15 (Lisia's TM since 2026-12-21, goal 7) (decisions G16-a, G17-a to G17-d in [ROADMAP.md](../ROADMAP.md)); **not playtested**.
 
 ## Built (2026-12-15)
 

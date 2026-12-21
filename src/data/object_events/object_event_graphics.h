@@ -349,9 +349,11 @@ const u16 gObjectEventPal_MovingBox[] = INCGFX_U16("graphics/object_events/palet
 const u16 gObjectEventPal_RedLeaf[] = INCGFX_U16("graphics/object_events/palettes/red_leaf.pal", ".gbapal");
 const u32 gObjectEventPic_Red[] = INCGFX_U32("graphics/object_events/pics/people/red.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Leaf[] = INCGFX_U32("graphics/object_events/pics/people/leaf.png", ".4bpp", "-mwidth 2 -mheight 4");
-// Project Jade (G11): Lisia, the Lass sprite with her colours (skirt pixels moved to the 3 indices Lass leaves unused).
+// Project Jade: Lisia and Zinnia, the user's AI-generated sheets cleaned by jade/art/drafts/ow_sprites/ow_fix.py.
 const u32 gObjectEventPic_Lisia[] = INCGFX_U32("graphics/object_events/pics/people/lisia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Lisia[] = INCGFX_U16("graphics/object_events/palettes/lisia.pal", ".gbapal");
+const u32 gObjectEventPic_Zinnia[] = INCGFX_U32("graphics/object_events/pics/people/zinnia.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Zinnia[] = INCGFX_U16("graphics/object_events/palettes/zinnia.pal", ".gbapal");
 const u16 gObjectEventPal_BirthIslandStone[] = INCGFX_U16("graphics/object_events/palettes/birth_island_stone.pal", ".gbapal");
 const u32 gObjectEventPic_BirthIslandStone[] = INCGFX_U32("graphics/object_events/pics/misc/birth_island_stone.png", ".4bpp");
 const u16 gObjectEventPal_Deoxys[] = INCGFX_U16("graphics/object_events/palettes/deoxys.pal", ".gbapal");

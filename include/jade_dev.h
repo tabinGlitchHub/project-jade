@@ -12,6 +12,7 @@
 #define JADE_DEV_BOOT_SOAR   5 // `jade.py play --soar`: Ever Grande, game cleared, every place visited, the Eon Flute (G13)
 #define JADE_DEV_BOOT_SURF   7 // `jade.py play --surf`: Route 119's pool below the first waterfall (already surfing), all badges, six Pokémon to try as Surf mounts (G18-a)
 #define JADE_DEV_BOOT_SURF_BLOB   9 // `play --surf-blob`: as SURF, with the old blue blob instead of the mount
+#define JADE_DEV_BOOT_LISIA  10 // `jade.py play --lisia`: Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

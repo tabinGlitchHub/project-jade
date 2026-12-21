@@ -50,10 +50,11 @@ ROM, never as a ROM.
 | DexNav (goal 14) | `src/dexnav.c`, `include/config/dexnav.h`, `include/constants/jade_dexnav.h`, `OWE_*DexNav*` in `src/wild_encounter_ow.c` | Rewired: the search despawns the map's wild Pokémon (shinies stay) and spawns the target as a generated OWE (`OWE_CATEGORY_DEXNAV`, no-despawn); running/biking ends it; meeting it (`DexNav_OnEncounterEngaged`) keeps its rolls for `StartWildBattleWithOWE`. Comes with the Pokédex (`DN_FLAG_DEXNAV_GET` = `FLAG_SYS_POKEDEX_GET`); `FLAG_JADE_DEXNAV_OFF` (0x494) from the new-game settings; `FLAG_JADE_DEXNAV_SEARCHING` is special flag 0x4003 (not saved); `VAR_JADE_DEXNAV_SPECIES` (0x40FF) the R-registered species. Search levels: slots in `src/data/jade_dexnav_slots.h` (committed, append-only; `placements apply` appends new wild species via `jade/tools/dexnav_registry.py`); 4 bits per slot in SaveBlock3. Flow: [flows/70-dexnav.md](flows/70-dexnav.md) |
 | Overworld wild encounters | `src/wild_encounter_ow.c`, `include/config/wild_encounter.h` (`WE_OWE_*`) | Every wild Pokémon on land and water is a visible spawn (goal 9). Shinies sparkle and don't despawn on their map (S-2, S-3); forced removals use `GetOWESlotToForceRemove`. Park hooks: `JadePark_` |
 | Shiny odds | `ComputePlayerShinyOdds` (pokemon.c), `P_JADE_SHINY_EXTRA_ROLLS` (`include/config/pokemon.h`) | 1 in 2,048 for the player's new Pokémon (S-1). Don't change `SHINY_ODDS`: it is the threshold every existing Pokémon's shininess is judged by |
+| Custom overworld sprites | `graphics/object_events/pics/people/<name>.png` (144x32, 9 frames) + `palettes/<name>.pal`; `object_event_graphics.h`, `object_event_pic_tables.h` (`overworld_ascending_frames`), `object_event_graphics_info.h`, `object_event_graphics_info_pointers.h`, `OBJ_EVENT_GFX_*` and `OBJ_EVENT_PAL_TAG_*` (`include/constants/event_objects.h`; Jade tags from 0x1170), the palette table in `src/event_object_movement.c` | Lisia (`OBJ_EVENT_GFX_LISIA`) and Zinnia (`OBJ_EVENT_GFX_ZINNIA`) are the user's AI-generated sheets, cleaned by `jade/art/drafts/ow_sprites/ow_fix.py` (grid sampling, palette, hand fixes in `fixes.py`, walk frames built from the stand frame shifted 1px down); the AI source sheets in `ow_sprites/src/` and the work files cut from them in `work/` are git-ignored and stay local, never committed (user, 2026-12-21). Side steps: legs overlap as one block, only the feet split, front leg planted at full height (user, 2026-12-21). Frame order: face down, up, left, walk down x2, up x2, left x2; right is the left mirrored |
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |
 | Event scripts | `data/maps/*/scripts.inc`, `data/scripts/*.inc` | Macro-assembly script language |
 | Text | `data/text/*.inc`, `src/strings.c`, `src/battle_message.c` | |
-| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB, and the Fairy TM gifts (G6-b) 0x2AC–0x2AD; a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
+| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB, and the Fairy TM gifts (G6-b) 0x2AC–0x2AD (Lisia's TM: `FLAG_JADE_GIFT_TM_DAZZLING_GLEAM`, 0x4F9, goal 7); a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
 | New game init | `src/new_game.c` (`NewGameInitData`) | Ends with `JadeRunSettings_ApplyPending()` (goal 5) |
 | New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
 | Options menu | `src/option_menu.c` | Scrolls (7 rows visible). Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
@@ -275,6 +276,38 @@ ROM, never as a ROM.
   (interior and exterior) and the post-Hall-of-Fame TV scene in `players_house.inc`. The roamer uses
   `TryAddRoamer` (`ROAMER_COUNT` is 1).
 
+#### Contest opponents
+- `src/data/contest_opponents.h` (`gContestOpponents`, included by `src/contest.c`): rank (`whichRank`), category
+  pools (`aiPool_*`), `filter` (postgame only / never postgame), four moves, condition values. `SetContestants` picks 3
+  at random from the rank + category pool. Jade adds `CONTEST_OPPONENT_LISIA` (Master Beauty, G7-b) and
+  `gContestOpponentsCount` for `test/jade_contest.c`. `trainerGfxId` is u16 in Jade (was u8; new sprites are past 255).
+- Move contest data is in `src/data/moves_info.h` (`contestEffect`, `contestCategory`, combo starter/moves) with
+  `C_UPDATED_MOVE_EFFECTS`/`CATEGORIES` = GEN_LATEST, i.e. ORAS values; effect appeal/jam in `src/data/contest_moves.h`.
+  A combo adds the second move's *base* appeal (`comboAppealBonus` in `contest.c`), so a move with a low base appeal
+  gains little from a combo. The contest AI (`data/contest_ai_scripts.s`, `CONTEST_AI_COMMON`) finishes combos
+  when it can.
+
+#### Lisia's introduction (goal 7)
+- `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
+  ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
+  interviewing Lisia (Emerald has no Contest Hall there; user, 2026-12-21), ending with TM Dazzling Gleam (`JadeGifts_EventScript_LisiaDazzlingGleam` in `jade_gifts.inc`) instead of the Contest Pass.
+- Armed from the Devon Parts delivery (`FLAG_DELIVERED_DEVON_GOODS`) until `FLAG_JADE_GIFT_TM_DAZZLING_GLEAM`:
+  setup sets `VAR_TEMP_9` to 1, and coord events at x 16-20, y 5 (the north exit) start the scene.
+- The show's 10 objects in Slateport's `map.json` (`LOCALID_SLATEPORT_LISIA*`) are hidden by temp flags set on every
+  load: `FLAG_TEMP_1D` (the reporter 3,27, Lisia 4,27, Ali 5,27, the cameraman 6,27, four fans at 2-3,28-30) and
+  `FLAG_TEMP_1E` (two Ace Trainers, templates 14,13 and 15,13 below the north exit). The scene adds the Ace Trainers
+  there; once they have run off-screen it removes them, moves their templates into the crowd (`setobjectxyperm` 5,30
+  and 6,30) and clears both flags, so the whole crowd spawns as the camera nears it (`UpdateObjectEventsForCameraUpdate`
+  spawns objects 2-4 tiles outside the screen). The player walks 38 steps: column 18 down to row 16, column 17 down to
+  row 29 (west of the POKéMON CENTER), row 29 west to the front-row gap at 4,29. `removeobject` hides them all at the
+  end. An object added with `addobject` while its flag is set must stay within that range, or the next camera step
+  removes it for good.
+- **FRLG people don't exist in Emerald builds.** `include/constants/event_objects.h` names the FRLG overworld sprites
+  (`OBJ_EVENT_GFX_COOLTRAINER_M`, `_F`, `BOY`, `ROCKER`… the block after the Green sprites) in every build, but their
+  graphics are only compiled `#if IS_FRLG`. Placing one builds fine; spawning it calls through a NULL pointer and the
+  game restarts (the first Lisia playtest, 2026-12-21). Emerald's Cooltrainers are `OBJ_EVENT_GFX_MAN_3` and
+  `OBJ_EVENT_GFX_WOMAN_5`. `test/jade_map_objects.c` checks every Emerald map's objects.
+
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
 level (`GiveBoxMonInitialMoveset`), so a learnset change would also change its trainer's moves.
@@ -298,6 +331,24 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
 ### TMs
 - `I_REUSABLE_TMS` (`include/config/item.h`) makes every TM non-consumable. Single TMs can also be set
   with `.importance = 1` in `src/data/items.h`.
+
+### New items
+- Jade items take the ids after TM150 (goal 15 moved TM101-TM150 to 875-924); `ITEMS_COUNT` is the last Jade
+  item + 1 and must stay at or below 1023 (`heldItem:10` in the box data). The Eon Flute (874) predates that.
+- A new item needs: the id in `include/constants/items.h`, its entry in `src/data/items.h`, the icon in
+  `graphics/items/icons/` (24x24, 4-bit indexed PNG) and `icon_palettes/`, the `INCGFX` lines in
+  `src/data/graphics/items.h` **and** the `extern`s in `include/graphics.h`.
+- Don't give a holdable item `.importance = 1`: the bag then refuses to let a Pokémon hold it.
+- A new hold effect goes before `HOLD_EFFECT_COUNT` (which must stay at or below 127; the Condensed Will made it
+  127, so the next new hold effect needs an unused one repurposed), with entries in `src/data/hold_effects.h` and
+  `battle_debug.c`'s name list.
+- **Condensed Will** (`ITEM_CONDENSED_WILL` 925, `HOLD_EFFECT_CONDENSED_WILL`, G10-c): ×1.5 Atk/SpA in
+  `CalcAttackStat` and ×1.5 Def/SpD in `CalcDefenseStat` (`battle_util.c`), and no evolution in
+  `GetEvolutionTargetSpecies` (`pokemon.c`), all only when `IsCondensedWillSpecies` (`pokemon.c`: evolves and
+  has no pre-evolution; caches the last answer because the pre-evolution search walks every
+  species). The bag offers no Toss for it (`item_menu.c`); price 0, so it can't be sold. Test:
+  `test/battle/hold_effect/condensed_will.c`. Nothing gives it yet (Zorua's capture isn't built): the debug
+  menu's give-item works.
 
 ### Rules for harder tiers (existing switches)
 Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tier, not these global switches.
@@ -350,6 +401,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
   in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
   Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
+- `jade play --lisia` (mode 10, `out/project-jade-lisia.gba`): a new game in Slateport one step below the north
+  exit's trigger row (goal 7), the story set to just after the Devon Parts went to Capt. Stern and Scott's talk
+  outside the museum (`Debug_EventScript_JadeLisiaTest`: the Riki setup, then Brawly, Steven's letter, the sail to
+  Slateport, Dock, the museum grunts and Archie, Scott). Walk up one step for Lisia's show. The script re-runs
+  `JadeLisia_EventScript_SlateportSetup`, because its flags are set after the map has loaded.
 - `jade play --soar` (mode 5, `out/project-jade-soar.gba`): the champion setup in Ever Grande City one step south
   of the League's door (game cleared, holding the title; goal 11's playtest uses it), plus every town, route and off-grid place visited, a Lv50 Latios in the last party slot and the
   Eon Flute (`Debug_EventScript_JadeSoarTest`). Use the flute from the bag, or register it to Select.

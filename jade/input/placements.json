@@ -7095,6 +7095,16 @@
         "spDef": 31
       },
       "noteDone": true
+    },
+    {
+      "map": "MAP_GRANITE_CAVE_B2F",
+      "species": "SPECIES_KADABRA",
+      "level": 16,
+      "kind": "static",
+      "note": "",
+      "x": 27,
+      "y": 13,
+      "elevation": 3
     }
   ],
   "wild_times": {

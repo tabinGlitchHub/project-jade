@@ -674,6 +674,69 @@ Debug_Text_JadeRikiTest:
 	.string "sail to DEWFORD. ¥20,000 for paid\l"
 	.string "training.$"
 
+@ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
+@ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
+@ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.
+Debug_EventScript_JadeLisiaTest::
+	call Debug_EventScript_JadeLisiaTest_Setup
+	call JadeLisia_EventScript_SlateportSetup
+	msgbox Debug_Text_JadeLisiaTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeLisiaTest_Setup::
+	call Debug_EventScript_JadeRikiTest_Setup
+	@ DewfordTown_Gym_EventScript_BrawlyDefeated
+	settrainerflag TRAINER_BRAWLY_1
+	setflag FLAG_DEFEATED_DEWFORD_GYM
+	setflag FLAG_BADGE02_GET
+	addvar VAR_PETALBURG_GYM_STATE, 1
+	setvar VAR_0x8008, 2
+	call Common_EventScript_SetGymTrainers
+	additem ITEM_TM_POWER_UP_PUNCH
+	setflag FLAG_RECEIVED_TM_BULK_UP
+	setflag FLAG_ENABLE_BRAWLY_MATCH_CALL
+	setvar VAR_ROXANNE_CALL_STEP_COUNTER, 0
+	setflag FLAG_ENABLE_ROXANNE_FIRST_CALL
+	@ GraniteCave_StevensRoom_EventScript_Steven
+	removeitem ITEM_LETTER
+	setflag FLAG_DELIVERED_STEVEN_LETTER
+	additem ITEM_TM_STEEL_WING
+	setflag FLAG_REGISTERED_STEVEN_POKENAV
+	setflag FLAG_HIDE_GRANITE_CAVE_STEVEN
+	@ DewfordTown_EventScript_SailToSlateport: Mr. Briney waits on Route 109
+	setflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
+	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
+	clearflag FLAG_HIDE_ROUTE_109_MR_BRINEY
+	clearflag FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT
+	setflag FLAG_VISITED_SLATEPORT_CITY
+	setrespawn HEAL_LOCATION_SLATEPORT_CITY
+	@ SlateportCity_SternsShipyard_1F: Dock sends the player to the museum
+	setflag FLAG_DOCK_REJECTED_DEVON_GOODS
+	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
+	@ SlateportCity_OceanicMuseum_2F: the two grunts, Archie, the Devon Parts to Capt. Stern
+	settrainerflag TRAINER_GRUNT_MUSEUM_1
+	settrainerflag TRAINER_GRUNT_MUSEUM_2
+	setflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS
+	removeitem ITEM_DEVON_PARTS
+	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
+	setvar VAR_REGISTER_BIRCH_STATE, 1
+	setflag FLAG_DELIVERED_DEVON_GOODS
+	clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
+	setflag FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE
+	@ SlateportCity_EventScript_ScottScene, outside the museum
+	setflag FLAG_ENABLE_SCOTT_MATCH_CALL
+	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 2
+	addvar VAR_SCOTT_STATE, 1
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeLisiaTest:
+	.string "Lisia test: SLATEPORT, below the\n"
+	.string "north exit. The DEVON PARTS are\l"
+	.string "delivered. Walk up for LISIA's show.$"
+
 Debug_Text_JadeAbsenceSoon:
 	.string "The challenger takes the title\n"
 	.string "in 10 steps outside.$"

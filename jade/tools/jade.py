@@ -23,8 +23,9 @@ Commands
     soarpaint  Local page to redraw the soaring map's gap fill by hand (goal 13),
                with recommended tiles and patches; jade/input/soar_paint.json.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
+    quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --soar, --lati, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --lisia, --soar, --lati, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -996,6 +997,12 @@ def cmd_tutor(a):
     tutors.serve(a.port, not a.no_open, a.file)
 
 
+def cmd_quests(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import quests
+    quests.serve(a.port, not a.no_open)
+
+
 def cmd_surfedit(a):
     sys.path.insert(0, str(JADE / "tools"))
     import surfedit
@@ -1194,7 +1201,7 @@ def find_mgba() -> Path:
 
 
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
-BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9}  # include/jade_dev.h JADE_DEV_BOOT_*
+BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1340,6 +1347,10 @@ def main():
     p = sub.add_parser("tutors", help="goal 15: write the move tutors (data/scripts/jade_tutors.inc and their map objects) from jade/input/tutor.json")
     p.add_argument("action", nargs="?", choices=["apply", "check"], default="check")
     p.set_defaults(fn=cmd_tutors)
+    p = sub.add_parser("quests", help="goal 17: local web page to write quests and world encounters (jade/input/quests.json)")
+    p.add_argument("--port", type=int, default=8772)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.set_defaults(fn=cmd_quests)
     p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json)")
     p.add_argument("--port", type=int, default=8771)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
@@ -1384,6 +1395,8 @@ def main():
                    help="new game on Route 119's pool below a waterfall, all badges, six Pokémon to try as Surf mounts (goal 16)")
     p.add_argument("--riki", action="store_true",
                    help="new game on Route 106 at Riki's door, just after the first sail to Dewford (out/project-jade-riki.gba)")
+    p.add_argument("--lisia", action="store_true",
+                   help="new game in Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")
     p.add_argument("--state", help="save state to load at start (only valid for the build it was made with)")
     p.set_defaults(fn=cmd_play)

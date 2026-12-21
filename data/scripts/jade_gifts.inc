@@ -68,8 +68,11 @@ JadeGifts_EventScript_MrStone::
 @ Weather Institute 2F scientist, after Castform.
 	jade_gift JadeGifts_EventScript_WeatherScientistIceStone, FLAG_JADE_GIFT_ICE_STONE, ITEM_ICE_STONE, JadeGifts_Text_WeatherScientistIceStone
 
-@ Project Jade (G6-b): Fairy TMs. TM51 Dazzling Gleam comes from Lisia (her scene is still to come);
-@ TM53 Moonblast is an item ball in Meteor Falls (placements.json).
+@ Project Jade (G6-b): Fairy TMs. TM53 Moonblast is an item ball in Meteor Falls (placements.json).
+
+@ Lisia, at the end of her Slateport show (data/scripts/jade_lisia.inc, goal 7). Her flag also marks the scene as
+@ done; if the TM didn't fit, the scene plays again on the next visit.
+	jade_gift JadeGifts_EventScript_LisiaDazzlingGleam, FLAG_JADE_GIFT_TM_DAZZLING_GLEAM, ITEM_TM_DAZZLING_GLEAM, JadeGifts_Text_LisiaDazzlingGleam
 
 @ Wanda's boyfriend, Wanda's house in Verdanturf: he is only there once Rusturf Tunnel is open.
 	jade_gift JadeGifts_EventScript_WandasBoyfriendDrainingKiss, FLAG_JADE_GIFT_TM_DRAINING_KISS, ITEM_TM_DRAINING_KISS, JadeGifts_Text_WandasBoyfriendDrainingKiss
@@ -168,3 +171,16 @@ JadeGifts_Text_DaycareLadyPlayRough:
 	.string "each other all day long.\p"
 	.string "One of them dug this up while they\n"
 	.string "were romping around. Take it, dear!$"
+
+@ The ORAS lines (Lisia's Contest Pass and Pokéblock Kit), with Lilycove's hall and the TM in their place.
+JadeGifts_Text_LisiaDazzlingGleam:
+	.string "LISIA: {PLAYER}! You can enjoy\n"
+	.string "POKéMON CONTESTS at the CONTEST\l"
+	.string "HALL in LILYCOVE CITY.\p"
+	.string "Now listen up, because I don't\n"
+	.string "just want to see you making your\l"
+	.string "POKéMON strong.\p"
+	.string "I want to see you bringing out a\n"
+	.string "whole new brilliant side of them\l"
+	.string "to show off!\p"
+	.string "So here you go! Take this!$"

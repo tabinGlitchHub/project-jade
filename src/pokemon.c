@@ -4440,6 +4440,12 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
         && (P_KADABRA_EVERSTONE < GEN_4 || species != SPECIES_KADABRA))
         return SPECIES_NONE;
 
+    // Project Jade (G10-c): the Condensed Will holds an eligible Pokémon at its stage, like an Everstone
+    if (holdEffect == HOLD_EFFECT_CONDENSED_WILL
+        && mode != EVO_MODE_ITEM_CHECK
+        && IsCondensedWillSpecies(species))
+        return SPECIES_NONE;
+
     switch (mode)
     {
     case EVO_MODE_NORMAL:
@@ -6588,6 +6594,40 @@ enum Species GetSpeciesPreEvolution(enum Species species)
     }
 
     return SPECIES_NONE;
+}
+
+static bool32 SpeciesEvolves(enum Species species)
+{
+    u32 i;
+    const struct Evolution *evolutions = GetSpeciesEvolutions(species);
+
+    if (evolutions == NULL)
+        return FALSE;
+    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (evolutions[i].method && SanitizeSpeciesId(evolutions[i].targetSpecies) != SPECIES_NONE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Project Jade (G10-c): the Condensed Will works only on base-stage Pokémon that evolve: the species evolves
+// and nothing evolves into it (Charmander, Caterpie, Zorua; not Charmeleon, not Tauros). The pre-evolution search
+// walks every species, so the last answer is kept: the holder is checked on every damage calculation.
+bool32 IsCondensedWillSpecies(enum Species species)
+{
+    static enum Species sLastSpecies = SPECIES_NONE;
+    static bool8 sLastResult = FALSE;
+    bool32 result;
+
+    if (species == sLastSpecies)
+        return sLastResult;
+
+    result = SpeciesEvolves(species) && GetSpeciesPreEvolution(species) == SPECIES_NONE;
+
+    sLastSpecies = species;
+    sLastResult = result;
+    return result;
 }
 
 void UpdateDaysPassedSinceFormChange(u16 days)

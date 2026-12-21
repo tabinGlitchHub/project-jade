@@ -98,7 +98,8 @@ enum {
     CONTEST_OPPONENT_CLARA,
     CONTEST_OPPONENT_JAKOB,
     CONTEST_OPPONENT_TREY,
-    CONTEST_OPPONENT_LANE
+    CONTEST_OPPONENT_LANE,
+    CONTEST_OPPONENT_LISIA, // Project Jade
 };
 
 // All contest opponents have a common set of AI flags (which contains all of the actually
@@ -3002,5 +3003,47 @@ const struct ContestPokemon gContestOpponents[] =
         .sheen = 255,
         .personality = 0,
         .otId = CONTEST_AI_TRAINER_ID,
-    }
+    },
+    // Project Jade: Lisia and Ali enter Master Rank Beauty contests (user, 2026-12-21). ORAS gives her Altaria
+    // Dazzling Gleam, Round, Mist and Draco Meteor in Master Beauty (Serebii, "Contest Opponents",
+    // https://serebii.net/omegarubyalphasapphire/contestopponents.shtml); the user asked for the strongest Beauty set
+    // instead. Smogon's RSE contest guide (https://www.smogon.com/ingame/guides/rse_contest_guide) names Sunny Day and
+    // its Fire follow-ups as the Beauty combo: the move after Sunny Day scores double, and Sunny Day itself scores
+    // more as the crowd gets excited. With Jade's contest move data (C_UPDATED_MOVE_EFFECTS = GEN_LATEST), all Beauty:
+    // Sunny Day 1-6 hearts by crowd excitement, Flamethrower 4 hearts (8 straight after Sunny Day), Dazzling Gleam
+    // 4 hearts (her signature), Round 2 hearts or 6 when the contestant before her made a Beauty appeal (her ORAS
+    // move). Fire Blast was left out: the combo bonus is the move's base appeal, 1 heart for Fire Blast. Altaria
+    // learns all four in Jade (Round by level, the rest by TM).
+    [CONTEST_OPPONENT_LISIA] = {
+        .filter = CONTEST_FILTER_NONE,
+        .species = SPECIES_ALTARIA,
+        .nickname = _("ALI"),
+        .trainerName = _("LISIA"),
+        .trainerGfxId = OBJ_EVENT_GFX_LISIA,
+        .aiFlags = CONTEST_AI_COMMON,
+        .whichRank = CONTEST_RANK_MASTER,
+        .aiPool_Cool = FALSE,
+        .aiPool_Beauty = TRUE,
+        .aiPool_Cute = FALSE,
+        .aiPool_Smart = FALSE,
+        .aiPool_Tough = FALSE,
+        .moves =
+        {
+            MOVE_SUNNY_DAY,
+            MOVE_FLAMETHROWER,
+            MOVE_DAZZLING_GLEAM,
+            MOVE_ROUND
+        },
+        .cool = 180,
+        .beauty = 255,
+        .cute = 220,
+        .smart = 100,
+        .tough = 60,
+        .sheen = 255,
+        .personality = 0,
+        .otId = CONTEST_AI_TRAINER_ID,
+    },
 };
+
+// Project Jade: lets tests walk the table (test/jade_contest.c).
+const u32 gContestOpponentsCount = ARRAY_COUNT(gContestOpponents);

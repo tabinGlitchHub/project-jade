@@ -1,6 +1,6 @@
 // Project Jade developer test tools. Only reachable in non-release builds (DEBUG_OVERWORLD_MENU).
 //
-// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`, `--soar`, `--lati`) copies the built ROM to out/project-jade-battle.gba
+// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`, `--lisia`, `--soar`, `--lati`) copies the built ROM to out/project-jade-battle.gba
 // (or -rogue.gba) and sets gJadeDevBootMode in the copy (its ROM address comes from the .map file), so that
 // ROM always matches the last build without a second compile. It skips the copyright screen, intro and
 // title screen and starts a new game:
@@ -20,6 +20,9 @@
 //   title (Debug_EventScript_JadeChampionTest_Setup: a Lv75 party, badges, PokéNav with the League's number,
 //   healing items; R+Start > Scripts has the champion test actions), plus every town, route and special place
 //   visited, the Eon Flute and a Lv50 Latios in the party (Debug_EventScript_JadeSoarTest, goal 13).
+// - JADE_DEV_BOOT_LISIA: in Slateport, one step below the north exit's trigger row (goal 7), with the story set to
+//   just after the Devon Parts went to Capt. Stern and Scott's talk outside the museum (Debug_EventScript_JadeLisiaTest):
+//   walk up for Lisia's show.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -48,6 +51,7 @@ extern const u8 Debug_EventScript_JadeRikiTest[];
 extern const u8 Debug_EventScript_JadeSoarTest[];
 extern const u8 Debug_EventScript_JadeLatiTest[];
 extern const u8 Debug_EventScript_JadeSurfTest[];
+extern const u8 Debug_EventScript_JadeLisiaTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -67,6 +71,9 @@ extern const u8 Debug_EventScript_JadeSurfTest[];
 // Route 118, two steps below Steven's trigger tiles (43-45, 11).
 #define BOOT_LATI_X 44
 #define BOOT_LATI_Y 13
+// Slateport City, one step below Lisia's trigger row at the north exit (x 16-20, y 5); not under the market awning (rows 7-8).
+#define BOOT_LISIA_X 18
+#define BOOT_LISIA_Y 6
 // Route 109, a shore tile with open water three tiles south (checked in jade/tools/mapview.py's water set).
 #define BOOT_SURF_X 18
 #define BOOT_SURF_Y 31
@@ -134,6 +141,13 @@ static void FieldCB_BootSurf(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootLisia(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeLisiaTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -183,6 +197,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, BOOT_LATI_X, BOOT_LATI_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootLati;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_LISIA)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_SLATEPORT_CITY), MAP_NUM(MAP_SLATEPORT_CITY), WARP_ID_NONE, BOOT_LISIA_X, BOOT_LISIA_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootLisia;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_RIKI)

@@ -1456,6 +1456,10 @@ const u16 gItemIconPalette_RazorFang[] = INCGFX_U16("graphics/items/icon_palette
 const u32 gItemIcon_Eviolite[] = INCGFX_U32("graphics/items/icons/eviolite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Eviolite[] = INCGFX_U16("graphics/items/icon_palettes/eviolite.pal", ".gbapal");
 
+// Project Jade (G10-c): jade/art/drafts/condensed_will/make_condensed_will.py
+const u32 gItemIcon_CondensedWill[] = INCGFX_U32("graphics/items/icons/condensed_will.png", ".4bpp.smol");
+const u16 gItemIconPalette_CondensedWill[] = INCGFX_U16("graphics/items/icon_palettes/condensed_will.pal", ".gbapal");
+
 const u32 gItemIcon_FloatStone[] = INCGFX_U32("graphics/items/icons/float_stone.png", ".4bpp.smol");
 const u16 gItemIconPalette_FloatStone[] = INCGFX_U16("graphics/items/icon_palettes/float_stone.pal", ".gbapal");
 

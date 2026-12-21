@@ -585,4 +585,9 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
         .onSwitchIn = TRUE,
     },
+
+    // Project Jade (G10-c): a stat multiplier only, like Eviolite (battle_util.c)
+    [HOLD_EFFECT_CONDENSED_WILL] =
+    {
+    },
 };

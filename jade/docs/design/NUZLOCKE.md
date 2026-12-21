@@ -26,7 +26,7 @@ behind them.
 | Dupes clause | If the first encounter belongs to an evolution family already caught this run, it doesn't use up the area. Next encounter, same rule. | This run's Pokédex caught flags, checked by family |
 | Shiny exception | A shiny can always be caught and doesn't use up the area. | Check at battle start |
 | Nicknames | Every catch opens the naming screen directly, without the yes/no question. | `Cmd_trygivecaughtmonnick` |
-| Starter, gifts, statics | The starter doesn't use up Route 101 (N-5). Static Pokémon (Kecleon, legendaries…) are wild battles and follow the area rule. A gift uses up its area if the area is still open; it is still given if the area is used (P-2). | Gift scripts set the area flag |
+| Starter, gifts, statics | The starter doesn't use up Route 101 (N-5). Static Pokémon (Kecleon, legendaries…) are wild battles and follow the area rule. Quest world encounters (rogue, event) will be the same: wild battles under the area rule, so they use up their area and can be caught only if it's still open (N-11, user 2026-12-21). Zorua catching itself at Victory Road's exit is not an encounter and uses no area (N-11). A gift uses up its area if the area is still open; it is still given if the area is used (P-2). | Gift scripts set the area flag |
 | Whiteout | The run is lost (§4). | `overworld.c: CB2_WhiteOut` branch |
 
 Outside Nuzlocke, a whiteout keeps vanilla behaviour: lose some money, wake at the last Pokémon Center.

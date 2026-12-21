@@ -1757,3 +1757,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_champion.inc" @ Project Jade (G11): the champion system
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute
+	.include "data/scripts/jade_lisia.inc" @ Project Jade (goal 7): Lisia's introduction in Slateport
