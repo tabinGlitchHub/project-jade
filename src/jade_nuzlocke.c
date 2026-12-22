@@ -92,7 +92,8 @@ bool32 JadeNuzlocke_LosesHeldItems(void)
 // The battler's faint kills it: one of the player's own Pokémon (not a partner's) in a battle that can kill.
 bool32 JadeNuzlocke_IsDeathFaint(u32 battler)
 {
-    return JadeNuzlocke_BattleCanKill() && GetBattlerTrainer(battler) == B_TRAINER_PLAYER;
+    return JadeNuzlocke_BattleCanKill() && GetBattlerTrainer(battler) == B_TRAINER_PLAYER
+        && !JadeRogue_IsPartnerMon(&gParties[B_TRAINER_PLAYER][gBattlerPartyIndexes[battler]]); // G10-h: Zorua
 }
 
 // A party Pokémon that died earlier in the current battle. Revives can't bring it back.
@@ -238,7 +239,7 @@ void JadeNuzlocke_OnBattleStart(void)
 
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
-        if (IsLivingMon(&party[i]))
+        if (IsLivingMon(&party[i]) && !JadeRogue_IsPartnerMon(&party[i])) // G10-h: Zorua, in the party for one battle
             sAliveAtStart[sAliveAtStartCount++] = GetMonData(&party[i], MON_DATA_PERSONALITY);
     }
     if (IsAreaRuleBattle())

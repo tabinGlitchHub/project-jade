@@ -8,6 +8,7 @@
 #include "test/test.h"
 #include "jade_champion.h"
 #include "constants/jade_rogue.h"
+#include "constants/opponents.h"
 
 // Project Jade: the "Jade battle test" debug script (data/scripts/debug.inc) sets up a quick
 // in-game battle test. Its setup part must give the party, all 8 badges (so the Lv50 party obeys:
@@ -197,6 +198,22 @@ TEST("Jade Shelly test setup is the Meteor boot's story with rogue Zorua meeting
     EXPECT_EQ(VarGet(VAR_WEATHER_INSTITUTE_STATE), 0);
     EXPECT(!FlagGet(FLAG_HIDE_ROUTE_119_TEAM_AQUA));
     EXPECT_EQ(GetMonData(&gPlayerParty[CalculatePlayerPartyCount() - 1], MON_DATA_SPECIES), SPECIES_MANECTRIC);
+}
+
+TEST("Jade Hideout test setup is the Shelly boot's story with rogue Zorua meeting 5 done and Tabitha unbeaten (G10-h)")
+{
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeHideoutTest_Setup;
+    );
+
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_SHELLY);
+    EXPECT(FlagGet(FLAG_HIDE_ROUTE_119_TEAM_AQUA));
+    EXPECT(!FlagGet(FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS));
+    EXPECT(!HasTrainerBeenFought(TRAINER_TABITHA_MAGMA_HIDEOUT));
+    // Six Pokémon, all at Tabitha's level, so choosing three (Normal) to five (Radical) is a real choice.
+    EXPECT_EQ(CalculatePlayerPartyCount(), PARTY_SIZE);
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        EXPECT_GE(GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), 32);
 }
 
 TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")

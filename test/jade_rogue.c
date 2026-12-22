@@ -1,13 +1,22 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_util.h"
+#include "data.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "item_use.h"
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
+#include "load_save.h"
+#include "party_menu.h"
 #include "pokemon.h"
+#include "script_pokemon_util.h"
+#include "string_util.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
+#include "constants/characters.h"
+#include "constants/opponents.h"
 #include "constants/region_map_sections.h"
 
 // Project Jade, goal 10 (G10-a): the rogue Zorua story, part 1. The scenes show messages and move objects,
@@ -275,4 +284,103 @@ TEST("Rogue Zorua meeting 5: the Weather Institute's 2F arms the fake Shelly at 
     FlagClear(FLAG_HIDE_ROUTE_119_TEAM_AQUA);
     VarSet(VAR_WEATHER_INSTITUTE_STATE, 0);
     VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 6: the Magma Hideout 4F arms Tabitha's fair fight at stage SHELLY while he's unbeaten (G10-h)")
+{
+    u32 stage = 0, beaten = 0, magmaGone = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_STAR;   beaten = FALSE; magmaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_SHELLY; beaten = FALSE; magmaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_SHELLY; beaten = TRUE;  magmaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_SHELLY; beaten = FALSE; magmaGone = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_FAIR;   beaten = TRUE;  magmaGone = FALSE; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    if (beaten)
+        SetTrainerFlag(TRAINER_TABITHA_MAGMA_HIDEOUT);
+    if (magmaGone)
+        FlagSet(FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS);
+    VarSet(VAR_TEMP_8, 0);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_TEMP_13);
+    FlagClear(FLAG_TEMP_14);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_MagmaSetup;);
+
+    bool32 armed = stage == JADE_ROGUE_SHELLY && !beaten && !magmaGone;
+    EXPECT_EQ(VarGet(VAR_TEMP_8), armed);
+    EXPECT_EQ(FlagGet(FLAG_TEMP_11), !armed); // the two disguised grunts stand there only while it's armed
+    EXPECT_EQ(FlagGet(FLAG_TEMP_12), !armed);
+    EXPECT(FlagGet(FLAG_TEMP_13)); // Zorua and Zinnia show only when the scene adds them
+    EXPECT(FlagGet(FLAG_TEMP_14));
+    ClearTrainerFlag(TRAINER_TABITHA_MAGMA_HIDEOUT);
+    FlagClear(FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+// Test builds have their own gTrainers (src/data.c), so the team sizes come from the same lookup the game uses;
+// the real ones (4, 5, 6) are in src/data/trainers.party.
+TEST("Rogue Zorua meeting 6: the fair fight is Tabitha's team size a side, and Zorua's level follows the difficulty (G10-h)")
+{
+    enum DifficultyLevel difficulty = DIFFICULTY_NORMAL;
+    u32 size, level = 0;
+    PARAMETRIZE { difficulty = DIFFICULTY_EASY;    level = 30; }
+    PARAMETRIZE { difficulty = DIFFICULTY_NORMAL;  level = 30; }
+    PARAMETRIZE { difficulty = DIFFICULTY_HARD;    level = 34; }
+    PARAMETRIZE { difficulty = DIFFICULTY_RADICAL; level = 35; }
+    SetCurrentDifficultyLevel(difficulty);
+    size = GetTrainerPartySizeFromId(TRAINER_TABITHA_MAGMA_HIDEOUT);
+    size = size < 2 ? 2 : (size > PARTY_SIZE ? PARTY_SIZE : size);
+    JadeRogue_SetupFairFight();
+    EXPECT_EQ(gSpecialVar_0x8005, size - 1);
+    EXPECT_EQ(gSpecialVar_0x8006, level);
+    EXPECT_EQ(gStringVar1[0], CHAR_0 + size);
+    EXPECT_EQ(gStringVar2[0], CHAR_0 + size - 1);
+    SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+}
+
+TEST("Rogue Zorua meeting 6: Zorua leads the chosen Pokémon, and the whole party comes back with the battle's changes (G10-h)")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u32 hp;
+
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    ZeroPlayerPartyMons();
+    CreateMon(&party[0], SPECIES_MUDKIP, 30, 1, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&party[1], SPECIES_TAILLOW, 30, 2, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&party[2], SPECIES_SHROOMISH, 30, 3, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+    SavePlayerParty();
+    // The player picks Shroomish, then Mudkip.
+    gSelectedOrderFromParty[0] = 3;
+    gSelectedOrderFromParty[1] = 1;
+    gSelectedOrderFromParty[2] = 0;
+    ReducePlayerPartyToSelectedMons();
+    gSpecialVar_0x8006 = 30;
+    JadeRogue_AddPartnerZorua();
+
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_ZORUA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_LEVEL), 30);
+    EXPECT_EQ(GetNature(&party[0]), NATURE_NAUGHTY);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPEED_IV), MAX_PER_STAT_IVS);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE1), MOVE_DARK_PULSE);
+    EXPECT(JadeRogue_IsPartnerMon(&party[0]));
+    EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_SHROOMISH);
+    EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_MUDKIP);
+    EXPECT(!JadeRogue_IsPartnerMon(&party[1]));
+
+    // The battle hurts Mudkip and Shroomish evolves.
+    hp = 5;
+    SetMonData(&party[2], MON_DATA_HP, &hp);
+    SetMonData(&party[1], MON_DATA_SPECIES, &(u16){SPECIES_BRELOOM});
+    JadeRogue_EndPartnerBattle();
+
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_MUDKIP);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP), 5);
+    EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_TAILLOW);
+    EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_BRELOOM);
+    EXPECT_EQ(GetMonData(&party[3], MON_DATA_SPECIES), SPECIES_NONE);
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        EXPECT(!JadeRogue_IsPartnerMon(&party[i]));
 }

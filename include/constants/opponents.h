@@ -883,6 +883,9 @@
 #define MAX_TRAINERS_COUNT_EMERALD 896
 #define JADE_EXTRA_TRAINER_FLAG_BYTES ((MAX_TRAINERS_COUNT_EMERALD - JADE_TRAINER_FLAGS_IN_SB1 + 7) / 8)
 
+// Trainers on the free ids (G20-a), from 864 up.
+#define TRAINER_JADE_CHAMP_DRAKE_ORANGE     864 // Project Jade (G20-b): Drake of the Orange Islands, a champion
+
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG

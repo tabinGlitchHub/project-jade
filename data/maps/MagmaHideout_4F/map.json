@@ -125,6 +125,62 @@
       "trainer_sight_or_berry_tree_id": "ITEM_MAX_REVIVE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_MAGMA_HIDEOUT_4F_MAX_REVIVE"
+    },
+    {
+      "local_id": "LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT",
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
+      "x": 21,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogue_EventScript_MagmaFakeGrunt",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER",
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
+      "x": 26,
+      "y": 10,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogue_EventScript_MagmaTraveller",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZORUA)",
+      "x": 23,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA",
+      "graphics_id": "OBJ_EVENT_GFX_ZINNIA",
+      "x": 24,
+      "y": 10,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_14"
     }
   ],
   "warp_events": [
@@ -143,6 +199,34 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_8",
+      "var_value": "1",
+      "script": "JadeRogue_EventScript_MagmaFairFight"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_8",
+      "var_value": "1",
+      "script": "JadeRogue_EventScript_MagmaFairFight"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_8",
+      "var_value": "1",
+      "script": "JadeRogue_EventScript_MagmaFairFight"
+    }
+  ],
   "bg_events": []
 }

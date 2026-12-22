@@ -35,6 +35,9 @@
 // - JADE_DEV_BOOT_SHELLY: in the Weather Institute 1F, below the stairs, with the Meteor boot's story, rogue Zorua
 //   meeting 4 done and Team Aqua still holding the Institute (Debug_EventScript_JadeShellyTest): go up the stairs
 //   and step off them for meeting 5 (G10-g). Only the Institute is set up; the story outside stops at Slateport.
+// - JADE_DEV_BOOT_HIDEOUT: in the Magma Hideout 4F, on the corridor below Tabitha, with the Shelly boot's story, rogue
+//   Zorua meeting 5 done and the party raised to Lv32 (Debug_EventScript_JadeHideoutTest): walk left and up
+//   for meeting 6 (G10-h). Only the hideout's 4F is set up; Maxie and Groudon are still ahead.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -68,6 +71,7 @@ extern const u8 Debug_EventScript_JadeGraniteTest[];
 extern const u8 Debug_EventScript_JadeNetTest[];
 extern const u8 Debug_EventScript_JadeMeteorTest[];
 extern const u8 Debug_EventScript_JadeShellyTest[];
+extern const u8 Debug_EventScript_JadeHideoutTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -102,6 +106,10 @@ extern const u8 Debug_EventScript_JadeShellyTest[];
 // The Weather Institute 1F, the tile below the stairs up (17,1), out of the grunt at 15,3's sight (he looks west).
 #define BOOT_SHELLY_X 17
 #define BOOT_SHELLY_Y 2
+
+// The Magma Hideout 4F, the corridor below Tabitha (25-30,12), out of the grunts' sight on row 13.
+#define BOOT_HIDEOUT_X 28
+#define BOOT_HIDEOUT_Y 12
 
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
@@ -207,6 +215,13 @@ static void FieldCB_BootShelly(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootHideout(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeHideoutTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -277,6 +292,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F), MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F), WARP_ID_NONE, BOOT_SHELLY_X, BOOT_SHELLY_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootShelly;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_HIDEOUT)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_MAGMA_HIDEOUT_4F), MAP_NUM(MAP_MAGMA_HIDEOUT_4F), WARP_ID_NONE, BOOT_HIDEOUT_X, BOOT_HIDEOUT_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootHideout;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_NET)

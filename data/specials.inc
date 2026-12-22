@@ -643,7 +643,9 @@ gSpecials::
 	def_special JadeRogue_SetCatchHeldItem
 	def_special JadeRogue_ClearCatchHeldItem
 	def_special JadeRogue_IsFollowerShown
-	def_special JadeRogue_EmoteMusicNote
+	def_special JadeRogue_ObjectEmote
+	def_special JadeRogue_SetupFairFight
+	def_special JadeRogue_AddPartnerZorua
 	@ Project Jade, goal 11: the champion system (src/jade_champion.c)
 	def_special JadeChampion_PickChampion
 	def_special JadeChampion_SetupChampionRoom

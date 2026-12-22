@@ -58511,7 +58511,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 /* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
@@ -58596,7 +58596,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 Difficulty: Hard
 
@@ -58665,7 +58665,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 Difficulty: Radical
 
@@ -76796,3 +76796,21 @@ Jolly Nature
 - Outrage
 - Earthquake
 
+=== TRAINER_JADE_CHAMP_DRAKE_ORANGE ===
+Name: DRAKE
+Class: Champion
+Pic: Drake Orange
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Yellow
+
+/* Project Jade (G20-b): Drake of the Orange Islands (the anime's Orange League head, not the Elite Four's Drake).
+   Placeholder team: the user writes his teams on the `jade.py trainers` page. */
+
+Pikachu
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Thunder Shock

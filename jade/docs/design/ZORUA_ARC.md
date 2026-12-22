@@ -115,7 +115,7 @@ bookshelf, the second Shelly flickers into Zorua, winks (emote "music note") and
 - Alternative if the user wants a heavier "time of need": Mt. Pyre's summit, where Zorua (as Archie) delays the
   grunts guarding the orbs.
 
-## 6. Magma Hideout: side by side  — *friend* (the user's, 2026-12-21)
+## 6. Magma Hideout: side by side  — *friend* (the user's, 2026-12-21; built 2026-12-22, G10-h)
 
 Tabitha challenges the player to a **fair double battle**, the same number of Pokémon on each side. Zorua, hiding
 in the hideout disguised as a Magma grunt, steps up ("I'll stand with the kid"), drops its illusion and **joins the
@@ -123,7 +123,9 @@ party for that one battle**: the player chooses one fewer of their own. As soon 
 party and runs off. Only Zorua joins. Then the grunt who has been standing behind the player all along takes off
 her Magma uniform: **Zinnia, as "???"**, who has been chasing Zorua. She talks to herself about the fox that hides from her but fights for a stranger, wonders what it sees in
 the player, looks up at the sky, and walks away. The first time the player sees her. Full quest block:
-QUEST_DRAFTS.md §4 (QUEST_ZORUA_6).
+QUEST_DRAFTS.md §4 (QUEST_ZORUA_6). Built as drafted (ROADMAP goal 10, decision G10-h; KNOWLEDGE §4 "Rogue Zorua,
+meeting 6"; `jade.py play --hideout`), except that Zorua stands beside the player through the battle instead of
+popping out again after it.
 
 ### Turned down earlier for 6: Mossdeep Space Center, side by side
 

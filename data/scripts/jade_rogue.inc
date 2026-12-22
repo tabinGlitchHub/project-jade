@@ -1185,7 +1185,8 @@ JadeRogue_EventScript_WeatherFakeShelly::
 	showobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, MAP_ROUTE119_WEATHER_INSTITUTE_2F
 	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
 	setvar VAR_0x8004, LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA
-	special JadeRogue_EmoteMusicNote
+	setvar VAR_0x8005, JADE_EMOTE_MUSIC
+	special JadeRogue_ObjectEmote
 	waitfieldeffect FLDEFF_EMOTE
 	waitmoncry
 	special JadeRogue_IsFollowerShown
@@ -1333,3 +1334,337 @@ JadeRogue_Text_ShellyWasZorua:
 	.string "It got two of the GRUNTS out of\n"
 	.string "the way…\p"
 	.string "…for you?$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Meeting 6 (G10-h, QUEST_DRAFTS §4): the Magma Hideout 4F, Tabitha's fair fight. Armed on any 4F load at stage
+@ SHELLY while Tabitha is unbeaten and the hideout is still Magma's; it runs when the player steps onto row 9 of
+@ the corridor up to him (23-25,9: the only way past). Tabitha wants a fair double battle, his team's size a side;
+@ a grunt beside him (Zorua) offers to stand with the player and drops its illusion. The player picks one fewer than
+@ Tabitha's team and Zorua leads (JadeRogue_SetupFairFight, JadeRogue_AddPartnerZorua; the player's own party comes
+@ back when the battle ends, won or lost). After the win Zorua runs back down the corridor, right past a second
+@ grunt: "???" (Zinnia), who takes off her uniform, wonders what Zorua saw in the player, and leaves.
+@ A loss whites out as usual and the scene plays again next time (nothing is set before the win).
+@ Objects: the disguised Zorua (21,4) FLAG_TEMP_11, the disguised traveller (26,10) FLAG_TEMP_12, Zorua (23,9)
+@ FLAG_TEMP_13, Zinnia (24,10) FLAG_TEMP_14.
+JadeRogue_EventScript_MagmaSetup::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SHELLY, JadeRogue_EventScript_Return
+	goto_if_set FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS, JadeRogue_EventScript_Return
+	goto_if_defeated TRAINER_TABITHA_MAGMA_HIDEOUT, JadeRogue_EventScript_Return
+	clearflag FLAG_TEMP_11
+	clearflag FLAG_TEMP_12
+	setvar VAR_TEMP_8, 1
+	return
+
+JadeRogue_EventScript_MagmaFakeGrunt::
+	lock
+	faceplayer
+	msgbox JadeRogue_Text_MagmaFakeGrunt, MSGBOX_DEFAULT
+	release
+	end
+
+JadeRogue_EventScript_MagmaTraveller::
+	lock
+	faceplayer
+	msgbox JadeRogue_Text_MagmaTraveller, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+JadeRogue_EventScript_MagmaFairFight::
+	lockall
+	setvar VAR_TEMP_8, 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 23, JadeRogue_EventScript_MagmaPlayerFromLeft
+	call_if_eq VAR_0x8004, 25, JadeRogue_EventScript_MagmaPlayerFromRight
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	playse SE_PIN
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_TABITHA, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_TABITHA, JadeRogue_Movement_MagmaTabithaApproach
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_MAGMA, FALSE
+	special JadeRogue_SetupFairFight
+	msgbox JadeRogue_Text_TabithaFairFight, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT, JadeRogue_Movement_MagmaGruntSteps
+	waitmovement 0
+	msgbox JadeRogue_Text_MagmaGruntStandWithKid, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_TABITHA, Common_Movement_QuestionMark
+	waitmovement 0
+	msgbox JadeRogue_Text_TabithaNotOneOfMine, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT, JadeRogue_Movement_MagmaSpin
+	waitmovement 0
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT
+	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
+	fadescreenspeed FADE_FROM_WHITE, 2
+	waitse
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
+	setvar VAR_0x8005, JADE_EMOTE_MUSIC
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	waitmoncry
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox JadeRogue_Text_ZoruaAlongside, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
+	goto JadeRogue_EventScript_MagmaChooseParty
+
+JadeRogue_EventScript_MagmaPlayerFromLeft::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_MagmaPlayerFromRight::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	return
+
+@ As at the Space Center (Steven's multi battle): a cancelled choice is asked again; there's no backing out here.
+@ ChoosePartyForBattle takes 1 to VAR_0x8005 (Tabitha's team minus one, from JadeRogue_SetupFairFight).
+JadeRogue_EventScript_MagmaChooseParty::
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special JadeRogue_SetupFairFight
+	special ChoosePartyForBattle
+	goto_if_ne VAR_RESULT, 0, JadeRogue_EventScript_MagmaPartyChosen
+	special LoadPlayerParty
+	msgbox JadeRogue_Text_ZoruaWaits, MSGBOX_DEFAULT
+	closemessage
+	goto JadeRogue_EventScript_MagmaChooseParty
+
+JadeRogue_EventScript_MagmaPartyChosen::
+	special ReducePlayerPartyToSelectedMons
+	special JadeRogue_SetupFairFight
+	special JadeRogue_AddPartnerZorua
+	msgbox JadeRogue_Text_TabithaFairIsFair, MSGBOX_DEFAULT
+	closemessage
+	@ A coord event starts this battle, not a talk: trainerbattle's reveal moves VAR_LAST_TALKED (KNOWLEDGE §4).
+	setvar VAR_LAST_TALKED, LOCALID_MAGMA_HIDEOUT_4F_TABITHA
+	trainerbattle_no_intro TRAINER_TABITHA_MAGMA_HIDEOUT, JadeRogue_Text_TabithaFoxDefeat
+	@ Won (a loss whites out). The party is the player's own again (JadeRogue_EndPartnerBattle).
+	turnobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA, DIR_EAST
+	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
+	setvar VAR_0x8005, JADE_EMOTE_LOVE
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA, JadeRogue_Movement_MagmaZoruaRuns
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER, JadeRogue_Movement_MagmaTravellerWatches
+	applymovement LOCALID_PLAYER, JadeRogue_Movement_MagmaPlayerWatches
+	waitmovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
+	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
+	waitmovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER
+	waitmovement LOCALID_PLAYER
+	delay 40
+	turnobject LOCALID_PLAYER, DIR_EAST
+	delay 30
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER, JadeRogue_Movement_MagmaTravellerWalksUp
+	waitmovement 0
+	turnobject LOCALID_PLAYER, DIR_SOUTH
+	delay 20
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER
+	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA
+	fadescreenspeed FADE_FROM_WHITE, 2
+	waitse
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox JadeRogue_Text_ZinniaThereYouGo, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA, DIR_NORTH
+	delay 16
+	msgbox JadeRogue_Text_ZinniaWhatDidItSee, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA
+	setvar VAR_0x8005, JADE_EMOTE_PENSIVE
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	delay 30
+	msgbox JadeRogue_Text_ZinniaEyesOnTheSky, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA, JadeRogue_Movement_MagmaZinniaLeaves
+	applymovement LOCALID_PLAYER, JadeRogue_Movement_MagmaPlayerWatchesZinnia
+	waitmovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA
+	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA
+	waitmovement LOCALID_PLAYER
+	delay 30
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	msgbox MagmaHideout_4F_Text_TabithaPostBattle, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_FAIR
+	releaseall
+	end
+
+@ Tabitha, 22,4 -> 22,7 -> 24,7, facing the player (24,9) across a tile.
+JadeRogue_Movement_MagmaTabithaApproach:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+@ The disguised Zorua, 21,4 -> 21,7 -> 22,7 -> 22,8 -> 23,8 -> 23,9, beside the player, facing Tabitha.
+JadeRogue_Movement_MagmaGruntSteps:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_down
+	walk_right
+	walk_down
+	face_up
+	step_end
+
+JadeRogue_Movement_MagmaSpin:
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	delay_4
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	delay_4
+	step_end
+
+@ Zorua, 23,9 -> 23,8 -> 25,8 -> 25,12 -> 28,12, back down the corridor, right past the traveller (26,10).
+JadeRogue_Movement_MagmaZoruaRuns:
+	walk_faster_up
+	walk_faster_right
+	walk_faster_right
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	step_end
+
+@ The traveller turns after it as it goes by.
+JadeRogue_Movement_MagmaTravellerWatches:
+	delay_8
+	delay_8
+	delay_8
+	delay_4
+	face_down
+	step_end
+
+JadeRogue_Movement_MagmaPlayerWatches:
+	delay_8
+	face_right
+	delay_8
+	delay_8
+	face_down
+	step_end
+
+@ The traveller, 26,10 -> 24,10, below the player.
+JadeRogue_Movement_MagmaTravellerWalksUp:
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+@ Zinnia, 24,10 -> 25,10 -> 25,12 -> 28,12, out the way the player came.
+JadeRogue_Movement_MagmaZinniaLeaves:
+	walk_right
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+JadeRogue_Movement_MagmaPlayerWatchesZinnia:
+	delay_16
+	face_right
+	step_end
+
+JadeRogue_Text_MagmaFakeGrunt:
+	.string "GRUNT: …Zoru-- er.\n"
+	.string "Move along.$"
+
+JadeRogue_Text_MagmaTraveller:
+	.string "GRUNT: …Don't mind me.\n"
+	.string "Just guarding.$"
+
+JadeRogue_Text_TabithaFairFight:
+	.string "TABITHA: Hehehe!\n"
+	.string "You made it this far!\p"
+	.string "MAXIE is waking GROUDON\n"
+	.string "as we speak.\p"
+	.string "You want past me? Fine. But nobody\n"
+	.string "calls TEAM MAGMA cheats.\p"
+	.string "A fair fight. A double battle.\n"
+	.string "I'll use {STR_VAR_1}, and so will you.$"
+
+JadeRogue_Text_MagmaGruntStandWithKid:
+	.string "GRUNT: Make it fair, then.\n"
+	.string "I'll stand with the kid.$"
+
+JadeRogue_Text_TabithaNotOneOfMine:
+	.string "TABITHA: Hah? Who are you?\n"
+	.string "You're not one of mine!$"
+
+JadeRogue_Text_ZoruaAlongside:
+	.string "ZORUA wants to battle\n"
+	.string "alongside you!\p"
+	.string "Choose {STR_VAR_2} more POKéMON to\n"
+	.string "battle with ZORUA.$"
+
+JadeRogue_Text_ZoruaWaits:
+	.string "ZORUA is waiting for you\n"
+	.string "to choose!$"
+
+JadeRogue_Text_TabithaFairIsFair:
+	.string "TABITHA: A ZORUA? …Heh.\n"
+	.string "Fair is fair. Let's go!$"
+
+JadeRogue_Text_TabithaFoxDefeat:
+	.string "Taken down again…\n"
+	.string "and by a FOX. Hehe…$"
+
+JadeRogue_Text_ZinniaThereYouGo:
+	.string "???: …Hah. There you go again.\p"
+	.string "Months I've chased that little\n"
+	.string "fox, and it just slips away.\p"
+	.string "It hides from me… but it fights\n"
+	.string "for a kid it barely knows?$"
+
+JadeRogue_Text_ZinniaWhatDidItSee:
+	.string "???: Hm. What did it see in you,\n"
+	.string "I wonder?$"
+
+JadeRogue_Text_ZinniaEyesOnTheSky:
+	.string "???: Keep your eyes on the\n"
+	.string "sky, kid.\p"
+	.string "It knows something's coming.\n"
+	.string "So do I.$"

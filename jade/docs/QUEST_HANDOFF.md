@@ -35,7 +35,7 @@ Project Jade is the user's personal ROM hack of **Pokémon Emerald**, built from
    Route 102 to Petalburg Woods (**built**: max IVs, Naughty, the only one in Hoenn); (2) Granite Cave, the raging
    Kadabra and the Twisted Spoon (**built** 2026-12-22, G10-d); (3) Slateport's pier, an Aqua grunt's Tentacool has Zorua wrapped up (**built** 2026-12-22, G10-e); (4) Meteor Falls, the second Cozmo (**built** 2026-12-22, G10-f); (5) Weather
    Institute, the wrong Shelly (**built** 2026-12-22, G10-g; 3-5 kept by the user); (6) Magma Hideout: Zorua joins the party for Tabitha's fair
-   double battle, then Zinnia appears as "???" (QUEST_ZORUA_6); (7) Sky Pillar:
+   double battle, then Zinnia appears as "???" (QUEST_ZORUA_6; **built** 2026-12-22, G10-h); (7) Sky Pillar:
    Rayquaza lies injured by an "invader", and Zorua poses as Rayquaza to drive off Groudon and Kyogre; (8) it
    catches itself for the player at **Victory Road's exit** (guaranteed, also in Nuzlocke, where it uses no area),
    at Lv40, holding the **Condensed Will** (G10-c: a new item, ×1.5 to Atk/Def/SpA/SpD, no evolving).

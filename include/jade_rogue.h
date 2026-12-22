@@ -27,6 +27,13 @@ struct Pokemon;
 void JadeRogue_ApplyCatchHeldItem(struct Pokemon *mon);
 // special: VAR_RESULT = TRUE if the player's following Pokémon is out and shown (G10-f, for an emote over it).
 void JadeRogue_IsFollowerShown(void);
-void JadeRogue_EmoteMusicNote(void);
+// special: a followers' emote (VAR_0x8005, JADE_EMOTE_*) over the object VAR_0x8004 (G10-g).
+void JadeRogue_ObjectEmote(void);
+// Meeting 6 (G10-h): Zorua in the player's party for Tabitha's fair double battle (specials, in script order).
+void JadeRogue_SetupFairFight(void);
+void JadeRogue_AddPartnerZorua(void);
+void JadeRogue_SetPartnerMon(struct Pokemon *mon);
+bool32 JadeRogue_IsPartnerMon(struct Pokemon *mon);
+void JadeRogue_EndPartnerBattle(void);
 
 #endif // GUARD_JADE_ROGUE_H

@@ -5403,6 +5403,8 @@ static void TryEvolvePokemon(void)
 {
     for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
     {
+        if (!(gTriedEvolving & (1u << i)) && JadeRogue_IsPartnerMon(&gParties[B_TRAINER_PLAYER][i]))
+            gTriedEvolving |= 1u << i; // Project Jade (G10-h): Zorua is only lent for this battle; it never evolves
         if (!(gTriedEvolving & (1u << i)))
         {
             bool32 canStopEvo = TRUE;
@@ -5445,6 +5447,7 @@ static void ReturnFromBattleToOverworld(void)
 {
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
+        JadeRogue_EndPartnerBattle(); // Project Jade (G10-h): Zorua leaves; the player's own party comes back
         JadeNuzlocke_OnBattleEnd(); // Project Jade, goal 5b: log a catch, release the dead (after evolutions)
         CalculatePlayerPartyCount();
         RandomlyGivePartyPokerus();

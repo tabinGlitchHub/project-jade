@@ -13106,7 +13106,7 @@
     "TRAINER_TABITHA_MAGMA_HIDEOUT": {
       "Normal": {
         "items": [],
-        "double": false,
+        "double": true,
         "mons": [
           {"species": "SPECIES_NUMEL", "level": 26, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_EMBER", "MOVE_MAGNITUDE", "MOVE_FOCUS_ENERGY"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MIGHTYENA", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_BITE", "MOVE_ODOR_SLEUTH", "MOVE_ROAR", "MOVE_SWAGGER"], "gender": "", "nickname": "", "shiny": false},
@@ -13116,7 +13116,7 @@
       },
       "Hard": {
         "items": [],
-        "double": false,
+        "double": true,
         "mons": [
           {"species": "SPECIES_MIGHTYENA", "level": 34, "item": "ITEM_SITRUS_BERRY", "ability": "ABILITY_INTIMIDATE", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_CRUNCH", "MOVE_SUCKER_PUNCH", "MOVE_ROAR", "MOVE_SWAGGER"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SWELLOW", "level": 34, "item": "ITEM_SHARP_BEAK", "ability": "ABILITY_GUTS", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_AERIAL_ACE", "MOVE_QUICK_ATTACK", "MOVE_DOUBLE_TEAM", "MOVE_ENDEAVOR"], "gender": "", "nickname": "", "shiny": false},
@@ -13127,7 +13127,7 @@
       },
       "Radical": {
         "items": [],
-        "double": false,
+        "double": true,
         "mons": [
           {"species": "SPECIES_TORKOAL", "level": 35, "item": "ITEM_HEAT_ROCK", "ability": "ABILITY_DROUGHT", "nature": "Quiet", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 4, 252, 0, 0], "moves": ["MOVE_HEAT_WAVE", "MOVE_EARTH_POWER", "MOVE_YAWN", "MOVE_STEALTH_ROCK"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MAGCARGO", "level": 34, "item": "ITEM_WHITE_HERB", "ability": "ABILITY_FLAME_BODY", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_SHELL_SMASH", "MOVE_FLAMETHROWER", "MOVE_EARTH_POWER", "MOVE_POWER_GEM"], "gender": "", "nickname": "", "shiny": false},

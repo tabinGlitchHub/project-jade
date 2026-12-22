@@ -762,6 +762,35 @@ Debug_Text_JadeShellyTest:
 	.string "ZORUA's fourth meeting is done.\l"
 	.string "Go upstairs for the fifth.$"
 
+@ Project Jade (G10-h): `jade.py play --hideout` starts in the Magma Hideout 4F on the corridor below Tabitha. The
+@ map's setup ran before the boot set the story, so it runs again here and the two disguised grunts are added.
+Debug_EventScript_JadeHideoutTest::
+	call Debug_EventScript_JadeHideoutTest_Setup
+	call JadeRogue_EventScript_MagmaSetup
+	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT
+	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER
+	msgbox Debug_Text_JadeHideoutTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeHideoutTest_Setup::
+	call Debug_EventScript_JadeShellyTest_Setup
+	@ Meeting 5 done; Team Aqua gone from the Institute.
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SHELLY
+	setvar VAR_WEATHER_INSTITUTE_STATE, 1
+	setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	@ The party is already six (the boot story's gifts); raise them to Tabitha's level instead of adding more.
+	callnative Debug_JadeRaisePartyLevel
+	.byte 32
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeHideoutTest:
+	.string "Hideout test: MAGMA HIDEOUT 4F.\n"
+	.string "ZORUA's fifth meeting is done.\l"
+	.string "Walk left and up for the sixth.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

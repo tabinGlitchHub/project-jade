@@ -6,7 +6,7 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything up to Zorua meeting 4 and Drake's sprites (`ee0dda162b`, 2026-12-22) is committed and pushed, and meeting 5 after it (2026-12-22). Earlier: Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g, all pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
+- **Git:** everything up to Zorua meeting 5 (`360b89c782`) and Drake's revised sprites (`fff39849b6`, 2026-12-22) is committed and pushed. Zorua meeting 6 and Drake's placeholder trainer (`TRAINER_JADE_CHAMP_DRAKE_ORANGE`, id 864, from the other session) are committed and pushed after them (2026-12-22). Earlier: Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g, all pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
   introduction and contest entry, Condensed Will, the Lisia/Zinnia sprites, the quest drafts), so a cloud session can work
   from GitHub. `.claude/` (local Claude settings) stays untracked. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
   Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
@@ -18,6 +18,33 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-22, late night (goal 10: rogue Zorua meeting 6, the Magma Hideout)
+
+Built, tested headless, **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --hideout` (mode 15) boots in
+the Magma Hideout 4F on the corridor below Tabitha with meeting 5 done and the party at Lv32; walk left and up.
+Decision G10-h, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 6".
+
+- **The user said** "let's start Zorua meeting 6"; built from their story in QUEST_DRAFTS §4 (2026-12-21). Claude's
+  choices, all open to change, are listed in G10-h (trigger row 23-25,9; Zorua Lv30/34/35; fewer than the share
+  allowed; Zorua stays beside the player through the battle; the defeat line "…and by a FOX").
+- **Built:** stage 11 `JADE_ROGUE_FAIR`; 4F's first map script (OnTransition), 4 objects and 3 coord events;
+  `special JadeRogue_ObjectEmote` replaces meeting 5's `JadeRogue_EmoteMusicNote` (emotion in `VAR_0x8005`);
+  `JadeRogue_SetupFairFight` / `JadeRogue_AddPartnerZorua` / `JadeRogue_EndPartnerBattle` (a Pokémon lent for one
+  battle; hook in `ReturnFromBattleToOverworld`, Nuzlocke and evolution skip it); Tabitha's battle is
+  `Double Battle: Yes` on Normal, Hard and Radical (`trainers.json`, then `trainers apply`: **reload the trainers page**);
+  `Debug_JadeRaisePartyLevel` (debug native) for the boot.
+- **Tests:** `test/jade_rogue.c` (+3), `test/battle/jade_nuzlocke.c` (+1), `test/jade_debug_battle_test.c` (+1).
+- **Headless replay** (`hideout_replay.sh`/`patch_hideout.py` in the session scratchpad: the party choice is made in
+  code, since auto-A can't drive the party menu, and in the battle Tabitha's Pokémon start at 1 HP so auto-A wins): the whole scene to `releaseall`:
+  Zorua leads Manectric, Mightyena and Shroomish; after the win the party is the six again in their order; Zorua,
+  the traveller and Zinnia end where planned and are removed. It found one bug, fixed: the battle started from a
+  coord script without `VAR_LAST_TALKED`, and the game stopped as it began. Not replayed: a loss (the whiteout),
+  Hard/Radical sizes, the cancel loop. The follower was inside its ball (invisible) after the grunt's walk.
+- **Full `check` 2026-12-22:** 5839 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, the same 3 assumptions; 6262 total).
+- **For the playtest:** the party menu (choose 3 on Normal), Illusion opening the battle as two of the same
+  Pokémon, Zorua's run past the traveller, the two white flashes, text fitting the boxes, the follower during it all.
+- **Next:** meeting 7 (Sky Pillar, Zorua poses as Rayquaza; ZORUA_ARC §7) and 8.
 
 ## Session 2026-12-22, night (goal 10: rogue Zorua meeting 5, the Weather Institute)
 
@@ -46,6 +73,10 @@ Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
   stride), plus a trouser highlight colour. Review sheet: `jade/art/drafts/trainer_pics/work/drake_review.png` (git-ignored).
   Full `check` after the revision: 5834 passed, 0 failed (the same 3 assumptions; 6257 total).
   Next: his team (Showdown paste), then trainer id, class and place.
+- **Trainer added (uncommitted):** `TRAINER_JADE_CHAMP_DRAKE_ORANGE` = 864 (`opponents.h`, a Champion block with a placeholder
+  Pikachu at the end of `trainers.party`), so the teams page lists him under Elite Four & Champion. The user writes his teams
+  there, then `trainers apply`. He is not in the in-game random champion pick (`JADE_CHAMP_*`, `jade_champion.inc`) yet.
+  Full `check` after adding him: 5839 passed, 0 failed (the same 3 assumptions; 6262 total).
 - **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
   `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
   The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.
@@ -181,7 +212,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested, meeting 4 built and playtested, meeting 5 built and playtested 2026-12-22; meetings 6-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
+2. **Zorua plotline** (goal 10): meetings 2-5 built and playtested 2026-12-22; meeting 6 built and playtested 2026-12-22 (`play --hideout`); meetings 7-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.

@@ -14,6 +14,7 @@
 #define JADE_DEV_BOOT_SURF_BLOB   9 // `play --surf-blob`: as SURF, with the old blue blob instead of the mount
 #define JADE_DEV_BOOT_GRANITE 11 // `jade.py play --granite`: Route 106 below Granite Cave's door, rogue Zorua meeting 2 ahead (G10-d)
 #define JADE_DEV_BOOT_METEOR 13 // `jade.py play --meteor`: Meteor Falls 1F two steps east of the Magma scene, rogue Zorua meeting 4 after it (G10-f)
+#define JADE_DEV_BOOT_HIDEOUT 15 // `jade.py play --hideout`: the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)
 #define JADE_DEV_BOOT_SHELLY 14 // `jade.py play --shelly`: the Weather Institute 1F below the stairs, Team Aqua inside, rogue Zorua meeting 5 upstairs (G10-g)
 #define JADE_DEV_BOOT_NET    12 // `jade.py play --net`: Slateport at the museum door, the Devon Parts delivered, rogue Zorua meeting 3 ahead (G10-e)
 #define JADE_DEV_BOOT_LISIA  10 // `jade.py play --lisia`: Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)

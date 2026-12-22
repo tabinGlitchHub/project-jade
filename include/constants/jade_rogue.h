@@ -17,5 +17,13 @@
 #define JADE_ROGUE_STAR       9 // the player talked to the second Prof. Cozmo, saw the vision; Zorua left a Star Piece
 // Meeting 5 (G10-g): the Weather Institute's 2F while Team Aqua holds it. Plays from NET or STAR (meeting 4 is optional).
 #define JADE_ROGUE_SHELLY    10 // a fake Shelly sent the two grunts by the stairs to Mt. Pyre; it was Zorua
+// Meeting 6 (G10-h): the Magma Hideout 4F, Tabitha's fair double battle with Zorua in the party for it.
+#define JADE_ROGUE_FAIR      11 // Tabitha was beaten side by side with Zorua; "???" (Zinnia) dropped her disguise
+
+// special JadeRogue_ObjectEmote's emotions (VAR_0x8005): the followers' emote sheet, enum FollowerEmotion in
+// include/follower_helper.h (checked in src/jade_rogue.c).
+#define JADE_EMOTE_PENSIVE    5 // "..."
+#define JADE_EMOTE_LOVE       6 // a heart
+#define JADE_EMOTE_MUSIC      9 // a music note
 
 #endif // GUARD_CONSTANTS_JADE_ROGUE_H

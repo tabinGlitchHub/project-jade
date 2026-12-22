@@ -166,7 +166,7 @@ ROM, never as a ROM.
 - **Trainer card**: the player's own card uses the gold (4-star) palette while champion.
 - **Trainers**: candidates are Class Champion (champion music and victory theme); stand-ins Class Elite Four.
   Teams come from `jade/tools/team_draft_champions.py` → `trainers.json` → `trainers apply`. Riki (goal 12) took
-  the unused id 853. Free trainer ids (G20-a): 854 (`TRAINER_MAY_PLACEHOLDER`) and 864-895 (see "Trainer ids and
+  the unused id 853. Free trainer ids (G20-a): 854 (`TRAINER_MAY_PLACEHOLDER`) and 865-895 (864 is `TRAINER_JADE_CHAMP_DRAKE_ORANGE`, G20-b; see "Trainer ids and
   flags" below). Test builds don't load the real trainer table, so `test/jade_champion.c` checks ids, not parties.
 
 #### Trainer ids and flags (G20-a)
@@ -391,10 +391,36 @@ ROM, never as a ROM.
   `addobject`s her before `applymovement`; moving an object that isn't spawned hangs the following `waitmovement`.
 - **Flicker without re-adding:** `hideobjectat`/`showobjectat` swap the fake and Zorua where they stand
   (`removeobject` + `addobject` would put the fake back on its template tile).
-- **Music-note emote:** `special JadeRogue_EmoteMusicNote` (local id in `VAR_0x8004`) starts `FLDEFF_EMOTE` with
-  `FOLLOWER_EMOTION_MUSIC` over any object on the map; wait with `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only
+- **Emotes over any object:** `special JadeRogue_ObjectEmote` (local id in `VAR_0x8004`, emotion in `VAR_0x8005`:
+  `JADE_EMOTE_PENSIVE` "…", `JADE_EMOTE_LOVE` heart, `JADE_EMOTE_MUSIC` note, in `include/constants/jade_rogue.h`)
+  starts `FLDEFF_EMOTE` with that `FOLLOWER_EMOTION_*`; wait with `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only
   have "!", "?", "!!", "X" and the heart. The follower sheet (`graphics/misc/emotes.png`) also has happy, neutral, sad,
-  upset, angry, pensive, love, surprise, curious and poisoned frames, reachable the same way.
+  upset, angry, surprise, curious and poisoned frames: add a `JADE_EMOTE_*` (with its static assert) to use one.
+
+#### Rogue Zorua, meeting 6: the Magma Hideout (G10-h)
+- Scenes in `data/scripts/jade_rogue.inc` (after meeting 5). Stage 11 `JADE_ROGUE_FAIR`. 4F had no map scripts; its
+  new OnTransition calls `JadeRogue_EventScript_MagmaSetup`, which arms `VAR_TEMP_8` at stage SHELLY while Tabitha is
+  unbeaten and `FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS` is clear. Coord events on 23-25,9 (the corridor's top row: players
+  can only reach Tabitha from below, the 20,21 warp loop is one-way) start `JadeRogue_EventScript_MagmaFairFight`.
+- Objects: the disguised Zorua (MAGMA_MEMBER_M 21,4, `FLAG_TEMP_11`), the disguised traveller (MAGMA_MEMBER_F 26,10,
+  `FLAG_TEMP_12`), Zorua (23,9, `FLAG_TEMP_13`) and Zinnia (24,10, `FLAG_TEMP_14`); the last two are added by the scene
+  where the disguises end up. The cave is elevation 0 throughout, so the triggers are elevation 0. The battle is
+  `trainerbattle_no_intro` from a coord script, so `VAR_LAST_TALKED` is set to Tabitha first (without it the game
+  stopped as the battle started; found in the headless replay).
+- **A Pokémon lent for one battle** (`src/jade_rogue.c`): `special JadeRogue_SetupFairFight` puts Tabitha's team size
+  for this difficulty (`GetTrainerPartySizeFromId`) in STR_VAR_1, one fewer in STR_VAR_2 and `VAR_0x8005` (for
+  `special ChoosePartyForBattle`, which is `waitstate`: the party menu resumes the script), Zorua's level in
+  `VAR_0x8006`. After `SavePlayerParty`, the choice and `ReducePlayerPartyToSelectedMons`,
+  `special JadeRogue_AddPartnerZorua` shifts the chosen ones down a slot, makes Zorua in slot 0 with
+  `CreateMonFromTemplate` (not `createmon`, whose player side counts as a gift and uses up the area) and marks it by
+  personality (`JadeRogue_SetPartnerMon`). `ReturnFromBattleToOverworld` calls `JadeRogue_EndPartnerBattle` before the
+  Nuzlocke end: each chosen Pokémon is written over its saved copy (matched by personality, so switches, evolutions and
+  deaths carry over), then `LoadPlayerParty`. While marked, `JadeNuzlocke_IsDeathFaint` and `JadeNuzlocke_OnBattleStart`
+  skip it and `TryEvolvePokemon` passes over it. The mark lives in EWRAM, which is fine: a reset mid-battle goes back
+  to the last save, made before the scene with the player's own party.
+- **Test builds have their own `gTrainers`** (`src/data.c` `#if !TESTING`), so a test can't read real team sizes;
+  compare with the same lookup. In battle tests the party is `PLAYER_PARTY` (the runner's copy, put into gParties
+  when the battle starts) and test Pokémon share one personality unless their nature or gender differs.
 
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
@@ -518,6 +544,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   stairs (17,2), the Meteor boot's story with rogue Zorua meeting 4 done and Team Aqua inside
   (`Debug_EventScript_JadeShellyTest`): go up and step off the stairs for meeting 5 (G10-g). Only the Institute is set
   up; the story outside is the Meteor boot's. Test extra: a Lv35 Manectric for Shelly's battle.
+- `jade play --hideout` (mode 15, `out/project-jade-hideout.gba`): a new game in the Magma Hideout 4F on the corridor
+  below Tabitha (28,12), the Shelly boot's story with rogue Zorua meeting 5 done and Team Aqua gone from the Institute
+  (`Debug_EventScript_JadeHideoutTest`): walk left and up the corridor for meeting 6 (G10-h). The party (six from
+  the boot story) is raised to Lv32 (`callnative Debug_JadeRaisePartyLevel` with a level byte, `src/debug.c`).
+  Maxie and Groudon are still ahead; only 4F is set up.
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a

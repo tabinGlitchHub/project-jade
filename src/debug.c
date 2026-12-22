@@ -1875,6 +1875,26 @@ void Debug_JadeSetFastOptions(struct ScriptContext *ctx)
     gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8;
 }
 
+// Project Jade (G10-h): the Hideout test boot (data/scripts/debug.inc) raises the boot story's party to the next
+// byte's level, so Tabitha's fair fight has a real choice in it. Pokémon already at or above it are left alone.
+void Debug_JadeRaisePartyLevel(struct ScriptContext *ctx)
+{
+    u32 level = ScriptReadByte(ctx);
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 exp;
+
+        if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_LEVEL) >= level)
+            continue;
+        exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+}
+
 void CheckSaveBlock1Size(struct ScriptContext *ctx)
 {
     u32 currSb1Size = sizeof(struct SaveBlock1);

@@ -1,15 +1,21 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_util.h"
+#include "data.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_effect.h"
 #include "follower_helper.h"
 #include "jade_rogue.h"
+#include "load_save.h"
 #include "pokemon.h"
+#include "string_util.h"
 #include "constants/battle.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/opponents.h"
 
 // Project Jade, goal 10 (G10-a): the rogue Zorua side story. The scenes are in data/scripts/jade_rogue.inc;
 // this is the engine side: the hidden TM pocket and the chase battle rules.
@@ -108,15 +114,127 @@ void JadeRogue_IsFollowerShown(void)
     gSpecialVar_Result = follower != NULL && !follower->invisible;
 }
 
-// The followers' music-note emote over the current map's object VAR_0x8004 (a local id); a script waits for it with
-// `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only have "!", "?", "!!", "X" and the heart.
-void JadeRogue_EmoteMusicNote(void)
+STATIC_ASSERT(JADE_EMOTE_PENSIVE == FOLLOWER_EMOTION_PENSIVE, JadeEmotePensive);
+STATIC_ASSERT(JADE_EMOTE_LOVE == FOLLOWER_EMOTION_LOVE, JadeEmoteLove);
+STATIC_ASSERT(JADE_EMOTE_MUSIC == FOLLOWER_EMOTION_MUSIC, JadeEmoteMusic);
+
+// G10-g: one of the followers' emotes (VAR_0x8005, a JADE_EMOTE_*) over the current map's object VAR_0x8004 (a local
+// id); a script waits for it with `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only have "!", "?", "!!", "X"
+// and the heart.
+void JadeRogue_ObjectEmote(void)
 {
     u32 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
 
     if (objectEventId >= OBJECT_EVENTS_COUNT)
         return;
     ObjectEventGetLocalIdAndMap(&gObjectEvents[objectEventId], &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
-    gFieldEffectArguments[7] = FOLLOWER_EMOTION_MUSIC;
+    gFieldEffectArguments[7] = gSpecialVar_0x8005 % FOLLOWER_EMOTION_LENGTH;
     FieldEffectStart(FLDEFF_EMOTE);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Meeting 6 (G10-h): Tabitha's fair double battle. The script saves the party, has the player choose one fewer
+// than Tabitha's team (ChoosePartyForBattle) and keeps only those; JadeRogue_AddPartnerZorua puts Zorua in front
+// of them and marks it. (Not createmon: a gift on the player's side would use up the area's Nuzlocke catch.) When the battle ends, won or lost and before the Nuzlocke rules
+// look at the party, JadeRogue_EndPartnerBattle writes the chosen Pokémon back over their saved copies (found
+// by personality, so switches and evolutions don't matter) and restores the whole party: Zorua is gone. While
+// it is marked, Zorua's faint is no death and it isn't counted among the player's Pokémon alive at the start.
+
+EWRAM_DATA static bool8 sPartnerActive = FALSE;
+EWRAM_DATA static u32 sPartnerPersonality = 0;
+
+// Zorua's level by difficulty: three below Tabitha's ace on Normal (Lv33), near his on Hard and Radical.
+static u32 GetPartnerZoruaLevel(void)
+{
+    switch (GetCurrentDifficultyLevel())
+    {
+    case DIFFICULTY_HARD:
+        return 34;
+    case DIFFICULTY_RADICAL:
+        return 35;
+    default:
+        return 30;
+    }
+}
+
+// special: STR_VAR_1 = Tabitha's team size on this difficulty, STR_VAR_2 = one fewer (the player's share),
+// VAR_0x8005 = that share (for ChoosePartyForBattle), VAR_0x8006 = Zorua's level.
+void JadeRogue_SetupFairFight(void)
+{
+    u32 size = GetTrainerPartySizeFromId(TRAINER_TABITHA_MAGMA_HIDEOUT);
+
+    if (size < 2)
+        size = 2;
+    if (size > PARTY_SIZE)
+        size = PARTY_SIZE;
+    ConvertIntToDecimalStringN(gStringVar1, size, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, size - 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    gSpecialVar_0x8005 = size - 1;
+    gSpecialVar_0x8006 = GetPartnerZoruaLevel();
+}
+
+// special, after ReducePlayerPartyToSelectedMons: the chosen Pokémon move one slot down and Zorua (VAR_0x8006's
+// level) leads. It is meeting 1's Zorua (G10-a): Naughty, IVs 31, Dark Pulse, Fake Tears, Taunt, Mimic, Illusion.
+// It carries the player's trainer ID, so it obeys.
+void JadeRogue_AddPartnerZorua(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    struct PokemonTemplate zorua = {
+        .species = SPECIES_ZORUA,
+        .level = gSpecialVar_0x8006,
+        .gender = MON_GENDER_RANDOM,
+        .nature = NATURE_NAUGHTY,
+        .origin = GIFTMON_ORIGIN,
+        .ivs = {MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS},
+        .moves = {MOVE_DARK_PULSE, MOVE_FAKE_TEARS, MOVE_TAUNT, MOVE_MIMIC},
+    };
+
+    for (u32 i = PARTY_SIZE - 1; i > 0; i--)
+        party[i] = party[i - 1];
+    CreateMonFromTemplate(&party[0], &zorua);
+    JadeRogue_SetPartnerMon(&party[0]);
+    CalculatePlayerPartyCount();
+}
+
+// Marks the lent Pokémon (NULL: none). The tests call it directly.
+void JadeRogue_SetPartnerMon(struct Pokemon *mon)
+{
+    sPartnerActive = (mon != NULL);
+    sPartnerPersonality = (mon != NULL) ? GetMonData(mon, MON_DATA_PERSONALITY) : 0;
+}
+
+bool32 JadeRogue_IsPartnerMon(struct Pokemon *mon)
+{
+    return sPartnerActive && GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetMonData(mon, MON_DATA_PERSONALITY) == sPartnerPersonality;
+}
+
+// ReturnFromBattleToOverworld, before JadeNuzlocke_OnBattleEnd.
+void JadeRogue_EndPartnerBattle(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    if (!sPartnerActive)
+        return;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 personality;
+
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE || JadeRogue_IsPartnerMon(&party[i]))
+            continue;
+        personality = GetMonData(&party[i], MON_DATA_PERSONALITY);
+        for (u32 j = 0; j < PARTY_SIZE; j++)
+        {
+            struct Pokemon *saved = GetSavedPlayerPartyMon(j);
+
+            if (GetMonData(saved, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(saved, MON_DATA_PERSONALITY) == personality)
+            {
+                SavePlayerPartyMon(j, &party[i]);
+                break;
+            }
+        }
+    }
+    sPartnerActive = FALSE;
+    LoadPlayerParty();
+    CalculatePlayerPartyCount();
 }
