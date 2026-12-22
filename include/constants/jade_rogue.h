@@ -19,6 +19,9 @@
 #define JADE_ROGUE_SHELLY    10 // a fake Shelly sent the two grunts by the stairs to Mt. Pyre; it was Zorua
 // Meeting 6 (G10-h): the Magma Hideout 4F, Tabitha's fair double battle with Zorua in the party for it.
 #define JADE_ROGUE_FAIR      11 // Tabitha was beaten side by side with Zorua; "???" (Zinnia) dropped her disguise
+// Meeting 7 (G10-i): Sky Pillar's summit. The real Rayquaza, hurt by the invader, can't wake; Zorua flies to
+// Sootopolis in its shape, with its power. The real one sleeps on: no battle until the Theta-Deoxys story.
+#define JADE_ROGUE_STANDIN   12 // Zorua went to Sootopolis as Rayquaza; the real Rayquaza sleeps on the summit
 
 // special JadeRogue_ObjectEmote's emotions (VAR_0x8005): the followers' emote sheet, enum FollowerEmotion in
 // include/follower_helper.h (checked in src/jade_rogue.c).

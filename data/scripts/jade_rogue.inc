@@ -826,6 +826,9 @@ JadeRogue_EventScript_MeteorFakeCozmo::
 @ Sky Pillar Top, OnTransition: the streak stays hidden until the vision adds it; during the vision no follower.
 JadeRogue_EventScript_SkyPillarSetup::
 	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12  @ meeting 7 (G10-i): Zorua and its two Rayquaza shapes show only when the scene adds them
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
 	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_Return
 	setflag FLAG_TEMP_HIDE_FOLLOWER
 	return
@@ -1668,3 +1671,248 @@ JadeRogue_Text_ZinniaEyesOnTheSky:
 	.string "sky, kid.\p"
 	.string "It knows something's coming.\n"
 	.string "So do I.$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Meeting 7 (G10-i): Sky Pillar's summit, at stage FAIR, from vanilla's trigger (14,9; SkyPillar_Top's AwakenRayquaza
+@ goes here first). The real Rayquaza (14,7), hurt by the invader in meeting 4's vision, stirs but can't wake. Zorua
+@ comes up the stairs behind the player (12,14 -> 18,9) and takes Rayquaza's shape. The real one wakes enough to roar
+@ and lend it its power: the fake swaps to OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL (a green glow outline, its own palette),
+@ which pulses green (JadeRogue_PulseObjectGreen): its WILL grows (a hint of the Condensed Will, G10-c). It flies off to
+@ Sootopolis, where vanilla's scene plays as written; the real Rayquaza stays and sinks back into its slumber. Vanilla's
+@ state is set as its own awakening would (Sootopolis 5, Sky Pillar 1). From stage STANDIN the real Rayquaza sleeps
+@ on the summit and can't be battled (JadeRogue_EventScript_SkyPillarKeepAsleep): not until the Theta-Deoxys story.
+@ Objects: Zorua (12,14) FLAG_TEMP_12, the plain fake (18,9) FLAG_TEMP_13, the powered-up fake (18,9) FLAG_TEMP_14.
+JadeRogue_EventScript_SkyStandIn::
+	lockall
+	fadeoutbgm 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SkyPillar_Top_Movement_CameraPanUp
+	waitmovement 0
+	special RemoveCameraObject
+	delay 30
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaStirs
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_WEAK
+	waitmovement 0
+	waitmoncry
+	msgbox JadeRogue_Text_RayquazaCantWake, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SkyPillar_Top_Movement_CameraPanDown
+	waitmovement 0
+	special RemoveCameraObject
+	delay 30
+	addobject LOCALID_SKY_PILLAR_ROGUE_ZORUA
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_SKY_PILLAR_ROGUE_ZORUA, JadeRogue_Movement_SkyZoruaComesUp
+	applymovement LOCALID_PLAYER, JadeRogue_Movement_SkyPlayerWatchesZorua
+	waitmovement LOCALID_SKY_PILLAR_ROGUE_ZORUA
+	waitmovement LOCALID_PLAYER
+	delay 20
+	setvar VAR_0x8004, LOCALID_SKY_PILLAR_ROGUE_ZORUA
+	setvar VAR_0x8005, JADE_EMOTE_PENSIVE
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	delay 20
+	turnobject LOCALID_SKY_PILLAR_ROGUE_ZORUA, DIR_WEST
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	@ It takes Rayquaza's shape: the illusion flickers, then holds.
+	addobject LOCALID_SKY_PILLAR_FAKE_RAYQUAZA
+	hideobjectat LOCALID_SKY_PILLAR_FAKE_RAYQUAZA, MAP_SKY_PILLAR_TOP
+	playse SE_M_TELEPORT
+	call JadeRogue_EventScript_SkyFlicker
+	call JadeRogue_EventScript_SkyFlicker
+	call JadeRogue_EventScript_SkyFlicker
+	removeobject LOCALID_SKY_PILLAR_ROGUE_ZORUA
+	showobjectat LOCALID_SKY_PILLAR_FAKE_RAYQUAZA, MAP_SKY_PILLAR_TOP
+	waitse
+	msgbox JadeRogue_Text_ZoruaTookRayquazasShape, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	@ The real one wakes enough to roar, and lends the fake its power.
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaWakes
+	waitmovement 0
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 3  @ shake delay
+	special ShakeCamera
+	waitstate
+	waitmoncry
+	removeobject LOCALID_SKY_PILLAR_FAKE_RAYQUAZA
+	addobject LOCALID_SKY_PILLAR_WILL_RAYQUAZA
+	playse SE_M_DRAGON_RAGE
+	setvar VAR_0x8004, LOCALID_SKY_PILLAR_WILL_RAYQUAZA
+	special JadeRogue_PulseObjectGreen
+	waitse
+	msgbox JadeRogue_Text_ZoruasWillGrew, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_NORMAL
+	applymovement LOCALID_SKY_PILLAR_WILL_RAYQUAZA, JadeRogue_Movement_SkyWillFliesOff
+	waitmovement 0
+	waitmoncry
+	removeobject LOCALID_SKY_PILLAR_WILL_RAYQUAZA
+	msgbox JadeRogue_Text_ZoruaFlewToSootopolis, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	@ The real Rayquaza stayed grounded through it all; now it sinks back into its slumber.
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaSleeps
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_WEAK
+	waitmovement 0
+	waitmoncry
+	msgbox JadeRogue_Text_RayquazaSleepsAgain, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	fadeinbgm 1  @ before the warp: it waits for the music to stop, which a temporary fadeoutbgm never does (a hang)
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 5
+	setvar VAR_SKY_PILLAR_STATE, 1
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN
+	@ The player follows to Sootopolis (the user: the fake flies off, then vanilla's scene happens). Vanilla left the
+	@ trip to the player; here the scene goes on in Sootopolis at once, from the Pokémon Center's door (Fly's landing
+	@ tile, where vanilla's scene pans from), as SootopolisCity_OnFrame's VAR_SKY_PILLAR_STATE 1 entry.
+	msgbox JadeRogue_Text_FollowToSootopolis, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_SOOTOPOLIS_CITY, 43, 32
+	waitstate
+	releaseall
+	end
+
+@ Zorua -> Rayquaza -> Zorua, where it stands (hideobjectat/showobjectat, as in meeting 5).
+JadeRogue_EventScript_SkyFlicker::
+	hideobjectat LOCALID_SKY_PILLAR_ROGUE_ZORUA, MAP_SKY_PILLAR_TOP
+	showobjectat LOCALID_SKY_PILLAR_FAKE_RAYQUAZA, MAP_SKY_PILLAR_TOP
+	delay 8
+	hideobjectat LOCALID_SKY_PILLAR_FAKE_RAYQUAZA, MAP_SKY_PILLAR_TOP
+	showobjectat LOCALID_SKY_PILLAR_ROGUE_ZORUA, MAP_SKY_PILLAR_TOP
+	delay 16
+	return
+
+@ Sky Pillar Top, ON_LOAD: from stage STANDIN the player can walk up to the sleeping Rayquaza, which vanilla never
+@ allowed. Its 64x64 picture draws the coiled body over the two rows above its tile (13-15, 5-6), so those tiles are
+@ made solid (the map's sign events there say it sleeps, as its own talk script does).
+JadeRogue_EventScript_SkyPillarOnLoad::
+	goto_if_lt VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN, JadeRogue_EventScript_SlumbersEnd
+	goto_if_set FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA, JadeRogue_EventScript_SlumbersEnd
+	special JadeRogue_BlockSleepingRayquaza
+	end
+
+@ Sky Pillar Top, ON_TRANSITION after vanilla's: from stage STANDIN the real Rayquaza sleeps on the summit (14,7)
+@ instead of waiting to be battled (vanilla's RAYQUAZA_STILL, 14,6, after Sootopolis).
+JadeRogue_EventScript_SkyPillarKeepAsleep::
+	goto_if_lt VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN, JadeRogue_EventScript_Return
+	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
+	clearflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA
+	return
+
+@ The sleeping Rayquaza's talk script (vanilla had none: before its awakening, talking to it does nothing).
+JadeRogue_EventScript_RayquazaSlumbers::
+	goto_if_lt VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN, JadeRogue_EventScript_SlumbersEnd
+	lock
+	msgbox JadeRogue_Text_RayquazaSlumbers, MSGBOX_DEFAULT
+	release
+JadeRogue_EventScript_SlumbersEnd::
+	end
+
+@ It opens its mouth weakly and sinks back (frames: west is coiled with mouth open, south coiled asleep).
+JadeRogue_Movement_SkyRayquazaStirs:
+	delay_16
+	walk_in_place_slow_left
+	delay_16
+	delay_16
+	walk_in_place_slow_down
+	step_end
+
+@ Upright and awake (east is its "normal" frame), staying on the ground.
+JadeRogue_Movement_SkyRayquazaWakes:
+	walk_in_place_left
+	delay_16
+	walk_in_place_right
+	delay_8
+	step_end
+
+JadeRogue_Movement_SkyRayquazaSleeps:
+	walk_in_place_slow_left
+	delay_16
+	delay_16
+	walk_in_place_slow_down
+	delay_16
+	step_end
+
+@ Zorua, 12,14 -> 12,12 -> 18,12 -> 18,9, beside the real Rayquaza, facing it.
+JadeRogue_Movement_SkyZoruaComesUp:
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	face_left
+	step_end
+
+@ The player (14,9) follows it with their eyes.
+JadeRogue_Movement_SkyPlayerWatchesZorua:
+	delay_16
+	delay_16
+	delay_16
+	face_right
+	step_end
+
+@ As vanilla's RayquazaFlyOff: upright, then up and away.
+JadeRogue_Movement_SkyWillFliesOff:
+	delay_16
+	walk_in_place_right
+	delay_8
+	walk_faster_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	step_end
+
+JadeRogue_Text_RayquazaCantWake:
+	.string "RAYQUAZA stirred… but it couldn't\n"
+	.string "wake up.\p"
+	.string "Its scales are scorched and cracked.\n"
+	.string "It's breathing weakly…$"
+
+JadeRogue_Text_ZoruaTookRayquazasShape:
+	.string "ZORUA took on RAYQUAZA's shape!$"
+
+JadeRogue_Text_ZoruasWillGrew:
+	.string "RAYQUAZA's roar washed over ZORUA…\p"
+	.string "Its power flowed into the illusion.\n"
+	.string "ZORUA's WILL grew stronger!$"
+
+JadeRogue_Text_ZoruaFlewToSootopolis:
+	.string "ZORUA flew off toward SOOTOPOLIS\n"
+	.string "in RAYQUAZA's shape…$"
+
+JadeRogue_Text_FollowToSootopolis:
+	.string "Better follow ZORUA to SOOTOPOLIS!$"
+
+JadeRogue_Text_RayquazaSleepsAgain:
+	.string "RAYQUAZA closed its eyes and sank\n"
+	.string "back into a deep slumber…$"
+
+JadeRogue_Text_RayquazaSlumbers:
+	.string "RAYQUAZA is in a deep slumber.\p"
+	.string "Its scales are scarred from a fierce\n"
+	.string "battle…$"

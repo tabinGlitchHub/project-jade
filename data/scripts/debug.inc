@@ -791,6 +791,65 @@ Debug_Text_JadeHideoutTest:
 	.string "ZORUA's fifth meeting is done.\l"
 	.string "Walk left and up for the sixth.$"
 
+@ Project Jade (G10-i): `jade.py play --pillar` starts on Sky Pillar's summit, one step below vanilla's Rayquaza
+@ trigger (14,9), with the vanilla story just after Wallace opened the pillar (Kyogre and Groudon in Sootopolis),
+@ seven badges and rogue Zorua meeting 6 done. The map loaded before the story was set; its clean layout and
+@ hidden objects already match. The scene ends in Sootopolis, for vanilla's Rayquaza scene.
+Debug_EventScript_JadePillarTest::
+	call Debug_EventScript_JadePillarTest_Setup
+	msgbox Debug_Text_JadePillarTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadePillarTest_Setup::
+	call Debug_EventScript_JadeHideoutTest_Setup
+	@ Meeting 6 done: Tabitha beaten in the fair fight.
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_FAIR
+	settrainerflag TRAINER_TABITHA_MAGMA_HIDEOUT
+	@ Vanilla, Seafloor Cavern: Kyogre awakened, Groudon and Kyogre fighting over Sootopolis.
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 1
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
+	setflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
+	setflag FLAG_SYS_WEATHER_CTRL
+	setflag FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN
+	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
+	setvar VAR_SEAFLOOR_CAVERN_STATE, 1
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAXIE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE
+	setflag FLAG_HIDE_SEAFLOOR_CAVERN_AQUA_GRUNTS
+	@ Cave of Origin, then Sky Pillar's door: Wallace opened it and went back to Sootopolis.
+	setflag FLAG_WALLACE_GOES_TO_SKY_PILLAR
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 4
+	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
+	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	setflag FLAG_VISITED_SOOTOPOLIS_CITY
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	callnative Debug_JadeRaisePartyLevel
+	.byte 45
+	special HealPlayerParty
+	return
+
+Debug_Text_JadePillarTest:
+	.string "Pillar test: SKY PILLAR's summit.\n"
+	.string "ZORUA's sixth meeting is done.\l"
+	.string "Walk up for the seventh.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

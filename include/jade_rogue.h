@@ -29,6 +29,9 @@ void JadeRogue_ApplyCatchHeldItem(struct Pokemon *mon);
 void JadeRogue_IsFollowerShown(void);
 // special: a followers' emote (VAR_0x8005, JADE_EMOTE_*) over the object VAR_0x8004 (G10-g).
 void JadeRogue_ObjectEmote(void);
+// special (waitstate): the object VAR_0x8004's palette pulses green twice (G10-i, Zorua's power-up at Sky Pillar).
+void JadeRogue_PulseObjectGreen(void);
+void JadeRogue_BlockSleepingRayquaza(void);
 // Meeting 6 (G10-h): Zorua in the player's party for Tabitha's fair double battle (specials, in script order).
 void JadeRogue_SetupFairFight(void);
 void JadeRogue_AddPartnerZorua(void);

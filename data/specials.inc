@@ -644,6 +644,8 @@ gSpecials::
 	def_special JadeRogue_ClearCatchHeldItem
 	def_special JadeRogue_IsFollowerShown
 	def_special JadeRogue_ObjectEmote
+	def_special JadeRogue_PulseObjectGreen, waitstate=1
+	def_special JadeRogue_BlockSleepingRayquaza
 	def_special JadeRogue_SetupFairFight
 	def_special JadeRogue_AddPartnerZorua
 	@ Project Jade, goal 11: the champion system (src/jade_champion.c)

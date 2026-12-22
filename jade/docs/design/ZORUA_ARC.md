@@ -147,7 +147,7 @@ player instead of against them or around them.
 - **Alternative:** Mt. Pyre's summit, where Zorua (as Archie) orders the grunts guarding the orbs to stand aside,
   so the player reaches the old couple before the orbs are taken. Weaker: it repeats meeting 5's trick.
 
-## 7. Sky Pillar: Rayquaza's stand-in  — *friend*
+## 7. Sky Pillar: Rayquaza's stand-in  — *friend* (built 2026-12-23, G10-i)
 
 The user's idea: at the top of Sky Pillar, Rayquaza is **injured from a fight with an "invader"** (Deoxys, revealed
 later) and stays in a resting state, not answering the player. Zorua comes up from behind and offers to do it
@@ -165,6 +165,13 @@ Refinements **(suggested)**:
 - **What this changes:** the real Rayquaza stays asleep and wounded at the top of Sky Pillar. It can't be met or
   caught until the Theta-Deoxys story (vanilla lets you catch it before the League). The invader's damage is the
   first hard evidence of the threat Zorua was watching the sky for.
+
+**Built (the user's picks, 2026-12-22; ROADMAP decision G10-i, KNOWLEDGE §4 "Rogue Zorua, meeting 7",
+`jade.py play --pillar`):** no tiny Rayquaza: Zorua becomes a full Rayquaza. The real one, which stays on the ground
+throughout, roars and gives it a power-up that **enhances its WILL** (a hint at the Condensed Will it holds later):
+the fake pulses green and is then shown with a green outline, and flies off. **Sootopolis stays vanilla:** no
+flicker, nobody notices, which downplays Zorua's bravery. At the end the real Rayquaza goes back to its slumber, and
+it can't be battled or caught until the Theta-Deoxys story.
 
 ## 8. Victory Road: it chooses you  — *friend*
 

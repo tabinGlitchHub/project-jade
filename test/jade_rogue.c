@@ -255,6 +255,39 @@ TEST("Rogue Zorua meeting 4: Sky Pillar's summit hides the vision's streak, and 
     VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
 }
 
+TEST("Rogue Zorua meeting 7: Sky Pillar's summit hides Zorua and its two Rayquaza shapes until the scene adds them (G10-i)")
+{
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_FAIR);
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_TEMP_13);
+    FlagClear(FLAG_TEMP_14);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_SkyPillarSetup;);
+    EXPECT(FlagGet(FLAG_TEMP_12));
+    EXPECT(FlagGet(FLAG_TEMP_13));
+    EXPECT(FlagGet(FLAG_TEMP_14));
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 7: after the stand-in, Rayquaza sleeps on the summit and can't be battled (G10-i)")
+{
+    u32 stage = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_NONE; }
+    PARAMETRIZE { stage = JADE_ROGUE_FAIR; }
+    PARAMETRIZE { stage = JADE_ROGUE_STANDIN; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    // Vanilla, after Sootopolis (VAR_SKY_PILLAR_STATE >= 2): the flown-off Rayquaza is gone, the still one waits.
+    FlagSet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA);
+    FlagSet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL);
+    FlagClear(FLAG_DEFEATED_RAYQUAZA);
+    RUN_OVERWORLD_SCRIPT(
+        call SkyPillar_Top_EventScript_TryShowRayquaza;
+        call JadeRogue_EventScript_SkyPillarKeepAsleep;
+    );
+    EXPECT_EQ(FlagGet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL), stage >= JADE_ROGUE_STANDIN);
+    EXPECT_EQ(FlagGet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA), stage < JADE_ROGUE_STANDIN);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
 TEST("Rogue Zorua meeting 5: the Weather Institute's 2F arms the fake Shelly at stage NET or STAR while Aqua is in (G10-g)")
 {
     u32 stage = 0, aquaGone = 0;

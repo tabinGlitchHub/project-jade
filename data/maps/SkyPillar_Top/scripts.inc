@@ -1,4 +1,5 @@
 SkyPillar_Top_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, JadeRogue_EventScript_SkyPillarOnLoad @ Project Jade (G10-i)
 	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_Top_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_Top_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SkyPillar_Top_OnWarp
@@ -23,6 +24,7 @@ SkyPillar_Top_OnTransition:
 	call JadeRogue_EventScript_SkyPillarSetup @ Project Jade (G10-f)
 	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_SetCleanLayout
 	call_if_ge VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_TryShowRayquaza
+	call JadeRogue_EventScript_SkyPillarKeepAsleep @ Project Jade (G10-i): after vanilla's, so it wins
 	end
 
 SkyPillar_Top_EventScript_SetCleanLayout::
@@ -92,6 +94,7 @@ SkyPillar_Top_EventScript_RanFromRayquaza2::
 	end
 
 SkyPillar_Top_EventScript_AwakenRayquaza::
+	goto_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_FAIR, JadeRogue_EventScript_SkyStandIn @ Project Jade (G10-i)
 	lockall
 	fadeoutbgm 1
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp

@@ -233,6 +233,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lisia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Zinnia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DrakeOrange;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeShadowOrb;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeRayquazaWill;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Deoxys;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BirthIslandStone;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brandon;
@@ -642,6 +643,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ZINNIA] =                   &gObjectEventGraphicsInfo_Zinnia, // Project Jade
     [OBJ_EVENT_GFX_DRAKE_ORANGE] =             &gObjectEventGraphicsInfo_DrakeOrange, // Project Jade
     [OBJ_EVENT_GFX_JADE_SHADOW_ORB] =          &gObjectEventGraphicsInfo_JadeShadowOrb, // Project Jade (G10-f)
+    [OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL] =       &gObjectEventGraphicsInfo_JadeRayquazaWill, // Project Jade (G10-i)
     [OBJ_EVENT_GFX_DEOXYS] =                   &gObjectEventGraphicsInfo_Deoxys,
     [OBJ_EVENT_GFX_DEOXYS_TRIANGLE] =          &gObjectEventGraphicsInfo_BirthIslandStone,
     [OBJ_EVENT_GFX_BRANDON] =                  &gObjectEventGraphicsInfo_Brandon,

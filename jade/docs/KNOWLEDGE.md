@@ -428,6 +428,41 @@ ROM, never as a ROM.
   compare with the same lookup. In battle tests the party is `PLAYER_PARTY` (the runner's copy, put into gParties
   when the battle starts) and test Pokémon share one personality unless their nature or gender differs.
 
+#### Rogue Zorua, meeting 7: Sky Pillar (G10-i)
+- `JadeRogue_EventScript_SkyStandIn` in `data/scripts/jade_rogue.inc` (after meeting 6). Stage 12 `JADE_ROGUE_STANDIN`.
+  Vanilla's `SkyPillar_Top_EventScript_AwakenRayquaza` (the 14,9 trigger) goes there first at stage FAIR. The scene
+  ends by setting vanilla's vars as the awakening would (`VAR_SOOTOPOLIS_CITY_STATE` 5, `VAR_SKY_PILLAR_STATE` 1,
+  `VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE` 1), but never removes the real Rayquaza (`LOCALID_RAYQUAZA_SLEEPING`, 14,7).
+- Objects: Zorua (12,14, `FLAG_TEMP_12`), the plain fake (`OBJ_EVENT_GFX_RAYQUAZA`, 18,9, `FLAG_TEMP_13`) and the
+  powered-up fake (`OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL`, 18,9, `FLAG_TEMP_14`); `JadeRogue_EventScript_SkyPillarSetup`
+  (meeting 4's) hides all three on every load. Zorua is swapped for the fake with `hideobjectat`/`showobjectat`.
+- **Rayquaza's frames** (`sAnimTable_Rayquaza`): south/north = coiled asleep, west = coiled with its mouth open,
+  east = upright, walking north = flying up. So `walk_in_place_slow_left` stirs it, `walk_in_place_right` stands it
+  up without leaving the ground, `walk_in_place_slow_down` puts it back to sleep.
+- **The green outline** is its own object (`graphics/object_events/pics/pokemon_old/jade_rayquaza_will.png`, made by
+  `jade/art/drafts/rayquaza_will/make_will.py` from `rayquaza_cutscene.png`): the 5 frames with a 2px ring in indices
+  1 (inner, pale lime) and 7 (outer, green), which vanilla's Rayquaza never uses, and its own palette
+  (`jade_rayquaza_will.pal`, a copy of `npc_3.pal` with those two changed; tag `OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_WILL`
+  0x1174), so the tint can't touch the real Rayquaza, which shares NPC 3 with the item ball.
+- **`special JadeRogue_PulseObjectGreen`** (`waitstate`; local id in `VAR_0x8004`): a task blends that object's
+  palette (`gSprites[...].oam.paletteNum`) toward `RGB(12,31,12)` and back with `BlendPalettes`, twice, peaking at
+  11/16 over 16 frames each way, then restores it and resumes the script.
+- **After the scene:** `JadeRogue_EventScript_SkyPillarKeepAsleep`, called last in Sky Pillar Top's OnTransition, keeps
+  the sleeping one shown and vanilla's battle Rayquaza (`FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL`, 14,6, shown from
+  `VAR_SKY_PILLAR_STATE` 2) hidden from stage STANDIN. The sleeping one's talk script,
+  `JadeRogue_EventScript_RayquazaSlumbers`, says it sleeps (before STANDIN it does nothing, as vanilla's 0x0).
+  The Theta-Deoxys story will lift this.
+- **A 64x64 object's footprint is its one tile:** the coiled frame is drawn at rows 16-45 of the canvas, whose bottom
+  sits on the object's tile, so the body shows over x 13-15, y 5-6 with only 14,7 solid. `JadeRogue_EventScript_SkyPillarOnLoad`
+  (Sky Pillar Top's ON_LOAD, from STANDIN while the sleeping one is shown) calls `special JadeRogue_BlockSleepingRayquaza`
+  (`MapGridSetMetatileImpassabilityAt` on those six tiles), and six sign bg_events there run the slumber text.
+  Expansion gives every object a shadow at its canvas bottom (`OW_OBJECT_VANILLA_SHADOWS FALSE`): `OBJ_EVENT_GFX_RAYQUAZA`
+  and the WILL fake have `SHADOW_SIZE_NONE` (vanilla had none), or it floats two tiles above its shadow.
+- **After the fly-off the scene warps the player to Sootopolis (43,32, Fly's landing tile)**, where vanilla's
+  `SootopolisCity_OnFrame` (`VAR_SKY_PILLAR_STATE` 1) starts the Rayquaza scene. `fadeinbgm` must come before the
+  `warp`: the warp waits for the music to stop, which a temporary `fadeoutbgm` never does, and the game hangs (found
+  in the headless replay).
+
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
   ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
@@ -555,6 +590,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   (`Debug_EventScript_JadeHideoutTest`): walk left and up the corridor for meeting 6 (G10-h). The party (six from
   the boot story) is raised to Lv32 (`callnative Debug_JadeRaisePartyLevel` with a level byte, `src/debug.c`).
   Maxie and Groudon are still ahead; only 4F is set up.
+- `jade play --pillar` (mode 16, `out/project-jade-pillar.gba`): a new game on Sky Pillar's summit one step below
+  vanilla's Rayquaza trigger (14,10), the Hideout boot's story with meeting 6 done (Tabitha beaten), vanilla's story
+  up to Wallace opening the pillar (Kyogre and Groudon in Sootopolis, `VAR_SOOTOPOLIS_CITY_STATE` 4), badges 1-7 and
+  the party at Lv45 (`Debug_EventScript_JadePillarTest`): walk up for meeting 7 (G10-i). The map loaded with state 0,
+  so its clean layout and hidden objects already match. The scene ends in Sootopolis for vanilla's Rayquaza scene.
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a

@@ -1,6 +1,6 @@
 // Project Jade developer test tools. Only reachable in non-release builds (DEBUG_OVERWORLD_MENU).
 //
-// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`, `--lisia`, `--soar`, `--lati`) copies the built ROM to out/project-jade-battle.gba
+// Boot ROMs: `jade.py play --battle` (or `--rogue`, `--dexnav`, `--riki`, `--lisia`, `--soar`, `--lati`, `--pillar`...) copies the built ROM to out/project-jade-battle.gba
 // (or -rogue.gba) and sets gJadeDevBootMode in the copy (its ROM address comes from the .map file), so that
 // ROM always matches the last build without a second compile. It skips the copyright screen, intro and
 // title screen and starts a new game:
@@ -38,6 +38,9 @@
 // - JADE_DEV_BOOT_HIDEOUT: in the Magma Hideout 4F, on the corridor below Tabitha, with the Shelly boot's story, rogue
 //   Zorua meeting 5 done and the party raised to Lv32 (Debug_EventScript_JadeHideoutTest): walk left and up
 //   for meeting 6 (G10-h). Only the hideout's 4F is set up; Maxie and Groudon are still ahead.
+// - JADE_DEV_BOOT_PILLAR: on Sky Pillar's summit, one step below vanilla's Rayquaza trigger (14,9), with the Hideout
+//   boot's story plus meeting 6 done, vanilla's story up to Wallace opening the pillar, seven badges and the party
+//   at Lv45 (Debug_EventScript_JadePillarTest): walk up for meeting 7 (G10-i).
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -72,6 +75,7 @@ extern const u8 Debug_EventScript_JadeNetTest[];
 extern const u8 Debug_EventScript_JadeMeteorTest[];
 extern const u8 Debug_EventScript_JadeShellyTest[];
 extern const u8 Debug_EventScript_JadeHideoutTest[];
+extern const u8 Debug_EventScript_JadePillarTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -110,6 +114,10 @@ extern const u8 Debug_EventScript_JadeHideoutTest[];
 // The Magma Hideout 4F, the corridor below Tabitha (25-30,12), out of the grunts' sight on row 13.
 #define BOOT_HIDEOUT_X 28
 #define BOOT_HIDEOUT_Y 12
+
+// Sky Pillar's summit, the corridor tile below vanilla's Rayquaza trigger (14,9).
+#define BOOT_PILLAR_X 14
+#define BOOT_PILLAR_Y 10
 
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
@@ -222,6 +230,13 @@ static void FieldCB_BootHideout(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootPillar(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadePillarTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -292,6 +307,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F), MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F), WARP_ID_NONE, BOOT_SHELLY_X, BOOT_SHELLY_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootShelly;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_PILLAR)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_TOP), MAP_NUM(MAP_SKY_PILLAR_TOP), WARP_ID_NONE, BOOT_PILLAR_X, BOOT_PILLAR_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootPillar;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_HIDEOUT)

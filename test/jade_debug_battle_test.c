@@ -218,6 +218,25 @@ TEST("Jade Hideout test setup is the Shelly boot's story with rogue Zorua meetin
         EXPECT_GE(GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), 32);
 }
 
+TEST("Jade Pillar test setup is the Hideout boot's story with meeting 6 done and Rayquaza still asleep (G10-i)")
+{
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadePillarTest_Setup;
+    );
+
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_FAIR);
+    EXPECT(HasTrainerBeenFought(TRAINER_TABITHA_MAGMA_HIDEOUT));
+    // Vanilla's summit trigger is armed: Wallace opened the pillar, Rayquaza hasn't been woken.
+    EXPECT_EQ(VarGet(VAR_SOOTOPOLIS_CITY_STATE), 4);
+    EXPECT_EQ(VarGet(VAR_SKY_PILLAR_STATE), 0);
+    EXPECT_EQ(VarGet(VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE), 0);
+    EXPECT(FlagGet(FLAG_BADGE07_GET));
+    EXPECT(!FlagGet(FLAG_BADGE08_GET));
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+        EXPECT_GE(GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), 45);
+}
+
 TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")
 {
     ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full

@@ -3774,7 +3774,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rayquaza = {
     .width = 64,
     .height = 64,
     .paletteSlot = PALSLOT_NPC_3,
-    .shadowSize = SHADOW_SIZE_M,
+    .shadowSize = SHADOW_SIZE_NONE, // Project Jade (G10-i): the drawn body sits high in its 64x64 canvas; a shadow at the canvas bottom made it float
     .inanimate = FALSE,
     .tracks = TRACKS_FOOT,
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
@@ -4523,6 +4523,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeShadowOrb = {
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Inanimate,
     .images = gFieldEffectObjectPicTable_BallLight,
+};
+
+// Project Jade (G10-i): Zorua as Rayquaza after the real one lent it its power: Rayquaza's frames and animations
+// with a green glow outline, in its own palette (NPC palette 3 plus the outline), so tinting it leaves the real one be.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeRayquazaWill = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_WILL,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE, // Project Jade (G10-i): the drawn body sits high in its 64x64 canvas; a shadow at the canvas bottom made it float
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Rayquaza,
+    .images = sPicTable_JadeRayquazaWill,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {

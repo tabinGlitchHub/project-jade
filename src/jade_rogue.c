@@ -6,16 +6,21 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_effect.h"
+#include "fieldmap.h"
 #include "follower_helper.h"
 #include "jade_rogue.h"
 #include "load_save.h"
+#include "palette.h"
 #include "pokemon.h"
+#include "script.h"
 #include "string_util.h"
+#include "task.h"
 #include "constants/battle.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
+#include "constants/rgb.h"
 
 // Project Jade, goal 10 (G10-a): the rogue Zorua side story. The scenes are in data/scripts/jade_rogue.inc;
 // this is the engine side: the hidden TM pocket and the chase battle rules.
@@ -130,6 +135,66 @@ void JadeRogue_ObjectEmote(void)
     ObjectEventGetLocalIdAndMap(&gObjectEvents[objectEventId], &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
     gFieldEffectArguments[7] = gSpecialVar_0x8005 % FOLLOWER_EMOTION_LENGTH;
     FieldEffectStart(FLDEFF_EMOTE);
+}
+
+// G10-i: the real Rayquaza's power flowing into Zorua. The palette of the current map's object VAR_0x8004 (its own
+// palette: OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL) blends toward green and back, JADE_GREEN_PULSES times, peaking at
+// JADE_GREEN_PEAK/16 (the user's pick from jade/art/drafts/rayquaza_will/will_mock.png: 70%). A `waitstate` special.
+#define JADE_GREEN_PULSES     2
+#define JADE_GREEN_PEAK      11 // of 16
+#define JADE_GREEN_RISE      16 // frames from none to the peak
+#define JADE_GREEN           RGB(12, 31, 12)
+
+#define tPaletteNum data[0]
+#define tFrame      data[1]
+
+static void Task_JadeRogue_PulseGreen(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 phase = tFrame % (2 * JADE_GREEN_RISE);
+    u32 rise = (phase < JADE_GREEN_RISE) ? phase : 2 * JADE_GREEN_RISE - phase;
+
+    if (tFrame >= JADE_GREEN_PULSES * 2 * JADE_GREEN_RISE)
+    {
+        BlendPalettes(1u << (16 + tPaletteNum), 0, JADE_GREEN);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
+    BlendPalettes(1u << (16 + tPaletteNum), rise * JADE_GREEN_PEAK / JADE_GREEN_RISE, JADE_GREEN);
+    tFrame++;
+}
+
+void JadeRogue_PulseObjectGreen(void)
+{
+    u32 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    u8 taskId;
+
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    taskId = CreateTask(Task_JadeRogue_PulseGreen, 80);
+    gTasks[taskId].tPaletteNum = gSprites[gObjectEvents[objectEventId].spriteId].oam.paletteNum;
+    gTasks[taskId].tFrame = 0;
+}
+
+#undef tPaletteNum
+#undef tFrame
+
+// G10-i: from stage STANDIN, Sky Pillar's summit keeps the real Rayquaza asleep at 14,7 (LOCALID_RAYQUAZA_SLEEPING). Its
+// picture draws the coiled body over x 13-15, y 5-6, above its own tile; make those tiles solid (ON_LOAD).
+#define SLEEPING_RAYQUAZA_X 14
+#define SLEEPING_RAYQUAZA_Y 7
+
+void JadeRogue_BlockSleepingRayquaza(void)
+{
+    for (s32 y = SLEEPING_RAYQUAZA_Y - 2; y < SLEEPING_RAYQUAZA_Y; y++)
+    {
+        for (s32 x = SLEEPING_RAYQUAZA_X - 1; x <= SLEEPING_RAYQUAZA_X + 1; x++)
+            MapGridSetMetatileImpassabilityAt(x + MAP_OFFSET, y + MAP_OFFSET, TRUE);
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------

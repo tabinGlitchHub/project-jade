@@ -1,4 +1,4 @@
-# Session handoff (2026-12-22)
+# Session handoff (2026-12-23)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -18,6 +18,40 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-23 (goal 10: rogue Zorua meeting 7, Sky Pillar)
+
+Built and tested headless, **first playtest done, two fixes awaiting a re-playtest, not committed**: `py jade/tools/jade.py play --pillar` (mode 16) boots on
+Sky Pillar's summit one step below the Rayquaza trigger, with meeting 6 done, Kyogre and Groudon in Sootopolis, seven
+badges and the party at Lv45; walk up one step. Decision G10-i, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 7".
+
+- **The user picked:** the real Rayquaza sleeps until Theta-Deoxys; Zorua becomes a full Rayquaza; the real one roars
+  and powers up its WILL (a green pulse, then a green outline: "Glow 2px" and "as shown" from
+  `jade/art/drafts/rayquaza_will/will_mock.png`); it flies off; Sootopolis stays vanilla (no flicker); the real one stays
+  grounded and goes back to sleep.
+- **Built:** stage 12 `JADE_ROGUE_STANDIN`; the new object `OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL` (64x64, 5 frames, own
+  palette tag 0x1174; `make_will.py` writes the png and pal); `special JadeRogue_PulseObjectGreen`; 3 objects on Sky
+  Pillar Top; vanilla's awakening goes to `JadeRogue_EventScript_SkyStandIn` at stage FAIR; after it,
+  `SkyPillarKeepAsleep` keeps vanilla's battle Rayquaza hidden and the sleeping one shown; it got a talk script.
+- **Tests:** `test/jade_rogue.c` (+2; 19/19), `test/jade_debug_battle_test.c` (+1; 11/11).
+- **Full `check` 2026-12-23:** 5843 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, the same 3 assumptions; 6266 total).
+- **Headless replay** (`pillar_replay.sh`/`patch_pillar.py` in the session scratchpad, boot at 14,9 straight into the
+  awakening, auto-A): the whole scene to `releaseall`. Zorua ends at 18,9 facing west; the plain fake is shown there,
+  then the WILL fake (palette slot 3, its own) pulses twice at 11/16 and flies to 18,2 and is removed; the real Rayquaza
+  is upright (east) during it and asleep (south) at the end; vars end Sootopolis 5, Sky Pillar 1, cry done 1, stage 12.
+  No follower was out on the summit in the replay.
+- **First playtest (user, 2026-12-23):** the Zorua and Rayquaza animations look fine. Two issues, fixed:
+  (1) Rayquaza seemed to levitate: expansion's every-object shadow sat at its 64x64 canvas bottom, two tiles below the
+  coiled body, and only that tile was solid, so the player walked over the body and could talk only to the shadow.
+  Now no shadow on the Rayquaza objects, the body tiles (13-15, 5-6) are made solid on load from stage STANDIN, and
+  sign events there give the slumber text. (2) Sootopolis's scene didn't follow (vanilla waits for the player to go
+  there): the scene now warps the player to Sootopolis's Pokémon Center door, and vanilla's scene starts.
+  Replays: the scene runs on into Sootopolis's whole vanilla scene (it first hung at the warp: `fadeinbgm` had been
+  dropped, fixed); a later visit (stage STANDIN, after Sootopolis) shows the six body tiles solid.
+- **Full `check` after the fixes (2026-12-23):** 5843 passed, 0 failed (the same 3 assumptions; 6266 total).
+- **For the re-playtest:** Rayquaza no longer floating; walking round it and talking from each side; the warp and
+  Sootopolis's scene; the summit after Sootopolis (asleep, no battle).
+- **Next:** the user's playtest, then commit when asked; then meeting 8 (Victory Road's exit, ZORUA_ARC §8).
 
 ## Session 2026-12-22, late night (goal 10: rogue Zorua meeting 6, the Magma Hideout)
 
@@ -225,7 +259,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline** (goal 10): meetings 2-5 built and playtested 2026-12-22; meeting 6 built and playtested 2026-12-22 (`play --hideout`); meetings 7-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
+2. **Zorua plotline** (goal 10): meetings 2-5 built and playtested 2026-12-22; meeting 6 built and playtested 2026-12-22 (`play --hideout`); meeting 7 built 2026-12-23 (`play --pillar`, awaiting a playtest); meeting 8 per ZORUA_ARC.md next, the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.
