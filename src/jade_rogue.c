@@ -3,9 +3,12 @@
 #include "battle_util.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_effect.h"
+#include "follower_helper.h"
 #include "jade_rogue.h"
 #include "pokemon.h"
 #include "constants/battle.h"
+#include "constants/field_effects.h"
 #include "constants/items.h"
 
 // Project Jade, goal 10 (G10-a): the rogue Zorua side story. The scenes are in data/scripts/jade_rogue.inc;
@@ -103,4 +106,17 @@ void JadeRogue_IsFollowerShown(void)
 {
     struct ObjectEvent *follower = GetFollowerObject();
     gSpecialVar_Result = follower != NULL && !follower->invisible;
+}
+
+// The followers' music-note emote over the current map's object VAR_0x8004 (a local id); a script waits for it with
+// `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only have "!", "?", "!!", "X" and the heart.
+void JadeRogue_EmoteMusicNote(void)
+{
+    u32 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return;
+    ObjectEventGetLocalIdAndMap(&gObjectEvents[objectEventId], &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
+    gFieldEffectArguments[7] = FOLLOWER_EMOTION_MUSIC;
+    FieldEffectStart(FLDEFF_EMOTE);
 }

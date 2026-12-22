@@ -86,7 +86,7 @@ Magma/Aqua scene; the fake Cozmo is an optional talk, under a shaft of light (th
 camera pans up the light for the falling star; the Star Piece is an item ball. After the first playtest (the pan
 showed no sky) the user asked for a hint that the invaders and Rayquaza are already fighting, and that this is where
 Rayquaza is injured: the pan became a **vision at Sky Pillar** (Rayquaza rises and beams straight down at a dark shadowy
-orb below it, Deoxys unshown and unnamed; the streak dodges and strikes it, and Rayquaza sinks hurt; "Far above the
+orb below it, Deoxys unshown and unnamed; the shadow dodges and strikes it, and Rayquaza sinks hurt; "Far above the
 clouds… something is fighting."). This moves meeting 7's reveal ("something injured
 Rayquaza") earlier as a hint. Details in ROADMAP goal 10 and KNOWLEDGE §4.
 
@@ -99,7 +99,12 @@ leave, yet "Prof. Cozmo" is still standing by the waterfall, staring up through 
 - **Why here:** Zorua copies the one person in Hoenn who studies meteorites, to "say" something it can't say.
   It's the first sky beat. The player now finds Zorua interesting: it's trying to tell them something.
 
-## 5. Weather Institute: the wrong Shelly  — *trustworthy* (kept)
+## 5. Weather Institute: the wrong Shelly  — *trustworthy* (kept; built 2026-12-22, G10-g)
+
+**Built** with the user's picks (2026-12-22): it plays whether or not meeting 4 was seen; the fake sends the two
+grunts by the stairs away; the real Shelly walks into view and goes back; Zorua dashes down the stairs. The fake
+comes up the stairs behind the player and shoves them aside, and hides beside the bookshelf; the wink is the
+followers' music-note emote. Details in ROADMAP goal 10 and KNOWLEDGE §4.
 
 **Route 119, the Team Aqua takeover (badge 5).** On the Institute's 2F, before the player gets far, "Shelly"
 marches in from the stairs: "Change of plan! Everyone to MT. PYRE, now!" Two of the grunts leave at a run (the

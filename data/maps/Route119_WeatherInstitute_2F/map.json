@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "Route119_WeatherInstitute_2F_EventScript_Grunt2",
-      "flag": "FLAG_HIDE_ROUTE_119_TEAM_AQUA"
+      "flag": "FLAG_TEMP_13"
     },
     {
       "local_id": "LOCALID_WEATHER_INSTITUTE_2F_GRUNT_2",
@@ -123,7 +123,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Route119_WeatherInstitute_2F_EventScript_Grunt5",
-      "flag": "FLAG_HIDE_ROUTE_119_TEAM_AQUA"
+      "flag": "FLAG_TEMP_13"
     },
     {
       "local_id": "LOCALID_JADE_ITEM_22",
@@ -138,6 +138,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_DUBIOUS_DISC",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_22"
+    },
+    {
+      "local_id": "LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 17,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZORUA)",
+      "x": 15,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_12"
     }
   ],
   "warp_events": [
@@ -149,6 +177,16 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_TEMP_8",
+      "var_value": "1",
+      "script": "JadeRogue_EventScript_WeatherFakeShelly"
+    }
+  ],
   "bg_events": []
 }

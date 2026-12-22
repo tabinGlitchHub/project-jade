@@ -376,6 +376,26 @@ ROM, never as a ROM.
 - **Emote over the follower:** `special JadeRogue_IsFollowerShown` (VAR_RESULT) before
   `applymovement OBJ_EVENT_ID_FOLLOWER, …`; with no follower out, waiting on its movement would hang.
 
+#### Rogue Zorua, meeting 5: the Weather Institute (G10-g)
+- Scenes in `data/scripts/jade_rogue.inc` (after meeting 4). Stage 10 `JADE_ROGUE_SHELLY`. Plays from stage NET or
+  STAR, so skipping the optional meeting 4 doesn't stop the arc (meeting 4's fake Cozmo is hidden from STAR on).
+- `JadeRogue_EventScript_WeatherSetup` (first call in 2F's OnTransition) arms `VAR_TEMP_8` while Aqua holds the
+  Institute (`VAR_WEATHER_INSTITUTE_STATE` 0, `FLAG_HIDE_ROUTE_119_TEAM_AQUA` clear); a coord event on 17,2 (the tile
+  below the stairs) starts the scene. The fake Shelly (17,1, `FLAG_TEMP_11`, the same AQUA_MEMBER_F sprite as Shelly)
+  and Zorua (15,2, `FLAG_TEMP_12`) are added by the scene.
+- **Sending vanilla trainers away for good:** the two grunts by the stairs (`_2F_GRUNT_1` 15,6 and `_2F_GRUNT_4` 19,6)
+  had `FLAG_HIDE_ROUTE_119_TEAM_AQUA`, which also hides Shelly, so they now use `FLAG_TEMP_13`, and the setup sets it
+  when that Aqua flag is set (vanilla's hide, copied) or once the stage is SHELLY (they fled). Their trainer flags
+  stay unset: hidden objects can't battle. Vanilla's `removeobject` of them after Shelly's defeat still works.
+- **Objects out of view aren't spawned:** Shelly (4,6) is beyond the camera's range from the stairs, so the scene
+  `addobject`s her before `applymovement`; moving an object that isn't spawned hangs the following `waitmovement`.
+- **Flicker without re-adding:** `hideobjectat`/`showobjectat` swap the fake and Zorua where they stand
+  (`removeobject` + `addobject` would put the fake back on its template tile).
+- **Music-note emote:** `special JadeRogue_EmoteMusicNote` (local id in `VAR_0x8004`) starts `FLDEFF_EMOTE` with
+  `FOLLOWER_EMOTION_MUSIC` over any object on the map; wait with `waitfieldeffect FLDEFF_EMOTE`. Movement scripts only
+  have "!", "?", "!!", "X" and the heart. The follower sheet (`graphics/misc/emotes.png`) also has happy, neutral, sad,
+  upset, angry, pensive, love, surprise, curious and poisoned frames, reachable the same way.
+
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
   ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
@@ -494,6 +514,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Magma/Aqua scene's trigger (G10-f), the Net boot's story with rogue Zorua meeting 3 done
   (`Debug_EventScript_JadeMeteorTest`): walk left for the vanilla scene; Cozmo leaves; the second Cozmo waits in the
   north-east nook (24,13), reached by the steps at 27,16.
+- `jade play --shelly` (mode 14, `out/project-jade-shelly.gba`): a new game in the Weather Institute 1F below the
+  stairs (17,2), the Meteor boot's story with rogue Zorua meeting 4 done and Team Aqua inside
+  (`Debug_EventScript_JadeShellyTest`): go up and step off the stairs for meeting 5 (G10-g). Only the Institute is set
+  up; the story outside is the Meteor boot's. Test extra: a Lv35 Manectric for Shelly's battle.
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a

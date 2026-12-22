@@ -6,7 +6,7 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything up to 2026-12-22 (Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g) is committed and pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
+- **Git:** everything up to Zorua meeting 4 and Drake's sprites (`ee0dda162b`, 2026-12-22) is committed and pushed, and meeting 5 after it (2026-12-22). Earlier: Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g, all pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
   introduction and contest entry, Condensed Will, the Lisia/Zinnia sprites, the quest drafts), so a cloud session can work
   from GitHub. `.claude/` (local Claude settings) stays untracked. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
   Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
@@ -18,6 +18,22 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-22, night (goal 10: rogue Zorua meeting 5, the Weather Institute)
+
+Built, tested headless, **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --shelly` (mode 14) boots in
+the Weather Institute 1F below the stairs with meeting 4 done and Team Aqua inside; go up and step off the stairs.
+Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
+
+- **User's picks:** always after meeting 3 (meeting 4 optional), the two grunts by the stairs leave, the real Shelly
+  walks into view, Zorua dashes down the stairs.
+- **Built:** stage 10 `JADE_ROGUE_SHELLY`; `special JadeRogue_EmoteMusicNote` (the followers' music note over any
+  object); the two stair grunts' object flag moved to `FLAG_TEMP_13` (the setup copies vanilla's Aqua hide onto it).
+- **Tests:** `test/jade_rogue.c` (+1, six cases), `test/jade_debug_battle_test.c` (+1); headless replay of the whole
+  scene (it first hung: Shelly at 4,6 is out of view and wasn't spawned; the scene now adds her).
+  Full `check` 2026-12-22: 5834 passed, 0 failed (the same 3 assumptions; 6257 total).
+- **Next:** meeting 6 (Magma Hideout, Tabitha's fair double battle with Zorua in the party,
+  Zinnia as "???"; QUEST_DRAFTS.md §4).
 
 ## Session 2026-12-22, Drake's sprites (G20-b), alongside uncommitted Zorua work
 
@@ -36,7 +52,7 @@ flight. Replace it at the end of each session.
 
 ## Session 2026-12-22, evening (goal 10: rogue Zorua meeting 4, Meteor Falls)
 
-Built, tested headless, **not playtested, not committed**: `py jade/tools/jade.py play --meteor` (mode 13) boots in
+Built, tested headless, **playtested by the user ("works")**, pushed as `ee0dda162b`: `py jade/tools/jade.py play --meteor` (mode 13) boots in
 Meteor Falls 1F before the Magma/Aqua scene with meeting 3 done; walk left. Decision G10-f, ROADMAP goal 10,
 KNOWLEDGE §4 "Rogue Zorua, meeting 4".
 
@@ -160,7 +176,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested, meeting 4 built (playtest with `play --meteor`) 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
+2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested, meeting 4 built and playtested, meeting 5 built and playtested 2026-12-22; meetings 6-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.

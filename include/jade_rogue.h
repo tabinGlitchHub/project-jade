@@ -27,5 +27,6 @@ struct Pokemon;
 void JadeRogue_ApplyCatchHeldItem(struct Pokemon *mon);
 // special: VAR_RESULT = TRUE if the player's following Pokémon is out and shown (G10-f, for an emote over it).
 void JadeRogue_IsFollowerShown(void);
+void JadeRogue_EmoteMusicNote(void);
 
 #endif // GUARD_JADE_ROGUE_H

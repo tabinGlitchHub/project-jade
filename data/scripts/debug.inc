@@ -738,6 +738,30 @@ Debug_Text_JadeMeteorTest:
 	.string "third meeting is done. Walk left for\l"
 	.string "TEAM MAGMA, then find the fourth.$"
 
+@ Project Jade (G10-g): `jade.py play --shelly` starts in the Weather Institute 1F below the stairs, Team Aqua still
+@ inside (VAR_WEATHER_INSTITUTE_STATE 0), rogue Zorua meeting 4 done. Only the Institute is set up: the story outside
+@ is the Meteor boot's. A Lv35 Manectric is added for Shelly's battle.
+Debug_EventScript_JadeShellyTest::
+	call Debug_EventScript_JadeShellyTest_Setup
+	msgbox Debug_Text_JadeShellyTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeShellyTest_Setup::
+	call Debug_EventScript_JadeMeteorTest_Setup
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR
+	setvar VAR_WEATHER_INSTITUTE_STATE, 0
+	clearflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	givemon SPECIES_MANECTRIC, 35, move1=MOVE_THUNDERBOLT, move2=MOVE_BITE, move3=MOVE_QUICK_ATTACK, move4=MOVE_THUNDER_WAVE
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeShellyTest:
+	.string "Shelly test: WEATHER INSTITUTE.\n"
+	.string "ZORUA's fourth meeting is done.\l"
+	.string "Go upstairs for the fifth.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

@@ -186,6 +186,19 @@ TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are d
     EXPECT(!CheckBagHasItem(ITEM_TM_DAZZLING_GLEAM, 1));
 }
 
+TEST("Jade Shelly test setup is the Meteor boot's story with rogue Zorua meeting 4 done and Aqua in the Weather Institute (G10-g)")
+{
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeShellyTest_Setup;
+    );
+
+    EXPECT(FlagGet(FLAG_DELIVERED_DEVON_GOODS));
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_STAR);
+    EXPECT_EQ(VarGet(VAR_WEATHER_INSTITUTE_STATE), 0);
+    EXPECT(!FlagGet(FLAG_HIDE_ROUTE_119_TEAM_AQUA));
+    EXPECT_EQ(GetMonData(&gPlayerParty[CalculatePlayerPartyCount() - 1], MON_DATA_SPECIES), SPECIES_MANECTRIC);
+}
+
 TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")
 {
     RUN_OVERWORLD_SCRIPT(

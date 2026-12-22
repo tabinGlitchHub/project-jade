@@ -15,5 +15,7 @@
 // Meeting 4 (G10-f): Meteor Falls, after the Magma/Aqua scene.
 #define JADE_ROGUE_VISION     8 // only during the scene: the vision at Sky Pillar and the warp back to Meteor Falls
 #define JADE_ROGUE_STAR       9 // the player talked to the second Prof. Cozmo, saw the vision; Zorua left a Star Piece
+// Meeting 5 (G10-g): the Weather Institute's 2F while Team Aqua holds it. Plays from NET or STAR (meeting 4 is optional).
+#define JADE_ROGUE_SHELLY    10 // a fake Shelly sent the two grunts by the stairs to Mt. Pyre; it was Zorua
 
 #endif // GUARD_CONSTANTS_JADE_ROGUE_H

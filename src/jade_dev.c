@@ -32,6 +32,9 @@
 // - JADE_DEV_BOOT_METEOR: in Meteor Falls 1F, two steps east of the Magma/Aqua scene's trigger (14,18), with the Net
 //   boot's story and rogue Zorua meeting 3 done (Debug_EventScript_JadeMeteorTest): walk left for the vanilla scene,
 //   then Cozmo leaves and the second Cozmo waits in the north-east nook (G10-f).
+// - JADE_DEV_BOOT_SHELLY: in the Weather Institute 1F, below the stairs, with the Meteor boot's story, rogue Zorua
+//   meeting 4 done and Team Aqua still holding the Institute (Debug_EventScript_JadeShellyTest): go up the stairs
+//   and step off them for meeting 5 (G10-g). Only the Institute is set up; the story outside stops at Slateport.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -64,6 +67,7 @@ extern const u8 Debug_EventScript_JadeLisiaTest[];
 extern const u8 Debug_EventScript_JadeGraniteTest[];
 extern const u8 Debug_EventScript_JadeNetTest[];
 extern const u8 Debug_EventScript_JadeMeteorTest[];
+extern const u8 Debug_EventScript_JadeShellyTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -94,6 +98,10 @@ extern const u8 Debug_EventScript_JadeMeteorTest[];
 // Meteor Falls 1F, on the ledge two tiles east of the Magma scene's trigger (14,18).
 #define BOOT_METEOR_X 16
 #define BOOT_METEOR_Y 18
+
+// The Weather Institute 1F, the tile below the stairs up (17,1), out of the grunt at 15,3's sight (he looks west).
+#define BOOT_SHELLY_X 17
+#define BOOT_SHELLY_Y 2
 
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
@@ -192,6 +200,13 @@ static void FieldCB_BootMeteor(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootShelly(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeShellyTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -255,6 +270,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_METEOR_FALLS_1F_1R), MAP_NUM(MAP_METEOR_FALLS_1F_1R), WARP_ID_NONE, BOOT_METEOR_X, BOOT_METEOR_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootMeteor;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SHELLY)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F), MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F), WARP_ID_NONE, BOOT_SHELLY_X, BOOT_SHELLY_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootShelly;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_NET)

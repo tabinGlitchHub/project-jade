@@ -245,3 +245,34 @@ TEST("Rogue Zorua meeting 4: Sky Pillar's summit hides the vision's streak, and 
     FlagClear(FLAG_TEMP_HIDE_FOLLOWER);
     VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
 }
+
+TEST("Rogue Zorua meeting 5: the Weather Institute's 2F arms the fake Shelly at stage NET or STAR while Aqua is in (G10-g)")
+{
+    u32 stage = 0, aquaGone = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_KADABRA; aquaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_NET;     aquaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_STAR;    aquaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_SHELLY;  aquaGone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_STAR;    aquaGone = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_SHELLY;  aquaGone = TRUE; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    if (aquaGone)
+    {
+        FlagSet(FLAG_HIDE_ROUTE_119_TEAM_AQUA);
+        VarSet(VAR_WEATHER_INSTITUTE_STATE, 1);
+    }
+    VarSet(VAR_TEMP_8, 0);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_TEMP_13);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_WeatherSetup;);
+
+    EXPECT(FlagGet(FLAG_TEMP_11)); // the fake Shelly and Zorua show only when the scene adds them
+    EXPECT(FlagGet(FLAG_TEMP_12));
+    // The two grunts by the stairs: gone with the rest of Aqua, or for good once the fake sent them off.
+    EXPECT_EQ(FlagGet(FLAG_TEMP_13), aquaGone || stage == JADE_ROGUE_SHELLY);
+    EXPECT_EQ(VarGet(VAR_TEMP_8), !aquaGone && (stage == JADE_ROGUE_NET || stage == JADE_ROGUE_STAR));
+    FlagClear(FLAG_HIDE_ROUTE_119_TEAM_AQUA);
+    VarSet(VAR_WEATHER_INSTITUTE_STATE, 0);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}

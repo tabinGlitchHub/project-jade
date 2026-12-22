@@ -1101,3 +1101,235 @@ JadeRogue_Text_ZoruaLooksAtYou:
 JadeRogue_Text_NoTrick:
 	.string "ZORUA left without playing a single\n"
 	.string "trick…$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Meeting 5 (G10-g): the Weather Institute's 2F while Team Aqua holds it (VAR_WEATHER_INSTITUTE_STATE 0). Armed on
+@ any 2F load at stage NET or STAR (meeting 4 is optional), it runs when the player steps off the stairs onto 17,2.
+@ A "Shelly" (Zorua) comes up the stairs behind the player, shoves them aside (18,2) and orders the two grunts by the
+@ stairs (15,6 and 19,6) to Mt. Pyre; they run down the stairs and are gone for good, unbattled. The fake slips
+@ beside the bookshelf (15,2). The real Shelly storms out of the back room (4,6 -> 12,6), can't find her grunts, and
+@ goes back; her battle is vanilla's. The fake flickers into Zorua, which winks (the followers' music note) and
+@ dashes down the stairs.
+@ Objects: the fake Shelly (17,1) FLAG_TEMP_11, Zorua (15,2) FLAG_TEMP_12, the two stair grunts FLAG_TEMP_13 (was
+@ FLAG_HIDE_ROUTE_119_TEAM_AQUA, which vanilla still sets when Aqua leave; this setup copies it onto FLAG_TEMP_13).
+JadeRogue_EventScript_WeatherSetup::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	call_if_set FLAG_HIDE_ROUTE_119_TEAM_AQUA, JadeRogue_EventScript_WeatherHideStairGrunts
+	call_if_ge VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SHELLY, JadeRogue_EventScript_WeatherHideStairGrunts
+	goto_if_set FLAG_HIDE_ROUTE_119_TEAM_AQUA, JadeRogue_EventScript_Return
+	goto_if_ne VAR_WEATHER_INSTITUTE_STATE, 0, JadeRogue_EventScript_Return
+	goto_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET, JadeRogue_EventScript_WeatherArm
+	goto_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR, JadeRogue_EventScript_WeatherArm
+	return
+
+JadeRogue_EventScript_WeatherArm::
+	setvar VAR_TEMP_8, 1
+	return
+
+JadeRogue_EventScript_WeatherHideStairGrunts::
+	setflag FLAG_TEMP_13
+	return
+
+JadeRogue_EventScript_WeatherFakeShelly::
+	lockall
+	playse SE_EXIT
+	addobject LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY
+	delay 16
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	msgbox JadeRogue_Text_FakeShellyMoveIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, JadeRogue_Movement_WeatherShoved
+	waitmovement 0
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY, JadeRogue_Movement_WeatherFakeWalkIn
+	waitmovement 0
+	turnobject LOCALID_PLAYER, DIR_SOUTH
+	msgbox JadeRogue_Text_FakeShellyOrders, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4, Common_Movement_ExclamationMark
+	waitmovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1
+	waitmovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4
+	msgbox JadeRogue_Text_GruntsAyeAye, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1, JadeRogue_Movement_WeatherGrunt1Leaves
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4, JadeRogue_Movement_WeatherGrunt4Leaves
+	waitmovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1
+	playse SE_EXIT
+	removeobject LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1
+	waitmovement LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4
+	playse SE_EXIT
+	removeobject LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY, JadeRogue_Movement_WeatherFakeHides
+	waitmovement 0
+	delay 30
+	addobject LOCALID_WEATHER_INSTITUTE_2F_SHELLY  @ 4,6 is out of view, so she isn't spawned yet
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_SHELLY, JadeRogue_Movement_WeatherShellyStormsOut
+	waitmovement 0
+	turnobject LOCALID_PLAYER, DIR_WEST
+	msgbox JadeRogue_Text_RealShellyWho, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_SHELLY, JadeRogue_Movement_WeatherShellyLooksAround
+	waitmovement 0
+	msgbox JadeRogue_Text_RealShellyUseless, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_SHELLY, JadeRogue_Movement_WeatherShellyGoesBack
+	waitmovement 0
+	delay 30
+	addobject LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA
+	hideobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	call JadeRogue_EventScript_WeatherFlicker
+	call JadeRogue_EventScript_WeatherFlicker
+	call JadeRogue_EventScript_WeatherFlicker
+	removeobject LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY
+	showobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	setvar VAR_0x8004, LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA
+	special JadeRogue_EmoteMusicNote
+	waitfieldeffect FLDEFF_EMOTE
+	waitmoncry
+	special JadeRogue_IsFollowerShown
+	call_if_eq VAR_RESULT, TRUE, JadeRogue_EventScript_FollowerExclaims
+	applymovement LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, JadeRogue_Movement_WeatherZoruaDashes
+	waitmovement 0
+	removeobject LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA
+	msgbox JadeRogue_Text_ShellyWasZorua, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SHELLY
+	setvar VAR_TEMP_8, 0
+	releaseall
+	end
+
+@ Its illusion slips: Shelly -> Zorua -> Shelly. hideobjectat/showobjectat keep both where they stand (re-adding the
+@ fake would put it back on its template tile, the stairs).
+JadeRogue_EventScript_WeatherFlicker::
+	hideobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	showobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	delay 8
+	hideobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_ZORUA, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	showobjectat LOCALID_WEATHER_INSTITUTE_2F_ROGUE_SHELLY, MAP_ROUTE119_WEATHER_INSTITUTE_2F
+	delay 20
+	return
+
+JadeRogue_EventScript_FollowerExclaims::
+	applymovement OBJ_EVENT_ID_FOLLOWER, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+
+@ The player, 17,2 -> 18,2, still facing the stairs.
+JadeRogue_Movement_WeatherShoved:
+	lock_facing_direction
+	walk_fast_right
+	unlock_facing_direction
+	step_end
+
+@ The fake Shelly, 17,1 -> 17,4, facing the room.
+JadeRogue_Movement_WeatherFakeWalkIn:
+	walk_down
+	walk_down
+	walk_down
+	face_down
+	step_end
+
+@ The grunt at 15,6 -> 16,6 -> 16,3 -> 17,3 -> 17,1 (the stairs).
+JadeRogue_Movement_WeatherGrunt1Leaves:
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ The grunt at 19,6 -> 19,3 -> 17,3 -> 17,1, a little behind the first.
+JadeRogue_Movement_WeatherGrunt4Leaves:
+	delay_16
+	delay_8
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ The fake, 17,4 -> 15,2, beside the bookshelf.
+JadeRogue_Movement_WeatherFakeHides:
+	walk_diag_northwest
+	walk_diag_northwest
+	face_right
+	step_end
+
+@ The real Shelly, 4,6 -> 12,6.
+JadeRogue_Movement_WeatherShellyStormsOut:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+JadeRogue_Movement_WeatherShellyLooksAround:
+	face_up
+	delay_16
+	delay_8
+	face_down
+	delay_16
+	delay_8
+	face_right
+	delay_16
+	step_end
+
+@ 12,6 -> 4,6, back at her post facing the room.
+JadeRogue_Movement_WeatherShellyGoesBack:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+@ Zorua, 15,2 -> 17,2 -> 17,1 (the stairs), right past the player (18,2).
+JadeRogue_Movement_WeatherZoruaDashes:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+JadeRogue_Text_FakeShellyMoveIt:
+	.string "SHELLY: Out of my way, kid!$"
+
+JadeRogue_Text_FakeShellyOrders:
+	.string "SHELLY: Listen up, you two!\n"
+	.string "Change of plan!\p"
+	.string "Everyone to MT. PYRE! Now!\n"
+	.string "Move it, move it!$"
+
+JadeRogue_Text_GruntsAyeAye:
+	.string "GRUNTS: Aye aye, SHELLY!$"
+
+JadeRogue_Text_RealShellyWho:
+	.string "SHELLY: Hey! What's all the racket\n"
+	.string "out here?!\p"
+	.string "Where did my GRUNTS go?!\n"
+	.string "Who sent my team away?!$"
+
+JadeRogue_Text_RealShellyUseless:
+	.string "SHELLY: Hmph! Useless, the lot\n"
+	.string "of them!\p"
+	.string "I'll deal with them later!$"
+
+JadeRogue_Text_ShellyWasZorua:
+	.string "It was ZORUA!\p"
+	.string "It got two of the GRUNTS out of\n"
+	.string "the way…\p"
+	.string "…for you?$"
