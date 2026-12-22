@@ -1,6 +1,21 @@
 MeteorFalls_1F_1R_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MeteorFalls_1F_1R_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, MeteorFalls_1F_1R_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, MeteorFalls_1F_1R_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MeteorFalls_1F_1R_OnFrame
 	.byte 0
+
+MeteorFalls_1F_1R_OnWarp:
+	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_MeteorBackFromVision @ Project Jade (G10-f)
+	.2byte 0
+
+MeteorFalls_1F_1R_OnFrame:
+	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_MeteorAfterVision @ Project Jade (G10-f)
+	.2byte 0
+
+MeteorFalls_1F_1R_OnTransition:
+	call JadeRogue_EventScript_MeteorSetup @ Project Jade (G10-f): rogue Zorua, meeting 4
+	end
 
 MeteorFalls_1F_1R_OnLoad:
 	call_if_set FLAG_SYS_GAME_CLEAR, MeteorFalls_1F_1R_EventScript_OpenStevensCave
@@ -87,6 +102,7 @@ MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
 	setflag FLAG_MET_ARCHIE_METEOR_FALLS
 	setflag FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT
 	setvar VAR_METEOR_FALLS_STATE, 1
+	call_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET, JadeRogue_EventScript_MeteorCozmoLeaves @ Project Jade (G10-f)
 	releaseall
 	end
 

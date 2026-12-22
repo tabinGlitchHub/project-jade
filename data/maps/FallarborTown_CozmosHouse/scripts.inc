@@ -53,6 +53,7 @@ FallarborTown_CozmosHouse_EventScript_CozmosWife::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_RETURN, FallarborTown_CozmosHouse_EventScript_CozmoIsHappy
 	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, FallarborTown_CozmosHouse_EventScript_CozmoIsSad
+	goto_if_unset FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO, FallarborTown_CozmosHouse_EventScript_CozmoIsSad @ Project Jade (G10-f): he came home from Meteor Falls early
 	msgbox FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls, MSGBOX_DEFAULT
 	release
 	end

@@ -4146,6 +4146,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Zinnia = {
     .images = sPicTable_Zinnia,
 };
 
+// Project Jade: Drake of the Orange Islands
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DrakeOrange = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_DRAKE_ORANGE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_DrakeOrange,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Leaf = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_RED_LEAF,
@@ -4477,6 +4496,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BallLight = {
     .width = 32,
     .height = 32,
     .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = gFieldEffectObjectPicTable_BallLight,
+};
+
+// Project Jade (G10-f): the invader in Zorua's Sky Pillar vision, the light orb's pixels in a dark palette.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeShadowOrb = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_SHADOW_ORB,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
     .shadowSize = SHADOW_SIZE_NONE,
     .inanimate = TRUE,
     .tracks = TRACKS_NONE,

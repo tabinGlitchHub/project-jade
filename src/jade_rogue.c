@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_util.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "jade_rogue.h"
 #include "pokemon.h"
 #include "constants/battle.h"
@@ -94,4 +95,12 @@ bool32 JadeRogue_TryChaseFlee(void)
         }
     }
     return FALSE;
+}
+
+// Project Jade (G10-f): a scene only emotes over the follower when there is one to see; applymovement on a
+// missing follower would wait forever.
+void JadeRogue_IsFollowerShown(void)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    gSpecialVar_Result = follower != NULL && !follower->invisible;
 }

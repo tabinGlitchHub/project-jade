@@ -29,6 +29,9 @@
 // - JADE_DEV_BOOT_NET: in Slateport on the tile below the museum's door (G10-e), with the Lisia boot's story
 //   (the Devon Parts delivered, Scott's talk done) and rogue Zorua meeting 2 done (Debug_EventScript_JadeNetTest):
 //   meeting 3 starts when the message closes.
+// - JADE_DEV_BOOT_METEOR: in Meteor Falls 1F, two steps east of the Magma/Aqua scene's trigger (14,18), with the Net
+//   boot's story and rogue Zorua meeting 3 done (Debug_EventScript_JadeMeteorTest): walk left for the vanilla scene,
+//   then Cozmo leaves and the second Cozmo waits in the north-east nook (G10-f).
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -60,6 +63,7 @@ extern const u8 Debug_EventScript_JadeSurfTest[];
 extern const u8 Debug_EventScript_JadeLisiaTest[];
 extern const u8 Debug_EventScript_JadeGraniteTest[];
 extern const u8 Debug_EventScript_JadeNetTest[];
+extern const u8 Debug_EventScript_JadeMeteorTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -86,6 +90,10 @@ extern const u8 Debug_EventScript_JadeNetTest[];
 // Slateport City, the tile below the Oceanic Museum's left door (30,26), where the player comes out.
 #define BOOT_NET_X 30
 #define BOOT_NET_Y 27
+
+// Meteor Falls 1F, on the ledge two tiles east of the Magma scene's trigger (14,18).
+#define BOOT_METEOR_X 16
+#define BOOT_METEOR_Y 18
 
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
@@ -177,6 +185,13 @@ static void FieldCB_BootNet(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootMeteor(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeMeteorTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -233,6 +248,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE106), MAP_NUM(MAP_ROUTE106), WARP_ID_NONE, BOOT_GRANITE_X, BOOT_GRANITE_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootGranite;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_METEOR_FALLS_1F_1R), MAP_NUM(MAP_METEOR_FALLS_1F_1R), WARP_ID_NONE, BOOT_METEOR_X, BOOT_METEOR_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootMeteor;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_NET)

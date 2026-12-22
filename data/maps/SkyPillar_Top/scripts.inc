@@ -2,7 +2,12 @@ SkyPillar_Top_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_Top_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_Top_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SkyPillar_Top_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SkyPillar_Top_OnFrame
 	.byte 0
+
+SkyPillar_Top_OnFrame:
+	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_SkyVision @ Project Jade (G10-f): Zorua's vision
+	.2byte 0
 
 SkyPillar_Top_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SkyPillar_Top_EventScript_TryRemoveRayquaza
@@ -15,6 +20,7 @@ SkyPillar_Top_EventScript_TryRemoveRayquaza::
 	return
 
 SkyPillar_Top_OnTransition:
+	call JadeRogue_EventScript_SkyPillarSetup @ Project Jade (G10-f)
 	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_SetCleanLayout
 	call_if_ge VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_TryShowRayquaza
 	end
@@ -33,6 +39,7 @@ SkyPillar_Top_EventScript_ShowRayquaza::
 	return
 
 SkyPillar_Top_OnWarp:
+	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_SkyVisionHidePlayer @ Project Jade (G10-f): first, so it wins
 	map_script_2 VAR_SKY_PILLAR_STATE, 0, SkyPillar_Top_EventScript_RayquazaFaceDown
 	.2byte 0
 

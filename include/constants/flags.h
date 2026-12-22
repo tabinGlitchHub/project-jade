@@ -1334,7 +1334,7 @@
 #define FLAG_DEFEATED_ELITE_4_GLACIA                                0x4FD
 #define FLAG_DEFEATED_ELITE_4_DRAKE                                 0x4FE
 
-#define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
+#define FLAG_JADE_METEOR_STAR_PIECE                                 0x4FF // Project Jade (G10-f): the Star Piece ball Zorua left in Meteor Falls is gone (picked up); set while Zorua hasn't left it yet
 
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused

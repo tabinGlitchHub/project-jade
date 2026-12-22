@@ -127,7 +127,7 @@ def gif(name, F, tag, S=6):
     frames[0].save(f'{OUT}/{tag}_walk.gif', save_all=True, append_images=frames[1:], duration=133, loop=0)
 
 if __name__ == '__main__':
-    for name, tag in [('teal_girl_ai', 'lisia'), ('black_hair_ai', 'zinnia')]:
+    for name, tag in [('teal_girl_ai', 'lisia'), ('black_hair_ai', 'zinnia'), ('drake_orange_ai', 'drake_orange')]:
         F = build(name)
         for line in check(name, F): print(line)
         export(name, F, tag); compare(name, F, tag); gif(name, F, tag)

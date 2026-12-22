@@ -415,6 +415,8 @@ enum
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_LISIA, // Project Jade (G11); own art since the Lisia/Zinnia sprite pass
     OBJ_EVENT_GFX_ZINNIA, // Project Jade
+    OBJ_EVENT_GFX_DRAKE_ORANGE, // Project Jade: Drake of the Orange Islands
+    OBJ_EVENT_GFX_JADE_SHADOW_ORB, // Project Jade (G10-f): the invader in Zorua's Sky Pillar vision
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -557,6 +559,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_LISIA                   0x1170 // Project Jade (G11)
 #define OBJ_EVENT_PAL_TAG_ZINNIA                  0x1171 // Project Jade
+#define OBJ_EVENT_PAL_TAG_DRAKE_ORANGE            0x1172 // Project Jade
+#define OBJ_EVENT_PAL_TAG_JADE_SHADOW_ORB         0x1173 // Project Jade (G10-f)
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED              0x1125
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION   0x1126

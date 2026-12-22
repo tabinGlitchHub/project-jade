@@ -196,3 +196,52 @@ TEST("Rogue Zorua meeting 3: VAR_JADE_NO_BAG_USE closes the Bag in a wild battle
     EXPECT(!FlagGet(FLAG_JADE_NO_RUNNING));
     EXPECT(IsAllowedToUseBag());
 }
+
+TEST("Rogue Zorua meeting 4: Meteor Falls shows the second Cozmo at stage NET after the Magma scene, Zorua after the vision (G10-f)")
+{
+    u32 stage = 0, sceneDone = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_KADABRA; sceneDone = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_NET;     sceneDone = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_NET;     sceneDone = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_VISION;  sceneDone = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_STAR;    sceneDone = TRUE; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    VarSet(VAR_METEOR_FALLS_STATE, sceneDone);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_JADE_METEOR_STAR_PIECE);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_MeteorSetup;);
+
+    EXPECT_EQ(FlagGet(FLAG_TEMP_11), !(stage == JADE_ROGUE_NET && sceneDone)); // the fake Cozmo
+    EXPECT_EQ(FlagGet(FLAG_TEMP_12), stage != JADE_ROGUE_VISION); // Zorua: back from the vision, the illusion is gone
+    // Before Zorua leaves it the ball is hidden; after, the flag only says whether it was picked up.
+    EXPECT_EQ(FlagGet(FLAG_JADE_METEOR_STAR_PIECE), stage < JADE_ROGUE_STAR);
+    VarSet(VAR_METEOR_FALLS_STATE, 0);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 4: a Star Piece that was picked up stays picked up (G10-f)")
+{
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR);
+    FlagSet(FLAG_JADE_METEOR_STAR_PIECE);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_MeteorSetup;);
+    EXPECT(FlagGet(FLAG_JADE_METEOR_STAR_PIECE));
+    FlagClear(FLAG_JADE_METEOR_STAR_PIECE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 4: Sky Pillar's summit hides the vision's streak, and the follower only during the vision (G10-f)")
+{
+    u32 stage = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_NET; }
+    PARAMETRIZE { stage = JADE_ROGUE_VISION; }
+    PARAMETRIZE { stage = JADE_ROGUE_STAR; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_TEMP_HIDE_FOLLOWER);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_SkyPillarSetup;);
+    EXPECT(FlagGet(FLAG_TEMP_11));
+    EXPECT_EQ(FlagGet(FLAG_TEMP_HIDE_FOLLOWER), stage == JADE_ROGUE_VISION);
+    FlagClear(FLAG_TEMP_HIDE_FOLLOWER);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}

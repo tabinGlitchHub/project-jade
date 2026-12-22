@@ -179,6 +179,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_PAINTER_FRLG,
     TRAINER_PIC_LISIA, // Project Jade (G11): champion candidate, placeholder art
     TRAINER_PIC_SCOTT, // Project Jade (G11): champion candidate, placeholder art
+    TRAINER_PIC_DRAKE_ORANGE, // Project Jade: Drake of the Orange Islands, the user's AI art cleaned by jade/art/drafts/trainer_pics/tp_fix.py
     TRAINER_PIC_COUNT,
 };
 

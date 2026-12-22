@@ -19,6 +19,43 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-22, Drake's sprites (G20-b), alongside uncommitted Zorua work
+
+- **User asked for** the first trainer on the new ids (G20-a): Drake of the Orange Islands (the anime's, not the
+  Elite Four). They sent an AI battle sprite and an AI overworld sheet, to be corrected to Gen 3 standards with the
+  watermark removed. **His team comes next** (they said "we will make his team after this"), then id, class and place.
+- **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`
+  + `tp_fixes.py`, new) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
+  `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
+  The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.
+- **Tests:** full `check` 2026-12-22 with this and the uncommitted Zorua work: 5831 passed, 0 failed (18 known-failing,
+  9 expect-failing, 393 TO_DO, the same 3 assumptions; 6254 total).
+- **Not seen in game yet:** no map object or trainer uses them. Not committed.
+- **Other work in the tree:** uncommitted Zorua changes (Meteor Falls, `jade_rogue.*`, `debug.inc`, `jade_dev.*`, tests)
+  from another session were already there; Drake's sprite work did not touch those files.
+
+## Session 2026-12-22, evening (goal 10: rogue Zorua meeting 4, Meteor Falls)
+
+Built, tested headless, **not playtested, not committed**: `py jade/tools/jade.py play --meteor` (mode 13) boots in
+Meteor Falls 1F before the Magma/Aqua scene with meeting 3 done; walk left. Decision G10-f, ROADMAP goal 10,
+KNOWLEDGE §4 "Rogue Zorua, meeting 4".
+
+- **User's picks:** the real Cozmo walks out after the scene (vanilla change), the fake Cozmo is optional, the camera
+  pans up a light shaft for the falling star, the Star Piece is an item ball.
+- **Built:** stage 8 `JADE_ROGUE_STAR`; `FLAG_JADE_METEOR_STAR_PIECE` = 0x4FF (was unused); `special
+  JadeRogue_IsFollowerShown`; Cozmo's wife's pre-Chimney line follows him home.
+- **Tests:** `test/jade_rogue.c` (+3), `test/jade_debug_battle_test.c` (+1); headless replays (scene + Cozmo leaving;
+  the talk, the vision and the return with the Star Piece picked up).
+- **User's playtest:** works, but the pan up showed no sky; redone as a **silhouette vision at Sky Pillar** (Deoxys a
+  streak of light striking Rayquaza, no names). Second playtest: the zigzag looked wrong and Rayquaza sat still;
+  redone as a fight (Rayquaza rises and hovers, the streak glides in diagonally below it, Rayquaza beams straight
+  down, the streak dodges left and strikes, Rayquaza curls and sinks). The beam is six existing orb sprites in a
+  column (the user kept it over a drafted beam sprite). Then the user asked for the invader as a shadowy figure and
+  picked a plain dark circle with no eyes: `OBJ_EVENT_GFX_JADE_SHADOW_ORB`, the light orb's pixels in a new dark
+  palette (`jade_shadow_orb.pal`, tag 0x1173). Headless replay: the whole vision and the return
+  run through. Not playtested yet.
+  Full `check` 2026-12-22 after the fight rewrite: 5832 passed, 0 failed (same 3 assumptions; 6255 total).
+
 ## Session 2026-12-22, later (goal 10: rogue Zorua meeting 3, Slateport's pier)
 
 Built, tested headless, **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --net` (mode 12) boots below the
@@ -123,7 +160,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
+2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested, meeting 4 built (playtest with `play --meteor`) 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.

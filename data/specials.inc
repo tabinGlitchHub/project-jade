@@ -642,6 +642,7 @@ gSpecials::
 	@ Project Jade (G10-d): the rogue Zorua arc, meeting 2 (src/jade_rogue.c)
 	def_special JadeRogue_SetCatchHeldItem
 	def_special JadeRogue_ClearCatchHeldItem
+	def_special JadeRogue_IsFollowerShown
 	@ Project Jade, goal 11: the champion system (src/jade_champion.c)
 	def_special JadeChampion_PickChampion
 	def_special JadeChampion_SetupChampionRoom

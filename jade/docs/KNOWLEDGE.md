@@ -50,7 +50,8 @@ ROM, never as a ROM.
 | DexNav (goal 14) | `src/dexnav.c`, `include/config/dexnav.h`, `include/constants/jade_dexnav.h`, `OWE_*DexNav*` in `src/wild_encounter_ow.c` | Rewired: the search despawns the map's wild Pokémon (shinies stay) and spawns the target as a generated OWE (`OWE_CATEGORY_DEXNAV`, no-despawn); running/biking ends it; meeting it (`DexNav_OnEncounterEngaged`) keeps its rolls for `StartWildBattleWithOWE`. Comes with the Pokédex (`DN_FLAG_DEXNAV_GET` = `FLAG_SYS_POKEDEX_GET`); `FLAG_JADE_DEXNAV_OFF` (0x494) from the new-game settings; `FLAG_JADE_DEXNAV_SEARCHING` is special flag 0x4003 (not saved); `VAR_JADE_DEXNAV_SPECIES` (0x40FF) the R-registered species. Search levels: slots in `src/data/jade_dexnav_slots.h` (committed, append-only; `placements apply` appends new wild species via `jade/tools/dexnav_registry.py`); 4 bits per slot in SaveBlock3. Flow: [flows/70-dexnav.md](flows/70-dexnav.md) |
 | Overworld wild encounters | `src/wild_encounter_ow.c`, `include/config/wild_encounter.h` (`WE_OWE_*`) | Every wild Pokémon on land and water is a visible spawn (goal 9). Shinies sparkle and don't despawn on their map (S-2, S-3); forced removals use `GetOWESlotToForceRemove`. Park hooks: `JadePark_` |
 | Shiny odds | `ComputePlayerShinyOdds` (pokemon.c), `P_JADE_SHINY_EXTRA_ROLLS` (`include/config/pokemon.h`) | 1 in 2,048 for the player's new Pokémon (S-1). Don't change `SHINY_ODDS`: it is the threshold every existing Pokémon's shininess is judged by |
-| Custom overworld sprites | `graphics/object_events/pics/people/<name>.png` (144x32, 9 frames) + `palettes/<name>.pal`; `object_event_graphics.h`, `object_event_pic_tables.h` (`overworld_ascending_frames`), `object_event_graphics_info.h`, `object_event_graphics_info_pointers.h`, `OBJ_EVENT_GFX_*` and `OBJ_EVENT_PAL_TAG_*` (`include/constants/event_objects.h`; Jade tags from 0x1170), the palette table in `src/event_object_movement.c` | Lisia (`OBJ_EVENT_GFX_LISIA`) and Zinnia (`OBJ_EVENT_GFX_ZINNIA`) are the user's AI-generated sheets, cleaned by `jade/art/drafts/ow_sprites/ow_fix.py` (grid sampling, palette, hand fixes in `fixes.py`, walk frames built from the stand frame shifted 1px down); the AI source sheets in `ow_sprites/src/` and the work files cut from them in `work/` are git-ignored and stay local, never committed (user, 2026-12-21). Side steps: legs overlap as one block, only the feet split, front leg planted at full height (user, 2026-12-21). Frame order: face down, up, left, walk down x2, up x2, left x2; right is the left mirrored |
+| Custom overworld sprites | `graphics/object_events/pics/people/<name>.png` (144x32, 9 frames) + `palettes/<name>.pal`; `object_event_graphics.h`, `object_event_pic_tables.h` (`overworld_ascending_frames`), `object_event_graphics_info.h`, `object_event_graphics_info_pointers.h`, `OBJ_EVENT_GFX_*` and `OBJ_EVENT_PAL_TAG_*` (`include/constants/event_objects.h`; Jade tags from 0x1170), the palette table in `src/event_object_movement.c` | Lisia (`OBJ_EVENT_GFX_LISIA`), Zinnia (`OBJ_EVENT_GFX_ZINNIA`) and Drake of the Orange Islands (`OBJ_EVENT_GFX_DRAKE_ORANGE`) are the user's AI-generated sheets, cleaned by `jade/art/drafts/ow_sprites/ow_fix.py` (grid sampling, palette, hand fixes in `fixes.py`, walk frames built from the stand frame shifted 1px down); the AI source sheets in `ow_sprites/src/` and the work files cut from them in `work/` are git-ignored and stay local, never committed (user, 2026-12-21). Side steps: legs overlap as one block, only the feet split, front leg planted at full height (user, 2026-12-21). Frame order: face down, up, left, walk down x2, up x2, left x2; right is the left mirrored |
+| Custom trainer front pics | `graphics/trainers/front_pics/<name>.png` (64x64, 16 colours, palette in the PNG, index 0 transparent); `gTrainerFrontPic_*`/`gTrainerPalette_*` and the `gTrainerPicInfo` entry in `src/data/graphics/trainers.h`, `TRAINER_PIC_*` at the end of the enum in `include/constants/trainers.h`; a `.party` file names it as `Pic: Drake Orange` | Drake's (`TRAINER_PIC_DRAKE_ORANGE`) is the user's AI image cleaned by `jade/art/drafts/trainer_pics/tp_fix.py`: the AI image is a 64x64 grid at 16x, sampled per cell, the grey background flood-filled from the border (the watermark goes with it), nearest colour in a hand palette, despeckle, black silhouette outline, then hand fixes in `tp_fixes.py` (REMAP region colour swaps, HIGHLIGHT lit edges, `put`/`seg` row edits). The face, hair, belt, legs and boots were redrawn by hand: the AI's are too smeared to keep. Gen 3 eyes: white on the outer side, pupil inside, dark lid above (as Brawly's). `src/` and `work/` are git-ignored like the overworld ones |
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |
 | Event scripts | `data/maps/*/scripts.inc`, `data/scripts/*.inc` | Macro-assembly script language |
 | Text | `data/text/*.inc`, `src/strings.c`, `src/battle_message.c` | |
@@ -337,6 +338,44 @@ ROM, never as a ROM.
 - A setup that moves a vanilla object with `setobjectxyperm` fails in `RUN_OVERWORLD_SCRIPT` tests (no template on
   the test map). Hide it with a temp flag and add a scene copy instead.
 
+#### Rogue Zorua, meeting 4: Meteor Falls (G10-f)
+- Scenes in `data/scripts/jade_rogue.inc` (after meeting 3). Stage 8 `JADE_ROGUE_VISION` (only while the vision plays),
+  stage 9 `JADE_ROGUE_STAR`.
+- The vanilla Magma/Aqua scene (`MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene`) calls
+  `JadeRogue_EventScript_MeteorCozmoLeaves` before its `releaseall` at stage NET: the real Cozmo
+  (`LOCALID_METEOR_FALLS_COZMO`, given a local id) says `Text_MeetProfCozmo`, sets `FLAG_MET_PROF_COZMO`, walks out
+  east and is removed (`FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO`); `FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO` is cleared so he
+  is home, and his wife's script then uses her "poor Cozmo" line before Mt. Chimney.
+- `JadeRogue_EventScript_MeteorSetup` (new 1F OnTransition): the fake Cozmo (24,13, `FLAG_TEMP_11`) shows at stage
+  NET once `VAR_METEOR_FALLS_STATE` ≥ 1; Zorua (`FLAG_TEMP_12`) is only added by the scene; the Star Piece ball
+  (`FLAG_JADE_METEOR_STAR_PIECE` = 0x4FF, was unused) is kept hidden until Zorua leaves it, like the Granite spoon.
+- The reveal is a **vision on another map**: the talk sets stage VISION, hides the map name pop-up and
+  `warpwhitefade`s to Sky Pillar Top (14,4). There: `JadeRogue_EventScript_SkyPillarSetup` (its OnTransition) hides the
+  invader (`LOCALID_SKY_PILLAR_VISION_STREAK`, `OBJ_EVENT_GFX_JADE_SHADOW_ORB`: the light orb's pixels,
+  `gFieldEffectObjectPicTable_BallLight`, in a dark palette, `graphics/object_events/palettes/jade_shadow_orb.pal`,
+  made by `jade/art/drafts/vision_shadow/make_shadow_orb.py`; `FLAG_TEMP_11`) and the beam
+  (`_BEAM_1`-`_6`, the same orb at 14,4-14,9) and sets `FLAG_TEMP_HIDE_FOLLOWER` (no follower spawns; temp, so gone
+  on the next warp); its ON_WARP table's first entry `hideplayer`s, adds Rayquaza and turns it east. Its ON_FRAME is
+  the fight: Rayquaza rises 14,7 → 14,3 and hovers, the shadow orb glides in on a straight diagonal from off-screen
+  (21,13) to hover below it (14,6), Rayquaza fires straight down (the six orbs added top to bottom, 2 frames apart,
+  then removed), the shadow slips left to 11,6, strikes diagonally into Rayquaza (14,3; white flash,
+  `special ShakeCamera`) and flies off; Rayquaza curls up and sinks with a weak cry. Then it warps white back to
+  Meteor Falls 24,14.
+- **Rayquaza's object frames** (`sAnimTable_Rayquaza`, 64x64, Sootopolis' sprite): facing south or north and walking
+  south are "coiled asleep", walking north is "fly up", facing or walking east is the upright "normal" front pose,
+  walking west is "coiled, mouth open" (at fast speed "coiled, awake"). So `turnobject … DIR_EAST` or
+  `walk_in_place_fast_right` shows it upright, `walk_up` flies it, `walk_slow_down` reads as curled and sinking.
+- **Hovering:** `levitate` bobs an object's sprite (±4 px) from a task kept in `warpArrowSpriteId`; stop it with
+  `destroy_extra_task` (waits until it is level) before that object moves on or is removed. Never use
+  `destroy_extra_task` on an object that isn't levitating: it destroys whatever task that id names.
+- **Fast diagonals:** `walk_fast_diag_northwest`/`northeast`/`southwest`/`southeast` (8 frames a tile) are Jade's
+  macros in `asm/macros/movement.inc` for the engine's existing `MOVEMENT_ACTION_WALK_FAST_DIAGONAL_*`; normal
+  (`walk_diag_*`) and slow (`walk_slow_diag_*`) diagonals were already there. Meteor Falls' ON_WARP turns the player up, its setup shows Zorua
+  instead of the fake Cozmo, and its ON_FRAME plays the rest and sets STAR. The trick generalises: a cutscene on
+  another map needs a stage value both maps' ON_FRAME tables key on, a fixed return tile, and the map name pop-up off.
+- **Emote over the follower:** `special JadeRogue_IsFollowerShown` (VAR_RESULT) before
+  `applymovement OBJ_EVENT_ID_FOLLOWER, …`; with no follower out, waiting on its movement would hang.
+
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
   ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
@@ -451,6 +490,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
   in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
   Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
+- `jade play --meteor` (mode 13, `out/project-jade-meteor.gba`): a new game in Meteor Falls 1F two tiles east of the
+  Magma/Aqua scene's trigger (G10-f), the Net boot's story with rogue Zorua meeting 3 done
+  (`Debug_EventScript_JadeMeteorTest`): walk left for the vanilla scene; Cozmo leaves; the second Cozmo waits in the
+  north-east nook (24,13), reached by the steps at 27,16.
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a

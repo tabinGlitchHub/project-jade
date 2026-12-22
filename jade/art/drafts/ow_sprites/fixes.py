@@ -10,6 +10,7 @@ from quant import PAL
 LET = {
     'teal_girl_ai': '.KdmlhNBbgWwSsr',
     'black_hair_ai': '.KhHcCxSsRWwz',
+    'drake_orange_ai': '.KhHpPSsoRrWGL',
 }
 PAL_FINAL = {
     'teal_girl_ai': PAL['teal_girl_ai'],
@@ -23,7 +24,12 @@ SPLIT = 29
 SHIFT_LEFT = {}
 # back view of the cloak was a lighter brown than the front: swap mid/light brown
 SWAP = {'black_hair_ai': {(1, 0): ((23, 29), 'x', 'C')}}
-FIX = {'teal_girl_ai': {}, 'black_hair_ai': {}}
+# Drake (Orange Islands): hair lifted off the outline with a highlight (L),
+# trousers/shirt kept dark slate, red vest two tones, white gloves.
+PAL_FINAL['drake_orange_ai'] = [PAL['drake_orange_ai'][0], (16, 16, 24), (40, 32, 40), (72, 60, 64),
+    (40, 40, 56), (72, 72, 88), (248, 192, 136), (216, 144, 104), (128, 64, 56),
+    (200, 48, 48), (128, 32, 40), (248, 248, 248), (176, 184, 200), (112, 96, 96)]
+FIX = {'teal_girl_ai': {}, 'black_hair_ai': {}, 'drake_orange_ai': {}}
 
 # ======================= teal girl =======================
 T = FIX['teal_girl_ai']
@@ -118,3 +124,85 @@ B[(2, 1)] = {28: '....KWCxsscCcxc.', 29: '..KWWWwwwCCK.c..',
              30: '..KCHHK..KKK....', 31: '...KKK..........'}
 B[(2, 2)] = {28: '....KwCxsscCcxc.', 29: '..KwwwWWWCHK.c..',
              30: '..KCCCK..KKK....', 31: '...KKK..........'}
+
+# ======================= Drake (Orange Islands) =======================
+D = FIX['drake_orange_ai']
+# Standing frames redrawn on the AI layout: silhouette outlined (skin edges
+# brown), noise removed, eyes as Gen 3 1x2 pupils with brows above (the AI's
+# whites made him cross-eyed), symmetric gloves and legs, hair highlight on
+# the screen-left side in every view. The watermark sat in the last walk
+# frame's chest, which the build replaces with the standing torso.
+_blank = '................'
+D[(0, 0)] = dict(enumerate([_blank] * 11 + [
+    '.......KK.......',   # 11
+    '....K.KLHKK.....',
+    '...KHKHLHHHKK...',
+    '...KHLHHHHHHK...',
+    '.KKHHhHHHHhHHKK.',
+    '..KhhShHHhShhK..',   # 16
+    '..KhsSShhSSshK..',
+    '.oSKShSSSShSKSo.',
+    '.oSoSKSSSSKSoSo.',
+    '..osSKSSSSKSso..',
+    '...osSSSSSSso...',   # 21
+    '...KRosSSsoRK...',
+    '..oSrRKssKRrSo..',
+    '.KWSrRPssPRrSWK.',
+    '.KWGrRPPPPRrGWK.',
+    '..KKKrKGGKrKKK..',   # 26
+    '...KPPPPPPPPK...',
+    '...KpPPKKPPpK...',
+    '...KpPpKKpPpK...',
+    '....KKK..KKK....',
+    _blank]))
+D[(1, 0)] = dict(enumerate([_blank] * 11 + [
+    '.......KK.......',   # 11
+    '.....KKLHK.K....',
+    '...KKHLHHHKHK...',
+    '...KHLHHHHHHK...',
+    '.KKHHHHHHHHHHKK.',
+    '..KhHHHHHHHHhK..',   # 16
+    '..KhhHHHHHHhhK..',
+    '.oshhhHHHHhhhso.',
+    '.oshhhhHHhhhhso.',
+    '..oKhhhhhhhhKo..',
+    '...oKhhhhhhKo...',   # 21
+    '...KRRrrrrRRK...',
+    '..oSrRRRRRRrSo..',
+    '.KWSrRRRRRRrSWK.',
+    '.KWGrRRRRRRrGWK.',
+    '..KKKrRRRRrKKK..',   # 26
+    '...KPPPPPPPPK...',
+    '...KpPPKKPPpK...',
+    '...KpPpKKpPpK...',
+    '....KKK..KKK....',
+    _blank]))
+D[(2, 0)] = dict(enumerate([_blank] * 11 + [
+    '.......KK.......',   # 11
+    '....K.KLHKKK....',
+    '...KHKHLHHHhKK..',
+    '..KHLHHHHHHHK...',
+    '..KHHHhHHHHHhK..',
+    '..KHhSShHhHHhhK.',   # 16
+    '..KhSSSShhhhhK..',
+    '..oShSSShhhhhK..',
+    '..oSKSSShhhhhK..',
+    '..oSKSSsSshhK...',
+    '...oSSSssSshK...',   # 21
+    '....oooosKKK....',
+    '.....KPrRRRrK...',
+    '.....KPrSsRrK...',
+    '.....KPrSsRrK...',
+    '.....KKKWGrK....',   # 26
+    '......KpWGK.....',
+    '.....KpPPPK.....',
+    '....KppPPPK.....',
+    '....KKKKKK......',
+    _blank]))
+# Front/back steps: one foot drops to row 31, the other stays at standing height.
+for r in (0, 1):
+    D[(r, 1)] = {29: '...KpPPKKPPpK...', 30: '...KpPpK.KKK....', 31: '....KKK.........'}
+    D[(r, 2)] = {29: '...KpPPKKPPpK...', 30: '....KKK.KpPpK...', 31: '.........KKK....'}
+# Side steps (Lisia/Zinnia rule): legs one block, front foot planted, back foot lifted.
+D[(2, 1)] = {29: '....KPPPPppK....', 30: '...KPPK..KKK....', 31: '...KKK..........'}
+D[(2, 2)] = {29: '....KppppPPK....', 30: '...KppK..KKK....', 31: '...KKK..........'}

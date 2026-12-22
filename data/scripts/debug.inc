@@ -716,6 +716,28 @@ Debug_Text_JadeNetTest:
 	.string "delivered, ZORUA's second meeting\l"
 	.string "done. The third starts now.$"
 
+@ Project Jade (G10-f): `jade.py play --meteor` starts in Meteor Falls 1F two steps east of the Magma/Aqua scene's
+@ trigger, with the Net boot's story and rogue Zorua meeting 3 done. Walk left: the vanilla scene, then Cozmo leaves
+@ and the second Cozmo waits in the north-east nook under the light (24,13).
+Debug_EventScript_JadeMeteorTest::
+	call Debug_EventScript_JadeMeteorTest_Setup
+	msgbox Debug_Text_JadeMeteorTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeMeteorTest_Setup::
+	call Debug_EventScript_JadeNetTest_Setup
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET
+	setflag FLAG_JADE_METEOR_STAR_PIECE
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeMeteorTest:
+	.string "Meteor test: METEOR FALLS. ZORUA's\n"
+	.string "third meeting is done. Walk left for\l"
+	.string "TEAM MAGMA, then find the fourth.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

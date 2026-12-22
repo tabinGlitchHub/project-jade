@@ -349,11 +349,15 @@ const u16 gObjectEventPal_MovingBox[] = INCGFX_U16("graphics/object_events/palet
 const u16 gObjectEventPal_RedLeaf[] = INCGFX_U16("graphics/object_events/palettes/red_leaf.pal", ".gbapal");
 const u32 gObjectEventPic_Red[] = INCGFX_U32("graphics/object_events/pics/people/red.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Leaf[] = INCGFX_U32("graphics/object_events/pics/people/leaf.png", ".4bpp", "-mwidth 2 -mheight 4");
-// Project Jade: Lisia and Zinnia, the user's AI-generated sheets cleaned by jade/art/drafts/ow_sprites/ow_fix.py.
+// Project Jade: Lisia, Zinnia and Drake (Orange Islands), the user's AI-generated sheets cleaned by jade/art/drafts/ow_sprites/ow_fix.py.
 const u32 gObjectEventPic_Lisia[] = INCGFX_U32("graphics/object_events/pics/people/lisia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Lisia[] = INCGFX_U16("graphics/object_events/palettes/lisia.pal", ".gbapal");
 const u32 gObjectEventPic_Zinnia[] = INCGFX_U32("graphics/object_events/pics/people/zinnia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Zinnia[] = INCGFX_U16("graphics/object_events/palettes/zinnia.pal", ".gbapal");
+const u32 gObjectEventPic_DrakeOrange[] = INCGFX_U32("graphics/object_events/pics/people/drake_orange.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_DrakeOrange[] = INCGFX_U16("graphics/object_events/palettes/drake_orange.pal", ".gbapal");
+// Project Jade (G10-f): the light orb's pixels in a dark palette (jade/art/drafts/vision_shadow/make_shadow_orb.py).
+const u16 gObjectEventPal_JadeShadowOrb[] = INCGFX_U16("graphics/object_events/palettes/jade_shadow_orb.pal", ".gbapal");
 const u16 gObjectEventPal_BirthIslandStone[] = INCGFX_U16("graphics/object_events/palettes/birth_island_stone.pal", ".gbapal");
 const u32 gObjectEventPic_BirthIslandStone[] = INCGFX_U32("graphics/object_events/pics/misc/birth_island_stone.png", ".4bpp");
 const u16 gObjectEventPal_Deoxys[] = INCGFX_U16("graphics/object_events/palettes/deoxys.pal", ".gbapal");

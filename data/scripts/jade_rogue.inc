@@ -760,3 +760,344 @@ JadeRogue_Text_SailorTale:
 	.string "Jumped ship before we even docked.\n"
 	.string "It's been hiding around the docks\l"
 	.string "ever since. All alone, I reckon.$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Meeting 4 (G10-f): Meteor Falls 1F. At the end of the vanilla Magma/Aqua scene (stage NET), the real Prof. Cozmo
+@ walks up from the crater, says his lines and walks out east toward Fallarbor; he is home from then on
+@ (FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO cleared; his wife's line follows). A second "Prof. Cozmo" now stands in the
+@ north-east nook under a shaft of light (24,13), shown on every visit at stage NET once the scene has played. It is
+@ optional. Talked to, it says "…Zoru." and gazes up the light; the screen whites out into a vision through Zorua's
+@ eyes (user, 2026-12-22, after the first playtest: the cave's ceiling shows no sky): Sky Pillar's summit, open to
+@ the sky, where a streak of light dives at Rayquaza twice and it is struck. Nothing is named (Deoxys stays a light,
+@ the text only says something is fighting above the clouds). The screen whites back to Meteor Falls with the
+@ illusion dropped: Zorua looks at the player (the follower shows "?"), steps aside leaving a Star Piece ball where
+@ it stood and walks off east without a trick.
+@ Stages: VISION while the vision plays (the warp there and back; Sky Pillar's ON_FRAME and Meteor Falls' ON_FRAME key
+@ on it), then STAR. The player always comes back to 24,14 facing up, whichever side they talked from.
+@ Meteor Falls objects: the fake Cozmo FLAG_TEMP_11, Zorua FLAG_TEMP_12, the ball FLAG_JADE_METEOR_STAR_PIECE (set
+@ until Zorua leaves it, like the Granite spoon). Sky Pillar: the streak FLAG_TEMP_11, the player hidden, no follower
+@ (FLAG_TEMP_HIDE_FOLLOWER), Rayquaza is its own sleeping object; no map name pop-ups on either warp.
+JadeRogue_EventScript_MeteorSetup::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	goto_if_eq VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_MeteorSetupAfterVision
+	goto_if_ge VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR, JadeRogue_EventScript_Return
+	setflag FLAG_JADE_METEOR_STAR_PIECE
+	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET, JadeRogue_EventScript_Return
+	goto_if_lt VAR_METEOR_FALLS_STATE, 1, JadeRogue_EventScript_Return
+	clearflag FLAG_TEMP_11
+	return
+
+JadeRogue_EventScript_MeteorSetupAfterVision::
+	setflag FLAG_JADE_METEOR_STAR_PIECE
+	clearflag FLAG_TEMP_12
+	return
+
+@ Called before the vanilla scene's releaseall. The player stands at 13,18 facing right; Cozmo is at 13,23.
+JadeRogue_EventScript_MeteorCozmoLeaves::
+	delay 20
+	applymovement LOCALID_METEOR_FALLS_COZMO, JadeRogue_Movement_MeteorCozmoWalkUp
+	waitmovement 0
+	setflag FLAG_MET_PROF_COZMO
+	msgbox MeteorFalls_1F_1R_Text_MeetProfCozmo, MSGBOX_DEFAULT
+	msgbox JadeRogue_Text_CozmoGoesHome, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_METEOR_FALLS_COZMO, JadeRogue_Movement_MeteorCozmoExit
+	waitmovement 0
+	removeobject LOCALID_METEOR_FALLS_COZMO
+	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_METEOR_FALLS_ROGUE_COZMO
+	return
+
+JadeRogue_EventScript_MeteorFakeCozmo::
+	lockall
+	msgbox JadeRogue_Text_FakeCozmoZoru, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	playse SE_M_DETECT
+	warpwhitefade MAP_SKY_PILLAR_TOP, 14, 4
+	waitstate
+	releaseall
+	end
+
+@ Sky Pillar Top, OnTransition: the streak stays hidden until the vision adds it; during the vision no follower.
+JadeRogue_EventScript_SkyPillarSetup::
+	setflag FLAG_TEMP_11
+	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_Return
+	setflag FLAG_TEMP_HIDE_FOLLOWER
+	return
+
+@ Sky Pillar Top, ON_WARP_INTO_MAP (first in its table, before vanilla's Rayquaza turn): the player isn't there.
+JadeRogue_EventScript_SkyVisionHidePlayer::
+	hideplayer
+	addobject LOCALID_RAYQUAZA_SLEEPING
+	turnobject LOCALID_RAYQUAZA_SLEEPING, DIR_EAST  @ its upright "normal" frame; south is curled asleep
+	end
+
+@ Sky Pillar Top, ON_FRAME. The camera rests on the invisible player at 14,4 (rows 0-9 on screen, sky in 0-2).
+@ Rayquaza (14,7) rises to 14,3 in its fly-up pose and hovers. The streak glides in on a straight diagonal from
+@ off-screen (21,13) to hover below it (14,6). Rayquaza turns to its front pose and fires a beam straight down,
+@ a column of light orbs (BEAM_1-6, 14,4-14,9); the streak slips left to 11,6, strikes diagonally into
+@ Rayquaza (14,3) and flies off. Rayquaza curls up and sinks: this is where it gets hurt.
+@ Levitate runs a task per object: every one is stopped (destroy_extra_task) before that object moves on.
+JadeRogue_EventScript_SkyVision::
+	lockall
+	delay 40
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaRise
+	waitmovement 0
+	waitmoncry
+	delay 20
+	addobject LOCALID_SKY_PILLAR_VISION_STREAK
+	playse SE_M_DOUBLE_TEAM
+	applymovement LOCALID_SKY_PILLAR_VISION_STREAK, JadeRogue_Movement_StreakGlideIn
+	waitmovement 0
+	delay 40
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaTakeAim
+	waitmovement 0
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ROAR_1
+	delay 12
+	applymovement LOCALID_SKY_PILLAR_VISION_STREAK, JadeRogue_Movement_StreakDodge
+	playse SE_M_HYPER_BEAM
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_1
+	delay 2
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_2
+	delay 2
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_3
+	delay 2
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_4
+	delay 2
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_5
+	delay 2
+	addobject LOCALID_SKY_PILLAR_VISION_BEAM_6
+	waitmovement LOCALID_SKY_PILLAR_VISION_STREAK
+	setvar VAR_0x8004, 2  @ vertical pan
+	setvar VAR_0x8005, 0  @ horizontal pan
+	setvar VAR_0x8006, 6  @ num shakes
+	setvar VAR_0x8007, 2  @ shake delay
+	special ShakeCamera
+	waitstate
+	delay 16
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_1
+	delay 2
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_2
+	delay 2
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_3
+	delay 2
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_4
+	delay 2
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_5
+	delay 2
+	removeobject LOCALID_SKY_PILLAR_VISION_BEAM_6
+	waitse
+	waitmoncry
+	delay 20
+	playse SE_FALL
+	applymovement LOCALID_SKY_PILLAR_VISION_STREAK, JadeRogue_Movement_StreakStrike
+	waitmovement 0
+	call JadeRogue_EventScript_SkyVisionImpact
+	applymovement LOCALID_SKY_PILLAR_VISION_STREAK, JadeRogue_Movement_StreakFlyOff
+	waitmovement 0
+	removeobject LOCALID_SKY_PILLAR_VISION_STREAK
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_WEAK
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeRogue_Movement_SkyRayquazaHurt
+	waitmovement 0
+	waitmoncry
+	delay 40
+	msgbox JadeRogue_Text_SomethingIsFighting, MSGBOX_DEFAULT
+	closemessage
+	warpwhitefade MAP_METEOR_FALLS_1F_1R, 24, 14
+	waitstate
+	releaseall
+	end
+
+JadeRogue_EventScript_SkyVisionImpact::
+	playse SE_M_EXPLOSION
+	fadescreenspeed FADE_TO_WHITE, 0
+	fadescreenspeed FADE_FROM_WHITE, 1
+	setvar VAR_0x8004, 2  @ vertical pan
+	setvar VAR_0x8005, 2  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 3  @ shake delay
+	special ShakeCamera
+	waitstate
+	waitse
+	return
+
+@ Meteor Falls, ON_WARP_INTO_MAP on stage VISION: back on 24,14, facing Zorua (24,13).
+JadeRogue_EventScript_MeteorBackFromVision::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+@ Meteor Falls, ON_FRAME on stage VISION.
+JadeRogue_EventScript_MeteorAfterVision::
+	lockall
+	delay 40
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox JadeRogue_Text_CozmoWasZorua, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_METEOR_FALLS_ROGUE_ZORUA, JadeRogue_Movement_FacePlayer
+	waitmovement 0
+	delay 30
+	msgbox JadeRogue_Text_ZoruaLooksAtYou, MSGBOX_DEFAULT
+	closemessage
+	special JadeRogue_IsFollowerShown
+	call_if_eq VAR_RESULT, TRUE, JadeRogue_EventScript_FollowerWonders
+	applymovement LOCALID_METEOR_FALLS_ROGUE_ZORUA, JadeRogue_Movement_MeteorStepRight
+	waitmovement 0
+	clearflag FLAG_JADE_METEOR_STAR_PIECE
+	addobject LOCALID_METEOR_FALLS_ROGUE_STAR_PIECE
+	playse SE_BALL_BOUNCE_1
+	waitse
+	delay 20
+	applymovement LOCALID_METEOR_FALLS_ROGUE_ZORUA, JadeRogue_Movement_MeteorLeaveFromRight
+	waitmovement 0
+	removeobject LOCALID_METEOR_FALLS_ROGUE_ZORUA
+	msgbox JadeRogue_Text_NoTrick, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	releaseall
+	end
+
+JadeRogue_EventScript_FollowerWonders::
+	applymovement OBJ_EVENT_ID_FOLLOWER, Common_Movement_QuestionMark
+	waitmovement 0
+	return
+
+@ Cozmo, 13,23 -> 13,20 -> 14,20 -> up the steps to 14,18, beside the player (13,18).
+JadeRogue_Movement_MeteorCozmoWalkUp:
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	face_left
+	step_end
+
+@ 14,18 -> 26,18 along the ledge and over the bridge, to Route 114's exit (27,18).
+JadeRogue_Movement_MeteorCozmoExit:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+JadeRogue_Movement_FacePlayer:
+	face_player
+	step_end
+
+@ Zorua, 24,13 -> 25,13, looking back at the player below.
+JadeRogue_Movement_MeteorStepRight:
+	walk_right
+	face_left
+	step_end
+
+@ 25,13 -> 27,13 -> 27,17, down the steps toward the exit.
+JadeRogue_Movement_MeteorLeaveFromRight:
+	delay_16
+	delay_16
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+@ Rayquaza, 14,7 -> 14,3 in its fly-up frame (walking north), then hovers.
+JadeRogue_Movement_SkyRayquazaRise:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	levitate
+	step_end
+
+@ Stops hovering level, then its front "normal" frame (facing east) to fire.
+JadeRogue_Movement_SkyRayquazaTakeAim:
+	destroy_extra_task
+	walk_in_place_fast_right
+	step_end
+
+@ Curled up (its walking-south frame), sinking 14,3 -> 14,5.
+JadeRogue_Movement_SkyRayquazaHurt:
+	walk_slow_down
+	walk_slow_down
+	step_end
+
+@ The streak, 21,13 (off-screen, lower right) -> 14,6, below Rayquaza, then hovers.
+JadeRogue_Movement_StreakGlideIn:
+	walk_diag_northwest
+	walk_diag_northwest
+	walk_diag_northwest
+	walk_diag_northwest
+	walk_diag_northwest
+	walk_diag_northwest
+	walk_diag_northwest
+	levitate
+	step_end
+
+@ Out of the beam's path, 14,6 -> 11,6.
+JadeRogue_Movement_StreakDodge:
+	destroy_extra_task
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	step_end
+
+@ 11,6 -> 14,3, into Rayquaza.
+JadeRogue_Movement_StreakStrike:
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	step_end
+
+@ 14,3 -> 19,-2, out of the top of the screen.
+JadeRogue_Movement_StreakFlyOff:
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	walk_fast_diag_northeast
+	step_end
+
+JadeRogue_Text_CozmoGoesHome:
+	.string "PROF. COZMO: …I'm no match for\n"
+	.string "people like that.\p"
+	.string "I'd better go home to FALLARBOR.\n"
+	.string "My wife will be worried…$"
+
+JadeRogue_Text_FakeCozmoZoru:
+	.string "PROF. COZMO?: …\p"
+	.string "…Zoru.\p"
+	.string "PROF. COZMO? is gazing up into\n"
+	.string "the light…$"
+
+JadeRogue_Text_SomethingIsFighting:
+	.string "Far above the clouds…\n"
+	.string "something is fighting.$"
+
+JadeRogue_Text_CozmoWasZorua:
+	.string "…PROF. COZMO was ZORUA all along!\n"
+	.string "It's still staring up at the sky.$"
+
+JadeRogue_Text_ZoruaLooksAtYou:
+	.string "ZORUA is looking at you…$"
+
+JadeRogue_Text_NoTrick:
+	.string "ZORUA left without playing a single\n"
+	.string "trick…$"

@@ -186,6 +186,19 @@ TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are d
     EXPECT(!CheckBagHasItem(ITEM_TM_DAZZLING_GLEAM, 1));
 }
 
+TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")
+{
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeMeteorTest_Setup;
+    );
+
+    EXPECT(FlagGet(FLAG_DELIVERED_DEVON_GOODS));
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_NET);
+    EXPECT_EQ(VarGet(VAR_METEOR_FALLS_STATE), 0);
+    EXPECT(!FlagGet(FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA));
+    EXPECT(!FlagGet(FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO));
+}
+
 TEST("Jade Net test setup is the Lisia boot's story with rogue Zorua meeting 2 done (G10-e)")
 {
     RUN_OVERWORLD_SCRIPT(

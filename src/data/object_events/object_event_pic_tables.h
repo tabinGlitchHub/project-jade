@@ -932,6 +932,10 @@ static const struct SpriteFrameImage sPicTable_Zinnia[] = {
     overworld_ascending_frames(gObjectEventPic_Zinnia, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_DrakeOrange[] = {
+    overworld_ascending_frames(gObjectEventPic_DrakeOrange, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Leaf[] = {
     overworld_ascending_frames(gObjectEventPic_Leaf, 2, 4),
 };

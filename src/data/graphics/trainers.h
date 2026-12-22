@@ -474,6 +474,8 @@ const u32 gTrainerFrontPic_Lisia[] = INCGFX_U32("graphics/trainers/front_pics/li
 const u16 gTrainerPalette_Lisia[] = INCGFX_U16("graphics/trainers/front_pics/lisia.png", ".gbapal");
 const u32 gTrainerFrontPic_Scott[] = INCGFX_U32("graphics/trainers/front_pics/scott.png", ".4bpp.smol");
 const u16 gTrainerPalette_Scott[] = INCGFX_U16("graphics/trainers/front_pics/scott.png", ".gbapal");
+const u32 gTrainerFrontPic_DrakeOrange[] = INCGFX_U32("graphics/trainers/front_pics/drake_orange.png", ".4bpp.smol");
+const u16 gTrainerPalette_DrakeOrange[] = INCGFX_U16("graphics/trainers/front_pics/drake_orange.png", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
@@ -1239,5 +1241,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SCOTT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Scott, gTrainerPalette_Scott),
+    },
+    [TRAINER_PIC_DRAKE_ORANGE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DrakeOrange, gTrainerPalette_DrakeOrange),
     },
 };

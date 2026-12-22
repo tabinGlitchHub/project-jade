@@ -530,6 +530,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RedLeaf,               OBJ_EVENT_PAL_TAG_RED_LEAF},
     {gObjectEventPal_Lisia,                 OBJ_EVENT_PAL_TAG_LISIA}, // Project Jade (G11)
     {gObjectEventPal_Zinnia,                OBJ_EVENT_PAL_TAG_ZINNIA}, // Project Jade
+    {gObjectEventPal_DrakeOrange,           OBJ_EVENT_PAL_TAG_DRAKE_ORANGE}, // Project Jade
+    {gObjectEventPal_JadeShadowOrb,         OBJ_EVENT_PAL_TAG_JADE_SHADOW_ORB}, // Project Jade (G10-f)
     {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
     {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},

@@ -12,5 +12,8 @@
 #define JADE_ROGUE_KADABRA    6 // the Kadabra was beaten or caught; Zorua giggled and ran off
 // Meeting 3 (G10-e): Slateport's pier, once the Devon Parts are delivered.
 #define JADE_ROGUE_NET        7 // the player beat the Aqua grunt's Tentacool that had Zorua wrapped up; Zorua ran off
+// Meeting 4 (G10-f): Meteor Falls, after the Magma/Aqua scene.
+#define JADE_ROGUE_VISION     8 // only during the scene: the vision at Sky Pillar and the warp back to Meteor Falls
+#define JADE_ROGUE_STAR       9 // the player talked to the second Prof. Cozmo, saw the vision; Zorua left a Star Piece
 
 #endif // GUARD_CONSTANTS_JADE_ROGUE_H
