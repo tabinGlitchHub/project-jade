@@ -88,6 +88,8 @@ Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
   Radical. Venusaur's hidden ability is now Corrosion (`movepools.json`), and Red's Venusaur was updated with it (ROADMAP G20-b).
   Level-1 moves: Dragonite Hydro Pump; also Lanturn Heal Bell, which `champ_lv1_moves.py` was already listing from another champion's team.
   Full `check` 2026-12-23: 5843 passed, 0 failed (6266 total).
+- **Dark theme (committed and pushed 2026-12-23):** the teams, movepool and placer pages are dark by default, with a
+  Light/Dark button (KNOWLEDGE "Theme"). The other tool pages were already dark.
 - **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
   `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
   The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.

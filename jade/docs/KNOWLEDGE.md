@@ -124,6 +124,11 @@ ROM, never as a ROM.
   (`teams.py: set_clipboard`). In the user's Vivaldi 8.2 the page could never write the clipboard, not even
   with a selection and Ctrl+C, while Edge could. The browser clipboard API and `execCommand("copy")` remain
   as fallbacks, and the page says so when all of them fail.
+- **Theme:** dark by default (user, 2026-12-22: "prioritise dark mode from now"); the header's Light/Dark button
+  switches and `localStorage["jade-theme"]` remembers it. Every colour in the stylesheet is a variable set in
+  `:root` (light) and `:root[data-theme=dark]`; add new colours to both. The movepool and placer pages work the same way
+  (2026-12-23; their map overlays keep fixed colours). The quests, tutor, surf, soar map and soar paint pages were
+  built dark-only. New tool pages start dark too.
 
 ### Champion system (goal 11)
 
