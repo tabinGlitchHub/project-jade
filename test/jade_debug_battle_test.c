@@ -186,6 +186,19 @@ TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are d
     EXPECT(!CheckBagHasItem(ITEM_TM_DAZZLING_GLEAM, 1));
 }
 
+TEST("Jade Net test setup is the Lisia boot's story with rogue Zorua meeting 2 done (G10-e)")
+{
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeNetTest_Setup;
+    );
+
+    EXPECT(FlagGet(FLAG_BADGE02_GET));
+    EXPECT(FlagGet(FLAG_DELIVERED_DEVON_GOODS));
+    EXPECT_EQ(VarGet(VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE), 2);
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_KADABRA);
+    EXPECT_EQ(GetMonData(&gPlayerParty[CalculatePlayerPartyCount() - 1], MON_DATA_SPECIES), SPECIES_MIGHTYENA);
+}
+
 TEST("Jade Granite test setup is the Riki boot's story with rogue Zorua meeting 1 done (G10-d)")
 {
     RUN_OVERWORLD_SCRIPT(

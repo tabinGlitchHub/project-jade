@@ -10,5 +10,7 @@
 // Meeting 2 (G10-d): Granite Cave.
 #define JADE_ROGUE_SPOON      5 // it dropped a Twisted Spoon at Granite Cave's entrance; the spoon's Kadabra waits on B1F
 #define JADE_ROGUE_KADABRA    6 // the Kadabra was beaten or caught; Zorua giggled and ran off
+// Meeting 3 (G10-e): Slateport's pier, once the Devon Parts are delivered.
+#define JADE_ROGUE_NET        7 // the player beat the Aqua grunt's Tentacool that had Zorua wrapped up; Zorua ran off
 
 #endif // GUARD_CONSTANTS_JADE_ROGUE_H

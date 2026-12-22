@@ -692,6 +692,30 @@ Debug_EventScript_JadeGraniteTest_Setup::
 	special HealPlayerParty
 	return
 
+@ Project Jade (G10-e): `jade.py play --net` starts in Slateport below the museum's door, with the Lisia boot's story
+@ (the Devon Parts delivered, Scott's talk done) and rogue Zorua meeting 2 done. The story is set after the map
+@ loaded, so Slateport's setups run again: meeting 3's sailor calls as soon as this message closes.
+Debug_EventScript_JadeNetTest::
+	call Debug_EventScript_JadeNetTest_Setup
+	call JadeLisia_EventScript_SlateportSetup
+	call JadeRogue_EventScript_SlateportSetup
+	msgbox Debug_Text_JadeNetTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeNetTest_Setup::
+	call Debug_EventScript_JadeLisiaTest_Setup
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_KADABRA
+	givemon SPECIES_MIGHTYENA, 20, move1=MOVE_BITE, move2=MOVE_TACKLE, move3=MOVE_HOWL, move4=MOVE_SAND_ATTACK
+	special HealPlayerParty
+	return
+
+Debug_Text_JadeNetTest:
+	.string "Net test: SLATEPORT, the DEVON PARTS\n"
+	.string "delivered, ZORUA's second meeting\l"
+	.string "done. The third starts now.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

@@ -19,6 +19,23 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-22, later (goal 10: rogue Zorua meeting 3, Slateport's pier)
+
+Built, tested headless, **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --net` (mode 12) boots below the
+Oceanic Museum's door with the Devon Parts delivered and meeting 2 done; the sailor calls when the boot message closes.
+Decision G10-e, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 3".
+
+- **User's picks:** the pier east of Stern's Shipyard, only after the museum, a sailor calls the player. They replaced
+  the grunt battle: the grunt's Tentacool holds Zorua with Wrap, fought as a wild battle with no Bag and no R-button
+  ball; beaten, it disappears and the grunt runs.
+- **Built:** stage 7 `JADE_ROGUE_NET`; `VAR_JADE_NO_BAG_USE` (0x40A8, was unused) is now the expansion's
+  `B_VAR_NO_BAG_USE`; the pier's vanilla sailor got `FLAG_TEMP_19` (hidden only during the scene).
+- **Tests:** `test/jade_rogue.c` (+3), `test/jade_debug_battle_test.c` (+1); headless replay ran the whole scene (won).
+  Full `check` 2026-12-22: 5824 passed, 0 failed (same 3 assumptions; 6247 total).
+- **User asked for a trainer-ID estimate** (they want more trainers later; one free ID is left, TRAINER_MAY_PLACEHOLDER):
+  options given in that answer: extra trainer flags appended to SaveBlock3 (old saves keep working) or a bigger trainer
+  range in SaveBlock1 (shifts every system flag and var, needs a save converter). Waiting for their pick.
+
 ## Session 2026-12-22 (goal 10: rogue Zorua meeting 2, Granite Cave)
 
 Built, tested headless and **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --granite` (mode 11) boots on
@@ -104,7 +121,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline** (goal 10): meeting 2 built and playtested 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
+2. **Zorua plotline** (goal 10): meeting 2 built and playtested, meeting 3 built and playtested 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.

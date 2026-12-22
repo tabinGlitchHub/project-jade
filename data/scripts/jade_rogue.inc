@@ -538,3 +538,225 @@ JadeRogue_Text_ZoruaGiggles:
 
 JadeRogue_Text_ItSetYouUp:
 	.string "That ZORUA set you up!$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Meeting 3 (G10-e): Slateport's pier, east of Stern's Shipyard. Armed on any Slateport map load at stage KADABRA
+@ once the Devon Parts are delivered (VAR_TEMP_8 = 1; the ON_FRAME entry comes after Scott's, so a player leaving
+@ the museum sees Scott first). A sailor shouts for help and the screen fades to the pier (32,40), where a Team
+@ Aqua grunt's (36,41) Tentacool (36,40) has Zorua (37,40, the pier's end) wrapped up; worn out, its illusion
+@ flickers to a Wingull and back. The player fights the Tentacool as a wild battle without Bag, Poké Balls (the R
+@ button's last-used ball needs the Bag) or running; with no catching it isn't the area's Nuzlocke encounter.
+@ Won: the grunt calls it back and runs, Zorua slips free, looks at the player, looks out to sea and runs off,
+@ and the sailor tells where it came from. Lost: the usual whiteout, and the scene plays again on the next visit.
+@ Objects: the grunt, Tentacool and the scene's sailor (31,40, behind the player) are hidden by FLAG_TEMP_1C, Zorua by
+@ FLAG_TEMP_1B, the Wingull by FLAG_TEMP_1A; they show only when the player loads in on the pier tile, and then the
+@ pier's own sailor (37,41, in Zorua's way; FLAG_TEMP_19, otherwise always shown) is hidden until the next load.
+JadeRogue_EventScript_SlateportSetup::
+	setflag FLAG_TEMP_1A
+	setflag FLAG_TEMP_1B
+	setflag FLAG_TEMP_1C
+	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_KADABRA, JadeRogue_EventScript_Return
+	goto_if_unset FLAG_DELIVERED_DEVON_GOODS, JadeRogue_EventScript_Return
+	setvar VAR_TEMP_8, 1
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 32, JadeRogue_EventScript_Return
+	goto_if_ne VAR_0x8005, 40, JadeRogue_EventScript_Return
+	clearflag FLAG_TEMP_1B
+	clearflag FLAG_TEMP_1C
+	setflag FLAG_TEMP_19
+	return
+
+JadeRogue_EventScript_SlateportNet::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 32, JadeRogue_EventScript_SlateportSailorCalls
+	goto_if_eq VAR_0x8005, 40, JadeRogue_EventScript_SlateportPier
+JadeRogue_EventScript_SlateportSailorCalls::
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox JadeRogue_Text_SailorCalls, MSGBOX_DEFAULT
+	closemessage
+	warpsilent MAP_SLATEPORT_CITY, 32, 40
+	waitstate
+	releaseall
+	end
+
+JadeRogue_EventScript_SlateportPier::
+	turnobject LOCALID_PLAYER, DIR_EAST
+	delay 30
+	msgbox JadeRogue_Text_SailorThere, MSGBOX_DEFAULT
+	closemessage
+	call JadeRogue_EventScript_PierFlicker
+	call JadeRogue_EventScript_PierFlicker
+	call JadeRogue_EventScript_PierFlicker
+	msgbox JadeRogue_Text_PierFlickering, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_SLATEPORT_ROGUE_GRUNT, DIR_WEST
+	msgbox JadeRogue_Text_GruntOverseas, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, JadeRogue_Movement_PierWalkUp
+	waitmovement 0
+	msgbox JadeRogue_Text_GruntGetRid, MSGBOX_DEFAULT
+	playmoncry SPECIES_TENTACOOL, CRY_MODE_ENCOUNTER
+	waitmoncry
+	closemessage
+	setflag FLAG_JADE_NO_CATCHING
+	setflag FLAG_JADE_NO_RUNNING
+	setvar VAR_JADE_NO_BAG_USE, NO_BAG_IN_BATTLE
+	setwildbattle SPECIES_TENTACOOL, 16
+	createmon 1, 0, SPECIES_TENTACOOL, 16, move1=MOVE_WRAP, move2=MOVE_ACID, move3=MOVE_SUPERSONIC, move4=MOVE_POISON_STING
+	dowildbattle
+	clearflag FLAG_JADE_NO_CATCHING
+	clearflag FLAG_JADE_NO_RUNNING
+	setvar VAR_JADE_NO_BAG_USE, 0
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, JadeRogue_EventScript_Release
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, JadeRogue_EventScript_Release
+	@ Won (or anything else that ended it: nothing can run, flee or be caught here).
+	playse SE_BALL_OPEN
+	removeobject LOCALID_SLATEPORT_ROGUE_TENTACOOL
+	waitse
+	msgbox JadeRogue_Text_GruntLost, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SLATEPORT_ROGUE_GRUNT, JadeRogue_Movement_PierRunOff
+	waitmovement 0
+	removeobject LOCALID_SLATEPORT_ROGUE_GRUNT
+	call JadeRogue_EventScript_PierFlicker
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox JadeRogue_Text_ZoruaSlippedFree, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	msgbox JadeRogue_Text_ZoruaStares, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_SLATEPORT_ROGUE_ZORUA, DIR_EAST
+	delay 60
+	msgbox JadeRogue_Text_ZoruaSea, MSGBOX_DEFAULT
+	closemessage
+	turnobject LOCALID_SLATEPORT_ROGUE_ZORUA, DIR_WEST
+	delay 20
+	applymovement LOCALID_SLATEPORT_ROGUE_ZORUA, JadeRogue_Movement_PierRunOffZorua
+	waitmovement 0
+	removeobject LOCALID_SLATEPORT_ROGUE_ZORUA
+	applymovement LOCALID_SLATEPORT_ROGUE_SAILOR, JadeRogue_Movement_PierSailorWalkUp
+	waitmovement 0
+	turnobject LOCALID_PLAYER, DIR_WEST
+	msgbox JadeRogue_Text_SailorTale, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET
+	setvar VAR_TEMP_8, 0
+	releaseall
+	end
+
+@ Its illusion slips: Zorua -> Wingull -> Zorua.
+JadeRogue_EventScript_PierFlicker::
+	removeobject LOCALID_SLATEPORT_ROGUE_ZORUA
+	addobject LOCALID_SLATEPORT_ROGUE_WINGULL
+	delay 8
+	removeobject LOCALID_SLATEPORT_ROGUE_WINGULL
+	addobject LOCALID_SLATEPORT_ROGUE_ZORUA
+	delay 20
+	return
+
+@ 32,40 -> 35,40, next to the Tentacool.
+JadeRogue_Movement_PierWalkUp:
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+@ The grunt, 36,41 -> 26,41 along the pier's lower row, off the left of the screen.
+JadeRogue_Movement_PierRunOff:
+	face_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+@ Zorua, 37,40 -> 37,41 -> 26,41.
+JadeRogue_Movement_PierRunOffZorua:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+@ The sailor, 31,40 -> 34,40, next to the player.
+JadeRogue_Movement_PierSailorWalkUp:
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+JadeRogue_Text_SailorCalls:
+	.string "SAILOR: Hey! You there, TRAINER!\p"
+	.string "There's trouble down on the pier!\n"
+	.string "TEAM AQUA's grabbed some POKéMON!\p"
+	.string "Come quick!$"
+
+JadeRogue_Text_SailorThere:
+	.string "SAILOR: There! That TEAM AQUA\n"
+	.string "goon's TENTACOOL has caught some\l"
+	.string "POKéMON!$"
+
+JadeRogue_Text_PierFlickering:
+	.string "The POKéMON in the TENTACOOL's\n"
+	.string "tentacles keeps flickering…\p"
+	.string "A WINGULL…? No!\n"
+	.string "It's that ZORUA!\p"
+	.string "It's too worn out to keep up\n"
+	.string "its illusion!$"
+
+JadeRogue_Text_GruntOverseas:
+	.string "AQUA GRUNT: Hah! A fox that turns\n"
+	.string "into other POKéMON!\p"
+	.string "Nobody around here's seen one like\n"
+	.string "it. Must've come from overseas.\p"
+	.string "The BOSS will pay plenty for this\n"
+	.string "one!$"
+
+JadeRogue_Text_GruntGetRid:
+	.string "Huh? What do you want, kid?\p"
+	.string "My TENTACOOL's got this fox in a\n"
+	.string "tight WRAP, and it's not letting go!\p"
+	.string "TENTACOOL! Get rid of this brat!$"
+
+JadeRogue_Text_GruntLost:
+	.string "AQUA GRUNT: My TENTACOOL!\p"
+	.string "Fine! Keep the freaky fox!\n"
+	.string "You'll be sorry you crossed\l"
+	.string "TEAM AQUA!$"
+
+JadeRogue_Text_ZoruaSlippedFree:
+	.string "ZORUA slipped free!$"
+
+JadeRogue_Text_ZoruaStares:
+	.string "ZORUA is staring at you…$"
+
+JadeRogue_Text_ZoruaSea:
+	.string "…Now it's looking out to sea.$"
+
+JadeRogue_Text_SailorTale:
+	.string "SAILOR: Phew! Nice going, kid.\p"
+	.string "I've seen that fox before.\p"
+	.string "It came in on a cargo ship a few\n"
+	.string "months back, with a traveler from\l"
+	.string "some land far away.\p"
+	.string "Jumped ship before we even docked.\n"
+	.string "It's been hiding around the docks\l"
+	.string "ever since. All alone, I reckon.$"

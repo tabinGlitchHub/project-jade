@@ -9,6 +9,7 @@ SlateportCity_OnTransition:
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
 	call JadeLisia_EventScript_SlateportSetup @ Project Jade (goal 7): Lisia's fan meet-up at the Fan Club
+	call JadeRogue_EventScript_SlateportSetup @ Project Jade (G10-e): rogue Zorua, meeting 3
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -49,6 +50,7 @@ SlateportCity_EventScript_MoveScottLeft::
 
 SlateportCity_OnFrame:
 	map_script_2 VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_ScottScene
+	map_script_2 VAR_TEMP_8, 1, JadeRogue_EventScript_SlateportNet @ Project Jade (G10-e): after Scott's talk
 	.2byte 0
 
 SlateportCity_EventScript_ScottScene::

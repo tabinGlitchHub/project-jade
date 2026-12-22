@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "event_data.h"
 #include "item_use.h"
 #include "jade_nuzlocke.h"
@@ -132,4 +133,66 @@ TEST("Rogue Zorua meeting 2: a spoon that was picked up stays picked up (G10-d)"
     EXPECT(FlagGet(FLAG_JADE_GRANITE_SPOON));
     FlagClear(FLAG_JADE_GRANITE_SPOON);
     VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 3: Slateport arms the pier scene at stage KADABRA once the Devon Parts are delivered (G10-e)")
+{
+    u32 stage = 0, delivered = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_SPOON;   delivered = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_KADABRA; delivered = FALSE; }
+    PARAMETRIZE { stage = JADE_ROGUE_KADABRA; delivered = TRUE; }
+    PARAMETRIZE { stage = JADE_ROGUE_NET;     delivered = TRUE; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    if (delivered)
+        FlagSet(FLAG_DELIVERED_DEVON_GOODS);
+    else
+        FlagClear(FLAG_DELIVERED_DEVON_GOODS);
+    VarSet(VAR_TEMP_8, 0);
+    FlagClear(FLAG_TEMP_19);
+    gSaveBlock1Ptr->pos.x = 30; // below the museum door, not the pier
+    gSaveBlock1Ptr->pos.y = 27;
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_SlateportSetup;);
+
+    EXPECT_EQ(VarGet(VAR_TEMP_8), stage == JADE_ROGUE_KADABRA && delivered);
+    // Off the pier the grunt, Tentacool, Zorua and Wingull all stay hidden.
+    EXPECT(FlagGet(FLAG_TEMP_1A));
+    EXPECT(FlagGet(FLAG_TEMP_1B));
+    EXPECT(FlagGet(FLAG_TEMP_1C));
+    EXPECT(!FlagGet(FLAG_TEMP_19)); // the pier's own sailor stays
+    FlagClear(FLAG_DELIVERED_DEVON_GOODS);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 3: loading in on the pier tile shows the scene, not the Wingull, and hides the pier sailor (G10-e)")
+{
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_KADABRA);
+    FlagSet(FLAG_DELIVERED_DEVON_GOODS);
+    FlagClear(FLAG_TEMP_19);
+    gSaveBlock1Ptr->pos.x = 32;
+    gSaveBlock1Ptr->pos.y = 40;
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_SlateportSetup;);
+
+    EXPECT_EQ(VarGet(VAR_TEMP_8), 1);
+    EXPECT(FlagGet(FLAG_TEMP_1A));
+    EXPECT(!FlagGet(FLAG_TEMP_1B));
+    EXPECT(!FlagGet(FLAG_TEMP_1C));
+    EXPECT(FlagGet(FLAG_TEMP_19)); // the pier's own sailor steps aside for the scene's
+    FlagClear(FLAG_DELIVERED_DEVON_GOODS);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+void Overworld_ResetBattleFlagsAndVars(void); // src/overworld.c, no header
+
+TEST("Rogue Zorua meeting 3: VAR_JADE_NO_BAG_USE closes the Bag in a wild battle, and a whiteout clears it (G10-e)")
+{
+    gBattleTypeFlags = 0; // a wild battle
+    VarSet(VAR_JADE_NO_BAG_USE, NO_BAG_IN_BATTLE);
+    EXPECT(!IsAllowedToUseBag());
+    FlagSet(FLAG_JADE_NO_CATCHING);
+    FlagSet(FLAG_JADE_NO_RUNNING);
+    Overworld_ResetBattleFlagsAndVars(); // the whiteout after a lost pier battle
+    EXPECT_EQ(VarGet(VAR_JADE_NO_BAG_USE), 0);
+    EXPECT(!FlagGet(FLAG_JADE_NO_CATCHING));
+    EXPECT(!FlagGet(FLAG_JADE_NO_RUNNING));
+    EXPECT(IsAllowedToUseBag());
 }

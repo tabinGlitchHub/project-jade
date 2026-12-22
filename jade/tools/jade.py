@@ -25,7 +25,7 @@ Commands
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --lisia, --soar, --lati, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --lisia, --soar, --lati, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -1202,7 +1202,7 @@ def find_mgba() -> Path:
 
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
-              "granite": 11}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "granite": 11, "net": 12}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1213,7 +1213,8 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     exit, set up for the rogue Zorua scenes (G10-a). dexnav: Route 102's tall grass with every species seen and
     DexNav ready (G14). soar and lati: the cleared game holding the champion title (G11, G13). riki: Route 106 at Riki's door (G12), the story
     just after the first sail to Dewford. granite: Route 106 below Granite Cave, rogue Zorua meeting 2 ahead (G10-d).
-    lisia: Slateport below the north exit, Lisia's show ahead (goal 7). Patching a copy, instead of a second compile, keeps it
+    lisia: Slateport below the north exit, Lisia's show ahead (goal 7). net: Slateport at the museum door, rogue Zorua
+    meeting 3 ahead (G10-e). Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
     if not mapfile.exists():
@@ -1399,6 +1400,8 @@ def main():
                    help="new game on Route 106 at Riki's door, just after the first sail to Dewford (out/project-jade-riki.gba)")
     p.add_argument("--granite", action="store_true",
                    help="new game on Route 106 below Granite Cave, rogue Zorua meeting 2 ahead (out/project-jade-granite.gba)")
+    p.add_argument("--net", action="store_true",
+                   help="new game in Slateport at the museum door, the Devon Parts delivered, rogue Zorua meeting 3 ahead (G10-e)")
     p.add_argument("--lisia", action="store_true",
                    help="new game in Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")

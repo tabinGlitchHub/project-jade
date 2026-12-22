@@ -61,7 +61,12 @@ Refinements **(suggested)**:
   Inner Focus; no item (that's the point). Battle music: normal wild music. Nuzlocke: the area rule like any wild
   battle (N-11): catchable only if Granite Cave's catch is still open, and it uses it up.
 
-## 3. Slateport harbor: the net  — *interesting* (kept)
+## 3. Slateport harbor: the net  — *interesting* (kept; built 2026-12-22, G10-e)
+
+**Built** with the user's changes (2026-12-22): the pier east of Stern's Shipyard, only after the museum, a sailor
+calls the player. No net and no grunt battle: the grunt's Tentacool holds Zorua with Wrap and the player fights it
+as a wild battle without the Bag or Poké Balls; beaten, it disappears and the grunt runs. Details in ROADMAP goal 10
+and KNOWLEDGE §4. The plan below was written before those changes.
 
 **Between Dewford and Mauville (badge 2).** At Stern's shipyard dock, a Team Aqua grunt has Zorua caught in a
 fishing net: "A fox from overseas! The boss will pay plenty." Zorua's illusion flickers on and off (a Wingull, a

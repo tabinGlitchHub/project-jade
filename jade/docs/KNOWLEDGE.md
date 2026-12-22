@@ -308,6 +308,23 @@ ROM, never as a ROM.
 - **`givemon`/`createmon` with the same move four times hangs the game** (found by the headless replay,
   2026-12-22). `createmon` on the player's side from a field script also hung. Use distinct moves.
 
+#### Rogue Zorua, meeting 3: Slateport's pier (G10-e)
+- Scenes in `data/scripts/jade_rogue.inc` (after meeting 2). Stage 7 `JADE_ROGUE_NET`.
+- `JadeRogue_EventScript_SlateportSetup` (Slateport OnTransition, after Lisia's) arms `VAR_TEMP_8` at stage 6 once
+  `FLAG_DELIVERED_DEVON_GOODS` is set; the ON_FRAME entry sits after Scott's, so a player leaving the museum gets
+  Scott first, then the sailor. Off the pier tile the sailor only calls and `warpsilent`s the player to 32,40; on
+  load there the setup shows the scene (grunt, Tentacool, scene sailor: `FLAG_TEMP_1C`; Zorua: `FLAG_TEMP_1B`;
+  the Wingull it flickers into: `FLAG_TEMP_1A`, added by the script) and hides the pier's own sailor (37,41, now
+  `FLAG_TEMP_19`, shown on every other load) who would stand in Zorua's way.
+- The battle: `FLAG_JADE_NO_CATCHING` (no Poké Balls, the R shortcut too, and no use of the area's Nuzlocke
+  encounter), `FLAG_JADE_NO_RUNNING`, and `VAR_JADE_NO_BAG_USE` = `NO_BAG_IN_BATTLE`.
+- **No Bag in one battle:** `VAR_JADE_NO_BAG_USE` (0x40A8, was unused) is the expansion's `B_VAR_NO_BAG_USE` (1 =
+  no Bag against trainers, 2 = no Bag at all). A script sets it before the battle and clears it after; a whiteout
+  clears it too (`Overworld_ResetBattleFlagsAndVars`, with the catch/run flags). With no Bag, `CanThrowBall` and
+  so the R button's last-used ball are off as well.
+- A setup that moves a vanilla object with `setobjectxyperm` fails in `RUN_OVERWORLD_SCRIPT` tests (no template on
+  the test map). Hide it with a temp flag and add a scene copy instead.
+
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
   ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
@@ -422,6 +439,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
   in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
   Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
+- `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
+  door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
+  (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a
+  Lv20 Mightyena. Lisia's show is still ahead at the north exit.
 - `jade play --granite` (mode 11, `out/project-jade-granite.gba`): a new game on Route 106 one step below Granite
   Cave's door (G10-d), the Riki boot's story with rogue Zorua meeting 1 done (`Debug_EventScript_JadeGraniteTest`).
   Walk up for meeting 2's entrance scene; the Kadabra waits in B1F's corridor (x 3, y 16-18) on the way to the
