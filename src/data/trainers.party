@@ -73873,14 +73873,14 @@ Timid Nature
 - Calm Mind
 - Morning Sun
 
-Venusaur @ Toxic Orb
+Venusaur @ Black Sludge
 Level: 56
-Ability: Poison Heal
+Ability: Corrosion
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 HP / 4 Def / 252 SpD
 Calm Nature
 - Giga Drain
-- Sludge Bomb
+- Toxic
 - Leech Seed
 - Protect
 
@@ -73955,14 +73955,14 @@ Timid Nature
 - Calm Mind
 - Morning Sun
 
-Venusaur @ Toxic Orb
+Venusaur @ Black Sludge
 Level: 62
-Ability: Poison Heal
+Ability: Corrosion
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 4 Def / 252 SpD
 Calm Nature
 - Giga Drain
-- Sludge Bomb
+- Toxic
 - Leech Seed
 - Protect
 
@@ -74026,14 +74026,14 @@ Careful Nature
 - Heavy Slam
 - Rest
 
-Venusaur @ Toxic Orb
+Venusaur @ Black Sludge
 Level: 62
-Ability: Poison Heal
+Ability: Corrosion
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 4 Def / 252 SpD
 Calm Nature
 - Giga Drain
-- Sludge Bomb
+- Toxic
 - Leech Seed
 - Sleep Powder
 
@@ -76807,10 +76807,246 @@ Double Battle: No
 AI: Basic Trainer
 Mugshot: Yellow
 
-/* Project Jade (G20-b): Drake of the Orange Islands (the anime's Orange League head, not the Elite Four's Drake).
-   Placeholder team: the user writes his teams on the `jade.py trainers` page. */
+/* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
+   Before:
+    === TRAINER_JADE_CHAMP_DRAKE_ORANGE ===
+    Name: DRAKE
+    Class: Champion
+    Pic: Drake Orange
+    Gender: Male
+    Music: Male
+    Items: Full Restore / Full Restore / Full Restore / Full Restore
+    Double Battle: No
+    AI: Basic Trainer
+    Mugshot: Yellow
 
-Pikachu
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Thunder Shock
+    /* Project Jade (G20-b): Drake of the Orange Islands (the anime's Orange League head, not the Elite Four's Drake).
+       Placeholder team: the user writes his teams on the `jade.py trainers` page. * /
+
+    Pikachu
+    Level: 5
+    IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+    - Thunder Shock
+*/
+
+Ditto @ Choice Scarf
+Level: 55
+Ability: Imposter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Transform
+
+Venusaur @ Black Sludge
+Level: 56
+Ability: Corrosion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Toxic
+- Venoshock
+- Earth Power
+- Giga Drain
+
+Gengar @ Wide Lens
+Level: 56
+Ability: Cursed Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Dream Eater
+- Hypnosis
+- Destiny Bond
+- Hex
+
+Electabuzz @ Eviolite
+Level: 57
+Ability: Static
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Light Screen
+- Signal Beam
+- Thunderbolt
+- Thunder
+
+Onix @ Eviolite
+Level: 57
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Body Press
+- Iron Defense
+- Dragon Tail
+- Head Smash
+
+Dragonite (M) @ Expert Belt
+Level: 58
+Ability: Multiscale
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Mild Nature
+- Thunder
+- Dragon Claw
+- Hyper Beam
+- Hydro Pump
+
+=== TRAINER_JADE_CHAMP_DRAKE_ORANGE ===
+Name: DRAKE
+Class: Champion
+Pic: Drake Orange
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Yellow
+Difficulty: Hard
+
+/* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
+   Before: automatic (the Normal team with the tier's boost)
+*/
+
+Ditto @ Choice Scarf
+Level: 61
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Transform
+
+Venusaur @ Black Sludge
+Level: 62
+Ability: Corrosion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Toxic
+- Venoshock
+- Earth Power
+- Giga Drain
+
+Gengar @ Wide Lens
+Level: 62
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Dream Eater
+- Hypnosis
+- Destiny Bond
+- Hex
+
+Electivire @ Light Clay
+Level: 63
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Light Screen
+- Signal Beam
+- Thunderbolt
+- Thunder
+
+Steelix @ Leftovers
+Level: 63
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Body Press
+- Iron Defense
+- Dragon Tail
+- Head Smash
+
+Dragonite (M) @ Lum Berry
+Level: 64
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Earthquake
+
+=== TRAINER_JADE_CHAMP_DRAKE_ORANGE ===
+Name: DRAKE
+Class: Champion
+Pic: Drake Orange
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Yellow
+Difficulty: Radical
+
+/* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
+   Before: automatic (the Normal team with the tier's boost)
+*/
+
+Ditto @ Choice Scarf
+Level: 61
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Transform
+
+Lugia @ Leftovers
+Level: 65
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Aeroblast
+- Psychic
+- Calm Mind
+- Roost
+
+Gengar @ Focus Sash
+Level: 62
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Dream Eater
+- Hypnosis
+- Destiny Bond
+- Hex
+
+Electivire @ Light Clay
+Level: 63
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Light Screen
+- Signal Beam
+- Thunderbolt
+- Thunder
+
+Steelix @ Leftovers
+Level: 63
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Impish Nature
+- Body Press
+- Iron Defense
+- Dragon Tail
+- Head Smash
+
+Dragonite (M) @ Weakness Policy
+Level: 64
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Earthquake
+

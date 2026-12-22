@@ -129,7 +129,8 @@ ROM, never as a ROM.
 
 - **Logic** `src/jade_champion.c` (API and state in `include/jade_champion.h`, ids in
   `include/constants/jade_champion.h`). `VAR_JADE_CHAMPION` holds a candidate id (1 Wallace ... 9 Steven, 10-13 the
-  Elite Four): the seated champion while `FLAG_JADE_CHAMPION_FIXED`, or the waiting challenger while the player
+  Elite Four, 14 Drake of the Orange Islands, an MC candidate added after the Elite Four so saved ids keep their
+  meaning; `IsEliteFour` checks `JADE_CHAMP_LAST_E4` and challengers come from the `sChallengers` list): the seated champion while `FLAG_JADE_CHAMPION_FIXED`, or the waiting challenger while the player
   holds the title (`FLAG_JADE_CHAMPION`) and `FLAG_JADE_LEAGUE_PENDING`. `VAR_JADE_E4_LINEUP` keeps 4 bits per
   Elite Four room: 0 its own member, 1-8 a gym leader standing in for a member who became champion.
 - **Battles**: `trainerbattle` takes a fixed trainer id, so `data/scripts/jade_champion.inc` has one branch per

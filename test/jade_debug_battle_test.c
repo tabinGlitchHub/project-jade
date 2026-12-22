@@ -189,6 +189,7 @@ TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are d
 
 TEST("Jade Shelly test setup is the Meteor boot's story with rogue Zorua meeting 4 done and Aqua in the Weather Institute (G10-g)")
 {
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
     RUN_OVERWORLD_SCRIPT(
         call Debug_EventScript_JadeShellyTest_Setup;
     );
@@ -202,6 +203,7 @@ TEST("Jade Shelly test setup is the Meteor boot's story with rogue Zorua meeting
 
 TEST("Jade Hideout test setup is the Shelly boot's story with rogue Zorua meeting 5 done and Tabitha unbeaten (G10-h)")
 {
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
     RUN_OVERWORLD_SCRIPT(
         call Debug_EventScript_JadeHideoutTest_Setup;
     );
@@ -218,6 +220,7 @@ TEST("Jade Hideout test setup is the Shelly boot's story with rogue Zorua meetin
 
 TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")
 {
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
     RUN_OVERWORLD_SCRIPT(
         call Debug_EventScript_JadeMeteorTest_Setup;
     );
@@ -231,6 +234,7 @@ TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 
 
 TEST("Jade Net test setup is the Lisia boot's story with rogue Zorua meeting 2 done (G10-e)")
 {
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
     RUN_OVERWORLD_SCRIPT(
         call Debug_EventScript_JadeNetTest_Setup;
     );
@@ -244,6 +248,7 @@ TEST("Jade Net test setup is the Lisia boot's story with rogue Zorua meeting 2 d
 
 TEST("Jade Granite test setup is the Riki boot's story with rogue Zorua meeting 1 done (G10-d)")
 {
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
     RUN_OVERWORLD_SCRIPT(
         call Debug_EventScript_JadeGraniteTest_Setup;
     );

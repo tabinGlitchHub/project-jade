@@ -18,11 +18,14 @@
 #define JADE_CHAMP_PHOEBE   11
 #define JADE_CHAMP_GLACIA   12
 #define JADE_CHAMP_DRAKE    13
-#define JADE_CHAMP_COUNT    14
+// Added later, after the Elite Four so the ids saved in VAR_JADE_CHAMPION keep their meaning.
+#define JADE_CHAMP_DRAKE_ORANGE 14  // MC (G20-b): Drake of the Orange Islands
+#define JADE_CHAMP_COUNT    15
 
 #define JADE_CHAMP_FIRST_E4 JADE_CHAMP_SIDNEY
+#define JADE_CHAMP_LAST_E4  JADE_CHAMP_DRAKE
 #define JADE_CHAMP_LAST_FTC JADE_CHAMP_WALLY
-#define JADE_CHAMP_LAST_MC  JADE_CHAMP_STEVEN
+#define JADE_CHAMP_LAST_MC  JADE_CHAMP_STEVEN   // the MC ids in one run; later ones are listed in sChallengers
 
 // Elite Four rooms, the 4-bit slots of VAR_JADE_E4_LINEUP (room n uses bits 4n..4n+3).
 #define JADE_E4_ROOM_SIDNEY 0

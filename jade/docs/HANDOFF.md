@@ -73,10 +73,21 @@ Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
   stride), plus a trouser highlight colour. Review sheet: `jade/art/drafts/trainer_pics/work/drake_review.png` (git-ignored).
   Full `check` after the revision: 5834 passed, 0 failed (the same 3 assumptions; 6257 total).
   Next: his team (Showdown paste), then trainer id, class and place.
-- **Trainer added (uncommitted):** `TRAINER_JADE_CHAMP_DRAKE_ORANGE` = 864 (`opponents.h`, a Champion block with a placeholder
+- **Trainer added (committed with Zorua meeting 6, `54fc60934b`):** `TRAINER_JADE_CHAMP_DRAKE_ORANGE` = 864 (`opponents.h`, a Champion block with a placeholder
   Pikachu at the end of `trainers.party`), so the teams page lists him under Elite Four & Champion. The user writes his teams
-  there, then `trainers apply`. He is not in the in-game random champion pick (`JADE_CHAMP_*`, `jade_champion.inc`) yet.
-  Full `check` after adding him: 5839 passed, 0 failed (the same 3 assumptions; 6262 total).
+  there, then `trainers apply`. Full `check` after adding him: 5839 passed, 0 failed (6262 total).
+- **Match-call champion (committed and pushed 2026-12-23):** `JADE_CHAMP_DRAKE_ORANGE` = 14 (after the Elite Four ids, so saved ids keep their
+  meaning); `IsEliteFour` now stops at `JADE_CHAMP_LAST_E4`, `PickChallenger` draws from `sChallengers`. Intro, challenge
+  and defeat lines in `jade_champion.inc` (ROADMAP G20-b). New test in `test/jade_champion.c`. Not playtested: easiest
+  via `play --soar`, R+Start > Scripts > League call now, until he is the caller.
+  Full `check` 2026-12-22: 5840 passed, 0 failed (6263 total), after adding `ZeroPlayerPartyMons()` to the five Zorua
+  boot-setup tests in `test/jade_debug_battle_test.c` (the Shelly one failed when a test that fills the party ran first
+  in the same worker).
+- **Drake's teams (committed and pushed 2026-12-23):** Normal is the user's team at G11-a levels, IVs and EVs. Hard is
+  Electivire and Steelix with items. Radical has Lugia Lv65 in Venusaur's place. Dragonite is physical on Hard and
+  Radical. Venusaur's hidden ability is now Corrosion (`movepools.json`), and Red's Venusaur was updated with it (ROADMAP G20-b).
+  Level-1 moves: Dragonite Hydro Pump; also Lanturn Heal Bell, which `champ_lv1_moves.py` was already listing from another champion's team.
+  Full `check` 2026-12-23: 5843 passed, 0 failed (6266 total).
 - **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
   `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
   The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.

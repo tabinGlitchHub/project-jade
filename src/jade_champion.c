@@ -38,6 +38,14 @@ static const struct JadeChampionInfo sChampions[JADE_CHAMP_COUNT] =
     [JADE_CHAMP_PHOEBE]  = {TRAINER_JADE_CHAMP_PHOEBE, OBJ_EVENT_GFX_PHOEBE,        COMPOUND_STRING("PHOEBE")},
     [JADE_CHAMP_GLACIA]  = {TRAINER_JADE_CHAMP_GLACIA, OBJ_EVENT_GFX_GLACIA,        COMPOUND_STRING("GLACIA")},
     [JADE_CHAMP_DRAKE]   = {TRAINER_JADE_CHAMP_DRAKE,  OBJ_EVENT_GFX_DRAKE,         COMPOUND_STRING("DRAKE")},
+    [JADE_CHAMP_DRAKE_ORANGE] = {TRAINER_JADE_CHAMP_DRAKE_ORANGE, OBJ_EVENT_GFX_DRAKE_ORANGE, COMPOUND_STRING("DRAKE")},
+};
+
+// Who can be a challenger besides the Elite Four: the first-time and the match-call candidates.
+static const u8 sChallengers[] =
+{
+    JADE_CHAMP_WALLACE, JADE_CHAMP_LISIA, JADE_CHAMP_SCOTT, JADE_CHAMP_VITO, JADE_CHAMP_WALLY,
+    JADE_CHAMP_RED, JADE_CHAMP_LEAF, JADE_CHAMP_BLUE, JADE_CHAMP_STEVEN, JADE_CHAMP_DRAKE_ORANGE,
 };
 
 // A gym leader standing in for an Elite Four member who became champion.
@@ -84,7 +92,7 @@ static bool32 IsCandidate(u32 id)
 
 static bool32 IsEliteFour(u32 id)
 {
-    return id >= JADE_CHAMP_FIRST_E4 && id < JADE_CHAMP_COUNT;
+    return id >= JADE_CHAMP_FIRST_E4 && id <= JADE_CHAMP_LAST_E4;
 }
 
 bool32 JadeChampion_IsChampion(void)
@@ -190,7 +198,7 @@ static u32 PickChallenger(void)
 {
     if (Random() % 100 < JADE_CHALLENGER_E4_CHANCE)
         return JADE_CHAMP_FIRST_E4 + Random() % JADE_E4_ROOM_COUNT;
-    return 1 + Random() % JADE_CHAMP_LAST_MC;
+    return sChallengers[Random() % ARRAY_COUNT(sChallengers)];
 }
 
 static void DropTitle(void)

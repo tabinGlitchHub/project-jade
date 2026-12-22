@@ -23,6 +23,7 @@ JadeChampion_EventScript_ChampionBattle::
 	case JADE_CHAMP_PHOEBE, JadeChampion_EventScript_ChampPhoebe
 	case JADE_CHAMP_GLACIA, JadeChampion_EventScript_ChampGlacia
 	case JADE_CHAMP_DRAKE, JadeChampion_EventScript_ChampDrake
+	case JADE_CHAMP_DRAKE_ORANGE, JadeChampion_EventScript_ChampDrakeOrange
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
@@ -97,6 +98,12 @@ JadeChampion_EventScript_ChampGlacia:
 JadeChampion_EventScript_ChampDrake:
 	msgbox JadeChampion_Text_DrakeChampIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_JADE_CHAMP_DRAKE, JadeChampion_Text_DrakeDefeat
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	end
+
+JadeChampion_EventScript_ChampDrakeOrange:
+	msgbox JadeChampion_Text_DrakeOrangeChampIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JADE_CHAMP_DRAKE_ORANGE, JadeChampion_Text_DrakeOrangeDefeat
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
 	end
 
@@ -182,6 +189,7 @@ JadeChampion_EventScript_Defence::
 	case JADE_CHAMP_PHOEBE, JadeChampion_EventScript_DefPhoebe
 	case JADE_CHAMP_GLACIA, JadeChampion_EventScript_DefGlacia
 	case JADE_CHAMP_DRAKE, JadeChampion_EventScript_DefDrake
+	case JADE_CHAMP_DRAKE_ORANGE, JadeChampion_EventScript_DefDrakeOrange
 	msgbox JadeChampion_Text_WallaceChallenge, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLACE, JadeChampion_Text_WallaceChallengerDefeat
 	goto JadeChampion_EventScript_DefenceWon
@@ -256,6 +264,12 @@ JadeChampion_EventScript_DefGlacia:
 JadeChampion_EventScript_DefDrake:
 	msgbox JadeChampion_Text_DrakeChallenge, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_JADE_CHAMP_DRAKE, JadeChampion_Text_DrakeDefeat
+	goto JadeChampion_EventScript_DefenceWon
+	end
+
+JadeChampion_EventScript_DefDrakeOrange:
+	msgbox JadeChampion_Text_DrakeOrangeChallenge, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JADE_CHAMP_DRAKE_ORANGE, JadeChampion_Text_DrakeOrangeDefeat
 	goto JadeChampion_EventScript_DefenceWon
 	end
 
@@ -820,6 +834,35 @@ JadeChampion_Text_DrakeChallenge:
 JadeChampion_Text_DrakeDefeat:
 	.string "Superb!\n"
 	.string "You've earned that title!$"
+
+@ Drake of the Orange Islands (G20-b, user 2026-12-22): a match-call champion; his lines hint at where he
+@ came from and that he travels the world looking for strong trainers.
+JadeChampion_Text_DrakeOrangeChampIntro:
+	.string "DRAKE: Not the DRAKE you were\n"
+	.string "expecting, I'd bet.\p"
+	.string "Back home, I held the top seat of\n"
+	.string "a LEAGUE on islands far south,\l"
+	.string "where the oranges grow.\p"
+	.string "None of my challengers could win,\n"
+	.string "so I set out across the world to\l"
+	.string "find a TRAINER who could.\p"
+	.string "This seat is just one more port\n"
+	.string "on that voyage. Show me you're\l"
+	.string "the one I've been looking for!$"
+
+JadeChampion_Text_DrakeOrangeChallenge:
+	.string "DRAKE: So you're HOENN's CHAMPION.\p"
+	.string "Different DRAKE, before you ask.\n"
+	.string "I've sailed a long way from my\l"
+	.string "islands to get here.\p"
+	.string "In every region I visit, I ask who\n"
+	.string "the strongest TRAINER is.\p"
+	.string "Here, the answer was you.\n"
+	.string "Let's find out if it's true!$"
+
+JadeChampion_Text_DrakeOrangeDefeat:
+	.string "Ha! That's the battle I crossed\n"
+	.string "the world for. Thank you!$"
 
 @ ------------------------------------------------------------------ texts: gym leaders in the Elite Four
 JadeChampion_Text_RoxanneE4Intro:

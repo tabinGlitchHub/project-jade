@@ -356,3 +356,41 @@ TEST("Champion: {TRAINER_TITLE} and the challenger's class follow the title and 
     EXPECT_EQ(StringCompare(JadeChampion_GetOpponentClassName(), sChallenger), 0);
     ResetChampionState();
 }
+
+TEST("Champion: Drake of the Orange Islands is a match-call challenger, not an Elite Four member (G20-b)")
+{
+    u32 i;
+    bool32 seen = FALSE;
+
+    EXPECT_EQ(JadeChampion_GetTrainerId(JADE_CHAMP_DRAKE_ORANGE), TRAINER_JADE_CHAMP_DRAKE_ORANGE);
+    // Never the first champion.
+    for (i = 0; i < 64; i++)
+    {
+        ResetChampionState();
+        JadeChampion_PickChampion();
+        EXPECT_NE(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_DRAKE_ORANGE);
+    }
+    // A challenger once the player holds the title.
+    ResetChampionState();
+    FlagSet(FLAG_JADE_CHAMPION);
+    FlagSet(FLAG_JADE_CHAMPION_ONCE);
+    for (i = 0; i < 2000 && !seen; i++)
+    {
+        FlagClear(FLAG_JADE_LEAGUE_PENDING);
+        FlagClear(FLAG_JADE_DEFENDING);
+        JadeChampion_StartDefence();
+        seen = VarGet(VAR_JADE_CHAMPION) == JADE_CHAMP_DRAKE_ORANGE;
+    }
+    EXPECT(seen);
+    // He wins the defence and takes the seat: no gym leader fills an Elite Four room.
+    JadeChampion_OnWhiteOut();
+    EXPECT(!FlagGet(FLAG_JADE_CHAMPION));
+    EXPECT(FlagGet(FLAG_JADE_CHAMPION_FIXED));
+    EXPECT_EQ(VarGet(VAR_JADE_CHAMPION), JADE_CHAMP_DRAKE_ORANGE);
+    EXPECT_EQ(VarGet(VAR_JADE_E4_LINEUP), 0);
+    // Beaten in the champion room, he leaves the Elite Four as it was.
+    JadeChampion_OnChampionDefeated();
+    EXPECT(FlagGet(FLAG_JADE_CHAMPION));
+    EXPECT_EQ(VarGet(VAR_JADE_E4_LINEUP), 0);
+    ResetChampionState();
+}
