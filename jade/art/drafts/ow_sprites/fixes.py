@@ -10,7 +10,7 @@ from quant import PAL
 LET = {
     'teal_girl_ai': '.KdmlhNBbgWwSsr',
     'black_hair_ai': '.KhHcCxSsRWwz',
-    'drake_orange_ai': '.KhHpPSsoRrWGL',
+    'drake_orange_ai': '.KhHpPSsoRrWGLQ',
 }
 PAL_FINAL = {
     'teal_girl_ai': PAL['teal_girl_ai'],
@@ -28,7 +28,8 @@ SWAP = {'black_hair_ai': {(1, 0): ((23, 29), 'x', 'C')}}
 # trousers/shirt kept dark slate, red vest two tones, white gloves.
 PAL_FINAL['drake_orange_ai'] = [PAL['drake_orange_ai'][0], (16, 16, 24), (40, 32, 40), (72, 60, 64),
     (40, 40, 56), (72, 72, 88), (248, 192, 136), (216, 144, 104), (128, 64, 56),
-    (200, 48, 48), (128, 32, 40), (248, 248, 248), (176, 184, 200), (112, 96, 96)]
+    (200, 48, 48), (128, 32, 40), (248, 248, 248), (176, 184, 200), (112, 96, 96),
+    (112, 112, 136)]   # Q = trouser highlight, so the legs read against the boots
 FIX = {'teal_girl_ai': {}, 'black_hair_ai': {}, 'drake_orange_ai': {}}
 
 # ======================= teal girl =======================
@@ -128,10 +129,11 @@ B[(2, 2)] = {28: '....KwCxsscCcxc.', 29: '..KwwwWWWCHK.c..',
 # ======================= Drake (Orange Islands) =======================
 D = FIX['drake_orange_ai']
 # Standing frames redrawn on the AI layout: silhouette outlined (skin edges
-# brown), noise removed, eyes as Gen 3 1x2 pupils with brows above (the AI's
-# whites made him cross-eyed), symmetric gloves and legs, hair highlight on
-# the screen-left side in every view. The watermark sat in the last walk
-# frame's chest, which the build replaces with the standing torso.
+# brown), noise removed, symmetric gloves, hair highlight on the screen-left
+# side in every view. Eyes are the AI's own (white outside, 1x2 pupil inside,
+# brow above: the user likes how intense they look). Legs follow vanilla
+# hiker.png: trouser legs, dark boots, soles. The watermark sat in the last
+# walk frame's chest, which the build replaces with the standing torso.
 _blank = '................'
 D[(0, 0)] = dict(enumerate([_blank] * 11 + [
     '.......KK.......',   # 11
@@ -142,17 +144,17 @@ D[(0, 0)] = dict(enumerate([_blank] * 11 + [
     '..KhhShHHhShhK..',   # 16
     '..KhsSShhSSshK..',
     '.oSKShSSSShSKSo.',
-    '.oSoSKSSSSKSoSo.',
-    '..osSKSSSSKSso..',
+    '.oSoSWKSSKWSoSo.',
+    '..ossSKSSKSsso..',
     '...osSSSSSSso...',   # 21
     '...KRosSSsoRK...',
     '..oSrRKssKRrSo..',
     '.KWSrRPssPRrSWK.',
     '.KWGrRPPPPRrGWK.',
     '..KKKrKGGKrKKK..',   # 26
-    '...KPPPPPPPPK...',
-    '...KpPPKKPPpK...',
-    '...KpPpKKpPpK...',
+    '...KpPPPPPPpK...',
+    '...KpQPKKPQpK...',
+    '...KhHhKKhHhK...',
     '....KKK..KKK....',
     _blank]))
 D[(1, 0)] = dict(enumerate([_blank] * 11 + [
@@ -172,9 +174,9 @@ D[(1, 0)] = dict(enumerate([_blank] * 11 + [
     '.KWSrRRRRRRrSWK.',
     '.KWGrRRRRRRrGWK.',
     '..KKKrRRRRrKKK..',   # 26
-    '...KPPPPPPPPK...',
-    '...KpPPKKPPpK...',
-    '...KpPpKKpPpK...',
+    '...KpPPPPPPpK...',
+    '...KpQPKKPQpK...',
+    '...KhHhKKhHhK...',
     '....KKK..KKK....',
     _blank]))
 D[(2, 0)] = dict(enumerate([_blank] * 11 + [
@@ -185,24 +187,33 @@ D[(2, 0)] = dict(enumerate([_blank] * 11 + [
     '..KHHHhHHHHHhK..',
     '..KHhSShHhHHhhK.',   # 16
     '..KhSSSShhhhhK..',
-    '..oShSSShhhhhK..',
-    '..oSKSSShhhhhK..',
-    '..oSKSSsSshhK...',
+    '..oSSShShhhhhK..',
+    '..oSSKWShhhhhK..',
+    '..oSSKSsSshhK...',
     '...oSSSssSshK...',   # 21
     '....oooosKKK....',
     '.....KPrRRRrK...',
     '.....KPrSsRrK...',
     '.....KPrSsRrK...',
     '.....KKKWGrK....',   # 26
-    '......KpWGK.....',
-    '.....KpPPPK.....',
-    '....KppPPPK.....',
-    '....KKKKKK......',
+    '.....KPpWGK.....',
+    '.....KPQPpK.....',
+    '....KhhHhK......',
+    '.....KKKK.......',
     _blank]))
-# Front/back steps: one foot drops to row 31, the other stays at standing height.
+# Front/back steps (hiker.png): the stepping leg keeps the full trouser width
+# and angles in under the body; the other leg falls into shadow and shows only
+# its boot tucked against the hem, so the legs overlap as one block.
 for r in (0, 1):
-    D[(r, 1)] = {29: '...KpPPKKPPpK...', 30: '...KpPpK.KKK....', 31: '....KKK.........'}
-    D[(r, 2)] = {29: '...KpPPKKPPpK...', 30: '....KKK.KpPpK...', 31: '.........KKK....'}
-# Side steps (Lisia/Zinnia rule): legs one block, front foot planted, back foot lifted.
-D[(2, 1)] = {29: '....KPPPPppK....', 30: '...KPPK..KKK....', 31: '...KKK..........'}
-D[(2, 2)] = {29: '....KppppPPK....', 30: '...KppK..KKK....', 31: '...KKK..........'}
+    D[(r, 1)] = {28: '...KpQPPPpppK...', 29: '...KKpQPKhhK....',
+                 30: '....KhHhK.......', 31: '.....KKK........'}
+    D[(r, 2)] = {28: '...KpppPPPQpK...', 29: '....KhhKPQpKK...',
+                 30: '.......KhHhK....', 31: '........KKK.....'}
+# Side steps (hiker.png): a wide stride. The trousers stay one block down to
+# the knees; only the boots split, the planted one a row lower than the lifted one.
+# A: far leg forward (shaded, boot lifted), near leg back (lit, boot planted).
+# B: near leg forward and planted, far leg back with its boot lifted.
+D[(2, 1)] = {28: '...KppPpWGKQPK..', 29: '..KhhppKKPPQPK..',
+             30: '..KKKK...KhHhK..', 31: '..........KKK...'}
+D[(2, 2)] = {28: '...KPQPpWGKppK..', 29: '..KPQPPKKpphhK..',
+             30: '..KhHhK...KKKK..', 31: '...KKK..........'}

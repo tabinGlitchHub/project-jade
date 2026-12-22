@@ -40,8 +40,13 @@ Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
 - **User asked for** the first trainer on the new ids (G20-a): Drake of the Orange Islands (the anime's, not the
   Elite Four). They sent an AI battle sprite and an AI overworld sheet, to be corrected to Gen 3 standards with the
   watermark removed. **His team comes next** (they said "we will make his team after this"), then id, class and place.
-- **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`
-  + `tp_fixes.py`, new) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
+- **Revised after the user's review (committed and pushed 2026-12-22; the first version went out in `ee0dda162b`):** the battle sprite is now the
+  AI art kept as drawn (sampled, palette-reduced, cleaned; `tp_fixes.py` and its hand redraw are deleted), the overworld has
+  the AI's intense eyes back and hiker-style walking legs (front: full-width stepping leg over the tucked boot; side: wide
+  stride), plus a trouser highlight colour. Review sheet: `jade/art/drafts/trainer_pics/work/drake_review.png` (git-ignored).
+  Full `check` after the revision: 5834 passed, 0 failed (the same 3 assumptions; 6257 total).
+  Next: his team (Showdown paste), then trainer id, class and place.
+- **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
   `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
   The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.
 - **Tests:** full `check` 2026-12-22 with this and the uncommitted Zorua work: 5831 passed, 0 failed (18 known-failing,
