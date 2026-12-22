@@ -1755,9 +1755,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_GEN_4_CROSS_EVOS
     [SPECIES_TOGEKISS] =
     {
-        .baseHP        = 85,
+        .baseHP        = 110, // Project Jade (G6): jade/input/movepools.json (was 85)
         .baseAttack    = 50,
-        .baseDefense   = 95,
+        .baseDefense   = 100, // Project Jade (G6): jade/input/movepools.json (was 95)
         .baseSpeed     = 80,
         .baseSpAttack  = 120,
         .baseSpDefense = 115,
@@ -3336,12 +3336,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_GEN_4_CROSS_EVOS
     [SPECIES_YANMEGA] =
     {
-        .baseHP        = 86,
+        .baseHP        = 105, // Project Jade (G6): jade/input/movepools.json (was 86)
         .baseAttack    = 76,
-        .baseDefense   = 86,
+        .baseDefense   = 100, // Project Jade (G6): jade/input/movepools.json (was 86)
         .baseSpeed     = 95,
-        .baseSpAttack  = 116,
-        .baseSpDefense = 56,
+        .baseSpAttack  = 140, // Project Jade (G6): jade/input/movepools.json (was 116)
+        .baseSpDefense = 70, // Project Jade (G6): jade/input/movepools.json (was 56)
         .types = MON_TYPES(TYPE_BUG, TYPE_FLYING),
         .catchRate = 30,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 180 : 198,

@@ -124,6 +124,10 @@ Decision G10-g, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 5".
   Full `check` 2026-12-23: 5843 passed, 0 failed (6266 total).
 - **Dark theme (committed and pushed 2026-12-23):** the teams, movepool and placer pages are dark by default, with a
   Light/Dark button (KNOWLEDGE "Theme"). The other tool pages were already dark.
+- **Movepool page edits applied (committed and pushed 2026-12-23):** the user's edits from `6670555b2b` (Eeveelutions,
+  Togetic/Togekiss and Yanma/Yanmega level-up lists, 15 ability sets, 6 base-stat changes) are now in the learnsets and
+  species_info. They had dropped Umbreon's Foul Play and Jolteon's Hyper Voice from level 1. Both are back (user's call; G11-b)
+  because Scott's Umbreon and Wattson's Radical Jolteon use them.
 - **Built:** `TRAINER_PIC_DRAKE_ORANGE` (`graphics/trainers/front_pics/drake_orange.png`, `jade/art/drafts/trainer_pics/tp_fix.py`) and `OBJ_EVENT_GFX_DRAKE_ORANGE` (`drake_orange.png`/`.pal`, palette tag 0x1172; the existing
   `ow_fix.py`/`fixes.py`/`quant.py`, which still rebuild Lisia's and Zinnia's byte-identically). KNOWLEDGE §table, ROADMAP G20-b.
   The user's raw AI images are in the git-ignored `trainer_pics/src/` and `ow_sprites/src/`.
