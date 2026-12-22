@@ -145,3 +145,23 @@ TEST("Soaring: the partner is the Lati the player chose, wherever it is kept, ne
     ZeroPlayerPartyMons();
     CalculatePlayerPartyCount();
 }
+
+TEST("Southern Island: no Fly, Teleport or soaring out before a Lati is chosen (G13)")
+{
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_SOUTHERN_ISLAND_INTERIOR);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_SOUTHERN_ISLAND_INTERIOR);
+    FlagSet(FLAG_JADE_LATI_SCENE);
+    FlagClear(FLAG_JADE_LATI_CHOSEN);
+    EXPECT(JadeSoar_LatiChoicePending());
+    EXPECT(!Overworld_MapTypeAllowsTeleportAndFly(MAP_TYPE_ROUTE));
+
+    FlagSet(FLAG_JADE_LATI_CHOSEN);                                  // chosen: the island is like any route
+    EXPECT(Overworld_MapTypeAllowsTeleportAndFly(MAP_TYPE_ROUTE));
+    FlagClear(FLAG_JADE_LATI_CHOSEN);
+
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE118);   // the flag alone blocks nothing elsewhere
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE118);
+    EXPECT(!JadeSoar_LatiChoicePending());
+    EXPECT(Overworld_MapTypeAllowsTeleportAndFly(MAP_TYPE_ROUTE));
+    FlagClear(FLAG_JADE_LATI_SCENE);
+}

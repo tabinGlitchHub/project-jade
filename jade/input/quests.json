@@ -1,0 +1,5701 @@
+{
+ "version": 1,
+ "quests": [
+  {
+   "id": "QUEST_MAIN_01_NEW_HOME",
+   "category": "main",
+   "title": "A new home",
+   "summary": "Move into Littleroot and meet Prof. Birch.",
+   "description": "You've just moved to Littleroot Town. Say hello to the neighbours, then find the professor.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Meet the neighbours next door",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Meet the neighbours next door"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_ADVENTURE_STARTED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Save Prof. Birch on Route 101",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE101",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Save Prof. Birch on Route 101"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RESCUED_BIRCH",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Choose your first Pokémon",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Choose your first Pokémon"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_POKEMON_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Your first Pokémon"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. Acquired at the start; the log itself opens with the PokéNav (G19-a).",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_02_RIVAL",
+   "category": "main",
+   "title": "The professor's child",
+   "summary": "Battle your rival on Route 103.",
+   "description": "Prof. Birch's child is out on Route 103. Go and find them.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_01_NEW_HOME",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Battle your rival on Route 103",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE103",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Battle your rival on Route 103"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_RIVAL_ROUTE103",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Get the Pokédex from Prof. Birch",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Get the Pokédex from Prof. Birch"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_POKEDEX_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Get the Running Shoes from Mom",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Get the Running Shoes from Mom"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_B_DASH",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_POKE_BALL",
+      "qty": 5
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Pokédex, Running Shoes"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_03_DAD",
+   "category": "main",
+   "title": "Dad's Gym",
+   "summary": "Visit Dad at the Petalburg Gym.",
+   "description": "Your father Norman runs the Petalburg City Gym. Go and see him.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_02_RIVAL",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Visit Dad at the Petalburg Gym",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit Dad at the Petalburg Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_HIDE_PETALBURG_CITY_WALLY",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "set when Dad sends you out with Wally"
+    },
+    {
+     "objective": "Help Wally catch his first Pokémon",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Help Wally catch his first Pokémon"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_PETALBURG_CITY_STATE",
+        "op": "≥",
+        "value": 3
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Dad's advice: get four badges before challenging him"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_04_STONE_BADGE",
+   "category": "main",
+   "title": "The Stone Badge",
+   "summary": "Challenge Roxanne in Rustboro City.",
+   "description": "Head through Petalburg Woods to Rustboro City and its Gym.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_03_DAD",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Help the Devon researcher in Petalburg Woods",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Help the Devon researcher in Petalburg Woods"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Beat Roxanne at the Rustboro Gym",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Roxanne at the Rustboro Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE01_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_ROCK_TOMB",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Stone Badge"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_05_DEVON_GOODS",
+   "category": "main",
+   "title": "The stolen Devon Goods",
+   "summary": "Get the Devon Goods back from Team Aqua.",
+   "description": "A Team Aqua grunt stole a Devon researcher's package and ran toward Rusturf Tunnel.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_04_STONE_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Chase the thief into Rusturf Tunnel",
+     "pointers": [
+      {
+       "map": "MAP_RUSTURF_TUNNEL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Chase the thief into Rusturf Tunnel"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECOVERED_DEVON_GOODS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Mr. Briney's Peeko is rescued here too"
+    },
+    {
+     "objective": "Return the goods to the Devon researcher",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Return the goods to the Devon researcher"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RETURNED_DEVON_GOODS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Meet the president of Devon",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_DEVON_CORP_3F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Meet the president of Devon"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_POKENAV",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_GREAT_BALL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "PokéNav; two errands from Mr. Stone (chapters 6 and 7)"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_06_LETTER",
+   "category": "main",
+   "title": "A letter for Steven",
+   "summary": "Take Mr. Stone's letter to Steven in Dewford.",
+   "description": "Mr. Stone's son Steven is exploring Granite Cave near Dewford Town. Mr. Briney can sail you there.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_05_DEVON_GOODS",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Sail to Dewford with Mr. Briney",
+     "pointers": [
+      {
+       "map": "MAP_DEWFORD_TOWN",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Sail to Dewford with Mr. Briney"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_MR_BRINEY_SAILING_INTRO",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Beat Brawly at the Dewford Gym",
+     "pointers": [
+      {
+       "map": "MAP_DEWFORD_TOWN_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Brawly at the Dewford Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE02_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Give the letter to Steven in Granite Cave",
+     "pointers": [
+      {
+       "map": "MAP_GRANITE_CAVE_STEVENS_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Give the letter to Steven in Granite Cave"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DELIVERED_STEVEN_LETTER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_STEEL_WING",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_TM_POWER_UP_PUNCH",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Knuckle Badge"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_07_DEVON_PARTS",
+   "category": "main",
+   "title": "Parts for Capt. Stern",
+   "summary": "Deliver the Devon Parts in Slateport.",
+   "description": "Capt. Stern at Slateport's Oceanic Museum is waiting for Devon's parts.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_06_LETTER",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Deliver the parts at the Oceanic Museum",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Deliver the parts at the Oceanic Museum"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DELIVERED_DEVON_GOODS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Team Aqua and Archie show up"
+    },
+    {
+     "objective": "Battle your rival on Route 110",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Battle your rival on Route 110"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_ROUTE110_STATE",
+        "op": "≥",
+        "value": 1
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_DOWSING_MACHINE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_08_DYNAMO_BADGE",
+   "category": "main",
+   "title": "The Dynamo Badge",
+   "summary": "Challenge Wattson in Mauville City.",
+   "description": "Mauville City's Gym Leader Wattson is next.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_07_DEVON_PARTS",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Battle Wally outside the Mauville Gym",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Battle Wally outside the Mauville Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_WALLY_MAUVILLE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Beat Wattson at the Mauville Gym",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Wattson at the Mauville Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE03_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_SHOCK_WAVE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Dynamo Badge"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_09_CHIMNEY",
+   "category": "main",
+   "title": "Trouble at Mt. Chimney",
+   "summary": "Stop Team Magma's plan for the volcano.",
+   "description": "Team Magma took Prof. Cozmo's meteorite. They're heading for Mt. Chimney.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_08_DYNAMO_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Follow Team Magma to Meteor Falls",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Follow Team Magma to Meteor Falls"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Stop Maxie at the top of Mt. Chimney",
+     "pointers": [
+      {
+       "map": "MAP_MT_CHIMNEY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Stop Maxie at the top of Mt. Chimney"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Take the meteorite from the machine",
+     "pointers": [
+      {
+       "map": "MAP_MT_CHIMNEY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Take the meteorite from the machine"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_METEORITE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_METEORITE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Return it to Prof. Cozmo: QUEST_SIDE_COZMO"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_10_HEAT_BADGE",
+   "category": "main",
+   "title": "The Heat Badge",
+   "summary": "Challenge Flannery in Lavaridge Town.",
+   "description": "Down the mountain, Lavaridge Town's Gym is run by Flannery.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_09_CHIMNEY",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat Flannery at the Lavaridge Gym",
+     "pointers": [
+      {
+       "map": "MAP_LAVARIDGE_TOWN_GYM_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Flannery at the Lavaridge Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE04_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Get the Go-Goggles from your rival",
+     "pointers": [
+      {
+       "map": "MAP_LAVARIDGE_TOWN",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Get the Go-Goggles from your rival"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_GO_GOGGLES",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_OVERHEAT",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_GO_GOGGLES",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Heat Badge; the desert is open"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_11_BALANCE_BADGE",
+   "category": "main",
+   "title": "Dad's challenge",
+   "summary": "Challenge Norman in Petalburg City.",
+   "description": "With four badges, Dad will accept your challenge.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_10_HEAT_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat Dad at the Petalburg Gym",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Dad at the Petalburg Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE05_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Visit Wally's family",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY_WALLYS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit Wally's family"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_HM_SURF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: no HMs; Surf works by itself after this badge (goal 15)"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_FACADE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Balance Badge; Surf"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_12_WEATHER",
+   "category": "main",
+   "title": "The Weather Institute",
+   "summary": "Team Aqua has taken over the Weather Institute.",
+   "description": "North on Route 119, Team Aqua is after the Weather Institute's research.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_11_BALANCE_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Drive Team Aqua out of the Weather Institute",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119_WEATHER_INSTITUTE_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Drive Team Aqua out of the Weather Institute"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_CASTFORM",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Battle your rival on Route 119",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Battle your rival on Route 119"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_HM_FLY",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Fly works by itself after the 6th badge"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [
+     {
+      "species": "SPECIES_CASTFORM",
+      "level": 25
+     }
+    ],
+    "unlockQuests": [],
+    "note": "Castform; Fly"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_13_FEATHER_BADGE",
+   "category": "main",
+   "title": "The Feather Badge",
+   "summary": "Get past the invisible Pokémon in Fortree.",
+   "description": "Something invisible blocks the way to Fortree's Gym. Steven may know what it is.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_12_WEATHER",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find Steven on Route 120",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find Steven on Route 120"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_DEVON_SCOPE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Reveal the Kecleon in Fortree",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Reveal the Kecleon in Fortree"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_KECLEON_FLED_FORTREE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Beat Winona at the Fortree Gym",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Winona at the Fortree Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE06_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_AERIAL_ACE",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_DEVON_SCOPE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Feather Badge"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_14_ORBS",
+   "category": "main",
+   "title": "The orbs of Mt. Pyre",
+   "summary": "Team Aqua and Team Magma want Mt. Pyre's orbs.",
+   "description": "In Lilycove, Team Aqua blocks a cave. Both teams are heading for Mt. Pyre.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_13_FEATHER_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Meet your rival in Lilycove",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Meet your rival in Lilycove"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_MET_RIVAL_LILYCOVE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Reach the summit of Mt. Pyre",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_SUMMIT",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Reach the summit of Mt. Pyre"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_RED_OR_BLUE_ORB",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_MAGMA_EMBLEM",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_15_MAGMA_HIDEOUT",
+   "category": "main",
+   "title": "Team Magma's hideout",
+   "summary": "Stop Maxie from waking Groudon.",
+   "description": "The Magma Emblem opens a hidden way on Jagged Pass.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_14_ORBS",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the hideout on Jagged Pass",
+     "pointers": [
+      {
+       "map": "MAP_JAGGED_PASS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find the hideout on Jagged Pass"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Reach Groudon before Maxie does",
+     "pointers": [
+      {
+       "map": "MAP_MAGMA_HIDEOUT_4F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Reach Groudon before Maxie does"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Zorua meeting 6 (QUEST_ZORUA_6) happens at Tabitha"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_16_AQUA_HIDEOUT",
+   "category": "main",
+   "title": "Team Aqua's hideout",
+   "summary": "Raid Team Aqua's base in Lilycove.",
+   "description": "With the guards gone, Team Aqua's cave in Lilycove is open.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_15_MAGMA_HIDEOUT",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Search the Aqua Hideout",
+     "pointers": [
+      {
+       "map": "MAP_AQUA_HIDEOUT_B2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Search the Aqua Hideout"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The Master Ball is hidden here"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_17_MIND_BADGE",
+   "category": "main",
+   "title": "The Mind Badge",
+   "summary": "Challenge Tate and Liza in Mossdeep City.",
+   "description": "Mossdeep City's twin leaders, and trouble at the Space Center.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_16_AQUA_HIDEOUT",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat Tate and Liza at the Mossdeep Gym",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_GYM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Tate and Liza at the Mossdeep Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE07_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Stop Team Magma at the Space Center",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_SPACE_CENTER_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Stop Team Magma at the Space Center"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_MAGMA_SPACE_CENTER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Visit Steven at home",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_STEVENS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit Steven at home"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_HM_DIVE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Dive works by itself after this badge"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_CALM_MIND",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Mind Badge; Dive"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_18_SEAFLOOR",
+   "category": "main",
+   "title": "The Seafloor Cavern",
+   "summary": "Stop Archie from waking Kyogre.",
+   "description": "Team Aqua's submarine went down near Route 128.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_17_MIND_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Dive into the Seafloor Cavern",
+     "pointers": [
+      {
+       "map": "MAP_SEAFLOOR_CAVERN_ROOM9",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Dive into the Seafloor Cavern"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_19_SOOTOPOLIS",
+   "category": "main",
+   "title": "Sootopolis in crisis",
+   "summary": "Groudon and Kyogre are fighting in Sootopolis.",
+   "description": "The weather has gone wild. Steven and Wallace are in Sootopolis City.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_18_SEAFLOOR",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Go to Sootopolis City",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Go to Sootopolis City"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_LEGENDARIES_IN_SOOTOPOLIS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Climb Sky Pillar",
+     "pointers": [
+      {
+       "map": "MAP_SKY_PILLAR_TOP",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Climb Sky Pillar"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Rayquaza lies wounded; Zorua stands in for it (Zorua meeting 7)"
+    },
+    {
+     "objective": "Talk to Wallace in Sootopolis",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Talk to Wallace in Sootopolis"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_HM_WATERFALL",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Waterfall works by itself after the 8th badge"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_20_RAIN_BADGE",
+   "category": "main",
+   "title": "The Rain Badge",
+   "summary": "Challenge Juan in Sootopolis City.",
+   "description": "The last Gym is open again.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_19_SOOTOPOLIS",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat Juan at the Sootopolis Gym",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY_GYM_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat Juan at the Sootopolis Gym"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BADGE08_GET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_WATER_PULSE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Rain Badge"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_MAIN_21_LEAGUE",
+   "category": "main",
+   "title": "The Pokémon League",
+   "summary": "Cross Victory Road and challenge the League.",
+   "description": "Ever Grande City's Pokémon League is the last step.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_MAIN_20_RAIN_BADGE",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Battle Wally in Victory Road",
+     "pointers": [
+      {
+       "map": "MAP_VICTORY_ROAD_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Battle Wally in Victory Road"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_WALLY_VICTORY_ROAD",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: Zorua catches itself at the exit (Zorua meeting 8)"
+    },
+    {
+     "objective": "Beat the Elite Four and the Champion",
+     "pointers": [
+      {
+       "map": "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat the Elite Four and the Champion"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "gameClear"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jade: the champion is picked at random (goal 11)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Champion title; the post-game"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_COZMO",
+   "category": "side",
+   "title": "Deliver the meteorite",
+   "summary": "Take the meteorite back to Prof. Cozmo in Fallarbor Town.",
+   "description": "You took the meteorite out of Team Magma's machine on Mt. Chimney. It belongs to Prof. Cozmo, who lives in Fallarbor Town.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_RECEIVED_METEORITE",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Give the meteorite to Prof. Cozmo in Fallarbor Town",
+     "pointers": [
+      {
+       "map": "MAP_FALLARBOR_TOWN_COZMOS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Give the meteorite to Prof. Cozmo in Fallarbor Town"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_TM_RETURN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_RETURN",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_MOON_STONE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Moon Stone: Jade gift (G3-j)"
+   },
+   "notes": "In the log once acquired: the player takes the meteorite from the machine on Mt. Chimney (FLAG_RECEIVED_METEORITE). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_PEEKO_TUNNEL",
+   "category": "side",
+   "title": "Wanda's boyfriend",
+   "summary": "Help clear Rusturf Tunnel.",
+   "description": "Wanda's boyfriend is digging Rusturf Tunnel through by hand to reach her in Verdanturf.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_RUSTURF_TUNNEL",
+     "tiles": [
+      [
+       23,
+       5
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_BLACK_BELT"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_RECOVERED_DEVON_GOODS",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Smash the boulder in Rusturf Tunnel",
+     "pointers": [
+      {
+       "map": "MAP_RUSTURF_TUNNEL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Smash the boulder in Rusturf Tunnel"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RUSTURF_TUNNEL_OPENED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Needs Rock Smash (QUEST: Mauville's Rock Smash guy, a free gift) and the 3rd badge"
+    },
+    {
+     "objective": "See Wanda and her boyfriend reunited",
+     "pointers": [
+      {
+       "map": "MAP_RUSTURF_TUNNEL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "See Wanda and her boyfriend reunited"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_HM_STRENGTH",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_STRENGTH",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the player talks to WandasBoyfriend (MAP_RUSTURF_TUNNEL) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_NEW_MAUVILLE",
+   "category": "side",
+   "title": "The generator under Mauville",
+   "summary": "Turn off New Mauville's generator.",
+   "description": "Wattson's old generator under the city is running wild. He gives you the key.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_MAUVILLE_CITY",
+     "tiles": [
+      [
+       29,
+       9
+      ]
+     ],
+     "mode": "tile",
+     "obj": 8,
+     "objGfx": "OBJ_EVENT_GFX_WATTSON"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_BADGE05_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Switch off the generator in New Mauville",
+     "pointers": [
+      {
+       "map": "MAP_NEW_MAUVILLE_INSIDE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Switch off the generator in New Mauville"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_NEW_MAUVILLE_STATE",
+        "op": "≥",
+        "value": 2
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Tell Wattson",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Tell Wattson"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_THUNDERBOLT",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_ELECTIRIZER",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Electirizer: Jade gift (G3-j)"
+   },
+   "notes": "In the log once acquired: the player talks to Wattson (MAP_MAUVILLE_CITY) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_TRICK_HOUSE",
+   "category": "side",
+   "title": "The Trick House",
+   "summary": "Solve the Trick Master's eight puzzles.",
+   "description": "The Trick Master on Route 110 hides a new puzzle every time you earn a badge.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+     "tiles": [
+      [
+       6,
+       2
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_MAN_1"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_LANDMARK_TRICK_HOUSE",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Solve Trick House puzzle 1",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 1"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 1
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 1. Jade gifts: Linking Cord after 1, King's Rock after 2, Dubious Disc after 3"
+    },
+    {
+     "objective": "Solve Trick House puzzle 2",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 2"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 2
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 2"
+    },
+    {
+     "objective": "Solve Trick House puzzle 3",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 3"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 3
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 3"
+    },
+    {
+     "objective": "Solve Trick House puzzle 4",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 4"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 4"
+    },
+    {
+     "objective": "Solve Trick House puzzle 5",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 5"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 5
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 5"
+    },
+    {
+     "objective": "Solve Trick House puzzle 6",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 6"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 6
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 6"
+    },
+    {
+     "objective": "Solve Trick House puzzle 7",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 7"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 7
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 7"
+    },
+    {
+     "objective": "Solve Trick House puzzle 8",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve Trick House puzzle 8"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_TRICK_HOUSE_LEVEL",
+        "op": "≥",
+        "value": 8
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Opens after badge 8"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_RARE_CANDY",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_TIMER_BALL",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_HARD_STONE",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_SMOKE_BALL",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_TM_TAUNT",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_MAGNET",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_PP_MAX",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Puzzle 8: a tent decoration"
+   },
+   "notes": "In the log once acquired: the player talks to TrickMaster (MAP_ROUTE110_TRICK_HOUSE_ENTRANCE) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_SEASHORE_HOUSE",
+   "category": "side",
+   "title": "The Seashore House",
+   "summary": "Beat the three trainers in the Seashore House.",
+   "description": "The owner of the Seashore House on Route 109 rewards anyone who beats his three regulars.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE109_SEASHORE_HOUSE",
+     "tiles": [
+      [
+       6,
+       2
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_POKEFAN_M"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat the three trainers",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109_SEASHORE_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Beat the three trainers"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_SEASHORE_HOUSE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Talk to the owner",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109_SEASHORE_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Talk to the owner"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_6_SODA_POP",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SODA_POP",
+      "qty": 6
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the owner tells the player about his three regulars, and they are not all beaten yet. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_WINGULL_MAIL",
+   "category": "side",
+   "title": "Wingull's errand",
+   "summary": "See whether the Wingull delivered its letter.",
+   "description": "A boy in Fortree sent his Wingull to Mossdeep with a letter.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_FORTREE_CITY_HOUSE4",
+     "tiles": [
+      [
+       1,
+       3
+      ]
+     ],
+     "mode": "tile",
+     "obj": 2,
+     "objGfx": "OBJ_EVENT_GFX_BOY_3"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the Wingull in Mossdeep",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_HOUSE2",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find the Wingull in Mossdeep"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_WINGULL_DELIVERED_MAIL",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Tell the boy in Fortree",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_HOUSE4",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Tell the boy in Fortree"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_MENTAL_HERB",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_MENTAL_HERB",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the player talks to Boy (MAP_FORTREE_CITY_HOUSE4) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_COIN_CASE",
+   "category": "side",
+   "title": "Harbor Mail for a Coin Case",
+   "summary": "Bring a Harbor Mail to the woman in Mauville.",
+   "description": "A woman in Mauville wants a Harbor Mail and will trade her Coin Case for it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_MAUVILLE_CITY_HOUSE2",
+     "tiles": [
+      [
+       4,
+       5
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_WOMAN_3"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring her a Harbor Mail",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_HOUSE2",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Bring her a Harbor Mail"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_COIN_CASE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A Harbor Mail is on the Abandoned Ship and in Trick House puzzle 2"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_COIN_CASE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the woman asks for a Harbor Mail and the player has none to give. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_GIGA_DRAIN",
+   "category": "side",
+   "title": "A Grass-type lover",
+   "summary": "Show the girl on Route 123 a Grass-type Pokémon.",
+   "description": "A girl on Route 123 loves Grass-type Pokémon.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE123",
+     "tiles": [
+      [
+       108,
+       13
+      ]
+     ],
+     "mode": "tile",
+     "obj": 22,
+     "objGfx": "OBJ_EVENT_GFX_GIRL_3"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show her a Grass-type Pokémon in your party",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE123",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show her a Grass-type Pokémon in your party"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_TM_GIGA_DRAIN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_TM_GIGA_DRAIN",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the girl asks to see a Grass-type Pokémon and there is none in the party. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_FAN_CLUB",
+   "category": "side",
+   "title": "The Fan Club chairman",
+   "summary": "Impress the Pokémon Fan Club chairman.",
+   "description": "The chairman of Slateport's Pokémon Fan Club gives scarves to Pokémon in great condition, and a bell to a Pokémon that loves its trainer.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+     "tiles": [
+      [
+       6,
+       5
+      ]
+     ],
+     "mode": "tile",
+     "obj": 5,
+     "objGfx": "OBJ_EVENT_GFX_GENTLEMAN"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show a Pokémon with high Cool condition",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Pokémon with high Cool condition"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_RED_SCARF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show a Pokémon with high Beauty condition",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Pokémon with high Beauty condition"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_BLUE_SCARF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show a Pokémon with high Cute condition",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Pokémon with high Cute condition"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_PINK_SCARF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show a Pokémon with high Smart condition",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Pokémon with high Smart condition"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_GREEN_SCARF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show a Pokémon with high Tough condition",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Pokémon with high Tough condition"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_YELLOW_SCARF",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show the woman a Pokémon that loves you",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show the woman a Pokémon that loves you"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_SOOTHE_BELL",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_RED_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_BLUE_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_PINK_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_GREEN_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_YELLOW_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_SOOTHE_BELL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the chairman (or the Soothe Bell woman) is shown a Pokémon that doesn't qualify yet. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. The stages can be done in any order. Each stage that the lead Pokémon already meets is done in the talk that acquires the quest; the rest stay open.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_SHELL_BELL",
+   "category": "side",
+   "title": "Salt and shells",
+   "summary": "Bring 4 Shoal Salt and 4 Shoal Shells to the old man.",
+   "description": "An old man in Shoal Cave makes Shell Bells from the cave's salt and shells. The deep rooms only open at low tide.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM",
+     "tiles": [
+      [
+       18,
+       15
+      ]
+     ],
+     "mode": "tile",
+     "obj": 2,
+     "objGfx": "OBJ_EVENT_GFX_EXPERT_M"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Collect 4 Shoal Salt",
+     "pointers": [
+      {
+       "map": "MAP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Collect 4 Shoal Salt"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SHOAL_SALT",
+        "qty": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Collect 4 Shoal Shells",
+     "pointers": [
+      {
+       "map": "MAP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Collect 4 Shoal Shells"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SHOAL_SHELL",
+        "qty": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Bring them to the old man",
+     "pointers": [
+      {
+       "map": "MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Bring them to the old man"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "he makes a Shell Bell"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SHELL_BELL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the old man asks for 4 Shoal Salt and 4 Shoal Shells and the player doesn't have them. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. The salt and shells come back every day, so he can make more: after the first, it could become a request.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_CONTESTS",
+   "category": "side",
+   "title": "Contest star",
+   "summary": "Win the Master Rank in every contest category.",
+   "description": "Lilycove's Contest Hall runs contests in five categories, from Normal Rank up to Master Rank. Win a Master Rank contest and the museum asks for your Pokémon's portrait.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
+     "tiles": [
+      [
+       16,
+       2
+      ]
+     ],
+     "mode": "tile",
+     "obj": 2,
+     "objGfx": "OBJ_EVENT_GFX_GENTLEMAN"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Win a Master Rank Cool contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_HALL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Win a Master Rank Cool contest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_COOL_PAINTING_MADE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Win a Master Rank Beauty contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_HALL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Win a Master Rank Beauty contest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_BEAUTY_PAINTING_MADE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Win a Master Rank Cute contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_HALL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Win a Master Rank Cute contest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_CUTE_PAINTING_MADE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Win a Master Rank Smart contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_HALL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Win a Master Rank Smart contest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SMART_PAINTING_MADE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Win a Master Rank Tough contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_HALL",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Win a Master Rank Tough contest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_TOUGH_PAINTING_MADE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Visit the museum curator",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit the museum curator"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_GLASS_ORNAMENT",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_POKEBLOCK_CASE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Glass Ornament decoration"
+   },
+   "notes": "In the log once acquired: the museum curator takes the player up to the empty 2F and asks for paintings to fill it. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. The painting stages can be done in any order. Jade: Lisia's introduction is its own quest.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_ABANDONED_SHIP",
+   "category": "side",
+   "title": "The Scanner",
+   "summary": "Bring the Abandoned Ship's Scanner to Capt. Stern.",
+   "description": "You found a Scanner in the Abandoned Ship's flooded rooms. Capt. Stern would like to see it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "item",
+    "what": "the Scanner in the Abandoned Ship's hidden rooms (picking it up)",
+    "at": {
+     "map": "MAP_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS",
+     "tiles": [],
+     "mode": "tile"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Give it to Capt. Stern at Slateport Harbor",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_HARBOR",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Give it to Capt. Stern at Slateport Harbor"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_EXCHANGED_SCANNER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Deep Sea Tooth or Deep Sea Scale (your choice)"
+   },
+   "notes": "In the log once acquired: the player picks up the Scanner (FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER). Nobody asks for it first: Capt. Stern only brings it up when the player already holds it. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_HOENN_DEX",
+   "category": "side",
+   "title": "Complete the Hoenn Pokédex",
+   "summary": "Catch every Pokémon of the Hoenn Pokédex.",
+   "description": "Prof. Birch rates your Pokédex. Someone in Lilycove has a prize for a complete one.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_SYS_POKEDEX_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch all the Hoenn Pokémon",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "Hoenn Pokédex complete (HasAllHoennMons)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Visit the game designer in Lilycove's Cove Lily Motel",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit the game designer in Lilycove's Cove Lily Motel"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "the Diploma is shown"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Diploma"
+   },
+   "notes": "In the log once acquired: Prof. Birch hands over the Pokédex and asks the player to fill it (FLAG_SYS_POKEDEX_GET). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_WEATHER_LEGENDS",
+   "category": "side",
+   "title": "Abnormal weather",
+   "summary": "Find Groudon and Kyogre again.",
+   "description": "After the League, the Weather Institute tracks strange weather around Hoenn: the sign of Groudon or Kyogre.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE119_WEATHER_INSTITUTE_2F",
+     "tiles": [
+      [
+       18,
+       6
+      ]
+     ],
+     "mode": "tile",
+     "obj": 5,
+     "objGfx": "OBJ_EVENT_GFX_SCIENTIST_1"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find Kyogre in the Marine Cave",
+     "pointers": [
+      {
+       "map": "MAP_MARINE_CAVE_END",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find Kyogre in the Marine Cave"
+      }
+     ],
+     "success": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_KYOGRE",
+        "set": "set"
+       },
+       {
+        "type": "custom",
+        "text": "Kyogre caught"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Find Groudon in the Terra Cave",
+     "pointers": [
+      {
+       "map": "MAP_TERRA_CAVE_END",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find Groudon in the Terra Cave"
+      }
+     ],
+     "success": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DEFEATED_GROUDON",
+        "set": "set"
+       },
+       {
+        "type": "custom",
+        "text": "Groudon caught"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: the player talks to WeatherScientist (MAP_ROUTE119_WEATHER_INSTITUTE_2F) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags. The caves move with the weather report (VAR_ABNORMAL_WEATHER_LOCATION).",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_FRONTIER",
+   "category": "side",
+   "title": "The Battle Frontier",
+   "summary": "Earn the Frontier Brains' symbols.",
+   "description": "Scott invites you to the Battle Frontier. He rewards trainers who earn the Brains' symbols.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_BATTLE_FRONTIER_SCOTTS_HOUSE",
+     "tiles": [
+      [
+       2,
+       3
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_SCOTT"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Visit Scott at the Battle Frontier",
+     "pointers": [
+      {
+       "map": "MAP_BATTLE_FRONTIER_SCOTTS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Visit Scott at the Battle Frontier"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "met Scott at his house"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Earn all seven silver symbols",
+     "pointers": [
+      {
+       "map": "MAP_BATTLE_FRONTIER_SCOTTS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Earn all seven silver symbols"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_SILVER_SHIELD",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Earn all seven gold symbols",
+     "pointers": [
+      {
+       "map": "MAP_BATTLE_FRONTIER_SCOTTS_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Earn all seven gold symbols"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_RECEIVED_GOLD_SHIELD",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_LANSAT_BERRY",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_STARF_BERRY",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Silver and Gold Shield decorations"
+   },
+   "notes": "In the log once acquired: the player talks to Scott (MAP_BATTLE_FRONTIER_SCOTTS_HOUSE) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_TRADE_SEEDOT",
+   "category": "side",
+   "title": "Ralts for Seedot",
+   "summary": "Trade Ralts with a man in Rustboro.",
+   "description": "A man in Rustboro would trade their Seedot (DOTS) for a Ralts.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_RUSTBORO_CITY_HOUSE1",
+     "tiles": [
+      [
+       6,
+       4
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_CAMPER"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch a Ralts",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasMon",
+        "species": "SPECIES_RALTS",
+        "where": "party or PC"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Make the trade",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_HOUSE1",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Make the trade"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "traded (the in-game trade INGAME_TRADE_SEEDOT is used up)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Seedot (DOTS)"
+   },
+   "notes": "In the log once acquired: a man in Rustboro asks for a Ralts, the player agrees, and has none to trade. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_TRADE_PLUSLE",
+   "category": "side",
+   "title": "Volbeat for Plusle",
+   "summary": "Trade Volbeat with a girl in Fortree.",
+   "description": "A girl in Fortree would trade their Plusle (PLUSES) for a Volbeat.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_FORTREE_CITY_HOUSE1",
+     "tiles": [
+      [
+       1,
+       3
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_NINJA_BOY"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch a Volbeat",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasMon",
+        "species": "SPECIES_VOLBEAT",
+        "where": "party or PC"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Make the trade",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_HOUSE1",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Make the trade"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "traded (the in-game trade INGAME_TRADE_PLUSLE is used up)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Plusle (PLUSES)"
+   },
+   "notes": "In the log once acquired: a girl in Fortree asks for a Volbeat, the player agrees, and has none to trade. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_TRADE_HORSEA",
+   "category": "side",
+   "title": "Bagon for Horsea",
+   "summary": "Trade Bagon with a man in Pacifidlog.",
+   "description": "A man in Pacifidlog would trade their Horsea (SEASOR) for a Bagon.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_PACIFIDLOG_TOWN_HOUSE3",
+     "tiles": [
+      [
+       4,
+       2
+      ]
+     ],
+     "mode": "tile",
+     "obj": 2,
+     "objGfx": "OBJ_EVENT_GFX_MAN_3"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch a Bagon",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasMon",
+        "species": "SPECIES_BAGON",
+        "where": "party or PC"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Make the trade",
+     "pointers": [
+      {
+       "map": "MAP_PACIFIDLOG_TOWN_HOUSE3",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Make the trade"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "traded (the in-game trade INGAME_TRADE_HORSEA is used up)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Horsea (SEASOR)"
+   },
+   "notes": "In the log once acquired: a man in Pacifidlog asks for a Bagon, the player agrees, and has none to trade. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_SIDE_TRADE_MEOWTH",
+   "category": "side",
+   "title": "Skitty for Meowth",
+   "summary": "Trade Skitty with a woman at the Battle Frontier.",
+   "description": "A woman at the Battle Frontier would trade their Meowth (MEOWOW) for a Skitty.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_BATTLE_FRONTIER_LOUNGE6",
+     "tiles": [
+      [
+       2,
+       4
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_BEAUTY"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch a Skitty",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasMon",
+        "species": "SPECIES_SKITTY",
+        "where": "party or PC"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Make the trade",
+     "pointers": [
+      {
+       "map": "MAP_BATTLE_FRONTIER_LOUNGE6",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Make the trade"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "traded (the in-game trade INGAME_TRADE_MEOWTH is used up)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Meowth (MEOWOW)"
+   },
+   "notes": "In the log once acquired: a woman at the Battle Frontier asks for a Skitty, the player agrees, and has none to trade. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_REQ_GLASS_WORKSHOP",
+   "category": "request",
+   "title": "Ash for the glassblower",
+   "summary": "Collect volcanic ash on Route 113 for glass.",
+   "description": "The glassblower on Route 113 turns volcanic ash into flutes and furniture. Collect ash in his Soot Sack by walking through the ashy grass.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE113_GLASS_WORKSHOP",
+     "tiles": [
+      [
+       2,
+       3
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_MAN_1"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Collect ash and trade it for glass",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE113",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Collect ash and trade it for glass"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "an item made (VAR_ASH_GATHER_COUNT spent)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Blue/Yellow/Red/White/Black Flute, glass decorations"
+   },
+   "notes": "In the log once acquired: the player talks to GlassWorker (MAP_ROUTE113_GLASS_WORKSHOP) after it unlocks, and the talk ends with the task still open (done in the same talk: never listed). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_REQ_BIG_LOTAD",
+   "category": "request",
+   "title": "The biggest Lotad",
+   "summary": "Show the Sootopolis brothers a bigger Lotad or Seedot.",
+   "description": "Two brothers in Sootopolis keep records of the biggest Lotad and Seedot they've seen.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
+     "tiles": [
+      [
+       2,
+       4
+      ]
+     ],
+     "mode": "tile",
+     "obj": 1,
+     "objGfx": "OBJ_EVENT_GFX_FISHERMAN"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show a Lotad bigger than the record",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Lotad bigger than the record"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "new Lotad record"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Show a Seedot bigger than the record",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Show a Seedot bigger than the record"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "new Seedot record"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_ELIXIR",
+      "qty": 2
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "In the log once acquired: a brother asks to see a bigger one and the party has none that beats his record. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_REQ_LILYCOVE_LADY",
+   "category": "request",
+   "title": "The favour lady",
+   "summary": "Find the item the lady in Lilycove's Pokémon Center wants.",
+   "description": "When she is the favour lady, the lady in Lilycove's Pokémon Center asks for an item of a certain kind. Her wish changes after you help.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_LILYCOVE_CITY_POKEMON_CENTER_1F",
+     "tiles": [
+      [
+       1,
+       3
+      ]
+     ],
+     "mode": "tile",
+     "obj": 4,
+     "objGfx": "OBJ_EVENT_GFX_VAR_0"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring her an item she likes",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_POKEMON_CENTER_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Bring her an item she likes"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "her favour is done (the favour lady's state)"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Depends on the wish"
+   },
+   "notes": "In the log once acquired: she is the favour lady, the player agrees to help, and quits choosing without handing an item over. As the quiz lady or the contest lady she is always done in one talk (ONE_TALK). Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
+   "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_ROGUE_ZORUA",
+   "category": "side",
+   "title": "The fox who steals",
+   "summary": "Get the TM case back from the thief.",
+   "description": "Something that looks like Mew stole your TM case on Route 102.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 1
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Chase the thief from Route 102 to Petalburg Woods",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Chase the thief from Route 102 to Petalburg Woods"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "the TM case"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Jade: already built; the quest only tracks its flags. G10-a. The later Zorua meetings (ZORUA_ARC.md) are its next stages, or quests of their own.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JADE_CHAMPION",
+   "category": "main",
+   "title": "Champion duties",
+   "summary": "Defend your title.",
+   "description": "As champion, the League calls you back to face challengers, and rogue reports come in.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Hold the champion title",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "champion",
+        "when": "now"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Champion perks (goal 11)"
+   },
+   "notes": "In the log once acquired: as soon as its unlock conditions hold. Jade: already built; the quest only tracks its flags. Goal 11. Rogue reports (G19-c) are their own quests.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SIDE_REGIS",
+   "category": "side",
+   "title": "The Sealed Chamber",
+   "summary": "Solve the braille puzzles and wake the three giants.",
+   "description": "Underwater off Route 134, the Sealed Chamber's walls are written in braille.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "item",
+    "what": "the braille on the Sealed Chamber's walls (reading it)",
+    "at": {
+     "map": "MAP_SEALED_CHAMBER_OUTER_ROOM",
+     "tiles": [],
+     "mode": "tile"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Open the doors in the Sealed Chamber",
+     "pointers": [
+      {
+       "map": "MAP_SEALED_CHAMBER_INNER_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Open the doors in the Sealed Chamber"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_REGI_DOORS_OPENED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Solve the Desert Ruins puzzle",
+     "pointers": [
+      {
+       "map": "MAP_DESERT_RUINS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve the Desert Ruins puzzle"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_REGIROCK_PUZZLE_COMPLETED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Solve the Island Cave puzzle",
+     "pointers": [
+      {
+       "map": "MAP_ISLAND_CAVE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve the Island Cave puzzle"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_BRAILLE_REGICE_COMPLETED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Solve the Ancient Tomb puzzle",
+     "pointers": [
+      {
+       "map": "MAP_ANCIENT_TOMB",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Solve the Ancient Tomb puzzle"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Regirock, Regice and Registeel can be met"
+   },
+   "notes": "In the log once acquired: the player reads the braille in the Sealed Chamber's outer room. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. Kept as a quest although nobody asks for it (user, 2026-12-22).",
+   "origin": "vanilla"
+  }
+ ],
+ "encounters": []
+}

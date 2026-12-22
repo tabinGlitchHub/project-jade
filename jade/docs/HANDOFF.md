@@ -1,4 +1,4 @@
-# Session handoff (2026-12-21)
+# Session handoff (2026-12-22)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -6,7 +6,7 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything up to 2026-12-21 is committed and pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
+- **Git:** everything up to 2026-12-22 (Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g) is committed and pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
   introduction and contest entry, Condensed Will, the Lisia/Zinnia sprites, the quest drafts), so a cloud session can work
   from GitHub. `.claude/` (local Claude settings) stays untracked. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
   Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
@@ -18,6 +18,25 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-22 (goal 10: rogue Zorua meeting 2, Granite Cave)
+
+Built, tested headless and **playtested by the user ("works")**, committed and pushed: `py jade/tools/jade.py play --granite` (mode 11) boots on
+Route 106 one step below Granite Cave's door with meeting 1 done; walk up. Decision G10-d, ROADMAP goal 10, KNOWLEDGE §4
+"Rogue Zorua, meeting 2".
+
+- **User's picks:** spoon as an item ball at the entrance (skippable), the Kadabra in B1F's corridor, beaten = the player
+  keeps the spoon, caught = the Kadabra holds it.
+- **The scenes** (`data/scripts/jade_rogue.inc`, after meeting 1): 1F ON_FRAME on stage 4 (Zorua drops the ball at 37,9 and
+  runs west; stage 5 `JADE_ROGUE_SPOON`); B1F coord events at 3,16 / 3,18 on stage 5 (Kadabra teleports in, Lv16 wild
+  battle; Zorua giggles from the Kadabra's tile and runs; stage 6 `JADE_ROGUE_KADABRA`). New flag
+  `FLAG_JADE_GRANITE_SPOON` = 0x4FA (was unused). New catch hook: `JadeRogue_SetCatchHeldItem` / `ClearCatchHeldItem`.
+- **Claude's choices, open to change:** see G10-d (teleport-in, giggle on the Kadabra's tile since B1F is dark, a fled
+  battle leaves it there, Inner Focus with Confusion/Kinesis/Disable).
+- **Tests:** `test/jade_rogue.c` (+2), `test/battle/jade_rogue.c` (+2), `test/jade_debug_battle_test.c` (+1). Headless replay ran
+  both scenes to the end (beaten ending). Found: `givemon` with one move four times hangs the game (KNOWLEDGE).
+- **Full `check` 2026-12-22:** 5820 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO, the same 3 assumptions; 6243 total).
+- **Not done:** the quest catalogue (`jade/input/quests.json`, `vanilla_quests.py`, both untracked) has no entry for meeting 2.
 
 ## Session 2026-12-21 (goal 7: Lisia's introduction)
 
@@ -85,7 +104,7 @@ All built, none playtested unless said. Decisions G15-c, G17-f, G18-a, G18-b, G1
    commands, PokéNav QUESTS screens, pop-ups) and a generator from quests.json.
    For brainstorming quests in another session: [QUEST_HANDOFF.md](QUEST_HANDOFF.md) (the project, the decided
    story threads, every field of the quest maker, limits, and the format to hand ideas back in).
-2. **Zorua plotline part 2** (goal 10): the capture at Victory Road; write the design with the user first.
+2. **Zorua plotline** (goal 10): meeting 2 built and playtested 2026-12-22; meetings 3-8 per ZORUA_ARC.md next, ending with the capture at Victory Road.
 3. **Lisia's introduction** (goal 7): built 2026-12-21; the user playtests with `play --lisia`.
 4. **Rogue Pokémon battles.** Then Tera last (Megas and Dynamax stay off).
 5. Playtests still waiting: Lisia (goal 7), goals 11-15, followers' drop, PC release block, mulch shop, the Lati story, DexNav, Riki.

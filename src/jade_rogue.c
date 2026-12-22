@@ -3,7 +3,9 @@
 #include "battle_util.h"
 #include "event_data.h"
 #include "jade_rogue.h"
+#include "pokemon.h"
 #include "constants/battle.h"
+#include "constants/items.h"
 
 // Project Jade, goal 10 (G10-a): the rogue Zorua side story. The scenes are in data/scripts/jade_rogue.inc;
 // this is the engine side: the hidden TM pocket and the chase battle rules.
@@ -54,6 +56,28 @@ s32 JadeRogue_ClampDamage(u32 battler, s32 damage)
 
 // After an action and at the end of the turn: a chased Pokémon down to its floor flees, as a wild Pokémon
 // that runs (B_OUTCOME_MON_FLED, "The wild X fled!").
+EWRAM_DATA static u16 sCatchHeldItem = ITEM_NONE;
+
+void JadeRogue_SetCatchHeldItem(void)
+{
+    sCatchHeldItem = gSpecialVar_0x8004;
+}
+
+void JadeRogue_ClearCatchHeldItem(void)
+{
+    sCatchHeldItem = ITEM_NONE;
+}
+
+// From the catch, before the Pokémon goes to the party or the PC.
+void JadeRogue_ApplyCatchHeldItem(struct Pokemon *mon)
+{
+    u16 item = sCatchHeldItem;
+
+    sCatchHeldItem = ITEM_NONE;
+    if (item != ITEM_NONE && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_NONE)
+        SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+}
+
 bool32 JadeRogue_TryChaseFlee(void)
 {
     if (gBattleOutcome != 0 || !JadeRogue_IsChaseBattle())

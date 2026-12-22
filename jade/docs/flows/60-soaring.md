@@ -70,7 +70,8 @@ marker within two marker radii of an off-grid place's marker is dropped. That le
 
 ```mermaid
 flowchart TD
-    STORY["Steven's Route 118 scene (after Surf, 5 badges):<br/>the Latis swoop down and carry the player<br/>to Southern Island (G13-c)"] --> PICK["Latios and Latias both there:<br/>the one approached joins at Lv30, no battle (G13-d)"]
+    STORY["Steven's Route 118 scene (after Surf, 5 badges):<br/>the Latis swoop down and carry the player<br/>to Southern Island (G13-c)"] --> STAY["No leaving before choosing (G13-e):<br/>Steven stops the player at the exit;<br/>Fly, Teleport, PokéNav Fly off<br/>(JadeSoar_LatiChoicePending)"]
+    STAY --> PICK["Latios and Latias both there:<br/>the one approached joins at Lv30, no battle (G13-d)"]
     PICK --> ROAM["The other flies off and roams (Lv30);<br/>no Emerald TV roamer after the Hall of Fame"]
     ROAM --> SOUL["Eon Ticket visit: the Soul Dew<br/>by the stone (ORAS style)"]
     PICK --> FLUTE["Steven gives the Eon Flute (key item)"]

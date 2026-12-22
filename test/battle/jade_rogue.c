@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "jade_rogue.h"
 #include "test/battle.h"
 
 // Project Jade, goal 10 (G10-a): a rogue chase battle (FLAG_JADE_CHASE_BATTLE). The wild Pokémon's HP stops at
@@ -63,5 +64,41 @@ WILD_BATTLE_TEST("Rogue chase: the player's Pokémon takes damage as usual")
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         MESSAGE("Wobbuffet fainted!");
+    }
+}
+
+// Meeting 2 (G10-d): the Granite Cave Kadabra caught by the player holds its Twisted Spoon. The script sets the
+// item before the battle (special JadeRogue_SetCatchHeldItem) and clears it after.
+WILD_BATTLE_TEST("Rogue Zorua meeting 2: a Pokémon caught with a catch item set holds that item")
+{
+    enum Item wildItem = ITEM_NONE, expected = ITEM_NONE;
+
+    PARAMETRIZE { wildItem = ITEM_NONE;       expected = ITEM_TWISTED_SPOON; }
+    PARAMETRIZE { wildItem = ITEM_ORAN_BERRY; expected = ITEM_ORAN_BERRY; } // it keeps an item it already holds
+
+    GIVEN {
+        gSpecialVar_0x8004 = ITEM_TWISTED_SPOON;
+        JadeRogue_SetCatchHeldItem();
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_KADABRA) { Item(wildItem); }
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_MASTER_BALL); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_KADABRA);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), expected);
+        JadeRogue_ClearCatchHeldItem();
+    }
+}
+
+WILD_BATTLE_TEST("Rogue Zorua meeting 2: without a catch item set, a caught Pokémon holds nothing new")
+{
+    GIVEN {
+        JadeRogue_ClearCatchHeldItem();
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_KADABRA);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_MASTER_BALL); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), ITEM_NONE);
     }
 }

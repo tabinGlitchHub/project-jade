@@ -273,7 +273,10 @@ ROM, never as a ROM.
   `src/map_name_popup.c` draws any 3-tile-high window with a place's GEN_3 pop-up theme (background, frame,
   palette).
 - **The Lati story:** `data/scripts/jade_soar.inc`, hooked into Route 118's Steven scene, Southern Island
-  (interior and exterior) and the post-Hall-of-Fame TV scene in `players_house.inc`. The roamer uses
+  (interior and exterior) and the post-Hall-of-Fame TV scene in `players_house.inc`. Until a Lati is chosen the
+  player can't leave the island: Steven's coord triggers on the exit (VAR_TEMP_5 = 2) and
+  `JadeSoar_LatiChoicePending`, which makes `Overworld_MapTypeAllowsTeleportAndFly` say no (Fly, Teleport,
+  PokéNav Fly, soaring, match calls). The roamer uses
   `TryAddRoamer` (`ROAMER_COUNT` is 1).
 
 #### Contest opponents
@@ -286,6 +289,24 @@ ROM, never as a ROM.
   A combo adds the second move's *base* appeal (`comboAppealBonus` in `contest.c`), so a move with a low base appeal
   gains little from a combo. The contest AI (`data/contest_ai_scripts.s`, `CONTEST_AI_COMMON`) finishes combos
   when it can.
+
+#### Rogue Zorua, meeting 2: Granite Cave (G10-d)
+- Scenes in `data/scripts/jade_rogue.inc` (after meeting 1). Stages 5 `JADE_ROGUE_SPOON` and 6
+  `JADE_ROGUE_KADABRA` in `include/constants/jade_rogue.h`.
+- 1F: an ON_FRAME entry on stage 4 (returned) plays the entrance scene: Zorua at 37,9 leaves the Twisted Spoon ball
+  (`LOCALID_GRANITE_ROGUE_SPOON`, `FLAG_JADE_GRANITE_SPOON` = 0x4FA) and runs off. `JadeRogue_EventScript_GraniteSetup`
+  (1F and B1F OnTransition; B1F's then `goto`s the vanilla `CaveHole_FixCrackedGround`) keeps the spoon flag set
+  until the drop, so before it the flag means "not dropped", after it "picked up / gone with the Kadabra".
+- B1F: coord events at 3,16 and 3,18 on stage 5. The Kadabra (Lv16, Inner Focus, Confusion/Kinesis/Disable, no
+  Teleport, `move4=MOVE_NONE` so `createmon` doesn't fill in Teleport) is a plain wild battle under the area's
+  Nuzlocke rule. Ran or lost: it stays. Beaten: it teleports away and the player keeps the spoon. Caught: it
+  holds the spoon, and the bag's spoon or the ball at the entrance goes with it.
+- **Held item on a catch:** `special JadeRogue_SetCatchHeldItem` (item in `VAR_0x8004`) before a scripted wild
+  battle; the catch (`GIVECAUGHTMON_GIVE_AND_SHOW_MSG` in `battle_script_commands.c`, next to the Nuzlocke catch
+  log) gives that item to the caught Pokémon if it holds nothing, once; `special JadeRogue_ClearCatchHeldItem`
+  after. This works wherever catch-swap sends the Pokémon (party slot or PC). Tested in `test/battle/jade_rogue.c`.
+- **`givemon`/`createmon` with the same move four times hangs the game** (found by the headless replay,
+  2026-12-22). `createmon` on the player's side from a field script also hung. Use distinct moves.
 
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
@@ -401,6 +422,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Roxanne, the stolen and returned Devon Goods, the PokéNav, May on Route 104, the sail). Letter and Devon Goods
   in the bag, Briney waiting at Dewford's dock, respawn at Dewford. Test extras: Mudkip and Zigzagoon Lv10,
   Wingull Lv15, Shroomish Lv16, ¥20,000. Save a state before the trial to try both a win and a loss.
+- `jade play --granite` (mode 11, `out/project-jade-granite.gba`): a new game on Route 106 one step below Granite
+  Cave's door (G10-d), the Riki boot's story with rogue Zorua meeting 1 done (`Debug_EventScript_JadeGraniteTest`).
+  Walk up for meeting 2's entrance scene; the Kadabra waits in B1F's corridor (x 3, y 16-18) on the way to the
+  ladder up to Steven. Test extras: a Lv20 Mightyena (Psychic can't touch it) and 10 Poké Balls, to try both the
+  beaten and the caught ending. B1F is dark (no Flash before the Dewford badge), as in vanilla.
 - `jade play --lisia` (mode 10, `out/project-jade-lisia.gba`): a new game in Slateport one step below the north
   exit's trigger row (goal 7), the story set to just after the Devon Parts went to Capt. Stern and Scott's talk
   outside the museum (`Debug_EventScript_JadeLisiaTest`: the Riki setup, then Brawly, Steven's letter, the sail to

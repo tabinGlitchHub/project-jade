@@ -6035,6 +6035,7 @@ static void Cmd_givecaughtmon(void)
         }
 
         JadeNuzlocke_LogCatch(caughtMon); // Project Jade, goal 5b: before it is copied to the party or PC
+        JadeRogue_ApplyCatchHeldItem(caughtMon); // Project Jade (G10-d): the Granite Cave Kadabra's spoon
         if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
          && gBattleCommunication[MULTISTRING_CHOOSER] != B_MSG_SWAPPED_INTO_PARTY)
         {

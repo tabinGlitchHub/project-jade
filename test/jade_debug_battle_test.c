@@ -185,3 +185,19 @@ TEST("Jade Lisia test setup leaves the vanilla state after the Devon Parts are d
     EXPECT(!FlagGet(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM));
     EXPECT(!CheckBagHasItem(ITEM_TM_DAZZLING_GLEAM, 1));
 }
+
+TEST("Jade Granite test setup is the Riki boot's story with rogue Zorua meeting 1 done (G10-d)")
+{
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeGraniteTest_Setup;
+    );
+
+    EXPECT(FlagGet(FLAG_BADGE01_GET));
+    EXPECT(!FlagGet(FLAG_BADGE02_GET));
+    EXPECT(!FlagGet(FLAG_DELIVERED_STEVEN_LETTER));
+    EXPECT(CheckBagHasItem(ITEM_LETTER, 1));
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_RETURNED);
+    EXPECT(!CheckBagHasItem(ITEM_TWISTED_SPOON, 1));
+    EXPECT(CheckBagHasItem(ITEM_POKE_BALL, 10));
+    EXPECT_EQ(GetMonData(&gPlayerParty[CalculatePlayerPartyCount() - 1], MON_DATA_SPECIES), SPECIES_MIGHTYENA);
+}

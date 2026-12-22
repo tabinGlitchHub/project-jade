@@ -7,5 +7,8 @@
 #define JADE_ROGUE_PETALBURG  2 // it was seen again in Petalburg, after Scott left
 #define JADE_ROGUE_WOODS      3 // it ran off inside Petalburg Woods; it waits at 38,35
 #define JADE_ROGUE_RETURNED   4 // it was Zorua: after the chase battle it fled and left the TM case
+// Meeting 2 (G10-d): Granite Cave.
+#define JADE_ROGUE_SPOON      5 // it dropped a Twisted Spoon at Granite Cave's entrance; the spoon's Kadabra waits on B1F
+#define JADE_ROGUE_KADABRA    6 // the Kadabra was beaten or caught; Zorua giggled and ran off
 
 #endif // GUARD_CONSTANTS_JADE_ROGUE_H

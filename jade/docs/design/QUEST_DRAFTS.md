@@ -549,3 +549,141 @@ Battle: catchable y (Nuzlocke: area rule, N-11; Petalburg Woods is usually used 
   (normal look, can't be talked to) until the player leaves the map, then gone
 Text: "The rogue VIGOROTH attacks!"
 ```
+
+---
+
+## 4. Zorua, meeting 6: Side by side (Magma Hideout)
+
+The user's story (2026-12-21): at the Magma Hideout, Tabitha challenges the player to a fair fight, a double battle
+with as many Pokémon on each side; Zorua offers to fight alongside and joins the party for that one battle, then
+leaves and runs away. Afterwards Zinnia, as "???", drops her grunt disguise, talks to herself about chasing Zorua
+and why it took an interest in the player, and walks away. Claude's details: Zorua hides in the hideout disguised
+as a Magma grunt, so both it and Zinnia are in disguise in the same room; Illusion opens the battle with a joke;
+Zinnia's lines.
+
+Where it sits: the Magma Hideout (Jagged Pass), after Mt. Pyre and before the Aqua Hideout, between meeting 5
+(Weather Institute) and meeting 7 (Sky Pillar). Arc stage: *friend*. It's the first time Zorua fights *with* the
+player, and the first time the player sees the traveller it ran from.
+
+```
+QUEST: Side by side   [Side]   id: QUEST_ZORUA_6
+Log line: Tabitha wants a fair fight. Someone offers to even it.
+Description: Deep in Team Magma's hideout, Tabitha challenges you to a fair double battle, and one of his grunts
+  isn't what it seems.
+In the log: hidden until it starts
+  (note: if the Zorua meetings become one side quest, "The Fox Who Steals", this is its stage 6 instead)
+Giver: existing NPC Tabitha on MagmaHideout_4F (his trainer sight starts it, in place of his vanilla battle)
+Offer: (cutscene "A fair fight" below)
+Unlocks when: all of: Zorua meeting 5 done; Tabitha not yet beaten (TRAINER_TABITHA_MAGMA_HIDEOUT)
+Pausable: no   Can fail: yes, on fail (white out): restart stage 1   Repeat: once
+Fetch form: none
+
+While stage 1 runs, two new objects stand on 4F, near Tabitha:
+  - the disguised Zorua: a Magma grunt (sprite MAGMA_MEMBER_M) beside Tabitha, facing the player's approach.
+    Talking to it before the scene: "GRUNT: ...Zoru-- er. Move along."
+  - the disguised traveller: a Magma grunt (sprite MAGMA_MEMBER_F) on the path the player comes up, a few tiles
+    before Tabitha's sight line, so she ends up **behind the player** when the scene starts. Talking to her:
+    "GRUNT: ...Don't mind me. Just guarding."
+    note: neither battles, and the traveller is never in the party: only Zorua joins. A player who talks to both
+    gets the joke later.
+
+Stage 1: Beat Tabitha in a fair fight
+  Where: Magma Hideout 4F, Tabitha's spot on the way to Maxie
+  Succeeds when: beat TRAINER_TABITHA_MAGMA_HIDEOUT (the double battle below)
+  Fails when: whited out (restart: everyone back in place, the scene plays again)
+  Cutscene "A fair fight" (plays when Tabitha sees the player, as his trainer sight did):
+    1. Tabitha shows emote "!", walks a path to the player
+    2. Tabitha says: "Hehehe! You made it this far!
+                      MAXIE is waking GROUDON as we speak.
+
+                      You want past me? Fine. But nobody
+                      calls TEAM MAGMA cheats.
+
+                      A fair fight. A double battle.
+                      I'll use {VAR}, and so will you."
+       note: {VAR} = the size of his team for the difficulty: 4 on Normal, 5 on Hard, 6 on Radical
+    3. the disguised Zorua (the male grunt) walks a path to the player's side and faces Tabitha
+    4. the grunt says: "Make it fair, then.
+                        I'll stand with the kid."
+    5. Tabitha shows emote "?"
+    6. Tabitha says: "Hah? Who are you? You're not one
+                      of mine!"
+    7. the grunt faces left, right, up, down quickly (a spin); disappears (poof); Pokémon (Zorua) appears on
+       the same tile (poof)
+    8. Zorua faces player, shows emote "music note"
+    9. player shows emote "!"
+   10. screen says: "ZORUA wants to battle alongside you!
+
+                     Choose {VAR} more POKéMON to battle
+                     with ZORUA."
+       note: {VAR} = Tabitha's team size minus 1 (3, 4 or 5)
+   11. behind the player, the disguised traveller (the female grunt) shows emote "!"   note: she saw it; the
+       player doesn't turn round
+   12. screen: choose party members (as for Steven's multi battle at the Space Center): the player picks
+       {VAR} of their own; Zorua joins as the lead
+       note: a player with fewer Pokémon than that takes all of them
+   13. Tabitha says: "A ZORUA? ...Heh. Fair is fair.
+                      Let's go!"
+   14. battle: trainer TRAINER_TABITHA_MAGMA_HIDEOUT, as a double battle, with the temporary party
+  Then: moves the quest to stage 2
+
+Stage 2: Watch them go
+  Where: Magma Hideout 4F, the same spot
+  Succeeds when: the cutscene below ends
+  Cutscene "Gone again" (plays right after the battle, if the player won):
+    1. Tabitha says: "Taken down again... and by a FOX.
+                      Hehe..."
+    2. Pokémon (Zorua) appears beside the player (poof)   note: the party is already the player's own again
+    3. Zorua faces player; shows emote "heart"
+    4. Zorua walks a path back the way the player came, right past the disguised traveller behind them (fast),
+       disappears
+       note: it runs past her without knowing, or pretending not to
+    5. the disguised traveller turns, watching where it went
+    6. wait (a beat); player faces her (turns round for the first time)
+    7. the disguised traveller walks a path up to two tiles from the player
+    8. screen white flash; the female grunt disappears and a new NPC (sprite ZINNIA) appears on the same tile
+       note: she takes off the uniform, as Zorua took off its illusion: the player sees the two disguises are a pair
+    9. player shows emote "!"
+   10. ??? says: "...Hah. There you go again.
+
+                  Months I've chased that little fox,
+                  and it just slips away.
+
+                  It hides from me... but it fights
+                  for a kid it barely knows?"
+   11. ??? faces player
+   12. ??? says: "Hm. What did it see in you,
+                  I wonder?"
+   13. ??? faces up, shows emote "..."   note: the sky beat; she's watching for the same thing as Zorua
+   14. ??? says: "Keep your eyes on the sky, kid.
+
+                  It knows something's coming.
+                  So do I."
+   15. ??? walks a path toward the exit (normal speed), disappears
+   16. Tabitha says his vanilla post-battle line ("…And while you wasted time with me, / MAXIE should have
+       awakened GROUDON…")
+  Then: quest done; Zorua meeting 6 done
+
+Rewards: none (the reward is the story). Other: Zorua meeting 6 done (unlocks meeting 7 at Sky Pillar).
+Notes: Mood: tense, then a cheer for the fight, then quiet and a little eerie for "???". Zinnia stays "???" (no
+  name, G10-b). Her sprite is OBJ_EVENT_GFX_ZINNIA (already in the build). Her speech is easygoing and a bit
+  wistful, never menacing: she's not a villain, just someone who knows what's coming.
+```
+
+**The temporary Zorua** (not a world encounter: it's in the player's party for one battle):
+- Zorua Lv30 on Normal (Tabitha's ace is Lv33), Lv34 on Hard, Lv35 on Radical. Dark Pulse, Fake Tears, Taunt,
+  Mimic; Illusion; nature Naughty, IVs 31 (the same Zorua as meeting 1, G10-a). No held item.
+- It leads, in the first slot, so Illusion disguises it as the player's **last chosen** Pokémon: the battle opens
+  with two of the same Pokémon on the player's side, until Zorua takes a hit. That's the joke.
+- The player controls it. Whatever it gains in the battle (EXP, EVs) is lost: it's gone afterwards.
+
+**Engine notes (to build):**
+- Party: `special SavePlayerParty`, `choosepartyforbattle N-1` (the Space Center's way), then a new special that puts
+  the Zorua at the front of the party; after the battle `special LoadPlayerParty`.
+- The battle: TRAINER_TABITHA_MAGMA_HIDEOUT becomes `Double Battle: Yes` on all three difficulties. The teams stay as
+  they are, but on Normal the format changes from vanilla (the user's call).
+- Nuzlocke: the player's own Pokémon that faint here die as usual (flow 21-B already handles `LoadPlayerParty` after
+  a partner battle). Zorua fainting must not print "is dead" or count toward "nobody left alive": it needs a mark
+  (for example its OT ID) that the Nuzlocke code skips.
+- Tabitha's trainer script is replaced by the scene; his vanilla intro is dropped, his defeat and post-battle lines
+  are kept (beats 1 and 16 of stage 2).

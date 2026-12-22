@@ -99,3 +99,37 @@ TEST("Rogue Zorua: the Zorua family is enabled (G10-a)")
     EXPECT(IsSpeciesEnabled(SPECIES_ZORUA));
     EXPECT(IsSpeciesEnabled(SPECIES_ZOROARK));
 }
+
+TEST("Rogue Zorua meeting 2: Granite Cave hides the spoon ball until Zorua drops it, and the cutscene Pokemon always (G10-d)")
+{
+    u32 stage = 0;
+
+    PARAMETRIZE { stage = JADE_ROGUE_WOODS; }
+    PARAMETRIZE { stage = JADE_ROGUE_RETURNED; }
+    PARAMETRIZE { stage = JADE_ROGUE_SPOON; }
+    PARAMETRIZE { stage = JADE_ROGUE_KADABRA; }
+
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_TEMP_12);
+    FlagClear(FLAG_JADE_GRANITE_SPOON);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_GraniteSetup;);
+
+    // 11: the Zorua on 1F and the Kadabra on B1F; 12: the Zorua on B1F. Both only ever added by the scenes.
+    EXPECT(FlagGet(FLAG_TEMP_11));
+    EXPECT(FlagGet(FLAG_TEMP_12));
+    // Before the drop the ball is hidden; after it, the flag only says whether it was taken, so it's left alone.
+    EXPECT_EQ(FlagGet(FLAG_JADE_GRANITE_SPOON), stage < JADE_ROGUE_SPOON);
+    FlagClear(FLAG_JADE_GRANITE_SPOON);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 2: a spoon that was picked up stays picked up (G10-d)")
+{
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SPOON);
+    FlagSet(FLAG_JADE_GRANITE_SPOON);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_GraniteSetup;);
+    EXPECT(FlagGet(FLAG_JADE_GRANITE_SPOON));
+    FlagClear(FLAG_JADE_GRANITE_SPOON);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}

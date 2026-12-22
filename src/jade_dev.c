@@ -23,6 +23,9 @@
 // - JADE_DEV_BOOT_LISIA: in Slateport, one step below the north exit's trigger row (goal 7), with the story set to
 //   just after the Devon Parts went to Capt. Stern and Scott's talk outside the museum (Debug_EventScript_JadeLisiaTest):
 //   walk up for Lisia's show.
+// - JADE_DEV_BOOT_GRANITE: on Route 106, one step below Granite Cave's door (G10-d), with the Riki boot's story
+//   (just after the first sail to Dewford) and rogue Zorua meeting 1 done (Debug_EventScript_JadeGraniteTest):
+//   walk up for meeting 2.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -52,6 +55,7 @@ extern const u8 Debug_EventScript_JadeSoarTest[];
 extern const u8 Debug_EventScript_JadeLatiTest[];
 extern const u8 Debug_EventScript_JadeSurfTest[];
 extern const u8 Debug_EventScript_JadeLisiaTest[];
+extern const u8 Debug_EventScript_JadeGraniteTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -72,6 +76,9 @@ extern const u8 Debug_EventScript_JadeLisiaTest[];
 #define BOOT_LATI_X 44
 #define BOOT_LATI_Y 13
 // Slateport City, one step below Lisia's trigger row at the north exit (x 16-20, y 5); not under the market awning (rows 7-8).
+#define BOOT_GRANITE_X 48
+#define BOOT_GRANITE_Y 17
+
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
 // Route 109, a shore tile with open water three tiles south (checked in jade/tools/mapview.py's water set).
@@ -148,6 +155,13 @@ static void FieldCB_BootLisia(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootGranite(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeGraniteTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -197,6 +211,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, BOOT_LATI_X, BOOT_LATI_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootLati;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_GRANITE)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE106), MAP_NUM(MAP_ROUTE106), WARP_ID_NONE, BOOT_GRANITE_X, BOOT_GRANITE_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootGranite;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_LISIA)

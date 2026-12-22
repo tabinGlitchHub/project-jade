@@ -2,15 +2,15 @@
 
 Design notes, 2026-12-21. The backstory, the arc and meetings 1, 2, 7 and 8 are the user's. Meetings 3, 4 and 5 are
 Claude's proposals, **kept by the user** (2026-12-21). The first meeting-6 proposal (Seafloor Cavern) was dropped; a
-new one, the Space Center partner battle, was also turned down: **meeting 6 is open**; the user wants a more compelling
-plot. Refinements marked **(suggested)** are not yet agreed. Once agreed, each meeting gets written
+new one, the Space Center partner battle, was also turned down; the user then wrote meeting 6 themselves (the Magma
+Hideout double battle and Zinnia's first appearance). Refinements marked **(suggested)** are not yet agreed. Once agreed, each meeting gets written
 as quest blocks (QUEST_HANDOFF.md format) in QUEST_DRAFTS.md.
 
 ## Backstory (the user's)
 
 - Zorua isn't from Hoenn. It came from a **foreign region with Zinnia**, who brought it here. Zinnia belongs to the
-  post-game Deoxys story and is **never named** before then. Hints may show "a traveler from far away", never her
-  name or face.
+  post-game Deoxys story and is **never named** before then. Hints may show "a traveler from far away" and, from meeting 6 on,
+  her face as "???", never her name.
 - It **escaped from Zinnia** because it couldn't stop making mischief.
 - It noticed the player when it saw them **help Prof. Birch** (the Route 101 rescue). It steals to get the player's
   attention.
@@ -36,7 +36,11 @@ picked this player. It costs one object and two beats.
 Route 102 → Petalburg → Petalburg Woods (G10-a). Shows its **Illusion** (posing as Mew) and its **thieving** (the
 TM case). Battle, no catch, flees at 10%.
 
-## 2. Granite Cave: the Kadabra's spoon  — *suspicious*
+## 2. Granite Cave: the Kadabra's spoon  — *suspicious* (built 2026-12-22, G10-d)
+
+**Built** with the user's picks (2026-12-22): the spoon is an item ball at the entrance the player can leave; the
+Kadabra attacks in B1F's corridor; beating it lets the player keep the spoon, catching it gives the Kadabra its
+spoon. Details in ROADMAP goal 10 and KNOWLEDGE §4. The suggestions below were written before those picks.
 
 The user's idea: Zorua drops a Twisted Spoon at the cave entrance. Deeper in, a **raging Kadabra, Lv16**, whose spoon
 was stolen, attacks as soon as the player comes within one tile: a static encounter nobody can miss. After the
@@ -92,11 +96,17 @@ bookshelf, the second Shelly flickers into Zorua, winks (emote "music note") and
 - Alternative if the user wants a heavier "time of need": Mt. Pyre's summit, where Zorua (as Archie) delays the
   grunts guarding the orbs.
 
-## 6. Open  — *friend*
+## 6. Magma Hideout: side by side  — *friend* (the user's, 2026-12-21)
 
-The user turned down both proposals below (2026-12-21) and wants a more compelling plot. Kept for reference.
+Tabitha challenges the player to a **fair double battle**, the same number of Pokémon on each side. Zorua, hiding
+in the hideout disguised as a Magma grunt, steps up ("I'll stand with the kid"), drops its illusion and **joins the
+party for that one battle**: the player chooses one fewer of their own. As soon as the battle ends it leaves the
+party and runs off. Only Zorua joins. Then the grunt who has been standing behind the player all along takes off
+her Magma uniform: **Zinnia, as "???"**, who has been chasing Zorua. She talks to herself about the fox that hides from her but fights for a stranger, wonders what it sees in
+the player, looks up at the sky, and walks away. The first time the player sees her. Full quest block:
+QUEST_DRAFTS.md §4 (QUEST_ZORUA_6).
 
-### Turned down: Mossdeep Space Center, side by side
+### Turned down earlier for 6: Mossdeep Space Center, side by side
 
 **The Team Magma raid on the Space Center (after badge 7).** On 1F, two Magma grunts block the stairs and jump the
 player together: "Two on one, kid. Them's the rules!" (a 2-on-1 double battle the player can't refuse). Before the
@@ -156,8 +166,7 @@ those scenes use a fallback (QUEST_DRAFTS.md §2).
 
 ## Open for the user
 
-1. Meeting 6: open; the user wants a more compelling plot.
-2. Should meetings 2-7 be one side quest in the log ("The Fox Who Steals") with eight stages, or separate quests?
+1. Should meetings 2-7 be one side quest in the log ("The Fox Who Steals") with eight stages, or separate quests?
    Claude's pick: one side quest, each meeting a stage, with the log line changing as the arc moves.
 
 ## The Condensed Will (Zorua's held item; user, 2026-12-21)

@@ -336,6 +336,13 @@ void JadeSoar_OnMapLoaded(void)
     }
 }
 
+bool32 JadeSoar_LatiChoicePending(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOUTHERN_ISLAND_INTERIOR)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOUTHERN_ISLAND_INTERIOR)
+        && FlagGet(FLAG_JADE_LATI_SCENE) && !FlagGet(FLAG_JADE_LATI_CHOSEN);
+}
+
 bool32 JadeSoar_CanUseHere(void)
 {
     return Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);

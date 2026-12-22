@@ -33,9 +33,9 @@ Project Jade is the user's personal ROM hack of **Pokémon Emerald**, built from
    helping Prof. Birch and steals to get their attention. It knows **Theta-Deoxys** is coming and is looking for a
    trainer it can trust. Arc: suspicious → interesting → trustworthy → friend, over 8 meetings: (1) the TM case,
    Route 102 to Petalburg Woods (**built**: max IVs, Naughty, the only one in Hoenn); (2) Granite Cave, the raging
-   Kadabra and the Twisted Spoon; (3) Slateport harbor, the net; (4) Meteor Falls, the second Cozmo; (5) Weather
-   Institute, the wrong Shelly (3-5 kept by the user); (6) open: the user wants a more compelling plot than the
-   Seafloor heal or the Space Center partner battle; (7) Sky Pillar:
+   Kadabra and the Twisted Spoon (**built** 2026-12-22, G10-d); (3) Slateport harbor, the net; (4) Meteor Falls, the second Cozmo; (5) Weather
+   Institute, the wrong Shelly (3-5 kept by the user); (6) Magma Hideout: Zorua joins the party for Tabitha's fair
+   double battle, then Zinnia appears as "???" (QUEST_ZORUA_6); (7) Sky Pillar:
    Rayquaza lies injured by an "invader", and Zorua poses as Rayquaza to drive off Groudon and Kyogre; (8) it
    catches itself for the player at **Victory Road's exit** (guaranteed, also in Nuzlocke, where it uses no area),
    at Lv40, holding the **Condensed Will** (G10-c: a new item, ×1.5 to Atk/Def/SpA/SpD, no evolving).
@@ -63,6 +63,14 @@ The user's priority order: Zorua part 2, Lisia, rogue Pokémon battles, then Ter
 **Nuzlocke (N-11, 2026-12-21):** every static encounter, quest ones included (rogue, event, the raging Kadabra), is a
 wild battle under the area rule: catchable only as the area's first encounter (dupes clause as usual), and it uses
 up the area. Zorua joining at Victory Road isn't an encounter.
+
+**The vanilla story (G19-g):** every vanilla chore is already in the quest page as a Main, Side or Request
+quest (`jade/tools/vanilla_quests.py`, overview `jade/docs/design/VANILLA_QUESTS.md`). New quests shouldn't duplicate
+them; a new quest can unlock from one of them (condition "Quest state"). Rule for every quest (user, 2026-12-22): it
+appears in the PokéNav only once **acquired** (talking to its giver, finding its object, or its event happening), so
+set "In the log" to "hidden until it starts". And only a task **left open** counts: if the acquiring talk
+also finishes it, it never shows; a delivery starts when the player gets the thing to deliver; optional
+exploration nobody asks for isn't a quest (overview, "Not quests").
 
 **Drafts so far:** `jade/docs/design/QUEST_DRAFTS.md` (The Bad Omen: agreed, art approved; The Thousand-Year Tree,
 the first champion rogue report; The Sleepless Woods, the pre-title rogue: agreed, Vigoroth Lv30). Ideas from the anime: `jade/docs/design/ANIME_QUEST_IDEAS.md`.

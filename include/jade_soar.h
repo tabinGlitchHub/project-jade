@@ -7,6 +7,9 @@
 
 // Field: the Eon Flute may be used here (outdoors, like Fly).
 bool32 JadeSoar_CanUseHere(void);
+// The player is on Southern Island and hasn't chosen a Lati yet: no Fly, Teleport or soaring out (user,
+// 2026-12-22: the player can't leave without one; walking out, Steven stops them).
+bool32 JadeSoar_LatiChoicePending(void);
 // Field: take off (Fly's take-off animation, then the soaring screen). Called with field controls free.
 void JadeSoar_StartFromField(void);
 // Every map load: the first visit to a route sets its FLAG_JADE_VISITED_* flag.

@@ -1,4 +1,5 @@
-@ Project Jade, goal 10 (G10-a): the rogue Zorua side story, part 1 (jade/docs/ROADMAP.md goal 10).
+@ Project Jade, goal 10 (G10-a, G10-d): the rogue Zorua side story, meetings 1 and 2 (jade/docs/ROADMAP.md goal 10,
+@ jade/docs/design/ZORUA_ARC.md).
 @ VAR_JADE_ROGUE_ZORUA holds the stage (include/constants/jade_rogue.h). While the TM case is stolen the bag
 @ has no TM pocket (src/jade_rogue.c). The cutscene Pokémon are map objects hidden by temp flags, which each
 @ map's OnTransition sets here before objects spawn; addobject shows them anyway, removeobject hides them.
@@ -279,3 +280,261 @@ JadeRogue_Text_GotTmCaseBack:
 JadeRogue_Text_WhereDidItGo:
 	.string "That ZORUA got away…\n"
 	.string "Will it turn up again?$"
+
+@ =========================================================================================================
+@ Meeting 2 (G10-d, jade/docs/design/ZORUA_ARC.md §2): Granite Cave, the Kadabra's spoon. The user's picks
+@ (2026-12-22): the spoon is an item ball at the entrance (the player can leave it), the Kadabra attacks in B1F's
+@ one-tile corridor (x 3, y 16-18, the only way to the ladder up to Steven's side of 1F), and a player who beats
+@ it keeps the spoon; a caught Kadabra holds it. B1F is dark before the Dewford badge, so Zorua giggles from the
+@ Kadabra's tile, not from a ledge.
+
+@ 1F and B1F OnTransition. The Zoruas and the Kadabra are hidden by FLAG_TEMP_11/12; the spoon ball by
+@ FLAG_JADE_GRANITE_SPOON, set here until Zorua drops it (after that it means the ball is gone).
+JadeRogue_EventScript_GraniteSetup::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	goto_if_ge VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SPOON, JadeRogue_EventScript_Return
+	setflag FLAG_JADE_GRANITE_SPOON
+	return
+
+@ 1F, on entering after meeting 1 (ON_FRAME on stage RETURNED). The player stands on the entrance, 37,12;
+@ Zorua waits at 37,9, three tiles up, leaves the spoon there and runs off west.
+JadeRogue_EventScript_GraniteEntrance::
+	lockall
+	addobject LOCALID_GRANITE_ROGUE_ZORUA
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA, JadeRogue_Movement_Giggle
+	waitmovement 0
+	waitmoncry
+	msgbox JadeRogue_Text_ZoruaFromTheWoods, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA, Common_Movement_WalkUp
+	waitmovement 0
+	playse SE_BALL_BOUNCE_1
+	clearflag FLAG_JADE_GRANITE_SPOON
+	addobject LOCALID_GRANITE_ROGUE_SPOON
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA, Common_Movement_FaceDown
+	waitmovement 0
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA, JadeRogue_Movement_Giggle
+	waitmovement 0
+	waitmoncry
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA, JadeRogue_Movement_GraniteRunWest
+	waitmovement 0
+	removeobject LOCALID_GRANITE_ROGUE_ZORUA
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SPOON
+	msgbox JadeRogue_Text_ItLeftSomething, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ B1F, stepping into the corridor at 3,16 (from 1F's ladder) or 3,18 (from the ladder to Steven's side), stage
+@ SPOON; also talking to the Kadabra if the player ran from it. It teleports in on 3,17, in front of the player.
+@ A wild battle under the area's Nuzlocke rule (N-11). Ran: it stays, visible, until the player leaves B1F.
+JadeRogue_EventScript_GraniteKadabra::
+	lockall
+	goto_if_unset FLAG_TEMP_11, JadeRogue_EventScript_GraniteKadabraBattle
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	addobject LOCALID_GRANITE_ROGUE_KADABRA
+	clearflag FLAG_TEMP_11
+	call JadeRogue_EventScript_GraniteKadabraFacePlayer
+	fadescreenspeed FADE_FROM_WHITE, 2
+	waitse
+	msgbox JadeRogue_Text_KadabraAppeared, MSGBOX_DEFAULT
+	checkitem ITEM_TWISTED_SPOON
+	call_if_eq VAR_RESULT, TRUE, JadeRogue_EventScript_GraniteKadabraSeesSpoon
+	call_if_eq VAR_RESULT, FALSE, JadeRogue_EventScript_GraniteKadabraBlamesYou
+JadeRogue_EventScript_GraniteKadabraBattle::
+	playmoncry SPECIES_KADABRA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	closemessage
+	setvar VAR_0x8004, ITEM_TWISTED_SPOON
+	special JadeRogue_SetCatchHeldItem
+	setwildbattle SPECIES_KADABRA, 16
+	@ No Teleport (a wild Teleport ends the battle); Disable two levels early.
+	createmon 1, 0, SPECIES_KADABRA, 16, abilityNum=1, move1=MOVE_CONFUSION, move2=MOVE_KINESIS, move3=MOVE_DISABLE, move4=MOVE_NONE
+	dowildbattle
+	special JadeRogue_ClearCatchHeldItem
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeRogue_EventScript_GraniteKadabraCaught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeRogue_EventScript_GraniteKadabraBeaten
+	goto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, JadeRogue_EventScript_GraniteKadabraBeaten
+	goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, JadeRogue_EventScript_GraniteKadabraBeaten
+	@ Ran, lost or drew: it stays for another try.
+	releaseall
+	end
+
+JadeRogue_EventScript_GraniteKadabraFacePlayer::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_lt VAR_0x8005, 17, JadeRogue_EventScript_GraniteKadabraFaceUp
+	call_if_gt VAR_0x8005, 17, JadeRogue_EventScript_GraniteKadabraFaceDown
+	return
+
+JadeRogue_EventScript_GraniteKadabraFaceUp::
+	applymovement LOCALID_GRANITE_ROGUE_KADABRA, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_GraniteKadabraFaceDown::
+	applymovement LOCALID_GRANITE_ROGUE_KADABRA, Common_Movement_FaceDown
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_GraniteKadabraSeesSpoon::
+	msgbox JadeRogue_Text_KadabraSeesSpoon, MSGBOX_DEFAULT
+	return
+
+JadeRogue_EventScript_GraniteKadabraBlamesYou::
+	msgbox JadeRogue_Text_KadabraBlamesYou, MSGBOX_DEFAULT
+	return
+
+@ The catch gave it the spoon (JadeRogue_ApplyCatchHeldItem); the one in the bag, or the ball still lying at the
+@ entrance, goes with it.
+JadeRogue_EventScript_GraniteKadabraCaught::
+	removeobject LOCALID_GRANITE_ROGUE_KADABRA
+	checkitem ITEM_TWISTED_SPOON
+	call_if_eq VAR_RESULT, TRUE, JadeRogue_EventScript_GraniteSpoonFromBag
+	call_if_eq VAR_RESULT, FALSE, JadeRogue_EventScript_GraniteSpoonFromEntrance
+	goto JadeRogue_EventScript_GraniteZoruaGiggles
+
+JadeRogue_EventScript_GraniteSpoonFromBag::
+	removeitem ITEM_TWISTED_SPOON
+	msgbox JadeRogue_Text_KadabraTookSpoonFromBag, MSGBOX_DEFAULT
+	return
+
+JadeRogue_EventScript_GraniteSpoonFromEntrance::
+	setflag FLAG_JADE_GRANITE_SPOON
+	msgbox JadeRogue_Text_KadabraCalledSpoon, MSGBOX_DEFAULT
+	return
+
+JadeRogue_EventScript_GraniteKadabraBeaten::
+	msgbox JadeRogue_Text_KadabraTeleportedAway, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	removeobject LOCALID_GRANITE_ROGUE_KADABRA
+	fadescreenspeed FADE_FROM_WHITE, 2
+	waitse
+JadeRogue_EventScript_GraniteZoruaGiggles::
+	closemessage
+	addobject LOCALID_GRANITE_ROGUE_ZORUA_B1F
+	getplayerxy VAR_0x8004, VAR_0x8005
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	call_if_lt VAR_0x8005, 17, JadeRogue_EventScript_GraniteZoruaGiggleUp
+	call_if_gt VAR_0x8005, 17, JadeRogue_EventScript_GraniteZoruaGiggleDown
+	waitmoncry
+	msgbox JadeRogue_Text_ZoruaGiggles, MSGBOX_DEFAULT
+	closemessage
+	@ It runs on down the corridor, away from the player, into the dark.
+	call_if_lt VAR_0x8005, 17, JadeRogue_EventScript_GraniteZoruaRunDown
+	call_if_gt VAR_0x8005, 17, JadeRogue_EventScript_GraniteZoruaRunUp
+	removeobject LOCALID_GRANITE_ROGUE_ZORUA_B1F
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_KADABRA
+	msgbox JadeRogue_Text_ItSetYouUp, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Facing the player: up when the player came from 1F's ladder (3,16), down when from the south (3,18).
+JadeRogue_EventScript_GraniteZoruaGiggleUp::
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA_B1F, JadeRogue_Movement_GiggleUp
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_GraniteZoruaGiggleDown::
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA_B1F, JadeRogue_Movement_Giggle
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_GraniteZoruaRunDown::
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA_B1F, JadeRogue_Movement_GraniteRunDown
+	waitmovement 0
+	return
+
+JadeRogue_EventScript_GraniteZoruaRunUp::
+	applymovement LOCALID_GRANITE_ROGUE_ZORUA_B1F, JadeRogue_Movement_GraniteRunUp
+	waitmovement 0
+	return
+
+@ jump_in_place_* also turns the Pokémon that way.
+JadeRogue_Movement_Giggle:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+JadeRogue_Movement_GiggleUp:
+	jump_in_place_up
+	jump_in_place_up
+	step_end
+
+@ 1F: 37,8 -> 29,8 along row 8, past the left edge of the screen.
+JadeRogue_Movement_GraniteRunWest:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+@ B1F: 3,17 -> 3,20 -> 5,20, towards the ladder to Steven's side.
+JadeRogue_Movement_GraniteRunDown:
+	face_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+@ B1F: 3,17 -> 3,14 -> 6,14, back towards 1F's ladder.
+JadeRogue_Movement_GraniteRunUp:
+	face_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+JadeRogue_Text_ZoruaFromTheWoods:
+	.string "It's the ZORUA from PETALBURG\n"
+	.string "WOODS!$"
+
+JadeRogue_Text_ItLeftSomething:
+	.string "ZORUA left something behind and\n"
+	.string "ran off into the cave…$"
+
+JadeRogue_Text_KadabraAppeared:
+	.string "A KADABRA appeared in a flash!\p"
+	.string "It's furious!$"
+
+JadeRogue_Text_KadabraSeesSpoon:
+	.string "It's glaring at the TWISTED SPOON\n"
+	.string "in your BAG!$"
+
+JadeRogue_Text_KadabraBlamesYou:
+	.string "It thinks you're the one who took\n"
+	.string "its spoon!$"
+
+JadeRogue_Text_KadabraTookSpoonFromBag:
+	.string "KADABRA took its TWISTED SPOON\n"
+	.string "back out of your BAG!$"
+
+JadeRogue_Text_KadabraCalledSpoon:
+	.string "KADABRA called its TWISTED SPOON\n"
+	.string "back to it with psychic power!$"
+
+JadeRogue_Text_KadabraTeleportedAway:
+	.string "The KADABRA came to and\n"
+	.string "TELEPORTED away!$"
+
+JadeRogue_Text_ZoruaGiggles:
+	.string "ZORUA is giggling at you…$"
+
+JadeRogue_Text_ItSetYouUp:
+	.string "That ZORUA set you up!$"

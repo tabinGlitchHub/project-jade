@@ -17,4 +17,13 @@ u32 JadeRogue_GetHpFloor(u32 battler);
 s32 JadeRogue_ClampDamage(u32 battler, s32 damage);
 bool32 JadeRogue_TryChaseFlee(void);
 
+// Meeting 2 (G10-d): a Pokémon caught in the next wild battle gets this held item, if it holds nothing (the
+// Granite Cave Kadabra gets its Twisted Spoon back). Set by a script before the battle (special
+// JadeRogue_SetCatchHeldItem, item in VAR_0x8004), used once at the catch, cleared by
+// JadeRogue_ClearCatchHeldItem after the battle.
+void JadeRogue_SetCatchHeldItem(void);
+void JadeRogue_ClearCatchHeldItem(void);
+struct Pokemon;
+void JadeRogue_ApplyCatchHeldItem(struct Pokemon *mon);
+
 #endif // GUARD_JADE_ROGUE_H

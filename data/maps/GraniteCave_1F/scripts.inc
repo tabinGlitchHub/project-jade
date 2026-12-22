@@ -1,5 +1,15 @@
 GraniteCave_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GraniteCave_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, GraniteCave_1F_OnFrame
 	.byte 0
+
+GraniteCave_1F_OnTransition:
+	call JadeRogue_EventScript_GraniteSetup @ Project Jade (G10-d): rogue Zorua, meeting 2
+	end
+
+GraniteCave_1F_OnFrame:
+	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_RETURNED, JadeRogue_EventScript_GraniteEntrance @ Project Jade (G10-d)
+	.2byte 0
 
 GraniteCave_1F_EventScript_Hiker::
 	lock

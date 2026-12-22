@@ -674,6 +674,24 @@ Debug_Text_JadeRikiTest:
 	.string "sail to DEWFORD. ¥20,000 for paid\l"
 	.string "training.$"
 
+@ Project Jade (G10-d): `jade.py play --granite` starts on Route 106, one step below Granite Cave's door, with the
+@ Riki boot's story (just after the first sail to Dewford) and rogue Zorua meeting 1 done: walk up for meeting 2.
+@ A Mightyena (Psychic can't touch it) and Poké Balls to try both endings of the Kadabra battle.
+Debug_EventScript_JadeGraniteTest::
+	call Debug_EventScript_JadeGraniteTest_Setup
+	msgbox Debug_Text_JadeGraniteTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ test/jade_rogue.c
+Debug_EventScript_JadeGraniteTest_Setup::
+	call Debug_EventScript_JadeRikiTest_Setup
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_RETURNED
+	givemon SPECIES_MIGHTYENA, 20, move1=MOVE_BITE, move2=MOVE_TACKLE, move3=MOVE_HOWL, move4=MOVE_SAND_ATTACK
+	additem ITEM_POKE_BALL, 10
+	special HealPlayerParty
+	return
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.
@@ -731,6 +749,11 @@ Debug_EventScript_JadeLisiaTest_Setup::
 	addvar VAR_SCOTT_STATE, 1
 	special HealPlayerParty
 	return
+
+Debug_Text_JadeGraniteTest:
+	.string "Granite test: ROUTE 106, below\n"
+	.string "GRANITE CAVE. ZORUA's first meeting\l"
+	.string "is done. Walk up for the second.$"
 
 Debug_Text_JadeLisiaTest:
 	.string "Lisia test: SLATEPORT, below the\n"

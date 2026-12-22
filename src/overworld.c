@@ -1578,6 +1578,10 @@ bool8 IsMapTypeOutdoors(enum MapType mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 {
+    // Project Jade (G13): every caller asks about the current map; none of Fly, Teleport, the PokéNav map's Fly or
+    // soaring leaves Southern Island before a Lati is chosen.
+    if (JadeSoar_LatiChoicePending())
+        return FALSE;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN
      || mapType == MAP_TYPE_OCEAN_ROUTE
