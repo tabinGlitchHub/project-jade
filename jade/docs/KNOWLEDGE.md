@@ -164,10 +164,22 @@ ROM, never as a ROM.
   before the win); later wins go straight to the Hall of Fame (`JadeChampion_EventScript_StraightToHallOfFame`).
 - **Trainer card**: the player's own card uses the gold (4-star) palette while champion.
 - **Trainers**: candidates are Class Champion (champion music and victory theme); stand-ins Class Elite Four.
-  Teams come from `jade/tools/team_draft_champions.py` → `trainers.json` → `trainers apply`. Trainer flag space
-  (864) is full: Riki (goal 12) took the unused id 853; 854 (`TRAINER_MAY_PLACEHOLDER`) is the last unused one,
-  after that another trainer ID needs flags moved, a save-layout change. Test builds don't load the real
-  trainer table, so `test/jade_champion.c` checks ids, not parties.
+  Teams come from `jade/tools/team_draft_champions.py` → `trainers.json` → `trainers apply`. Riki (goal 12) took
+  the unused id 853. Free trainer ids (G20-a): 854 (`TRAINER_MAY_PLACEHOLDER`) and 864-895 (see "Trainer ids and
+  flags" below). Test builds don't load the real trainer table, so `test/jade_champion.c` checks ids, not parties.
+
+#### Trainer ids and flags (G20-a)
+- `include/constants/opponents.h`: `TRAINERS_COUNT_EMERALD` = `MAX_TRAINERS_COUNT_EMERALD` = 896. A new trainer gets
+  a `#define TRAINER_X 864` (up to 895) there and a `=== TRAINER_X ===` block in `src/data/trainers.party`.
+- Their "beaten" flags: ids below `JADE_TRAINER_FLAGS_IN_SB1` (864) use SaveBlock1's flags `TRAINER_FLAGS_START + id`
+  (0x500-0x85F, unchanged so the system flags after it stay put); ids 864+ use bits in SaveBlock3's
+  `jadeTrainerFlags` (4 bytes, appended last, so old saves read them as not beaten; ClearSav3 clears them on a new
+  game). Code must use `HasTrainerBeenFought` / `SetTrainerFlag` / `ClearTrainerFlag` (`src/battle_setup.c`), never
+  `FlagGet(TRAINER_FLAGS_START + id)`: for an id 864+ that would be a system flag. The script commands
+  (`checktrainerflag`, `settrainerflag`, `cleartrainerflag`, `trainerbattle`'s "already beaten") all go through them;
+  the debug menu's trainer toggles too. Partner ids (`TRAINER_PARTNER`) start at 896 and have no flag.
+- Tests: `test/jade_trainer_flags.c`. More ids later: raise both counts in steps of 8 (one byte each); SaveBlock3
+  has 156 B free.
 
 ### Riki's training (goal 12)
 - Map `Route106_CoastHouse` (door at Route 106 66,16), scripts `data/scripts/jade_riki.inc`, engine

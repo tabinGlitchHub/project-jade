@@ -1339,9 +1339,11 @@
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
+// Project Jade (G20-a): only the first JADE_TRAINER_FLAGS_IN_SB1 (864) trainers have a flag here; the range stays
+// 0x500-0x85F so the system flags don't move. Trainers 864+ keep theirs in SaveBlock3 (constants/opponents.h).
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + JADE_TRAINER_FLAGS_IN_SB1 - 1) // 0x85F
 
 // System Flags
 

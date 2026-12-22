@@ -873,8 +873,15 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     864 // Project Jade (G11): 855 + 9 champion candidates; trainer flag space is now full
-#define MAX_TRAINERS_COUNT_EMERALD 864
+// Project Jade (G20-a, user 2026-12-22): 32 more trainer ids, 864-895, free for new trainers (with the old
+// TRAINER_MAY_PLACEHOLDER, 854). Their "beaten" flags don't fit in SaveBlock1's flag range (0x500-0x85F, still 864
+// trainers, so the system flags after it keep their place and old saves load unchanged): ids from
+// JADE_TRAINER_FLAGS_IN_SB1 on keep theirs in SaveBlock3's jadeTrainerFlags. Always go through
+// HasTrainerBeenFought / SetTrainerFlag / ClearTrainerFlag (src/battle_setup.c), never TRAINER_FLAGS_START + id.
+#define JADE_TRAINER_FLAGS_IN_SB1  864
+#define TRAINERS_COUNT_EMERALD     896 // Project Jade: 855 + 9 champion candidates (G11) + 32 free ids (G20-a)
+#define MAX_TRAINERS_COUNT_EMERALD 896
+#define JADE_EXTRA_TRAINER_FLAG_BYTES ((MAX_TRAINERS_COUNT_EMERALD - JADE_TRAINER_FLAGS_IN_SB1 + 7) / 8)
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

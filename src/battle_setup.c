@@ -1087,14 +1087,33 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
         UpdateGymLeaderRematch();
 }
 
-static u16 GetTrainerAFlag(void)
+// Project Jade (G20-a): trainers below JADE_TRAINER_FLAGS_IN_SB1 keep their "beaten" flag in SaveBlock1's flag
+// range (TRAINER_FLAGS_START + id), the ones after it in SaveBlock3's jadeTrainerFlags (constants/opponents.h).
+STATIC_ASSERT(TRAINER_FLAGS_END == 0x85F, JadeTrainerFlagRangeUnchanged); // the system flags after it must not move
+STATIC_ASSERT(MAX_TRAINERS_COUNT - JADE_TRAINER_FLAGS_IN_SB1 <= JADE_EXTRA_TRAINER_FLAG_BYTES * 8, JadeExtraTrainerFlagsFit);
+
+static bool32 IsJadeExtraTrainer(u16 trainerId)
 {
-    return TRAINER_FLAGS_START + TRAINER_BATTLE_PARAM.opponentA;
+    return trainerId >= JADE_TRAINER_FLAGS_IN_SB1 && trainerId < MAX_TRAINERS_COUNT;
 }
 
-static u16 GetTrainerBFlag(void)
+static void SetTrainerFlagTo(u16 trainerId, bool32 beaten)
 {
-    return TRAINER_FLAGS_START + TRAINER_BATTLE_PARAM.opponentB;
+    if (IsJadeExtraTrainer(trainerId))
+    {
+        u32 bit = trainerId - JADE_TRAINER_FLAGS_IN_SB1;
+        if (beaten)
+            gSaveBlock3Ptr->jadeTrainerFlags[bit / 8] |= 1 << (bit % 8);
+        else
+            gSaveBlock3Ptr->jadeTrainerFlags[bit / 8] &= ~(1 << (bit % 8));
+    }
+    else if (trainerId < JADE_TRAINER_FLAGS_IN_SB1)
+    {
+        if (beaten)
+            FlagSet(TRAINER_FLAGS_START + trainerId);
+        else
+            FlagClear(TRAINER_FLAGS_START + trainerId);
+    }
 }
 
 static bool32 IsPlayerDefeated(u32 battleOutcome)
@@ -1404,7 +1423,7 @@ void ConfigureApproachingFacilityTrainerBattle(struct ApproachingTrainer *approa
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     TrainerBattleParameter *temp = (TrainerBattleParameter*)(data + TRAINERBATTLE_OPCODE_OFFSET);
-    return FlagGet(TRAINER_FLAGS_START + temp->params.opponentA);
+    return HasTrainerBeenFought(temp->params.opponentA); // Project Jade (G20-a)
 }
 
 bool32 GetRematchFromScriptPointer(const u8 *data)
@@ -1442,34 +1461,41 @@ bool8 GetTrainerFlag(void)
     else if (InTrainerHill())
         return GetHillTrainerFlag(gSelectedObjectEvent);
     else
-        return FlagGet(GetTrainerAFlag());
+        return HasTrainerBeenFought(TRAINER_BATTLE_PARAM.opponentA); // Project Jade (G20-a)
 }
 
 static void SetBattledTrainersFlags(void)
 {
     if (TRAINER_BATTLE_PARAM.opponentB != 0)
-        FlagSet(GetTrainerBFlag());
-    FlagSet(GetTrainerAFlag());
+        SetTrainerFlag(TRAINER_BATTLE_PARAM.opponentB);
+    SetTrainerFlag(TRAINER_BATTLE_PARAM.opponentA);
 }
 
 static void UNUSED SetBattledTrainerFlag(void)
 {
-    FlagSet(GetTrainerAFlag());
+    SetTrainerFlag(TRAINER_BATTLE_PARAM.opponentA);
 }
 
 bool8 HasTrainerBeenFought(u16 trainerId)
 {
+    if (IsJadeExtraTrainer(trainerId)) // Project Jade (G20-a)
+    {
+        u32 bit = trainerId - JADE_TRAINER_FLAGS_IN_SB1;
+        return (gSaveBlock3Ptr->jadeTrainerFlags[bit / 8] >> (bit % 8)) & 1;
+    }
+    if (trainerId >= JADE_TRAINER_FLAGS_IN_SB1)
+        return FALSE; // a partner or out-of-range id has no flag (it would read a system flag)
     return FlagGet(TRAINER_FLAGS_START + trainerId);
 }
 
 void SetTrainerFlag(u16 trainerId)
 {
-    FlagSet(TRAINER_FLAGS_START + trainerId);
+    SetTrainerFlagTo(trainerId, TRUE);
 }
 
 void ClearTrainerFlag(u16 trainerId)
 {
-    FlagClear(TRAINER_FLAGS_START + trainerId);
+    SetTrainerFlagTo(trainerId, FALSE);
 }
 
 void BattleSetup_StartTrainerBattle(void)

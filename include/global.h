@@ -338,6 +338,9 @@ struct SaveBlock3
     // Project Jade (G14): DexNav search levels, 4 bits per slot (include/constants/jade_dexnav.h). Saves from
     // before it load all levels as 0.
     u8 jadeDexNavLevels[JADE_DEXNAV_LEVEL_BYTES];
+    // Project Jade (G20-a): "beaten" flags of trainers JADE_TRAINER_FLAGS_IN_SB1 (864) and up, a bit each
+    // (src/battle_setup.c). Saves from before it load them all as not beaten; ClearSav3 clears them for a new game.
+    u8 jadeTrainerFlags[JADE_EXTRA_TRAINER_FLAG_BYTES];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

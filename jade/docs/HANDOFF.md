@@ -34,7 +34,9 @@ Decision G10-e, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 3".
   Full `check` 2026-12-22: 5824 passed, 0 failed (same 3 assumptions; 6247 total).
 - **User asked for a trainer-ID estimate** (they want more trainers later; one free ID is left, TRAINER_MAY_PLACEHOLDER):
   options given in that answer: extra trainer flags appended to SaveBlock3 (old saves keep working) or a bigger trainer
-  range in SaveBlock1 (shifts every system flag and var, needs a save converter). Waiting for their pick.
+  range in SaveBlock1 (shifts every system flag and var, needs a save converter). **They picked A with 864 → 896
+  (32 new ids); built (G20-a), committed and pushed.** Ids 864-895 and 854 are free; flags for 864+ live in SaveBlock3.
+  Full `check` 2026-12-22: 0 failed after `test/save.c`'s SaveBlock3 size was moved to 1468 (5828 passed, 6251 total).
 
 ## Session 2026-12-22 (goal 10: rogue Zorua meeting 2, Granite Cave)
 

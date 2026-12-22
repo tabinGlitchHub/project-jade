@@ -2462,13 +2462,22 @@ static void DebugAction_Trainers_SwitchDoublesFlag(u8 taskId)
         sDebugMenuListData->data[5] = TRUE;
 }
 
+// Project Jade (G20-a): trainers 864+ keep their flag in SaveBlock3; go through battle_setup.c.
+static void JadeDebug_ToggleTrainerFlag(u16 trainerId)
+{
+    if (HasTrainerBeenFought(trainerId))
+        ClearTrainerFlag(trainerId);
+    else
+        SetTrainerFlag(trainerId);
+}
+
 static void DebugAction_Trainers_SetRematch(u8 taskId)
 {
     s32 rematchId = sDebugMenuListData->data[1];
 
     if (rematchId == -1)
     {
-        FlagToggle(TRAINER_FLAGS_START + sDebugMenuListData->data[0]);
+        JadeDebug_ToggleTrainerFlag(sDebugMenuListData->data[0]);
         return;
     }
 
@@ -2479,7 +2488,7 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
 
         if (!HasTrainerBeenFought(gRematchTable[rematchId].trainerIds[i]))
         {
-            FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+            JadeDebug_ToggleTrainerFlag(gRematchTable[rematchId].trainerIds[i]);
             return;
         }
     }
@@ -2489,7 +2498,7 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
         if (gRematchTable[rematchId].trainerIds[i] == 0)
             break;
 
-        FlagToggle(TRAINER_FLAGS_START + gRematchTable[rematchId].trainerIds[i]);
+        JadeDebug_ToggleTrainerFlag(gRematchTable[rematchId].trainerIds[i]);
     }
 }
 
