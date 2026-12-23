@@ -289,7 +289,7 @@ const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
 
-    if (IsBattlerPrimalReverted(battler))
+    if (IsBattlerPrimalReverted(battler) && gBattleMons[battler].species != SPECIES_DEOXYS_THETA) // Project Jade (G6-f): no mark for Theta Deoxys
     {
         if (gBattleMons[battler].species == SPECIES_GROUDON_PRIMAL)
             return (u32 *)&sOmegaIndicatorGfx;
@@ -316,7 +316,7 @@ const u32 *GetTeraIndicatorSpriteSrc(enum Type type)
 u32 GetIndicatorPalTag(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
-    if (IsBattlerPrimalReverted(battler))
+    if (IsBattlerPrimalReverted(battler) && gBattleMons[battler].species != SPECIES_DEOXYS_THETA) // Project Jade (G6-f)
         return TAG_MISC_INDICATOR_PAL;
     else if (gGimmicksInfo[gimmick].indicatorPalTag != 0)
         return gGimmicksInfo[gimmick].indicatorPalTag;

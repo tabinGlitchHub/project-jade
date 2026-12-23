@@ -1710,7 +1710,7 @@ static void OpenContextMenu(u8 taskId)
                 memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_ItemsPocket, sizeof(sContextMenuItems_ItemsPocket));
                 if (ItemIsMail(gSpecialVar_ItemId) == TRUE)
                     gBagMenu->contextMenuItemsBuffer[0] = ACTION_CHECK;
-                if (gSpecialVar_ItemId == ITEM_CONDENSED_WILL) // Project Jade (G10-c): the only copy
+                if (gSpecialVar_ItemId == ITEM_CONDENSED_WILL || gSpecialVar_ItemId == ITEM_COSMIC_RUNE) // Project Jade (G10-c, G6-f): the only copy
                     gBagMenu->contextMenuItemsBuffer[2] = ACTION_DUMMY;
                 break;
             case POCKET_KEY_ITEMS:

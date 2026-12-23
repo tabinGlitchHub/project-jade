@@ -19,6 +19,37 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-23, last: Theta Deoxys, Cosmic Reversion and the Cosmic Rune (G6-f)
+
+- **The user asked:** first a Stance Change-like ability for Deoxys (status move → Defense Forme until it next acts;
+  damaging move → Attack Forme for the attack, then Speed Forme; losing the ability → resting forme), then a
+  redesign: only **Theta Deoxys** has it, named **Cosmic Reversion**; Deoxys keeps Protean and reverts to Theta
+  holding the new **Cosmic Rune** (Blue Orb conventions, can't be knocked off or tricked, given on catching
+  Deoxys; not the story Meteorite). Answers: shift into the existing formes, losing the ability → Theta, the
+  Meteorite's old forme change removed. ROADMAP G6-f.
+- **Built (uncommitted, not playtested; full `check` 2026-12-23: 5865 passed, 0 failed, 4 assumptions (the usual 3 + the Kingdra AI test below), 6289 total):** `SPECIES_DEOXYS_THETA` (appended,
+  id 1573; placeholder stats/sprites = Normal Forme's), `ITEM_COSMIC_RUNE` (926, Meteorite icon placeholder),
+  `ABILITY_COSMIC_REVERSION`, `FORM_CHANGE_BATTLE_ABILITY_LOST`, the Deoxys form tables, revert hooks, the rune
+  clause in `CanBattlerGetOrLoseItem`, `BattleScript_ThetaReversion`, the Birth Island gift
+  (`EventScript_JadeGiveCosmicRune`). Details: KNOWLEDGE "Theta Deoxys and Cosmic Reversion". Tests: 21 in
+  `test/battle/ability/jade_cosmic_reversion.c`, one in `test/jade_gifts.c`.
+- **Placeholders for the user:** Theta's stats, types, sprites, icon and learnset; the rune's icon; the reversion
+  animation (the Mega glow, as any non-orb item gets) and no healthbox mark; the catch message ("Something glows
+  where Deoxys appeared…").
+- **Also applied:** `movepools apply` picked up the user's unapplied movepool-page edits of 2026-12-23 (Horsea line,
+  Sneasel/Weavile, Remoraid/Octillery, Mantine, Slugma/Magcargo, Skarmory, Donphan, Delibird: moves, abilities,
+  stats; also stats of Hitmontop, Houndoom, Smeargle and Houndoom's abilities) along with Deoxys's abilities.
+  `jade.py validate src/data/trainers.party` now warns about 7 Hard-team Sneasel with Inner Focus (Sneasel has
+  Defiant/Tough Claws/Pickpocket now; Museum 2, Aqua Hideout 6, Seafloor 5, Space Center 3, Weather Inst. 5, Magma
+  Hideout 8 and 13 grunts). Not re-picked: the user's call, as in G6-e.
+  Kingdra's new HP/Sp. Atk broke upstream's "AI will use Focus Energy to boost crit rate" (its expected moves need
+  vanilla's stats): it now ASSUMEs them and skips itself, like `leek.c` with Farfetch'd.
+- **Playtest:** `py jade/tools/jade.py play --deoxys` (mode 17): a double battle against two Blissey; the lead
+  Deoxys holds the rune (Theta on entry), Smeargle (Gastro Acid, Worry Seed, Simple Beam, Entrainment) beside it,
+  Weezing (Neutralizing Gas) and a Deoxys without the rune (Protean) in the back. Replayed headless to the first
+  turn: double battle, lead Theta Deoxys with Cosmic Reversion holding the rune, the party as described. Found earlier:
+  `givemon` of a disabled species (Gen 4+ are off) hangs the game; the boot is Gen 1-3 only.
+
 ## Session 2026-12-23, later: spawns only where the player can reach, cutscenes clear spawns (S-4, S-5)
 
 - **The user asked:** (1) every spawn but shinies should go when a cutscene starts (Cozmo's Meteor Falls scene had

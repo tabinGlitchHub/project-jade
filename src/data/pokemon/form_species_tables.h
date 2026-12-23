@@ -1080,6 +1080,7 @@ static const u16 sDeoxysFormSpeciesIdTable[] = {
     SPECIES_DEOXYS_ATTACK,
     SPECIES_DEOXYS_DEFENSE,
     SPECIES_DEOXYS_SPEED,
+    SPECIES_DEOXYS_THETA, // Project Jade (G6-f)
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_DEOXYS

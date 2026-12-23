@@ -281,3 +281,34 @@ TEST("Jade Granite test setup is the Riki boot's story with rogue Zorua meeting 
     EXPECT(CheckBagHasItem(ITEM_POKE_BALL, 10));
     EXPECT_EQ(GetMonData(&gPlayerParty[CalculatePlayerPartyCount() - 1], MON_DATA_SPECIES), SPECIES_MIGHTYENA);
 }
+
+// Project Jade (G6-f): the Cosmic Reversion test (`jade.py play --deoxys`, R+Start > Scripts > Jade Deoxys test) needs
+// a Deoxys holding the Cosmic Rune up front (Theta Deoxys in battle), the partner that takes the ability beside it,
+// and the Neutralizing Gas holder and a Deoxys without the rune (Protean) in the back. Every species it gives must
+// be enabled in the real game (Gen 1-3): a disabled one hangs `givemon` there, which this test ROM (every species on)
+// wouldn't show.
+TEST("Jade Deoxys test setup gives a Cosmic Rune Deoxys and the partners that take its ability away")
+{
+    ZeroPlayerPartyMons();
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeDeoxysTest_Setup;
+    );
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), 4);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_DEOXYS_NORMAL);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), ITEM_COSMIC_RUNE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1), MOVE_COSMIC_POWER);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE1), MOVE_GASTRO_ACID);
+    EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][2]), ABILITY_NEUTRALIZING_GAS);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_SPECIES), SPECIES_DEOXYS_NORMAL);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_HELD_ITEM), ITEM_NONE);
+    EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][3]), ABILITY_PROTEAN);
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        EXPECT_LE((u32)gSpeciesInfo[species].natDexNum, (u32)NATIONAL_DEX_DEOXYS); // Gen 1-3, enabled in the real game
+    }
+    for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+        EXPECT(FlagGet(flag));
+}

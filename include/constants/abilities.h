@@ -342,7 +342,10 @@ enum __attribute__((packed)) Ability
     ABILITY_SPICY_SPRAY = 318,
     ABILITY_AURA_GUARD = 319,
     ABILITIES_COUNT_GEN9,
-    ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
+    // Project Jade: Deoxys's signature ability (test/battle/ability/jade_cosmic_shift.c)
+    ABILITY_COSMIC_REVERSION = ABILITIES_COUNT_GEN9,
+    ABILITIES_COUNT_JADE,
+    ABILITIES_COUNT = ABILITIES_COUNT_JADE,
 };
 
 #endif  // GUARD_CONSTANTS_ABILITIES_H

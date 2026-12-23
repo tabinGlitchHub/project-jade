@@ -154,11 +154,12 @@ enum FormChanges
     // param1: amount of days
     FORM_CHANGE_DAYS_PASSED,
     // Form change that activates before using a move.
-    // param1: move to check
+    // param1: move to check (Project Jade: MOVE_NONE = any move)
     // param2: ability to check, optional
     FORM_CHANGE_BATTLE_BEFORE_MOVE,
     // Form change that activates after using a move.
-    // param1: move to check
+    // param1: move to check (Project Jade: MOVE_NONE = any move)
+    // param2: ability to check, optional
     FORM_CHANGE_BATTLE_AFTER_MOVE,
     // Form change that activates when Battle Bond is triggered.
     // param1: ability to check
@@ -174,6 +175,10 @@ enum FormChanges
     FORM_CHANGE_DEPOSIT,
     // Form change for Minior, which appears unchanged when encountered in the wild
     FORM_CHANGE_BEGIN_WILD_ENCOUNTER,
+    // Project Jade: form change that activates when the battler no longer has the ability
+    // (suppressed by Gastro Acid / Neutralizing Gas, or replaced by Skill Swap, Worry Seed, Mummy...).
+    // param1: ability to check
+    FORM_CHANGE_BATTLE_ABILITY_LOST,
 };
 
 #endif // GUARD_CONSTANTS_FORM_CHANGE_TYPES_H

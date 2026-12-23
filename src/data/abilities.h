@@ -1391,6 +1391,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .failsOnImposter = TRUE,
     },
 
+    // Project Jade (G6-f): Theta Deoxys's ability (Deoxys holding the Cosmic Rune). Status move: Defense Forme until
+    // it next acts. Damaging move: Attack Forme for the hit, then Speed Forme. Losing it reverts to Theta.
+    // The form changes live in the Deoxys form change tables; see KNOWLEDGE.md "Cosmic Reversion".
+    [ABILITY_COSMIC_REVERSION] =
+    {
+        .name = _("Cosmic Reversion"),
+        .description = COMPOUND_STRING("Shifts Forme with each move."),
+        .aiRating = 8,
+    },
+
     [ABILITY_GALE_WINGS] =
     {
         .name = _("Gale Wings"),

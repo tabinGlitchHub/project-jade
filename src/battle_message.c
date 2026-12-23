@@ -912,6 +912,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_JADE_NUZLOCKE_DEAD_ITEM_TO_BAG]       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is dead. It will be released after the battle, and its {B_BUFF1} will go back to the BAG.\p"),
     [STRINGID_JADE_NUZLOCKE_DEAD_ITEM_LOST]         = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is dead. It will be released after the battle, and its {B_BUFF1} is lost with it.\p"),
     [STRINGID_JADE_NUZLOCKE_NAME_CAUGHT]            = COMPOUND_STRING("Every catch gets a nickname. Choose one for {B_DEF_NAME}!\p"),
+    // Project Jade (G6-f): Deoxys holding the Cosmic Rune (Kyogre's is "Primal Reversion! It reverted to its primal state!")
+    [STRINGID_JADE_THETA_REVERSION]                 = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s Cosmic Reversion! It unleashed its full potential!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

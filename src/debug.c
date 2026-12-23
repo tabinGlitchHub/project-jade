@@ -690,7 +690,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Absence in 10"), DebugAction_ExecuteScript, Debug_EventScript_Script_3 }, // Project Jade (G11)
     { COMPOUND_STRING("E4 takes title"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 }, // Project Jade (G11)
     { COMPOUND_STRING("Never champion"), DebugAction_ExecuteScript, Debug_EventScript_Script_5 }, // Project Jade (G11)
-    { COMPOUND_STRING("Script 6"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
+    { COMPOUND_STRING("Jade Deoxys test"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 }, // Project Jade (G6-f), Cosmic Reversion
     { COMPOUND_STRING("Script 7"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Script 8"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { NULL }

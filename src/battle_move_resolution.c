@@ -5481,17 +5481,30 @@ static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
 
+    // Project Jade (Cosmic Reversion): a Deoxys that lost the ability during this move (Gastro Acid, Skill Swap,
+    // Worry Seed, Mummy...) goes back to Normal Forme. The state stays here until none is left.
+    if (AnyBattlerNeedsCosmicReversionRevert())
+    {
+        BattleScriptCall(BattleScript_CosmicReversionRevertAll);
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    }
+
     if (IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk]))
     {
         gBattleScripting.moveendState++;
         return result;
     }
 
+    enum Ability abilityAtk = GetBattlerAbility(cv->battlerAtk); // Project Jade: as it is now, not at move start
     if (gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId == PARTY_SIZE
-     && TryBattleFormChange(cv->battlerAtk, FORM_CHANGE_BATTLE_AFTER_MOVE, cv->abilities[cv->battlerAtk]))
+     && IsBattlerAlive(cv->battlerAtk) // Project Jade: a fainted Pokemon doesn't change form here (FORM_CHANGE_FAINT does)
+     && TryBattleFormChange(cv->battlerAtk, FORM_CHANGE_BATTLE_AFTER_MOVE, abilityAtk))
     {
         result = MOVEEND_RESULT_RUN_SCRIPT;
-        BattleScriptCall(BattleScript_AttackerFormChangeMoveEffect);
+        if (abilityAtk == ABILITY_COSMIC_REVERSION)
+            BattleScriptCall(BattleScript_CosmicReversionAfterMove);
+        else
+            BattleScriptCall(BattleScript_AttackerFormChangeMoveEffect);
     }
 
     gBattleScripting.moveendState++;

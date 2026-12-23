@@ -4825,7 +4825,10 @@ bool32 TryPrimalReversion(enum BattlerId battler)
     if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, GetBattlerAbility(battler)))
     {
         gBattleScripting.battler = battler;
-        BattleScriptCall(BattleScript_PrimalReversion);
+        if (gBattleMons[battler].species == SPECIES_DEOXYS_THETA) // Project Jade (G6-f)
+            BattleScriptCall(BattleScript_ThetaReversion);
+        else
+            BattleScriptCall(BattleScript_PrimalReversion);
         return TRUE;
     }
     return FALSE;
@@ -8872,6 +8875,13 @@ bool32 TryRevertPartyMonFormChange(enum PartySlot partyIndex)
     return changedForm;
 }
 
+// Project Jade (G6-f): Theta Deoxys and the formes Cosmic Reversion shifts it into.
+static bool32 IsCosmicReversionForm(enum Species species)
+{
+    return species == SPECIES_DEOXYS_THETA || species == SPECIES_DEOXYS_ATTACK
+        || species == SPECIES_DEOXYS_DEFENSE || species == SPECIES_DEOXYS_SPEED;
+}
+
 bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum Ability ability)
 {
     struct Pokemon *mon = GetBattlerMon(battler);
@@ -8911,11 +8921,49 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         gBattleMons[battler].species = targetSpecies;
         if (GetConfig(B_AUTOTOMIZE_FORM_CHANGE) >= GEN_6)
             gBattleMons[battler].volatiles.autotomizeCount = 0;
+        // Project Jade (G6-f): Theta Deoxys's formes share their type and ability, so a shift keeps whatever the
+        // battle gave it (Skill Swap, Worry Seed, Soak...) instead of resetting them, which RecalcBattlerStats
+        // would do. Without this, reverting after Skill Swap would hand the ability back. Not for the reversion
+        // itself (Normal -> Theta), which must swap Protean for Cosmic Reversion.
+        bool32 keepAbilityAndTypes = (IsCosmicReversionForm(currentSpecies) && IsCosmicReversionForm(targetSpecies));
+        enum Type oldTypes[3] = {gBattleMons[battler].types[0], gBattleMons[battler].types[1], gBattleMons[battler].types[2]};
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
+        if (keepAbilityAndTypes)
+        {
+            gBattleMons[battler].ability = oldAbility;
+            gBattleMons[battler].types[0] = oldTypes[0];
+            gBattleMons[battler].types[1] = oldTypes[1];
+            gBattleMons[battler].types[2] = oldTypes[2];
+        }
         UpdateTruantToggleForAbilityChange(battler, oldAbility);
         return TRUE;
     }
 
+    return FALSE;
+}
+
+// Project Jade (Cosmic Reversion): TRUE if the battler is in a form it may only hold while it has the ability
+// (FORM_CHANGE_BATTLE_ABILITY_LOST) and no longer has it.
+bool32 CosmicReversionNeedsRevert(enum BattlerId battler)
+{
+    if (!IsBattlerAlive(battler)
+     || gBattleStruct->battlerState[battler].notOnField
+     || gSpecialStatuses[battler].attackerInParty
+     || !CanBattlerFormChange(battler, FORM_CHANGE_BATTLE_ABILITY_LOST))
+        return FALSE;
+    // Same test as TryBattleFormChange (against the party mon's species), so MOVEEND_FORM_CHANGE, which waits
+    // here until this is FALSE for everyone, can't loop on a revert that TryBattleFormChange would refuse.
+    enum Species target = GetBattleFormChangeTargetSpecies(battler, FORM_CHANGE_BATTLE_ABILITY_LOST, GetBattlerAbility(battler));
+    return target != SPECIES_NONE && target != GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
+}
+
+bool32 AnyBattlerNeedsCosmicReversionRevert(void)
+{
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        if (CosmicReversionNeedsRevert(battler))
+            return TRUE;
+    }
     return FALSE;
 }
 
@@ -8963,6 +9011,11 @@ bool32 CanBattlerGetOrLoseItem(enum BattlerId fromBattler, enum BattlerId battle
          && (gSpeciesInfo[fromSpecies].isParadox || gSpeciesInfo[otherSpecies].isParadox))
         return FALSE;
     else if (holdEffect == HOLD_EFFECT_OGERPON_MASK && GetBaseSpecies(fromSpecies) == SPECIES_OGERPON)
+        return FALSE;
+    // Project Jade (G6-f): like a Primal orb on its Pokemon, also in the formes Theta Deoxys shifts into.
+    else if (itemId == ITEM_COSMIC_RUNE
+          && (GetBaseSpecies(fromSpecies) == SPECIES_DEOXYS
+           || (GetBaseSpecies(otherSpecies) == SPECIES_DEOXYS && GetConfig(B_KNOCK_OFF_REMOVAL) < GEN_CHAMPIONS)))
         return FALSE;
     else
         return TRUE;

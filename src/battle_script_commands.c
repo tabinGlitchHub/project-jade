@@ -6971,6 +6971,25 @@ void BS_RestoreBattlerOrderIndex(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Project Jade (Cosmic Reversion): reverts the first battler that lost the ability (sets it as the scripting
+// battler and goes on), or jumps when none is left. BattleScript_CosmicReversionRevertAll loops on it.
+void BS_TryCosmicReversionRevert(void)
+{
+    NATIVE_ARGS(const u8 *noneLeftInstr);
+
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        if (CosmicReversionNeedsRevert(battler)
+         && TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ABILITY_LOST, GetBattlerAbility(battler)))
+        {
+            gBattleScripting.battler = battler;
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            return;
+        }
+    }
+    gBattlescriptCurrInstr = cmd->noneLeftInstr;
+}
+
 void BS_JumpIfMoreThanHalfHP(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);

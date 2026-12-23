@@ -177,3 +177,18 @@ TEST("Lisia: her Slateport show plays once, until she gave TM Dazzling Gleam (go
 {
     EXPECT_EQ(RunLisiaSetup(TRUE, TRUE), 0);
 }
+
+// Project Jade (G6-f): catching Deoxys gives the Cosmic Rune (data/maps/BirthIsland_Exterior/scripts.inc). The gift
+// shows a message, so this covers the gate: a player who already has the rune gets no second one.
+TEST("Cosmic Rune: catching Deoxys again doesn't give a second rune (G6-f)")
+{
+    AddBagItem(ITEM_COSMIC_RUNE, 1);
+    RUN_OVERWORLD_SCRIPT(
+        call EventScript_JadeGiveCosmicRune;
+        setvar VAR_RESULT, 7;
+    );
+    EXPECT_EQ(gSpecialVar_Result, 7);
+    EXPECT(CheckBagHasItem(ITEM_COSMIC_RUNE, 1));
+    EXPECT(!CheckBagHasItem(ITEM_COSMIC_RUNE, 2));
+    RemoveBagItem(ITEM_COSMIC_RUNE, 1);
+}

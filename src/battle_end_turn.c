@@ -1408,6 +1408,13 @@ static bool32 HandleEndTurnFormChange(struct BattleCalcValues *cv, enum BattlerI
     if (!IsBattlerAlive(battler))
         return FALSE;
 
+    // Project Jade (Cosmic Reversion): safety net for an ability lost outside a move.
+    if (CosmicReversionNeedsRevert(battler))
+    {
+        BattleScriptCall(BattleScript_CosmicReversionRevertAll);
+        return TRUE;
+    }
+
     enum Ability ability = cv->abilities[battler];
 
     if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TURN_END, ability)

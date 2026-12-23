@@ -2721,6 +2721,46 @@ BattleScript_AttackerFormChangeMoveEffect::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ Project Jade (G6-f, Cosmic Reversion): Attack Forme -> Speed Forme after the attack. Popup and animation, like the
+@ change before the move, and no switch-in abilities (it is the same Pokemon with the same ability).
+BattleScript_CosmicReversionAfterMove::
+	waitmessage 1
+	copybyte sBATTLER, gBattlerAttacker
+	call BattleScript_AbilityPopUpScripting
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	return
+
+@ Project Jade (G6-f): every Deoxys forme on the field that lost Cosmic Reversion goes back to Theta Deoxys.
+@ No popup (the ability is gone) and no switch-in abilities (Skill Swap may have given it one).
+BattleScript_CosmicReversionRevertAll::
+	callnative BS_TryCosmicReversionRevert
+	.4byte BattleScript_CosmicReversionRevertAllEnd
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_PKMNTRANSFORMED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_CosmicReversionRevertAll
+BattleScript_CosmicReversionRevertAllEnd:
+	return
+
+@ Project Jade (G6-f): Deoxys holding the Cosmic Rune becomes Theta Deoxys (BattleScript_PrimalReversion's steps,
+@ its own message).
+BattleScript_ThetaReversion::
+	flushtextbox
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_PRIMAL_REVERSION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_JADE_THETA_REVERSION
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
+	return
+
 BattleScript_BallFetch::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_FETCHEDPOKEBALL
@@ -3774,6 +3814,7 @@ BattleScript_SwitchInNeutralizingGas::
 	printfromtable gSwitchInAbilityStringIds
 	waitmessage B_WAIT_TIME_LONG
 	call BattleScript_TryIllusionOff
+	call BattleScript_CosmicReversionRevertAll @ Project Jade
 	return
 
 BattleScript_ActivateAsOne::

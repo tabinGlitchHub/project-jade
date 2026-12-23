@@ -496,6 +496,53 @@ depend on `P_LVL_UP_LEARNSETS`. Give every new trainer mon its moves too.
 values select Yellow, Crystal, RSE, HGSS, B2W2, USUM or the Gen 8 mix. Species that didn't exist in
 the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 8/9 data).
 
+### Theta Deoxys and Cosmic Reversion (G6-f)
+- **Theta Forme** (`SPECIES_DEOXYS_THETA`, appended after `SPECIES_CUSTOM_START`, in `sDeoxysFormSpeciesIdTable`;
+  entry after Deoxys-Speed in `gen_3_families.h`) is Deoxys's primal-like forme. Placeholders until the user sends
+  them: Normal Forme's stats, types, sprites and learnsets. `.isPrimalReversion` like Primal Kyogre (upstream's
+  `test/species.c` requires it of a Primal Reversion target; it also keeps Theta out of random mons), but
+  `battle_gimmick.c` draws no Alpha/Omega mark on its healthbox.
+- **The Cosmic Rune** (`ITEM_COSMIC_RUNE`, the last item; `HOLD_EFFECT_PRIMAL_ORB`, can't be tossed, Meteorite icon as
+  a placeholder) works like the Blue Orb: a Normal Forme Deoxys holding it reverts on entry
+  (`FORM_CHANGE_BATTLE_PRIMAL_REVERSION` row; `TryPrimalReversion` runs `BattleScript_ThetaReversion`: the Primal
+  Reversion animation, which shows the Mega glow for an item other than the two orbs, and "Deoxys's Cosmic
+  Reversion! It unleashed its full potential!"). Without the rune Deoxys is a plain Normal Forme with Protean
+  (movepool page). Knock Off, Trick, Thief and the like can't take it from any Deoxys forme or give it to one: a
+  clause in `CanBattlerGetOrLoseItem` like the Ogerpon masks, because the upstream check only reads the current
+  forme's table. Catching Deoxys on Birth Island gives one (`EventScript_JadeGiveCosmicRune`, only if the bag has
+  none, so any later Deoxys encounter can call it). The story Meteorite (Meteor Falls, Cozmo) is a plain key item
+  now: its vanilla use (changing Deoxys's forme) is gone.
+- **Cosmic Reversion** (`ABILITY_COSMIC_REVERSION`, after the Gen 9 abilities) is Theta's ability. A status move
+  puts Deoxys in Defense Forme before it acts, and it stays there until its next move (another status move keeps
+  it, no popup). A damaging move puts it in Attack Forme before the move and Speed Forme after it, so the next
+  turn's order uses Speed Forme. The shifts use the existing Attack/Defense/Speed formes, which also list Cosmic
+  Reversion (movepool page). Losing the ability (Gastro Acid, Neutralizing Gas, Core Enforcer, Skill Swap, Worry
+  Seed, Simple Beam, Entrainment; Mummy, Lingering Aroma and Wandering Spirit too, though no Gen 1-3 species has
+  them) puts a shifted Deoxys back in Theta Forme at once; switching out and fainting do too. Theta Forme comes back
+  in without a second reversion. Every forme is Normal Forme again after the battle (`END_BATTLE` rows).
+- **Where:** rows in the Deoxys form change tables (`form_change_tables.h`, `DEOXYS_COSMIC_REVERSION_*` macros):
+  `FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY` like Stance Change (same canceler slot, so no change when Deoxys
+  sleeps, flinches, is fully paralysed or hits itself in confusion), `FORM_CHANGE_BATTLE_AFTER_MOVE` with
+  `MOVE_NONE` (Jade: any move) for Attack → Speed, and the new `FORM_CHANGE_BATTLE_ABILITY_LOST`.
+- **Revert hooks** (`CosmicReversionNeedsRevert`, `battle_util.c`; script `BattleScript_CosmicReversionRevertAll`
+  loops over all battlers): at `MOVEEND_FORM_CHANGE` before the after-move change (any move that took it), right
+  after Neutralizing Gas's switch-in message, and at the end-of-turn form change step as a safety net. No
+  `FORM_CHANGE_BATTLE_SWITCH_IN` rows: `switchinabilities` runs after every form change and would undo a shift.
+- **Kept across its shifts:** `TryBattleFormChange` restores the battle's ability and types after
+  `RecalcBattlerStats` when both species are Theta/Attack/Defense/Speed. Otherwise reverting after Skill Swap would
+  hand the ability back, and a Soak would be undone by the next attack. Stat stages stay as always. Power Trick,
+  Power Split and Guard Split are recalculated away by any form change (upstream behaviour, Deoxys doesn't learn
+  them).
+- **Like Stance Change:** a move called by another (Metronome, Sleep Talk, Assist, Copycat) changes nothing. A
+  Pokémon transformed into Deoxys (Transform, Imposter) never changes forme. A shifted forme *without* Cosmic
+  Reversion counts as having lost it, which in game only happens by losing it; vanilla tests that force Pressure on
+  Deoxys-Speed (`trace.c`) or use Deoxys-Attack from the party (`beat_up.c`) are unaffected.
+- **AI:** no special logic. Its damage guesses use Deoxys's current forme, as they do for Aegislash.
+- Tests: `test/battle/ability/jade_cosmic_reversion.c` (21), the rune gift's gate in `test/jade_gifts.c`. In game:
+  `jade.py play --deoxys` (a double battle: a rune-holding Deoxys and Smeargle's Gastro Acid / Worry Seed / Simple
+  Beam / Entrainment lead, Weezing's Neutralizing Gas and a Deoxys without the rune in the back; also R+Start >
+  Scripts > Jade Deoxys test on a fresh party).
+
 ### Text and battle pacing
 - `include/config/text.h`: `TEXT_SPEED_INSTANT` (forces it), per-speed modifiers, `FLAG_TEXT_SPEED_INSTANT`.
 - `include/config/battle.h`: `B_WAIT_TIME_MULTIPLIER` (16 = vanilla pause length), `B_FAST_HP_DRAIN`,
@@ -595,6 +642,13 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   up to Wallace opening the pillar (Kyogre and Groudon in Sootopolis, `VAR_SOOTOPOLIS_CITY_STATE` 4), badges 1-7 and
   the party at Lv45 (`Debug_EventScript_JadePillarTest`): walk up for meeting 7 (G10-i). The map loaded with state 0,
   so its clean layout and hidden objects already match. The scene ends in Sootopolis for vanilla's Rayquaza scene.
+- `jade play --deoxys` (mode 17, `out/project-jade-deoxys.gba`): Route 101's grass like `--battle`, straight into a
+  double battle against two Lv50 Blissey to try Theta Deoxys and Cosmic Reversion (G6-f,
+  `Debug_EventScript_JadeDeoxysTest`): Deoxys holding the Cosmic Rune and Smeargle (Gastro Acid, Worry Seed, Simple
+  Beam, Entrainment: aim them at Deoxys) lead, Weezing (Neutralizing Gas) and a Deoxys without the rune (Normal
+  Forme, Protean) wait in the back; badges and fast options as `--battle`. R+Start >
+  Scripts > Jade Deoxys test heals and starts another. Replayed headless 2026-12-23 (a first version with Cofagrigus
+  hung at boot: Gen 5 is off, and `givemon` of a disabled species hangs).
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a
@@ -639,6 +693,9 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 
 ## 6. Pitfalls
 
+- **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`),
+  but the test ROM enables every species, so a script test passes while the real game locks up (found 2026-12-23
+  with Cofagrigus in the `--deoxys` boot). Check boot and debug scripts in a headless replay.
 - **Save compatibility**: adding fields to SaveBlock1/2, or changing their order, invalidates old
   saves. Use free flags/vars instead where possible.
 - **Flags/vars**: only use ones marked `UNUSED`. Many vanilla flags are set by scripts in places you

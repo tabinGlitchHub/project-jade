@@ -89,8 +89,23 @@ BirthIsland_Exterior_EventScript_Deoxys::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, BirthIsland_Exterior_EventScript_RanFromDeoxys
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, BirthIsland_Exterior_EventScript_RanFromDeoxys
 	setflag FLAG_BATTLED_DEOXYS
+	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_JadeGiveCosmicRune @ Project Jade (G6-f)
 	release
 	end
+
+@ Project Jade (G6-f): catching Deoxys gives the Cosmic Rune (Theta Deoxys), once. Not the story Meteorite,
+@ which goes to Cozmo. Any later Deoxys encounter can call this after its catch.
+EventScript_JadeGiveCosmicRune::
+	checkitem ITEM_COSMIC_RUNE
+	goto_if_eq VAR_RESULT, TRUE, EventScript_JadeGiveCosmicRune_Done
+	msgbox BirthIsland_Exterior_Text_JadeCosmicRune, MSGBOX_DEFAULT
+	giveitem ITEM_COSMIC_RUNE
+EventScript_JadeGiveCosmicRune_Done:
+	return
+
+BirthIsland_Exterior_Text_JadeCosmicRune:
+	.string "Something glows where Deoxys\n"
+	.string "appeared…$"
 
 BirthIsland_Exterior_EventScript_DefeatedDeoxys::
 	setflag FLAG_DEFEATED_DEOXYS

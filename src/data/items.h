@@ -13215,14 +13215,14 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Meteorite"),
         .price = 0,
+        // Project Jade (G6-f): the story item for Cozmo only; Deoxys's formes come from the Cosmic Rune.
         .description = COMPOUND_STRING(
-            "A rock that allows\n"
-            "a certain Pokémon\n"
-            "to change Formes."),
+            "A meteorite found\n"
+            "at Meteor Falls."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
-        .type = ITEM_USE_PARTY_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_FormChange,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_Meteorite,
         .iconPalette = gItemIconPalette_Meteorite,
     },
@@ -14747,6 +14747,28 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 40,
         .iconPic = gItemIcon_CondensedWill,
         .iconPalette = gItemIconPalette_CondensedWill,
+    },
+
+    // Project Jade (G6-f): Deoxys holding it becomes Theta Deoxys as it enters battle, like Kyogre with the Blue Orb
+    // (same hold effect, can't be knocked off or tricked away). One copy, given when Deoxys is caught; not the story
+    // Meteorite, which goes to Cozmo. Price 0: can't be sold; the bag doesn't offer Toss (item_menu.c).
+    // Icon: the Meteorite's, until its own.
+    [ITEM_COSMIC_RUNE] =
+    {
+        .name = ITEM_NAME("Cosmic Rune"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_PRIMAL_ORB,
+        .description = COMPOUND_STRING(
+            "A rune said to\n"
+            "unleash the full\n"
+            "power of a certain\n"
+            "Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Meteorite,
+        .iconPalette = gItemIconPalette_Meteorite,
     },
 };
 

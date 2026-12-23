@@ -1103,7 +1103,8 @@ enum __attribute__((packed)) Item
     ITEM_EON_FLUTE = 874, // Project Jade (G13): soaring on Latios/Latias
     ITEM_CONDENSED_WILL = 925, // Project Jade (G10-c): Zorua's held item; after TM150 (goal 15)
 
-    ITEMS_COUNT = ITEM_CONDENSED_WILL + 1, // Project Jade: the last id
+    ITEM_COSMIC_RUNE = 926, // Project Jade (G6-f): Deoxys's held item (Theta Deoxys), given when Deoxys is caught
+    ITEMS_COUNT = ITEM_COSMIC_RUNE + 1, // Project Jade: the last id
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

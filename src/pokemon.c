@@ -6178,13 +6178,17 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
             break;
         case FORM_CHANGE_BATTLE_BEFORE_MOVE:
         case FORM_CHANGE_BATTLE_AFTER_MOVE:
-            if (formChanges[i].param1 == gCurrentMove
+            if ((formChanges[i].param1 == gCurrentMove || formChanges[i].param1 == MOVE_NONE) // Project Jade: MOVE_NONE = any move
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY:
             if (formChanges[i].param1 == GetBattleMoveCategory(gCurrentMove)
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
+        case FORM_CHANGE_BATTLE_ABILITY_LOST: // Project Jade (Cosmic Reversion)
+            if (ctx.ability != formChanges[i].param1)
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_OVERWORLD_WEATHER:

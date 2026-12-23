@@ -959,27 +959,58 @@ static const struct FormChange sRayquazaFormChangeTable[] =
 #endif //P_FAMILY_RAYQUAZA
 
 #if P_FAMILY_DEOXYS
+// Project Jade (G6-f), like Kyogre and the Blue Orb: Deoxys (Protean) holding the Cosmic Rune undergoes its reversion
+// as it enters battle and becomes Theta Deoxys, whose ability is Cosmic Reversion. Theta shifts into the existing
+// formes: status move -> Defense (kept until its next move), damaging move -> Attack for the hit, Speed after it.
+// Losing the ability, switching out or fainting -> back to Theta; the end of battle -> Normal. The story Meteorite
+// (Cozmo's) no longer changes formes. The Cosmic Rune can't be removed: CanBattlerGetOrLoseItem.
+#define DEOXYS_COSMIC_REVERSION_TO_ATTACK \
+    {FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY, SPECIES_DEOXYS_ATTACK,  DAMAGE_CATEGORY_PHYSICAL, ABILITY_COSMIC_REVERSION}, \
+    {FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY, SPECIES_DEOXYS_ATTACK,  DAMAGE_CATEGORY_SPECIAL,  ABILITY_COSMIC_REVERSION}
+#define DEOXYS_COSMIC_REVERSION_TO_DEFENSE \
+    {FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY, SPECIES_DEOXYS_DEFENSE, DAMAGE_CATEGORY_STATUS,   ABILITY_COSMIC_REVERSION}
+#define DEOXYS_COSMIC_REVERSION_TO_THETA \
+    {FORM_CHANGE_BATTLE_ABILITY_LOST,         SPECIES_DEOXYS_THETA,   ABILITY_COSMIC_REVERSION}, \
+    {FORM_CHANGE_BATTLE_SWITCH_OUT,           SPECIES_DEOXYS_THETA}, \
+    {FORM_CHANGE_FAINT,                       SPECIES_DEOXYS_THETA}, \
+    {FORM_CHANGE_END_BATTLE,                  SPECIES_DEOXYS_NORMAL}
+
 static const struct FormChange sDeoxysNormalFormChangeTable[] =
 {
-    {FORM_CHANGE_ITEM_USE, SPECIES_DEOXYS_ATTACK,  ITEM_METEORITE},
+#if P_PRIMAL_REVERSIONS
+    {FORM_CHANGE_BATTLE_PRIMAL_REVERSION, SPECIES_DEOXYS_THETA, ITEM_COSMIC_RUNE},
+#endif
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sDeoxysThetaFormChangeTable[] =
+{
+    DEOXYS_COSMIC_REVERSION_TO_ATTACK,
+    DEOXYS_COSMIC_REVERSION_TO_DEFENSE,
+    {FORM_CHANGE_END_BATTLE,              SPECIES_DEOXYS_NORMAL},
     {FORM_CHANGE_TERMINATOR},
 };
 
 static const struct FormChange sDeoxysAttackFormChangeTable[] =
 {
-    {FORM_CHANGE_ITEM_USE, SPECIES_DEOXYS_DEFENSE,  ITEM_METEORITE},
+    DEOXYS_COSMIC_REVERSION_TO_DEFENSE,
+    {FORM_CHANGE_BATTLE_AFTER_MOVE, SPECIES_DEOXYS_SPEED, MOVE_NONE, ABILITY_COSMIC_REVERSION},
+    DEOXYS_COSMIC_REVERSION_TO_THETA,
     {FORM_CHANGE_TERMINATOR},
 };
 
 static const struct FormChange sDeoxysDefenseFormChangeTable[] =
 {
-    {FORM_CHANGE_ITEM_USE, SPECIES_DEOXYS_SPEED,  ITEM_METEORITE},
+    DEOXYS_COSMIC_REVERSION_TO_ATTACK,
+    DEOXYS_COSMIC_REVERSION_TO_THETA,
     {FORM_CHANGE_TERMINATOR},
 };
 
 static const struct FormChange sDeoxysSpeedFormChangeTable[] =
 {
-    {FORM_CHANGE_ITEM_USE, SPECIES_DEOXYS_NORMAL,  ITEM_METEORITE},
+    DEOXYS_COSMIC_REVERSION_TO_ATTACK,
+    DEOXYS_COSMIC_REVERSION_TO_DEFENSE,
+    DEOXYS_COSMIC_REVERSION_TO_THETA,
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_DEOXYS

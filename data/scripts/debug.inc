@@ -937,9 +937,43 @@ Debug_Text_JadeNoChallenger:
 	.string "No challenger is waiting.\n"
 	.string "Use League call now first.$"
 
+@ Project Jade (G6-f): Cosmic Reversion test. Debug menu (R+Start) > Scripts > Jade Deoxys test, and the boot ROM
+@ `jade.py play --deoxys` (src/jade_dev.c). A double battle, so the player controls both Deoxys and the partner
+@ that takes its ability: Smeargle's Gastro Acid / Worry Seed / Simple Beam / Entrainment on its ally, Deoxys's own
+@ Skill Swap, Weezing switched in (Neutralizing Gas), and the Deoxys-Speed in the back, which enters in Normal
+@ Forme. Two Lv50 Blissey take the hits. Only Gen 1-3 species: a disabled one (Cofagrigus) hangs `givemon`, and
+@ the test ROM (every species on) doesn't show it. No Jade species has Mummy, Lingering Aroma or Wandering Spirit.
 Debug_EventScript_Script_6::
+Debug_EventScript_JadeDeoxysTest::
+	call Debug_EventScript_JadeDeoxysTest_Setup
+	special HealPlayerParty
+	setwildbattle SPECIES_BLISSEY, 50, ITEM_NONE, SPECIES_BLISSEY, 50
+	dowildbattle
 	release
 	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeDeoxysTest_Setup::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeDeoxysTest_SetupDone
+	@ Project Jade (G6-f): the rune holder becomes Theta Deoxys on entry; the last Deoxys has no rune (Protean).
+	givemon SPECIES_DEOXYS_NORMAL, 50, item=ITEM_COSMIC_RUNE, move1=MOVE_COSMIC_POWER, move2=MOVE_ZEN_HEADBUTT, move3=MOVE_PSYCHO_BOOST, move4=MOVE_SKILL_SWAP
+	givemon SPECIES_SMEARGLE, 50, move1=MOVE_GASTRO_ACID, move2=MOVE_WORRY_SEED, move3=MOVE_SIMPLE_BEAM, move4=MOVE_ENTRAINMENT
+	givemon SPECIES_WEEZING, 50, abilityNum=1, move1=MOVE_PROTECT, move2=MOVE_HAZE, move3=MOVE_SLUDGE_BOMB, move4=MOVE_WILL_O_WISP
+	givemon SPECIES_DEOXYS_NORMAL, 50, move1=MOVE_COSMIC_POWER, move2=MOVE_ZEN_HEADBUTT, move3=MOVE_PSYCHO_BOOST, move4=MOVE_RECOVER
+	setflag FLAG_SYS_POKEMON_GET
+	@ All 8 badges, so the Lv50 party obeys (see Debug_EventScript_JadeBattleTest_Setup)
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	callnative Debug_JadeSetFastOptions
+Debug_EventScript_JadeDeoxysTest_SetupDone:
+	return
 
 Debug_EventScript_Script_7::
 	release
