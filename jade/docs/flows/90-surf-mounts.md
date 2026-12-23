@@ -61,6 +61,11 @@ own palette, preview with the direction pad. Edits go to `jade/input/surf_edits.
 what it computes (pixels after the cut, player offset replacing the computed one; the sideways offset `riderDx` is new and is
 done by shifting the mount the other way). "Save and apply" runs `surf_mounts.py --apply`; then build.
 
+The same server has a **battle sprite editor** at `/battle` (`jade.py surfedit --battle`, `battle_sprites.py`, G6-f): front
+(both animation frames), back and party icon of the species in `battle_sprites.SPRITES` (Theta Deoxys, which carries the user's
+markings, and the three formes it shifts into, which keep their standard pictures; Normal Deoxys for reference), drawn only in the palette the game uses for them. It saves straight into the PNGs
+under `graphics/`; "Revert to vanilla" restores the picture from the `expansion/1.18.0` tag. Then build.
+
 The foam is part of the mount's picture (two pictures per direction, the foam's two phases, 16 ticks each), baked in by
 `surf_mounts.py` (`bake_foam`) in two palette indices the mount never uses (`pick_foam_indices`; written into the palette at load,
 or borrowed from the nearest colour). Separate foam sprites cost 2 of the 64 sprite slots and 8 tiles, which starved the shadows

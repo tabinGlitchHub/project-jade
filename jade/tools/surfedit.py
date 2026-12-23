@@ -6,6 +6,9 @@
   * preview it in motion with the direction pad (bobbing, foam, scrolling water).
 Edits are saved to jade/input/surf_edits.json (schema: see surf_mounts.load_edits). "Apply to game" re-runs
 `py jade/tools/surf_mounts.py --apply`, which writes the sprites and src/data/jade_surf_mounts.h; then build.
+
+The same server has a battle sprite editor at /battle (G6-f, battle_sprites.py): front, back and icon pixels of the
+species listed in battle_sprites.SPRITES, in their own palettes, saved straight into the PNGs under graphics/.
 """
 
 from __future__ import annotations
@@ -15,14 +18,17 @@ import subprocess
 import sys
 import threading
 import webbrowser
+from urllib.parse import parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from PIL import Image
 
+import battle_sprites as bs
 import surf_mounts as sm
 
 PAGE = Path(__file__).resolve().parent / "surfedit" / "index.html"
+BATTLE_PAGE = Path(__file__).resolve().parent / "surfedit" / "battle.html"
 TOOL = Path(__file__).resolve().parent / "surf_mounts.py"
 
 
@@ -106,6 +112,18 @@ def make_handler(lock: threading.Lock):
             path, _, query = self.path.partition("?")
             if path in ("/", "/index.html"):
                 self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif path in ("/battle", "/battle.html"):
+                self.send(200, BATTLE_PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif path == "/api/battle/list":
+                with lock:
+                    self.send_json(bs.listing())
+            elif path == "/api/battle/sprite":
+                q = {k: v[0] for k, v in parse_qs(query).items()}
+                if q.get("key") not in bs.SPRITES or q.get("part") not in bs.PARTS:
+                    self.send(404, b"no such sprite", "text/plain")
+                    return
+                with lock:
+                    self.send_json(bs.sprite(q["key"], q["part"], vanilla=q.get("vanilla") == "1"))
             elif path == "/api/species":
                 with lock:
                     self.send_json(meta())
@@ -141,6 +159,18 @@ def make_handler(lock: threading.Lock):
                     sm.EDITS.parent.mkdir(parents=True, exist_ok=True)
                     sm.EDITS.write_text(json.dumps(body, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
                 self.send_json({"ok": True})
+            elif self.path in ("/api/battle/save", "/api/battle/revert"):
+                key, part = body.get("key"), body.get("part")
+                if key not in bs.SPRITES or part not in bs.PARTS:
+                    self.send(400, b"no such sprite", "text/plain")
+                    return
+                try:
+                    with lock:
+                        f = bs.save(key, part, body.get("frames")) if self.path.endswith("save") else bs.revert(key, part)
+                except (ValueError, RuntimeError, TypeError) as e:
+                    self.send_json({"ok": False, "error": str(e)}, 400)
+                    return
+                self.send_json({"ok": True, "file": f})
             elif self.path == "/api/apply":
                 with lock:
                     out = regenerate(apply=bool(body.get("game")))
@@ -151,14 +181,16 @@ def make_handler(lock: threading.Lock):
     return Handler
 
 
-def serve(port: int = 8771, open_browser: bool = True):
+def serve(port: int = 8771, open_browser: bool = True, page: str = ""):
     lock = threading.Lock()
     meta()
+    bs.ensure_files()
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(lock))
     url = f"http://127.0.0.1:{port}/"
     print(f"Surf mount editor at {url}  (saves to {sm.EDITS}; Ctrl+C to stop)", flush=True)
+    print(f"Battle sprite editor at {url}battle  (saves into graphics/; then build)", flush=True)
     if open_browser:
-        webbrowser.open(url)
+        webbrowser.open(url + page)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

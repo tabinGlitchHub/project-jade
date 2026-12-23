@@ -13621,8 +13621,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     },
 
     // Project Jade (G6-f): Theta Deoxys, Deoxys holding the Cosmic Rune in battle (like Primal Kyogre). Placeholder:
-    // Normal Forme's stats, sprites and learnsets until the user's own. .isPrimalReversion like Primal Kyogre; the
-    // healthbox shows no Alpha/Omega mark for it (battle_gimmick.c).
+    // Normal Forme's stats and learnsets until the user's own. Its front, back and icon are its own files
+    // (graphics/pokemon/deoxys/theta, `jade.py surfedit --battle`) in Normal Forme's palettes. .isPrimalReversion like
+    // Primal Kyogre; the healthbox shows no Alpha/Omega mark for it (battle_gimmick.c).
     [SPECIES_DEOXYS_THETA] =
     {
         .baseHP        = 50,
@@ -13659,7 +13660,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .pokemonOffset = 0,
         .trainerScale = 290,
         .trainerOffset = 2,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .frontPic = gMonFrontPic_DeoxysTheta,
+    #else
         .frontPic = gMonFrontPic_DeoxysNormal,
+    #endif
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 1 : 0,
         #if !P_GBA_STYLE_SPECIES_GFX
@@ -13675,13 +13680,21 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         #endif
         .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_PIVOT : ANIM_GROW_VIBRATE,
         .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 0,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .backPic = gMonBackPic_DeoxysTheta,
+    #else
         .backPic = gMonBackPic_DeoxysNormal,
+    #endif
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 2 : 6,
         .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
         .palette = gMonPalette_DeoxysNormal,
         .shinyPalette = gMonShinyPalette_DeoxysNormal,
+    #if !P_GBA_STYLE_SPECIES_ICONS
+        .iconSprite = gMonIcon_DeoxysTheta,
+    #else
         .iconSprite = gMonIcon_DeoxysNormal,
+    #endif
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_M)

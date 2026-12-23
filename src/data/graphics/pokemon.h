@@ -14256,6 +14256,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_DeoxysDefense[] = INCGFX_U8("graphics/pokemon/deoxys/defense/icon.png", ".4bpp.rlfast");
     const u8 gMonIcon_DeoxysSpeed[] = INCGFX_U8("graphics/pokemon/deoxys/speed/icon.png", ".4bpp.rlfast");
 
+    // Project Jade (G6-f): Theta Deoxys's own pictures, edited with `jade.py surfedit --battle`; palettes are Normal Forme's.
+#if !P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_DeoxysTheta[] = INCGFX_U32("graphics/pokemon/deoxys/theta/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_DeoxysTheta[] = INCGFX_U32("graphics/pokemon/deoxys/theta/back.png", ".4bpp.smol");
+#endif //P_GBA_STYLE_SPECIES_GFX
+#if !P_GBA_STYLE_SPECIES_ICONS
+    const u8 gMonIcon_DeoxysTheta[] = INCGFX_U8("graphics/pokemon/deoxys/theta/icon.png", ".4bpp.rlfast");
+#endif //P_GBA_STYLE_SPECIES_ICONS
+
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_DeoxysNormal[] = INCGFX_COMP("graphics/pokemon/deoxys/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_DeoxysAttack[] = INCGFX_COMP("graphics/pokemon/deoxys/attack/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");

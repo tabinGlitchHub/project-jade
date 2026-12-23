@@ -499,9 +499,18 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
 ### Theta Deoxys and Cosmic Reversion (G6-f)
 - **Theta Forme** (`SPECIES_DEOXYS_THETA`, appended after `SPECIES_CUSTOM_START`, in `sDeoxysFormSpeciesIdTable`;
   entry after Deoxys-Speed in `gen_3_families.h`) is Deoxys's primal-like forme. Placeholders until the user sends
-  them: Normal Forme's stats, types, sprites and learnsets. `.isPrimalReversion` like Primal Kyogre (upstream's
+  them: Normal Forme's stats, types and learnsets; its pictures started as copies of Normal Forme's. `.isPrimalReversion` like Primal Kyogre (upstream's
   `test/species.c` requires it of a Primal Reversion target; it also keeps Theta out of random mons), but
-  `battle_gimmick.c` draws no Alpha/Omega mark on its healthbox.
+  `battle_gimmick.c` draws no Alpha/Omega mark on its healthbox. Its front, back and icon are its own files,
+  `graphics/pokemon/deoxys/theta/` (declared in `src/data/graphics/pokemon.h`, Jade block after Deoxys's icons;
+  GBA-style sprite configs fall back to Normal Forme's), drawn with Normal Forme's palettes, with the user's Theta
+  markings (2026-12-23). The Attack/Defense/Speed Formes it shifts into keep their standard pictures (user's
+  choice); those files are shared with ordinary Deoxys, so editing them changes both. Edit with the battle sprite editor: `jade.py surfedit --battle`
+  (`battle_sprites.py`, page `jade/tools/surfedit/battle.html`): pencil, eraser, fill, colour picker, mirror line,
+  both animation frames at once (or one; "Revert this frame to vanilla" resets just the shown frame), normal/shiny view, an animated in-battle preview and a vanilla/now comparison. Only
+  the sprite's 16 palette colours can be used (index 0 is clear); icons use the shared icon palette `pal0.pal`.
+  It writes the PNGs directly (4-bit, palette kept); "Revert to vanilla" restores a picture from `expansion/1.18.0`
+  (Theta from Normal Forme's). Add a species to `battle_sprites.SPRITES` to edit it.
 - **The Cosmic Rune** (`ITEM_COSMIC_RUNE`, the last item; `HOLD_EFFECT_PRIMAL_ORB`, can't be tossed, Meteorite icon as
   a placeholder) works like the Blue Orb: a Normal Forme Deoxys holding it reverts on entry
   (`FORM_CHANGE_BATTLE_PRIMAL_REVERSION` row; `TryPrimalReversion` runs `BattleScript_ThetaReversion`: the Primal

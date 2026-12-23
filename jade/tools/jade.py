@@ -24,7 +24,8 @@ Commands
                with recommended tiles and patches; jade/input/soar_paint.json.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
-    surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview).
+    surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
+               --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
     play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --lisia, --soar, --lati, --deoxys, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
@@ -1006,7 +1007,7 @@ def cmd_quests(a):
 def cmd_surfedit(a):
     sys.path.insert(0, str(JADE / "tools"))
     import surfedit
-    surfedit.serve(a.port, not a.no_open)
+    surfedit.serve(a.port, not a.no_open, "battle" if a.battle else "")
 
 
 def cmd_movepools(a):
@@ -1360,9 +1361,10 @@ def main():
     p.add_argument("--port", type=int, default=8772)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.set_defaults(fn=cmd_quests)
-    p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json)")
+    p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json); /battle edits battle sprites")
     p.add_argument("--port", type=int, default=8771)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.add_argument("--battle", action="store_true", help="open the battle sprite editor (front/back/icon pixels, G6-f: Theta Deoxys)")
     p.set_defaults(fn=cmd_surfedit)
     p = sub.add_parser("tutor", help="goal 15: local web page to choose the move tutor's extra moves (jade/input/tutor.json)")
     p.add_argument("--port", type=int, default=8769)

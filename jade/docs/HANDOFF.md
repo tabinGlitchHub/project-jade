@@ -19,7 +19,26 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-23, last: Theta Deoxys, Cosmic Reversion and the Cosmic Rune (G6-f)
+## Session 2026-12-23, last: battle sprite editor for Theta Deoxys's markings
+
+- **The user asked:** (after playtesting Theta Deoxys OK: "everything works as expected") commit and push (done:
+  `928e076cc5` movepool page edits, `f533d5890b` Theta Deoxys), and extend the sprite editor to edit Deoxys's sprite
+  with the palette's colours, to add Theta markings on Theta Deoxys's formes.
+- **Built:** `jade.py surfedit --battle` opens `/battle` on the Surf mount editor's server
+  (`jade/tools/battle_sprites.py`, `jade/tools/surfedit/battle.html`): front (2 frames), back and icon of Theta,
+  Attack, Defense and Speed Forme (and Normal for reference), only in their game palettes; saves into the PNGs.
+  Theta now has its own files, `graphics/pokemon/deoxys/theta/` (copies of Normal Forme's for now), used by its
+  species entry. The Attack/Defense/Speed files are edited in place (shared with ordinary Deoxys).
+  Checked: build, `test/species.c`, the API (save, bad colours refused, revert), and the page driven in headless
+  Chromium (draw, mirror, fill + undo, both frames / one frame, save). Full `check`: 5865 passed, 0 failed (same 4
+  assumptions, 6289 total).
+- Added on request: "Revert this frame to vanilla" (resets only the shown animation frame, undoable).
+- **Done:** the user drew Theta's markings (front both frames, back, icon) and saved; built into the ROM. User:
+  only the resting Theta Forme is marked; the shifted Attack/Defense/Speed Formes keep their standard pictures
+  (ROADMAP G6-f). Committed and pushed with the editor.
+- **Next:** meeting 8 of the Zorua arc (see the open-questions memory), or whatever the user picks.
+
+## Session 2026-12-23, earlier: Theta Deoxys, Cosmic Reversion and the Cosmic Rune (G6-f)
 
 - **The user asked:** first a Stance Change-like ability for Deoxys (status move → Defense Forme until it next acts;
   damaging move → Attack Forme for the attack, then Speed Forme; losing the ability → resting forme), then a
