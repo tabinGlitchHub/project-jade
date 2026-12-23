@@ -315,6 +315,8 @@ AI_SINGLE_BATTLE_TEST("AI will use Focus Energy to boost crit rate")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FOCUS_ENERGY) == EFFECT_FOCUS_ENERGY);
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_DRACO_METEOR, self: TRUE, spAtk: -2);
+        // Project Jade (G6): the movepool page raised Kingdra's HP and Sp. Atk; the expected moves need vanilla's.
+        ASSUME(gSpeciesInfo[SPECIES_KINGDRA].baseHP == 75 && gSpeciesInfo[SPECIES_KINGDRA].baseSpAttack == 95);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_KINGDRA) { Moves(MOVE_DRAGON_PULSE, MOVE_DRACO_METEOR, MOVE_FOCUS_ENERGY); Ability(ability); }
