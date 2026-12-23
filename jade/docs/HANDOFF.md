@@ -6,7 +6,7 @@ flight. Replace it at the end of each session.
 
 ## State of the tree
 
-- **Git:** everything up to Zorua meeting 5 (`360b89c782`) and Drake's revised sprites (`fff39849b6`, 2026-12-22) is committed and pushed. Zorua meeting 6 and Drake's placeholder trainer (`TRAINER_JADE_CHAMP_DRAKE_ORANGE`, id 864, from the other session) are committed and pushed after them (2026-12-22). Earlier: Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g, all pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
+- **Git (2026-12-23):** Zorua meeting 7 (`ec6c18f6ec`), the surfing-spawn fix and the reachable-spawn/cutscene work (S-4, S-5) are committed and pushed. Before that: everything up to Zorua meeting 5 (`360b89c782`) and Drake's revised sprites (`fff39849b6`, 2026-12-22) is committed and pushed. Zorua meeting 6 and Drake's placeholder trainer (`TRAINER_JADE_CHAMP_DRAKE_ORANGE`, id 864, from the other session) are committed and pushed after them (2026-12-22). Earlier: Zorua meeting 2, the Southern Island Lati rule G13-e, the vanilla quest catalogue G19-g, all pushed to `origin/main` (goals 13 to 16, the follow-ups, Lisia's
   introduction and contest entry, Condensed Will, the Lisia/Zinnia sprites, the quest drafts), so a cloud session can work
   from GitHub. `.claude/` (local Claude settings) stays untracked. `upstream/master` was fetched once for the Imposter fix; nothing else from it is merged.
   Commit or push only when the user asks. Before any push, check `git status` for `.gba`, `.sav` or the ROM folder (the remote is public).
@@ -19,9 +19,51 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-23, later: spawns only where the player can reach, cutscenes clear spawns (S-4, S-5)
+
+- **The user asked:** (1) every spawn but shinies should go when a cutscene starts (Cozmo's Meteor Falls scene had
+  Pokémon standing in it); (2) no spawns on tiles the player cannot reach (an island that needs Surf), and spawns in
+  the player's mode only (land when walking, water when surfing; after switching, old ones stay but no new ones).
+- **Built (playtested OK by the user, committed and pushed):** `src/jade_spawn_reach.c`/`.h` (time-sliced flood fill, KNOWLEDGE
+  "Overworld wild encounters"), hooks in `TrySelectTileForOWE`/`IsDexNavSpawnTile`, `OWE_DespawnForCutscene` called
+  from `field_control_avatar.c` for coord scripts and ON_FRAME map scripts. Decisions S-4, S-5.
+- **Headless replays (scratchpad):** Route 118 on land at 14,10: west bank reachable, river and east bank not;
+  surfing at 24,10: the river reachable, land and a separate pond not, every water spawn on a reached tile. Route 103
+  walking left and right: one fill (40 frames), 4 spawns while walking, worst frame slice 47 scanlines (a first
+  non-sliced version cost 3-5 frames, rewritten). `--meteor` walking into 14,18: the coord script starts and every
+  spawn leaves; spawns resume after the scene.
+- **Limits to tell the user:** talk-started scenes (`lockall`) are not hooked (signs, Cut trees and the PC use the
+  same path); a detour longer than the 31x25 window counts as unreachable; spawning pauses about 40 frames after
+  moving 8 tiles, changing map or switching mode, while the fill reruns.
+- **Full `check` (2026-12-23):** 5843 passed, 0 failed (the same 3 assumptions; 6266 total).
+- **User's playtest: "very few spawns, and they stayed a long while" (real, fixed):** the fill kept the player's
+  elevation on a transition tile (0: stairs, ramps), but the game sets it to 0 there so the next step may go to any
+  elevation. Every floor past a staircase counted as unreachable. Measured headless (`patch_rate.py`/`rate_replay.sh`
+  in the scratchpad: stand still, clear the spawns every 450 frames, count new ones; battles off), spawns per window
+  with the check on / off: Meteor Falls 1F 0.79 / 2.45 before the fix, 2.43 / 2.48 after; Route 102's flat grass
+  1.93 / 1.89 (never affected). "They stay long" is vanilla: at most 4 spawns at once
+  (`OWE_SPAWNS_MAX`), and one leaves only when it goes off-screen (`WE_OWE_SPAWN_REPLACEMENT` FALSE), so with few
+  spawns the same ones stood around.
+- **Full `check` after the elevation fix (2026-12-23):** 5843 passed, 0 failed (the same 3 assumptions; 6266 total).
+
+## Session 2026-12-23, after meeting 7: surfing spawns reset at every step (bug fix)
+
+- **The user reported:** water Pokémon that spawn while surfing disappear at each step and different ones appear at once.
+- **Cause (reproduced headless, `surf_replay.sh`/`patch_surf.py` in the session scratchpad: the Surf boot moved to
+  Pacifidlog's water, walking back and forth, every OWE removal logged with its caller):** expansion 1.18.0's
+  `CameraUpdate` called `TryDespawnOWEsCrossingMapConnection` on every camera step, and in a town or city that despawns
+  all generated Pokémon (957 removals in the run, all from it). Only water spawns show it, because towns have no grass.
+- **Fix:** upstream's own, rh-hideout PR #11259 (commit 09791b20c1, merged 2026-12-22): only when `CameraMove` crossed
+  a map connection. Applied unchanged to `src/field_camera.c` (playtested OK, committed and pushed). Same replay after it: one spawn stayed
+  out until it went off-screen, the next one walked up and started a battle. KNOWLEDGE "Overworld wild encounters".
+- **Full `check` with the fix (2026-12-23):** 5843 passed, 0 failed (the same 3 assumptions; 6266 total).
+- **For the playtest:** surf in Pacifidlog or Lilycove: spawns should stay and wander; crossing into a town from a
+  route still clears the route's spawns (the option's purpose). Note: the `--surf` boot has a Repel on (250 steps,
+  party Lv40), so it shows no wild spawns at all on Route 119.
+
 ## Session 2026-12-23 (goal 10: rogue Zorua meeting 7, Sky Pillar)
 
-Built and tested headless, **first playtest done, two fixes awaiting a re-playtest, not committed**: `py jade/tools/jade.py play --pillar` (mode 16) boots on
+Built, tested headless, **playtested by the user ("works" after two fixes), committed and pushed (`ec6c18f6ec`)**: `py jade/tools/jade.py play --pillar` (mode 16) boots on
 Sky Pillar's summit one step below the Rayquaza trigger, with meeting 6 done, Kyogre and Groudon in Sootopolis, seven
 badges and the party at Lv45; walk up one step. Decision G10-i, ROADMAP goal 10, KNOWLEDGE §4 "Rogue Zorua, meeting 7".
 
@@ -51,7 +93,7 @@ badges and the party at Lv45; walk up one step. Decision G10-i, ROADMAP goal 10,
 - **Full `check` after the fixes (2026-12-23):** 5843 passed, 0 failed (the same 3 assumptions; 6266 total).
 - **For the re-playtest:** Rayquaza no longer floating; walking round it and talking from each side; the warp and
   Sootopolis's scene; the summit after Sootopolis (asleep, no battle).
-- **Next:** the user's playtest, then commit when asked; then meeting 8 (Victory Road's exit, ZORUA_ARC §8).
+- **Next:** meeting 8 (Victory Road's exit, ZORUA_ARC §8).
 
 ## Session 2026-12-22, late night (goal 10: rogue Zorua meeting 6, the Magma Hideout)
 

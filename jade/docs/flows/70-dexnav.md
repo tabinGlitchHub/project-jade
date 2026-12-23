@@ -21,7 +21,7 @@ flowchart TD
     CHK -->|"dark"| DARK["'It's too dark to search'"]
     CHK -->|"not here"| NF["'It couldn't be found nearby'"]
     CHK -->|"ok"| DES["OWE_DespawnForDexNav: every generated wild Pokémon<br/>leaves, except those that never despawn (shinies, S-2)"]
-    DES --> SP["SpawnSearchTarget: shiny rolled with the chain's extra rolls,<br/>gender rolled → OWE_SpawnDexNavTarget: a random free encounter tile<br/>on screen, 3-9 steps away (water tile for a water species)"]
+    DES --> SP["SpawnSearchTarget: shiny rolled with the chain's extra rolls,<br/>gender rolled → OWE_SpawnDexNavTarget: a random free encounter tile<br/>on screen, 3-9 steps away (water tile for a water species),<br/>reachable by the player in their mode (S-5)"]
     SP -->|"no tile or spawn slot"| NF
     SP -->|"spawned"| T["Target: generated OWE, category OWE_CATEGORY_DEXNAV,<br/>no-despawn flag, calm wander (MOVEMENT_TYPE_WANDER_AROUND_OWE);<br/>spawn cry or shiny sparkle"]
     T --> WIN["Search window (top of the screen): name, level, chain, arrow.<br/>Within 4 steps, by search level: over 1 its first move ('MOVE:'),<br/>over 2 ability and held item, over 4 potential stars<br/>(guaranteed perfect IVs, not the IVs themselves).<br/>FLAG_JADE_DEXNAV_SEARCHING (special flag, not saved):<br/>no other Pokémon spawn"]

@@ -105,6 +105,7 @@ u32 GetOWESlotToForceRemove(void); // Project Jade (S-2); 0xFF (OWE_INVALID_SPAW
 u32 RemoveOldestGeneratedOWE(void);
 // Project Jade (G14): DexNav's target (src/dexnav.c).
 void OWE_DespawnForDexNav(void);
+void OWE_DespawnForCutscene(void);
 u32 OWE_SpawnDexNavTarget(enum Species species, u32 level, bool32 isShiny, bool32 isFemale, bool32 water);
 struct ObjectEvent *OWE_GetDexNavTarget(u32 localId);
 void OWE_ReleaseDexNavTarget(u32 localId, bool32 despawn);

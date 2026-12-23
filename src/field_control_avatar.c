@@ -178,7 +178,10 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
     if (TryRunOnFrameMapScript() == TRUE)
+    {
+        OWE_DespawnForCutscene(); // Project Jade: no wild Pokémon left standing in a scene
         return TRUE;
+    }
 
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
@@ -716,6 +719,7 @@ static bool8 TryStartCoordEventScript(struct MapPosition *position)
         return FALSE;
 
     ScriptContext_ContinueScript(&ctx);
+    OWE_DespawnForCutscene(); // Project Jade: no wild Pokémon left standing in a scene
     return TRUE;
 }
 

@@ -388,6 +388,11 @@ settings menu. Flowcharts: `jade/docs/flows/20-*`, `21-*`.
   (`GetOWESlotToForceRemove`). It stays through a save. It is gone after its battle (run or knocked out)
   and when the player leaves the map. Not in the Littleroot park, whose shinies are park entries that
   take turns. Tests: `test/jade_shiny.c` (4).
+- Reachable spawns and cutscenes (2026-12-23, S-4 and S-5): `src/jade_spawn_reach.c` keeps a flood fill of what
+  the player can reach (31x25 tiles around them, in their mode: land, surf or underwater), spread over several frames;
+  `TrySelectTileForOWE` and the DexNav spawn use only reached tiles. A cutscene from a trigger tile or the map's own
+  frame script sends every generated Pokémon off first (`OWE_DespawnForCutscene`), shinies and the DexNav target stay.
+  Playtested OK by the user (2026-12-23, after a fix for stairs). Also the upstream fix for surfing spawns that reset every step in towns (PR #11259).
 - Later polish: per-species behaviours (flee/approach) via `.overworldEncounterBehavior`.
 - VRAM: followers and many visible spawns share sprite memory. `OW_GFX_COMPRESS` is `OGC_FAST`,
   which the docs recommend for this.
@@ -528,7 +533,7 @@ How it is built:
   `test/battle/jade_nuzlocke.c` (+1), `test/jade_debug_battle_test.c` (+1). Headless replay: the whole scene through
   a win (it found the battle needed `VAR_LAST_TALKED` set); not replayed: a loss.
 
-**Rogue Zorua, meeting 7: Sky Pillar, Rayquaza's stand-in (decision G10-i, built 2026-12-23, not playtested):**
+**Rogue Zorua, meeting 7: Sky Pillar, Rayquaza's stand-in (decision G10-i, built 2026-12-23, playtested "works"):**
 1. Once meeting 6 is done, vanilla's summit trigger (14,9) plays this instead of the awakening. The camera pans up:
    the real Rayquaza, hurt by the invader in meeting 4's vision, stirs with a weak cry but can't wake ("Its scales
    are scorched and cracked").
@@ -1157,6 +1162,8 @@ Priority 1 (user, 2026-12-15). Flow and code map: [flows/80-inherent-hms.md](flo
 | S-1 | Shiny odds | 1 in 2,048 for every new Pokémon of the player's (wild, gift, egg) instead of 1 in 8,192 (user, 2026-12-08). Claude's detail: done with extra rolls, so the shiny threshold itself and the shininess of existing and trainers' Pokémon don't change. |
 | S-2 | How long a shiny overworld Pokémon stays | Never despawns while the player is on its map, stays through a save, is gone after its battle (run or knocked out) and when the player leaves the map (user, 2026-12-08). Claude's details: an NPC walking into it is blocked; if every overworld Pokémon out is a shiny and an object slot or sprite palette must be freed, the oldest shiny still goes (a missing NPC could block the story); park shinies take turns like the other park entries. |
 | S-3 | Shiny spawn effect | A sparkle and the shiny sound when a shiny appears (user, 2026-12-08). |
+| S-4 | Spawns when a cutscene starts | Every overworld Pokémon leaves when a cutscene begins, except shinies (and the DexNav target) (user, 2026-12-23). Scenes started by stepping on a trigger or by the map itself; not scenes started by talking, since signs, Cut trees and the PC start the same way. |
+| S-5 | Where Pokémon spawn | Only on tiles the player can reach from where they stand without leaving the current mode: on land, land tiles reachable on foot (ledges and elevations respected); surfing, water tiles reachable by surfing (user, 2026-12-23). After switching mode the old spawns stay until they despawn normally; new ones use the new mode. |
 | G3-a | Where the ~97 missing families go | The user assigns each one personally with a local drag-and-drop page on a Hoenn map that also shows where each Pokémon can already be caught (user, 2026-12-08). Built as `jade.py placer`. |
 | G3-b | Legendaries and mythicals | Open the Mystery Gift islands (Faraway, Birth, Navel Rock, Southern Island) by making their tickets obtainable in-game. The user places static encounters one by one in the same tool (user, 2026-12-08). |
 | G3-c | Evolution items Emerald lacks | Both: found in the world (item balls, hidden items) and sold in a shop (user, 2026-12-08). Shops and item placement: see G3-i. |

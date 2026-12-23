@@ -9,6 +9,7 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "jade_park.h"
+#include "jade_spawn_reach.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "follower_npc.h"
@@ -251,7 +252,8 @@ void UpdateOverworldWildEncounter(void)
     //Check if possible to spawn.
 
     bool32 shouldSpawnWaterMons = ShouldSpawnWaterOWE();
-    
+
+    JadeReach_Update(); // Project Jade: where the player can get to, a slice per frame (jade_spawn_reach.c)
     if (ArePlayerFieldControlsLocked() || FlagGet(DN_FLAG_SEARCHING) || !CheckCurrentWildMonHeaderForOWE(shouldSpawnWaterMons))
         return;
 
@@ -877,7 +879,8 @@ static bool32 TrySelectTileForOWE(s32* outX, s32* outY)
      || gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         isEncounterTile = TRUE;
 
-    if (isEncounterTile && !MapGridGetCollisionAt(x, y))
+    // Project Jade: only where the player can get to from where they stand, walking or surfing as they are now.
+    if (isEncounterTile && !MapGridGetCollisionAt(x, y) && JadeReach_IsTileReachable(x, y))
     {
         *outX = x;
         *outY = y;
@@ -1871,6 +1874,14 @@ static bool32 IsDexNavTargetOWE(struct ObjectEvent *owe)
 }
 
 // A search starts: every generated wild Pokémon leaves except those that never despawn (shinies, S-2).
+// Project Jade: a cutscene starts (a coord event or ON_FRAME map script, field_control_avatar.c): the generated wild
+// Pokémon leave, as for a DexNav search, except those that never despawn (shinies; a DexNav target), so none stands
+// in the scene (user, 2026-12-23).
+void OWE_DespawnForCutscene(void)
+{
+    OWE_DespawnForDexNav();
+}
+
 void OWE_DespawnForDexNav(void)
 {
     for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -1894,6 +1905,10 @@ static bool32 IsDexNavSpawnTile(s32 x, s32 y, bool32 water, u32 playerElevation)
     if (water ? !MetatileBehavior_IsWaterWildEncounter(behavior) : !MetatileBehavior_IsLandWildEncounter(behavior))
         return FALSE;
     if (!water && IsElevationMismatchAt(playerElevation, x, y))
+        return FALSE;
+    // Project Jade: reachable from the player, as ordinary spawns, when the search is for the way they are moving
+    // (a water species searched from the shore still appears on the water, for the player to surf to).
+    if (water == ShouldSpawnWaterOWE() && !JadeReach_IsTileReachable(x, y))
         return FALSE;
     return GetObjectEventIdByPosition(x, y, 0) == OBJECT_EVENTS_COUNT;
 }
