@@ -70,11 +70,13 @@
     <button id="t-erase">Erase (E)</button>
     <button id="t-fill">Fill (F)</button>
     <button id="t-pick">Pick colour (I)</button>
+    <button id="t-restore" title="A 4×4 square brush that puts pixels back to the vanilla picture. Pixels already vanilla stay as they are, so it only undoes edits (yours and the generated ones), wherever you brush.">Restore to vanilla 4×4 (R)</button>
     <button id="undo">Undo</button><button id="redo">Redo</button>
     <span class="dim" style="margin-left:10px">Zoom</span>
     <select id="zoom"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>14</option></select>
     <label class="dim"><input type="checkbox" id="grid" checked> grid</label>
     <label class="dim"><input type="checkbox" id="shiny"> show shiny colours</label>
+    <label class="dim" title="A small dot on every pixel that differs from the vanilla picture: what Restore would change."><input type="checkbox" id="diff"> mark changed pixels</label>
   </div>
   <div class="row" id="framerow">
     <span class="dim">Animation frame (keys 1, 2)</span>
@@ -169,11 +171,11 @@ function buildPal(){
     const d=document.createElement('div'); d.className='sw'+(i===color?' cur':''); d.title=i===0?'0: clear (erase)':'colour '+i+': rgb('+c.join(', ')+')';
     if(i>0) d.style.background='rgb('+c.join(',')+')';
     d.innerHTML='<span>'+i+'</span>';
-    d.onclick=()=>{ color=i; if(tool==='erase'||tool==='pick') setTool('draw'); buildPal(); };
+    d.onclick=()=>{ color=i; if(tool==='erase'||tool==='pick'||tool==='restore') setTool('draw'); buildPal(); };
     p.appendChild(d);
   });
 }
-function setTool(t){ tool=t; for(const n of ['draw','erase','fill','pick']) $('t-'+n).classList.toggle('on',n===t); }
+function setTool(t){ tool=t; for(const n of ['draw','erase','fill','pick','restore']) $('t-'+n).classList.toggle('on',n===t); render(); }
 function setFrame(f){ frame=f; document.querySelectorAll('.frb').forEach(b=>b.classList.toggle('on',+b.dataset.f===f)); render(); }
 
 // ---- drawing ----
@@ -200,7 +202,20 @@ function render(){
     for(let i=0;i<=H;i+=8) sctx.fillRect(0,i*Z,W*Z,1);
   }
   if($('mirror').checked){ const a=+$('axis').value+0.5; sctx.fillStyle='rgba(255,220,0,0.7)'; sctx.fillRect(a*Z-1,0,2,H*Z); }
-  if(hover){ const [X,Y]=hover; sctx.strokeStyle='#fff'; sctx.lineWidth=2; sctx.strokeRect(X*Z+1,Y*Z+1,Z-2,Z-2); }
+  if($('diff').checked && vanilla){
+    const van=vanilla.frames[frame], d=Math.max(2,Z>>2);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(fr[y*W+x]!==van[y*W+x]){
+      sctx.fillStyle='#000'; sctx.fillRect(x*Z+(Z-d)/2-1,y*Z+(Z-d)/2-1,d+2,d+2);
+      sctx.fillStyle='#ff3fd0'; sctx.fillRect(x*Z+(Z-d)/2,y*Z+(Z-d)/2,d,d);
+    }
+  }
+  if(hover){
+    const [X,Y]=hover; sctx.lineWidth=2;
+    if(tool==='restore'){
+      const xs=[X+BR0]; if($('mirror').checked) xs.push(mirrorX(X+BR0+BR-1));
+      sctx.strokeStyle='#ff3fd0'; for(const a of xs) sctx.strokeRect(a*Z+1,(Y+BR0)*Z+1,BR*Z-2,BR*Z-2);
+    } else { sctx.strokeStyle='#fff'; sctx.strokeRect(X*Z+1,Y*Z+1,Z-2,Z-2); }
+  }
   drawCompare();
 }
 let hover=null, stroke=null;
@@ -217,8 +232,19 @@ function setPx(f,x,y,v){
   const k=y*spr.w+x, old=spr.frames[f][k]; if(old===v) return;
   spr.frames[f][k]=v; stroke.push({f,k,old,v}); markDirty(true);
 }
+// Restore brush: a BR×BR square (cursor one up-left of its centre) back to the vanilla picture.
+const BR=4, BR0=-1;
+function restoreAt(x,y){
+  if(!vanilla) return;
+  const xs=[x]; if($('mirror').checked){ const m=mirrorX(x); if(m!==x) xs.push(m); }
+  for(const f of targets()) for(const X of xs)
+    for(let dy=BR0;dy<BR0+BR;dy++) for(let dx=BR0;dx<BR0+BR;dx++){
+      const a=X+dx, b=y+dy; if(inside(a,b)) setPx(f,a,b,vanilla.frames[f][b*spr.w+a]);
+    }
+}
 function paint(x,y){
   if(!inside(x,y)) return;
+  if(tool==='restore'){ restoreAt(x,y); render(); return; }
   if(tool==='pick'){ color=spr.frames[frame][y*spr.w+x]; buildPal(); setTool(color?'draw':'erase'); return; }
   const v=tool==='erase'?0:color, xs=[x];
   if($('mirror').checked){ const m=mirrorX(x); if(m!==x) xs.push(m); }
@@ -243,7 +269,7 @@ stage.addEventListener('pointerdown',ev=>{
 });
 stage.addEventListener('pointermove',ev=>{
   if(!spr) return; const [x,y]=cell(ev); hover=inside(x,y)?[x,y]:null;
-  if(stroke && (tool==='draw'||tool==='erase') && last){
+  if(stroke && (tool==='draw'||tool==='erase'||tool==='restore') && last){
     // fill the gap between pointer events so fast strokes stay unbroken
     let [x0,y0]=last; const dx=Math.abs(x-x0), dy=Math.abs(y-y0), sx=x0<x?1:-1, sy=y0<y?1:-1; let err=dx-dy;
     while(!(x0===x&&y0===y)){ const e2=2*err; if(e2>-dy){err-=dy;x0+=sx;} if(e2<dx){err+=dx;y0+=sy;} paintQuiet(x0,y0); }
@@ -252,6 +278,7 @@ stage.addEventListener('pointermove',ev=>{
   render();
 });
 function paintQuiet(x,y){
+  if(tool==='restore'){ restoreAt(x,y); return; }
   const v=tool==='erase'?0:color, xs=[x];
   if($('mirror').checked){ const m=mirrorX(x); if(m!==x) xs.push(m); }
   for(const f of targets()) for(const X of xs) setPx(f,X,y,v);
@@ -272,9 +299,9 @@ $('revframe').onclick=()=>{
 };
 $('undo').onclick=()=>{ const o=undo.pop(); if(o){ applyOps(o,true); redo.push(o); } };
 $('redo').onclick=()=>{ const o=redo.pop(); if(o){ applyOps(o,false); undo.push(o); } };
-for(const n of ['draw','erase','fill','pick']) $('t-'+n).onclick=()=>setTool(n);
+for(const n of ['draw','erase','fill','pick','restore']) $('t-'+n).onclick=()=>setTool(n);
 document.querySelectorAll('.frb').forEach(b=>b.onclick=()=>setFrame(+b.dataset.f));
-for(const id of ['zoom','grid','onion','mirror','axis']) $(id).onchange=render;
+for(const id of ['zoom','grid','onion','mirror','axis','diff']) $(id).onchange=render;
 $('shiny').onchange=()=>{ buildPal(); render(); };
 
 // ---- previews ----
@@ -327,7 +354,7 @@ async function save(){
 $('save').onclick=save;
 $('revert').onclick=async()=>{
   if(!cur) return;
-  const a=await ask('Revert '+label()+'?','This puts back the vanilla picture from the expansion (for Theta: Normal Forme\'s) and drops every edit to it, saved or not.',[['no','Cancel'],['yes','Revert','warn']]);
+  const a=await ask('Revert '+label()+'?','This puts back the vanilla picture from the expansion (for Theta: Normal Forme\'s; for a draft: the standard forme) and drops every edit to it, saved or not.',[['no','Cancel'],['yes','Revert','warn']]);
   if(a!=='yes') return;
   const r=await post('/api/battle/revert',{key:cur.key,part:cur.part});
   if(!r.ok){ error(r.error); return; }
@@ -341,7 +368,7 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.key.toLowerCase()==='z'){ e.preventDefault(); $('undo').click(); return; }
   if(e.ctrlKey&&e.key.toLowerCase()==='y'){ e.preventDefault(); $('redo').click(); return; }
   if(e.ctrlKey) return;
-  const t={d:'draw',e:'erase',f:'fill',i:'pick'}[e.key.toLowerCase()]; if(t) setTool(t);
+  const t={d:'draw',e:'erase',f:'fill',i:'pick',r:'restore'}[e.key.toLowerCase()]; if(t) setTool(t);
   if(spr && spr.frames.length>1 && (e.key==='1'||e.key==='2')) setFrame(+e.key-1);
 });
 

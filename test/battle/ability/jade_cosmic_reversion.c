@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: Deoxys reverts to Theta Forme only when ho
         }
     } THEN {
         if (heldItem == ITEM_COSMIC_RUNE) {
-            EXPECT_EQ(player->species, SPECIES_DEOXYS_DEFENSE); // Theta, then Celebrate (a status move) shifted it
+            EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_DEFENSE); // Theta, then Celebrate (a status move) shifted it
             EXPECT_EQ(player->ability, ABILITY_COSMIC_REVERSION);
         } else {
             EXPECT_EQ(player->species, SPECIES_DEOXYS_NORMAL);
@@ -100,7 +100,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: a damaging move hits with Attack Forme's s
         }
     } THEN {
         if (item == ITEM_COSMIC_RUNE)
-            EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+            EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
     }
@@ -120,12 +120,11 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: special moves also go through Attack Forme
         ABILITY_POPUP(player, ABILITY_COSMIC_REVERSION);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
     }
 }
 
-// The baseline is a Deoxys-Defense without the ability, hit before anything else happens: a Deoxys in a shifted
-// forme without Cosmic Reversion counts as having lost it and goes back to Theta Forme when the next move ends.
+// The baseline is a standard Deoxys-Defense (same stats as Theta's, no form changes), hit before anything else happens.
 SINGLE_BATTLE_TEST("Cosmic Reversion: a status move gives Defense Forme, which takes the foe's hit later that turn", s16 damage)
 {
     enum Species species;
@@ -149,7 +148,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: a status move gives Defense Forme, which t
         HP_BAR(player, captureDamage: &results[i].damage);
     } THEN {
         if (item == ITEM_COSMIC_RUNE)
-            EXPECT_EQ(player->species, SPECIES_DEOXYS_DEFENSE);
+            EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_DEFENSE);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
     }
@@ -187,7 +186,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: Defense Forme stays through more status mo
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEER, player);
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_DEFENSE);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_DEFENSE);
     }
 }
 
@@ -328,7 +327,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: an Ability Shield keeps the ability and th
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
         }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
         EXPECT_EQ(player->ability, ABILITY_COSMIC_REVERSION);
     }
 }
@@ -355,7 +354,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: switching out reverts to Theta Forme, whic
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEER, player);
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_DEFENSE);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_DEFENSE);
         EXPECT_EQ(player->ability, ABILITY_COSMIC_REVERSION);
     }
 }
@@ -368,7 +367,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: Deoxys is back in Normal Forme after the b
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_DEOXYS_NORMAL);
     }
 }
@@ -388,7 +387,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: Knock Off can't remove the Cosmic Rune, wh
         NOT MESSAGE("The opposing Wobbuffet knocked off Deoxys's Cosmic Rune!");
     } THEN {
         EXPECT_EQ(player->item, ITEM_COSMIC_RUNE);
-        EXPECT_EQ(player->species, shiftFirst ? SPECIES_DEOXYS_SPEED : SPECIES_DEOXYS_DEFENSE);
+        EXPECT_EQ(player->species, shiftFirst ? SPECIES_DEOXYS_THETA_SPEED : SPECIES_DEOXYS_THETA_DEFENSE);
     }
 }
 
@@ -443,7 +442,7 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: forme changes keep a type the battle gave 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SOAK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
         EXPECT_EQ(player->types[0], TYPE_WATER);
         EXPECT_EQ(player->types[1], TYPE_WATER);
     }
@@ -492,6 +491,59 @@ SINGLE_BATTLE_TEST("Cosmic Reversion: a multi-hit move stays in Attack Forme for
         ABILITY_POPUP(player, ABILITY_COSMIC_REVERSION);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player); // -> Speed
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_DEOXYS_SPEED);
+        EXPECT_EQ(player->species, SPECIES_DEOXYS_THETA_SPEED);
+    }
+}
+
+TEST("Cosmic Reversion: Theta's shifted formes have the standard formes' stats and types, with Theta's own pictures")
+{
+    u32 i;
+    static const u16 pairs[][2] = {
+        {SPECIES_DEOXYS_THETA_ATTACK,  SPECIES_DEOXYS_ATTACK},
+        {SPECIES_DEOXYS_THETA_DEFENSE, SPECIES_DEOXYS_DEFENSE},
+        {SPECIES_DEOXYS_THETA_SPEED,   SPECIES_DEOXYS_SPEED},
+    };
+    for (i = 0; i < ARRAY_COUNT(pairs); i++)
+    {
+        const struct SpeciesInfo *theta = &gSpeciesInfo[pairs[i][0]], *std = &gSpeciesInfo[pairs[i][1]];
+        EXPECT_EQ(theta->baseHP, std->baseHP);
+        EXPECT_EQ(theta->baseAttack, std->baseAttack);
+        EXPECT_EQ(theta->baseDefense, std->baseDefense);
+        EXPECT_EQ(theta->baseSpeed, std->baseSpeed);
+        EXPECT_EQ(theta->baseSpAttack, std->baseSpAttack);
+        EXPECT_EQ(theta->baseSpDefense, std->baseSpDefense);
+        EXPECT_EQ(theta->types[0], std->types[0]);
+        EXPECT_EQ(theta->types[1], std->types[1]);
+        EXPECT_EQ(theta->abilities[0], ABILITY_COSMIC_REVERSION);
+        EXPECT_EQ(GetBaseSpecies(pairs[i][0]), SPECIES_DEOXYS);
+    #if !P_GBA_STYLE_SPECIES_GFX
+        EXPECT_NE(theta->frontPic, std->frontPic);
+        EXPECT_NE(theta->backPic, std->backPic);
+        EXPECT_NE(theta->palette, std->palette);
+        EXPECT_NE(theta->shinyPalette, std->shinyPalette);
+    #endif
+    #if !P_GBA_STYLE_SPECIES_ICONS
+        EXPECT_NE(theta->iconSprite, std->iconSprite);
+    #endif
+    }
+}
+
+SINGLE_BATTLE_TEST("Cosmic Reversion: the standard Attack, Defense and Speed Formes keep Pressure and never change forme")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_DEOXYS_ATTACK; }
+    PARAMETRIZE { species = SPECIES_DEOXYS_DEFENSE; }
+    PARAMETRIZE { species = SPECIES_DEOXYS_SPEED; }
+    GIVEN {
+        PLAYER(species);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        NONE_OF { ABILITY_POPUP(player, ABILITY_COSMIC_REVERSION); ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player); }
+    } THEN {
+        EXPECT_EQ(player->ability, ABILITY_PRESSURE);
+        EXPECT_EQ(player->species, species);
     }
 }

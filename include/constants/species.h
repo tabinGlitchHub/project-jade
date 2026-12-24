@@ -1693,6 +1693,9 @@ enum __attribute__((packed)) Species
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_DEOXYS_THETA, // Project Jade (G6-f): Deoxys holding the Cosmic Rune, like Primal Kyogre
+    SPECIES_DEOXYS_THETA_ATTACK,  // Project Jade (G6-f): the formes Cosmic Reversion shifts Theta into, with Theta's markings
+    SPECIES_DEOXYS_THETA_DEFENSE,
+    SPECIES_DEOXYS_THETA_SPEED,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

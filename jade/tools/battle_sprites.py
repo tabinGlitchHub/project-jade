@@ -4,7 +4,8 @@ Served by the Surf mount editor (`py jade/tools/jade.py surfedit`, page /battle)
 PNGs under graphics/ (the build converts them), keeping each PNG's own palette and 4-bit depth, so a sprite only ever
 uses the 16 colours the game gives it: the species' normal.pal (shiny.pal for shinies) for front and back, the shared
 icon palette (graphics/pokemon/icon_palettes/palN.pal) for the icon. "Revert" restores the vanilla picture from the
-expansion tag. Add a species to SPRITES to edit it.
+expansion tag. Add a species to SPRITES to edit it. SPECIES_DEOXYS_THETA_<FORME> are Theta's marked formes, in
+graphics/pokemon/deoxys/theta/<forme>/ with their own palettes.
 """
 
 from __future__ import annotations
@@ -27,26 +28,37 @@ PARTS = {
 }
 
 # key -> where its PNGs live, which palettes the game draws them with, and the vanilla picture each starts from.
+# vanilla_remap: palette indices of the vanilla picture that the draft's palette reuses for other colours, and the
+# index each is shown as instead (Attack's two browns, 5 pixels, became peach and dark purple in Theta's palette).
 SPRITES: dict[str, dict] = {
     "SPECIES_DEOXYS_THETA": {
         "label": "Theta Deoxys", "note": "Theta Forme's own files (started as a copy of Normal Forme).",
         "dir": "graphics/pokemon/deoxys/theta", "vanilla_dir": "graphics/pokemon/deoxys",
         "pal": "graphics/pokemon/deoxys/normal.pal", "shiny": "graphics/pokemon/deoxys/shiny.pal", "icon_pal": 0,
     },
-    "SPECIES_DEOXYS_ATTACK": {
-        "label": "Deoxys Attack", "note": "Only Theta Deoxys shifts into this forme in Jade.",
-        "dir": "graphics/pokemon/deoxys/attack", "vanilla_dir": "graphics/pokemon/deoxys/attack",
-        "pal": "graphics/pokemon/deoxys/attack/normal.pal", "shiny": "graphics/pokemon/deoxys/attack/shiny.pal", "icon_pal": 0,
+    "SPECIES_DEOXYS_THETA_ATTACK": {
+        "label": "Theta Deoxys · Attack",
+        "note": "The Attack Forme Cosmic Reversion shifts Theta into (SPECIES_DEOXYS_THETA_ATTACK), own palettes. "
+                "Vanilla here is the standard Attack Forme, which ordinary Deoxys keeps.",
+        "dir": "graphics/pokemon/deoxys/theta/attack", "vanilla_dir": "graphics/pokemon/deoxys/attack",
+        "pal": "graphics/pokemon/deoxys/theta/attack/normal.pal", "shiny": "graphics/pokemon/deoxys/theta/attack/shiny.pal",
+        "icon_pal": 0, "vanilla_remap": {14: 1, 15: 2},
     },
-    "SPECIES_DEOXYS_DEFENSE": {
-        "label": "Deoxys Defense", "note": "Only Theta Deoxys shifts into this forme in Jade.",
-        "dir": "graphics/pokemon/deoxys/defense", "vanilla_dir": "graphics/pokemon/deoxys/defense",
-        "pal": "graphics/pokemon/deoxys/defense/normal.pal", "shiny": "graphics/pokemon/deoxys/defense/shiny.pal", "icon_pal": 0,
+    "SPECIES_DEOXYS_THETA_DEFENSE": {
+        "label": "Theta Deoxys · Defense",
+        "note": "The Defense Forme Cosmic Reversion shifts Theta into (SPECIES_DEOXYS_THETA_DEFENSE), own palettes. "
+                "Vanilla here is the standard Defense Forme, which ordinary Deoxys keeps.",
+        "dir": "graphics/pokemon/deoxys/theta/defense", "vanilla_dir": "graphics/pokemon/deoxys/defense",
+        "pal": "graphics/pokemon/deoxys/theta/defense/normal.pal", "shiny": "graphics/pokemon/deoxys/theta/defense/shiny.pal",
+        "icon_pal": 0, "vanilla_remap": {},
     },
-    "SPECIES_DEOXYS_SPEED": {
-        "label": "Deoxys Speed", "note": "Only Theta Deoxys shifts into this forme in Jade.",
-        "dir": "graphics/pokemon/deoxys/speed", "vanilla_dir": "graphics/pokemon/deoxys/speed",
-        "pal": "graphics/pokemon/deoxys/speed/normal.pal", "shiny": "graphics/pokemon/deoxys/speed/shiny.pal", "icon_pal": 0,
+    "SPECIES_DEOXYS_THETA_SPEED": {
+        "label": "Theta Deoxys · Speed",
+        "note": "The Speed Forme Cosmic Reversion shifts Theta into (SPECIES_DEOXYS_THETA_SPEED), own palettes. "
+                "Vanilla here is the standard Speed Forme, which ordinary Deoxys keeps.",
+        "dir": "graphics/pokemon/deoxys/theta/speed", "vanilla_dir": "graphics/pokemon/deoxys/speed",
+        "pal": "graphics/pokemon/deoxys/theta/speed/normal.pal", "shiny": "graphics/pokemon/deoxys/theta/speed/shiny.pal",
+        "icon_pal": 0, "vanilla_remap": {},
     },
     "SPECIES_DEOXYS_NORMAL": {
         "label": "Deoxys (Normal, reference)", "note": "Vanilla Deoxys, the one players catch. Shown for reference; edits change it too.",
@@ -117,11 +129,15 @@ def sprite(key: str, part: str, vanilla: bool = False) -> dict:
     _, w, h = PARTS[part]
     path, vrel = _paths(key, part)
     im = Image.open(io.BytesIO(_vanilla_bytes(vrel))) if vanilla else Image.open(path)
+    frames = _frames(im, w, h)
+    if vanilla and part != "icon" and s.get("vanilla_remap"):
+        m = s["vanilla_remap"]
+        frames = [[m.get(v, v) for v in fr] for fr in frames]
     if part == "icon":
         pal = shiny = read_jasc(ICON_PALS.format(s["icon_pal"]))
     else:
         pal, shiny = read_jasc(s["pal"]), read_jasc(s["shiny"])
-    return {"key": key, "part": part, "w": w, "h": h, "frames": _frames(im, w, h), "palette": pal, "shiny": shiny,
+    return {"key": key, "part": part, "w": w, "h": h, "frames": frames, "palette": pal, "shiny": shiny,
             "file": str(path.relative_to(ROOT)).replace("\\", "/")}
 
 
@@ -146,5 +162,7 @@ def save(key: str, part: str, frames: list[list[int]]) -> str:
 
 def revert(key: str, part: str) -> str:
     path, vrel = _paths(key, part)
+    if SPRITES[key].get("vanilla_remap") and part != "icon":
+        return save(key, part, sprite(key, part, vanilla=True)["frames"])
     path.write_bytes(_vanilla_bytes(vrel))
     return str(path.relative_to(ROOT)).replace("\\", "/")

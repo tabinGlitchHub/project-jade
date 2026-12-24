@@ -28,7 +28,7 @@ flight. Replace it at the end of each session.
   (`jade/tools/battle_sprites.py`, `jade/tools/surfedit/battle.html`): front (2 frames), back and icon of Theta,
   Attack, Defense and Speed Forme (and Normal for reference), only in their game palettes; saves into the PNGs.
   Theta now has its own files, `graphics/pokemon/deoxys/theta/` (copies of Normal Forme's for now), used by its
-  species entry. The Attack/Defense/Speed files are edited in place (shared with ordinary Deoxys).
+  species entry.
   Checked: build, `test/species.c`, the API (save, bad colours refused, revert), and the page driven in headless
   Chromium (draw, mirror, fill + undo, both frames / one frame, save). Full `check`: 5865 passed, 0 failed (same 4
   assumptions, 6289 total).
@@ -36,7 +36,18 @@ flight. Replace it at the end of each session.
 - **Done:** the user drew Theta's markings (front both frames, back, icon) and saved; built into the ROM. User:
   only the resting Theta Forme is marked; the shifted Attack/Defense/Speed Formes keep their standard pictures
   (ROADMAP G6-f). Committed and pushed with the editor.
-- **Next:** meeting 8 of the Zorua arc (see the open-questions memory), or whatever the user picks.
+- **Then:** the user asked to see Theta's markings on the other formes before deciding. Generated drafts for
+  Attack/Defense/Speed (front both frames, back, icon) from rules read off their Theta drawing, showed them as
+  sheets and in a throwaway preview ROM, then loaded them in the editor (with a new 4×4 "Restore to vanilla" brush
+  and "mark changed pixels"). The user polished them ("done") and asked to wire them in as new species.
+- **Built (uncommitted until the user asks):** `SPECIES_DEOXYS_THETA_ATTACK/_DEFENSE/_SPEED` (KNOWLEDGE "Theta's
+  shifted formes"): Cosmic Reversion now shifts into them; the standard formes are vanilla again (Pressure via
+  `movepools apply` after removing their `movepools.json` entries; `sDeoxysNoFormChangeTable`). Tests: the 21
+  Cosmic Reversion tests retargeted, plus 2 new (same stats/types and own pictures; the standard formes never
+  change and keep Pressure): 23 pass, `test/species.c` 8 pass. Full `check`: 5867 passed, 0 failed (same 4
+  assumptions, 6291 total). The user's movepool page was open: it must be
+  reloaded before saving, or it would put the three ability entries back.
+- **Next:** the user playtests `play --deoxys`; commit and push when asked.
 
 ## Session 2026-12-23, earlier: Theta Deoxys, Cosmic Reversion and the Cosmic Rune (G6-f)
 

@@ -62,8 +62,9 @@ what it computes (pixels after the cut, player offset replacing the computed one
 done by shifting the mount the other way). "Save and apply" runs `surf_mounts.py --apply`; then build.
 
 The same server has a **battle sprite editor** at `/battle` (`jade.py surfedit --battle`, `battle_sprites.py`, G6-f): front
-(both animation frames), back and party icon of the species in `battle_sprites.SPRITES` (Theta Deoxys, which carries the user's
-markings, and the three formes it shifts into, which keep their standard pictures; Normal Deoxys for reference), drawn only in the palette the game uses for them. It saves straight into the PNGs
+(both animation frames), back and party icon of the species in `battle_sprites.SPRITES` (Theta Deoxys and its three
+shifted formes, all with the user's markings; Normal Deoxys for reference), drawn only in the
+palette the game uses for them. A 4×4 "Restore to vanilla" brush puts only changed pixels back. It saves straight into the PNGs
 under `graphics/`; "Revert to vanilla" restores the picture from the `expansion/1.18.0` tag. Then build.
 
 The foam is part of the mount's picture (two pictures per direction, the foam's two phases, 16 ticks each), baked in by

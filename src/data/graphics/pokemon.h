@@ -14265,6 +14265,27 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_DeoxysTheta[] = INCGFX_U8("graphics/pokemon/deoxys/theta/icon.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 
+    // Project Jade (G6-f): the formes Cosmic Reversion shifts Theta into, with Theta's markings and their own palettes.
+#if !P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_DeoxysThetaAttack[] = INCGFX_U32("graphics/pokemon/deoxys/theta/attack/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_DeoxysThetaAttack[] = INCGFX_U16("graphics/pokemon/deoxys/theta/attack/normal.pal", ".gbapal");
+    const u32 gMonBackPic_DeoxysThetaAttack[] = INCGFX_U32("graphics/pokemon/deoxys/theta/attack/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_DeoxysThetaAttack[] = INCGFX_U16("graphics/pokemon/deoxys/theta/attack/shiny.pal", ".gbapal");
+    const u32 gMonFrontPic_DeoxysThetaDefense[] = INCGFX_U32("graphics/pokemon/deoxys/theta/defense/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_DeoxysThetaDefense[] = INCGFX_U16("graphics/pokemon/deoxys/theta/defense/normal.pal", ".gbapal");
+    const u32 gMonBackPic_DeoxysThetaDefense[] = INCGFX_U32("graphics/pokemon/deoxys/theta/defense/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_DeoxysThetaDefense[] = INCGFX_U16("graphics/pokemon/deoxys/theta/defense/shiny.pal", ".gbapal");
+    const u32 gMonFrontPic_DeoxysThetaSpeed[] = INCGFX_U32("graphics/pokemon/deoxys/theta/speed/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_DeoxysThetaSpeed[] = INCGFX_U16("graphics/pokemon/deoxys/theta/speed/normal.pal", ".gbapal");
+    const u32 gMonBackPic_DeoxysThetaSpeed[] = INCGFX_U32("graphics/pokemon/deoxys/theta/speed/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_DeoxysThetaSpeed[] = INCGFX_U16("graphics/pokemon/deoxys/theta/speed/shiny.pal", ".gbapal");
+#endif //P_GBA_STYLE_SPECIES_GFX
+#if !P_GBA_STYLE_SPECIES_ICONS
+    const u8 gMonIcon_DeoxysThetaAttack[] = INCGFX_U8("graphics/pokemon/deoxys/theta/attack/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_DeoxysThetaDefense[] = INCGFX_U8("graphics/pokemon/deoxys/theta/defense/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_DeoxysThetaSpeed[] = INCGFX_U8("graphics/pokemon/deoxys/theta/speed/icon.png", ".4bpp.rlfast");
+#endif //P_GBA_STYLE_SPECIES_ICONS
+
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_DeoxysNormal[] = INCGFX_COMP("graphics/pokemon/deoxys/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_DeoxysAttack[] = INCGFX_COMP("graphics/pokemon/deoxys/attack/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");

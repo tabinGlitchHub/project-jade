@@ -504,13 +504,24 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   `battle_gimmick.c` draws no Alpha/Omega mark on its healthbox. Its front, back and icon are its own files,
   `graphics/pokemon/deoxys/theta/` (declared in `src/data/graphics/pokemon.h`, Jade block after Deoxys's icons;
   GBA-style sprite configs fall back to Normal Forme's), drawn with Normal Forme's palettes, with the user's Theta
-  markings (2026-12-23). The Attack/Defense/Speed Formes it shifts into keep their standard pictures (user's
-  choice); those files are shared with ordinary Deoxys, so editing them changes both. Edit with the battle sprite editor: `jade.py surfedit --battle`
-  (`battle_sprites.py`, page `jade/tools/surfedit/battle.html`): pencil, eraser, fill, colour picker, mirror line,
+  markings (2026-12-23).
+- **Theta's shifted formes** (`SPECIES_DEOXYS_THETA_ATTACK`, `_DEFENSE`, `_SPEED`, after Theta in `species.h` and
+  `sDeoxysFormSpeciesIdTable`; entries after Theta's in `gen_3_families.h`) are copies of the standard formes'
+  entries (stats, types, learnsets, overworld) with Cosmic Reversion and Theta's markings: pictures and palettes in
+  `graphics/pokemon/deoxys/theta/<forme>/` (the forme's palette plus peach and the darkest purple in free slots;
+  Attack's two near-unused browns gave theirs, which is the editor's `vanilla_remap`). Not `.isPrimalReversion`
+  (battle-only like the old shifts; the Deoxys form table keeps them out of random mons). Started from drafts
+  generated from rules read off the user's Theta drawing, then polished by the user. The standard
+  Attack/Defense/Speed Formes are vanilla again: Pressure (no `movepools.json` entry) and no form changes
+  (`sDeoxysNoFormChangeTable`; vanilla's Meteorite rows are gone).
+  Edit with the battle sprite editor: `jade.py surfedit --battle`
+  (`battle_sprites.py`, page `jade/tools/surfedit/battle.html`): pencil, eraser, fill, colour picker, a 4×4
+  "Restore to vanilla" brush (puts only changed pixels back), "mark changed pixels", mirror line,
   both animation frames at once (or one; "Revert this frame to vanilla" resets just the shown frame), normal/shiny view, an animated in-battle preview and a vanilla/now comparison. Only
   the sprite's 16 palette colours can be used (index 0 is clear); icons use the shared icon palette `pal0.pal`.
   It writes the PNGs directly (4-bit, palette kept); "Revert to vanilla" restores a picture from `expansion/1.18.0`
-  (Theta from Normal Forme's). Add a species to `battle_sprites.SPRITES` to edit it.
+  (Theta from Normal Forme's, a shifted forme from the standard forme). Add a species to `battle_sprites.SPRITES` to edit it;
+  the server loads that list at start, so restart `surfedit` after changing it.
 - **The Cosmic Rune** (`ITEM_COSMIC_RUNE`, the last item; `HOLD_EFFECT_PRIMAL_ORB`, can't be tossed, Meteorite icon as
   a placeholder) works like the Blue Orb: a Normal Forme Deoxys holding it reverts on entry
   (`FORM_CHANGE_BATTLE_PRIMAL_REVERSION` row; `TryPrimalReversion` runs `BattleScript_ThetaReversion`: the Primal
@@ -524,8 +535,7 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
 - **Cosmic Reversion** (`ABILITY_COSMIC_REVERSION`, after the Gen 9 abilities) is Theta's ability. A status move
   puts Deoxys in Defense Forme before it acts, and it stays there until its next move (another status move keeps
   it, no popup). A damaging move puts it in Attack Forme before the move and Speed Forme after it, so the next
-  turn's order uses Speed Forme. The shifts use the existing Attack/Defense/Speed formes, which also list Cosmic
-  Reversion (movepool page). Losing the ability (Gastro Acid, Neutralizing Gas, Core Enforcer, Skill Swap, Worry
+  turn's order uses Speed Forme. The shifts go to Theta's own formes (above), which have Cosmic Reversion too. Losing the ability (Gastro Acid, Neutralizing Gas, Core Enforcer, Skill Swap, Worry
   Seed, Simple Beam, Entrainment; Mummy, Lingering Aroma and Wandering Spirit too, though no Gen 1-3 species has
   them) puts a shifted Deoxys back in Theta Forme at once; switching out and fainting do too. Theta Forme comes back
   in without a second reversion. Every forme is Normal Forme again after the battle (`END_BATTLE` rows).
@@ -538,14 +548,14 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   after Neutralizing Gas's switch-in message, and at the end-of-turn form change step as a safety net. No
   `FORM_CHANGE_BATTLE_SWITCH_IN` rows: `switchinabilities` runs after every form change and would undo a shift.
 - **Kept across its shifts:** `TryBattleFormChange` restores the battle's ability and types after
-  `RecalcBattlerStats` when both species are Theta/Attack/Defense/Speed. Otherwise reverting after Skill Swap would
+  `RecalcBattlerStats` when both species are Theta or a Theta forme (`IsCosmicReversionForm`). Otherwise reverting after Skill Swap would
   hand the ability back, and a Soak would be undone by the next attack. Stat stages stay as always. Power Trick,
   Power Split and Guard Split are recalculated away by any form change (upstream behaviour, Deoxys doesn't learn
   them).
 - **Like Stance Change:** a move called by another (Metronome, Sleep Talk, Assist, Copycat) changes nothing. A
   Pokémon transformed into Deoxys (Transform, Imposter) never changes forme. A shifted forme *without* Cosmic
-  Reversion counts as having lost it, which in game only happens by losing it; vanilla tests that force Pressure on
-  Deoxys-Speed (`trace.c`) or use Deoxys-Attack from the party (`beat_up.c`) are unaffected.
+  Reversion counts as having lost it, which in game only happens by losing it. The standard formes have no form
+  changes, so vanilla tests with Deoxys-Speed (`trace.c`) or Deoxys-Attack (`beat_up.c`) are unaffected.
 - **AI:** no special logic. Its damage guesses use Deoxys's current forme, as they do for Aegislash.
 - Tests: `test/battle/ability/jade_cosmic_reversion.c` (21), the rune gift's gate in `test/jade_gifts.c`. In game:
   `jade.py play --deoxys` (a double battle: a rune-holding Deoxys and Smeargle's Gastro Acid / Worry Seed / Simple

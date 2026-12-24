@@ -13401,7 +13401,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6): jade/input/movepools.json
+        .abilities = { ABILITY_PRESSURE, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Deoxys"),
         .cryId = CRY_DEOXYS,
@@ -13458,7 +13458,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sDeoxysAttackLevelUpLearnset,
         .teachableLearnset = sDeoxysAttackTeachableLearnset,
         .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
-        .formChangeTable = sDeoxysAttackFormChangeTable,
+        .formChangeTable = sDeoxysNoFormChangeTable,
     },
 
     [SPECIES_DEOXYS_DEFENSE] =
@@ -13479,7 +13479,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6): jade/input/movepools.json
+        .abilities = { ABILITY_PRESSURE, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Deoxys"),
         .cryId = CRY_DEOXYS,
@@ -13537,7 +13537,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sDeoxysDefenseLevelUpLearnset,
         .teachableLearnset = sDeoxysDefenseTeachableLearnset,
         .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
-        .formChangeTable = sDeoxysDefenseFormChangeTable,
+        .formChangeTable = sDeoxysNoFormChangeTable,
     },
 
     [SPECIES_DEOXYS_SPEED] =
@@ -13557,7 +13557,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6): jade/input/movepools.json
+        .abilities = { ABILITY_PRESSURE, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .noFlip = TRUE,
         .speciesName = _("Deoxys"),
@@ -13617,7 +13617,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sDeoxysSpeedLevelUpLearnset,
         .teachableLearnset = sDeoxysSpeedTeachableLearnset,
         .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
-        .formChangeTable = sDeoxysSpeedFormChangeTable,
+        .formChangeTable = sDeoxysNoFormChangeTable,
     },
 
     // Project Jade (G6-f): Theta Deoxys, Deoxys holding the Cosmic Rune in battle (like Primal Kyogre). Placeholder:
@@ -13716,6 +13716,309 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .teachableLearnset = sDeoxysNormalTeachableLearnset,
         .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
         .formChangeTable = sDeoxysThetaFormChangeTable,
+    },
+
+    // Project Jade (G6-f): Theta Deoxys shifted by Cosmic Reversion into Attack Forme: the standard forme's entry with
+    // Theta's markings (graphics/pokemon/deoxys/theta/attack, own palettes) and Cosmic Reversion. Battle only.
+    [SPECIES_DEOXYS_THETA_ATTACK] =
+    {
+        .baseHP        = 50,
+        .baseAttack    = 180,
+        .baseDefense   = 20,
+        .baseSpeed     = 150,
+        .baseSpAttack  = 180,
+        .baseSpDefense = 20,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = DEOXYS_EXP_YIELD,
+        .evYield_Attack = 2,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6-f), not the movepool page
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Deoxys"),
+        .cryId = CRY_DEOXYS,
+        .natDexNum = NATIONAL_DEX_DEOXYS,
+        .categoryName = _("DNA"),
+        .height = 17,
+        .weight = 608,
+        .description = COMPOUND_STRING(
+            "This Deoxys has transformed into its\n"
+            "aggressive guise. It can fool enemies\n"
+            "by altering its appearance."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .frontPic = gMonFrontPic_DeoxysThetaAttack,
+    #else
+        .frontPic = gMonFrontPic_DeoxysAttack,
+    #endif
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 1 : 0,
+        #if !P_GBA_STYLE_SPECIES_GFX
+            .frontAnimFrames = ANIM_FRAMES(
+                ANIMCMD_FRAME(0, 16),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 26),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 16),
+            ),
+        #else
+            .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        #endif
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_PIVOT : ANIM_GROW_VIBRATE,
+        .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 0,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .backPic = gMonBackPic_DeoxysThetaAttack,
+    #else
+        .backPic = gMonBackPic_DeoxysAttack,
+    #endif
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 56) : MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 1,
+        .backAnimId = P_GBA_STYLE_SPECIES_GFX ? BACK_ANIM_SHRINK_GROW_VIBRATE : BACK_ANIM_TRIANGLE_DOWN,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .palette = gMonPalette_DeoxysThetaAttack,
+    #else
+        .palette = gMonPalette_DeoxysAttack,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .shinyPalette = gMonShinyPalette_DeoxysThetaAttack,
+    #else
+        .shinyPalette = gMonShinyPalette_DeoxysAttack,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_ICONS
+        .iconSprite = gMonIcon_DeoxysThetaAttack,
+    #else
+        .iconSprite = gMonIcon_DeoxysAttack,
+    #endif
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_M)
+        OVERWORLD(
+            sPicTable_DeoxysAttack,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_DeoxysAttack,
+            gShinyOverworldPalette_DeoxysAttack
+        )
+        .isMythical = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sDeoxysAttackLevelUpLearnset,
+        .teachableLearnset = sDeoxysAttackTeachableLearnset,
+        .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
+        .formChangeTable = sDeoxysThetaAttackFormChangeTable,
+    },
+
+    // Project Jade (G6-f): Theta Deoxys shifted by Cosmic Reversion into Defense Forme: the standard forme's entry with
+    // Theta's markings (graphics/pokemon/deoxys/theta/defense, own palettes) and Cosmic Reversion. Battle only.
+    [SPECIES_DEOXYS_THETA_DEFENSE] =
+    {
+        .baseHP        = 50,
+        .baseAttack    = 70,
+        .baseDefense   = 160,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 160,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = DEOXYS_EXP_YIELD,
+        .evYield_Defense = 2,
+        .evYield_SpDefense = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6-f), not the movepool page
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Deoxys"),
+        .cryId = CRY_DEOXYS,
+        .natDexNum = NATIONAL_DEX_DEOXYS,
+        .categoryName = _("DNA"),
+        .height = 17,
+        .weight = 608,
+        .description = COMPOUND_STRING(
+            "When it changes form, an aurora\n"
+            "appears. It absorbs attacks by\n"
+            "altering its cellular structure."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .frontPic = gMonFrontPic_DeoxysThetaDefense,
+    #else
+        .frontPic = gMonFrontPic_DeoxysDefense,
+    #endif
+        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 64) : MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 1 : 0,
+        #if !P_GBA_STYLE_SPECIES_GFX
+            .frontAnimFrames = ANIM_FRAMES(
+                ANIMCMD_FRAME(0, 16),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 26),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 16),
+            ),
+        #else
+            .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        #endif
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_PIVOT : ANIM_GROW_VIBRATE,
+        .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 0,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .backPic = gMonBackPic_DeoxysThetaDefense,
+    #else
+        .backPic = gMonBackPic_DeoxysDefense,
+    #endif
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 8,
+        .backAnimId = P_GBA_STYLE_SPECIES_GFX ? BACK_ANIM_SHRINK_GROW_VIBRATE : BACK_ANIM_TRIANGLE_DOWN,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .palette = gMonPalette_DeoxysThetaDefense,
+    #else
+        .palette = gMonPalette_DeoxysDefense,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .shinyPalette = gMonShinyPalette_DeoxysThetaDefense,
+    #else
+        .shinyPalette = gMonShinyPalette_DeoxysDefense,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_ICONS
+        .iconSprite = gMonIcon_DeoxysThetaDefense,
+    #else
+        .iconSprite = gMonIcon_DeoxysDefense,
+    #endif
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 13, SHADOW_SIZE_M)
+        FOOTPRINT(Deoxys)
+        OVERWORLD(
+            sPicTable_DeoxysDefense,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_DeoxysDefense,
+            gShinyOverworldPalette_DeoxysDefense
+        )
+        .isMythical = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sDeoxysDefenseLevelUpLearnset,
+        .teachableLearnset = sDeoxysDefenseTeachableLearnset,
+        .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
+        .formChangeTable = sDeoxysThetaDefenseFormChangeTable,
+    },
+
+    // Project Jade (G6-f): Theta Deoxys shifted by Cosmic Reversion into Speed Forme: the standard forme's entry with
+    // Theta's markings (graphics/pokemon/deoxys/theta/speed, own palettes) and Cosmic Reversion. Battle only.
+    [SPECIES_DEOXYS_THETA_SPEED] =
+    {
+        .baseHP        = 50,
+        .baseAttack    = 95,
+        .baseDefense   = 90,
+        .baseSpeed     = 180,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = DEOXYS_EXP_YIELD,
+        .evYield_Speed = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_COSMIC_REVERSION, ABILITY_NONE, ABILITY_NONE }, // Project Jade (G6-f), not the movepool page
+        .bodyColor = BODY_COLOR_RED,
+        .noFlip = TRUE,
+        .speciesName = _("Deoxys"),
+        .cryId = CRY_DEOXYS,
+        .natDexNum = NATIONAL_DEX_DEOXYS,
+        .categoryName = _("DNA"),
+        .height = 17,
+        .weight = 608,
+        .description = COMPOUND_STRING(
+            "A Pokémon that mutated from an\n"
+            "extraterrestrial virus exposed to a laser\n"
+            "beam. Its body is configured for superior \n"
+            "agility and speed."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .frontPic = gMonFrontPic_DeoxysThetaSpeed,
+    #else
+        .frontPic = gMonFrontPic_DeoxysSpeed,
+    #endif
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        #if !P_GBA_STYLE_SPECIES_GFX
+            .frontAnimFrames = ANIM_FRAMES(
+                ANIMCMD_FRAME(0, 16),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 26),
+                ANIMCMD_FRAME(1, 16),
+                ANIMCMD_FRAME(0, 16),
+            ),
+        #else
+            .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        #endif
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_PIVOT : ANIM_GROW_VIBRATE,
+        .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 0,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .backPic = gMonBackPic_DeoxysThetaSpeed,
+    #else
+        .backPic = gMonBackPic_DeoxysSpeed,
+    #endif
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 0,
+        .backAnimId = P_GBA_STYLE_SPECIES_GFX ? BACK_ANIM_SHRINK_GROW_VIBRATE : BACK_ANIM_TRIANGLE_DOWN,
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .palette = gMonPalette_DeoxysThetaSpeed,
+    #else
+        .palette = gMonPalette_DeoxysSpeed,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_GFX
+        .shinyPalette = gMonShinyPalette_DeoxysThetaSpeed,
+    #else
+        .shinyPalette = gMonShinyPalette_DeoxysSpeed,
+    #endif
+    #if !P_GBA_STYLE_SPECIES_ICONS
+        .iconSprite = gMonIcon_DeoxysThetaSpeed,
+    #else
+        .iconSprite = gMonIcon_DeoxysSpeed,
+    #endif
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(3, 13, SHADOW_SIZE_M)
+        FOOTPRINT(Deoxys)
+        OVERWORLD(
+            sPicTable_DeoxysSpeed,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_DeoxysSpeed,
+            gShinyOverworldPalette_DeoxysSpeed
+        )
+        .isMythical = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sDeoxysSpeedLevelUpLearnset,
+        .teachableLearnset = sDeoxysSpeedTeachableLearnset,
+        .formSpeciesIdTable = sDeoxysFormSpeciesIdTable,
+        .formChangeTable = sDeoxysThetaSpeedFormChangeTable,
     },
 #endif //P_FAMILY_DEOXYS
 

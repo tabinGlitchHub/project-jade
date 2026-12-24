@@ -8878,8 +8878,8 @@ bool32 TryRevertPartyMonFormChange(enum PartySlot partyIndex)
 // Project Jade (G6-f): Theta Deoxys and the formes Cosmic Reversion shifts it into.
 static bool32 IsCosmicReversionForm(enum Species species)
 {
-    return species == SPECIES_DEOXYS_THETA || species == SPECIES_DEOXYS_ATTACK
-        || species == SPECIES_DEOXYS_DEFENSE || species == SPECIES_DEOXYS_SPEED;
+    return species == SPECIES_DEOXYS_THETA || species == SPECIES_DEOXYS_THETA_ATTACK
+        || species == SPECIES_DEOXYS_THETA_DEFENSE || species == SPECIES_DEOXYS_THETA_SPEED;
 }
 
 bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum Ability ability)
