@@ -66,6 +66,13 @@ flight. Replace it at the end of each session.
   old ability print `review:` (also in `jade/reports/ability_fixes.md`) for Claude to rework. First run: the seven Hard
   Sneasels' Inner Focus became Tough Claws (contact sets); `trainers apply` runs again. Calibrated on the 2075 legal
   hand-picked sets (73% same pick; the rest are judgment calls). Zinnia's teams: the user approved the draft.
+- **Space art (after the commit 91402ba4eb; drafts, not wired in yet), in `jade/art/drafts/space/`:** from the user's two
+  AI images (sources in its git-ignored `src/`): the backdrop `space_bg.png` (240x160, 16 colours, watermark patched,
+  `space_bg.py`) and the meteors `meteors_16/32/64.png` (all 28 rocks 1:1, one palette, watermark filled, `meteors.py`).
+  Drawn by Claude from vanilla frames, **waiting for the user's approval**: suited Brendan `brendan_suit_walking.png` and
+  `brendan_suit_sitting.png` (`suit.py`; A17 floats with sitting frames 0-1) and `rayquaza_ride.png` (`ride.py`; A7, on
+  the neck of the climbing Rayquaza and on the coil of the resting one). Mock scene: `work/space_mock.png`. May's
+  versions come after approval.
 - **T9 and T10 built (art-free, so ahead of T5–T8):** the distant roar at DONE once Kyogre and Groudon are caught
   (Nuzlocke: defeated counts), quest 4's Rayquaza on the summit, the 500-step returns of a defeated Kyogre, Groudon
   or Rayquaza outside Nuzlocke (`VAR_JADE_LEGEND_RETURN`, 0x40DB, a free var: no save-layout change), `play --roar`;
@@ -76,8 +83,8 @@ flight. Replace it at the end of each session.
   `optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET` or A answers the Shift prompt).
 - **Next:** T5 (Rayquaza joins as the lead, the PC rule, the take-off, `--ride`) needs a lend-until-home mode:
   meeting 6's partner code restores the saved party after every battle, which would drop Rayquaza after the Deoxys
-  fight. Art the user owes or approves before T5–T8: A7 the player riding Rayquaza, and the
-  space art (A6, A8–A11, A17, A18–A20).
+  fight. Art before T5–T8: the user approves A7/A17 (then May's versions); still to make: A8's
+  cracked frames, A10, A19's wrap, A20 (the HUD), the Earth's edge for A6.
 
 ## Session 2026-12-24, last: tutors checked, mints in the shops (G3-k)
 

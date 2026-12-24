@@ -362,9 +362,9 @@ after a loss to Deoxys:** the user's "start of the space scene" is T6's cutscene
 | A3 | Trainer class LOREKEEPER | T4 | Text and class only, no art | to make |
 | A4 | METEOR SAMPLE icon | T0 | `item_icon.py draw`: a glassy vial or a chip of meteorite with a faint psychic glow | to make |
 | A5 | SPACE SUIT icon | T0 | `item_icon.py draw` (no bag sprite exists in any game) | to make |
-| A6 | Space tileset and map | T6 | Black sky, stars at two brightnesses, the curve of the Earth at the bottom edge | to make |
-| A7 | The player riding Rayquaza | T5, T6 | Vanilla's 64x64 Rayquaza with the player on its neck; Brendan and May versions | to make |
-| A8 | The great meteor | T6 | A large rock object (at least 64x64, maybe 2x2 objects), whole and cracked frames | to make |
+| A6 | Space tileset and map | T6 | **Backdrop drafted 2026-12-24** from the user's AI image: `jade/art/drafts/space/space_bg.png`, 240x160 (the image's own grid, 1:1), one 16-colour palette (11 sky, 5 stars), watermark patched (`space_bg.py`); 591 distinct tiles, so a full-screen BG layer (2 charblocks), not a map tileset. The Earth's edge is not in it | draft, to wire |
+| A7 | The player riding Rayquaza | T5, T6 | **Brendan drafted 2026-12-24** (Claude, from vanilla frames): `rayquaza_ride.png`, vanilla's climbing and coiled Rayquaza with suited Brendan sitting on the neck / the coil, one palette (Rayquaza's free slots 1, 7, 14 take the suit colours; `ride.py`). May version after the user approves | draft, user to approve |
+| A8 | The great meteor | T6 | From the user's meteor sheet (A18): the biggest 64x64 rock, shown at double size with an affine sprite, or two rocks side by side; whole and cracked frames still to make | to make |
 | A9 | Dragon Ascent dash | T6 | Reuse meeting 4's beam and meeting 7's green pulse first; new streak frames only if needed | reuse first |
 | A10 | The meteor shattering | T6 | A white flash, a screen shake and a few small rock fragments | to make |
 | A11 | Mega Rayquaza in the cutscene | T6 | The follower sprite exists (`graphics/pokemon/rayquaza/mega/overworld.png`); check it reads well beside the 64x64 Rayquaza, or draw a bigger one | **exists**, to check |
@@ -373,10 +373,10 @@ after a loss to Deoxys:** the user's "start of the space scene" is T6's cutscene
 | A14 | Happy-tears emote | T8 | Optional; a new emote frame in the follower emote set | optional |
 | A15 | A wink | T8 | Optional; or the music-note emote | optional |
 | A16 | A disguise sprite | T3 | An existing scientist sprite; optional female version | **exists** |
-| A17 | The player floating in the space suit | T6 | Rayquaza flies at the meteor alone (§1b.6), so the player floats in space while it does: this is what the suit is for. Brendan and May versions, one or two frames of drifting | to make |
+| A17 | The player floating in the space suit | T6 | **Brendan drafted 2026-12-24** (Claude, from vanilla frames): `brendan_suit_sitting.png` frames 0-1 (front, arms in / arms out) drift in space; `brendan_suit_walking.png` is the suit on foot (all 9 frames; `suit.py`): white dome helmet with a blue visor showing his face, white and grey suit, blue air-pack straps. May after approval | draft, user to approve |
 
-| A18 | Meteor-run meteors | T5b | Three sizes (16, 32, 64 px) cut from A8's rock art, plus shatter fragments (A10) | to make |
-| A19 | Meteor-run starfield | T5b | Two scrolling star layers and the Earth's edge, from A6's palette | to make |
+| A18 | Meteor-run meteors | T5b | **Done 2026-12-24** from the user's AI sheet: all 28 rocks 1:1 from its 4-px grid, one shared palette, watermark filled (`meteors.py`): `meteors_16.png` (3), `meteors_32.png` (12), `meteors_64.png` (13). Shatter fragments (A10): the 16s | done |
+| A19 | Meteor-run starfield | T5b | The A6 backdrop; for scrolling it needs its top and bottom edges made to wrap (or a second star layer over it) | draft |
 | A20 | Meteor-run HUD | T5b | The progress bar to the great meteor and the boost meter, in the start menu's teal-jade style (G21-c) | to make |
 
 The meteor run's mount and rider already exist: Rayquaza's follower frames and the surfing pictures the soaring screen
