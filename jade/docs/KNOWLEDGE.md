@@ -617,6 +617,12 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare),
   Red and Blue Orbs (re-adapted from the 80x80 art, `--colors 12`, saturation 1.1/1.4). The orbs overwrite the
   expansion's own `red_orb`/`blue_orb` files: on an upstream merge that touches them, keep ours.
+- **Mints in the shops** (G3-k): the 21 mints (`ITEM_LONELY_MINT`..`ITEM_SERIOUS_MINT`, the expansion's) cost 3,000
+  like a Full Restore (`.price` in `src/data/items.h`; `I_PRICE` would make them 20,000; test `test/jade_mints.c`).
+  Each Hoenn PokéMart but Oldale's sells 3 (added at the end of its list in `data/maps/<Town>_Mart/scripts.inc`;
+  Petalburg and Rustboro in their `_Expanded` lists, which replace the basic ones after Norman's badge
+  (`FLAG_PETALBURG_MART_EXPANDED_ITEMS`) and after meeting the Devon employee (`FLAG_MET_DEVON_EMPLOYEE`)), and the Lilycove Department Store 3F's right clerk (after the X items) sells all 21. Which mart sells
+  which: ROADMAP G3-k. Capture: `jade.py shot bag jade/tools/shot/mart_mints.txt` (the Petalburg clerk's list).
 - Don't give a holdable item `.importance = 1`: the bag then refuses to let a Pokémon hold it.
 - A new hold effect goes before `HOLD_EFFECT_COUNT` (which must stay at or below 127; the Condensed Will made it
   127, so the next new hold effect needs an unused one repurposed), with entries in `src/data/hold_effects.h` and

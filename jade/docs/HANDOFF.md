@@ -19,6 +19,15 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-24, last: tutors checked, mints in the shops (G3-k)
+
+- **Move tutors:** the three planned tutors are in the game (Rustboro House1, Mauville House2, Fortree House3; 14
+  moves each, `data/scripts/jade_tutors.inc`); `jade.py tutors` reports nothing to change against `jade/input/tutor.json`.
+- **Mints (G3-k):** the expansion's 21 mints now cost 3,000 (a Full Restore's price); every Hoenn PokéMart sells 3 (none in Oldale: too early, user)
+  and the Lilycove Department Store 3F (right clerk) all 21 (the user said Celadon, which is Kanto). Split in ROADMAP
+  G3-k. Test `test/jade_mints.c`; captured the Petalburg clerk's list (`shot bag jade/tools/shot/mart_mints.txt`).
+  Full `check`: 5885 passed, 0 failed (6309 total). Committed and pushed 2026-12-24. Next: the user playtests the marts.
+
 ## Session 2026-12-24, later: goal 21, menu and UI quality of life (all built and playtested; item icons)
 
 - **The user asked** for four UI features, one at a time after approval each (ROADMAP goal 21, G21-a to G21-d, flow 95):

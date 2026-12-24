@@ -50,6 +50,9 @@ RustboroCity_Mart_Pokemart_Expanded:
 	.2byte ITEM_X_SPEED
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_X_DEFENSE
+	.2byte ITEM_CALM_MINT
+	.2byte ITEM_CAREFUL_MINT
+	.2byte ITEM_BRAVE_MINT
 	pokemartlistend
 
 RustboroCity_Mart_EventScript_PokefanF::

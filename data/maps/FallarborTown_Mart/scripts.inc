@@ -25,6 +25,9 @@ FallarborTown_Mart_Pokemart:
 	.2byte ITEM_X_DEFENSE
 	.2byte ITEM_DIRE_HIT
 	.2byte ITEM_GUARD_SPEC
+	.2byte ITEM_LAX_MINT
+	.2byte ITEM_GENTLE_MINT
+	.2byte ITEM_SERIOUS_MINT
 	pokemartlistend
 
 FallarborTown_Mart_EventScript_Woman::

@@ -1,0 +1,6 @@
+# Mints in a PokeMart (Petalburg) (user, 2026-12-24): jade.py shot bag jade/tools/shot/mart_mints.txt
+0 c { extern const u8 PetalburgCity_Mart_EventScript_Clerk[]; FlagSet(FLAG_PETALBURG_MART_EXPANDED_ITEMS); ScriptContext_SetupScript(PetalburgCity_Mart_EventScript_Clerk); }
+260 repeat 30 3 A  # the first press is swallowed before the BUY/SELL menu takes input
+510 repeat 12 24 DPAD_DOWN
+820 dump m2_mints
+830 exit

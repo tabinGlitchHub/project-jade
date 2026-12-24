@@ -25,6 +25,9 @@ MauvilleCity_Mart_Pokemart:
 	.2byte ITEM_GUARD_SPEC
 	.2byte ITEM_DIRE_HIT
 	.2byte ITEM_X_ACCURACY
+	.2byte ITEM_LONELY_MINT
+	.2byte ITEM_NAUGHTY_MINT
+	.2byte ITEM_HASTY_MINT
 	pokemartlistend
 
 MauvilleCity_Mart_EventScript_ExpertM::
