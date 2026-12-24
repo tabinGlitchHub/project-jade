@@ -15,6 +15,7 @@ MeteorFalls_1F_1R_OnFrame:
 
 MeteorFalls_1F_1R_OnTransition:
 	call JadeRogue_EventScript_MeteorSetup @ Project Jade (G10-f): rogue Zorua, meeting 4
+	call JadeTheta_EventScript_MeteorSetup @ Project Jade (G10-k): the Theta chapter, quest 1
 	end
 
 MeteorFalls_1F_1R_OnLoad:

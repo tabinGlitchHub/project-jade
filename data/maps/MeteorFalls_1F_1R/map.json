@@ -206,6 +206,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_STAR_PIECE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_METEOR_STAR_PIECE"
+    },
+    {
+      "local_id": "LOCALID_METEOR_FALLS_THETA_COZMO",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 25,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeTheta_EventScript_MeteorCozmo",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_METEOR_FALLS_THETA_WIFE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 27,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeTheta_EventScript_MeteorWife",
+      "flag": "FLAG_TEMP_14"
     }
   ],
   "warp_events": [

@@ -2124,3 +2124,11 @@ const u16 gItemIconPalette_EonFlute[] = INCGFX_U16("graphics/items/icon_palettes
 // Project Jade: jade/tools/item_icon.py
 const u32 gItemIcon_CosmicRune[] = INCGFX_U32("graphics/items/icons/cosmic_rune.png", ".4bpp.smol");
 const u16 gItemIconPalette_CosmicRune[] = INCGFX_U16("graphics/items/icon_palettes/cosmic_rune.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_MeteorSample[] = INCGFX_U32("graphics/items/icons/meteor_sample.png", ".4bpp.smol");
+const u16 gItemIconPalette_MeteorSample[] = INCGFX_U16("graphics/items/icon_palettes/meteor_sample.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_SpaceSuit[] = INCGFX_U32("graphics/items/icons/space_suit.png", ".4bpp.smol");
+const u16 gItemIconPalette_SpaceSuit[] = INCGFX_U16("graphics/items/icon_palettes/space_suit.pal", ".gbapal");

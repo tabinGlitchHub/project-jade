@@ -1334,6 +1334,10 @@ extern const u32 gItemIcon_Eviolite[];
 extern const u16 gItemIconPalette_Eviolite[];
 extern const u32 gItemIcon_CondensedWill[]; // Project Jade (G10-c)
 extern const u16 gItemIconPalette_CondensedWill[];
+extern const u32 gItemIcon_SpaceSuit[]; // Project Jade: jade/tools/item_icon.py
+extern const u16 gItemIconPalette_SpaceSuit[];
+extern const u32 gItemIcon_MeteorSample[]; // Project Jade: jade/tools/item_icon.py
+extern const u16 gItemIconPalette_MeteorSample[];
 extern const u32 gItemIcon_CosmicRune[]; // Project Jade: jade/tools/item_icon.py
 extern const u16 gItemIconPalette_CosmicRune[];
 extern const u32 gItemIcon_EonFlute[]; // Project Jade: jade/tools/item_icon.py

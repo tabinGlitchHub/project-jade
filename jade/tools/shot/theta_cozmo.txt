@@ -1,0 +1,25 @@
+# The `play --cozmo` boot (G10-k, Theta chapter T1): Cozmo's call one step below Meteor Falls, then his nook.
+auto 20 A
+0 dump c01_route114
+10 key DPAD_UP
+40 key DPAD_UP
+80 dump c02_call
+90 repeat 25 14 A
+500 dump c03_after_call
+510 key DPAD_UP
+540 key DPAD_UP
+640 dump c04_inside
+650 key DPAD_UP
+680 key DPAD_UP
+710 key DPAD_UP
+740 key DPAD_UP
+770 key DPAD_LEFT
+800 key DPAD_LEFT
+830 key DPAD_LEFT
+860 key DPAD_UP
+900 dump c05_before_cozmo
+910 key A
+1000 dump c06_cozmo_talk
+1010 repeat 25 20 A
+1600 dump c07_after_talk
+1610 exit

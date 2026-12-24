@@ -23,6 +23,7 @@ BirthIsland_Exterior_EventScript_HideDeoxysAndPuzzle::
 	return
 
 BirthIsland_Exterior_EventScript_TryShowDeoxysPuzzle::
+	goto_if_lt VAR_JADE_THETA, JADE_THETA_RAYQUAZA_DONE, BirthIsland_Exterior_EventScript_HideDeoxysAndPuzzle @ Project Jade (G10-k, T10): only once quest 4's Rayquaza is caught
 	goto_if_set FLAG_DEFEATED_DEOXYS, Common_EventScript_NopReturn
 	clearflag FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE
 	clearflag FLAG_DEOXYS_ROCK_COMPLETE
@@ -89,12 +90,12 @@ BirthIsland_Exterior_EventScript_Deoxys::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, BirthIsland_Exterior_EventScript_RanFromDeoxys
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, BirthIsland_Exterior_EventScript_RanFromDeoxys
 	setflag FLAG_BATTLED_DEOXYS
-	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_JadeGiveCosmicRune @ Project Jade (G6-f)
 	release
 	end
 
-@ Project Jade (G6-f): catching Deoxys gives the Cosmic Rune (Theta Deoxys), once. Not the story Meteorite,
-@ which goes to Cozmo. Any later Deoxys encounter can call this after its catch.
+@ Project Jade (G6-f): the Cosmic Rune (Theta Deoxys), once. Birth Island's Deoxys no longer gives it (G10-k, T10:
+@ the user, 2026-12-24): it holds nothing and has the usual 3 perfect IVs; the rune comes with the Theta chapter's
+@ Deoxys (T7). Kept for that catch.
 EventScript_JadeGiveCosmicRune::
 	checkitem ITEM_COSMIC_RUNE
 	goto_if_eq VAR_RESULT, TRUE, EventScript_JadeGiveCosmicRune_Done

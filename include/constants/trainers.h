@@ -180,6 +180,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_LISIA, // Project Jade (G11): champion candidate, placeholder art
     TRAINER_PIC_SCOTT, // Project Jade (G11): champion candidate, placeholder art
     TRAINER_PIC_DRAKE_ORANGE, // Project Jade: Drake of the Orange Islands, the user's AI art cleaned by jade/art/drafts/trainer_pics/tp_fix.py
+    TRAINER_PIC_ZINNIA, // Project Jade (G10-k, art A2): Zinnia, the user's AI art scaled by jade/art/drafts/trainer_pics/zinnia_pic.py
     TRAINER_PIC_COUNT,
 };
 
@@ -524,6 +525,7 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_LOREKEEPER, // Project Jade (G10-k): Zinnia of the Draconids
 
     TRAINER_CLASS_COUNT,
 };

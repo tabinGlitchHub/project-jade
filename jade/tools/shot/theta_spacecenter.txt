@@ -1,0 +1,18 @@
+# The `play --spacecenter` boot (G10-k, Theta chapter T2): up the stairs, then hand the sample to the Director.
+auto 20 A
+0 dump s01_1f
+10 key DPAD_UP
+40 key DPAD_UP
+70 key DPAD_UP
+140 dump s02_2f
+150 key DPAD_DOWN
+180 key DPAD_LEFT
+210 key DPAD_LEFT
+240 key DPAD_LEFT
+270 key DPAD_LEFT
+300 dump s03_before_director
+310 key A
+400 dump s04_director
+410 repeat 25 20 A
+1000 dump s05_after
+1010 exit

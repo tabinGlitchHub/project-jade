@@ -19,6 +19,66 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-24, quests: the Theta chapter planned, T0–T4, T9, T10 built (G10-k), ability auto-fix (G6-g); uncommitted
+
+- **The user gave the full storyboard** of the post-game Theta chapter: Prof. Cozmo's call, Meteor Falls and a Shelgon's den,
+  the Mossdeep Space Center (the user wrote Lilycove), the 500-step call, Zinnia's reveal in a scientist's disguise, the
+  space suit, her Dragon battle at Sky Pillar (5/6/6), Rayquaza as the lead into space, Mega Rayquaza through the meteor,
+  the mandatory Theta-Deoxys catch (1% floor, a Cherish Ball if no balls), the return with tears and a Master Ball, and
+  Rayquaza back once Kyogre and Groudon are caught. Recorded verbatim-close in ROADMAP G10-k and THETA_CHAPTER.md §1b.
+- **Planned (Claude, open to change):** four Main quests (QUEST_DRAFTS.md §5, with draft lines), the story var and its
+  12 stages, build chunks T0–T11 (ROADMAP goal 10 checklist), the art register A1–A17, flow 97.
+- **The user answered most of the questions** (THETA_CHAPTER §1c, §7; ROADMAP G10-k):
+  - Mossdeep; the call about 300 steps after becoming champion; the Shelgon counts whether defeated or caught.
+  - **Mega Evolution opens up via Zinnia's Key Stone** (`ITEM_MEGA_RING`); her sixth on Hard and Radical is Mega Dragonite.
+  - Deoxys and Rayquaza both Lv70, with the user's moves; any ball catches Deoxys at 1%.
+  - A loss in space goes back to the start of the space scene; the Pokémon sent to the PC stays there.
+  - Under Nuzlocke, defeating Kyogre or Groudon counts; in normal runs they come back 500 steps after a defeat.
+  - The user's meteor-dodging mini-game was explored: feasible on the soaring screen's skeleton (§8b, chunk T5b).
+- **Still open:** O4, O6, O12, O13 (Birth Island), O14 (Zinnia afterwards, "undecided for now"), O15, O16 (her Mega per
+  tier), O17 (Deoxys on Hard/Radical), O18, O19, O20 (the meteor run's rules). None of them blocks T0–T3. Each art
+  piece is shown for approval before it goes in.
+- **Third round (user):** "go with your suggestions" for every question except: the meteor run is the same on every
+  tier and can't be failed (a cutscene you steer); Birth Island's Deoxys appears only after Rayquaza is caught, holds
+  nothing, 3 random IVs of 31 (the story Deoxys 4); the item stays Mega Ring. Only O14 (Zinnia afterwards) is open.
+- **T0 built** (KNOWLEDGE "The Theta chapter"): the two story vars, `jade_theta.*`, the step-call hook (Cozmo's call
+  300 steps after the Hall of Fame, the Space Center's 500 after the hand-over), `ITEM_METEOR_SAMPLE` 927 and
+  `ITEM_SPACE_SUIT` 928 with drawn icons, `test/jade_theta.c`. Build OK; full `check` 2026-12-24: 5888 passed, 0 failed, 6312 total (18 known-failing, 9 expect-failing, 393 TO_DO; 4 assumptions: the usual 3 plus the AI Focus Energy test, which T0 doesn't touch). Not playtested. Uncommitted. Note: a cleared save now
+  gets Cozmo's call, but Meteor Falls has nothing until T1.
+- **User, after T0:** quest calls ring anywhere; only a call that starts its own tracker (the League's challenger call)
+  waits for a town, city or route (G19-h). The Theta calls now ring anywhere.
+- **T1–T3 built** (KNOWLEDGE "The Theta chapter"): Cozmo and his wife in Meteor Falls 1F 1R, the Shelgon den on
+  B1F 2R's top ledge (`play --cozmo`); the Director's hand-over on Space Center 2F (`--spacecenter`); the briefing,
+  Zinnia's reveal from the disguise and the Space Suit (`--briefing`). Headless replays `jade/tools/shot/theta_*.txt`
+  showed each scene end to end (the den's battle was not driven headlessly). Full `check` after T3: 5892 passed,
+  0 failed (6316 total). Not playtested by the user.
+- **T4 built (Zinnia on Sky Pillar, `play --zinnia`):** trainer `TRAINER_JADE_ZINNIA` (865, the second G20-a id),
+  new class `TRAINER_CLASS_LOREKEEPER` (vs. champion music), teams: Normal 5 in `trainers.party` (Lv60-64, Mega
+  Salamence), Hard and Radical 6 in `trainers.json` (x1.1, x1.2; Mega Dragonite, plain Salamence). Drafted by
+  Claude from Jade's Gen 1-3 Dragons (Flygon, Kingdra, Gyarados, Altaria, Salamence, Dragonite); the user approved them. **Her battle pic (A2) is in: `TRAINER_PIC_ZINNIA` (`graphics/trainers/front_pics/zinnia.png`), the user's second, lower-resolution AI image (80x80 grid sampled 1:1, 15 colours, 8 rows and 5 columns of cloak and legs dropped so she stands 61 tall, the face untouched), by `jade/art/drafts/trainer_pics/zinnia_pic.py` (source in its git-ignored src/).**
+  The scene starts on arrival (ON_FRAME at TO_PILLAR) and walks the player round the cracks; a loss whites out and
+  replays it; the win gives the MEGA RING (Mega Evolution opens), heals, stage PROVEN. Talking to her at PROVEN is a
+  stand-in line until T5. Bug found and fixed while testing: a scripted `trainerbattle_no_intro` needs
+  `setvar VAR_LAST_TALKED` first (the reveal step hit an assert screen with local id 0).
+- **Stale trainer abilities now fix themselves (G6-g, user):** `jade/tools/ability_fix.py`, run by every build and
+  `trainers apply`: a set naming an ability its species lost gets the best legal fit (scored on its moves, item, team
+  weather, doubles partners), an orb holder that loses its status ability gets Leftovers, and sets that leaned on the
+  old ability print `review:` (also in `jade/reports/ability_fixes.md`) for Claude to rework. First run: the seven Hard
+  Sneasels' Inner Focus became Tough Claws (contact sets); `trainers apply` runs again. Calibrated on the 2075 legal
+  hand-picked sets (73% same pick; the rest are judgment calls). Zinnia's teams: the user approved the draft.
+- **T9 and T10 built (art-free, so ahead of T5–T8):** the distant roar at DONE once Kyogre and Groudon are caught
+  (Nuzlocke: defeated counts), quest 4's Rayquaza on the summit, the 500-step returns of a defeated Kyogre, Groudon
+  or Rayquaza outside Nuzlocke (`VAR_JADE_LEGEND_RETURN`, 0x40DB, a free var: no save-layout change), `play --roar`;
+  Birth Island's Deoxys only from RAYQUAZA_DONE, no Cosmic Rune there. Not reachable in play until T5–T8 exist
+  (stage DONE comes from T8).
+- **Capture tool:** `jade/tools/shot/patch_shot.py` now includes `battle.h`, so a `c` step can drive a battle
+  (`theta_zinnia.txt` drops her side to 1 HP and keeps the lead at full HP so A wins; set
+  `optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET` or A answers the Shift prompt).
+- **Next:** T5 (Rayquaza joins as the lead, the PC rule, the take-off, `--ride`) needs a lend-until-home mode:
+  meeting 6's partner code restores the saved party after every battle, which would drop Rayquaza after the Deoxys
+  fight. Art the user owes or approves before T5–T8: A7 the player riding Rayquaza, and the
+  space art (A6, A8–A11, A17, A18–A20).
+
 ## Session 2026-12-24, last: tutors checked, mints in the shops (G3-k)
 
 - **Move tutors:** the three planned tutors are in the game (Rustboro House1, Mauville House2, Fortree House3; 14

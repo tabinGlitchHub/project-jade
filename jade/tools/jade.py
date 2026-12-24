@@ -26,7 +26,7 @@ Commands
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
                --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --cozmo, --spacecenter, --briefing, --zinnia, --roar, --fresh, --state FILE).
     shot       Headless screen captures: a boot ROM follows a steps file and each dump becomes a PNG in
                out/shots/<name>/ (e.g. `shot bag jade/tools/shot/bag_tm.txt`).
 
@@ -565,21 +565,49 @@ def cmd_sync(a):
     sync()
 
 
+def report_ability_fixes() -> bool:
+    """Trainer Pokémon naming an ability their species lost get the best legal one (ability_fix.py).
+    Writes trainers.json and trainers.party; True when it changed anything."""
+    sys.path.insert(0, str(JADE / "tools"))
+    import ability_fix
+    fixes = ability_fix.run(write=True)
+    for c in fixes:
+        print(f"ability fix: {ability_fix.describe(c)}")
+        if c["review"]:
+            print(f"    review: {c['review']}")
+    if fixes:
+        print(f"{len(fixes)} trainer ability fix(es), listed in jade/reports/ability_fixes.md"
+              + ("; reload the trainers page if it is open" if any(c["src"] == "trainers.json" for c in fixes) else ""))
+    return bool(fixes)
+
+
 def cmd_build(a):
     jobs = a.jobs or os.cpu_count() or 4
     flags = "DINFO=1" + (" RELEASE=1" if a.release else "")
-    sync()
-    if a.clean:
-        wsl(f"cd {WSL_SRC} && make clean", check=False)
-    wsl(f"cd {WSL_SRC} && make -j{jobs} {flags}")
-    OUT_DIR.mkdir(exist_ok=True)
-    out_win = win_to_wsl(OUT_DIR)
-    wsl(f"cp {WSL_SRC}/pokeemerald.gba {out_win}/project-jade.gba && "
-        f"cp {WSL_SRC}/pokeemerald.elf {out_win}/project-jade.elf && "
-        f"(cp {WSL_SRC}/pokeemerald.map {out_win}/project-jade.map 2>/dev/null || true)")
-    print(f"ROM: {OUT_DIR / 'project-jade.gba'}")
-    if not a.no_dump:
+    for attempt in (1, 2):
+        sync()
+        if a.clean and attempt == 1:
+            wsl(f"cd {WSL_SRC} && make clean", check=False)
+        wsl(f"cd {WSL_SRC} && make -j{jobs} {flags}")
+        OUT_DIR.mkdir(exist_ok=True)
+        out_win = win_to_wsl(OUT_DIR)
+        wsl(f"cp {WSL_SRC}/pokeemerald.gba {out_win}/project-jade.gba && "
+            f"cp {WSL_SRC}/pokeemerald.elf {out_win}/project-jade.elf && "
+            f"(cp {WSL_SRC}/pokeemerald.map {out_win}/project-jade.map 2>/dev/null || true)")
+        print(f"ROM: {OUT_DIR / 'project-jade.gba'}")
+        if a.no_dump:
+            return
         cmd_dump(a)
+        # The species' abilities are now the built ones: teams left with one their species lost are fixed,
+        # and the ROM is built again with them (user, 2026-12-24).
+        if attempt == 2 or not report_ability_fixes():
+            return
+        import teams
+        try:
+            teams.run(apply=True)
+        except teams.ApplyError as e:
+            sys.exit(f"trainers: {e}")
+        print("rebuilding with the fixed teams")
 
 
 def cmd_check(a):
@@ -1035,6 +1063,8 @@ def cmd_trainers(a):
     if a.action == "page":
         teams.serve(a.port, not a.no_open, a.file)
         return
+    if a.action == "apply" and not a.file:
+        report_ability_fixes()
     try:
         changed = teams.run(apply=a.action == "apply", path=Path(a.file) if a.file else None)
     except teams.ApplyError as e:
@@ -1206,7 +1236,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1226,6 +1256,10 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     deoxys: Route 101's grass, straight into a double battle to try Deoxys's Cosmic Reversion (G6-f).
     bag: Route 101 with a varied party, an egg, TMs and berries, to try the bag's party panel (G21).
     evolve: Route 101, straight into a weak wild battle that takes Bulbasaur and Charmander to Lv16 (G21-d).
+    cozmo: Route 114 below Meteor Falls, the game cleared, Prof. Cozmo's call one step away (G10-k, Theta chapter T1).
+    spacecenter / briefing: the Space Center 1F below the stairs, with the sample to hand over (T2) / the briefing ahead (T3).
+    zinnia: Sky Pillar 5F below the stairs, Zinnia waiting on the summit for her scene and battle (T4).
+    roar: the same place, the chapter over, Kyogre and Groudon caught: the roar, then quest 4's Rayquaza (T9).
     Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
@@ -1458,6 +1492,16 @@ def main():
                    help="new game on Route 101 with a varied party, an egg, TMs and berries: the bag's party panel (G21)")
     p.add_argument("--evolve", action="store_true",
                    help="boot into a weak wild battle that takes Bulbasaur and Charmander to Lv16: the evolve banner and EVOLVE (G21-d)")
+    p.add_argument("--cozmo", action="store_true",
+                   help="cleared game on Route 114 below Meteor Falls, Prof. Cozmo's call one step away: the Theta chapter's quest 1 (G10-k)")
+    p.add_argument("--spacecenter", action="store_true",
+                   help="cleared game in the Space Center 1F, holding Cozmo's sample: the hand-over upstairs (G10-k, T2)")
+    p.add_argument("--briefing", action="store_true",
+                   help="cleared game in the Space Center 1F, the urgent call just over: the briefing and Zinnia's reveal upstairs (G10-k, T3)")
+    p.add_argument("--zinnia", action="store_true",
+                   help="cleared game on Sky Pillar 5F below the stairs: Zinnia's scene and battle on the summit (G10-k, T4)")
+    p.add_argument("--roar", action="store_true",
+                   help="cleared game on Sky Pillar 5F, the Theta chapter over, Kyogre and Groudon caught: the distant roar and Rayquaza (G10-k, T9)")
     p.add_argument("--lisia", action="store_true",
                    help="new game in Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")

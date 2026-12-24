@@ -1,0 +1,37 @@
+# The `play --briefing` boot (G10-k, Theta chapter T3): up the stairs into the briefing and Zinnia's reveal.
+auto 20 A
+0 dump b01_1f
+10 key DPAD_UP
+40 key DPAD_UP
+70 key DPAD_UP
+140 dump b02_2f
+300 dump b03_walk_in
+310 repeat 40 4 A
+480 dump b04
+490 repeat 40 4 A
+660 dump b05
+670 repeat 40 4 A
+840 dump b06
+850 repeat 40 4 A
+1020 dump b07
+1030 repeat 40 4 A
+1200 dump b08
+1210 repeat 40 4 A
+1380 dump b09
+1390 repeat 40 4 A
+1560 dump b10
+1570 repeat 40 4 A
+1740 dump b11
+1750 repeat 40 4 A
+1920 dump b12
+1930 repeat 40 4 A
+2100 dump b13
+2110 repeat 40 4 A
+2280 dump b14
+2290 repeat 40 4 A
+2460 dump b15
+2470 repeat 40 6 A
+2700 dump b16
+2710 repeat 40 6 A
+2950 dump b17
+2960 exit

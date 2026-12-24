@@ -5,7 +5,7 @@
 #   hold <KEY...>    hold keys that frame
 #   dump <tag>       print DISPCNT/BG/blend regs, palettes, OAM and VRAM to the log (render_shot.py makes <tag>.png)
 #   bag <POCKET>     open the bag at that pocket, as from the start menu
-#   c <C code>       run a C statement that frame
+#   c <C code>       run a C statement that frame (battle.h is included: e.g. gBattleMons[1].hp = 1 wins a battle)
 #   exit             stop the emulator
 #   repeat <N> <M> <KEY...>   from this frame, press the keys every N frames, M times
 # Lines before the first frame line can be:
@@ -62,6 +62,7 @@ for s in steps:
         body.append(f"    if (sF == sBase + {f}) {{ {' '.join(s[2:])} }}")
 
 code = r'''
+#include "battle.h"
 #include "gpu_regs.h"
 #include "item_menu.h"
 #include "overworld.h"

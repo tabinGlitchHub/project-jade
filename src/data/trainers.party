@@ -2449,7 +2449,7 @@ Timid Nature
 
 Sneasel
 Level: 15
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -3349,7 +3349,7 @@ Timid Nature
 
 Sneasel
 Level: 35
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -44354,7 +44354,7 @@ Adamant Nature
 
 Sneasel
 Level: 39
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -46043,7 +46043,7 @@ Modest Nature
 
 Sneasel
 Level: 34
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -47274,7 +47274,7 @@ Timid Nature
 
 Sneasel
 Level: 30
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -57489,7 +57489,7 @@ Timid Nature
 
 Sneasel
 Level: 32
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -58089,7 +58089,7 @@ Timid Nature
 
 Sneasel
 Level: 32
-Ability: Inner Focus
+Ability: Tough Claws
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
@@ -77049,4 +77049,236 @@ Adamant Nature
 - Outrage
 - Extreme Speed
 - Earthquake
+
+=== TRAINER_JADE_ZINNIA ===
+Name: ZINNIA
+Class: Lorekeeper
+Pic: Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G10-k): Zinnia on Sky Pillar's summit, all Dragon types (user, 2026-12-24). Normal: 5, the last a
+   Mega Salamence. Hard and Radical: 6 (trainers.json), the last a Mega Dragonite, Salamence plain. Levels: Normal
+   60-64, Hard x1.1, Radical x1.2. Pic: a placeholder until the user's art (THETA_CHAPTER A2).
+*/
+
+Flygon @ Soft Sand
+Level: 60
+Ability: Sand Veil
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Dragon Claw
+- U-turn
+- Fire Punch
+
+Kingdra @ Scope Lens
+Level: 61
+Ability: Sniper
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Focus Energy
+- Dragon Pulse
+- Surf
+- Ice Beam
+
+Gyarados @ Leftovers
+Level: 61
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Altaria @ Leftovers
+Level: 62
+Ability: Natural Cure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Cotton Guard
+- Roost
+- Dragon Pulse
+- Flamethrower
+
+Salamence @ Salamencite
+Level: 64
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Naive Nature
+- Dragon Dance
+- Double-Edge
+- Earthquake
+- Dragon Claw
+
+=== TRAINER_JADE_ZINNIA ===
+Name: ZINNIA
+Class: Lorekeeper
+Pic: Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Hard
+
+/* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
+   Before: automatic (the Normal team with the tier's boost)
+*/
+
+Flygon @ Soft Sand
+Level: 66
+Ability: Sand Veil
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Dragon Claw
+- U-turn
+- Fire Punch
+
+Kingdra @ Scope Lens
+Level: 67
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Focus Energy
+- Draco Meteor
+- Surf
+- Ice Beam
+
+Gyarados @ Leftovers
+Level: 67
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Altaria @ Leftovers
+Level: 68
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Cotton Guard
+- Roost
+- Dragon Pulse
+- Flamethrower
+
+Salamence @ Life Orb
+Level: 70
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dual Wingbeat
+- Outrage
+- Earthquake
+
+Dragonite @ Dragoninite
+Level: 70
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Hurricane
+- Thunderbolt
+- Roost
+
+=== TRAINER_JADE_ZINNIA ===
+Name: ZINNIA
+Class: Lorekeeper
+Pic: Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Radical
+
+/* Project Jade (G5): written from jade/input/trainers.json by `jade.py trainers apply`.
+   Before: automatic (the Normal team with the tier's boost)
+*/
+
+Flygon @ Soft Sand
+Level: 72
+Ability: Sand Veil
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Dragon Claw
+- U-turn
+- Fire Punch
+
+Kingdra @ Scope Lens
+Level: 73
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Focus Energy
+- Draco Meteor
+- Surf
+- Ice Beam
+
+Gyarados @ Leftovers
+Level: 73
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Altaria @ Leftovers
+Level: 74
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Cotton Guard
+- Roost
+- Dragon Pulse
+- Flamethrower
+
+Salamence @ Life Orb
+Level: 77
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dual Wingbeat
+- Outrage
+- Earthquake
+
+Dragonite @ Dragoninite
+Level: 77
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Hurricane
+- Thunderbolt
+- Roost
 

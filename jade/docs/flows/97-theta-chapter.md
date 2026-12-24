@@ -1,0 +1,69 @@
+# 97 The Theta chapter (planned)
+
+Decision G10-k in [ROADMAP.md](../ROADMAP.md). The storyboard is the user's (2026-12-24). The plan, open questions
+O1–O20 (most answered 2026-12-24), build chunks T0–T12 and art register A1–A20 are in [THETA_CHAPTER.md](../design/THETA_CHAPTER.md). Quest
+blocks: [QUEST_DRAFTS.md §5](../design/QUEST_DRAFTS.md). **T0–T4, T9 and T10 are built** (2026-12-24: foundations, Meteor Falls `--cozmo`, the Space Center hand-over `--spacecenter`, the briefing `--briefing`, Zinnia on Sky Pillar `--zinnia`, the roar and quest 4's Rayquaza `--roar`, Birth Island's gate); T5–T8 wait on art. Story var: `VAR_JADE_THETA`
+(stage names in THETA_CHAPTER §6).
+
+## A. The story, quest by quest
+
+```mermaid
+flowchart TD
+    HOF["Hall of Fame (becoming champion)<br/>+ about 300 steps"] --> CALL1["Prof. Cozmo calls (PokéNav):<br/>meteorites keep falling; come to METEOR FALLS<br/>QUEST_JADE_THETA_1 'Falling stars'"]
+    CALL1 --> MF["Meteor Falls 1F: Cozmo and his wife collect samples (O12)<br/>one last sample, deep inside"]
+    MF --> DEN["B1F 2R: the Shelgon's den (a strong static)<br/>defeat or catch it -> METEOR SAMPLE"]
+    DEN -->|"white out"| DEN
+    DEN --> BACK["back to Cozmo: 'take it to the SPACE CENTER'<br/>QUEST_JADE_THETA_2 'Written in the stars'"]
+    BACK --> SC1["Mossdeep Space Center 2F (O1): the Director takes the sample (O4)"]
+    SC1 --> WAIT["the player is free: 500 steps<br/>(VAR_JADE_THETA_STEPS, like vanilla's Wally call)"]
+    WAIT --> CALL2["the Space Center calls: come back right now"]
+    CALL2 --> BRIEF["the briefing: an alien virus; a huge meteor with the same signature;<br/>rockets? 'no ordinary meteor': a scientist drops the disguise -> ZINNIA<br/>of the Draconids, keeper of the dragon guardians; 'meet me at SKY PILLAR'<br/>she storms off; the SPACE SUIT<br/>QUEST_JADE_THETA_3 'The Dragon Lord'"]
+    BRIEF --> SP["Sky Pillar summit: Rayquaza awake, recovering<br/>Zinnia's story: keepers ride to their doom (Aster, O15)<br/>Rayquaza roars and chooses the player; Zorua's trust"]
+    SP --> ZB{"battle Zinnia (all Dragons)<br/>Normal 5, Hard/Radical 6 + Mega Dragonite"}
+    ZB -->|"lose: nothing changes,<br/>the scene plays again"| SP
+    ZB -->|"win"| KEY["Zinnia gives a MEGA RING:<br/>Mega Evolution open from now on<br/>she heals the party"]
+    KEY --> JOIN["Rayquaza joins as the lead (Lv70: Dragon Ascent,<br/>Dragon Dance, Dragon Rush, Tailwind)<br/>full party: one Pokémon to the PC, where it stays<br/>the ride up"]
+    JOIN --> RUN["the meteor run (a cutscene you steer, the same on every tier):<br/>fly north, dodge meteors or boost through with A<br/>until the great meteor"]
+    RUN --> SPACE["space: camera pans to the meteor; the player floats in the suit<br/>Rayquaza alone: Dragon Ascent through it, it shatters<br/>Rayquaza comes back as MEGA RAYQUAZA; Theta-Deoxys emerges"]
+    SPACE --> TB{"Theta-Deoxys Lv70 (Normal): Psycho Boost, Cosmic Power,<br/>Recover, Giga Impact; HP floor 1%, no running<br/>any ball catches at 1%; no balls -> a Cherish Ball"}
+    TB -->|"lost"| PROVEN["no white-out: the party is healed,<br/>back to the start of the space scene"]
+    PROVEN --> SPACE
+    TB -->|"caught"| HOME["black flash, back on the summit<br/>Zinnia's happy tears; 'challenge it someday'<br/>Rayquaza flies off to clear the debris; Rayquaza leaves the party<br/>the Space Center calls to thank you<br/>a MASTER BALL with a wink; Zinnia leaves (O14)"]
+    HOME --> KG{"Kyogre and Groudon both caught?<br/>Nuzlocke: defeated counts<br/>normal run: a defeated one returns after 500 steps"}
+    KG -->|"yes (now or later)"| ROAR["'A distant roar in the sky calls you...'<br/>QUEST_JADE_THETA_4"]
+    ROAR --> RQ["Rayquaza on the summit: the vanilla static, under N-11<br/>a defeat: back after 500 steps"]
+    RQ --> BI["Rayquaza caught: Birth Island's Deoxys appears<br/>(no rune, 3 random IVs of 31)"]
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
+    classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
+    class JOIN,SPACE,TB,HOME todo
+    class RUN,PROVEN proposed
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class HOF,CALL1,MF,DEN,BACK,SC1,WAIT,CALL2,BRIEF,SP,ZB,KEY,KG,ROAR,RQ,BI done
+```
+
+## B. Build order (each chunk: build, check, its own `play` boot, playtest)
+
+```mermaid
+flowchart LR
+    T0["T0 foundations<br/>vars, jade_theta.c/.inc/.h,<br/>step-call hook, METEOR SAMPLE,<br/>SPACE SUIT (icons A4, A5)"] --> T1["T1 Cozmo's call<br/>+ Meteor Falls<br/>--cozmo"]
+    T1 --> T2["T2 Space Center<br/>hand-over, 500 steps<br/>--spacecenter"]
+    T2 --> T3["T3 briefing,<br/>Zinnia's reveal<br/>--briefing"]
+    T3 --> T4["T4 Sky Pillar,<br/>Zinnia's battle<br/>(A2 sprite, A3 class)<br/>--zinnia"]
+    T4 --> T5["T5 Rayquaza joins,<br/>the ride (A7)<br/>--ride"]
+    T5 --> T5b["T5b the meteor run<br/>(A18-A20)<br/>--meteorrun"]
+    T5b --> T6["T6 space map + cutscene<br/>(A6, A8-A11, A17)<br/>--space"]
+    T6 --> T7["T7 Theta battle:<br/>Mega partner, 1% floor,<br/>catch, Cherish Ball<br/>--theta"]
+    T7 --> T8["T8 home: tears,<br/>Master Ball<br/>--home"]
+    T8 --> T9["T9 a distant roar<br/>--roar"]
+    T9 --> T10["T10 Birth Island<br/>and the rune (O13)"]
+    T10 --> T11["T11 quest entries<br/>(after the quest engine)"]
+    T11 --> T12["T12 Mega Stones placed<br/>by the user"]
+    RISK["risk: a Mega species at battle start<br/>without a Key Stone (verify in T7 first)"] -.-> T7
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class T0,T1,T2,T3,T4,T9,T10 done
+    class T5,T5b,T6,T7,T8,T11,T12 todo
+    class RISK risk
+```

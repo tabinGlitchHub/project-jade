@@ -73,6 +73,10 @@ set "In the log" to "hidden until it starts". And only a task **left open** coun
 also finishes it, it never shows; a delivery starts when the player gets the thing to deliver; optional
 exploration nobody asks for isn't a quest (overview, "Not quests").
 
+**The Theta chapter (G10-k, post-game):** the user's storyboard (2026-12-24), the Zinnia research, the open
+questions O1–O15, build chunks T0–T11 and the art register are in `jade/docs/design/THETA_CHAPTER.md`; its four quest
+blocks are QUEST_DRAFTS.md §5; the flow is `jade/docs/flows/97-theta-chapter.md`. Waiting on the user's O1–O15.
+
 **Drafts so far:** `jade/docs/design/QUEST_DRAFTS.md` (The Bad Omen: agreed, art approved; The Thousand-Year Tree,
 the first champion rogue report; The Sleepless Woods, the pre-title rogue: agreed, Vigoroth Lv30). Ideas from the anime: `jade/docs/design/ANIME_QUEST_IDEAS.md`.
 

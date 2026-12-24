@@ -5164,6 +5164,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_LEADER:
             return MUS_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION:
+        case TRAINER_CLASS_LOREKEEPER: // Project Jade (G10-k): Zinnia on Sky Pillar
             return MUS_VS_CHAMPION;
         case TRAINER_CLASS_RIVAL:
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))

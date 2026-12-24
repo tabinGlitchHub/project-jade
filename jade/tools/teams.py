@@ -257,6 +257,8 @@ def run(apply: bool, path: Path | None = None) -> list[str]:
     text = PARTY.read_text(encoding="utf-8")
     blocks = party_blocks(text)
     normals = {b.tid: b for b in blocks if b.tier == "Normal"}
+    import ability_fix   # an ability the species lost: the best legal one instead (user, 2026-12-24)
+    ability_fix.fix_edits(gd, edits)
     problems = check(gd, edits, set(normals))
     if problems:
         raise ApplyError("\n  ".join(["trainers.json has problems:"] + problems))
@@ -389,7 +391,7 @@ def group_of(tid: str, cls: str) -> str:
     if cls in ("Cooltrainer", "Cooltrainer 2", "Expert", "Dragon Tamer", "Winstrate"):
         return "strong"
     if tid == "TRAINER_STEVEN" or cls in ("Interviewer", "Salon Maiden", "Pyramid King", "Pike Queen", "Palace Maven",
-                                          "Factory Head", "Dome Ace", "Arena Tycoon"):
+                                          "Factory Head", "Dome Ace", "Arena Tycoon", "Lorekeeper"):
         return "special"
     return "other"
 

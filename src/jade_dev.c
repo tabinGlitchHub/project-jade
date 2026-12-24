@@ -52,6 +52,19 @@
 //   party with an egg, TMs (some learnable by all, some by few, one a party member knows) and berries.
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
+// - JADE_DEV_BOOT_COZMO: on Route 114, two steps below Meteor Falls' door, the champion test's cleared game (a Lv75
+//   party with Surf and Waterfall users) and the Theta chapter's step counter one short of Prof. Cozmo's call
+//   (Debug_EventScript_JadeCozmoTest, G10-k chunk T1): one step for the call, then Meteor Falls 1F's light-shaft nook
+//   (Cozmo), and the Shelgon's den in B1F 2R.
+// - JADE_DEV_BOOT_SPACE_CENTER / _BRIEFING: in the Mossdeep Space Center 1F, two tiles below the stairs up (13,1),
+//   the Cozmo boot's cleared game (G10-k, Theta chapter T2/T3). SPACE_CENTER: holding the Meteor Sample, Cozmo's
+//   errand given (DELIVER): go up and give it to the Director. BRIEFING: the Space Center's call just came (URGENT):
+//   go up for the briefing and Zinnia's reveal.
+// - JADE_DEV_BOOT_ZINNIA: Sky Pillar 5F, two tiles below the stairs up to the summit (10,1), the Cozmo boot's cleared
+//   game after the briefing (TO_PILLAR, Space Suit in the bag, Sky Pillar as after Sootopolis): go up for Zinnia's
+//   scene and battle (G10-k, Theta chapter T4).
+// - JADE_DEV_BOOT_ROAR: the same place, the chapter over (DONE) with Kyogre and Groudon caught (in the PC): the first
+//   step brings the distant roar; upstairs, quest 4's Rayquaza (G10-k, Theta chapter T9).
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -91,6 +104,11 @@ extern const u8 Debug_EventScript_JadeSootoTest[];
 extern const u8 Debug_EventScript_JadeDeoxysTest[];
 extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
+extern const u8 Debug_EventScript_JadeCozmoTest[];
+extern const u8 Debug_EventScript_JadeSpaceCenterTest[];
+extern const u8 Debug_EventScript_JadeBriefingTest[];
+extern const u8 Debug_EventScript_JadeZinniaTest[];
+extern const u8 Debug_EventScript_JadeRoarTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -117,6 +135,18 @@ extern const u8 Debug_EventScript_JadeEvolveTest[];
 // Slateport City, the tile below the Oceanic Museum's left door (30,26), where the player comes out.
 #define BOOT_NET_X 30
 #define BOOT_NET_Y 27
+
+// Route 114, two tiles below Meteor Falls' door (8,63).
+#define BOOT_COZMO_X 8
+#define BOOT_COZMO_Y 65
+
+// Sky Pillar 5F, two tiles below the stairs up to the summit (10,1).
+#define BOOT_ZINNIA_X 10
+#define BOOT_ZINNIA_Y 3
+
+// The Mossdeep Space Center 1F, two tiles below the stairs up to 2F (13,1).
+#define BOOT_SPACE_CENTER_X 13
+#define BOOT_SPACE_CENTER_Y 3
 
 // Meteor Falls 1F, on the ledge two tiles east of the Magma scene's trigger (14,18).
 #define BOOT_METEOR_X 16
@@ -224,6 +254,27 @@ static void FieldCB_BootGranite(void)
 static void FieldCB_BootNet(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeNetTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootCozmo(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeCozmoTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootZinnia(void)
+{
+    ScriptContext_SetupScript(gJadeDevBootMode == JADE_DEV_BOOT_ROAR ? Debug_EventScript_JadeRoarTest : Debug_EventScript_JadeZinniaTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootSpaceCenter(void)
+{
+    ScriptContext_SetupScript(gJadeDevBootMode == JADE_DEV_BOOT_BRIEFING ? Debug_EventScript_JadeBriefingTest : Debug_EventScript_JadeSpaceCenterTest);
     ScriptContext_Stop();
     FieldCB_ContinueScriptHandleMusic();
 }
@@ -340,6 +391,27 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE106), MAP_NUM(MAP_ROUTE106), WARP_ID_NONE, BOOT_GRANITE_X, BOOT_GRANITE_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootGranite;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_COZMO)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE114), MAP_NUM(MAP_ROUTE114), WARP_ID_NONE, BOOT_COZMO_X, BOOT_COZMO_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootCozmo;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_ZINNIA || gJadeDevBootMode == JADE_DEV_BOOT_ROAR)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_5F), MAP_NUM(MAP_SKY_PILLAR_5F), WARP_ID_NONE, BOOT_ZINNIA_X, BOOT_ZINNIA_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootZinnia;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SPACE_CENTER || gJadeDevBootMode == JADE_DEV_BOOT_BRIEFING)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F), MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F), WARP_ID_NONE, BOOT_SPACE_CENTER_X, BOOT_SPACE_CENTER_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSpaceCenter;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR)

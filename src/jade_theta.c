@@ -1,0 +1,148 @@
+// Project Jade (G10-k): the post-game Theta chapter. See include/jade_theta.h, jade/docs/design/THETA_CHAPTER.md
+// and jade/docs/flows/97-theta-chapter.md. The scenes are scripts (data/scripts/jade_theta.inc); this is the
+// engine side.
+
+#include "global.h"
+#include "difficulty.h"
+#include "event_data.h"
+#include "jade_theta.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "constants/flags.h"
+#include "constants/jade_theta.h"
+#include "constants/vars.h"
+
+// Steps count everywhere and the call rings wherever the player is when they are up (user, 2026-12-24: quest
+// calls can happen anywhere; only a call that starts a countdown of its own, like the League's challenger call,
+// waits for a town, city or route). The call's script moves the stage on, so each call comes once.
+const u8 *JadeTheta_GetStepScript(void)
+{
+    u32 steps, limit;
+    const u8 *script;
+
+    JadeTheta_StepLegendReturns();
+    switch (VarGet(VAR_JADE_THETA))
+    {
+    case JADE_THETA_NONE:
+        if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+            return NULL;
+        limit = JADE_THETA_COZMO_CALL_STEPS;
+        script = JadeTheta_EventScript_CozmoCall;
+        break;
+    case JADE_THETA_ANALYSING:
+        limit = JADE_THETA_SPACE_CENTER_CALL_STEPS;
+        script = JadeTheta_EventScript_SpaceCenterCall;
+        break;
+    case JADE_THETA_DONE:
+        // Quest 4: once both Kyogre and Groudon are done, on the next step (no count); the script sets ROAR.
+        if (JadeTheta_IsLegendDone(SPECIES_KYOGRE) && JadeTheta_IsLegendDone(SPECIES_GROUDON))
+            return JadeTheta_EventScript_DistantRoar;
+        return NULL;
+    default:
+        return NULL;
+    }
+
+    steps = VarGet(VAR_JADE_THETA_STEPS);
+    if (steps < limit)
+        VarSet(VAR_JADE_THETA_STEPS, ++steps);
+    if (steps < limit)
+        return NULL;
+    VarSet(VAR_JADE_THETA_STEPS, 0);
+    return script;
+}
+
+// Quest 1's Shelgon (B1F 2R's den): Lv55, boosted on Hard and Radical like the other rogue and event Pokémon (G19-d,
+// G5-a's +10% and +20%). special: VAR_0x8004 = its level, for createmon.
+u32 JadeTheta_ShelgonLevel(void)
+{
+    switch (GetCurrentDifficultyLevel())
+    {
+    case DIFFICULTY_HARD:
+        return (JADE_THETA_SHELGON_LEVEL * 110 + 50) / 100;     // 61, rounded to the nearest level as G5-a's boosts
+    case DIFFICULTY_RADICAL:
+        return (JADE_THETA_SHELGON_LEVEL * 120 + 50) / 100;     // 66
+    default:
+        return JADE_THETA_SHELGON_LEVEL;
+    }
+}
+
+void JadeTheta_GetShelgonLevel(void)
+{
+    gSpecialVar_0x8004 = JadeTheta_ShelgonLevel();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Quest 4 (T9): Kyogre, Groudon and the later Rayquaza.
+
+static u32 LegendBit(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_KYOGRE:
+        return JADE_LEGEND_KYOGRE;
+    case SPECIES_GROUDON:
+        return JADE_LEGEND_GROUDON;
+    case SPECIES_RAYQUAZA:
+        return JADE_LEGEND_RAYQUAZA;
+    default:
+        return 0;
+    }
+}
+
+static u32 LegendDefeatFlag(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_KYOGRE:
+        return FLAG_DEFEATED_KYOGRE;
+    case SPECIES_GROUDON:
+        return FLAG_DEFEATED_GROUDON;
+    default:
+        return FLAG_DEFEATED_RAYQUAZA;
+    }
+}
+
+// Caught (the Pokédex says so), or, in a Nuzlocke run, defeated (user, 2026-12-24). Vanilla's FLAG_DEFEATED_* are
+// set on a catch too, so they alone can't tell the two apart.
+bool32 JadeTheta_IsLegendDone(u32 species)
+{
+    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+        return TRUE;
+    return FlagGet(FLAG_JADE_NUZLOCKE) && FlagGet(LegendDefeatFlag(species));
+}
+
+// special, after a won battle with Kyogre (Marine Cave), Groudon (Terra Cave) or quest 4's Rayquaza: VAR_0x8004 =
+// the species. Outside a Nuzlocke run it waits to return; each new defeat starts the count again.
+void JadeTheta_OnLegendDefeated(void)
+{
+    u32 bit = LegendBit(gSpecialVar_0x8004);
+
+    if (bit == 0 || FlagGet(FLAG_JADE_NUZLOCKE))
+        return;
+    VarSet(VAR_JADE_LEGEND_RETURN, (VarGet(VAR_JADE_LEGEND_RETURN) & JADE_LEGEND_PENDING_MASK) | bit);
+}
+
+// Every step: JADE_LEGEND_RETURN_STEPS after the last defeat, the waiting legends' FLAG_DEFEATED_* are cleared. Kyogre
+// and Groudon then come back the vanilla way (the Weather Institute's scientist starts the abnormal weather for the
+// one not defeated); Rayquaza is back on Sky Pillar's summit.
+void JadeTheta_StepLegendReturns(void)
+{
+    u32 value = VarGet(VAR_JADE_LEGEND_RETURN);
+    u32 pending = value & JADE_LEGEND_PENDING_MASK;
+    u32 steps = value >> JADE_LEGEND_STEP_SHIFT;
+
+    if (pending == 0)
+        return;
+    if (++steps < JADE_LEGEND_RETURN_STEPS)
+    {
+        VarSet(VAR_JADE_LEGEND_RETURN, pending | (steps << JADE_LEGEND_STEP_SHIFT));
+        return;
+    }
+    if (pending & JADE_LEGEND_KYOGRE)
+        FlagClear(FLAG_DEFEATED_KYOGRE);
+    if (pending & JADE_LEGEND_GROUDON)
+        FlagClear(FLAG_DEFEATED_GROUDON);
+    if (pending & JADE_LEGEND_RAYQUAZA)
+        FlagClear(FLAG_DEFEATED_RAYQUAZA);
+    VarSet(VAR_JADE_LEGEND_RETURN, 0);
+}

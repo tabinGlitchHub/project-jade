@@ -476,6 +476,9 @@ const u32 gTrainerFrontPic_Scott[] = INCGFX_U32("graphics/trainers/front_pics/sc
 const u16 gTrainerPalette_Scott[] = INCGFX_U16("graphics/trainers/front_pics/scott.png", ".gbapal");
 const u32 gTrainerFrontPic_DrakeOrange[] = INCGFX_U32("graphics/trainers/front_pics/drake_orange.png", ".4bpp.smol");
 const u16 gTrainerPalette_DrakeOrange[] = INCGFX_U16("graphics/trainers/front_pics/drake_orange.png", ".gbapal");
+// Project Jade (G10-k, art A2): Zinnia
+const u32 gTrainerFrontPic_Zinnia[] = INCGFX_U32("graphics/trainers/front_pics/zinnia.png", ".4bpp.smol");
+const u16 gTrainerPalette_Zinnia[] = INCGFX_U16("graphics/trainers/front_pics/zinnia.png", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
@@ -1245,5 +1248,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_DRAKE_ORANGE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DrakeOrange, gTrainerPalette_DrakeOrange),
+    },
+    [TRAINER_PIC_ZINNIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Zinnia, gTrainerPalette_Zinnia),
     },
 };

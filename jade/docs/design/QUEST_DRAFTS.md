@@ -687,3 +687,372 @@ Notes: Mood: tense, then a cheer for the fight, then quiet and a little eerie fo
   (for example its OT ID) that the Nuzlocke code skips.
 - Tabitha's trainer script is replaced by the scene; his vanilla intro is dropped, his defeat and post-battle lines
   are kept (beats 1 and 16 of stage 2).
+
+---
+
+## 5. The Theta chapter (post-game): Zinnia, Rayquaza and Theta-Deoxys
+
+The user's storyboard (2026-12-24, G10-k); the plan, open questions (O1–O15) and build chunks are in
+[THETA_CHAPTER.md](THETA_CHAPTER.md). Claude's details, open to change: the draft lines below, the quest titles,
+the Director NPC, Zinnia's recognition line and the Aster lines (§4 there). Places assume the recommended answers:
+the Space Center in **Mossdeep** (O1), Cozmo on Meteor Falls 1F (O12), the den in B1F 2R (O3).
+
+Four quests, all Main. Story var `VAR_JADE_THETA` (THETA_CHAPTER §6).
+
+```
+QUEST: Falling stars   [Main]   id: QUEST_JADE_THETA_1
+Log line: Prof. Cozmo needs a guard in Meteor Falls.
+Description: Meteorites keep falling all over Hoenn. Prof. Cozmo wants samples from Meteor Falls, and its deep
+  caves are no place for a scientist.
+In the log: hidden until it starts
+Giver: object (a PokéNav call from Prof. Cozmo)
+Offer: "COZMO: H-hello? {PLAYER}? It's
+        COZMO, from FALLARBOR!
+
+        Meteorites are falling all over
+        HOENN. Far too many of them!
+
+        My wife and I are collecting
+        samples in METEOR FALLS.
+
+        But the POKéMON deep inside are
+        so strong... Could you come?"
+Unlocks when: all of: game clear; about 300 steps after becoming champion (the Hall of Fame; user, 2026-12-24)
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Meet Prof. Cozmo in Meteor Falls
+  Where: Meteor Falls 1F 1R, under the shaft of light (meeting 4's spot)
+  Succeeds when: talk to Cozmo
+  Cutscene "Sample hunting" (talking to Cozmo):
+    1. Cozmo faces player, shows emote "!"
+    2. Cozmo says: "{PLAYER}! You came!
+
+                    Look at these. Every rock here
+                    is fresh from the sky.
+
+                    Something up there is breaking
+                    apart, and it's coming our way.
+
+                    We need one last sample, from
+                    deep in the caves below.
+
+                    But a SHELGON has made its den
+                    right on top of it!
+
+                    Could you fetch it for me? We'll
+                    wait here, where it's safe."
+    3. Cozmo's wife says: "Do be careful. That SHELGON
+                           won't give up its den lightly."
+  Then: moves the quest to stage 2
+
+Stage 2: Find the last sample
+  Where: Meteor Falls B1F 2R (behind the waterfall), the Shelgon's den, away from the Jirachi
+  Succeeds when: pick up the METEOR SAMPLE
+  Fails when: whited out (restart the stage: the Shelgon is back)
+  Cutscene "The den" (talking to the Shelgon):
+    1. Pokémon (Shelgon) cry, shows emote "!"
+    2. screen says: "The SHELGON is guarding a
+                     glowing rock!"
+    3. battle: ENC_THETA_SHELGON
+    4. (won or caught) screen says: "The den is clear."   note: the item ball behind it appears
+  Then, on the item ball: "{PLAYER} found the METEOR SAMPLE!" (key item); moves the quest to stage 3
+  Encounter: ENC_THETA_SHELGON
+
+Stage 3: Bring the sample to Cozmo
+  Where: Meteor Falls 1F 1R
+  Succeeds when: talk to Cozmo holding the METEOR SAMPLE
+  Cutscene "Not from here" (talking to Cozmo):
+    1. Cozmo says: "That's it! May I...?
+
+                    ...This is no ordinary rock.
+                    It's warm. Almost alive.
+
+                    My instruments can't read it.
+                    But the SPACE CENTER's can!
+
+                    Please take it to the SPACE
+                    CENTER in MOSSDEEP.
+
+                    Tell them COZMO sent you. I'll
+                    call ahead!"
+Rewards: follow-up QUEST_JADE_THETA_2 (acquired as this talk ends: the player holds the sample)
+Notes: Cozmo stays polite and flustered, as in vanilla. His wife is the woman from his house in Fallarbor.
+
+ENCOUNTER: The den's Shelgon   [event]   id: ENC_THETA_SHELGON
+Shelgon Lv55 at Meteor Falls B1F 2R, its den, facing down
+Appears when: QUEST_JADE_THETA_1 at stage 2; after: gone once beaten or caught
+Set: Dragon Claw, Zen Headbutt, Iron Defense, Protect; Rock Head; holding an Eviolite; IVs 31
+  (suggested; Hard/Radical boost its level as G19-d does for rogues)
+Battle: catchable y, can run y, HP floor none, flees n; defeating or catching it both clear the den (user,
+  2026-12-24); a normal static under N-11 (Nuzlocke)
+Text: "Gruuh!"
+```
+
+```
+QUEST: Written in the stars   [Main]   id: QUEST_JADE_THETA_2
+Log line: Take Cozmo's sample to the Space Center.
+Description: Prof. Cozmo's meteorite sample is like nothing he's seen. The Mossdeep Space Center can analyse it.
+In the log: hidden until it starts
+Giver: existing NPC Prof. Cozmo (Meteor Falls 1F 1R, the end of QUEST_JADE_THETA_1)
+Offer: (quest 1, stage 3's lines)
+Unlocks when: QUEST_JADE_THETA_1 done
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none (a delivery: the METEOR SAMPLE to the Director)
+
+Stage 1: Take the sample to the Space Center
+  Where: Mossdeep Space Center 2F, the Director (new NPC, an existing sprite, O4)
+  Succeeds when: talk to the Director
+  Cutscene "Hand-over" (talking to the Director):
+    1. Director says: "Ah, you must be {PLAYER}.
+                       PROF. COZMO called ahead.
+
+                       So this is the sample... Hmm!
+                       Hmm, hmm. Fascinating.
+
+                       The analysis will take a while.
+                       We'll call you when we know more."
+    2. takes the METEOR SAMPLE
+  Then: moves the quest to stage 2
+
+Stage 2: Wait for the Space Center's call
+  Where: anywhere
+  Succeeds when: 500 steps since the stage started (the PokéNav call below)
+  Cutscene "The call" (a PokéNav call when the steps run out, as vanilla's Wally call):
+    1. Director says: "{PLAYER}! It's the SPACE
+                       CENTER! Come back at once.
+
+                       It's about your sample. This
+                       can't wait!"
+  Then: moves the quest to stage 3
+
+Stage 3: Hurry back to the Space Center
+  Where: Mossdeep Space Center 2F
+  Succeeds when: the cutscene below ends
+  Cutscene "The briefing" (entering 2F):
+    Objects: the Director, two scientists, Cozmo, and a third scientist at the back (Zinnia in disguise).
+    1. Cozmo says: "{PLAYER}! Thank goodness."
+    2. Director says: "Your sample carries a virus. One
+                       that isn't from this world.
+
+                       And there's worse. A huge meteor
+                       with the same signature...
+
+                       ...is heading for HOENN. Fast."
+    3. a scientist says: "If we launch rockets in time,
+                          we might push it off course!"
+    4. the third scientist says: "Rockets won't touch it."
+    5. everyone faces the third scientist; shows emote "!"
+    6. the third scientist says: "That's no ordinary meteor.
+                                  Something's riding it."
+    7. the third scientist spins (faces left, right, up, down quickly), disappears (poof); Zinnia appears on the
+       same tile (poof), Whismur beside her   note: meeting 6's disguise drop
+    8. Zinnia says: "Hey there, kid. Remember the
+                     MAGMA HIDEOUT?
+
+                     I'm ZINNIA. Of the DRACONIDS,
+                     keeper of the dragon guardians.
+
+                     Only one POKéMON can stop what's
+                     coming. RAYQUAZA, lord of the sky.
+
+                     Meet me at the top of SKY PILLAR.
+                     Don't keep the Dragon Lord waiting."
+    9. Zinnia walks a path out (fast), disappears   note: she storms off; Whismur hurries after her
+   10. Director says: "...Rockets would take days we
+                       don't have.
+
+                       If she's right, it's in your
+                       hands now, {PLAYER}.
+
+                       The best we can give you is
+                       this. Our SPACE SUIT."
+   11. gives the SPACE SUIT (key item)
+   12. Cozmo says: "Good luck, {PLAYER}. All of
+                    HOENN is counting on you."
+Rewards: SPACE SUIT; follow-up QUEST_JADE_THETA_3 (acquired as Zinnia storms off)
+Notes: the first time her name is said in the game (G10-b).
+```
+
+```
+QUEST: The Dragon Lord   [Main]   id: QUEST_JADE_THETA_3
+Log line: Zinnia waits at the top of Sky Pillar.
+Description: A meteor carrying something alive is falling toward Hoenn. Zinnia of the Draconids says only
+  Rayquaza can stop it.
+In the log: hidden until it starts
+Giver: Zinnia (Space Center 2F, the end of QUEST_JADE_THETA_2)
+Offer: (quest 2, stage 3's lines)
+Unlocks when: QUEST_JADE_THETA_2 done
+Pausable: no   Can fail: yes, on fail (white out): restart the current stage (stage 2 and 3: see O9)   Repeat: once
+Fetch form: none
+
+Stage 1: Meet Zinnia at the top of Sky Pillar
+  Where: Sky Pillar's summit
+  Succeeds when: the cutscene below ends
+  Cutscene "The keeper's duty" (stepping onto the summit):
+    Objects: Rayquaza (vanilla's big sprite, awake), Zinnia facing it, Whismur beside her.
+    1. Zinnia faces player; says: "There you are, kid.
+
+                                   My people, the DRACONIDS, have
+                                   watched over this tower forever.
+
+                                   Over RAYQUAZA. Over all the
+                                   dragon guardians."
+    2. (only if the player has their Lati partner) Zinnia says: "Even your LATI... The EON
+                                                                 guardians chose you before I did."
+    3. Zinnia says: "Long ago, something fell from
+                     the stars. Our keeper, ASTER,
+
+                     rode the Dragon Lord up to meet
+                     it. RAYQUAZA came back.
+
+                     ...She didn't."
+    4. Zinnia faces Whismur; says: "Right, ASTER? ...I named this
+                                    one after her."
+    5. Zinnia faces player; says: "Now it's back. Stronger. We call
+                                   it THETA.
+
+                                   It hurt the Dragon Lord before
+                                   you ever got here.
+
+                                   My turn now. Ride up, hit it
+                                   with everything, don't come back.
+
+                                   That's what keepers do. And I'm
+                                   ready for it."
+    6. Rayquaza cry, screen shakes; Rayquaza faces player; player shows emote "!"
+    7. Zinnia shows emote "!"; says: "...You're choosing the KID?"
+    8. Zinnia shows emote "..."; says: "That ZORUA chose you too, didn't
+                                        it? Ran right past me, to you.
+
+                                        ...Fine. But I won't send you
+                                        up there on faith.
+
+                                        Show me you can come back down.
+                                        Battle me!"
+       note: if Zorua is in the party it cries and shows a heart before her last box
+    9. battle: TRAINER_JADE_ZINNIA (all Dragon types: Normal 5 Pokémon with Mega Salamence; Hard and Radical 6,
+       the sixth a Mega Dragonite, Salamence plain; user, 2026-12-24)
+  Fails when: whited out (restart the stage: the whole scene plays again; user, 2026-12-24)
+  Then: moves the quest to stage 2
+
+Stage 2: Ride with Rayquaza
+  Where: Sky Pillar's summit
+  Succeeds when: the cutscene below ends
+  Cutscene "Approval" (right after the win):
+    1. Zinnia says: "Hahaha! Okay, okay. You win.
+
+                     Go on. The Dragon Lord's waiting.
+
+                     And kid... come back down.
+                     Promise me."
+    2. Zinnia says: "Here. You'll need this up there.
+                     My spare MEGA RING."
+       gives the MEGA RING (ITEM_MEGA_RING; user, 2026-12-24); screen says: "{PLAYER} can now use MEGA
+                                                                               EVOLUTION!"
+       note: Mega Evolution is open for the player from here on (user, 2026-12-24); Mega Stones get placed later
+    3. Zinnia says: "Rest up first. The Dragon Lord
+                     won't wait long."
+       the party is healed (Claude's, O9)
+    4. (party full) screen says: "Your party is full. Send one
+                                  POKéMON to the PC for RAYQUAZA."
+       screen: choose a party member; "{STR_VAR_1} was sent to the PC."
+       note: it stays in the PC afterwards (user, 2026-12-24)
+    5. screen says: "RAYQUAZA joined your party!"   note: as the lead, for this battle only; Lv70, Dragon Ascent,
+       Dragon Dance, Dragon Rush, Tailwind (user)
+    6. Rayquaza lowers its head; player walks onto it (the riding sprite); they rise; screen fades to white
+    7. the meteor run (THETA_CHAPTER §8b): Rayquaza flies north through space; the player dodges meteors or boosts
+       through them with A; it ends at the great meteor
+    8. warps to the space map
+  Then: moves the quest to stage 3
+
+Stage 3: Stop the meteor
+  Where: space (new map)
+  Succeeds when: catch ENC_THETA_DEOXYS
+  Fails when: lost the battle: no white-out; the party is healed and the cutscene "Above the sky" plays again
+    (user, 2026-12-24: back to the start of the space scene; the meteor run isn't replayed)
+  Cutscene "Above the sky" (entering the map):
+    1. screen fades in: stars, the Earth below; the player on Rayquaza
+    2. camera pans to the great meteor coming in; screen shakes   note: shorter after the meteor run
+    3. camera pans back; the player floats free in the space suit; Rayquaza cry
+       note: Rayquaza goes alone (the user's beat); this is what the suit is for
+    4. Rayquaza flies at the meteor and off the screen (fast), a green streak behind it: Dragon Ascent
+    5. the meteor shatters: white flash, screen shakes, fragments fly
+    6. Rayquaza flies back into view, glowing; its palette pulses (meeting 7's) and it becomes Mega Rayquaza
+    7. from the fragments, the dark orb from meeting 4's vision; Pokémon (Theta-Deoxys) appears (poof); cry
+    8. player shows emote "!"
+    9. battle: ENC_THETA_DEOXYS
+  Cutscene "Home" (after the catch):
+    1. screen flashes black; warps to Sky Pillar's summit; Rayquaza (normal form) beside the player
+    2. Zinnia walks a path to the player (fast); shows the happy-tears emote
+    3. Zinnia says: "You came back! You actually
+                     came back...
+
+                     Hah. Look at me. Don't you dare
+                     tell anyone, kid.
+
+                     The Dragon Lord's taken a liking
+                     to you. Challenge it someday."
+    4. Rayquaza cry; flies away (vanilla's fly-off)
+    5. screen says: "RAYQUAZA flew off to clear the
+                     sky of the meteor's debris."
+       note: the borrowed Rayquaza leaves the party; the Pokémon sent to the PC stays there (user)
+    6. a PokéNav call: Director says: "{PLAYER}! The meteor is gone from
+                                       every screen we have!
+
+                                       On behalf of the SPACE CENTER,
+                                       and all of HOENN: thank you!"
+    7. Zinnia says: "Here. My people would want you
+                     to have this."
+    8. gives a MASTER BALL
+    9. Zinnia shows the wink emote; says: "A keeper's blessing. Guess I need
+                                           a new purpose now, huh?"
+   10. Zinnia walks a path down the stairs, disappears (O14)
+  Encounter: ENC_THETA_DEOXYS
+Rewards: the Key Stone (Mega Evolution), Theta-Deoxys (caught, holding the Cosmic Rune), MASTER BALL; later
+  QUEST_JADE_THETA_4
+Notes: ORAS's last line for Zinnia ("find your own purpose") moves into her own mouth (beat 9).
+
+ENCOUNTER: Theta-Deoxys   [event]   id: ENC_THETA_DEOXYS
+SPECIES_DEOXYS_THETA Lv70 on Normal, 77 on Hard, 84 on Radical (and Easy 70) in space, above the meteor's fragments
+Appears when: QUEST_JADE_THETA_3 at stage 3; after: joins the player (the catch)
+Set: Psycho Boost, Cosmic Power, Recover, Giga Impact (user, 2026-12-24); holding the Cosmic Rune (Cosmic Reversion);
+  4 random IVs of 31 (user)
+Battle: catchable y (mandatory), can run n, HP floor 1%, flees n; at the floor any ball catches (user); a Cherish Ball
+  when the bag has none; not a Nuzlocke encounter; the player's lead is the borrowed Mega Rayquaza (O7), whose faint
+  is no death; music MUS_RG_VS_DEOXYS
+Text: (its cry)
+```
+
+```
+QUEST: A distant roar   [Main]   id: QUEST_JADE_THETA_4
+Log line: Something calls from the top of Sky Pillar.
+Description: With Kyogre and Groudon caught, a roar from the sky calls you back to Sky Pillar.
+In the log: hidden until it starts
+Giver: object (a message on the screen)
+Offer: screen says: "A distant roar in the sky
+                     calls you…"
+  note: shown in the field after the second of Kyogre and Groudon is caught, or right after QUEST_JADE_THETA_3 if
+  both already are
+Unlocks when: all of: QUEST_JADE_THETA_3 done; Kyogre caught; Groudon caught (Nuzlocke: defeated counts; user,
+  2026-12-24. In a normal run a defeated Kyogre or Groudon comes back after 500 steps to be caught)
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Answer the call at the top of Sky Pillar
+  Where: Sky Pillar's summit
+  Succeeds when: catch (or defeat, O11) ENC_THETA_RAYQUAZA
+  Cutscene "It remembers" (talking to Rayquaza):
+    1. Rayquaza cry; faces player
+    2. screen says: "RAYQUAZA remembers you!"
+    3. battle: ENC_THETA_RAYQUAZA
+Rewards: Rayquaza (if caught)
+
+ENCOUNTER: Rayquaza   [event]   id: ENC_THETA_RAYQUAZA
+Rayquaza Lv70 at Sky Pillar's summit (vanilla's spot), facing down
+Appears when: QUEST_JADE_THETA_4 active; after: until caught (a defeat: back after 500 steps, like Kyogre and
+  Groudon; user, 2026-12-24)
+Set: vanilla's
+Battle: catchable y, can run y, HP floor none; a normal static under N-11
+Text: (its cry)
+```

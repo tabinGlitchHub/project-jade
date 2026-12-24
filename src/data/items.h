@@ -14770,6 +14770,40 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_CosmicRune,
         .iconPalette = gItemIconPalette_CosmicRune,
     },
+
+    [ITEM_METEOR_SAMPLE] = // Project Jade (G10-k)
+    {
+        .name = ITEM_NAME("Meteor Sample"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A meteorite chip\n"
+            "from Meteor Falls.\n"
+            "It feels faintly\n"
+            "warm, almost alive."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MeteorSample,
+        .iconPalette = gItemIconPalette_MeteorSample,
+    },
+
+    [ITEM_SPACE_SUIT] = // Project Jade (G10-k)
+    {
+        .name = ITEM_NAME("Space Suit"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A suit from the\n"
+            "Mossdeep Space\n"
+            "Center, made to\n"
+            "survive in space."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SpaceSuit,
+        .iconPalette = gItemIconPalette_SpaceSuit,
+    },
 };
 
 #undef ITEM_NAME

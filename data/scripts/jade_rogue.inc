@@ -1817,6 +1817,7 @@ JadeRogue_EventScript_SkyPillarKeepAsleep::
 
 @ The sleeping Rayquaza's talk script (vanilla had none: before its awakening, talking to it does nothing).
 JadeRogue_EventScript_RayquazaSlumbers::
+	goto_if_eq VAR_JADE_THETA, JADE_THETA_PROVEN, JadeTheta_EventScript_SummitRayquaza @ G10-k: awake for the Theta chapter
 	goto_if_lt VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN, JadeRogue_EventScript_SlumbersEnd
 	lock
 	msgbox JadeRogue_Text_RayquazaSlumbers, MSGBOX_DEFAULT

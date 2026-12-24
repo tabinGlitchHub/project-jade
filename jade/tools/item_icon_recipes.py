@@ -5,7 +5,7 @@ usually built with pixel_icon's shapes and ramps. Keep the body inside 1..22 so 
 colours, and keep colours on the GBA grid (multiples of 8). A recipe may take keyword options (e.g. a tint) to
 compare variants; `draw` calls it with none.
 """
-from pixel_icon import Icon, ell, poly, rect
+from pixel_icon import GREEN, RED, STEEL, WHITE, Icon, ell, poly, rect, rrect
 
 # Meteorite tints (darkest, dark, base, light), lit from the top left.
 ROCK_TINTS = {
@@ -76,4 +76,51 @@ def cosmic_rune(tint="indigo"):
     icon.solid({(x, y) for (x, y) in ring if y <= 7 or (x <= 8 and y <= 12)}, glow)
     # A star speck off the rock's top right, drawn after the outline so it floats.
     icon.solid({(22, 1), (21, 2), (22, 2), (23, 2), (22, 3)}, STAR, post=True)
+    return icon.image()
+
+
+GLASS = ((120, 152, 176), (184, 216, 232), (232, 248, 248))
+CORK = ((112, 72, 40), (168, 112, 64), (208, 160, 104))
+VISOR = ((24, 32, 72), (40, 64, 128), (120, 168, 232))
+
+
+def meteor_sample():
+    """Meteor Sample (G10-k): Prof. Cozmo's sample vial, a cork on top, with a chip of the indigo space rock inside
+    that glows psychic pink (the virus the Space Center finds)."""
+    icon = Icon()
+    glass = rrect(7, 6, 16, 21, 3)
+    icon.shade(glass, GLASS)
+    # The glass's highlight streak and a darker back wall, so it reads as a tube.
+    icon.solid(rect(9, 8, 9, 17), GLASS[2])
+    icon.solid(rect(14, 8, 14, 18), GLASS[0])
+    icon.shade(rrect(8, 2, 15, 6, 1), CORK)
+    icon.solid(rect(7, 6, 16, 6), CORK[0])  # the cork's lip
+    chip = poly([(10, 14), (13, 13), (15, 15), (14, 19), (11, 20), (9, 18)])
+    chip = {(x, y) for (x, y) in chip if 8 <= x <= 15 and 12 <= y <= 20}
+    _rock(icon, chip, ROCK_TINTS["indigo"])
+    shade, base, glow = PSYCHIC_PINK
+    icon.solid({(12, 16), (11, 17), (12, 17)}, base)
+    icon.solid({(13, 15)}, glow)
+    # Two glints of the glow on the glass above the chip.
+    icon.solid({(12, 11), (11, 12)}, PSYCHIC_PINK[2])
+    return icon.image()
+
+
+def space_suit():
+    """Space Suit (G10-k): the Space Center's suit, a white helmet with a dark blue visor over the suit's shoulders,
+    a chest panel with a red and a green light."""
+    icon = Icon()
+    body = rrect(3, 13, 20, 22, 3)
+    icon.shade(body, WHITE)
+    icon.solid(rect(11, 14, 12, 22), WHITE[0])  # the zip down the front
+    helmet = ell(5, 1, 18, 14)
+    icon.shade(helmet, WHITE)
+    visor = ell(7, 4, 16, 11)
+    icon.shade(visor, VISOR)
+    icon.solid({(9, 5), (10, 5), (8, 6), (9, 6)}, VISOR[2])  # the visor's glint
+    icon.solid(rect(6, 13, 17, 13), STEEL[0])  # the neck ring
+    panel = rect(6, 16, 9, 19)
+    icon.solid(panel, STEEL[1])
+    icon.solid({(7, 17)}, RED[1])
+    icon.solid({(8, 18)}, GREEN[1])
     return icon.image()

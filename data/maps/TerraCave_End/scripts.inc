@@ -50,6 +50,8 @@ TerraCave_End_EventScript_Groudon::
 TerraCave_End_EventScript_DefeatedGroudon::
 	setvar VAR_SHOULD_END_ABNORMAL_WEATHER, 1
 	setflag FLAG_DEFEATED_GROUDON
+	setvar VAR_0x8004, SPECIES_GROUDON @ Project Jade (G10-k, T9): outside a Nuzlocke run it comes back 500 steps later
+	special JadeTheta_OnLegendDefeated
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

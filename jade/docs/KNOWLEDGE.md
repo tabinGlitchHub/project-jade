@@ -58,7 +58,7 @@ ROM, never as a ROM.
 | Maps, events, warps | `data/maps/<Map>/map.json` + `scripts.inc` | Use Porymap |
 | Event scripts | `data/maps/*/scripts.inc`, `data/scripts/*.inc` | Macro-assembly script language |
 | Text | `data/text/*.inc`, `src/strings.c`, `src/battle_message.c` | |
-| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB, and the Fairy TM gifts (G6-b) 0x2AC–0x2AD (Lisia's TM: `FLAG_JADE_GIFT_TM_DAZZLING_GLEAM`, 0x4F9, goal 7); a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
+| Flags / vars | `include/constants/flags.h`, `vars.h` | 375 `FLAG_UNUSED_0x…` and 23 `VAR_UNUSED_0x…` free in 1.18.0; Project Jade uses 0x20–0x24 by hand (`FLAG_JADE_*`, `FLAG_HIDE_NEW_MAUVILLE_MAGNEZONE`, `FLAG_HIDE_ROUTE113_CUBONE`); from 0x25 up, `placements apply` renames free flags to `FLAG_JADE_STATIC_<n>_HIDE`/`_CAUGHT` (ids in `jade/data/static_registry.json`). The event tickets reuse vanilla `FLAG_RECEIVED_*` and `FLAG_ENABLE_SHIP_*` (G3-i). The evolution item gifts (`data/scripts/jade_gifts.inc`, G3-j) use `FLAG_JADE_GIFT_*` at 0x2A0–0x2AB, and the Fairy TM gifts (G6-b) 0x2AC–0x2AD (Lisia's TM: `FLAG_JADE_GIFT_TM_DAZZLING_GLEAM`, 0x4F9, goal 7); a gift is a `jade_gift` macro line that the NPC's script `call`s, and `jade.py avail` reads those lines as item sources. Side stories (goal 10) take one story var each and name their flags by hand: the rogue Zorua uses `VAR_JADE_ROGUE_ZORUA` (0x4083) and `FLAG_JADE_CHASE_BATTLE` (0x4D, also `WE_FLAG_NO_CATCHING`); the Theta chapter uses `VAR_JADE_THETA` (0x40B8) and `VAR_JADE_THETA_STEPS` (0x40BB); a renamed flag is no longer `FLAG_UNUSED_…`, so `placements apply` won't hand it out |
 | New game init | `src/new_game.c` (`NewGameInitData`) | Ends with `JadeRunSettings_ApplyPending()` (goal 5) |
 | New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
 | Options menu | `src/option_menu.c` | Scrolls (7 rows visible). Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
@@ -110,6 +110,14 @@ ROM, never as a ROM.
 - The page reads the original from that comment, so it always compares with the pre-edit team.
 - Trainer Pokémon abilities must be one of the species' three: `SetCorrectAbilityNum` asserts otherwise.
   No Ability line = slot 1 (`B_TRAINER_MON_RANDOM_ABILITY 0`); no Nature line = Hardy.
+- Stale abilities fix themselves (G6-g): `jade/tools/ability_fix.py` runs in every `jade.py build` (after the
+  dump, then a second make when it changed a team), `trainers apply` and `trainers check` (in memory). A Pokémon whose
+  ability its species lost (an `abilities` edit in movepools.json) gets the best-scoring legal one, in trainers.json and
+  in the unmarked blocks of trainers.party. Scores: `BASE` (the ability alone) plus the set's rules in `score()`. A
+  status-orb holder whose new ability ignores the status gets Leftovers. `review:` lines (weather it set or used,
+  immunity to a partner's spread move, a fit 1.5 below the old ability) need a human team change: Claude reworks those
+  teams on sight. Log: `jade/reports/ability_fixes.md`, newest run first. `py jade/tools/ability_fix.py --dry-run`
+  shows what it would do. When the user's open trainers page saves stale data, the next apply fixes it again.
 - The team column's blue "when" box explains each rematch family's fights. **Rematch rules (vanilla Emerald, unchanged):**
   - **Route trainers:** Rematch 1 needs `OW_REMATCH_BADGE_COUNT` (5) badges and the trainer registered in the
     PokéNav. It comes from a 31% roll on entering their map after 255 steps, or from a phone call.
@@ -507,6 +515,58 @@ ROM, never as a ROM.
   game restarts (the first Lisia playtest, 2026-12-21). Emerald's Cooltrainers are `OBJ_EVENT_GFX_MAN_3` and
   `OBJ_EVENT_GFX_WOMAN_5`. `test/jade_map_objects.c` checks every Emerald map's objects.
 
+#### The Theta chapter (G10-k; post-game; T0–T4, T9, T10 built 2026-12-24)
+- Plan, stages and chunks: `jade/docs/design/THETA_CHAPTER.md`; flow 97; quest blocks `QUEST_DRAFTS.md` §5.
+- **State:** `VAR_JADE_THETA` (0x40B8) holds the stage (`JADE_THETA_*`, `include/constants/jade_theta.h`, included
+  by `data/event_scripts.s`); `VAR_JADE_THETA_STEPS` (0x40BB) counts steps toward the next call. Scripts:
+  `data/scripts/jade_theta.inc`; engine: `src/jade_theta.c`.
+- **The two calls:** `JadeTheta_GetStepScript` runs on every field step, right after the League's calls in
+  `TryStartStepCountScript` (`field_control_avatar.c`). At stage NONE with `FLAG_SYS_GAME_CLEAR` it counts to 300
+  (Prof. Cozmo); at ANALYSING to 500 (the Space Center's Director). Steps count anywhere and the call rings
+  anywhere: **quest calls ring wherever the player is; only a call that starts its own countdown (the League's
+  challenger call) waits for a town, city or route** (user, 2026-12-24, G19-h). The call's script (`pokenavcall`) moves the stage on (CALLED, URGENT) and the
+  counter goes back to 0. A save that cleared the game before this build starts counting at its first step.
+- **Key items:** `ITEM_METEOR_SAMPLE` (927) and `ITEM_SPACE_SUIT` (928), `POCKET_KEY_ITEMS`, importance 1, icons
+  drawn by `item_icon.py draw meteor_sample` / `space_suit` (`item_icon_recipes.py`).
+- **Meteor Falls (T1):** Cozmo (`LOCALID_METEOR_FALLS_THETA_COZMO`, 25,13, FLAG_TEMP_13) and his wife (27,13,
+  FLAG_TEMP_14) stand in 1F 1R from CALLED to DELIVER (`JadeTheta_EventScript_MeteorSetup`, ON_TRANSITION). The den is
+  B1F 2R's top ledge: the Shelgon (4,4, FLAG_TEMP_11, a static at `JadeTheta_ShelgonLevel()`: 55/61/66, read by
+  `special JadeTheta_GetShelgonLevel` into `VAR_0x8004` for `createmon`) shows at FETCH; caught or defeated gives
+  DEN_CLEAR and the sample's item ball (4,3, FLAG_TEMP_12) until it is picked up. A loss leaves FETCH.
+- **The Space Center (T2, T3):** 2F, `JadeTheta_EventScript_SpaceCenterSetup` (ON_TRANSITION): the Director (9,2,
+  FLAG_TEMP_11) from DELIVER on; at URGENT the staff (7–8,2), Cozmo (10,2) and the disguised scientist (6,3) for the
+  ON_FRAME `JadeTheta_EventScript_Briefing`, which swaps the disguise for Zinnia (6,3) and Whismur (5,3) with
+  `addobject` (FLAG_TEMP_16/17 are never cleared by the setup), sends them down the stairs, gives the SPACE SUIT and
+  sets TO_PILLAR. The player is walked from the stairs (13,1) to 12,3, so the scene must stay within x 5–19 on screen.
+- **Sky Pillar's summit (T4):** `JadeTheta_EventScript_SummitSetup` (ON_TRANSITION, after the rogue arc's
+  KeepAsleep) shows Zinnia (14,9, FLAG_TEMP_15) and Whismur (13,9, FLAG_TEMP_16) from TO_PILLAR to PROVEN, with the
+  sleeping Rayquaza (14,7); at PROVEN Rayquaza is awake (faces east) and talking to it goes to
+  `JadeTheta_EventScript_SummitRayquaza` (from `JadeRogue_EventScript_RayquazaSlumbers`). The ON_FRAME scene at
+  TO_PILLAR walks the player from the stairs (16,14) round the cracks to 14,11, pans the camera up two tiles, and ends
+  in `trainerbattle_no_intro TRAINER_JADE_ZINNIA` (VAR_LAST_TALKED set to her first). A loss whites out and replays it.
+  The win gives `ITEM_MEGA_RING` (Mega Evolution for the player: `HasPlayerUnlockedGimmick` checks the bag), heals,
+  sets PROVEN. **Zinnia the trainer:** id 865, class `TRAINER_CLASS_LOREKEEPER` (appended to the class enum, 50
+  money, Ultra Ball, `MUS_VS_CHAMPION` in `GetBattleBGM`), pic `TRAINER_PIC_ZINNIA` (`graphics/trainers/front_pics/zinnia.png`), the user's second, lower-resolution AI image (80x80 grid sampled 1:1, 15 colours, 8 rows and 5 columns of cloak and legs dropped so she stands 61 tall, the face untouched), by `jade/art/drafts/trainer_pics/zinnia_pic.py` (source in its git-ignored src/); Normal 5 in
+  `trainers.party`, Hard and Radical 6 in `trainers.json`. A trainer Mega-evolves when it holds its stone.
+- **Quest 4 (T9):** `JadeTheta_IsLegendDone(species)`: caught (the Pokédex), or defeated in a Nuzlocke run (vanilla's
+  `FLAG_DEFEATED_KYOGRE/GROUDON` are set on a catch too). At stage DONE the first step with both done runs
+  `JadeTheta_EventScript_DistantRoar` (anywhere) and sets ROAR. The summit is empty from DONE on except at ROAR,
+  where vanilla's battle Rayquaza (14,6) waits unless `FLAG_DEFEATED_RAYQUAZA`; vanilla's
+  `SkyPillar_Top_EventScript_Rayquaza` goes to `JadeTheta_EventScript_RoarRayquaza` ("RAYQUAZA remembers you!",
+  Lv70). Caught: RAYQUAZA_DONE; defeated in a Nuzlocke run: RAYQUAZA_DONE too. **The 500-step returns:** a won
+  battle with Kyogre (Marine Cave), Groudon (Terra Cave) or that Rayquaza calls `special JadeTheta_OnLegendDefeated`
+  (VAR_0x8004 = species); outside a Nuzlocke run `VAR_JADE_LEGEND_RETURN` (0x40DB; bits 0-2 pending, the rest a
+  step count shared by all) clears their `FLAG_DEFEATED_*` 500 steps after the last defeat. Kyogre and Groudon then
+  come back the vanilla way: the Weather Institute 2F scientist starts abnormal weather for the one not defeated.
+- **Birth Island (T10):** `BirthIsland_Exterior_EventScript_TryShowDeoxysPuzzle` hides the triangle before
+  RAYQUAZA_DONE. Its Deoxys is vanilla's (Lv30, no item; the expansion's 3 perfect IVs for legendaries already give
+  the user's "3 random IVs of 31"); no Cosmic Rune on its catch any more.
+- **Boots:** `play --cozmo` (Route 114, the call one step away), `--spacecenter` (1F, holding the sample at
+  DELIVER), `--briefing` (1F, at URGENT), `--zinnia` (Sky Pillar 5F below the stairs, at TO_PILLAR), `--roar` (the
+  same place at DONE with Kyogre and Groudon caught); headless replays `jade/tools/shot/theta_*.txt` (the first Up of a replay
+  only turns the player).
+- Tests: `test/jade_theta.c`.
+
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
 level (`GiveBoxMonInitialMoveset`), so a learnset change would also change its trainer's moves.
@@ -552,8 +612,9 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   Reversion! It unleashed its full potential!"). Without the rune Deoxys is a plain Normal Forme with Protean
   (movepool page). Knock Off, Trick, Thief and the like can't take it from any Deoxys forme or give it to one: a
   clause in `CanBattlerGetOrLoseItem` like the Ogerpon masks, because the upstream check only reads the current
-  forme's table. Catching Deoxys on Birth Island gives one (`EventScript_JadeGiveCosmicRune`, only if the bag has
-  none, so any later Deoxys encounter can call it). The story Meteorite (Meteor Falls, Cozmo) is a plain key item
+  forme's table. Catching Deoxys on Birth Island gave one until 2026-12-24; now the Theta chapter's Deoxys brings it
+  (T7) and Birth Island's Deoxys holds nothing and shows up only once quest 4's Rayquaza is caught (G10-k, T10).
+  `EventScript_JadeGiveCosmicRune` (only if the bag has none) is kept for that catch. The story Meteorite (Meteor Falls, Cozmo) is a plain key item
   now: its vanilla use (changing Deoxys's forme) is gone.
 - **Cosmic Reversion** (`ABILITY_COSMIC_REVERSION`, after the Gen 9 abilities) is Theta's ability. A status move
   puts Deoxys in Defense Forme before it acts, and it stays there until its next move (another status move keeps
@@ -614,7 +675,7 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   the bag's background and on black | two vanilla icons for scale): look at it before going on. Then
   `wire ITEM_X <file_name>` writes the `INCGFX` lines, the externs and the item's `iconPic`/`iconPalette`.
   `audit` lists items still borrowing another item's icon outside the shared families (potions, mints, plates…);
-  it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare),
+  it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare), Meteor Sample and Space Suit (drawn, G10-k),
   Red and Blue Orbs (re-adapted from the 80x80 art, `--colors 12`, saturation 1.1/1.4). The orbs overwrite the
   expansion's own `red_orb`/`blue_orb` files: on an upstream merge that touches them, keep ours.
 - **Mints in the shops** (G3-k): the 21 mints (`ITEM_LONELY_MINT`..`ITEM_SERIOUS_MINT`, the expansion's) cost 3,000

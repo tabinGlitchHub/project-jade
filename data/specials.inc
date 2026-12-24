@@ -669,3 +669,5 @@ gSpecials::
 	def_special JadeRiki_ResetEvsSpecial
 	def_special JadeBag_ConvertOwnedTm
 	def_special JadeBag_ConvertOwnedTmHidden
+	def_special JadeTheta_GetShelgonLevel
+	def_special JadeTheta_OnLegendDefeated

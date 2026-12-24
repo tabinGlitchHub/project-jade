@@ -601,6 +601,92 @@ Debug_EventScript_JadeSoarTest_Setup::
 	clearflag FLAG_JADE_PARTNER_LATIAS
 	return
 
+@ Project Jade (G10-k, Theta chapter T1): `jade.py play --cozmo` starts on Route 114 two steps below Meteor Falls'
+@ door, with the champion test's cleared game (Swampert has Surf and Waterfall) and the chapter's step counter one
+@ short of Prof. Cozmo's call. Meteor Falls' story (the Magma scene, rogue Zorua) is set as done.
+Debug_EventScript_JadeCozmoTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	msgbox Debug_Text_JadeCozmoTest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_JadeCozmoTest_Setup::
+	call Debug_EventScript_JadeChampionTest_Setup
+	setvar VAR_METEOR_FALLS_STATE, 1
+	setflag FLAG_MET_PROF_COZMO
+	setflag FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO
+	setflag FLAG_HIDE_METEOR_FALLS_TEAM_AQUA
+	setflag FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_JOINED
+	setflag FLAG_JADE_METEOR_STAR_PIECE
+	setvar VAR_JADE_THETA, JADE_THETA_NONE
+	setvar VAR_JADE_THETA_STEPS, JADE_THETA_COZMO_CALL_STEPS - 1
+	additem ITEM_ULTRA_BALL, 10
+	return
+
+@ G10-k T2/T3: `play --spacecenter` and `play --briefing`, in the Space Center 1F below the stairs (src/jade_dev.c).
+Debug_EventScript_JadeSpaceCenterTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_JADE_THETA, JADE_THETA_DELIVER
+	additem ITEM_METEOR_SAMPLE
+	msgbox Debug_Text_JadeSpaceCenterTest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_JadeBriefingTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_JADE_THETA, JADE_THETA_URGENT
+	msgbox Debug_Text_JadeBriefingTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ G10-k T4: `play --zinnia`, on Sky Pillar 5F below the stairs up (src/jade_dev.c). Sky Pillar as after Sootopolis.
+Debug_EventScript_JadeZinniaTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_JADE_THETA, JADE_THETA_TO_PILLAR
+	additem ITEM_SPACE_SUIT
+	msgbox Debug_Text_JadeZinniaTest, MSGBOX_DEFAULT
+	release
+	end
+
+@ G10-k T9: `play --roar`, the same place, the chapter over and Kyogre and Groudon caught (the PC: givemon).
+Debug_EventScript_JadeRoarTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_JADE_THETA, JADE_THETA_DONE
+	additem ITEM_MEGA_RING
+	givemon SPECIES_KYOGRE, 70
+	givemon SPECIES_GROUDON, 70
+	setflag FLAG_DEFEATED_KYOGRE
+	setflag FLAG_DEFEATED_GROUDON
+	msgbox Debug_Text_JadeRoarTest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_JadeRoarTest:
+	.string "Theta chapter test: KYOGRE and\n"
+	.string "GROUDON caught. Take a step.$"
+
+Debug_Text_JadeZinniaTest:
+	.string "Theta chapter test: ZINNIA waits\n"
+	.string "on the summit. Go upstairs.$"
+
+Debug_Text_JadeSpaceCenterTest:
+	.string "Theta chapter test: go upstairs and\n"
+	.string "give the sample to the DIRECTOR.$"
+
+Debug_Text_JadeBriefingTest:
+	.string "Theta chapter test: the SPACE\n"
+	.string "CENTER called. Go upstairs.$"
+
+Debug_Text_JadeCozmoTest:
+	.string "Theta chapter test: one step for\n"
+	.string "PROF. COZMO's call, then METEOR\l"
+	.string "FALLS. The Shelgon's den is in B1F.$"
+
 Debug_Text_JadeSoarTest:
 	.string "Soaring test: every place visited.\p"
 	.string "Use the EON FLUTE from the bag (or\n"

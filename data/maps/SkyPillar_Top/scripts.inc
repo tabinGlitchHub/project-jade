@@ -8,6 +8,7 @@ SkyPillar_Top_MapScripts::
 
 SkyPillar_Top_OnFrame:
 	map_script_2 VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_VISION, JadeRogue_EventScript_SkyVision @ Project Jade (G10-f): Zorua's vision
+	map_script_2 VAR_JADE_THETA, JADE_THETA_TO_PILLAR, JadeTheta_EventScript_Summit @ Project Jade (G10-k): Zinnia's battle
 	.2byte 0
 
 SkyPillar_Top_OnResume:
@@ -25,6 +26,7 @@ SkyPillar_Top_OnTransition:
 	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_SetCleanLayout
 	call_if_ge VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_TryShowRayquaza
 	call JadeRogue_EventScript_SkyPillarKeepAsleep @ Project Jade (G10-i): after vanilla's, so it wins
+	call JadeTheta_EventScript_SummitSetup @ Project Jade (G10-k): last, so it wins
 	end
 
 SkyPillar_Top_EventScript_SetCleanLayout::
@@ -50,6 +52,7 @@ SkyPillar_Top_EventScript_RayquazaFaceDown::
 	end
 
 SkyPillar_Top_EventScript_Rayquaza::
+	goto_if_eq VAR_JADE_THETA, JADE_THETA_ROAR, JadeTheta_EventScript_RoarRayquaza @ Project Jade (G10-k): quest 4
 	lockall
 	waitse
 	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER

@@ -23,6 +23,11 @@
 #define JADE_DEV_BOOT_DEOXYS 17 // `jade.py play --deoxys`: Route 101, a double battle to try Deoxys's Cosmic Reversion (G6-f)
 #define JADE_DEV_BOOT_BAG   18 // `jade.py play --bag`: Route 101, a varied party, an egg, TMs and berries to try the bag's party panel (G21-a)
 #define JADE_DEV_BOOT_EVOLVE 19 // `jade.py play --evolve`: Route 101, Bulbasaur and Charmander (Exp. Share) one point short of Lv16, a weak wild battle (G21-d)
+#define JADE_DEV_BOOT_COZMO 20 // `jade.py play --cozmo`: Route 114 below Meteor Falls, game cleared, Prof. Cozmo's call one step away (G10-k, Theta chapter T1)
+#define JADE_DEV_BOOT_SPACE_CENTER 21 // `jade.py play --spacecenter`: Space Center 1F below the stairs, holding Cozmo's sample (G10-k, Theta chapter T2)
+#define JADE_DEV_BOOT_BRIEFING 22 // `jade.py play --briefing`: Space Center 1F below the stairs, the urgent call just over (G10-k, Theta chapter T3)
+#define JADE_DEV_BOOT_ZINNIA 23 // `jade.py play --zinnia`: Sky Pillar 5F below the stairs up, Zinnia waiting on the summit (G10-k, Theta chapter T4)
+#define JADE_DEV_BOOT_ROAR 24 // `jade.py play --roar`: Sky Pillar 5F below the stairs, the chapter over, Kyogre and Groudon caught (G10-k, Theta chapter T9)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

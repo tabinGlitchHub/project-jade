@@ -30,9 +30,12 @@ flowchart TD
         TA["jade trainers apply<br/>→ marked blocks in trainers.party<br/>(old block kept in a comment)"]
         MP["jade movepool<br/>local page: level-up / TM / egg,<br/>legal + all moves<br/>→ jade/input/movepools.json"]
         LS["jade movepools apply<br/>→ marked arrays in gen_6.h, egg_moves.h,<br/>all_learnables.json<br/>(warns: evolve-by-move lost)"]
+        AF["ability_fix.py, in every build + trainers apply<br/>a set with an ability its species lost<br/>→ best legal fit (or orb → Leftovers),<br/>review: lines for team changes<br/>→ jade/reports/ability_fixes.md"]
         SD --> V --> A
         MP --> LS
         TP --> TA
+        LS -.->|"abilities changed"| AF
+        AF --> TA
         PL["jade placer<br/>local page: wild slots, statics, items<br/>→ jade/input/placements.json<br/>(stale tab: save refused, reload)"]
         PA["jade placements apply<br/>vanilla wild table + placements<br/>→ wild_encounters.json, jade_statics.inc,<br/>map objects, hidden items, flags,<br/>generated test"]
         PL --> PA
@@ -45,7 +48,7 @@ flowchart TD
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class E,B,S,M,O,DU,T,C,SD,V,A,TP,TA,MP,LS,PL,PA,P done
+    class E,B,S,M,O,DU,T,C,SD,V,A,TP,TA,MP,LS,PL,PA,P,AF done
     class G risk
 ```
 

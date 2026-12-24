@@ -4910,7 +4910,7 @@
         "double": false,
         "mons": [
           {"species": "SPECIES_TENTACRUEL", "level": 34, "item": "", "ability": "ABILITY_CLEAR_BODY", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [252, 0, 0, 4, 0, 252], "moves": ["MOVE_SCALD", "MOVE_SLUDGE_BOMB", "MOVE_TOXIC_SPIKES", "MOVE_RAPID_SPIN"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 35, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_SNEASEL", "level": 35, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
@@ -5124,7 +5124,7 @@
         "double": false,
         "mons": [
           {"species": "SPECIES_HOUNDOOM", "level": 31, "item": "", "ability": "ABILITY_FLASH_FIRE", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_FLAMETHROWER", "MOVE_DARK_PULSE", "MOVE_WILL_O_WISP", "MOVE_NASTY_PLOT"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 32, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_SNEASEL", "level": 32, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
@@ -5390,7 +5390,7 @@
         "double": false,
         "mons": [
           {"species": "SPECIES_HOUNDOOM", "level": 31, "item": "", "ability": "ABILITY_FLASH_FIRE", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_FLAMETHROWER", "MOVE_DARK_PULSE", "MOVE_WILL_O_WISP", "MOVE_NASTY_PLOT"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 32, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_SNEASEL", "level": 32, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
@@ -5631,7 +5631,7 @@
         "double": false,
         "mons": [
           {"species": "SPECIES_TENTACOOL", "level": 14, "item": "", "ability": "ABILITY_CLEAR_BODY", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_POISON_STING", "MOVE_WATER_GUN", "MOVE_SUPERSONIC", "MOVE_WRAP"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 15, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_SCRATCH", "MOVE_QUICK_ATTACK", "MOVE_ICE_SHARD", "MOVE_FEINT_ATTACK"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_SNEASEL", "level": 15, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_SCRATCH", "MOVE_QUICK_ATTACK", "MOVE_ICE_SHARD", "MOVE_FEINT_ATTACK"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_CARVANHA", "level": 15, "item": "", "ability": "ABILITY_ROUGH_SKIN", "nature": "Adamant", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_BITE", "MOVE_AQUA_JET", "MOVE_LEER", "MOVE_FOCUS_ENERGY"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
@@ -5817,7 +5817,7 @@
         "mons": [
           {"species": "SPECIES_TENTACRUEL", "level": 38, "item": "", "ability": "ABILITY_CLEAR_BODY", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [252, 0, 0, 4, 0, 252], "moves": ["MOVE_SCALD", "MOVE_SLUDGE_BOMB", "MOVE_TOXIC_SPIKES", "MOVE_RAPID_SPIN"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_KINGLER", "level": 39, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Adamant", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_CRABHAMMER", "MOVE_METAL_CLAW", "MOVE_STOMP", "MOVE_PROTECT"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 39, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_SNEASEL", "level": 39, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
@@ -5904,7 +5904,7 @@
         "mons": [
           {"species": "SPECIES_HOUNDOOM", "level": 33, "item": "", "ability": "ABILITY_FLASH_FIRE", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_FLAMETHROWER", "MOVE_DARK_PULSE", "MOVE_WILL_O_WISP", "MOVE_NASTY_PLOT"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SLUGMA", "level": 34, "item": "", "ability": "ABILITY_FLAME_BODY", "nature": "Modest", "ivs": [20, 20, 20, 20, 20, 20], "evs": [252, 0, 0, 252, 4, 0], "moves": ["MOVE_FLAMETHROWER", "MOVE_ANCIENT_POWER", "MOVE_HARDEN", "MOVE_YAWN"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 34, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_SNEASEL", "level": 34, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
@@ -6152,7 +6152,7 @@
         "double": false,
         "mons": [
           {"species": "SPECIES_TENTACOOL", "level": 29, "item": "", "ability": "ABILITY_CLEAR_BODY", "nature": "Timid", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_WATER_PULSE", "MOVE_ACID", "MOVE_SUPERSONIC", "MOVE_WRAP"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_SNEASEL", "level": 30, "item": "", "ability": "ABILITY_INNER_FOCUS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_SNEASEL", "level": 30, "item": "", "ability": "ABILITY_TOUGH_CLAWS", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_NIGHT_SLASH", "MOVE_ICE_PUNCH", "MOVE_ICE_SHARD", "MOVE_FAKE_OUT"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SHARPEDO", "level": 30, "item": "", "ability": "ABILITY_ROUGH_SKIN", "nature": "Adamant", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_CRUNCH", "MOVE_WATERFALL", "MOVE_SLASH", "MOVE_PROTECT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
@@ -7752,6 +7752,40 @@
           {"species": "SPECIES_CROBAT", "level": 56, "item": "ITEM_SITRUS_BERRY", "ability": "ABILITY_INFILTRATOR", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TAILWIND", "MOVE_BRAVE_BIRD", "MOVE_SUPER_FANG", "MOVE_TAUNT"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SWELLOW", "level": 57, "item": "ITEM_FLAME_ORB", "ability": "ABILITY_GUTS", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_FACADE", "MOVE_BRAVE_BIRD", "MOVE_PROTECT", "MOVE_U_TURN"], "gender": "", "nickname": "", "shiny": true},
           {"species": "SPECIES_ALTARIA", "level": 58, "item": "ITEM_LUM_BERRY", "ability": "ABILITY_CLOUD_NINE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DRAGON_CLAW", "MOVE_BRAVE_BIRD", "MOVE_EARTHQUAKE"], "gender": "", "nickname": "", "shiny": false}
+        ]
+      }
+    },
+    "TRAINER_JADE_ZINNIA": {
+      "Hard": {
+        "items": [
+          "ITEM_FULL_RESTORE",
+          "ITEM_FULL_RESTORE",
+          "ITEM_FULL_RESTORE"
+        ],
+        "double": false,
+        "mons": [
+          {"species": "SPECIES_FLYGON", "level": 66, "item": "ITEM_SOFT_SAND", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 252, 0, 0, 0, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW", "MOVE_U_TURN", "MOVE_FIRE_PUNCH"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_KINGDRA", "level": 67, "item": "ITEM_SCOPE_LENS", "ability": "ABILITY_SNIPER", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 0, 0, 252, 0, 252], "moves": ["MOVE_FOCUS_ENERGY", "MOVE_DRACO_METEOR", "MOVE_SURF", "MOVE_ICE_BEAM"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GYARADOS", "level": 67, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_INTIMIDATE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 252, 0, 0, 0, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_WATERFALL", "MOVE_EARTHQUAKE", "MOVE_ICE_FANG"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_ALTARIA", "level": 68, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_NATURAL_CURE", "nature": "Bold", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_COTTON_GUARD", "MOVE_ROOST", "MOVE_DRAGON_PULSE", "MOVE_FLAMETHROWER"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_SALAMENCE", "level": 70, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_MOXIE", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DUAL_WINGBEAT", "MOVE_OUTRAGE", "MOVE_EARTHQUAKE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_DRAGONITE", "level": 70, "item": "ITEM_DRAGONINITE", "ability": "ABILITY_MULTISCALE", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 0, 0, 252, 0, 252], "moves": ["MOVE_DRAGON_PULSE", "MOVE_HURRICANE", "MOVE_THUNDERBOLT", "MOVE_ROOST"], "gender": "", "nickname": "", "shiny": false}
+        ]
+      },
+      "Radical": {
+        "items": [
+          "ITEM_FULL_RESTORE",
+          "ITEM_FULL_RESTORE",
+          "ITEM_FULL_RESTORE"
+        ],
+        "double": false,
+        "mons": [
+          {"species": "SPECIES_FLYGON", "level": 72, "item": "ITEM_SOFT_SAND", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 252, 0, 0, 0, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW", "MOVE_U_TURN", "MOVE_FIRE_PUNCH"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_KINGDRA", "level": 73, "item": "ITEM_SCOPE_LENS", "ability": "ABILITY_SNIPER", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 0, 0, 252, 0, 252], "moves": ["MOVE_FOCUS_ENERGY", "MOVE_DRACO_METEOR", "MOVE_SURF", "MOVE_ICE_BEAM"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GYARADOS", "level": 73, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_INTIMIDATE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 252, 0, 0, 0, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_WATERFALL", "MOVE_EARTHQUAKE", "MOVE_ICE_FANG"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_ALTARIA", "level": 74, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_NATURAL_CURE", "nature": "Bold", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_COTTON_GUARD", "MOVE_ROOST", "MOVE_DRAGON_PULSE", "MOVE_FLAMETHROWER"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_SALAMENCE", "level": 77, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_MOXIE", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DUAL_WINGBEAT", "MOVE_OUTRAGE", "MOVE_EARTHQUAKE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_DRAGONITE", "level": 77, "item": "ITEM_DRAGONINITE", "ability": "ABILITY_MULTISCALE", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [4, 0, 0, 252, 0, 252], "moves": ["MOVE_DRAGON_PULSE", "MOVE_HURRICANE", "MOVE_THUNDERBOLT", "MOVE_ROOST"], "gender": "", "nickname": "", "shiny": false}
         ]
       }
     },

@@ -50,6 +50,8 @@ MarineCave_End_EventScript_Kyogre::
 MarineCave_End_EventScript_DefeatedKyogre::
 	setvar VAR_SHOULD_END_ABNORMAL_WEATHER, 1
 	setflag FLAG_DEFEATED_KYOGRE
+	setvar VAR_0x8004, SPECIES_KYOGRE @ Project Jade (G10-k, T9): outside a Nuzlocke run it comes back 500 steps later
+	special JadeTheta_OnLegendDefeated
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

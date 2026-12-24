@@ -1104,7 +1104,9 @@ enum __attribute__((packed)) Item
     ITEM_CONDENSED_WILL = 925, // Project Jade (G10-c): Zorua's held item; after TM150 (goal 15)
 
     ITEM_COSMIC_RUNE = 926, // Project Jade (G6-f): Deoxys's held item (Theta Deoxys), given when Deoxys is caught
-    ITEMS_COUNT = ITEM_COSMIC_RUNE + 1, // Project Jade: the last id
+    ITEM_METEOR_SAMPLE = 927, // Project Jade (G10-k): the Theta chapter, Prof. Cozmo's sample for the Space Center
+    ITEM_SPACE_SUIT = 928, // Project Jade (G10-k): the Theta chapter, from the Space Center before Sky Pillar
+    ITEMS_COUNT = ITEM_SPACE_SUIT + 1, // Project Jade: the last id
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 
