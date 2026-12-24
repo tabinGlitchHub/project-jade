@@ -48,6 +48,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "jade_evolve.h"
 #include "jade_hm.h"
 #include "player_pc.h"
 #include "pokemon.h"
@@ -113,6 +114,8 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_EVOLVE, // Project Jade (G21-d)
+    MENU_FIELD_MOVES_SUB, // Project Jade: the field moves of a long list, in a sub-list
     MENU_FIELD_MOVES
 };
 
@@ -188,7 +191,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[16]; // Project Jade: was 8; inherent HMs (goal 15) and EVOLVE (G21-d) can list more than 8
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -460,6 +463,8 @@ static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
+static void CursorCb_Evolve(u8);
+static void CursorCb_FieldMovesSub(u8);
 static void CursorCb_Item(u8);
 static void CursorCb_Give(u8);
 static void CursorCb_TakeItem(u8);
@@ -508,6 +513,7 @@ static void Task_FirstBattleEnterParty_WaitFadeNormal(u8 taskId);
 
 static const u8 sText_askText[] = _("Would you like to change {STR_VAR_1}'s\nability to {STR_VAR_2}?");
 static const u8 sText_doneText[] = _("{STR_VAR_1}'s ability became\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_JadeCanEvolve[] = _("{STR_VAR_1} can evolve!{PAUSE_UNTIL_PRESS}"); // Project Jade (G21-d)
 static const u8 sText_BasePointsResetToZero[] = _("{STR_VAR_1}'s base points\nwere all reset to zero!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_CannotSendMonToBoxHM[] = _("Cannot send that mon to the box,\nbecause it knows a HM move.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_CannotSendMonToBoxPartner[] = _("Cannot send a mon that doesn't\nbelong to you to the box.{PAUSE_UNTIL_PRESS}");
@@ -2905,7 +2911,7 @@ static u8 DisplaySelectionWindow(u8 windowType)
         const u8 *text;
         u8 fontColorsId = 3;
 
-        if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES)
+        if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES || sPartyMenuInternal->actions[i] == MENU_FIELD_MOVES_SUB)
             fontColorsId = 4;
 
         if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES)
@@ -2963,14 +2969,11 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
     }
 }
 
-static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
+// Project Jade: the field moves a Pokémon lists: its known field moves, then the HM moves it can use by itself (goal 15)
+static u32 CollectFieldMoveActions(struct Pokemon *mon, u8 *out)
 {
-    u8 i, j;
+    u32 i, j, count = 0;
 
-    sPartyMenuInternal->numActions = 0;
-    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
-
-    // Add field moves to action list
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         for (j = 0; j != FIELD_MOVES_COUNT; j++)
@@ -2978,9 +2981,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             if (!FieldMove_IsVisible(j))
                 continue;
 
-            if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
+            if (GetMonData(mon, i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
             {
-                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+                out[count++] = j + MENU_FIELD_MOVES;
                 break;
             }
         }
@@ -2989,8 +2992,39 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     // Project Jade (goal 15): a Pokémon that can learn an HM move lists it, once the badge is earned
     for (j = 0; j != FIELD_MOVES_COUNT; j++)
     {
-        if (JadeHm_ShouldListInPartyMenu(&mons[slotId], j))
-            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+        if (JadeHm_ShouldListInPartyMenu(mon, j))
+            out[count++] = j + MENU_FIELD_MOVES;
+    }
+    return count;
+}
+
+// Project Jade: longer lists than this put their field moves into a FIELD MOVES sub-list (user, 2026-12-24)
+#define JADE_PARTY_ACTIONS_MAX 7
+
+static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
+{
+    u8 fieldMoves[MAX_MON_MOVES + FIELD_MOVES_COUNT];
+    u32 i, numFieldMoves = CollectFieldMoveActions(&mons[slotId], fieldMoves);
+    bool32 canEvolve = JadeEvolve_CanEvolve(&mons[slotId]);
+    u32 total = 1 + canEvolve + numFieldMoves + 1;
+
+    if (!InBattlePike())
+        total += 1 + (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE);
+
+    sPartyMenuInternal->numActions = 0;
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
+    // Project Jade (G21-d): evolving is the player's choice
+    if (canEvolve)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_EVOLVE);
+
+    if (total > JADE_PARTY_ACTIONS_MAX)
+    {
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FIELD_MOVES_SUB);
+    }
+    else
+    {
+        for (i = 0; i < numFieldMoves; i++)
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, fieldMoves[i]);
     }
 
     if (!InBattlePike())
@@ -3003,6 +3037,25 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
     }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
+}
+
+// Project Jade: FIELD MOVES opens the list of field moves; CANCEL (or B) goes back to the Pokémon's list.
+static void CursorCb_FieldMovesSub(u8 taskId)
+{
+    u8 fieldMoves[MAX_MON_MOVES + FIELD_MOVES_COUNT];
+    u32 i, numFieldMoves = CollectFieldMoveActions(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], fieldMoves);
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    sPartyMenuInternal->numActions = 0;
+    for (i = 0; i < numFieldMoves && sPartyMenuInternal->numActions < 8; i++)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, fieldMoves[i]);
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL2);
+    DisplaySelectionWindow(SELECTWINDOW_ACTIONS);
+    DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_MON);
+    gTasks[taskId].data[0] = 0xFF;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
 }
 
 static u8 GetPartyMenuActionsType(struct Pokemon *mon)
@@ -3151,6 +3204,28 @@ static void CursorCb_Summary(u8 taskId)
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_ShowPokemonSummaryScreen;
     Task_ClosePartyMenu(taskId);
+}
+
+// Project Jade (G21-d): the party menu's EVOLVE. Back to the party menu afterwards.
+static void CB2_ReturnToPartyMenuAfterEvolve(void)
+{
+    InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, gPartyMenu.exitCallback);
+}
+
+static void CursorCb_Evolve(u8 taskId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    bool32 canStopEvo = TRUE;
+    enum Species targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
+
+    PlaySE(SE_SELECT);
+    if (targetSpecies == SPECIES_NONE)
+        return;
+    GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, DO_EVO);
+    FreePartyPointers();
+    gCB2_AfterEvolution = CB2_ReturnToPartyMenuAfterEvolve;
+    BeginEvolutionScene(mon, targetSpecies, canStopEvo, (enum PartySlot)gPartyMenu.slotId);
+    DestroyTask(taskId);
 }
 
 static void CB2_ShowPokemonSummaryScreen(void)
@@ -5881,10 +5956,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         sInitialLevel = 0;
         sFinalLevel = 0;
 
-        if (holdEffectParam == 0) // Rare Candy
-        {
-            targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
-        }
+        // Project Jade (G21-d): a Rare Candy on a Pokémon at the level cap no longer evolves it (the party menu's EVOLVE does)
 
         if (targetSpecies != SPECIES_NONE)
         {
@@ -6064,42 +6136,26 @@ static void Task_TryLearningNextMove(u8 taskId)
     }
 }
 
-static void CB2_ReturnToPartyMenuUsingRareCandy(void)
-{
-    gItemUseCB = ItemUseCB_RareCandy;
-    SetMainCallback2(CB2_ShowPartyMenuForItemUse);
-}
-
 static void PartyMenuTryEvolution(u8 taskId)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
-    enum Species targetSpecies = SPECIES_NONE;
-    bool32 canStopEvo = TRUE;
 
     // Resets values to 0 so other means of teaching moves doesn't overwrite levels
     sInitialLevel = 0;
     sFinalLevel = 0;
 
-    targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
-
-    if (targetSpecies != SPECIES_NONE)
+    // Project Jade (G21-d): a level-up from an item no longer evolves; it says the Pokémon can, and EVOLVE does it
+    if (JadeEvolve_CanEvolve(mon))
     {
-        GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, DO_EVO);
-        FreePartyPointers();
-        if (GetItemFieldFunc(gSpecialVar_ItemId) == ItemUseOutOfBattle_RareCandy && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
-            gCB2_AfterEvolution = CB2_ReturnToPartyMenuUsingRareCandy;
-        else
-            gCB2_AfterEvolution = gPartyMenu.exitCallback;
-        BeginEvolutionScene(mon, targetSpecies, canStopEvo, (enum PartySlot)gPartyMenu.slotId);
-        DestroyTask(taskId);
+        GetMonNickname(mon, gStringVar1);
+        StringExpandPlaceholders(gStringVar4, sText_JadeCanEvolve);
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
     }
+    if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
     else
-    {
-        if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
-            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
-        else
-            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
-    }
+        gTasks[taskId].func = Task_ClosePartyMenuAfterText;
 }
 
 static void DisplayMonNeedsToReplaceMove(u8 taskId)

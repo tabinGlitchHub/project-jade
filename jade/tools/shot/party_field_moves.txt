@@ -1,0 +1,14 @@
+# The party menu's FIELD MOVES sub-list (long lists), on the `play --evolve` boot's Bulbasaur (all badges, 4 HM moves).
+wait battle
+auto 20 A
+320 key START
+350 key A
+410 key A
+440 dump f01_actions
+450 key DPAD_DOWN
+460 key DPAD_DOWN
+470 key A
+500 dump f02_field_moves
+510 key B
+540 dump f03_back
+550 exit

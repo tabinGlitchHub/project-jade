@@ -2116,3 +2116,11 @@ const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_TwiceSpicedRadish[] = INCGFX_U32("graphics/items/icons/twice_spiced_radish.png", ".4bpp.smol");
 const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon_palettes/twice_spiced_radish.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_EonFlute[] = INCGFX_U32("graphics/items/icons/eon_flute.png", ".4bpp.smol");
+const u16 gItemIconPalette_EonFlute[] = INCGFX_U16("graphics/items/icon_palettes/eon_flute.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_CosmicRune[] = INCGFX_U32("graphics/items/icons/cosmic_rune.png", ".4bpp.smol");
+const u16 gItemIconPalette_CosmicRune[] = INCGFX_U16("graphics/items/icon_palettes/cosmic_rune.pal", ".gbapal");

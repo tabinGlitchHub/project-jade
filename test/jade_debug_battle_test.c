@@ -331,3 +331,46 @@ TEST("Jade Deoxys test setup gives a Cosmic Rune Deoxys and the partners that ta
     for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
         EXPECT(FlagGet(flag));
 }
+
+// Project Jade (G21): the bag's party panel boot (`jade.py play --bag`) needs six party slots with an egg, a TM a
+// party member already knows, and berries. Gen 1-3 species only.
+TEST("Jade bag test setup gives a varied party, an egg, TMs and berries")
+{
+    ZeroPlayerPartyMons();
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeBagTest_Setup;
+    );
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), 6);
+    EXPECT(GetMonData(&gParties[B_TRAINER_PLAYER][5], MON_DATA_IS_EGG));
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_MOVE1), MOVE_SHADOW_BALL);
+    EXPECT(CheckBagHasItem(ITEM_TM_SHADOW_BALL, 1));
+    EXPECT(CheckBagHasItem(ITEM_OCCA_BERRY, 1));
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        EXPECT_LE((u32)gSpeciesInfo[species].natDexNum, (u32)NATIONAL_DEX_DEOXYS);
+    }
+}
+
+// Project Jade (G21-d): the evolve boot (`jade.py play --evolve`) needs Bulbasaur and Charmander one experience
+// point short of Lv16, Charmander holding the Exp. Share so both level up from one Wurmple.
+TEST("Jade evolve test setup leaves Bulbasaur and Charmander one point short of Lv16")
+{
+    ZeroPlayerPartyMons();
+
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeEvolveTest_Setup;
+    );
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), 3);
+    for (u32 i = 0; i < 2; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), 15);
+        EXPECT_EQ(GetMonData(mon, MON_DATA_EXP), gExperienceTables[gSpeciesInfo[species].growthRate][16] - 1);
+    }
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), ITEM_EXP_SHARE);
+}

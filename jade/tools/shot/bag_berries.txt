@@ -1,0 +1,28 @@
+# Berries pocket of the `play --bag` boot (G21-b). List order: Cheri, Pecha, Rawst, Oran, Sitrus, Figy, Razz,
+# Pomeg, Occa, Passho, Rindo, Chilan, Liechi.
+0 bag POCKET_BERRIES
+90 dump b01_cheri
+100 key DPAD_DOWN
+130 dump b02_pecha
+140 key DPAD_DOWN
+170 dump b03_rawst
+180 key DPAD_DOWN
+210 dump b04_oran
+220 key DPAD_DOWN
+230 key DPAD_DOWN
+260 dump b06_figy
+270 key DPAD_DOWN
+300 dump b07_razz
+310 key DPAD_DOWN
+340 dump b08_pomeg
+350 key DPAD_DOWN
+380 dump b09_occa
+390 key DPAD_DOWN
+420 dump b10_passho
+430 key DPAD_DOWN
+460 dump b11_rindo
+470 key DPAD_DOWN
+500 dump b12_chilan
+510 key DPAD_DOWN
+540 dump b13_liechi
+550 exit

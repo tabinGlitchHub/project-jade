@@ -1,0 +1,15 @@
+# Start menu grid shortcuts (G21-c) on the `play --dexnav` boot: full menu, R = save (cancel back), L = DexNav and back.
+auto 30 B
+150 key START
+200 dump g01_open
+210 key R
+280 dump g02_save_prompt
+290 key B
+340 dump g03_back_from_save
+350 key L
+470 dump g04_dexnav
+480 key B
+640 dump g05_back_from_dexnav
+650 key DPAD_DOWN
+680 dump g06_down
+690 exit

@@ -21,6 +21,8 @@
 #define JADE_DEV_BOOT_NET    12 // `jade.py play --net`: Slateport at the museum door, the Devon Parts delivered, rogue Zorua meeting 3 ahead (G10-e)
 #define JADE_DEV_BOOT_LISIA  10 // `jade.py play --lisia`: Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)
 #define JADE_DEV_BOOT_DEOXYS 17 // `jade.py play --deoxys`: Route 101, a double battle to try Deoxys's Cosmic Reversion (G6-f)
+#define JADE_DEV_BOOT_BAG   18 // `jade.py play --bag`: Route 101, a varied party, an egg, TMs and berries to try the bag's party panel (G21-a)
+#define JADE_DEV_BOOT_EVOLVE 19 // `jade.py play --evolve`: Route 101, Bulbasaur and Charmander (Exp. Share) one point short of Lv16, a weak wild battle (G21-d)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

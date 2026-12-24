@@ -1011,6 +1011,93 @@ Debug_EventScript_JadeDeoxysTest_Setup::
 Debug_EventScript_JadeDeoxysTest_SetupDone:
 	return
 
+@ Project Jade (G21): the bag's party panel. Debug menu (R+Start) > Scripts isn't wired; the boot ROM
+@ `jade.py play --bag` (src/jade_dev.c) runs this on Route 101, then the player opens the bag. A varied party with an
+@ egg; TMs that everyone, some or no one can learn, and Shadow Ball, which Gengar already knows; berries for the
+@ Berries pocket. Gen 1-3 species only (a disabled one hangs `givemon`).
+Debug_EventScript_JadeBagTest::
+	call Debug_EventScript_JadeBagTest_Setup
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeBagTest_Setup::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeBagTest_SetupDone
+	givemon SPECIES_PIKACHU, 30
+	givemon SPECIES_GEODUDE, 30
+	givemon SPECIES_GYARADOS, 30
+	givemon SPECIES_GENGAR, 40, move1=MOVE_SHADOW_BALL, move2=MOVE_HYPNOSIS, move3=MOVE_SLUDGE_BOMB, move4=MOVE_DESTINY_BOND
+	givemon SPECIES_BLAZIKEN, 40
+	giveegg SPECIES_TOGEPI
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	additem ITEM_TM_PROTECT
+	additem ITEM_TM_THUNDERBOLT
+	additem ITEM_TM_ICE_BEAM
+	additem ITEM_TM_FLAMETHROWER
+	additem ITEM_TM_SHADOW_BALL
+	additem ITEM_TM_EARTHQUAKE
+	additem ITEM_TM_SWORDS_DANCE
+	additem ITEM_TM_SURF
+	additem ITEM_ORAN_BERRY, 3
+	additem ITEM_SITRUS_BERRY, 3
+	additem ITEM_CHERI_BERRY, 3
+	additem ITEM_RAWST_BERRY, 3
+	additem ITEM_PECHA_BERRY, 3
+	additem ITEM_FIGY_BERRY, 3
+	additem ITEM_POMEG_BERRY, 3
+	additem ITEM_RAZZ_BERRY, 3
+	additem ITEM_OCCA_BERRY, 3
+	additem ITEM_PASSHO_BERRY, 3
+	additem ITEM_RINDO_BERRY, 3
+	additem ITEM_CHILAN_BERRY, 3
+	additem ITEM_LIECHI_BERRY, 3
+	additem ITEM_POTION, 5
+	callnative Debug_JadeSetFastOptions
+Debug_EventScript_JadeBagTest_SetupDone:
+	return
+
+@ Project Jade (G21-d): evolving from the party menu. The boot ROM `jade.py play --evolve` (src/jade_dev.c) runs this
+@ on Route 101: a Lv2 wild Wurmple; Bulbasaur and Charmander (holding an Exp. Share) are one point short of Lv16, so
+@ both reach the level they evolve at. After the battle a banner says each can evolve; the party menu has EVOLVE.
+Debug_EventScript_JadeEvolveTest::
+	call Debug_EventScript_JadeEvolveTest_Setup
+	special HealPlayerParty
+	setwildbattle SPECIES_WURMPLE, 2
+	dowildbattle
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeEvolveTest_Setup::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeEvolveTest_SetupDone
+	givemon SPECIES_BULBASAUR, 15
+	givemon SPECIES_CHARMANDER, 15, ITEM_EXP_SHARE
+	givemon SPECIES_PIDGEY, 10
+	callnative Debug_JadeSetExpToNextLevel
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	additem ITEM_RARE_CANDY, 5
+	callnative Debug_JadeSetFastOptions
+Debug_EventScript_JadeEvolveTest_SetupDone:
+	return
+
 Debug_EventScript_Script_7::
 	release
 	end

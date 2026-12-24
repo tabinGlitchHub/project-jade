@@ -14723,8 +14723,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_EonFlute,
-        .iconPic = gItemIcon_PokeFlute,
-        .iconPalette = gItemIconPalette_PokeFlute,
+        .iconPic = gItemIcon_EonFlute,
+        .iconPalette = gItemIconPalette_EonFlute,
     },
 
     // Project Jade (G10-c): Zorua's held item, one copy in the game. Atk, Def, Sp. Atk and Sp. Def x1.5 and no
@@ -14752,7 +14752,7 @@ const struct ItemInfo gItemsInfo[] =
     // Project Jade (G6-f): Deoxys holding it becomes Theta Deoxys as it enters battle, like Kyogre with the Blue Orb
     // (same hold effect, can't be knocked off or tricked away). One copy, given when Deoxys is caught; not the story
     // Meteorite, which goes to Cozmo. Price 0: can't be sold; the bag doesn't offer Toss (item_menu.c).
-    // Icon: the Meteorite's, until its own.
+    // Icon: drawn by jade/tools/item_icon_recipes.py (cosmic_rune).
     [ITEM_COSMIC_RUNE] =
     {
         .name = ITEM_NAME("Cosmic Rune"),
@@ -14767,8 +14767,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_Meteorite,
-        .iconPalette = gItemIconPalette_Meteorite,
+        .iconPic = gItemIcon_CosmicRune,
+        .iconPalette = gItemIconPalette_CosmicRune,
     },
 };
 

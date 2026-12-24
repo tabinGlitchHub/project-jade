@@ -1895,6 +1895,23 @@ void Debug_JadeRaisePartyLevel(struct ScriptContext *ctx)
     }
 }
 
+// Project Jade (G21-d): the evolve test boot puts every party Pokémon one experience point short of its next level.
+void Debug_JadeSetExpToNextLevel(struct ScriptContext *ctx)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 level, exp;
+
+        if (species == SPECIES_NONE || (level = GetMonData(mon, MON_DATA_LEVEL)) >= MAX_LEVEL)
+            continue;
+        exp = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - 1;
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+}
+
 // Project Jade (G10-j): the Sootopolis test boot keeps only the first (next byte) Pokémon of the boot story's party, so
 // Zorua joins the party in meeting 8 instead of going to the PC.
 void Debug_JadeKeepPartyMons(struct ScriptContext *ctx)

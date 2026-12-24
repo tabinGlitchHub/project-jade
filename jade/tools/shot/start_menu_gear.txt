@@ -1,0 +1,8 @@
+# The start menu with OPTION selected (the gear icon, G21-c).
+160 key START
+200 key DPAD_RIGHT
+210 key DPAD_RIGHT
+220 key DPAD_RIGHT
+230 key DPAD_RIGHT
+260 dump h01_option
+270 exit

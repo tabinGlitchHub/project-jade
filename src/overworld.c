@@ -32,6 +32,7 @@
 #include "io_reg.h"
 #include "item.h"
 #include "item_icon.h"
+#include "jade_evolve.h"
 #include "jade_champion.h"
 #include "jade_dev.h"
 #include "jade_nuzlocke.h"
@@ -1899,6 +1900,7 @@ void CB2_OverworldBasic(void)
 void CB2_Overworld(void)
 {
     bool32 fading = (gPaletteFade.active != 0);
+    JadeEvolve_FieldUpdate(); // Project Jade (G21-d): "X can evolve!" banners after a battle
     if (fading)
         SetVBlankCallback(NULL);
     OverworldBasic();

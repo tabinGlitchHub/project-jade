@@ -1,0 +1,22 @@
+# The `play --evolve` boot (G21-d): win the battle, see the banners, open the party menu and evolve Bulbasaur.
+wait battle
+auto 20 A
+0 dump e01_back
+8 dump e02_sliding
+30 dump e03_banner1
+150 dump e04_banner2
+320 dump e05_after
+330 key START
+360 key A
+420 dump e06_party
+430 key A
+460 dump e07_actions
+470 key DPAD_DOWN
+480 key A
+540 dump e08_evo_scene
+550 repeat 30 45 A
+2000 dump e09_after_evo
+2600 dump e10_later
+2610 key A
+2800 dump e11_returned
+2810 exit

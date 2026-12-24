@@ -19,6 +19,7 @@ renders Mermaid in Markdown.
 | [60-soaring.md](60-soaring.md) | Goal 13: ORAS-style soaring: making the 1/4 map, the soaring screen and landing, the story still to build |
 | [70-dexnav.md](70-dexnav.md) | Goal 14: DexNav with the overworld encounters: the search, fleeing, the battle, saved search levels, the Nuzlocke switch |
 | [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
+| [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons |
 | [80-inherent-hms.md](80-inherent-hms.md) | Goal 15 (planned): inherent HMs, move relearner, move tutor, newer TMs |
 
 ## Conventions

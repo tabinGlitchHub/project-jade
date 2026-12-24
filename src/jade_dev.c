@@ -48,6 +48,10 @@
 //   (Debug_EventScript_JadeDeoxysTest, G6-f): Deoxys, Smeargle (Gastro Acid, Worry Seed, Simple Beam, Entrainment),
 //   Weezing (Neutralizing Gas) and a Deoxys-Speed, in a double battle with two Blissey.
 //   R+Start > Scripts > Jade Deoxys test starts another one.
+// - JADE_DEV_BOOT_BAG: on Route 101 like the battle boot, running Debug_EventScript_JadeBagTest (G21): a varied
+//   party with an egg, TMs (some learnable by all, some by few, one a party member knows) and berries.
+// - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
+//   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -85,6 +89,8 @@ extern const u8 Debug_EventScript_JadeHideoutTest[];
 extern const u8 Debug_EventScript_JadePillarTest[];
 extern const u8 Debug_EventScript_JadeSootoTest[];
 extern const u8 Debug_EventScript_JadeDeoxysTest[];
+extern const u8 Debug_EventScript_JadeBagTest[];
+extern const u8 Debug_EventScript_JadeEvolveTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
@@ -264,6 +270,20 @@ static void FieldCB_BootDeoxys(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootBag(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeBagTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootEvolve(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeEvolveTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -380,5 +400,10 @@ void JadeDev_OnNewGame(void)
     }
     SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, BOOT_BATTLE_X, BOOT_BATTLE_Y);
     WarpIntoMap();
-    gFieldCallback = (gJadeDevBootMode == JADE_DEV_BOOT_DEOXYS) ? FieldCB_BootDeoxys : FieldCB_BootBattle;
+    if (gJadeDevBootMode == JADE_DEV_BOOT_BAG)
+        gFieldCallback = FieldCB_BootBag;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_EVOLVE)
+        gFieldCallback = FieldCB_BootEvolve;
+    else
+        gFieldCallback = (gJadeDevBootMode == JADE_DEV_BOOT_DEOXYS) ? FieldCB_BootDeoxys : FieldCB_BootBattle;
 }

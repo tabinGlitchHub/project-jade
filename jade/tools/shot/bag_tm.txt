@@ -1,0 +1,18 @@
+0 bag POCKET_TM_HM
+90 dump s1_first
+100 key DPAD_DOWN
+130 dump s2_down1
+140 key DPAD_DOWN
+170 dump s3_down2
+180 key DPAD_DOWN
+190 key DPAD_DOWN
+220 dump s4_down4
+230 key DPAD_RIGHT
+290 dump s5_berries
+300 key DPAD_LEFT
+360 dump s6_back_tm
+370 key A
+420 dump s7_selected
+430 key A
+480 dump s8_teach
+490 exit

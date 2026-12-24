@@ -1,4 +1,4 @@
-# Session handoff (2026-12-23)
+# Session handoff (2026-12-24)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -18,6 +18,68 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-24, later: goal 21, menu and UI quality of life (all built and playtested; item icons)
+
+- **The user asked** for four UI features, one at a time after approval each (ROADMAP goal 21, G21-a to G21-d, flow 95):
+  (1) party icons in the TM pocket, grey if the Pokémon can't learn the TM, and no "Booted up a TM"/"It contained" lines;
+  (2) the same for berries by relevance; (3) a Sword/Shield-like start menu grid, R = save, L = DexNav, renders first, for
+  every start menu; (4) an EVOLVE party option instead of forced evolution, and a pop-up after battle sliding in from the
+  left "in the same UI as the in-battle level-up box", saying only "BULBASAUR can evolve!". Order 1 → 2 → 4 → 3 (approved).
+  User's picks: a Pokémon that already knows the TM's move is grey; start-menu icons: pixel art found online, else
+  later-game art downscaled and fitted to a GBA palette.
+- **Built (feature 1, uncommitted, not playtested):** `src/jade_bag_party.c` + hooks (KNOWLEDGE §3 "Bag party panel"),
+  `test/jade_bag_party.c` (3 tests), boot `jade.py play --bag` (mode 18, `Debug_EventScript_JadeBagTest`, setup test in
+  `test/jade_debug_battle_test.c`). Checked headless with the new `jade.py shot` tool (KNOWLEDGE §5): the panel, colour/grey
+  per TM (Protect all colour, egg grey; Shadow Ball grey on Gengar who knows it), the bag back in the Berries pocket, and the
+  TM going straight to "Teach Flamethrower to a POKéMON?". Grey ramp lifted to 10-25 after the first capture (too dark).
+  Full `check` 2026-12-24: 5875 passed, 0 failed (same 4 assumptions, 6299 total).
+- **Playtested OK** ("works"). The user asked to keep the TM boot-up sound (`SE_PC_LOGIN` as the TM is chosen) and
+  approved the berry rules: **feature 2 built** (`IsBerryRelevant` in `src/jade_bag_party.c`, rules in flow 95 / G21-b),
+  3 more tests in `test/jade_bag_party.c` (Jade's Gyarados is Water/Dragon, G6-c: Electric is neutral on it, the test
+  uses Haban). Captured with `jade.py shot bag jade/tools/shot/bag_berries.txt` (out/shots/bag_berries/): Cheri greys
+  Pikachu, Rawst Blaziken, Chilan Gengar; Oran all colour; Razz and Pomeg all grey; Rindo only Geodude; Liechi greys
+  Pikachu and Gengar (no physical move).
+- **Then** the user confirmed the pop-up is the battle's level-up banner and said go ahead: **feature 4 built** (G21-d,
+  `src/jade_evolve.c`, flow 95 §4): no level-up evolution after battle or from Rare Candy; the battle queues a notice and
+  the overworld slides the level-up banner in from the left ("Bulbasaur / can evolve!", with the icon) for each one;
+  EVOLVE in the field party menu under SUMMARY, back to the party menu after the scene. Boot `play --evolve` (mode 19).
+  Tests `test/jade_evolve.c` (2) + a setup test. Captured (`jade.py shot evolve jade/tools/shot/evolve.txt`): both
+  banners one after another, EVOLVE in the list, the scene, Ivysaur back in the party menu. The shot tool learned
+  `wait battle`, `auto`, `repeat`. The party menu's `actions[8]` became 16: with every badge the inherent HMs already
+  give Bulbasaur 9 entries; a Pokémon with more than 9 would overflow the window (open in flow 95).
+- **Then** the user asked to handle long lists with sub-menus: **FIELD MOVES sub-list built** (G21-e, flow 95 §4):
+  over 7 entries, the field moves collapse into one FIELD MOVES entry (moves + CANCEL; B goes back). Captured
+  (`jade.py shot evolve jade/tools/shot/party_field_moves.txt`): Bulbasaur lists SUMMARY, EVOLVE, FIELD MOVES, SWITCH,
+  ITEM, CANCEL; the sub-list is Cut, Flash, Rock Smash, Strength, CANCEL. Full `check` after it (2026-12-24):
+  5881 passed, 0 failed (same 4 assumptions, 6305 total).
+- **Feature 3 renders** (G21-c, not code): `jade/tools/startmenu_mock.py` draws the icons and 240x160 screens in the
+  game's fonts over a field capture (`jade.py shot bag jade/tools/shot/start_menu.txt`): out/startmenu/layouts.png
+  (B full-screen 5x2 vs A 3x3 panel), variants.png (Safari, link, Pyramid, Pike, debug, early game), icons.png. Online
+  search found no usable free set (Rotom-phone menu: no licence; Spriters Resource blocks automated fetches, epctex
+  stalled on the free plan and was aborted).
+- **The user picked** layout B, the stripes see-through at 31%, teal jade. **Feature 3 built** (G21-c, flow 95 §3):
+  `src/jade_start_menu.c` + `OpenStartMenuGrid`/input in `src/start_menu.c`; graphics exported by
+  `py jade/tools/startmenu_mock.py export` (icons fitted into two palettes). Tests `test/jade_start_menu.c` (3).
+  render_shot.py learned windows and blending. Captured: `shot bag .../start_menu.txt` (open, D-pad, close) and
+  `shot dexnav .../start_menu_shortcuts.txt` (R = save prompt, cancel back to the grid; L = DexNav and back).
+  Not captured: Safari, Pyramid (solid menu in the dark), link/Union Room. Uncommitted.
+  Full `check` after it (2026-12-24): 5884 passed, 0 failed (same 4 assumptions, 6308 total).
+- **Playtested OK** ("works and looks good"); the user asked to polish the gear icon: redrawn symmetric
+  (`icon_option` in the mock script, re-exported). Full `check` after it: 5884 passed, 0 failed.
+- **The user then said all of goal 21 is playtested** and asked for the placeholder item icons to get "the future
+  game's emerald version", with the process saved so it happens without being asked (**G21-f**, flow 95 §5,
+  KNOWLEDGE "New items"). The icon engine moved out of the mock script into `jade/tools/pixel_icon.py` (the start-menu
+  export is byte-identical). New `jade/tools/item_icon.py`: `adapt` (later-game bag sprite → 24x24, 15 colours, new
+  outline), `draw` (recipes in `jade/tools/item_icon_recipes.py`), `wire`, `audit`. The audit found two real
+  placeholders: the **Eon Flute** (Poké Flute's icon; now adapted from the ORAS sprite, PokeAPI
+  sprites/items/eon-flute.png) and the **Cosmic Rune** (Meteorite's; now drawn: purple rune stone, cyan theta, red
+  core; then, on the user's ask, redrawn as a cratered meteorite with a psychic-pink theta; five rock tints shown in
+  out/item_icons/cosmic_rune_tints.png; the user picked **indigo**, the recipe's default). The **Red and Blue Orbs**
+  were re-adapted from Serebii's 80x80 art (the user asked to update them; `adapt` now peels thick outlines and
+  lifts pure-black outlines). `audit` prints 0. Captured in the bag: `jade.py shot bag jade/tools/shot/item_icons.txt`
+  (out/shots/item_icons/). Memory note `feedback-item-icons-auto`. Full `check` after it: 5884 passed, 0 failed.
+- **Committed and pushed 2026-12-24:** all of goal 21 (G21-a to G21-f) and the item icon tools. **Next:** the user playtests the new icons in game.
 
 ## Session 2026-12-23, last: battle sprite editor for Theta Deoxys's markings
 

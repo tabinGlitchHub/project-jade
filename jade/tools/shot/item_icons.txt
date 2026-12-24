@@ -1,0 +1,12 @@
+# The Jade item icons in the bag (G21-f): jade.py shot bag jade/tools/shot/item_icons.txt
+0 c AddBagItem(ITEM_COSMIC_RUNE, 1); AddBagItem(ITEM_RED_ORB, 1); AddBagItem(ITEM_BLUE_ORB, 1); AddBagItem(ITEM_EON_FLUTE, 1);
+10 bag POCKET_ITEMS
+100 key DPAD_DOWN
+150 dump i1_cosmic_rune
+160 key DPAD_DOWN
+210 dump i2_red_orb
+220 key DPAD_DOWN
+270 dump i3_blue_orb
+280 key DPAD_LEFT
+340 dump i4_eon_flute
+350 exit

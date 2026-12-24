@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_speed.h"
+#include "jade_evolve.h"
 #include "jade_champion.h"
 #include "jade_difficulty.h"
 #include "jade_nuzlocke.h"
@@ -5417,9 +5418,8 @@ static void TryEvolvePokemon(void)
             if (species == SPECIES_NONE && (gLeveledUpInBattle & (1u << i)))
             {
                 gLeveledUpInBattle &= ~(1u << i);
-                mode = EVO_MODE_BATTLE_ONLY;
-                evolutionItemArg = gLeveledUpInBattle;
-                species = GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][i], mode, evolutionItemArg, NULL, &canStopEvo, CHECK_EVO);
+                // Project Jade (G21-d): a level-up no longer evolves; the overworld says it can, the party menu does it
+                JadeEvolve_QueueNotice(&gParties[B_TRAINER_PLAYER][i]);
             }
 
             if (species != SPECIES_NONE)

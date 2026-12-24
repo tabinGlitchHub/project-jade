@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_menu.h"
+#include "jade_bag_party.h"
 #include "jade_rogue.h"
 #include "battle.h"
 #include "battle_controllers.h"
@@ -147,6 +148,7 @@ static void PrintItemDescription(int);
 static void BagMenu_PrintCursorAtPos(u8, u8);
 static void BagMenu_Print(u8, u8, const u8 *, u8, u8, u8, u8, u8, u8);
 static void Task_CloseBagMenu(u8);
+static void JadeBag_ShowPanelForPocket(u32 pocket);
 static u8 AddItemMessageWindow(u8);
 static void RemoveItemMessageWindow(u8);
 static void ReturnToItemList(u8);
@@ -800,6 +802,10 @@ static bool8 SetupBagMenu(void)
         break;
     case 15:
         AddBagVisualSprite(gBagPosition.pocket);
+        // Project Jade (G21-a): the party panel in place of the bag picture in the TM pocket
+        JadeBagParty_Create(gBagPosition.pocket, GetBagItemId(gBagPosition.pocket,
+            gBagPosition.scrollPosition[gBagPosition.pocket] + gBagPosition.cursorPosition[gBagPosition.pocket]));
+        JadeBag_ShowPanelForPocket(gBagPosition.pocket);
         gMain.state++;
         break;
     case 16:
@@ -989,6 +995,11 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
            AddBagItemIconSprite(GetBagItemId(gBagPosition.pocket, itemIndex), gBagMenu->itemIconSlot);
         else
            AddBagItemIconSprite(ITEM_LIST_END, gBagMenu->itemIconSlot);
+        // Project Jade (G21-a): the party panel replaces the item picture box in these pockets
+        if (JadeBagParty_IsPanelPocket(gBagPosition.pocket)
+         && gBagMenu->spriteIds[ITEMMENUSPRITE_ITEM + gBagMenu->itemIconSlot] != SPRITE_NONE)
+            gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_ITEM + gBagMenu->itemIconSlot]].invisible = TRUE;
+        JadeBagParty_Update(gBagPosition.pocket, itemIndex != LIST_CANCEL ? GetBagItemId(gBagPosition.pocket, itemIndex) : ITEM_NONE);
         gBagMenu->itemIconSlot ^= 1;
         if (!gBagMenu->inhibitItemDescriptionPrint)
             PrintItemDescription(itemIndex);
@@ -1104,8 +1115,16 @@ static void DestroyPocketSwitchArrowPair(void)
     }
 }
 
+// Project Jade (G21-a): in a pocket with the party panel, the bag picture hides
+static void JadeBag_ShowPanelForPocket(u32 pocket)
+{
+    if (gBagMenu->spriteIds[ITEMMENUSPRITE_BAG] != SPRITE_NONE)
+        gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_BAG]].invisible = JadeBagParty_IsPanelPocket(pocket);
+}
+
 static void FreeBagMenu(void)
 {
+    JadeBagParty_Destroy(); // Project Jade (G21-a)
     Free(sListBuffer2);
     Free(sListBuffer1);
     FreeAllWindowBuffers();
@@ -1441,6 +1460,8 @@ static void SwitchBagPocket(u8 taskId, s16 deltaBagPocketId, bool16 skipEraseLis
     FillBgTilemapBufferRect_Palette0(2, 11, 14, 2, 15, 16);
     ScheduleBgCopyTilemapToVram(2);
     SetBagVisualPocketId(newPocket, TRUE);
+    JadeBagParty_OnPocketSwitch(newPocket); // Project Jade (G21-a)
+    JadeBag_ShowPanelForPocket(newPocket);
     RemoveBagSprite(ITEMMENUSPRITE_BALL);
     AddSwitchPocketRotatingBallSprite(deltaBagPocketId);
     SetTaskFuncWithFollowupFunc(taskId, Task_SwitchBagPocket, gTasks[taskId].func);

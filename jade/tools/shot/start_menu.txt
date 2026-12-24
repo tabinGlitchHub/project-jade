@@ -1,0 +1,15 @@
+# The start menu grid (G21-c) on the `play --bag` boot: open, move right/down/left, wrap, close.
+150 dump f00_field
+160 key START
+200 dump f01_open
+210 key DPAD_RIGHT
+230 dump f02_right
+240 key DPAD_DOWN
+260 dump f03_down
+270 key DPAD_LEFT
+290 dump f04_left
+300 key DPAD_UP
+320 dump f05_up
+330 key B
+360 dump f06_closed
+370 exit

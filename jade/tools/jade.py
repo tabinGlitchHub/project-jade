@@ -26,7 +26,9 @@ Commands
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
                --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --fresh, --state FILE).
+    shot       Headless screen captures: a boot ROM follows a steps file and each dump becomes a PNG in
+               out/shots/<name>/ (e.g. `shot bag jade/tools/shot/bag_tm.txt`).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -1204,7 +1206,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1222,6 +1224,8 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     pillar: Sky Pillar's summit one step below Rayquaza, rogue Zorua meeting 7 ahead (G10-i).
     sooto: Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j).
     deoxys: Route 101's grass, straight into a double battle to try Deoxys's Cosmic Reversion (G6-f).
+    bag: Route 101 with a varied party, an egg, TMs and berries, to try the bag's party panel (G21).
+    evolve: Route 101, straight into a weak wild battle that takes Bulbasaur and Charmander to Lv16 (G21-d).
     Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
@@ -1238,6 +1242,33 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     out = rom.with_name(f"{rom.stem}-{mode}.gba")
     out.write_bytes(data)
     return out
+
+
+SHOT_TREE = "/root/jade-shot"
+
+
+def cmd_shot(a):
+    """Headless screen captures: a patched copy of the WSL build tree boots in a test mode, follows a steps file
+    (frame offsets from when the player first has control: key, dump, bag, exit) and prints VRAM, palettes and OAM
+    to the mGBA log; jade/tools/shot/render_shot.py turns each dump into a PNG in out/shots/<name>/."""
+    steps = Path(a.steps).resolve()
+    if not steps.exists():
+        sys.exit(f"no steps file {steps}")
+    if a.boot not in BOOT_MODES:
+        sys.exit("boot must be one of " + ", ".join(BOOT_MODES))
+    name = a.name or steps.stem
+    outdir = OUT_DIR / "shots" / name
+    outdir.mkdir(parents=True, exist_ok=True)
+    tools = win_to_wsl(ROOT / "jade" / "tools" / "shot")
+    log = win_to_wsl(outdir) + "/shot.log"
+    sync()
+    rc = wsl(f"rm -rf {SHOT_TREE} && cp -a {WSL_SRC} {SHOT_TREE} && cd {SHOT_TREE} && "
+             f"python3 {tools}/patch_shot.py {SHOT_TREE} {BOOT_MODES[a.boot]} {win_to_wsl(steps)} && "
+             f"make -j{os.cpu_count() or 4} DINFO=1 > /dev/null && "
+             f"timeout 600 script -q -c './tools/mgba/mgba-rom-test -S 3 -R r0 -l 127 pokeemerald.gba' /root/shot.log "
+             f"> /dev/null 2>&1; cp /root/shot.log {log}; grep -a JSHOT /root/shot.log | tail -1", check=False)
+    subprocess.call([sys.executable, str(ROOT / "jade" / "tools" / "shot" / "render_shot.py"),
+                     str(outdir / "shot.log"), str(outdir), str(a.scale)])
 
 
 def cmd_play(a):
@@ -1423,11 +1454,22 @@ def main():
                    help="new game in Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j)")
     p.add_argument("--deoxys", action="store_true",
                    help="boot into a double battle to try Deoxys's Cosmic Reversion with partners that take its ability (G6-f)")
+    p.add_argument("--bag", action="store_true",
+                   help="new game on Route 101 with a varied party, an egg, TMs and berries: the bag's party panel (G21)")
+    p.add_argument("--evolve", action="store_true",
+                   help="boot into a weak wild battle that takes Bulbasaur and Charmander to Lv16: the evolve banner and EVOLVE (G21-d)")
     p.add_argument("--lisia", action="store_true",
                    help="new game in Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")
     p.add_argument("--state", help="save state to load at start (only valid for the build it was made with)")
     p.set_defaults(fn=cmd_play)
+
+    p = sub.add_parser("shot", help="headless screen captures of a boot ROM following a steps file (out/shots/<name>/*.png)")
+    p.add_argument("boot", help="boot mode, as for play (e.g. bag)")
+    p.add_argument("steps", help="steps file, e.g. jade/tools/shot/bag_tm.txt")
+    p.add_argument("--name", help="output folder name (default: the steps file's name)")
+    p.add_argument("--scale", type=int, default=2)
+    p.set_defaults(fn=cmd_shot)
 
     p = sub.add_parser("flows", help="render jade/docs/flows/*.md to out/flows.html and open it")
     p.add_argument("--no-open", action="store_true", help="write the page but don't open it")

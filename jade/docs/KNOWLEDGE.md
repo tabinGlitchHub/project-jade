@@ -37,6 +37,9 @@ ROM, never as a ROM.
 | Species data (stats, types, abilities, sprites…) | `src/data/pokemon/species_info/gen_N_families.h` | Many values are `P_UPDATED_* >= GEN_x ? new : old` |
 | Which species exist | `include/config/species_enabled.h` (`P_GEN_N_POKEMON`, form toggles) | Turning gens off cuts ROM size and build time |
 | Level-up learnsets | `src/data/pokemon/level_up_learnsets/gen_N.h` | Which set is used: `P_LVL_UP_LEARNSETS` |
+| Bag party panel (G21-a, G21-b) | `src/jade_bag_party.c`, hooks in `src/item_menu.c`, `src/item_use.c` | In the TM and Berries pockets the party's icons replace the bag picture and the item box: colour = can learn the highlighted TM and doesn't know it / the berry helps it (`IsBerryRelevant`, rules in flow 95), grey otherwise (eggs too). Grey = the icon's frames decompressed to RAM and remapped to one shared grey ramp (no grey copy per icon palette). The box tiles it clears (`TILE_STRIPES`, `TILE_DESC_TOP`, columns 0-4 rows 8-12) are `graphics/bag/menu.bin`'s: recheck if that file changes. Choosing a TM asks "Teach X to a POKéMON?" at once. Flow 95. |
+| Start menu grid (G21-c) | `src/jade_start_menu.c`, `src/start_menu.c` (`OpenStartMenuGrid`, `HandleStartMenuInput`), graphics from `jade/tools/startmenu_mock.py export` | Full-screen grid on BG0 (scrolled 4 px), see-through by alpha blending with the cards in the OBJ window and the bars in WIN0/WIN1; solid in dark maps. BG tiles 0x001-0x17B, BG palettes 13-15 (14/15 reloaded on close). Anything that leaves the field from the menu must call `JadeStartMenu_Close` first (`RemoveExtraStartMenuWindows` does). Flow 95 §3. |
+| Evolving by choice (G21-d) | `src/jade_evolve.c`, hooks in `battle_main.c` (`TryEvolvePokemon`), `overworld.c` (`CB2_Overworld`), `party_menu.c` | Level-ups don't evolve: the battle queues a notice (personalities), the overworld shows the battle's level-up banner as sprites sliding in from the left, the field party menu has EVOLVE (`MENU_EVOLVE`, `JadeEvolve_CanEvolve` = `EVO_MODE_NORMAL`). Rare Candy says "X can evolve!" instead. The party menu's `actions[]` is 16 long now; a list over 7 entries collapses the field moves into FIELD MOVES (`MENU_FIELD_MOVES_SUB`, `CursorCb_FieldMovesSub`, `CollectFieldMoveActions`; G21-e). Flow 95. |
 | TM/tutor compatibility | `src/data/pokemon/all_learnables.json` → generated `teachable_learnsets.h` | Keys are species without `SPECIES_` |
 | Egg moves | `src/data/pokemon/egg_moves.h` | |
 | Movepool edits (goal 6) | `jade/input/movepools.json` (written by the `jade.py movepool` page) | `jade.py movepools apply` rewrites the arrays named there in `level_up_learnsets/gen_6.h` and `egg_moves.h` (declaration line marked `// Project Jade (G6)`) and the TM/tutor keys in `all_learnables.json`. Other arrays are left alone, so hand edits elsewhere survive; a hand edit to a marked array is overwritten. Its `abilities` key (SPECIES_X → [slot 1, slot 2, hidden]) replaces that species' `.abilities` in `species_info`, and `stats` (SPECIES_X → [HP, Atk, Def, SpA, SpD, Spe]) its six `.base*` lines (marked the same way; a marked entry no longer in the file goes back to vanilla). The page-only keys `dismissed` (skipped inherited changes per species) and `reviewed` (species marked done) are ignored by apply. Arrays are shared by forms (and some by whole families through species_info macros, e.g. Unown) |
@@ -542,8 +545,8 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
   It writes the PNGs directly (4-bit, palette kept); "Revert to vanilla" restores a picture from `expansion/1.18.0`
   (Theta from Normal Forme's, a shifted forme from the standard forme). Add a species to `battle_sprites.SPRITES` to edit it;
   the server loads that list at start, so restart `surfedit` after changing it.
-- **The Cosmic Rune** (`ITEM_COSMIC_RUNE`, the last item; `HOLD_EFFECT_PRIMAL_ORB`, can't be tossed, Meteorite icon as
-  a placeholder) works like the Blue Orb: a Normal Forme Deoxys holding it reverts on entry
+- **The Cosmic Rune** (`ITEM_COSMIC_RUNE`, the last item; `HOLD_EFFECT_PRIMAL_ORB`, can't be tossed, its own icon (an indigo meteorite with a psychic-pink theta)
+  from the `cosmic_rune` recipe of `jade/tools/item_icon_recipes.py`) works like the Blue Orb: a Normal Forme Deoxys holding it reverts on entry
   (`FORM_CHANGE_BATTLE_PRIMAL_REVERSION` row; `TryPrimalReversion` runs `BattleScript_ThetaReversion`: the Primal
   Reversion animation, which shows the Mega glow for an item other than the two orbs, and "Deoxys's Cosmic
   Reversion! It unleashed its full potential!"). Without the rune Deoxys is a plain Normal Forme with Protean
@@ -600,6 +603,20 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
 - A new item needs: the id in `include/constants/items.h`, its entry in `src/data/items.h`, the icon in
   `graphics/items/icons/` (24x24, 4-bit indexed PNG) and `icon_palettes/`, the `INCGFX` lines in
   `src/data/graphics/items.h` **and** the `extern`s in `include/graphics.h`.
+- **Item icons (`jade/tools/item_icon.py`).** Every Jade item gets its own Emerald-style icon, never another item's
+  picture (user, 2026-12-24; do it without being asked). If a later game has the item, adapt its art: download
+  Serebii's `https://www.serebii.net/itemdex/sprites/pgl/<itemname>.png` (80x80, adapts best) or `.../sprites/<itemname>.png`
+  (ORAS bag, 40x40), or PokeAPI's `sprites/items/<item-name>.png` (often older marble-style art), into a new empty scratchpad
+  folder, then `py -I jade/tools/item_icon.py adapt <png> <file_name>` (drops the source's outline, downscales to fit
+  22x22, saturation x1.15, fits 14 colours + a new dark outline, centres it on 24x24). Otherwise add a recipe to
+  `jade/tools/item_icon_recipes.py` (shapes and ramps from `pixel_icon.py`, the start menu's engine) and run
+  `draw <recipe>`. Both write the PNG and `.pal` and a preview, `out/item_icons/<file_name>.png` (source | icon on
+  the bag's background and on black | two vanilla icons for scale): look at it before going on. Then
+  `wire ITEM_X <file_name>` writes the `INCGFX` lines, the externs and the item's `iconPic`/`iconPalette`.
+  `audit` lists items still borrowing another item's icon outside the shared families (potions, mints, plates…);
+  it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare),
+  Red and Blue Orbs (re-adapted from the 80x80 art, `--colors 12`, saturation 1.1/1.4). The orbs overwrite the
+  expansion's own `red_orb`/`blue_orb` files: on an upstream merge that touches them, keep ours.
 - Don't give a holdable item `.importance = 1`: the bag then refuses to let a Pokémon hold it.
 - A new hold effect goes before `HOLD_EFFECT_COUNT` (which must stay at or below 127; the Condensed Will made it
   127, so the next new hold effect needs an unused one repurposed), with entries in `src/data/hold_effects.h` and
@@ -692,6 +709,20 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Forme, Protean) wait in the back; badges and fast options as `--battle`. R+Start >
   Scripts > Jade Deoxys test heals and starts another. Replayed headless 2026-12-23 (a first version with Cofagrigus
   hung at boot: Gen 5 is off, and `givemon` of a disabled species hangs).
+- `jade play --bag` (mode 18, `out/project-jade-bag.gba`): Route 101 like `--battle`, no battle
+  (`Debug_EventScript_JadeBagTest`): Pikachu, Geodude, Gyarados, Gengar (knows Shadow Ball), Blaziken and a Togepi egg; 8 TMs
+  (Protect for all, Shadow Ball that Gengar knows), 13 berries, all badges, fast options. Open START > BAG (G21).
+- `jade play --evolve` (mode 19, `out/project-jade-evolve.gba`): Route 101, straight into a wild battle against a Lv2
+  Wurmple with Bulbasaur and Charmander (Exp. Share) one point short of Lv16 and a Lv10 Pidgey (`Debug_EventScript_JadeEvolveTest`,
+  `callnative Debug_JadeSetExpToNextLevel`), 5 Rare Candies, badges, fast options: after the battle two banners, then
+  START > POKéMON > EVOLVE (G21-d).
+- `jade shot <boot> <steps>` (headless screen captures, 2026-12-24): copies the WSL build tree to `/root/jade-shot`,
+  patches in the boot mode and the steps (`jade/tools/shot/patch_shot.py`: frame offsets from when the player first has
+  control; `key`, `hold`, `repeat`, `dump <tag>`, `bag <POCKET>`, `c <C statement>`, `exit`; before them `wait battle` and `auto <N> <KEY>` get through a boot battle), runs `mgba-rom-test` and prints
+  DISPCNT/BG/blend/window registers, palettes, OAM and VRAM to the log at each `dump`. `jade/tools/shot/render_shot.py` draws
+  mode 0 from that (text BGs and OBJs by priority, WIN0/WIN1/OBJ window and alpha blending; no brightness effects or
+  rotation) into `out/shots/<name>/<tag>.png`. A boot that opens with a message needs `auto 30 B`.
+  Examples: `jade/tools/shot/bag_tm.txt`, `bag_berries.txt`, `evolve.txt`, `start_menu.txt`, `start_menu_shortcuts.txt`. About 3 minutes (a make in the copy). Don't run it during `check` (same tree).
 - `jade play --net` (mode 12, `out/project-jade-net.gba`): a new game in Slateport on the tile below the museum's
   door (G10-e), the Lisia boot's story (Devon Parts delivered, Scott's talk done) with rogue Zorua meeting 2 done
   (`Debug_EventScript_JadeNetTest`): meeting 3's sailor calls as soon as the boot message closes. Test extra: a

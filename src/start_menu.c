@@ -45,6 +45,8 @@
 #include "text_window.h"
 #include "trainer_card.h"
 #include "window.h"
+#include "jade_start_menu.h"
+#include "money.h"
 #include "union_room.h"
 #include "dexnav.h"
 #include "wild_encounter.h"
@@ -85,8 +87,6 @@ enum
 COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 
 // EWRAM
-EWRAM_DATA static u8 sSafariBallsWindowId = 0;
-EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
@@ -146,16 +146,6 @@ static void Task_SaveAfterLinkBattle(u8 taskId);
 static void Task_WaitForBattleTowerLinkSave(u8 taskId);
 static bool8 FieldCB_ReturnToFieldStartMenu(void);
 
-static const struct WindowTemplate sWindowTemplate_SafariBalls = {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 9,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8
-};
-
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {
     gText_Floor1,
@@ -166,26 +156,6 @@ static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
     gText_Floor6,
     gText_Floor7,
     gText_Peak
-};
-
-static const struct WindowTemplate sWindowTemplate_PyramidFloor = {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 10,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8
-};
-
-static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 12,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8
 };
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
@@ -257,10 +227,8 @@ static void BuildUnionRoomStartMenu(void);
 static void BuildBattlePikeStartMenu(void);
 static void BuildBattlePyramidStartMenu(void);
 static void BuildMultiPartnerRoomStartMenu(void);
-static void ShowSafariBallsWindow(void);
-static void ShowPyramidFloorWindow(void);
 static void RemoveExtraStartMenuWindows(void);
-static bool32 PrintStartMenuActions(s8 *pIndex, u32 count);
+static void OpenStartMenuGrid(void);
 static bool32 InitStartMenuStep(void);
 static void InitStartMenu(void);
 static void CreateStartMenuTask(TaskFunc followupFunc);
@@ -433,76 +401,10 @@ static void BuildMultiPartnerRoomStartMenu(void)
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
-static void ShowSafariBallsWindow(void)
-{
-    sSafariBallsWindowId = AddWindow(&sWindowTemplate_SafariBalls);
-    PutWindowTilemap(sSafariBallsWindowId);
-    DrawStdWindowFrame(sSafariBallsWindowId, FALSE);
-
-    PrepareStartMenuSafariString();
-    AddTextPrinterParameterized(sSafariBallsWindowId, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
-    CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
-}
-
-static void ShowPyramidFloorWindow(void)
-{
-    if (gSaveBlock2Ptr->frontier.curChallengeBattleNum == FRONTIER_STAGES_PER_CHALLENGE)
-        sBattlePyramidFloorWindowId = AddWindow(&sWindowTemplate_PyramidPeak);
-    else
-        sBattlePyramidFloorWindowId = AddWindow(&sWindowTemplate_PyramidFloor);
-
-    PutWindowTilemap(sBattlePyramidFloorWindowId);
-    DrawStdWindowFrame(sBattlePyramidFloorWindowId, FALSE);
-    StringCopy(gStringVar1, sPyramidFloorNames[gSaveBlock2Ptr->frontier.curChallengeBattleNum]);
-    StringExpandPlaceholders(gStringVar4, gText_BattlePyramidFloor);
-    AddTextPrinterParameterized(sBattlePyramidFloorWindowId, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
-    CopyWindowToVram(sBattlePyramidFloorWindowId, COPYWIN_GFX);
-}
-
 static void RemoveExtraStartMenuWindows(void)
 {
-    if (GetSafariZoneFlag())
-    {
-        ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
-        CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
-        RemoveWindow(sSafariBallsWindowId);
-    }
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        ClearStdWindowAndFrameToTransparent(sBattlePyramidFloorWindowId, FALSE);
-        RemoveWindow(sBattlePyramidFloorWindowId);
-    }
-}
-
-static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
-{
-    s8 index = *pIndex;
-
-    do
-    {
-        if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
-        {
-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
-        }
-        else
-        {
-            StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
-        }
-
-        index++;
-        if (index >= sNumStartMenuActions)
-        {
-            *pIndex = index;
-            return TRUE;
-        }
-
-        count--;
-    }
-    while (count != 0);
-
-    *pIndex = index;
-    return FALSE;
+    // Project Jade (G21-c): the Safari/Pyramid info now sits in the grid's top bar; this closes the grid.
+    JadeStartMenu_Close();
 }
 
 static bool32 InitStartMenuStep(void)
@@ -520,24 +422,14 @@ static bool32 InitStartMenuStep(void)
         break;
     case 2:
         LoadMessageBoxAndBorderGfx();
-        DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
         sInitStartMenuData[1] = 0;
         sInitStartMenuData[0]++;
         break;
     case 3:
-        if (GetSafariZoneFlag())
-            ShowSafariBallsWindow();
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-            ShowPyramidFloorWindow();
-        sInitStartMenuData[0]++;
-        break;
-    case 4:
-        if (PrintStartMenuActions(&sInitStartMenuData[1], 2))
-            sInitStartMenuData[0]++;
-        break;
-    case 5:
-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
-        CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
+        // Project Jade (G21-c): the icon grid replaces the vanilla list window.
+        if (sStartMenuCursorPos >= sNumStartMenuActions)
+            sStartMenuCursorPos = 0;
+        OpenStartMenuGrid();
         return TRUE;
     }
 
@@ -618,21 +510,59 @@ void ShowStartMenu(void)
     LockPlayerFieldControls();
 }
 
+static s32 FindStartMenuAction(bool32 (*match)(u8 action))
+{
+    s32 i;
+
+    for (i = 0; i < sNumStartMenuActions; i++)
+    {
+        if (match(sCurrentStartMenuActions[i]))
+            return i;
+    }
+    return -1;
+}
+
+static bool32 IsSaveShortcutAction(u8 action)
+{
+    return sStartMenuItems[action].func.u8_void == StartMenuSaveCallback;  // SAVE, or REST in the Pyramid
+}
+
+static bool32 IsDexNavShortcutAction(u8 action)
+{
+    return action == MENU_ACTION_DEXNAV;
+}
+
+static void SetStartMenuCursor(u8 pos)
+{
+    if (pos != sStartMenuCursorPos)
+    {
+        sStartMenuCursorPos = pos;
+        JadeStartMenu_SetCursor(pos);
+    }
+}
+
 static bool8 HandleStartMenuInput(void)
 {
-    if (JOY_NEW(DPAD_UP))
+    s32 shortcut = -1;
+
+    // Project Jade (G21-c): four-way movement on the grid; R saves (or rests), L opens DexNav.
+    if (JOY_NEW(DPAD_UP | DPAD_DOWN | DPAD_LEFT | DPAD_RIGHT))
     {
+        s8 dx = JOY_NEW(DPAD_LEFT) ? -1 : (JOY_NEW(DPAD_RIGHT) ? 1 : 0);
+        s8 dy = JOY_NEW(DPAD_UP) ? -1 : (JOY_NEW(DPAD_DOWN) ? 1 : 0);
+
         PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(-1);
+        SetStartMenuCursor(JadeStartMenu_Move(sStartMenuCursorPos, sNumStartMenuActions, dx, dy));
     }
 
-    if (JOY_NEW(DPAD_DOWN))
-    {
-        PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(1);
-    }
+    if (JOY_NEW(R_BUTTON))
+        shortcut = FindStartMenuAction(IsSaveShortcutAction);
+    else if (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
+        shortcut = FindStartMenuAction(IsDexNavShortcutAction);
+    if (shortcut >= 0)
+        SetStartMenuCursor(shortcut);
 
-    if (JOY_NEW(A_BUTTON))
+    if (JOY_NEW(A_BUTTON) || shortcut >= 0)
     {
         PlaySE(SE_SELECT);
         if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void == StartMenuPokedexCallback)
@@ -810,8 +740,7 @@ static bool8 StartMenuSafariZoneRetireCallback(void)
 static void HideStartMenuDebug(void)
 {
     PlaySE(SE_SELECT);
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
-    RemoveStartMenuWindow();
+    JadeStartMenu_Close();
 }
 
 static bool8 StartMenuLinkModePlayerNameCallback(void)
@@ -819,6 +748,7 @@ static bool8 StartMenuLinkModePlayerNameCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
+        RemoveExtraStartMenuWindows();
         CleanupOverworldWindowsAndTilemaps();
         ShowTrainerCardInLink(gLocalLinkPlayerId, CB2_ReturnToFieldWithOpenMenu);
 
@@ -1030,8 +960,7 @@ static bool8 SaveErrorTimer(void)
 
 static u8 SaveConfirmSaveCallback(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
-    RemoveStartMenuWindow();
+    JadeStartMenu_Close();
     ShowSaveInfoWindow();
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -1221,8 +1150,7 @@ static void InitBattlePyramidRetire(void)
 
 static u8 BattlePyramidConfirmRetireCallback(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
-    RemoveStartMenuWindow();
+    JadeStartMenu_Close();
     ShowSaveMessage(gText_BattlePyramidConfirmRetire, BattlePyramidRetireYesNoCallback);
 
     return SAVE_IN_PROGRESS;
@@ -1474,8 +1402,7 @@ void SaveForBattleTowerLink(void)
 
 static void HideStartMenuWindow(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
-    RemoveStartMenuWindow();
+    JadeStartMenu_Close();
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
 }
@@ -1492,10 +1419,101 @@ void AppendToList(u8 *list, u8 *pos, u8 newEntry)
     (*pos)++;
 }
 
+static void Task_CloseGridThenDexNav(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        JadeStartMenu_Close();
+        gTasks[taskId].func = Task_OpenDexNavFromStartMenu;
+    }
+}
+
 static bool8 StartMenuDexNavCallback(void)
 {
-    CreateTask(Task_OpenDexNavFromStartMenu, 0);
+    CreateTask(Task_CloseGridThenDexNav, 0);
     return TRUE;
+}
+
+// Project Jade (G21-c): icon, label and bar texts for the grid (src/jade_start_menu.c).
+static const u8 sStartMenuIcons[] =
+{
+    [MENU_ACTION_POKEDEX]         = JADE_SM_ICON_POKEDEX,
+    [MENU_ACTION_POKEMON]         = JADE_SM_ICON_POKEMON,
+    [MENU_ACTION_BAG]             = JADE_SM_ICON_BAG,
+    [MENU_ACTION_POKENAV]         = JADE_SM_ICON_POKENAV,
+    [MENU_ACTION_PLAYER]          = JADE_SM_ICON_PLAYER,
+    [MENU_ACTION_SAVE]            = JADE_SM_ICON_SAVE,
+    [MENU_ACTION_OPTION]          = JADE_SM_ICON_OPTION,
+    [MENU_ACTION_EXIT]            = JADE_SM_ICON_EXIT,
+    [MENU_ACTION_RETIRE_SAFARI]   = JADE_SM_ICON_RETIRE,
+    [MENU_ACTION_PLAYER_LINK]     = JADE_SM_ICON_PLAYER,
+    [MENU_ACTION_REST_FRONTIER]   = JADE_SM_ICON_REST,
+    [MENU_ACTION_RETIRE_FRONTIER] = JADE_SM_ICON_RETIRE,
+    [MENU_ACTION_PYRAMID_BAG]     = JADE_SM_ICON_PYRAMID_BAG,
+    [MENU_ACTION_DEBUG]           = JADE_SM_ICON_DEBUG,
+    [MENU_ACTION_DEXNAV]          = JADE_SM_ICON_DEXNAV,
+};
+
+static const u8 sText_GridMoney[] = _("¥{STR_VAR_1}");
+static const u8 sText_GridSafari[] = _("STEPS {STR_VAR_1}/{STR_VAR_2}  BALLS {STR_VAR_3}");
+static const u8 sText_GridHintDexNav[] = _("{L_BUTTON}DEXNAV  ");
+static const u8 sText_GridHintR[] = _("{R_BUTTON}");
+static const u8 sText_GridHintClose[] = _("{B_BUTTON}CLOSE");
+static const u8 sText_GridGap[] = _("  ");
+
+static EWRAM_DATA u8 sGridTopRight[32] = {0};
+static EWRAM_DATA u8 sGridHints[64] = {0};
+
+static void OpenStartMenuGrid(void)
+{
+    u8 icons[JADE_SM_MAX_ENTRIES];
+    const u8 *labels[JADE_SM_MAX_ENTRIES];
+    const u8 *topRight = NULL;
+    s32 i, saveIndex, dexNavIndex;
+    u8 *hint = sGridHints;
+
+    for (i = 0; i < sNumStartMenuActions; i++)
+    {
+        u8 action = sCurrentStartMenuActions[i];
+        icons[i] = sStartMenuIcons[action];
+        if (action == MENU_ACTION_PLAYER || action == MENU_ACTION_PLAYER_LINK)
+            labels[i] = gSaveBlock2Ptr->playerName;
+        else
+            labels[i] = sStartMenuItems[action].text;
+    }
+
+    if (GetSafariZoneFlag())
+    {
+        PrepareStartMenuSafariString();
+        StringExpandPlaceholders(sGridTopRight, sText_GridSafari);
+        topRight = sGridTopRight;
+    }
+    else if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    {
+        topRight = sPyramidFloorNames[gSaveBlock2Ptr->frontier.curChallengeBattleNum];
+    }
+    else if (!IsOverworldLinkActive() && !InUnionRoom())
+    {
+        ConvertIntToDecimalStringN(gStringVar1, GetMoney(&gSaveBlock1Ptr->money), STR_CONV_MODE_LEFT_ALIGN, 7);
+        StringExpandPlaceholders(sGridTopRight, sText_GridMoney);
+        topRight = sGridTopRight;
+    }
+
+    dexNavIndex = FindStartMenuAction(IsDexNavShortcutAction);
+    saveIndex = FindStartMenuAction(IsSaveShortcutAction);
+    *hint = EOS;
+    if (dexNavIndex >= 0 && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
+        hint = StringAppend(hint, sText_GridHintDexNav);
+    if (saveIndex >= 0)
+    {
+        hint = StringAppend(hint, sText_GridHintR);
+        hint = StringAppend(hint, sStartMenuItems[sCurrentStartMenuActions[saveIndex]].text);
+        hint = StringAppend(hint, sText_GridGap);
+    }
+    StringAppend(hint, sText_GridHintClose);
+
+    JadeStartMenu_Open(icons, labels, sNumStartMenuActions, sStartMenuCursorPos,
+                       gSaveBlock2Ptr->playerName, topRight, sGridHints);
 }
 
 void Script_ForceSaveGame(struct ScriptContext *ctx)
