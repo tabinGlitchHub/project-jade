@@ -237,6 +237,25 @@ TEST("Jade Pillar test setup is the Hideout boot's story with meeting 6 done and
         EXPECT_GE(GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), 45);
 }
 
+TEST("Jade Sootopolis test setup is the Pillar boot's story with meeting 7 and vanilla's Rayquaza scene done (G10-j)")
+{
+    ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full
+    RUN_OVERWORLD_SCRIPT(
+        call Debug_EventScript_JadeSootoTest_Setup;
+    );
+
+    // SootopolisCity_OnFrame's meeting 8 entry is armed: the stage, and vanilla's Rayquaza entry done.
+    EXPECT_EQ(VarGet(VAR_JADE_ROGUE_ZORUA), JADE_ROGUE_STANDIN);
+    EXPECT_EQ(VarGet(VAR_SKY_PILLAR_STATE), 3);
+    EXPECT_EQ(VarGet(VAR_SOOTOPOLIS_CITY_STATE), 5);
+    EXPECT_NE(VarGet(VAR_SOOTOPOLIS_CITY_STATE), 1);
+    EXPECT(!FlagGet(FLAG_LEGENDARIES_IN_SOOTOPOLIS));
+    EXPECT(FlagGet(FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA));
+    EXPECT(!FlagGet(FLAG_BADGE08_GET));
+    // Room for Zorua in the party.
+    EXPECT_EQ(CalculatePlayerPartyCount(), 5);
+}
+
 TEST("Jade Meteor test setup is the Net boot's story with rogue Zorua meeting 3 done (G10-f)")
 {
     ZeroPlayerPartyMons(); // the setups add to the party; another test may have left it full

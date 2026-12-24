@@ -22,6 +22,10 @@
 // Meeting 7 (G10-i): Sky Pillar's summit. The real Rayquaza, hurt by the invader, can't wake; Zorua flies to
 // Sootopolis in its shape, with its power. The real one sleeps on: no battle until the Theta-Deoxys story.
 #define JADE_ROGUE_STANDIN   12 // Zorua went to Sootopolis as Rayquaza; the real Rayquaza sleeps on the summit
+// Meeting 8 (G10-j): Sootopolis, as soon as vanilla's Rayquaza scene ends (the player back at the Pokémon Center's
+// door). Zorua drops out of the sky, its glow hardens into the Condensed Will, and it goes into its own Moon Ball.
+#define JADE_ROGUE_WAITING   13 // only if the party and every box were full: Zorua waits by the Pokémon Center; talk to it
+#define JADE_ROGUE_JOINED    14 // Zorua is the player's (Lv40, the Condensed Will); later quests use it from the party
 
 // special JadeRogue_ObjectEmote's emotions (VAR_0x8005): the followers' emote sheet, enum FollowerEmotion in
 // include/follower_helper.h (checked in src/jade_rogue.c).

@@ -80,6 +80,30 @@ flight. Replace it at the end of each session.
   turn: double battle, lead Theta Deoxys with Cosmic Reversion holding the rune, the party as described. Found earlier:
   `givemon` of a disabled species (Gen 4+ are off) hangs the game; the boot is Gen 1-3 only.
 
+## Session 2026-12-24 (goal 10: rogue Zorua meeting 8, Sootopolis)
+
+- **The user asked** to move Zorua's joining earlier than Victory Road's end, so players spend more time with it,
+  and picked (G10-j): Sootopolis, as soon as vanilla's Rayquaza scene ends; Lv40, Naughty, IVs 31, male; Dark Pulse,
+  Dragon Pulse (normal move, a remnant of the power-up), Taunt, Mimic; a Moon Ball; the Condensed Will.
+- **Built, playtested OK by the user, committed and pushed:** `JadeRogue_EventScript_SootopolisJoin` and friends in
+  `data/scripts/jade_rogue.inc`, Sootopolis OnTransition/OnFrame hooks, a Zorua object in Sootopolis's map.json
+  (44,32, `FLAG_TEMP_11`), `special JadeRogue_GiveZorua`, stages WAITING 13 / JOINED 14, boot `jade.py play --sooto`
+  (mode 8, `Debug_JadeKeepPartyMons` keeps five). KNOWLEDGE §4 "Rogue Zorua, meeting 8"; ROADMAP goal 10 + G10-j;
+  ZORUA_ARC §8.
+- **Headless replays (scratchpad `patch_sooto.py`/`sooto_replay.sh`, `patch_chain.py`/`chain_replay.sh`):** `--sooto`:
+  the scene runs, Zorua lands at 44,32, the player turns to it, Zorua joins (species 570, Lv40, item 925, ball 17, moves
+  Dark Pulse / Dragon Pulse / Taunt / Mimic), stage 14, controls come back and the player walks. `--pillar` all the
+  way: meeting 7, vanilla's Sootopolis scene, then meeting 8 at once; with that boot's full party Zorua goes to the PC.
+  (A first replay looked stuck: it had stopped pressing B before the nickname question; not a bug.)
+- **Full `check` (2026-12-24):** 5871 passed, 0 failed (6295 total). 4 assumptions now: the new one is the Kingdra AI test (`ai_calc_best_move_score.c:310`), which skips itself since the other session's movepool commit 928e076cc5 raised Kingdra's stats; not from this work.
+- **To playtest:** `py jade/tools/jade.py play --sooto` (or `--pillar` for the whole run from Sky Pillar). Not
+  checked headless: how the drop, the green pulse on Zorua's palette and the item icon look on screen.
+- **The user playtested it ("works"), then asked for two changes (playtested OK too, committed and pushed):** the Moon Ball pulled out of
+  its fur is gone; Zorua "wants to join you on your adventure" and "hopped into one of your POKé BALLS" (the data keeps
+  `BALL_MOON`, their pick); and a catch moment before "joined" in every case, also with a full party (PC after it): a
+  hop, `enter_pokeball` (white flash into a ball), three `SE_BALL` wobbles, `SE_RG_BALL_CLICK`. ROADMAP G10-j updated. Replays: `--sooto` (party) and `--pillar` (full party, to the PC) both run
+  the catch moment and end at stage 14 with controls back. Full `check`: 5871 passed, 0 failed (6295 total).
+
 ## Session 2026-12-23, later: spawns only where the player can reach, cutscenes clear spawns (S-4, S-5)
 
 - **The user asked:** (1) every spawn but shinies should go when a cutscene starts (Cozmo's Meteor Falls scene had

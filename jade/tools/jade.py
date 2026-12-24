@@ -26,7 +26,7 @@ Commands
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
                --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --lisia, --soar, --lati, --deoxys, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --fresh, --state FILE).
 
 All game facts come from gamedata.json, which is dumped from the compiled ELF,
 so they always match the build (configs, learnsets and move data included).
@@ -1204,7 +1204,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1220,6 +1220,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     shelly: the Weather Institute 1F below the stairs, Team Aqua inside, rogue Zorua meeting 5 upstairs (G10-g).
     hideout: the Magma Hideout 4F a few steps from Tabitha, rogue Zorua meeting 6 ahead (G10-h).
     pillar: Sky Pillar's summit one step below Rayquaza, rogue Zorua meeting 7 ahead (G10-i).
+    sooto: Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j).
     deoxys: Route 101's grass, straight into a double battle to try Deoxys's Cosmic Reversion (G6-f).
     Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
@@ -1418,6 +1419,8 @@ def main():
                    help="new game in the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)")
     p.add_argument("--pillar", action="store_true",
                    help="new game on Sky Pillar's summit below Rayquaza, rogue Zorua meeting 7 ahead (G10-i)")
+    p.add_argument("--sooto", action="store_true",
+                   help="new game in Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j)")
     p.add_argument("--deoxys", action="store_true",
                    help="boot into a double battle to try Deoxys's Cosmic Reversion with partners that take its ability (G6-f)")
     p.add_argument("--lisia", action="store_true",

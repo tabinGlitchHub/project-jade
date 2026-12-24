@@ -1,4 +1,4 @@
-# Zorua's arc: eight meetings, Route 102 to Victory Road
+# Zorua's arc: eight meetings, Route 102 to Sootopolis
 
 Design notes, 2026-12-21. The backstory, the arc and meetings 1, 2, 7 and 8 are the user's. Meetings 3, 4 and 5 are
 Claude's proposals, **kept by the user** (2026-12-21). The first meeting-6 proposal (Seafloor Cavern) was dropped; a
@@ -17,7 +17,7 @@ as quest blocks (QUEST_HANDOFF.md format) in QUEST_DRAFTS.md.
 - Its real motive: it knows a **greater threat is coming, Theta-Deoxys** (a new Deoxys form; it needs a new ability,
   to be designed later), and it's looking for a trainer it can trust.
 - Its arc over the eight meetings: **suspicious → interesting → trustworthy → friend**. It ends with Zorua catching
-  itself for the player outside Victory Road.
+  itself for the player in Sootopolis, right after it saved the city (first planned outside Victory Road).
 
 Running motif **(suggested)**: Zorua keeps looking **up at the sky**. Meteors are how Deoxys arrives, so every
 meeting from 4 on has one sky beat: a look upward, a falling star, a rumble from above. By meeting 7 the player
@@ -173,7 +173,18 @@ the fake pulses green and is then shown with a green outline, and flies off. **S
 flicker, nobody notices, which downplays Zorua's bravery. At the end the real Rayquaza goes back to its slumber, and
 it can't be battled or caught until the Theta-Deoxys story.
 
-## 8. Victory Road: it chooses you  — *friend*
+## 8. Sootopolis: it chooses you  — *friend* (built 2026-12-24, G10-j)
+
+**Moved and built (the user's picks, 2026-12-24; ROADMAP decision G10-j, KNOWLEDGE §4 "Rogue Zorua, meeting 8",
+`jade.py play --sooto`):** earlier than Victory Road, so players spend more time with it: **in Sootopolis, the moment
+vanilla's Rayquaza scene ends**, at the Pokémon Center's door, out of everyone's sight. Zorua drops out of the sky beside
+the player, still glowing green from the power-up; the glow drains out of it and hardens into the **Condensed Will**.
+It looks up at the sky, then at the player (emote "heart"): it wants to join the player's adventure and **hops into one
+of their Poké Balls** (a Moon Ball in its data, nothing taken from the bag); the ball wobbles three times and clicks,
+also with a full party, when it goes to the PC after the scene. **Lv40, Naughty,
+IVs 31, male**, with **Dark Pulse, Dragon Pulse, Taunt, Mimic**: its own kit, with the normal Dragon Pulse in place of
+Fake Tears, a remnant of Rayquaza's power-up. Not a Nuzlocke catch. The first plan follows.
+
 
 The user's idea: at **Victory Road's exit** (Ever Grande side), Zorua is waiting. It nudges a Poké Ball out of the
 player's bag with its nose, taps the button and goes in by itself. Guaranteed, also in Nuzlocke, where it **doesn't
@@ -182,7 +193,7 @@ count as an encounter** (user, 2026-12-21): Victory Road's catch stays open. It 
 - **(Suggested)** the last beat before it goes in: one more glance at the sky, then a long look at the player. No
   text; it says everything with the emote "heart".
 - Note: this moves the capture from "the entrance" (G10-a) to **the exit**, after the player has proved
-  themselves in Victory Road.
+  themselves in Victory Road. (Superseded: Sootopolis, above.)
 
 ---
 
@@ -220,4 +231,4 @@ real choice.
   Scyther (110 Atk becomes 165, with 120 Def and 120 Sp. Def). It can't be sold (price 0) and the bag offers no
   Toss for it, so the one copy can't be lost.
 - **Built 2026-12-21** (item 925, `HOLD_EFFECT_CONDENSED_WILL`; details in KNOWLEDGE.md "New items"). Tested in
-  `test/battle/hold_effect/condensed_will.c`. Nothing gives it yet: Zorua's capture isn't built.
+  `test/battle/hold_effect/condensed_will.c`. Zorua holds it when it joins (meeting 8, 2026-12-24).

@@ -648,6 +648,7 @@ gSpecials::
 	def_special JadeRogue_BlockSleepingRayquaza
 	def_special JadeRogue_SetupFairFight
 	def_special JadeRogue_AddPartnerZorua
+	def_special JadeRogue_GiveZorua
 	@ Project Jade, goal 11: the champion system (src/jade_champion.c)
 	def_special JadeChampion_PickChampion
 	def_special JadeChampion_SetupChampionRoom

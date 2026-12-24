@@ -850,6 +850,42 @@ Debug_Text_JadePillarTest:
 	.string "ZORUA's sixth meeting is done.\l"
 	.string "Walk up for the seventh.$"
 
+@ Project Jade (G10-j): `jade.py play --sooto` starts in Sootopolis with the Pillar boot's story, meeting 7 done and
+@ vanilla's Rayquaza scene just over (its last commands: the states, flags and the white-fade warp to the Pokémon
+@ Center's door), five Pokémon in the party: meeting 8 starts when the warp ends. The warp is the scene's own, so
+@ Sootopolis loads with the story set (Wallace and the others outside the gym).
+Debug_EventScript_JadeSootoTest::
+	call Debug_EventScript_JadeSootoTest_Setup
+	msgbox Debug_Text_JadeSootoTest, MSGBOX_DEFAULT
+	closemessage
+	warpwhitefade MAP_SOOTOPOLIS_CITY, 43, 32
+	waitstate
+	release
+	end
+
+@ test/jade_debug_battle_test.c
+Debug_EventScript_JadeSootoTest_Setup::
+	call Debug_EventScript_JadePillarTest_Setup
+	@ Meeting 7 done (JadeRogue_EventScript_SkyStandIn's end), then vanilla's SootopolisCity_EventScript_RayquazaSceneFromPokeCenter.
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN
+	setvar VAR_SOOTOPOLIS_CITY_STATE, 5
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE
+	setflag FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA
+	clearflag FLAG_SYS_WEATHER_CTRL
+	clearflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	callnative Debug_JadeKeepPartyMons
+	.byte 5
+	return
+
+Debug_Text_JadeSootoTest:
+	.string "Sootopolis test: RAYQUAZA's scene\n"
+	.string "just ended. ZORUA's eighth meeting\l"
+	.string "starts after the warp.$"
+
 @ Project Jade (goal 7): `jade.py play --lisia` starts in Slateport, one step below the north exit's Lisia trigger
 @ (x 16-20, y 5), with the vanilla story just after the Devon Parts were delivered and Scott's talk outside the
 @ museum. The story flags are set after the map loaded, so Slateport's setup is run again to arm the trigger.

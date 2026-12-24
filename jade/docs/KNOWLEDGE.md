@@ -463,6 +463,26 @@ ROM, never as a ROM.
   `warp`: the warp waits for the music to stop, which a temporary `fadeoutbgm` never does, and the game hangs (found
   in the headless replay).
 
+#### Rogue Zorua, meeting 8: Sootopolis (G10-j)
+- `JadeRogue_EventScript_SootopolisJoin` in `data/scripts/jade_rogue.inc` (after meeting 7). Stages 13
+  `JADE_ROGUE_WAITING` (only with the party and every box full) and 14 `JADE_ROGUE_JOINED`.
+- **Trigger:** `SootopolisCity_OnFrame`'s entry `VAR_JADE_ROGUE_ZORUA` == STANDIN, placed **after** vanilla's
+  `VAR_SKY_PILLAR_STATE` 1 entry: arriving from meeting 7, vanilla's Rayquaza scene runs first (state 1), and its end
+  (state 3, white-fade warp to 43,32) lets ours run as soon as the warp ends. The first matching entry wins.
+- **Object:** Zorua at 44,32 (`LOCALID_SOOTOPOLIS_ROGUE_ZORUA`, `FLAG_TEMP_11`), hidden by
+  `JadeRogue_EventScript_SootopolisSetup` (end of Sootopolis's OnTransition) except at stage WAITING. The drop:
+  `addobject` + `hideobjectat`, then `fly_up` (unseen), `set_visible`, `fly_down` (falls a screen's height, 8 px a
+  frame). The follower stands on the player's tile after the warp, so 44,32 is free.
+- **The Pokémon:** `special JadeRogue_GiveZorua` (`src/jade_rogue.c`): `CreateMonFromTemplate` +
+  `GiveScriptedMonToPlayer`, **not** `givemon`/`createmon`, which call `JadeNuzlocke_OnGiftMon` and would use up
+  Sootopolis's catch. VAR_RESULT is the usual `MON_GIVEN_TO_PARTY` / `_PC` / `MON_CANT_GIVE`; the script copies it to
+  `VAR_TEMP_0` before the texts. The Condensed Will's icon shows with `showitemdescription` (`VAR_0x8006`).
+- **Catch moment** (the same for party and PC): `jump_in_place_left` + `enter_pokeball` (the follower's movement action:
+  white flash, affine shrink, a few frames of ball graphic, then invisible; on a non-follower object it shows the plain
+  Poké Ball and restores the species graphic before hiding), `removeobject`, then three `SE_BALL` wobbles and
+  `SE_RG_BALL_CLICK`. The ball in the data stays `BALL_MOON`.
+- Boot `jade play --sooto` (mode 8) below.
+
 #### Lisia's introduction (goal 7)
 - `data/scripts/jade_lisia.inc`; `SlateportCity_OnTransition` calls `JadeLisia_EventScript_SlateportSetup`. The
   ORAS Slateport show, staged as a fan meet-up outside the POKéMON FAN CLUB (door 4,26) with a TV crew
@@ -661,6 +681,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   up to Wallace opening the pillar (Kyogre and Groudon in Sootopolis, `VAR_SOOTOPOLIS_CITY_STATE` 4), badges 1-7 and
   the party at Lv45 (`Debug_EventScript_JadePillarTest`): walk up for meeting 7 (G10-i). The map loaded with state 0,
   so its clean layout and hidden objects already match. The scene ends in Sootopolis for vanilla's Rayquaza scene.
+- `jade play --sooto` (mode 8, `out/project-jade-sooto.gba`): Sootopolis as vanilla's Rayquaza scene ends, the Pillar
+  boot's story with meeting 7 done and the party cut to five (`callnative Debug_JadeKeepPartyMons` with a count byte,
+  `src/debug.c`) (`Debug_EventScript_JadeSootoTest`): after the message the scene's own white-fade warp to 43,32 runs,
+  so Sootopolis loads with the story set, and meeting 8 starts (G10-j).
 - `jade play --deoxys` (mode 17, `out/project-jade-deoxys.gba`): Route 101's grass like `--battle`, straight into a
   double battle against two Lv50 Blissey to try Theta Deoxys and Cosmic Reversion (G6-f,
   `Debug_EventScript_JadeDeoxysTest`): Deoxys holding the Cosmic Rune and Smeargle (Gastro Acid, Worry Seed, Simple

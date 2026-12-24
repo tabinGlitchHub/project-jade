@@ -63,7 +63,7 @@ The user's priority order: Zorua part 2, Lisia, rogue Pokémon battles, then Ter
 
 **Nuzlocke (N-11, 2026-12-21):** every static encounter, quest ones included (rogue, event, the raging Kadabra), is a
 wild battle under the area rule: catchable only as the area's first encounter (dupes clause as usual), and it uses
-up the area. Zorua joining at Victory Road isn't an encounter.
+up the area. Zorua joining in Sootopolis (meeting 8, G10-j) isn't an encounter.
 
 **The vanilla story (G19-g):** every vanilla chore is already in the quest page as a Main, Side or Request
 quest (`jade/tools/vanilla_quests.py`, overview `jade/docs/design/VANILLA_QUESTS.md`). New quests shouldn't duplicate

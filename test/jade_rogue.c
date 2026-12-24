@@ -10,6 +10,7 @@
 #include "jade_rogue.h"
 #include "load_save.h"
 #include "party_menu.h"
+#include "pokedex.h"
 #include "pokemon.h"
 #include "script_pokemon_util.h"
 #include "string_util.h"
@@ -416,4 +417,71 @@ TEST("Rogue Zorua meeting 6: Zorua leads the chosen Pokémon, and the whole part
     EXPECT_EQ(GetMonData(&party[3], MON_DATA_SPECIES), SPECIES_NONE);
     for (u32 i = 0; i < PARTY_SIZE; i++)
         EXPECT(!JadeRogue_IsPartnerMon(&party[i]));
+}
+
+TEST("Rogue Zorua meeting 8: Sootopolis hides Zorua until the scene adds it, and shows it only while it waits (G10-j)")
+{
+    u32 stage = 0;
+    PARAMETRIZE { stage = JADE_ROGUE_STANDIN; }
+    PARAMETRIZE { stage = JADE_ROGUE_WAITING; }
+    PARAMETRIZE { stage = JADE_ROGUE_JOINED; }
+    VarSet(VAR_JADE_ROGUE_ZORUA, stage);
+    FlagClear(FLAG_TEMP_11);
+    RUN_OVERWORLD_SCRIPT(call JadeRogue_EventScript_SootopolisSetup;);
+    EXPECT_EQ(FlagGet(FLAG_TEMP_11), stage != JADE_ROGUE_WAITING);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NONE);
+}
+
+TEST("Rogue Zorua meeting 8: Zorua joins at Lv40 with the Condensed Will in a Moon Ball, and isn't a Nuzlocke catch (G10-j)")
+{
+    struct Pokemon *zorua = &gParties[B_TRAINER_PLAYER][1];
+    u32 savedMapsec = gMapHeader.regionMapSectionId;
+
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    gMapHeader.regionMapSectionId = MAPSEC_SOOTOPOLIS_CITY;
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_MUDKIP, 40, 1, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+
+    JadeRogue_GiveZorua();
+
+    EXPECT_EQ(gSpecialVar_Result, MON_GIVEN_TO_PARTY);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 2);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_SPECIES), SPECIES_ZORUA);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_LEVEL), 40);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_HELD_ITEM), ITEM_CONDENSED_WILL);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_POKEBALL), BALL_MOON);
+    EXPECT_EQ(GetMonGender(zorua), MON_MALE);
+    EXPECT_EQ(GetNature(zorua), NATURE_NAUGHTY);
+    EXPECT(!GetMonData(zorua, MON_DATA_IS_SHINY));
+    for (u32 i = 0; i < NUM_STATS; i++)
+        EXPECT_EQ(GetMonData(zorua, MON_DATA_HP_IV + i), MAX_PER_STAT_IVS);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_MOVE1), MOVE_DARK_PULSE);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_MOVE2), MOVE_DRAGON_PULSE);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_MOVE3), MOVE_TAUNT);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_MOVE4), MOVE_MIMIC);
+    EXPECT_EQ(GetMonData(zorua, MON_DATA_OT_ID), GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_OT_ID));
+    EXPECT(GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_ZORUA), FLAG_GET_CAUGHT));
+    EXPECT(!JadeNuzlocke_IsAreaUsed(MAPSEC_SOOTOPOLIS_CITY)); // the user, 2026-12-21: Sootopolis's catch stays open
+
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    gMapHeader.regionMapSectionId = savedMapsec;
+    ZeroPlayerPartyMons();
+}
+
+TEST("Rogue Zorua meeting 8: with a full party Zorua goes to the PC (G10-j)")
+{
+    ZeroPlayerPartyMons();
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        CreateMon(&gParties[B_TRAINER_PLAYER][i], SPECIES_MUDKIP, 40, i, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+
+    JadeRogue_GiveZorua();
+
+    EXPECT_EQ(gSpecialVar_Result, MON_GIVEN_TO_PC);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE);
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES), SPECIES_MUDKIP);
+    ZeroPlayerPartyMons();
 }

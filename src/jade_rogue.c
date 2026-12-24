@@ -303,3 +303,31 @@ void JadeRogue_EndPartnerBattle(void)
     LoadPlayerParty();
     CalculatePlayerPartyCount();
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// Meeting 8 (G10-j): Sootopolis, right after vanilla's Rayquaza scene. Zorua chooses the player: the same Zorua as
+// meetings 1 and 6 (Naughty, IVs 31; male, the user's), Lv40 with the Condensed Will (G10-c), in its own old Moon
+// Ball, never shiny. Dragon Pulse instead of its Fake Tears: what is left of Rayquaza's power-up. Not createmon or
+// givemon: those go through JadeNuzlocke_OnGiftMon, and Zorua must not use up Sootopolis's Nuzlocke catch (the
+// user, 2026-12-21). VAR_RESULT: MON_GIVEN_TO_PARTY, MON_GIVEN_TO_PC or MON_CANT_GIVE (party and boxes full).
+void JadeRogue_GiveZorua(void)
+{
+    struct Pokemon mon;
+    struct PokemonTemplate zorua = {
+        .species = SPECIES_ZORUA,
+        .level = 40,
+        .heldItem = ITEM_CONDENSED_WILL,
+        .ball = BALL_MOON,
+        .doNotUseDefaultBall = TRUE,
+        .gender = MON_MALE,
+        .nature = NATURE_NAUGHTY,
+        .isShiny = FALSE,
+        .doNotUseDefaultShinyness = TRUE,
+        .origin = GIFTMON_ORIGIN,
+        .ivs = {MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS},
+        .moves = {MOVE_DARK_PULSE, MOVE_DRAGON_PULSE, MOVE_TAUNT, MOVE_MIMIC},
+    };
+
+    CreateMonFromTemplate(&mon, &zorua);
+    gSpecialVar_Result = GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}

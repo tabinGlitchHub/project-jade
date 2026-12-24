@@ -41,6 +41,9 @@
 // - JADE_DEV_BOOT_PILLAR: on Sky Pillar's summit, one step below vanilla's Rayquaza trigger (14,9), with the Hideout
 //   boot's story plus meeting 6 done, vanilla's story up to Wallace opening the pillar, seven badges and the party
 //   at Lv45 (Debug_EventScript_JadePillarTest): walk up for meeting 7 (G10-i).
+// - JADE_DEV_BOOT_SOOTO: in Sootopolis at the Pokémon Center's door, with the Pillar boot's story, meeting 7 done and
+//   vanilla's Rayquaza scene just over, five Pokémon in the party (Debug_EventScript_JadeSootoTest): its white-fade
+//   warp runs again, and meeting 8 starts when it ends (G10-j).
 // - JADE_DEV_BOOT_DEOXYS: in Route 101's tall grass like the battle boot, running the debug menu's "Jade Deoxys test"
 //   (Debug_EventScript_JadeDeoxysTest, G6-f): Deoxys, Smeargle (Gastro Acid, Worry Seed, Simple Beam, Entrainment),
 //   Weezing (Neutralizing Gas) and a Deoxys-Speed, in a double battle with two Blissey.
@@ -80,6 +83,7 @@ extern const u8 Debug_EventScript_JadeMeteorTest[];
 extern const u8 Debug_EventScript_JadeShellyTest[];
 extern const u8 Debug_EventScript_JadeHideoutTest[];
 extern const u8 Debug_EventScript_JadePillarTest[];
+extern const u8 Debug_EventScript_JadeSootoTest[];
 extern const u8 Debug_EventScript_JadeDeoxysTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
@@ -123,6 +127,10 @@ extern const u8 Debug_EventScript_JadeDeoxysTest[];
 // Sky Pillar's summit, the corridor tile below vanilla's Rayquaza trigger (14,9).
 #define BOOT_PILLAR_X 14
 #define BOOT_PILLAR_Y 10
+
+// Sootopolis, the Pokémon Center's door: where vanilla's Rayquaza scene warps the player at its end.
+#define BOOT_SOOTO_X 43
+#define BOOT_SOOTO_Y 32
 
 #define BOOT_LISIA_X 18
 #define BOOT_LISIA_Y 6
@@ -242,6 +250,13 @@ static void FieldCB_BootPillar(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootSooto(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSootoTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootDeoxys(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeDeoxysTest);
@@ -319,6 +334,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F), MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F), WARP_ID_NONE, BOOT_SHELLY_X, BOOT_SHELLY_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootShelly;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SOOTO)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_SOOTOPOLIS_CITY), MAP_NUM(MAP_SOOTOPOLIS_CITY), WARP_ID_NONE, BOOT_SOOTO_X, BOOT_SOOTO_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSooto;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_PILLAR)

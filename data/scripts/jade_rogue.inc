@@ -1916,3 +1916,180 @@ JadeRogue_Text_RayquazaSlumbers:
 	.string "RAYQUAZA is in a deep slumber.\p"
 	.string "Its scales are scarred from a fierce\n"
 	.string "battle…$"
+
+@ ---------------------------------------------------------------------------------------------------------
+@ Meeting 8 (G10-j, jade/docs/design/ZORUA_ARC.md §8): Sootopolis, as soon as vanilla's Rayquaza scene ends. That scene
+@ (from meeting 7's warp, always the Pokémon Center's version) sets VAR_SKY_PILLAR_STATE 3 and warps the player, white
+@ fade, to the Pokémon Center's door, 43,32. The stage is still STANDIN, so SootopolisCity_OnFrame's entry after
+@ vanilla's starts this at once. Wallace, Steven, Maxie and Archie wait by the gym (x 29-34): off the screen. Zorua
+@ (FLAG_TEMP_11) lands on the player's east side, 44,32. The user's picks (2026-12-24): Lv40, Naughty, IVs 31, male,
+@ Dark Pulse, Dragon Pulse (what is left of Rayquaza's power-up), Taunt, Mimic, the Condensed Will; it wants to join and hops
+@ into one of the player's balls (a Moon Ball in its data, nothing taken from the bag; JadeRogue_GiveZorua), then the
+@ ball wobbles and clicks, the same with a full party (it goes to the PC). Not a Nuzlocke catch: Sootopolis's stays open.
+JadeRogue_EventScript_SootopolisSetup::
+	setflag FLAG_TEMP_11
+	goto_if_ne VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_WAITING, JadeRogue_EventScript_Return
+	clearflag FLAG_TEMP_11
+	return
+
+JadeRogue_EventScript_SootopolisJoin::
+	lockall
+	delay 30
+	@ A rush of wind from above: Zorua drops out of the sky, still holding a little of Rayquaza's glow.
+	playse SE_M_GUST
+	addobject LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	hideobjectat LOCALID_SOOTOPOLIS_ROGUE_ZORUA, MAP_SOOTOPOLIS_CITY
+	applymovement LOCALID_SOOTOPOLIS_ROGUE_ZORUA, JadeRogue_Movement_SootoZoruaDropsIn
+	waitmovement 0
+	playse SE_LEDGE
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	setvar VAR_0x8004, LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	special JadeRogue_PulseObjectGreen
+	msgbox JadeRogue_Text_ZoruaDroppedIn, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	setvar VAR_0x8005, JADE_EMOTE_PENSIVE
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	delay 20
+	@ The last of the glow drains out of it and hardens into a stone: the Condensed Will.
+	playse SE_SHINY
+	setvar VAR_0x8004, LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	special JadeRogue_PulseObjectGreen
+	waitse
+	setvar VAR_0x8006, ITEM_CONDENSED_WILL
+	showitemdescription
+	msgbox JadeRogue_Text_GlowHardened, MSGBOX_DEFAULT
+	hideitemdescription
+	closemessage
+	delay 20
+	@ The sky, one last time; then a long look at the player.
+	turnobject LOCALID_SOOTOPOLIS_ROGUE_ZORUA, DIR_NORTH
+	delay 60
+	turnobject LOCALID_SOOTOPOLIS_ROGUE_ZORUA, DIR_WEST
+	delay 30
+	setvar VAR_0x8004, LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	setvar VAR_0x8005, JADE_EMOTE_LOVE
+	special JadeRogue_ObjectEmote
+	waitfieldeffect FLDEFF_EMOTE
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	goto JadeRogue_EventScript_SootoZoruaGoesIn
+	end
+
+@ Only after the party and every box were full: it waits by the door until the player has room.
+JadeRogue_EventScript_SootopolisZoruaWaits::
+	lockall
+	applymovement LOCALID_SOOTOPOLIS_ROGUE_ZORUA, Common_Movement_FacePlayer
+	waitmovement 0
+	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
+	waitmoncry
+	goto JadeRogue_EventScript_SootoZoruaGoesIn
+	end
+
+JadeRogue_EventScript_SootoZoruaGoesIn::
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ZORUA
+	special JadeRogue_GiveZorua
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, JadeRogue_EventScript_SootoNoRoom
+	copyvar VAR_TEMP_0, VAR_RESULT
+	msgbox JadeRogue_Text_ZoruaWantsToJoin, MSGBOX_DEFAULT
+	closemessage
+	@ The catch moment, the same with a full party (it goes to the PC after it): Zorua hops,
+	@ flashes white into a ball, the ball wobbles three times and clicks shut.
+	applymovement LOCALID_SOOTOPOLIS_ROGUE_ZORUA, JadeRogue_Movement_SootoZoruaHopsIn
+	delay 16
+	playse SE_BALL_OPEN
+	waitmovement 0
+	removeobject LOCALID_SOOTOPOLIS_ROGUE_ZORUA
+	waitse
+	delay 30
+	playse SE_BALL
+	waitse
+	delay 24
+	playse SE_BALL
+	waitse
+	delay 24
+	playse SE_BALL
+	waitse
+	delay 30
+	playse SE_RG_BALL_CLICK
+	waitse
+	delay 30
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_JOINED
+	bufferspeciesname STR_VAR_2, SPECIES_ZORUA
+	playfanfare MUS_OBTAIN_ITEM
+	message JadeRogue_Text_ZoruaJoined
+	waitmessage
+	waitfanfare
+	bufferspeciesname STR_VAR_1, SPECIES_ZORUA
+	goto_if_eq VAR_TEMP_0, MON_GIVEN_TO_PC, JadeRogue_EventScript_SootoZoruaToPC
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, JadeRogue_EventScript_SootoJoinEnd
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto JadeRogue_EventScript_SootoJoinEnd
+	end
+
+JadeRogue_EventScript_SootoZoruaToPC::
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, JadeRogue_EventScript_SootoZoruaTransferred
+	call Common_EventScript_NameReceivedBoxMon
+JadeRogue_EventScript_SootoZoruaTransferred::
+	call Common_EventScript_TransferredToPC
+	goto JadeRogue_EventScript_SootoJoinEnd
+	end
+
+JadeRogue_EventScript_SootoJoinEnd::
+	releaseall
+	end
+
+JadeRogue_EventScript_SootoNoRoom::
+	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT
+	msgbox JadeRogue_Text_ZoruaWillWait, MSGBOX_DEFAULT
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_WAITING
+	releaseall
+	end
+
+@ Up out of sight while hidden, shown, then down onto its tile (fly_down starts a screen's height above it).
+JadeRogue_Movement_SootoZoruaDropsIn:
+	fly_up
+	set_visible
+	fly_down
+	jump_in_place_left
+	step_end
+
+@ A hop, then the follower's white flash and shrink into a ball (it ends invisible; the script removes it).
+JadeRogue_Movement_SootoZoruaHopsIn:
+	jump_in_place_left
+	enter_pokeball
+	step_end
+
+JadeRogue_Text_ZoruaDroppedIn:
+	.string "ZORUA dropped out of the sky!\p"
+	.string "It's swaying on its feet, still\n"
+	.string "glowing a faint green…$"
+
+JadeRogue_Text_GlowHardened:
+	.string "The last of RAYQUAZA's glow drained\n"
+	.string "out of ZORUA…\p"
+	.string "and hardened into a small black\n"
+	.string "stone at its feet!$"
+
+JadeRogue_Text_ZoruaWantsToJoin:
+	.string "ZORUA picked up the stone in its\n"
+	.string "mouth…\p"
+	.string "It wants to join you on your\n"
+	.string "adventure!\p"
+	.string "It hopped into one of your\n"
+	.string "POKé BALLS!$"
+
+JadeRogue_Text_ZoruaJoined:
+	.string "{STR_VAR_2} joined {PLAYER}'s team!$"
+
+JadeRogue_Text_ZoruaWillWait:
+	.string "ZORUA sat down by the door.\n"
+	.string "It's waiting for you to make room.$"

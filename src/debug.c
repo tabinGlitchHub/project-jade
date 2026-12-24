@@ -1895,6 +1895,17 @@ void Debug_JadeRaisePartyLevel(struct ScriptContext *ctx)
     }
 }
 
+// Project Jade (G10-j): the Sootopolis test boot keeps only the first (next byte) Pokémon of the boot story's party, so
+// Zorua joins the party in meeting 8 instead of going to the PC.
+void Debug_JadeKeepPartyMons(struct ScriptContext *ctx)
+{
+    u32 count = ScriptReadByte(ctx);
+
+    for (u32 i = count; i < PARTY_SIZE; i++)
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][i]);
+    CalculatePlayerPartyCount();
+}
+
 void CheckSaveBlock1Size(struct ScriptContext *ctx)
 {
     u32 currSb1Size = sizeof(struct SaveBlock1);
