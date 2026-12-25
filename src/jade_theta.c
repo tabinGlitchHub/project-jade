@@ -5,11 +5,15 @@
 #include "global.h"
 #include "difficulty.h"
 #include "event_data.h"
+#include "jade_rogue.h"
 #include "jade_theta.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "constants/flags.h"
 #include "constants/jade_theta.h"
+#include "constants/moves.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 
 // Steps count everywhere and the call rings wherever the player is when they are up (user, 2026-12-24: quest
@@ -145,4 +149,65 @@ void JadeTheta_StepLegendReturns(void)
     if (pending & JADE_LEGEND_RAYQUAZA)
         FlagClear(FLAG_DEFEATED_RAYQUAZA);
     VarSet(VAR_JADE_LEGEND_RETURN, 0);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// T5: Rayquaza joins as the lead for the trip to space (from the take-off to the return to Sky Pillar, all script:
+// no chance to save while it is in the party).
+
+void JadeTheta_RayquazaJoins(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    struct PokemonTemplate rayquaza = {
+        .species = SPECIES_RAYQUAZA,
+        .level = JADE_THETA_RAYQUAZA_LEVEL,
+        .gender = MON_GENDER_RANDOM,
+        .nature = NATURE_ADAMANT,
+        .origin = GIFTMON_ORIGIN,
+        .ivs = {MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS},
+        .moves = {MOVE_DRAGON_ASCENT, MOVE_DRAGON_DANCE, MOVE_DRAGON_RUSH, MOVE_TAILWIND},
+    };
+
+    if (GetMonData(&party[PARTY_SIZE - 1], MON_DATA_SPECIES) != SPECIES_NONE)
+        return;     // the script sends one to the PC first
+    for (u32 i = PARTY_SIZE - 1; i > 0; i--)
+        party[i] = party[i - 1];
+    CreateMonFromTemplate(&party[0], &rayquaza);
+    JadeRogue_SetLentPartnerMon(&party[0]);
+    CalculatePlayerPartyCount();
+}
+
+bool32 JadeTheta_IsLentRayquaza(struct Pokemon *mon)
+{
+    return GetMonData(mon, MON_DATA_SPECIES) == SPECIES_RAYQUAZA && JadeRogue_IsPartnerMon(mon);
+}
+
+void JadeTheta_RayquazaLeaves(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        if (JadeTheta_IsLentRayquaza(&party[i]))
+            ZeroMonData(&party[i]);
+    }
+    JadeRogue_SetLentPartnerMon(NULL);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+}
+
+void JadeTheta_SendChosenMonToPC(void)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u32 slot = gSpecialVar_0x8004;
+
+    gSpecialVar_Result = FALSE;
+    if (slot >= PARTY_SIZE || GetMonData(&party[slot], MON_DATA_SPECIES) == SPECIES_NONE)
+        return;
+    if (CopyMonToPC(&party[slot]) != MON_GIVEN_TO_PC)
+        return;
+    ZeroMonData(&party[slot]);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    gSpecialVar_Result = TRUE;
 }

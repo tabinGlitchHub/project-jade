@@ -651,6 +651,25 @@ Debug_EventScript_JadeZinniaTest::
 	release
 	end
 
+@ G10-k T5: `play --ride`, from the same place: Zinnia's battle won, then onto the summit below her (the full party
+@ of the cleared game, so the PC choice comes up).
+Debug_EventScript_JadeRideTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_JADE_THETA, JADE_THETA_PROVEN
+	additem ITEM_SPACE_SUIT
+	additem ITEM_MEGA_RING
+	msgbox Debug_Text_JadeRideTest, MSGBOX_DEFAULT
+	closemessage
+	warpsilent MAP_SKY_PILLAR_TOP, 14, 10
+	waitstate
+	end
+
+Debug_Text_JadeRideTest:
+	.string "Theta chapter test: ZINNIA beaten.\n"
+	.string "Talk to her on the summit to fly.$"
+
 @ G10-k T9: `play --roar`, the same place, the chapter over and Kyogre and Groudon caught (the PC: givemon).
 Debug_EventScript_JadeRoarTest::
 	call Debug_EventScript_JadeCozmoTest_Setup
@@ -1150,6 +1169,28 @@ Debug_EventScript_JadeBagTest_Setup::
 	callnative Debug_JadeSetFastOptions
 Debug_EventScript_JadeBagTest_SetupDone:
 	return
+
+@ Project Jade (G10-k, Theta chapter T5b): the meteor run. The boot ROM `jade.py play --meteorrun` (src/jade_dev.c) runs
+@ this on Route 101: the run at once (special JadeMeteorRun_Start), then the damage taken (VAR_RESULT, %) and the
+@ restarts (VAR_0x8006), the Big Nuggets (VAR_0x8005) and Nuggets (VAR_0x8004) picked up, and another go.
+Debug_EventScript_JadeMeteorRunTest::
+	lockall
+	special JadeMeteorRun_Start
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	buffernumberstring STR_VAR_2, VAR_0x8006
+	msgbox Debug_Text_JadeMeteorRunDone, MSGBOX_DEFAULT
+	call JadeTheta_EventScript_GiveRunLoot
+	msgbox Debug_Text_JadeMeteorRunAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMeteorRunTest
+	releaseall
+	end
+
+Debug_Text_JadeMeteorRunDone:
+	.string "Meteor run over: {STR_VAR_1}% damage taken\n"
+	.string "(kept for Deoxys on RADICAL), {STR_VAR_2} restarts.$"
+
+Debug_Text_JadeMeteorRunAgain:
+	.string "Fly it again?$"
 
 @ Project Jade (G21-d): evolving from the party menu. The boot ROM `jade.py play --evolve` (src/jade_dev.c) runs this
 @ on Route 101: a Lv2 wild Wurmple; Bulbasaur and Charmander (holding an Exp. Share) are one point short of Lv16, so

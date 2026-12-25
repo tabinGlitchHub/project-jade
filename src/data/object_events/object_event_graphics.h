@@ -359,6 +359,7 @@ const u16 gObjectEventPal_DrakeOrange[] = INCGFX_U16("graphics/object_events/pal
 // Project Jade (G10-f): the light orb's pixels in a dark palette (jade/art/drafts/vision_shadow/make_shadow_orb.py).
 const u16 gObjectEventPal_JadeShadowOrb[] = INCGFX_U16("graphics/object_events/palettes/jade_shadow_orb.pal", ".gbapal");
 const u16 gObjectEventPal_JadeRayquazaWill[] = INCGFX_U16("graphics/object_events/palettes/jade_rayquaza_will.pal", ".gbapal");
+const u16 gObjectEventPal_JadeRayquazaRide[] = INCGFX_U16("graphics/object_events/palettes/jade_rayquaza_ride.pal", ".gbapal");
 const u16 gObjectEventPal_BirthIslandStone[] = INCGFX_U16("graphics/object_events/palettes/birth_island_stone.pal", ".gbapal");
 const u32 gObjectEventPic_BirthIslandStone[] = INCGFX_U32("graphics/object_events/pics/misc/birth_island_stone.png", ".4bpp");
 const u16 gObjectEventPal_Deoxys[] = INCGFX_U16("graphics/object_events/palettes/deoxys.pal", ".gbapal");
@@ -393,6 +394,8 @@ const u32 gObjectEventPic_SudowoodoTree[] = INCGFX_U32("graphics/object_events/p
 const u32 gObjectEventPic_RayquazaCutscene[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/rayquaza_cutscene.png", ".4bpp", "-mwidth 8 -mheight 8");
 // Project Jade (G10-i): rayquaza_cutscene.png with a green glow outline (jade/art/drafts/rayquaza_will/make_will.py).
 const u32 gObjectEventPic_JadeRayquazaWill[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_rayquaza_will.png", ".4bpp", "-mwidth 8 -mheight 8");
+// Project Jade (G10-k, T5): the ride seen from behind, Rayquaza coiled, 64x64 (jade/art/drafts/space/ride_coiled.py, ride_ow.py).
+const u32 gObjectEventPic_JadeRayquazaRide[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_rayquaza_ride.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");
 const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/lugia.pal", ".gbapal");

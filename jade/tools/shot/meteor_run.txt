@@ -1,0 +1,59 @@
+# The `play --meteorrun` boot (Theta chapter T5b): frames from boot. The intro box opens a few hundred frames in
+# (A through its pages, and the first rushes); no input until HP runs out and the run starts over; then A every
+# half second (rushes and boxes) to the end.
+wait none
+330 dump m00_intro
+380 repeat 12 130 A
+1500 dump m02_run
+1560 dump m03_run2
+1950 dump m100_wait
+2050 dump m101_wait
+2150 dump m102_wait
+2250 dump m103_wait
+2350 dump m104_wait
+2450 dump m105_wait
+2550 dump m106_wait
+2650 dump m107_wait
+2750 dump m108_wait
+2850 dump m109_wait
+2950 dump m110_wait
+3050 dump m111_wait
+3150 dump m112_wait
+3250 dump m113_wait
+3350 dump m114_wait
+3450 dump m115_wait
+3550 dump m116_wait
+3650 dump m117_wait
+3750 dump m118_wait
+3800 repeat 30 300 A
+4000 dump m200_fly
+4300 dump m201_fly
+4600 dump m202_fly
+4900 dump m203_fly
+5200 dump m204_fly
+5500 dump m205_fly
+5800 dump m206_fly
+6100 dump m207_fly
+6400 dump m208_fly
+6700 dump m209_fly
+7000 dump m210_fly
+7300 dump m211_fly
+7600 dump m212_fly
+7900 dump m213_fly
+8200 dump m214_fly
+8500 dump m215_fly
+8800 dump m216_fly
+9100 dump m217_fly
+9400 dump m218_fly
+9700 dump m219_fly
+10000 dump m220_fly
+10300 dump m221_fly
+10600 dump m222_fly
+10900 dump m223_fly
+11200 dump m224_fly
+11500 dump m225_fly
+11800 dump m226_fly
+12100 dump m227_fly
+12400 dump m228_fly
+12700 dump m229_fly
+13000 exit

@@ -2,7 +2,7 @@
 
 Decision G10-k in [ROADMAP.md](../ROADMAP.md). The storyboard is the user's (2026-12-24). The plan, open questions
 O1–O20 (most answered 2026-12-24), build chunks T0–T12 and art register A1–A20 are in [THETA_CHAPTER.md](../design/THETA_CHAPTER.md). Quest
-blocks: [QUEST_DRAFTS.md §5](../design/QUEST_DRAFTS.md). **T0–T4, T9 and T10 are built** (2026-12-24: foundations, Meteor Falls `--cozmo`, the Space Center hand-over `--spacecenter`, the briefing `--briefing`, Zinnia on Sky Pillar `--zinnia`, the roar and quest 4's Rayquaza `--roar`, Birth Island's gate); T5–T8 wait on art. Story var: `VAR_JADE_THETA`
+blocks: [QUEST_DRAFTS.md §5](../design/QUEST_DRAFTS.md). **T0–T5, T5b, T9 and T10 are built** (T5 and T5b 2026-12-25: Rayquaza joins and takes off into the meteor run, `--ride`; a stand-in brings the player back to the summit until T6) (2026-12-24: foundations, Meteor Falls `--cozmo`, the Space Center hand-over `--spacecenter`, the briefing `--briefing`, Zinnia on Sky Pillar `--zinnia`, the roar and quest 4's Rayquaza `--roar`, Birth Island's gate); **T5b, the meteor run, built 2026-12-25** (`--meteorrun`; T5's take-off calls it); T5 and T5b playtested OK; T6–T8 wait on art. Story var: `VAR_JADE_THETA`
 (stage names in THETA_CHAPTER §6).
 
 ## A. The story, quest by quest
@@ -23,7 +23,7 @@ flowchart TD
     ZB -->|"lose: nothing changes,<br/>the scene plays again"| SP
     ZB -->|"win"| KEY["Zinnia gives a MEGA RING:<br/>Mega Evolution open from now on<br/>she heals the party"]
     KEY --> JOIN["Rayquaza joins as the lead (Lv70: Dragon Ascent,<br/>Dragon Dance, Dragon Rush, Tailwind)<br/>full party: one Pokémon to the PC, where it stays<br/>the ride up"]
-    JOIN --> RUN["the meteor run (a cutscene you steer, the same on every tier):<br/>fly north, dodge meteors or boost through with A<br/>until the great meteor"]
+    JOIN --> RUN["the meteor run (the same on every tier):<br/>fly north, dodge meteors or boost through with A<br/>until the great meteor; HP 200 Normal / 150 Hard / 130 Radical<br/>(10/20/30 a hit); 0 HP: start over, Nuggets lost;<br/>rush-broken meteors may drop Nuggets (5% gold: 10 Big Nuggets)<br/>Radical: the HP lost carries to Theta-Deoxys"]
     RUN --> SPACE["space: camera pans to the meteor; the player floats in the suit<br/>Rayquaza alone: Dragon Ascent through it, it shatters<br/>Rayquaza comes back as MEGA RAYQUAZA; Theta-Deoxys emerges"]
     SPACE --> TB{"Theta-Deoxys Lv70 (Normal): Psycho Boost, Cosmic Power,<br/>Recover, Giga Impact; HP floor 1%, no running<br/>any ball catches at 1%; no balls -> a Cherish Ball"}
     TB -->|"lost"| PROVEN["no white-out: the party is healed,<br/>back to the start of the space scene"]
@@ -63,7 +63,7 @@ flowchart LR
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class T0,T1,T2,T3,T4,T9,T10 done
-    class T5,T5b,T6,T7,T8,T11,T12 todo
+    class T0,T1,T2,T3,T4,T5,T5b,T9,T10 done
+    class T6,T7,T8,T11,T12 todo
     class RISK risk
 ```

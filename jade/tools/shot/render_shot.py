@@ -145,7 +145,7 @@ for tag, d in dumps.items():
                 layers.append(((o[1], 0, 0), o[0], 0x10, o[2]))
             layers.sort(key=lambda l: l[0])
             layers.append(((9, 9, 9), pal[0], 0x20, False))
-            top, below = layers[0], layers[1]
+            top, below = layers[0], layers[1] if len(layers) > 1 else layers[0]
             col = top[1]
             if flags & 0x20 and (below[2] & (bldcnt >> 8)) and ((top[3]) or (eff == 1 and top[2] & bldcnt)):
                 a, b = c5(top[1]), c5(below[1])

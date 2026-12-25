@@ -20,6 +20,17 @@ bool32 JadeTheta_IsLegendDone(u32 species);
 void JadeTheta_OnLegendDefeated(void);
 void JadeTheta_StepLegendReturns(void);
 
+// T5: Rayquaza joins for the trip to space. JadeTheta_RayquazaJoins (special; the party must have room) puts it in
+// front as the lent lead: Lv70, IVs 31, Dragon Ascent, Dragon Dance, Dragon Rush, Tailwind, the player's ID so it
+// obeys; marked as lent (JadeRogue_SetLentPartnerMon: its faint is no Nuzlocke death, it can't evolve, battles' ends
+// leave it). JadeTheta_RayquazaLeaves takes it out again. JadeTheta_SendChosenMonToPC (special): the party's
+// VAR_0x8004 slot goes to the PC for good (user, O10); VAR_RESULT FALSE if the boxes are full.
+struct Pokemon;
+void JadeTheta_RayquazaJoins(void);
+void JadeTheta_RayquazaLeaves(void);
+void JadeTheta_SendChosenMonToPC(void);
+bool32 JadeTheta_IsLentRayquaza(struct Pokemon *mon);
+
 extern const u8 JadeTheta_EventScript_CozmoCall[];
 extern const u8 JadeTheta_EventScript_DistantRoar[];
 extern const u8 JadeTheta_EventScript_SpaceCenterCall[];

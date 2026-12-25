@@ -6,14 +6,17 @@
 #include "item.h"
 #include "item_icon.h"
 #include "difficulty.h"
+#include "jade_rogue.h"
 #include "jade_theta.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "constants/difficulty.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/jade_theta.h"
 #include "constants/map_types.h"
+#include "constants/moves.h"
 #include "constants/region_map_sections.h"
 #include "constants/vars.h"
 
@@ -162,12 +165,14 @@ TEST("Theta chapter: Zinnia and Whismur wait on Sky Pillar's summit from the bri
         VarSet(VAR_JADE_THETA, stage);
         FlagClear(FLAG_TEMP_15);
         FlagClear(FLAG_TEMP_16);
+        FlagClear(FLAG_TEMP_17);
         FlagClear(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL);
         FlagSet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA);
         RUN_OVERWORLD_SCRIPT(call JadeTheta_EventScript_SummitFlags;);
         // 15 Zinnia, 16 Whismur; the sleeping Rayquaza (not vanilla's battle one) is shown while they are there.
         EXPECT_EQ(FlagGet(FLAG_TEMP_15), !there);
         EXPECT_EQ(FlagGet(FLAG_TEMP_16), !there);
+        EXPECT(FlagGet(FLAG_TEMP_17));      // T5's ride: only the take-off shows it
         EXPECT_EQ(FlagGet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL), there);
         EXPECT_EQ(FlagGet(FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA), !there);
     }
@@ -301,4 +306,77 @@ TEST("Theta chapter: Birth Island's Deoxys puzzle shows only once quest 4's Rayq
         EXPECT_EQ(FlagGet(FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE), stage != JADE_THETA_RAYQUAZA_DONE);
     }
     VarSet(VAR_JADE_THETA, JADE_THETA_NONE);
+}
+
+TEST("Theta chapter: Rayquaza joins as the lent lead, Lv70 with its four moves, and leaves the party as it was (G10-k, T5)")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    ZeroPlayerPartyMons();
+    CreateMon(&party[0], SPECIES_METAGROSS, 75, 1, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&party[1], SPECIES_SALAMENCE, 75, 2, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&party[2], SPECIES_SWAMPERT, 75, 3, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+
+    JadeTheta_RayquazaJoins();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 4);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_LEVEL), JADE_THETA_RAYQUAZA_LEVEL);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE1), MOVE_DRAGON_ASCENT);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE2), MOVE_DRAGON_DANCE);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE3), MOVE_DRAGON_RUSH);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE4), MOVE_TAILWIND);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_ATK_IV), MAX_PER_STAT_IVS);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPEED_IV), MAX_PER_STAT_IVS);
+    EXPECT(JadeTheta_IsLentRayquaza(&party[0]));
+    EXPECT(JadeRogue_IsPartnerMon(&party[0]));      // its faint is no Nuzlocke death; it doesn't evolve
+    EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_METAGROSS);
+    EXPECT_EQ(GetMonData(&party[3], MON_DATA_SPECIES), SPECIES_SWAMPERT);
+
+    // It stays through battles (Deoxys's, and a loss's replay), unlike meeting 6's Zorua.
+    JadeRogue_EndPartnerBattle();
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    EXPECT(JadeTheta_IsLentRayquaza(&party[0]));
+
+    JadeTheta_RayquazaLeaves();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_METAGROSS);
+    EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_SWAMPERT);
+    EXPECT_EQ(GetMonData(&party[3], MON_DATA_SPECIES), SPECIES_NONE);
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        EXPECT(!JadeRogue_IsPartnerMon(&party[i]));
+}
+
+TEST("Theta chapter: with a full party, the Pokémon the player picks goes to the PC for good (G10-k, T5)")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u32 i, personality;
+
+    ZeroPlayerPartyMons();
+    ResetPokemonStorageSystem();
+    for (i = 0; i < PARTY_SIZE; i++)
+        CreateMon(&party[i], SPECIES_ZIGZAGOON + i, 50, i + 1, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+    personality = GetMonData(&party[2], MON_DATA_PERSONALITY);
+
+    JadeTheta_RayquazaJoins();                      // no room: nothing happens
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_ZIGZAGOON);
+
+    gSpecialVar_0x8004 = 2;
+    JadeTheta_SendChosenMonToPC();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE - 1);
+    EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_ZIGZAGOON + 3);
+    EXPECT_EQ(GetBoxMonDataAt(gSpecialVar_MonBoxId, gSpecialVar_MonBoxPos, MON_DATA_PERSONALITY), personality);
+
+    JadeTheta_RayquazaJoins();
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    JadeTheta_RayquazaLeaves();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE - 1);  // the one in the PC stays there
+
+    gSpecialVar_0x8004 = PARTY_SIZE;               // cancelled: nothing moves
+    JadeTheta_SendChosenMonToPC();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE - 1);
 }

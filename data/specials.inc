@@ -671,3 +671,8 @@ gSpecials::
 	def_special JadeBag_ConvertOwnedTmHidden
 	def_special JadeTheta_GetShelgonLevel
 	def_special JadeTheta_OnLegendDefeated
+	def_special JadeMeteorRun_Start, waitstate=1
+	def_special JadeMeteorRun_ApplyDamage
+	def_special JadeTheta_RayquazaJoins
+	def_special JadeTheta_RayquazaLeaves
+	def_special JadeTheta_SendChosenMonToPC

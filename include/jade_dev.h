@@ -28,6 +28,8 @@
 #define JADE_DEV_BOOT_BRIEFING 22 // `jade.py play --briefing`: Space Center 1F below the stairs, the urgent call just over (G10-k, Theta chapter T3)
 #define JADE_DEV_BOOT_ZINNIA 23 // `jade.py play --zinnia`: Sky Pillar 5F below the stairs up, Zinnia waiting on the summit (G10-k, Theta chapter T4)
 #define JADE_DEV_BOOT_ROAR 24 // `jade.py play --roar`: Sky Pillar 5F below the stairs, the chapter over, Kyogre and Groudon caught (G10-k, Theta chapter T9)
+#define JADE_DEV_BOOT_RIDE 26 // `jade.py play --ride`: Sky Pillar's summit below Zinnia, her battle won, a full party (G10-k, Theta chapter T5)
+#define JADE_DEV_BOOT_METEOR_RUN 25 // `jade.py play --meteorrun`: Route 101, straight into the meteor run, then offered again (G10-k, Theta chapter T5b)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

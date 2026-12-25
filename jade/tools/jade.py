@@ -26,7 +26,7 @@ Commands
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
                --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
-    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --cozmo, --spacecenter, --briefing, --zinnia, --roar, --fresh, --state FILE).
+    play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --cozmo, --spacecenter, --briefing, --zinnia, --roar, --meteorrun, --ride, --fresh, --state FILE).
     shot       Headless screen captures: a boot ROM follows a steps file and each dump becomes a PNG in
                out/shots/<name>/ (e.g. `shot bag jade/tools/shot/bag_tm.txt`).
 
@@ -1236,7 +1236,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1260,6 +1260,8 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     spacecenter / briefing: the Space Center 1F below the stairs, with the sample to hand over (T2) / the briefing ahead (T3).
     zinnia: Sky Pillar 5F below the stairs, Zinnia waiting on the summit for her scene and battle (T4).
     roar: the same place, the chapter over, Kyogre and Groudon caught: the roar, then quest 4's Rayquaza (T9).
+    meteorrun: Route 101 on Hard, straight into the meteor run; afterwards the damage taken, restarts and Nuggets, and another go (T5b).
+    ride: Sky Pillar's summit below Zinnia, her battle won (PROVEN), a full party: talk to her for the PC choice, Rayquaza and the take-off (T5).
     Patching a copy, instead of a second compile, keeps it
     identical to the build it came from."""
     mapfile = rom.with_suffix(".map")
@@ -1502,6 +1504,10 @@ def main():
                    help="cleared game on Sky Pillar 5F below the stairs: Zinnia's scene and battle on the summit (G10-k, T4)")
     p.add_argument("--roar", action="store_true",
                    help="cleared game on Sky Pillar 5F, the Theta chapter over, Kyogre and Groudon caught: the distant roar and Rayquaza (G10-k, T9)")
+    p.add_argument("--meteorrun", action="store_true",
+                   help="boot straight into the meteor run (Rayquaza through space, dodge or Dragon Rush with A), then offer another (G10-k, T5b)")
+    p.add_argument("--ride", action="store_true",
+                   help="cleared game on Sky Pillar's summit below Zinnia, her battle won, a full party: Rayquaza joins and takes off into the meteor run (G10-k, T5)")
     p.add_argument("--lisia", action="store_true",
                    help="new game in Slateport below the north exit, the Devon Parts delivered, Lisia's show ahead (goal 7)")
     p.add_argument("--fresh", action="store_true", help="move out/project-jade.sav aside to start a new game")

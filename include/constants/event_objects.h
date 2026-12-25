@@ -418,6 +418,7 @@ enum
     OBJ_EVENT_GFX_DRAKE_ORANGE, // Project Jade: Drake of the Orange Islands
     OBJ_EVENT_GFX_JADE_SHADOW_ORB, // Project Jade (G10-f): the invader in Zorua's Sky Pillar vision
     OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL, // Project Jade (G10-i): Zorua as Rayquaza, with the real one's power (green outline)
+    OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE, // Project Jade (G10-k, T5): the player on Rayquaza's back, seen from behind (A7, 64 tall)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -563,6 +564,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_DRAKE_ORANGE            0x1172 // Project Jade
 #define OBJ_EVENT_PAL_TAG_JADE_SHADOW_ORB         0x1173 // Project Jade (G10-f)
 #define OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_WILL      0x1174 // Project Jade (G10-i)
+#define OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_RIDE      0x1175 // Project Jade (G10-k, T5)
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED              0x1125
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION   0x1126

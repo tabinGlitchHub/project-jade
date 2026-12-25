@@ -204,8 +204,11 @@ void JadeRogue_BlockSleepingRayquaza(void)
 // look at the party, JadeRogue_EndPartnerBattle writes the chosen Pokémon back over their saved copies (found
 // by personality, so switches and evolutions don't matter) and restores the whole party: Zorua is gone. While
 // it is marked, Zorua's faint is no death and it isn't counted among the player's Pokémon alive at the start.
+// The Theta chapter's Rayquaza (G10-k, T5) is the same kind of lent Pokémon, but it stays in the party from the
+// take-off to the return home, through every battle (JadeRogue_SetLentPartnerMon): battles' ends leave it be.
 
 EWRAM_DATA static bool8 sPartnerActive = FALSE;
+EWRAM_DATA static bool8 sPartnerStays = FALSE;
 EWRAM_DATA static u32 sPartnerPersonality = 0;
 
 // Zorua's level by difficulty: three below Tabitha's ace on Normal (Lv33), near his on Hard and Radical.
@@ -265,7 +268,15 @@ void JadeRogue_AddPartnerZorua(void)
 void JadeRogue_SetPartnerMon(struct Pokemon *mon)
 {
     sPartnerActive = (mon != NULL);
+    sPartnerStays = FALSE;
     sPartnerPersonality = (mon != NULL) ? GetMonData(mon, MON_DATA_PERSONALITY) : 0;
+}
+
+// A partner that stays past the battle's end, until whoever lent it takes it back (NULL).
+void JadeRogue_SetLentPartnerMon(struct Pokemon *mon)
+{
+    JadeRogue_SetPartnerMon(mon);
+    sPartnerStays = (mon != NULL);
 }
 
 bool32 JadeRogue_IsPartnerMon(struct Pokemon *mon)
@@ -279,7 +290,7 @@ void JadeRogue_EndPartnerBattle(void)
 {
     struct Pokemon *party = gParties[B_TRAINER_PLAYER];
 
-    if (!sPartnerActive)
+    if (!sPartnerActive || sPartnerStays)
         return;
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {

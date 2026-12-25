@@ -87,6 +87,7 @@ be required for this, which we will develop as we go with my approval").
 
 - **"Go with your suggestions"** for every open question (§7), except:
 - **The meteor run is the same for every difficulty.** "It's just a cutscene and not a challenge": it can't be failed.
+  (Changed 2026-12-25: a health bar, and a restart at 0 HP; see O20 and §8b.)
 - **Birth Island** holds a Deoxys **only after the player catches Rayquaza** (quest 4). It **doesn't hold the
   Cosmic Rune** (no rune gift there) and has **3 random IVs of 31**. The **story Deoxys has 4 random IVs of 31**.
 - **The Key Stone item keeps the name Mega Ring** (the expansion's `ITEM_MEGA_RING`). Zinnia gives "a MEGA RING".
@@ -285,7 +286,7 @@ map, the battle and the warp back. The player has no chance to save while the bo
 | O17 | Deoxys on Hard and Radical | New. See O8 |
 | O18 | The later Rayquaza's return | New. See O11 |
 | O19 | The Key Stone as an item | New. The expansion's player Mega gate is `ITEM_MEGA_RING` in the bag (`HasPlayerUnlockedGimmick`, `battle_gimmick.c`). Recommended: Zinnia gives that item ("a KEY STONE, set in a MEGA RING"); its name and icon can stay or become KEY STONE |
-| O20 | The meteor run's rules (§8b) | **The same for every difficulty; a cutscene, not a challenge: it can't be failed** (user, 2026-12-24) |
+| O20 | The meteor run's rules (§8b) | User, 2026-12-24: the same for every difficulty, can't be failed. **Changed by the user, 2026-12-25:** a health bar (small meteors 10, medium 20, big 40); at 0 HP the run starts over and the Nuggets picked up are lost, on every difficulty; on Radical the % of HP lost carries over to the Theta-Deoxys battle. Then: 200 HP on Normal, 150 Hard, 130 Radical; big meteors 30. Settled |
 
 **Third round (user, 2026-12-24): "go with your suggestions".** Every recommendation in this table is now decided: O3 (Lv55 Shelgon with the rogue tier boost, N-11, B1F 2R), O4 (a new Director), O6 (the user's AI art by the Drake process, class LOREKEEPER), O7 (IVs 31, enters as Mega), O8 (the rune held, no running, the Cherish Ball rule, not a Nuzlocke encounter, `MUS_RG_VS_DEOXYS`), O9 (healed, no white-out), O12 (1F 1R under the light shaft), O15 (Aster rode up against the first visitor; the Latis are guardians), O16 (Normal: Mega Salamence; Hard/Radical: Mega Dragonite, Salamence plain), O17 (Deoxys Lv77 Hard, Lv84 Radical), O18 (a defeated Rayquaza comes back after 500 steps too), O19 (the item stays **Mega Ring**). O13: see §1d. Only O14 is open.
 
@@ -302,8 +303,8 @@ before they go in.** Code names are suggestions.
 | T2 | The Space Center hand-over (quest 2, stages 1–2) (**built 2026-12-24**: the Director at 9,2 on 2F) | The Director on 2F; the hand-over; the 500-step counter and the urgent call | none | `--spacecenter` |
 | T3 | The briefing and the reveal (quest 2, stage 3) (**built 2026-12-24**: an ON_FRAME scene at stage URGENT; staff 7–8,2, Director 9,2, Cozmo 10,2; the disguise, then Zinnia, at 6,3 with Whismur at 5,3; she leaves down the stairs) | Scientists and Cozmo on 2F; the disguised scientist drops the disguise (meeting 6's spin and poof) into Zinnia (sprite exists); she storms off; the space suit | none (A16 optional) | `--briefing` |
 | T4 | Sky Pillar and Zinnia's battle (quest 3, stages 1–2) (**built 2026-12-24**: trainer 865, class LOREKEEPER, Claude's draft teams from Jade's Gen 1–3 Dragons; pic the user's art (A2); the scene starts on arrival and walks the player to 14,11; talking to her at PROVEN is a stand-in line until T5) | The summit wakes Rayquaza at stage TO_PILLAR (an exception in `JadeRogue_EventScript_SkyPillarKeepAsleep`); Zinnia and Whismur; her story; Rayquaza's roar; the battle (new trainer, class LOREKEEPER; Normal 5, Hard/Radical 6 with **Mega Dragonite**, teams on the `trainers` page; her Mega per tier, O16); a loss replays the scene. After the win: **she gives the Key Stone** (`ITEM_MEGA_RING`, O19), which opens Mega Evolution for the player from then on, and heals the party | A2, A3 | `--zinnia` |
-| T5 | Rayquaza joins and the ride | Meeting 6's partner code generalised (`JadeRogue_*Partner*` → a shared helper); a full party picks one to send to the PC, **where it stays** (user); Rayquaza (Lv70; Dragon Ascent, Dragon Dance, Dragon Rush, Tailwind) leads; the take-off (it lowers its head, the player climbs on, they rise, a white fade) | A7 | `--ride` |
-| T5b | **The meteor run** (the user's mini-game idea, §8b) | Its own screen after the take-off: Rayquaza flies north through space, meteors come at it, the player dodges or boosts through with A, then reaches the great meteor and T6's cutscene starts | A18–A20 | `--meteorrun` |
+| T5 | Rayquaza joins and the ride (**built 2026-12-25**: talk to Zinnia at PROVEN; Yes; a full party picks one for the PC (`ChoosePartyMon`, `JadeTheta_SendChosenMonToPC`); `JadeTheta_RayquazaJoins` (a lent partner that stays, `JadeRogue_SetLentPartnerMon`); she steps aside, the player walks to 14,8, Rayquaza takes its coiled frame, the player hops on, the ride object (`OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE`, 14,7, FLAG_TEMP_17) rises into a white fade and `JadeMeteorRun_Start` fades in from white. Until T6, a stand-in after the run gives the Nuggets, says the trip to space comes next and takes Rayquaza back) | Meeting 6's partner code generalised (`JadeRogue_*Partner*` → a shared helper); a full party picks one to send to the PC, **where it stays** (user); Rayquaza (Lv70; Dragon Ascent, Dragon Dance, Dragon Rush, Tailwind) leads; the take-off (it lowers its head, the player climbs on, they rise, a white fade) | A7 | `--ride` |
+| T5b | **The meteor run** (the user's mini-game idea, §8b) | Its own screen after the take-off: Rayquaza flies north through space, meteors come at it, the player dodges or boosts through with A, then reaches the great meteor and T6's cutscene starts (**built 2026-12-25**: `src/jade_meteor_run.c`, `special JadeMeteorRun_Start`, graphics and waves from `jade/tools/meteor_run_gfx.py`; it returns to the calling script until T5 and T6 exist) | A18–A20 | `--meteorrun` |
 | T6 | Space and the cutscene | A new map (a starfield, the Earth's curve below); the camera pan to the meteor; Rayquaza's dash and Dragon Ascent; the meteor shatters; Rayquaza comes back as Mega (meeting 7's palette pulse, then the Mega sprite); Theta-Deoxys rises out of the pieces. **This is "the start of the space scene" a loss comes back to** (user) | A6, A8, A9, A10, A11, A17 | `--space` |
 | T7 | The Theta-Deoxys battle | Deoxys Lv70 on Normal (Hard/Radical O17), holding the Cosmic Rune; Psycho Boost, Cosmic Power, Recover, Giga Impact. The partner switched to `SPECIES_RAYQUAZA_MEGA` for the battle; the 1% floor (the rogue's clamp without the flee); no running; **any ball catches at the floor**; the Cherish Ball rule; music; the battle background; the Nuzlocke exemptions. **A loss: no white-out; the party is healed and the space scene (T6) plays again** (user; details O9). **Risk to verify first:** a Mega species at battle start (Delta Stream on entry; the player now holds the Key Stone, so check the Mega button and the once-per-battle rule with Rayquaza already Mega). New tests in `test/battle/` | A13 (optional) | `--theta` |
 | T8 | Home | The black flash and the warp to the summit; vanilla's big Rayquaza sprite; Zinnia's happy tears; Rayquaza flies off; the borrowed Rayquaza leaves (the Pokémon sent to the PC stays there); the Space Center's call; the Master Ball with a wink; Zinnia afterwards: undecided (O14) | A14, A15 (optional) | `--home` |
@@ -348,10 +349,44 @@ up-facing frames (`graphics/pokemon/rayquaza/overworld.png`, 6 frames), so the v
 - It returns a result and warps into the space map, as the soaring screen returns to the field.
 - Tests: the wave tables and the result. Review with headless screen captures (`jade.py shot`).
 
-**Rules to choose (O20).** Recommended: **it can't be failed.** Hits only cost distance, so the run ends when the bar
-fills and the story can never get stuck. Hard and Radical get denser waves, and Easy a shorter run. The alternative is
-that three hits restart the run from the start; it costs nothing under Nuzlocke either. **The run is not replayed
-after a loss to Deoxys:** the user's "start of the space scene" is T6's cutscene.
+**The ride on screen (user, 2026-12-25).** The run uses the **96-tall ride** (`ride_back_96.png`: 48x96 plain,
+80x96 Dragon Rush; cutscenes use the 64-tall one). In normal flight Rayquaza is shown **down to the end of its first
+band** (the red-ringed segment under the rider, sprite rows 0-63): the sprite sits at y 96 with the rest cropped off
+the bottom of the screen. **A boost moves it fully into view:** it switches to the rush frame and rises 32 px to y 64
+(10 frames, ease-out), holds there for the rush (about 40 frames), then eases back down to y 96 (24 frames), turning
+back to the plain frame a third of the way down. A 96-tall sprite is bigger than one OAM entry (64x64 at most), so the ride is
+a few pieces moved together: 64x64 over 64x32, plus a 16-wide strip on the right for the 80-wide rush frame.
+
+**Dragon Rush feel (user, 2026-12-25: "an apt animation of shake and sound effects"):**
+- **Shake:** during the rise and the hold the ride jitters by an 8-step table of 1-2 px offsets (one step a frame),
+  and the screen gives one 2 px shake (BG offsets, 6 frames) at the start of the boost. The stars and meteors scroll
+  twice as fast while it lasts. Green glow: meeting 7's palette pulse on the ride's palette.
+- **Sounds (vanilla):** `SE_M_DRAGON_RAGE` when the boost starts (the dragon's rush), `SE_M_FLY` a moment later as it
+  surges up; a meteor shattered by the rush plays `SE_M_ROCK_THROW` (small) or `SE_M_BRICK_BREAK` (medium); a hit on
+  Rayquaza plays `SE_M_STRENGTH` with the screen shake; the meter refilled plays `SE_M_THUNDER_WAVE` (a short chime).
+  Rayquaza's cry once at the start of the run.
+- Mock to agree the feel before coding: `jade/art/drafts/space/run_anim.py` -> `work/run_anim.gif`.
+- **Built 2026-12-25** as above (the glow peaks at 6/16, softer than meeting 7's 11, because the rush frame's aura is
+  already pale green). A clean run takes about 70 s; a run that takes every possible hit about 90 s. Music for now
+  `MUS_VS_RAYQUAZA` (`METEOR_RUN_MUSIC`, one line to change).
+
+**Rules (O20; user, 2026-12-25, replacing "it can't be failed"):**
+- **A health bar: 200 HP on Normal (Easy too), 150 on Hard, 130 on Radical.** A small meteor costs 10, a medium 20,
+  a big 30 (40 at first). Hits no longer cost distance.
+- **At 0 HP the run starts over**, on every difficulty, and **everything picked up is lost**. A text box says so.
+- **Radical only:** the % of HP lost on the run that reaches the meteor **carries over to the Theta-Deoxys battle**:
+  the party's lead (Rayquaza) starts it that much down (`special JadeMeteorRun_ApplyDamage`, never below 1 HP; T7
+  calls it). Normal and Hard: low HP at the end doesn't matter.
+- **The boost fills faster:** 3 s instead of 5, then **2 s** (user: "even on normal mode i am unable to defend
+  myself"). It refills once the rush is over.
+- **A text box when the run loads** explains the goal and the controls (4 pages).
+- **Loot:** **30% of medium meteors hold a Nugget** (10% at first) and 10% of big ones a **Big Nugget**; **5% of
+  meteors are gold** (1% at first; medium-sized, gold-tinted) and hold **10 Big Nuggets**. They are collected only
+  when **Dragon Rush** breaks them, so the rush now smashes big meteors too. **Nothing shows which plain meteors hold
+  something: a surprise, not a target** (the first build's sparkle was removed). The counts show top right with the
+  item's icon and "xN". Claude's details: a pickup plays `SE_M_PAY_DAY`, the gold one `SE_SHINY`; HP out plays
+  `SE_FAINT`.
+- The run is not replayed after a loss to Deoxys: the user's "start of the space scene" is T6's cutscene.
 
 ## 9. Art register (each needs the user's approval)
 
@@ -363,21 +398,21 @@ after a loss to Deoxys:** the user's "start of the space scene" is T6's cutscene
 | A4 | METEOR SAMPLE icon | T0 | `item_icon.py draw`: a glassy vial or a chip of meteorite with a faint psychic glow | to make |
 | A5 | SPACE SUIT icon | T0 | `item_icon.py draw` (no bag sprite exists in any game) | to make |
 | A6 | Space tileset and map | T6 | **Backdrop drafted 2026-12-24** from the user's AI image: `jade/art/drafts/space/space_bg.png`, 240x160 (the image's own grid, 1:1), one 16-colour palette (11 sky, 5 stars), watermark patched (`space_bg.py`); 591 distinct tiles, so a full-screen BG layer (2 charblocks), not a map tileset. The Earth's edge is not in it | draft, to wire |
-| A7 | The player riding Rayquaza | T5, T6 | **Brendan drafted 2026-12-24** (Claude, from vanilla frames): `rayquaza_ride.png`, vanilla's climbing and coiled Rayquaza with suited Brendan sitting on the neck / the coil, one palette (Rayquaza's free slots 1, 7, 14 take the suit colours; `ride.py`). May version after the user approves | draft, user to approve |
-| A8 | The great meteor | T6 | From the user's meteor sheet (A18): the biggest 64x64 rock, shown at double size with an affine sprite, or two rocks side by side; whole and cracked frames still to make | to make |
+| A7 | The player riding Rayquaza | T5, T6, T5b | User, 2026-12-25: seen **from behind**, Rayquaza looking up with the player on its back (the front-facing draft from vanilla frames was dropped). From the user's two AI images: `ride_back_64.png` (overworld scale, 32x64 + 48x64 Dragon Rush; palette contrast and saturation raised, user 2026-12-25: it looked washed out), `ride_back_96.png` (48x96 + 80x96) and `ride_back_128.png` (64x128 + 112x128; the user found it a bit big), one palette per size from the full-size colours so the frames swap (`ride_back.py`); meteor-run mocks of all three: `run_mock.py`. All rides use vanilla Rayquaza's greens and reds (the aura keeps its own) and the suit is outlined where it meets the body (user, 2026-12-25; `ride_back.py` steps 6). **User, 2026-12-25: 96 for the meteor run, 64 for cutscenes** (128 dropped); the run's framing and Dragon Rush animation in §8b, mock `run_anim.py`. May version later | **sizes chosen** (96 run, 64 cutscenes); T5's take-off uses the overworld object `OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE`: one 64x64 frame of **a coiled pose** the user sent (2026-12-25; the flying 64 was cut off halfway), same steps and style (`ride_coiled.py` -> `ride_coiled_64.png`, then `ride_ow.py`) |
+| A8 | The great meteor | T6 | The biggest rock of the meteor sheet, drawn at 2x (affine), recoloured to the COSMIC RUNE's space purple (user, 2026-12-25): `great_meteor.png` (`great_meteor.py`). Cracked frame (with the rune's pink glow) still to make | draft, user to approve |
 | A9 | Dragon Ascent dash | T6 | Reuse meeting 4's beam and meeting 7's green pulse first; new streak frames only if needed | reuse first |
 | A10 | The meteor shattering | T6 | A white flash, a screen shake and a few small rock fragments | to make |
 | A11 | Mega Rayquaza in the cutscene | T6 | The follower sprite exists (`graphics/pokemon/rayquaza/mega/overworld.png`); check it reads well beside the 64x64 Rayquaza, or draw a bigger one | **exists**, to check |
 | A12 | Theta-Deoxys in the cutscene | T6 | The follower sprite exists (G6-f) | **exists** |
-| A13 | A space battle background | T7 | Optional; until then an existing one (Sky Pillar's) | optional |
+| A13 | A space battle background | T7 | User, 2026-12-25: the battle gets its own backdrop with the Earth below (the A6 one is for cutscenes). From the user's AI image: `battle_space_bg.png`, source rows 48-159 above the text box so the Earth's curve shows, 3 palettes per tile, 416 distinct tiles (fits the 512 of BG char block 2), watermark from the cutscene sky (`battle_bg.py`); no platforms (the Pokémon float) | draft, user to approve |
 | A14 | Happy-tears emote | T8 | Optional; a new emote frame in the follower emote set | optional |
 | A15 | A wink | T8 | Optional; or the music-note emote | optional |
 | A16 | A disguise sprite | T3 | An existing scientist sprite; optional female version | **exists** |
 | A17 | The player floating in the space suit | T6 | **Brendan drafted 2026-12-24** (Claude, from vanilla frames): `brendan_suit_sitting.png` frames 0-1 (front, arms in / arms out) drift in space; `brendan_suit_walking.png` is the suit on foot (all 9 frames; `suit.py`): white dome helmet with a blue visor showing his face, white and grey suit, blue air-pack straps. May after approval | draft, user to approve |
 
-| A18 | Meteor-run meteors | T5b | **Done 2026-12-24** from the user's AI sheet: all 28 rocks 1:1 from its 4-px grid, one shared palette, watermark filled (`meteors.py`): `meteors_16.png` (3), `meteors_32.png` (12), `meteors_64.png` (13). Shatter fragments (A10): the 16s | done |
-| A19 | Meteor-run starfield | T5b | The A6 backdrop; for scrolling it needs its top and bottom edges made to wrap (or a second star layer over it) | draft |
-| A20 | Meteor-run HUD | T5b | The progress bar to the great meteor and the boost meter, in the start menu's teal-jade style (G21-c) | to make |
+| A18 | Meteor-run meteors | T5b | **Done 2026-12-24** from the user's AI sheet: all 28 rocks 1:1 from its 4-px grid, one shared palette, watermark filled (`meteors.py`): `meteors_16.png` (3), `meteors_32.png` (12), `meteors_64.png` (13). Shatter fragments (A10): the 16s. In the run: the six biggest 64s (not the great meteor's rock), all 12 32s and 3 16s | done |
+| A19 | Meteor-run starfield | T5b | The A6 backdrop stays still behind two star layers drawn in code that scroll at different speeds (the near stars stretch to streaks in Dragon Rush), so no wrap was needed | **done** 2026-12-25 |
+| A20 | Meteor-run HUD | T5b | Drawn in code: the progress bar (teal-jade, G21-c) ending in a purple Cosmic Rune dot for the great meteor, an A icon and the boost meter that flashes yellow when full, and a 6 s hint "Dodge / Dragon Rush" | **done** 2026-12-25, to playtest |
 
 The meteor run's mount and rider already exist: Rayquaza's follower frames and the surfing pictures the soaring screen
 uses. Drawing the player in the space suit is optional (A17's art could serve).

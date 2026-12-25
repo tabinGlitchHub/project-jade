@@ -10,6 +10,7 @@
 #   repeat <N> <M> <KEY...>   from this frame, press the keys every N frames, M times
 # Lines before the first frame line can be:
 #   wait battle      count frames only from the first time the player has control after a battle
+#   wait none        count frames from boot (for screens that take control away at once, as the meteor run)
 #   auto <N> <KEY>   until the count starts, press KEY every N frames (to get through a boot battle)
 import sys
 from pathlib import Path
@@ -24,6 +25,7 @@ rep("src/jade_dev.c", "const volatile u8 gJadeDevBootMode = JADE_DEV_BOOT_NONE;"
 
 steps = []
 wait_battle = False
+wait_none = False
 auto = None
 for line in script:
     line = line.split("#")[0].strip()
@@ -32,6 +34,9 @@ for line in script:
     parts = line.split()
     if parts[0] == "wait" and parts[1] == "battle":
         wait_battle = True
+        continue
+    if parts[0] == "wait" and parts[1] == "none":
+        wait_none = True
         continue
     if parts[0] == "auto":
         auto = (int(parts[1]), parts[2] if parts[2].endswith("_BUTTON") or parts[2].startswith("DPAD_") else parts[2] + "_BUTTON")
@@ -120,7 +125,7 @@ void JadeShot_Frame(void)
         sSawBattle = TRUE;
     if (sBase == 0)
     {
-        if (sF > 300 && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && (sSawBattle || !WAIT_BATTLE))
+        if (WAIT_NONE || (sF > 300 && gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && (sSawBattle || !WAIT_BATTLE)))
             sBase = sF;
         else
         {
@@ -133,6 +138,7 @@ AUTO_PRESS
 }
 '''
 code = code.replace("WAIT_BATTLE", "TRUE" if wait_battle else "FALSE")
+code = code.replace("WAIT_NONE", "TRUE" if wait_none else "FALSE")
 code = code.replace("AUTO_PRESS", f"            if (sF % {auto[0]} == 0) {{ gMain.newKeys |= {auto[1]}; gMain.newAndRepeatedKeys |= {auto[1]}; gMain.heldKeys |= {auto[1]}; }}" if auto else "")
 p = root / "src/jade_dev.c"
 p.write_text(p.read_text(encoding="utf-8") + code, encoding="utf-8", newline=NL)

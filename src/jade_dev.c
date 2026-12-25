@@ -52,6 +52,8 @@
 //   party with an egg, TMs (some learnable by all, some by few, one a party member knows) and berries.
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
+// - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
+//   Theta chapter T5b): the meteor run at once, on Hard; back on the field it shows the damage taken, gives the Nuggets and offers another run.
 // - JADE_DEV_BOOT_COZMO: on Route 114, two steps below Meteor Falls' door, the champion test's cleared game (a Lv75
 //   party with Surf and Waterfall users) and the Theta chapter's step counter one short of Prof. Cozmo's call
 //   (Debug_EventScript_JadeCozmoTest, G10-k chunk T1): one step for the call, then Meteor Falls 1F's light-shaft nook
@@ -65,10 +67,14 @@
 //   scene and battle (G10-k, Theta chapter T4).
 // - JADE_DEV_BOOT_ROAR: the same place, the chapter over (DONE) with Kyogre and Groudon caught (in the PC): the first
 //   step brings the distant roar; upstairs, quest 4's Rayquaza (G10-k, Theta chapter T9).
+// - JADE_DEV_BOOT_RIDE: the same place; its script sets Zinnia's battle as won (PROVEN, the Mega Ring) and warps
+//   onto the summit below her (14,10) with the cleared game's full party: talk to her for the PC choice, Rayquaza
+//   joining and the take-off into the meteor run (G10-k, Theta chapter T5).
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
 #include "global.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "jade_dev.h"
@@ -104,10 +110,12 @@ extern const u8 Debug_EventScript_JadeSootoTest[];
 extern const u8 Debug_EventScript_JadeDeoxysTest[];
 extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
+extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeCozmoTest[];
 extern const u8 Debug_EventScript_JadeSpaceCenterTest[];
 extern const u8 Debug_EventScript_JadeBriefingTest[];
 extern const u8 Debug_EventScript_JadeZinniaTest[];
+extern const u8 Debug_EventScript_JadeRideTest[];
 extern const u8 Debug_EventScript_JadeRoarTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
@@ -267,7 +275,10 @@ static void FieldCB_BootCozmo(void)
 
 static void FieldCB_BootZinnia(void)
 {
-    ScriptContext_SetupScript(gJadeDevBootMode == JADE_DEV_BOOT_ROAR ? Debug_EventScript_JadeRoarTest : Debug_EventScript_JadeZinniaTest);
+    if (gJadeDevBootMode == JADE_DEV_BOOT_RIDE)
+        ScriptContext_SetupScript(Debug_EventScript_JadeRideTest);
+    else
+        ScriptContext_SetupScript(gJadeDevBootMode == JADE_DEV_BOOT_ROAR ? Debug_EventScript_JadeRoarTest : Debug_EventScript_JadeZinniaTest);
     ScriptContext_Stop();
     FieldCB_ContinueScriptHandleMusic();
 }
@@ -331,6 +342,14 @@ static void FieldCB_BootBag(void)
 static void FieldCB_BootEvolve(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeEvolveTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootMeteorRun(void)
+{
+    SetCurrentDifficultyLevel(DIFFICULTY_HARD);     // user, 2026-12-25: try the run on Hard (150 HP)
+    ScriptContext_SetupScript(Debug_EventScript_JadeMeteorRunTest);
     ScriptContext_Stop();
     FieldCB_ContinueScriptHandleMusic();
 }
@@ -400,7 +419,7 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootCozmo;
         return;
     }
-    if (gJadeDevBootMode == JADE_DEV_BOOT_ZINNIA || gJadeDevBootMode == JADE_DEV_BOOT_ROAR)
+    if (gJadeDevBootMode == JADE_DEV_BOOT_ZINNIA || gJadeDevBootMode == JADE_DEV_BOOT_ROAR || gJadeDevBootMode == JADE_DEV_BOOT_RIDE)
     {
         SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_5F), MAP_NUM(MAP_SKY_PILLAR_5F), WARP_ID_NONE, BOOT_ZINNIA_X, BOOT_ZINNIA_Y);
         WarpIntoMap();
@@ -476,6 +495,8 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootBag;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_EVOLVE)
         gFieldCallback = FieldCB_BootEvolve;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR_RUN)
+        gFieldCallback = FieldCB_BootMeteorRun;
     else
         gFieldCallback = (gJadeDevBootMode == JADE_DEV_BOOT_DEOXYS) ? FieldCB_BootDeoxys : FieldCB_BootBattle;
 }

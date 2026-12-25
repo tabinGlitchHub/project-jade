@@ -4545,6 +4545,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeRayquazaWill =
     .images = sPicTable_JadeRayquazaWill,
 };
 
+// Project Jade (G10-k, T5): the player on Rayquaza's back, seen from behind as it takes off (A7, the 64-tall ride).
+// One frame, Rayquaza coiled (the flying pose was cut off halfway at this size, user 2026-12-25).
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeRayquazaRide = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_RIDE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_JadeRayquazaRide,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,

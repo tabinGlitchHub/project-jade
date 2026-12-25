@@ -566,6 +566,45 @@ ROM, never as a ROM.
   same place at DONE with Kyogre and Groudon caught); headless replays `jade/tools/shot/theta_*.txt` (the first Up of a replay
   only turns the player).
 - Tests: `test/jade_theta.c`.
+- **T5, Rayquaza joins and takes off (built 2026-12-25):** talking to Zinnia at PROVEN
+  (`JadeTheta_EventScript_SummitZinnia`): Yes; a full party picks one for the PC (`special ChoosePartyMon`, then
+  `JadeTheta_SendChosenMonToPC`, VAR_RESULT FALSE if the boxes are full); `special JadeTheta_RayquazaJoins` (Lv70,
+  IVs 31, Adamant, Dragon Ascent/Dragon Dance/Dragon Rush/Tailwind, in front) marks it with
+  `JadeRogue_SetLentPartnerMon`: meeting 6's partner rules (no Nuzlocke death, no evolving, not counted alive) but
+  `JadeRogue_EndPartnerBattle` leaves it in the party, so it lasts through T7's battles; `JadeTheta_RayquazaLeaves`
+  takes it out. The take-off: Zinnia steps aside by where the player talked from, the player walks to 14,8,
+  Rayquaza's coiled frame (`walk_in_place_fast_left`), the player hops and turns invisible, `hideobjectat` the
+  Rayquaza and `addobject` the ride (`OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE`, 14,7, FLAG_TEMP_17, inanimate; one 64x64 frame,
+  Rayquaza coiled, from `py -I jade/art/drafts/space/ride_coiled.py` then `ride_ow.py`), which walks up off the screen into `fadescreenspeed FADE_TO_WHITE`; the
+  meteor run then fades in from white (it skips its own fade-out when the screen is already faded). **Returning to
+  the field keeps objects' state** (invisible, frame), so after the run the script shows Rayquaza (upright:
+  `walk_in_place_right`) and the player again. Until T6: the Nuggets (`JadeTheta_EventScript_GiveRunLoot`), a
+  stand-in line, Rayquaza leaves. Boot `play --ride` (5F, then a warp to 14,10 below Zinnia, PROVEN, the full
+  party); headless `jade/tools/shot/theta_ride.txt`.
+- **The meteor run (T5b, built 2026-12-25):** `src/jade_meteor_run.c`, `include/jade_meteor_run.h`,
+  `special JadeMeteorRun_Start` (it waits on its own: no `waitstate`; it fades the field out, runs its own screen
+  on the soaring screen's skeleton, then `CB2_ReturnToFieldContinueScriptPlayMapMusic` continues the calling script
+  with VAR_RESULT = % HP lost, VAR_0x8004/8005 = Nuggets/Big Nuggets for the script to `giveitem`, VAR_0x8006 =
+  restarts; the % is also kept in `VAR_JADE_METEOR_DAMAGE` (0x40DC, a free var), and `special
+  JadeMeteorRun_ApplyDamage` (for T7) takes it off the party lead's HP on Radical only, never below 1). BG3 the
+  cutscene backdrop (static), BG2/BG1 two star layers drawn in code (the near one's stars turn to streaks in the
+  rush), BG0 the HUD (row 1: progress bar with the purple goal, the A icon and the boost meter; row 2: HP, the bar scaled to the difficulty's max; tiles
+  drawn in code), the Nugget counts top right (item icon sprites + a FONT_SMALL "xN" window, each shown from its
+  first pickup) and the message box (vanilla frame, BG palette 13) with the intro's 4 pages and the HP-out page. The 96-tall ride is five OAM pieces (64x64, 64x32, three
+  16x32) on an 80x96 canvas, the plain frame centred in it; normal flight at y 96 (rows 0-63 on screen), Dragon
+  Rush up to y 64 and back (RUSH_RISE/HOLD/FALL); it smashes every rock. Rocks by a fixed wave table keyed on
+  travel; each rolls its loot as it appears (`JadeMeteorRun_RollLoot`: 5% gold, which turns medium with the gold
+  palette; 30% of medium a Nugget, 10% of big a Big Nugget; nothing marks the plain ones), paid only when the
+  rush breaks them. A hit costs 10/20/30 HP by size, out of `JadeMeteorRun_MaxHp` (200 Normal and Easy, 150 Hard,
+  130 Radical), then 90 frames of grace; at 0 HP a fade to black,
+  everything back to the start (Nuggets lost) and the HP-out box. The last METEOR_RUN_APPROACH units: no new rocks,
+  the great meteor grows (affine, double size) from the top; full bar: white fade. Music `METEOR_RUN_MUSIC`.
+  **Graphics and waves are generated:** `py -I jade/tools/meteor_run_gfx.py` reads `jade/art/drafts/space/` and
+  writes `graphics/jade_meteor_run/*.bin` and `src/data/jade_meteor_run.h` (run it again after changing an art
+  draft or the wave rules). Boot `play --meteorrun` (Route 101 on Hard, the run at once, then the damage, restarts and the
+  Nuggets given, and another go);
+  headless `jade/tools/shot/meteor_run.txt` (`wait none`: frames from boot). Tests `test/jade_meteor_run.c`.
+  Where it starts and ends in the story is T5 and T6's job: T5's take-off calls the special, T6 warps into space.
 
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its
@@ -785,7 +824,7 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   START > POKéMON > EVOLVE (G21-d).
 - `jade shot <boot> <steps>` (headless screen captures, 2026-12-24): copies the WSL build tree to `/root/jade-shot`,
   patches in the boot mode and the steps (`jade/tools/shot/patch_shot.py`: frame offsets from when the player first has
-  control; `key`, `hold`, `repeat`, `dump <tag>`, `bag <POCKET>`, `c <C statement>`, `exit`; before them `wait battle` and `auto <N> <KEY>` get through a boot battle), runs `mgba-rom-test` and prints
+  control; `key`, `hold`, `repeat`, `dump <tag>`, `bag <POCKET>`, `c <C statement>`, `exit`; before them `wait battle` and `auto <N> <KEY>` get through a boot battle, and `wait none` counts from boot for a screen that takes control away at once), runs `mgba-rom-test` and prints
   DISPCNT/BG/blend/window registers, palettes, OAM and VRAM to the log at each `dump`. `jade/tools/shot/render_shot.py` draws
   mode 0 from that (text BGs and OBJs by priority, WIN0/WIN1/OBJ window and alpha blending; no brightness effects or
   rotation) into `out/shots/<name>/<tag>.png`. A boot that opens with a message needs `auto 30 B`.

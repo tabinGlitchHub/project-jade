@@ -351,6 +351,7 @@ JadeTheta_EventScript_SummitSetup::
 JadeTheta_EventScript_SummitFlags::
 	setflag FLAG_TEMP_15
 	setflag FLAG_TEMP_16
+	setflag FLAG_TEMP_17  @ T5: the ride (LOCALID_SKY_PILLAR_THETA_RIDE), shown only in the take-off
 	goto_if_lt VAR_JADE_THETA, JADE_THETA_TO_PILLAR, JadeTheta_EventScript_Return
 	goto_if_ge VAR_JADE_THETA, JADE_THETA_DONE, JadeTheta_EventScript_SummitAfter
 	goto_if_gt VAR_JADE_THETA, JADE_THETA_PROVEN, JadeTheta_EventScript_Return
@@ -480,13 +481,193 @@ JadeTheta_EventScript_GiveMegaRing::
 	msgbox JadeTheta_Text_MegaUnlocked, MSGBOX_DEFAULT
 	return
 
-@ Talking to her at PROVEN. A stand-in until chunk T5, which starts the ride from here.
+@ ------------------------------------------------------------------ T5: Rayquaza joins, the take-off
+@ Talking to Zinnia at PROVEN: ready? A full party sends one Pokémon to the PC, where it stays (user, O10). Rayquaza
+@ joins as the lent lead (JadeTheta_RayquazaJoins); Zinnia steps aside and the player walks up to 14,8, below it.
+@ It lowers itself (the coiled frame), the player climbs on, and it turns into the ride seen from behind (the
+@ 64-tall A7 sprite at 14,7), which rises off the top of the screen into a white fade: the meteor run (T5b) starts
+@ from white. From here to the return to Sky Pillar it is all script, so there is no chance to save with Rayquaza.
 JadeTheta_EventScript_SummitZinnia::
-	lock
+	lockall
 	faceplayer
-	msgbox JadeTheta_Text_SummitZinniaWaits, MSGBOX_DEFAULT
-	release
+	msgbox JadeTheta_Text_SummitReady, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, JadeTheta_EventScript_SummitNotYet
+	getpartysize
+	goto_if_lt VAR_RESULT, PARTY_SIZE, JadeTheta_EventScript_TakeOff
+	msgbox JadeTheta_Text_SummitPartyFull, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, JadeTheta_EventScript_SummitNotYet
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	special JadeTheta_SendChosenMonToPC
+	goto_if_eq VAR_RESULT, FALSE, JadeTheta_EventScript_SummitBoxesFull
+	msgbox JadeTheta_Text_SummitSentToPC, MSGBOX_DEFAULT
+	goto JadeTheta_EventScript_TakeOff
+
+JadeTheta_EventScript_SummitNotYet::
+	msgbox JadeTheta_Text_SummitNotYet, MSGBOX_DEFAULT
+	releaseall
 	end
+
+JadeTheta_EventScript_SummitBoxesFull::
+	msgbox JadeTheta_Text_SummitBoxesFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+JadeTheta_EventScript_TakeOff::
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox JadeTheta_Text_SummitLendStrength, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	special JadeTheta_RayquazaJoins
+	playfanfare MUS_OBTAIN_ITEM
+	message JadeTheta_Text_RayquazaJoined
+	waitmessage
+	waitfanfare
+	call JadeTheta_EventScript_FaceZinniaToPlayer
+	msgbox JadeTheta_Text_SummitHoldOn, MSGBOX_DEFAULT
+	closemessage
+	@ Zinnia steps out of the way, whichever side the player talked from; the player walks up to 14,8.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8005, 9, JadeTheta_EventScript_TakeOffFromRight
+	goto_if_eq VAR_0x8005, 8, JadeTheta_EventScript_TakeOffFromAbove
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, JadeTheta_Movement_ZinniaStepRight
+	waitmovement 0
+	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerUp2
+	waitmovement 0
+	goto JadeTheta_EventScript_TakeOffClimb
+
+JadeTheta_EventScript_TakeOffFromRight::
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, JadeTheta_Movement_ZinniaStepDown
+	waitmovement 0
+	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerLeftUp
+	waitmovement 0
+	goto JadeTheta_EventScript_TakeOffClimb
+
+JadeTheta_EventScript_TakeOffFromAbove::
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, JadeTheta_Movement_ZinniaStepDown
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+JadeTheta_EventScript_TakeOffClimb::
+	@ It lowers itself for the player (the coiled frame), who climbs on.
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeTheta_Movement_RayquazaLowers
+	waitmovement 0
+	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerClimbsOn
+	waitmovement 0
+	hideobjectat LOCALID_RAYQUAZA_SLEEPING, MAP_SKY_PILLAR_TOP
+	clearflag FLAG_TEMP_17
+	addobject LOCALID_SKY_PILLAR_THETA_RIDE
+	delay 30
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 6  @ num shakes
+	setvar VAR_0x8007, 4  @ shake delay
+	special ShakeCamera
+	waitstate
+	waitmoncry
+	@ Up and away, into a white fade: the meteor run fades in from it.
+	applymovement LOCALID_SKY_PILLAR_THETA_RIDE, JadeTheta_Movement_RideTakesOff
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceUp
+	playse SE_M_FLY
+	delay 36
+	fadescreenspeed FADE_TO_WHITE, 2
+	waitmovement LOCALID_SKY_PILLAR_THETA_RIDE
+	removeobject LOCALID_SKY_PILLAR_THETA_RIDE
+	special JadeMeteorRun_Start
+	@ Until T6 (space) is built: back on the summit. The field keeps its objects' state over the run, so Rayquaza
+	@ and the player are shown again (Rayquaza upright), and Rayquaza takes its place again.
+	showobjectat LOCALID_RAYQUAZA_SLEEPING, MAP_SKY_PILLAR_TOP
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeTheta_Movement_RayquazaUpright
+	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerVisible
+	waitmovement 0
+	call JadeTheta_EventScript_GiveRunLoot
+	msgbox JadeTheta_Text_SpaceStandIn, MSGBOX_DEFAULT
+	special JadeTheta_RayquazaLeaves
+	releaseall
+	end
+
+JadeTheta_EventScript_FaceZinniaToPlayer::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8005, 9, JadeTheta_EventScript_FaceZinniaRight
+	goto_if_eq VAR_0x8005, 8, JadeTheta_EventScript_FaceZinniaUp
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceDown
+	waitmovement 0
+	return
+
+JadeTheta_EventScript_FaceZinniaRight::
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceRight
+	waitmovement 0
+	return
+
+JadeTheta_EventScript_FaceZinniaUp::
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+@ What the meteor run picked up (VAR_0x8004 Nuggets, VAR_0x8005 Big Nuggets: JadeMeteorRun_Start).
+JadeTheta_EventScript_GiveRunLoot::
+	copyvar VAR_0x8007, VAR_0x8004
+	goto_if_eq VAR_0x8005, 0, JadeTheta_EventScript_GiveRunNuggets
+	giveitem ITEM_BIG_NUGGET, VAR_0x8005
+JadeTheta_EventScript_GiveRunNuggets::
+	goto_if_eq VAR_0x8007, 0, JadeTheta_EventScript_Return
+	giveitem ITEM_NUGGET, VAR_0x8007
+	return
+
+JadeTheta_Movement_ZinniaStepRight:
+	walk_right
+	face_left
+	step_end
+
+JadeTheta_Movement_ZinniaStepDown:
+	walk_down
+	face_up
+	step_end
+
+JadeTheta_Movement_PlayerUp2:
+	walk_up
+	walk_up
+	step_end
+
+JadeTheta_Movement_PlayerLeftUp:
+	walk_left
+	walk_up
+	step_end
+
+JadeTheta_Movement_RayquazaLowers:
+	walk_in_place_fast_left  @ Coiled, awake
+	delay_16
+	delay_16
+	step_end
+
+JadeTheta_Movement_PlayerClimbsOn:
+	jump_in_place_up
+	set_invisible
+	step_end
+
+JadeTheta_Movement_RayquazaUpright:
+	walk_in_place_right  @ Normal, awake
+	step_end
+
+JadeTheta_Movement_PlayerVisible:
+	set_visible
+	face_down
+	step_end
+
+JadeTheta_Movement_RideTakesOff:
+	walk_slow_up
+	walk_up
+	walk_fast_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
 
 JadeTheta_EventScript_SummitWhismur::
 	lock
@@ -818,10 +999,47 @@ JadeTheta_Text_ZinniaRestUp:
 	.string "Rest up first. The Dragon Lord\n"
 	.string "won't wait long.$"
 
-JadeTheta_Text_SummitZinniaWaits:
-	.string "ZINNIA: The Dragon Lord's still\n"
-	.string "catching its breath.\p"
-	.string "Soon, kid. Very soon.$"
+JadeTheta_Text_SummitReady:
+	.string "ZINNIA: Ready, kid?\p"
+	.string "Once the Dragon Lord takes off,\n"
+	.string "there's no coming back down until\l"
+	.string "that meteor's gone.$"
+
+JadeTheta_Text_SummitNotYet:
+	.string "ZINNIA: Take your time.\n"
+	.string "The sky's not falling… yet.$"
+
+JadeTheta_Text_SummitPartyFull:
+	.string "ZINNIA: The Dragon Lord will lead\n"
+	.string "your team up there, so it needs\l"
+	.string "a spot.\p"
+	.string "Pick one to wait in the PC.\n"
+	.string "It'll stay there, safe and sound.$"
+
+JadeTheta_Text_SummitSentToPC:
+	.string "{STR_VAR_1} was sent to the PC.$"
+
+JadeTheta_Text_SummitBoxesFull:
+	.string "ZINNIA: Your PC's full to the\n"
+	.string "brim! Make some room first.$"
+
+JadeTheta_Text_SummitLendStrength:
+	.string "ZINNIA: Dragon Lord! Lend this\n"
+	.string "kid your strength!$"
+
+JadeTheta_Text_RayquazaJoined:
+	.string "RAYQUAZA joined {PLAYER}'s team\n"
+	.string "as its leader!$"
+
+JadeTheta_Text_SummitHoldOn:
+	.string "ZINNIA: Up you go.\n"
+	.string "Hold on tight, and don't look down!$"
+
+JadeTheta_Text_SpaceStandIn:
+	.string "(The trip into space comes in the\n"
+	.string "next part of the Theta chapter.)\p"
+	.string "RAYQUAZA brought {PLAYER} back\n"
+	.string "down to the summit.$"
 
 JadeTheta_Text_SummitWhismur:
 	.string "ASTER: Whis! Whismur!$"

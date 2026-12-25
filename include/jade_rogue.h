@@ -36,6 +36,7 @@ void JadeRogue_BlockSleepingRayquaza(void);
 void JadeRogue_SetupFairFight(void);
 void JadeRogue_AddPartnerZorua(void);
 void JadeRogue_SetPartnerMon(struct Pokemon *mon);
+void JadeRogue_SetLentPartnerMon(struct Pokemon *mon);
 bool32 JadeRogue_IsPartnerMon(struct Pokemon *mon);
 void JadeRogue_EndPartnerBattle(void);
 // Meeting 8 (G10-j): special, Zorua joins the player (Lv40, the Condensed Will, a Moon Ball); not a Nuzlocke catch.

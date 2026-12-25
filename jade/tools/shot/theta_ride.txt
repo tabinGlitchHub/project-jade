@@ -1,0 +1,45 @@
+# `play --ride` (Theta chapter T5): face Zinnia, talk, Yes, the PC choice (slot 1), the take-off.
+auto 20 A
+0 dump r000_start
+10 key DPAD_UP
+40 key A
+60 repeat 24 60 A
+80 dump r0080
+120 dump r0120
+160 dump r0160
+200 dump r0200
+240 dump r0240
+280 dump r0280
+320 dump r0320
+360 dump r0360
+400 dump r0400
+440 dump r0440
+480 dump r0480
+520 dump r0520
+560 dump r0560
+600 dump r0600
+640 dump r0640
+680 dump r0680
+720 dump r0720
+760 dump r0760
+800 dump r0800
+840 dump r0840
+880 dump r0880
+920 dump r0920
+960 dump r0960
+1000 dump r1000
+1040 dump r1040
+1080 dump r1080
+1120 dump r1120
+1160 dump r1160
+1200 dump r1200
+1240 dump r1240
+1280 dump r1280
+1320 dump r1320
+1360 dump r1360
+1400 dump r1400
+1440 dump r1440
+1480 dump r1480
+1520 dump r1520
+1560 dump r1560
+1600 exit
