@@ -4,6 +4,7 @@
 #include "battle_anim_speed.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
+#include "jade_move_info.h"
 #include "battle_dome.h"
 #include "battle_interface.h"
 #include "battle_message.h"
@@ -484,6 +485,11 @@ void HandleInputChooseTarget(enum BattlerId battler)
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
         TryHideLastUsedBallAndBattleInfoMenu();
         HideGimmickTriggerSprite();
+        if (gBattleStruct->descriptionSubmenu) // Jade: the move info panel closes with the choice (G21-h)
+        {
+            gBattleStruct->descriptionSubmenu = FALSE;
+            JadeMoveInfo_Hide();
+        }
         BtlController_Complete(battler);
     }
     else if (JOY_NEW(B_BUTTON) || gPlayerDpadHoldFrames > 59)
@@ -501,6 +507,8 @@ void HandleInputChooseTarget(enum BattlerId battler)
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        if (gBattleStruct->descriptionSubmenu) // Jade: back to the move list, the panel without a target (G21-h)
+            JadeMoveInfo_Show(battler);
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_UP))
     {
@@ -557,6 +565,8 @@ void HandleInputChooseTarget(enum BattlerId battler)
             } while (!validTarget);
         }
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+        if (gBattleStruct->descriptionSubmenu) // Jade: the move info panel follows the target (G21-h)
+            JadeMoveInfo_ShowTarget(battler, gMultiUsePlayerCursor);
     }
     else if (JOY_NEW(DPAD_RIGHT | DPAD_DOWN))
     {
@@ -610,6 +620,8 @@ void HandleInputChooseTarget(enum BattlerId battler)
         }
 
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+        if (gBattleStruct->descriptionSubmenu)
+            JadeMoveInfo_ShowTarget(battler, gMultiUsePlayerCursor);
     }
 }
 
@@ -722,7 +734,7 @@ void HandleInputChooseMove(enum BattlerId battler)
     else
         gPlayerDpadHoldFrames = 0;
 
-    if (JOY_NEW(A_BUTTON) && !gBattleStruct->descriptionSubmenu)
+    if (JOY_NEW(A_BUTTON) && (!gBattleStruct->descriptionSubmenu || JadeMoveInfo_IsOpen())) // Jade: A picks the move with the move info panel open (G21-h)
     {
         TryToHideMoveInfoWindow();
         PlaySE(SE_SELECT);
@@ -783,6 +795,13 @@ void HandleInputChooseMove(enum BattlerId battler)
             }
         }
 
+        // Jade: the move info panel stays open only while a single target is chosen, following the cursor (G21-h)
+        if (gBattleStruct->descriptionSubmenu && canSelectTarget != 1)
+        {
+            gBattleStruct->descriptionSubmenu = FALSE;
+            JadeMoveInfo_Hide();
+        }
+
         switch (canSelectTarget)
         {
         case 0:
@@ -808,6 +827,8 @@ void HandleInputChooseMove(enum BattlerId battler)
                 MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
 
             gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+            if (gBattleStruct->descriptionSubmenu)
+                JadeMoveInfo_ShowTarget(battler, gMultiUsePlayerCursor);
             break;
         case 2:
             gBattlerControllerFuncs[battler] = HandleInputShowTargets;
@@ -921,15 +942,7 @@ void HandleInputChooseMove(enum BattlerId battler)
         if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) || JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
         {
             gBattleStruct->descriptionSubmenu = FALSE;
-            if (gCategoryIconSpriteId != 0xFF)
-            {
-                DestroySprite(&gSprites[gCategoryIconSpriteId]);
-                gCategoryIconSpriteId = 0xFF;
-            }
-
-            FillWindowPixelBuffer(B_WIN_MOVE_DESCRIPTION, PIXEL_FILL(0));
-            ClearStdWindowAndFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
-            CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_GFX);
+            JadeMoveInfo_Hide(); // Jade: the move info panel (G21-h)
             PlaySE(SE_SELECT);
             if (B_SHOW_EFFECTIVENESS)
                 MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
@@ -1798,55 +1811,8 @@ static void TryMoveSelectionDisplayMoveDescription(enum BattlerId battler)
 
 static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
 {
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
-    enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
-    u16 pwr = GetMovePower(move);
-    u16 acc = GetMoveAccuracy(move);
-    enum DamageCategory cat = GetBattleMoveCategory(move);
-
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
-    {
-        pwr = GetMaxMovePower(move, move);
-        move = GetMaxMove(battler, move);
-        acc = 0;
-    }
-
-    u8 pwr_num[3], acc_num[3];
-    u8 cat_desc[7] = _("CAT: ");
-    u8 pwr_desc[7] = _("PWR: ");
-    u8 acc_desc[7] = _("ACC: ");
-    u8 cat_start[] = _("{CLEAR_TO 3}");
-    u8 pwr_start[] = _("{CLEAR_TO 56}");
-    u8 acc_start[] = _("{CLEAR_TO 108}");
-    LoadMessageBoxAndBorderGfx();
-    DrawStdWindowFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
-    if (pwr < 2)
-        StringCopy(pwr_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(pwr_num, pwr, STR_CONV_MODE_LEFT_ALIGN, 3);
-    if (acc < 2)
-        StringCopy(acc_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(acc_num, acc, STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringCopy(gDisplayedStringBattle, cat_start);
-    StringAppend(gDisplayedStringBattle, cat_desc);
-    StringAppend(gDisplayedStringBattle, pwr_start);
-    StringAppend(gDisplayedStringBattle, pwr_desc);
-    StringAppend(gDisplayedStringBattle, pwr_num);
-    StringAppend(gDisplayedStringBattle, acc_start);
-    StringAppend(gDisplayedStringBattle, acc_desc);
-    StringAppend(gDisplayedStringBattle, acc_num);
-    u8 *descStart = StringAppend(gDisplayedStringBattle, gText_NewLine);
-    u8 *descEnd = StringAppend(gDisplayedStringBattle, GetMoveDescription(move));
-    WrapFontIdToFit(descStart, descEnd, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_DESCRIPTION));
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION);
-
-    if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 38, 64, 1);
-
-    StartSpriteAnim(&gSprites[gCategoryIconSpriteId], cat);
-
-    CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
+    // Jade: the move info panel replaces the description box (G21-h, src/jade_move_info.c)
+    JadeMoveInfo_Show(battler);
 }
 
 void MoveSelectionCreateCursorAt(enum MoveSlot cursorPosition, u8 baseTileNum)

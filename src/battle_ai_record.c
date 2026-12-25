@@ -4,6 +4,7 @@
 #include "battle_controllers.h"
 #include "battle_factory.h"
 #include "battle_ai_record.h"
+#include "battle_util.h"
 #include "constants/abilities.h"
 #include "constants/hold_effects.h"
 #include "constants/battle_ai.h"
@@ -43,12 +44,15 @@ void RecordAbilityBattle(enum BattlerId battlerId, enum Ability abilityId)
 {
     gBattleHistory->abilities[battlerId] = abilityId;
     GetRecordedPartyMonData(battlerId)->ability = abilityId;
+    // Jade: gBattleHistory is also filled from omniscient AI data, so the battle info menu keeps its own record
+    GetBattlerPartyState(battlerId)->abilityShown = TRUE;
 }
 
 void RecordItemEffectBattle(enum BattlerId battlerId, enum HoldEffect itemEffect)
 {
     gBattleHistory->itemEffects[battlerId] = itemEffect;
     GetRecordedPartyMonData(battlerId)->holdEffect = itemEffect;
+    GetBattlerPartyState(battlerId)->itemShown = TRUE; // Jade: see RecordAbilityBattle
 }
 
 void ClearBattlerAbilityHistory(enum BattlerId battlerId)

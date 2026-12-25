@@ -570,7 +570,9 @@ struct PartyState
     u32 sentOut:1;
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
-    u32 padding:3;
+    u32 abilityShown:1; // Jade: the battle showed this mon's ability (pop-up, message): the battle info menu may name it
+    u32 itemShown:1;    // Jade: the battle showed its held item, or that it lost one
+    u32 padding:1;
     enum Item usedHeldItem;
 };
 

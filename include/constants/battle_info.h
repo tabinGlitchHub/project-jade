@@ -31,14 +31,20 @@ enum
     B_INFO_TEXT_COLOR_LIGHT_GREEN,
     B_INFO_TEXT_COLOR_RED,
     B_INFO_TEXT_COLOR_LIGHT_RED,
+    B_INFO_TEXT_COLOR_GOLD,     // Jade: loaded over the text palette's spare slots 13 and 14
+    B_INFO_TEXT_COLOR_DIM,
 };
 
+// Jade: the overview's windows (field bar, side strips, the two card rows, the panel that follows the cursor)
 enum
 {
-    WIN_LABEL_TOP,
-    WIN_LABEL_BOTTOM,
-    WIN_ROW_ENEMY,
-    WIN_ROW_PLAYER,
+    WIN_OV_FIELD,
+    WIN_OV_FOE_STRIP,
+    WIN_OV_FOE_ROW,
+    WIN_OV_PLAYER_ROW,
+    WIN_OV_PLAYER_STRIP,
+    WIN_OV_PANEL,
+    WIN_OV_COUNT,
 };
 
 enum CursorDirection
@@ -54,6 +60,7 @@ enum CursorDirection
 #define B_INFO_TEXT_PAL                15
 #define B_INFO_TEXT_BG                 0
 #define B_INFO_BACKDROP_BG             1
+#define B_INFO_ICON_BG                 2   // Jade: condition icons, between the text and the backdrop
 #define B_INFO_TILEMAP_WIDTH           32
 #define B_INFO_TILEMAP_HEIGHT          32
 
@@ -119,31 +126,41 @@ enum CursorDirection
 #define B_INFO_BG_ATTR_HFLIP           BG_TILE_H_FLIP(0)
 #define B_INFO_BG_ATTR_VFLIP           BG_TILE_V_FLIP(0)
 
-#define B_INFO_CARD_TILE_W             8
+// Jade: overview layout, in tiles. Field bar on top, then per side a strip of side conditions and a row of
+// cards; the panel on the right shows the card under the cursor.
+#define B_INFO_OV_SCREEN_W             30
+#define B_INFO_OV_FIELD_Y              0
+#define B_INFO_OV_BAR_H                2
+#define B_INFO_OV_FOE_STRIP_Y          2
+#define B_INFO_OV_FOE_CARD_Y           4
+#define B_INFO_OV_PLAYER_CARD_Y        11
+#define B_INFO_OV_PLAYER_STRIP_Y       18
+#define B_INFO_OV_ROW_W                20
+#define B_INFO_CARD_TILE_W             10
 #define B_INFO_CARD_TILE_H             7
 #define B_INFO_CARD_W                  (B_INFO_CARD_TILE_W * 8)
 #define B_INFO_CARD_H                  (B_INFO_CARD_TILE_H * 8)
+#define B_INFO_OV_PANEL_X              20
+#define B_INFO_OV_PANEL_Y              2
+#define B_INFO_OV_PANEL_W              10
+#define B_INFO_OV_PANEL_H              18
+#define B_INFO_OV_CARD_ICONS           4   // condition icons a card has room for
+#define B_INFO_CHROME_TILE_BASE        0x50 // BG1: after battle_status_menu's 80 tiles
+#define B_INFO_CHROME_PAL_BASE         1    // BG palettes 1..6: chrome; 7..14: icons
 
-#define B_INFO_ROW_Y_ENEMY             24
-#define B_INFO_ROW_Y_PLAYER            80
+#define B_INFO_WIN_OV_FIELD_BASE       1
+#define B_INFO_WIN_OV_FOE_STRIP_BASE   (B_INFO_WIN_OV_FIELD_BASE + B_INFO_OV_SCREEN_W * B_INFO_OV_BAR_H)
+#define B_INFO_WIN_OV_FOE_ROW_BASE     (B_INFO_WIN_OV_FOE_STRIP_BASE + B_INFO_OV_ROW_W * B_INFO_OV_BAR_H)
+#define B_INFO_WIN_OV_PLAYER_ROW_BASE  (B_INFO_WIN_OV_FOE_ROW_BASE + B_INFO_OV_ROW_W * B_INFO_CARD_TILE_H)
+#define B_INFO_WIN_OV_PLAYER_STRIP_BASE (B_INFO_WIN_OV_PLAYER_ROW_BASE + B_INFO_OV_ROW_W * B_INFO_CARD_TILE_H)
+#define B_INFO_WIN_OV_PANEL_BASE       (B_INFO_WIN_OV_PLAYER_STRIP_BASE + B_INFO_OV_ROW_W * B_INFO_OV_BAR_H)
 
-#define B_INFO_SAFE_LEFT_TILE          1
-#define B_INFO_SAFE_RIGHT_TILE         30
-
-#define B_INFO_LABEL_TILE_H            3
-#define B_INFO_LABEL_H                 (B_INFO_LABEL_TILE_H * 8)
-#define B_INFO_LABEL_BOTTOM_TILE_TOP   ((DISPLAY_HEIGHT / 8) - B_INFO_LABEL_TILE_H)
-
-#define B_INFO_WIN_LABEL_TOP_BASE      1
-#define B_INFO_WIN_LABEL_BOTTOM_BASE   (B_INFO_WIN_LABEL_TOP_BASE + (32 * B_INFO_LABEL_TILE_H))
-#define B_INFO_WIN_ROW_ENEMY_BASE      (B_INFO_WIN_LABEL_BOTTOM_BASE + (32 * B_INFO_LABEL_TILE_H))
-#define B_INFO_WIN_ROW_PLAYER_BASE     (B_INFO_WIN_ROW_ENEMY_BASE + (32 * B_INFO_CARD_TILE_H))
 #define B_INFO_DETAIL_HEADER_WIN_W     15
-#define B_INFO_DETAIL_HEADER_WIN_H     12
+#define B_INFO_DETAIL_HEADER_WIN_H     10
 #define B_INFO_DETAIL_ITEM_WIN_W       9
 #define B_INFO_DETAIL_ITEM_WIN_H       8
-#define B_INFO_DETAIL_STATS_WIN_W      6
-#define B_INFO_DETAIL_STATS_WIN_H      11
+#define B_INFO_DETAIL_STATS_WIN_W      15
+#define B_INFO_DETAIL_STATS_WIN_H      10
 #define B_INFO_DETAIL_EFFECTS_WIN_W    13
 #define B_INFO_DETAIL_EFFECTS_WIN_H    12
 #define B_INFO_DETAIL_DESC_WIN_W       13
@@ -190,7 +207,8 @@ enum CursorDirection
 #define B_INFO_DETAIL_STAT_ROW_COUNT       7
 #define B_INFO_DETAIL_STAT_PIPS_PER_ROW    6
 #define B_INFO_DETAIL_MAX_ACTIVE_EFFECTS   64
-#define B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS 6
+#define B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS 5   // Jade: 16px rows, group headers included
+#define B_INFO_DETAIL_EFFECT_ROW_H         16
 
 #define TAG_STATUS_ICONS                1202
 
@@ -314,6 +332,9 @@ enum BattleInfoLabels
     INFO_ATK_DEF_SWAPPED,
     INFO_FLASH_FIRE,
     INFO_MICLE_BERRY,
+    INFO_SPACE_TERRAIN, // Jade G10-k: Space Terrain, its rules over three rows
+    INFO_SPACE_TERRAIN_MOVES,
+    INFO_SPACE_TERRAIN_AIM,
     INFO_COUNT
 };
 

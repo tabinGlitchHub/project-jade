@@ -697,6 +697,20 @@ the chosen gen use their first appearance (Kleavor, Annihilape… use their Gen 
 - `I_REUSABLE_TMS` (`include/config/item.h`) makes every TM non-consumable. Single TMs can also be set
   with `.importance = 1` in `src/data/items.h`.
 
+### Battle info menu (G21-g)
+
+The L-button Battle Status menu is `src/battle_info.c` (expansion code, overview and detail reworked for Jade; flow 95
+§6). What it may say about a foe goes through `BattleInfo_IsAbilityKnown` / `BattleInfo_GetShownItem`
+(`include/battle_info.h`), fed by `PartyState.abilityShown` / `itemShown`, which `RecordAbilityBattle` /
+`RecordItemEffectBattle` set. Don't read `gBattleHistory` for this: omniscient AI fills it on switch-in. A new
+`enum BattleInfoLabels` entry needs a name/description in `sBattleInfoEffects` and, for its own picture, a line in
+`LABEL_ICON` in `jade/tools/battleinfo_icons.py` plus `export` (else it gets the generic icon). The effect lists are
+built per group: `BuildFieldEffects`, `BuildSideEffects(side)`, `BuildPersonalEffects(battler)`.
+
+### Move info panel (G21-h)
+
+L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the expansion's description box. Its damage estimate is `AI_CalcDamage` with `gAiLogicData->abilities` / `holdEffects` temporarily set to what the player knows (the battle info menu's reveal rules) and restored after; keep it that way rather than a second damage formula, so every engine change shows up in the panel. The estimate also saves and restores `gRngValue`/`gRng2Value` (Present rolls even in a dry run): anything new that calls the damage code outside a real hit must do the same, or opening a menu changes the battle's next roll. In doubles target selection the panel follows the cursor (`JadeMoveInfo_ShowTarget`). It draws on BG2 (alpha-blended) and a BG0 window and puts back every GPU register it touches; a new battle window must stay below BG0 tile 0x3F0 (the panel's BG2 tiles live at VRAM 0x7E00).
+
 ### New items
 - Jade items take the ids after TM150 (goal 15 moved TM101-TM150 to 875-924); `ITEMS_COUNT` is the last Jade
   item + 1 and must stay at or below 1023 (`heldItem:10` in the box data). The Eon Flute (874) predates that.

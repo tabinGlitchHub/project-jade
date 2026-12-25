@@ -7851,6 +7851,20 @@ s32 ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, s32 dmg)
     return dmg;
 }
 
+// Jade: the move info panel's power line: the base power after its modifiers (abilities, items, terrain, the
+// move's own conditions), times the same-type bonus (or Tera's) and the weather's
+u32 GetMoveInfoPower(struct DamageContext *ctx)
+{
+    s32 dmg = CalcMoveBasePowerAfterModifiers(ctx);
+
+    if (GetActiveGimmick(ctx->battlerAtk) == GIMMICK_TERA)
+        DAMAGE_APPLY_MODIFIER(GetTeraMultiplier(ctx));
+    else
+        DAMAGE_APPLY_MODIFIER(GetSameTypeAttackBonusModifier(ctx));
+    DAMAGE_APPLY_MODIFIER(GetWeatherDamageModifier(ctx));
+    return dmg;
+}
+
 s32 DoFixedDamageMoveCalc(struct DamageContext *ctx)
 {
     s32 dmg = INT32_MAX;

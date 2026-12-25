@@ -1,6 +1,6 @@
 # 95 Menu and UI quality of life
 
-Goal 21 (decisions G21-a to G21-f in [ROADMAP.md](../ROADMAP.md)). Four features, built one at a time after the user
+Goal 21 (decisions G21-a to G21-h in [ROADMAP.md](../ROADMAP.md)). Four features, built one at a time after the user
 approves each, in the order 1 → 2 → 4 → 3 (3's renders are shown before any code). No save-layout change.
 
 ```mermaid
@@ -9,11 +9,13 @@ flowchart LR
     F2["2. Berries pocket party panel (G21-b)<br/>built and playtested OK 2026-12-24"]
     F4["4. Evolve from the party menu (G21-d)<br/>+ 'X can evolve!' banner after battle<br/>built and playtested OK 2026-12-24"]
     F3["3. Start menu icon grid (G21-c)<br/>teal jade, see-through 31%; R saves, L DexNav<br/>built and playtested OK 2026-12-24"]
-    F1 -->|"same panel, new rules"| F2 --> F4 --> F3
+    F5["Battle info menu (G21-g)<br/>overview + panel, ??? reveals, icons<br/>built and playtested OK 2026-12-25"]
+    F6["Move info panel (G21-h)<br/>70% see-through, damage estimate per foe, follows the target<br/>built and playtested OK 2026-12-25"]
+    F1 -->|"same panel, new rules"| F2 --> F4 --> F3 --> F5 --> F6
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
-    class F1,F2,F4,F3 done
+    class F1,F2,F4,F3,F5,F6 done
 ```
 
 ## 1-2. The bag's party panel (G21-a TMs, G21-b berries; built 2026-12-24)
@@ -149,6 +151,86 @@ flowchart LR
   with a psychic-pink theta; was the Meteorite's), Red and Blue Orbs (re-adapted from the later 80x80 art).
 - `audit` knows the families that share one picture on purpose (potions, mints, plates, gems, tera shards…), each
   item recolouring it with its own palette; those are fine.
+
+## 6. Battle info menu (G21-g, built 2026-12-25)
+
+The L-button Battle Status menu in battle (`src/battle_info.c`, the expansion's, reworked). Mock and icons first:
+`py jade/tools/battleinfo_mock.py` (approval renders, out/battleinfo_mock/), `py jade/tools/battleinfo_icons.py`
+(the icon sheet) and `... battleinfo_icons.py export` (writes `graphics/jade/battle_info/` and
+`src/data/jade_battle_info_gfx.h`; never hand-edit those). Test: `test/battle/jade_battle_info.c`. Try it:
+`play --deoxys`, L in the action menu.
+
+```mermaid
+flowchart TD
+    L["L in the action menu"] --> OV["Overview<br/>field bar: weather, terrain, rooms (icon + turns; names when they fit)<br/>foe strip / your strip: screens, hazards, once per side<br/>cards: name, Lv, HP bar, HP (yours: 72/120, foes: 49%), status,<br/>up to 4 own-condition icons (3 + '+N' when more)"]
+    OV --> CUR["D-pad: the highlighted card (lighter fill, white rim) is the cursor;<br/>fainted cards are skipped"]
+    CUR --> PAN["panel follows the cursor: owner, Ability, Item,<br/>7 stat rows: arrows + multiplier only (×1.5, ×0.67; acc/eva ×1.33...)"]
+    PAN --> REV{"foe?"}
+    REV -->|"yes"| HID["Ability ??? until shown (pop-up, message);<br/>Item ??? until shown, 'None' once it is lost;<br/>a consumed item struck through in red"]
+    REV -->|"no"| ALL["everything shown"]
+    OV -->|"A"| DET["Detail page (L/R cycle Pokémon)<br/>Ability/Item with the same ??? rules, multipliers beside the pips,<br/>effects grouped: This Pokémon / Your side or Foe's side / Field,<br/>16 px rows with icons, '3 left' / '2 layers' (bare numbers when a name is long),<br/>outlined row = cursor, gold group headers the cursor skips"]
+    DET -->|"B"| OV
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class L,OV,CUR,PAN,REV,HID,ALL,DET done
+```
+
+- **Reveal tracking:** `struct PartyState` (battle memory in `gBattleStruct`, not the save) gained `abilityShown` and
+  `itemShown`, set in `RecordAbilityBattle` / `RecordItemEffectBattle` (`src/battle_ai_record.c`). `gBattleHistory`
+  alone can't be used: with omniscient AI flags `Ai_UpdateSwitchInData` fills it from the AI's party data on switch-in.
+  `BattleInfo_IsAbilityKnown` / `BattleInfo_GetShownItem` (`include/battle_info.h`) apply the rules; a consumed item
+  comes from `usedHeldItem`. `B_INFO_OPPOSING_INFORMATION` (config) still shows everything when TRUE.
+- **Layers:** BG0 text (palette 15; spare slots 13/14 = gold, dim), BG2 icons (charblock 2, map 29, priority 1),
+  BG1 backdrop (priority 2): the stock 80 tiles + 10 chrome tiles at 0x50 (a rounded box inset 1 px and the ink).
+  BG palettes 1-6: chrome (player, player selected, foe, foe selected, panel player, panel foe), 7-14: icons. The
+  cursor highlight is the card redrawn with the selected palette.
+- **Icons:** 93, 16x16 (14x14 glyph + 1 px dark stroke, no tile behind), cut from the battle-animation sprites
+  (Spikes' caltrops one per layer, Perish Song's note, Leech Seed's sprout, the confusion duck...), a few drawn.
+  The export splits them into 8 groups of similar colours (k-means) and gives each group one 14-colour palette.
+  States with no picture use the generic one. A foe's Illusion shows the imitated Pokémon on the cards.
+
+## 7. Move info panel (G21-h, built 2026-12-25)
+
+L in the FIGHT menu (`src/jade_move_info.c`; it replaces the expansion's move description box in
+`MoveSelectionDisplayMoveDescription`, `src/battle_controller_player.c`). Mock: `py jade/tools/moveinfo_mock.py`
+(out/moveinfo_mock/). Test: `test/battle/jade_move_info.c`. Try it: `play --deoxys`, FIGHT, L.
+
+```mermaid
+flowchart TD
+    L["L in the FIGHT menu"] --> P["panel: screen width, y 56..111 (under the foes' HP boxes, above the move list),<br/>background 70% over the battle; your HP boxes stay on top at the right"]
+    P --> H["header band in the move type's colour: name, Contact / target / Priority +N, category icon"]
+    H --> N["Power base → after your boosts (base power modifiers × STAB/Tera × weather, vs the first foe), Acc."]
+    N --> K{"category"}
+    K -->|"damaging"| D["a row per foe: name (dim + ? = its ability or item not shown yet, left out),<br/>HP bar with the hit taken off (red certain, yellow the roll, green left),<br/>min-max % of its max HP, KO / KO? / N hits at its HP now; Immune / No effect"]
+    K -->|"stat-change status"| S["stat multipliers now → after (×0.4 → ×0.5), Contrary/Simple when known;<br/>foes: a row each with the first stat"]
+    K -->|"Skill Swap"| W["the ability each foe would give, ??? until shown"]
+    K -->|"other status"| X["the description's first two lines, rewrapped"]
+    D --> C["L or B closes: the screen as it was"]
+    S --> C
+    W --> C
+    X --> C
+    P --> A{"A with the panel open: picks the move"}
+    A -->|"one target to choose (doubles)"| T["target selection: the panel stays and follows the blinking target:<br/>power line against it, its row gold-marked (the ally's row when the cursor is on it);<br/>B: back to the panel; A: the move is used, panel closed"]
+    A -->|"spread, self or singles"| U["panel closed, the move used as usual"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class L,P,H,N,K,D,S,W,X,C,A,T,U done
+```
+
+- **Estimate:** `AI_CalcDamage` (the AI's dry run, `updateFlags` off, rolls 85-100%) with `gAiLogicData`'s ability and
+  hold-effect arrays swapped for what the player knows (`BattleInfo_IsAbilityKnown` / `BattleInfo_GetShownItem`, flow
+  §6) and put back after. Real stats (user, 2026-12-25). Off in link battles. The power line: `GetMoveInfoPower`
+  (`src/battle_util.c`), computed against the focused target in target selection, else the first foe.
+  `JadeMoveInfo_EstimateDamage` is what the test checks. The battle's random state (`gRngValue`, `gRng2Value`) is
+  saved and put back around every estimate: some moves roll during a dry run (Present), and drawing the panel must
+  not change the next real roll.
+- **Target selection** (user, 2026-12-25): moves whose numbers depend on the target (Brine, Hex, Low Kick…) update as
+  the cursor moves. `JadeMoveInfo_ShowTarget(battler, target)` redraws with that focus; the hooks are in
+  `HandleInputChooseMove` (A, entering target selection) and `HandleInputChooseTarget` (D-pad, A, B).
+- **Layers:** BG2 (priority 1, charBase 1, map 30) holds the panel's 9-slice background: tiles built at run time at
+  charBase-1 tile 0x1F0 (VRAM 0x7E00, past every battle window's tiles), palette 12 (free in battle). Alpha blend
+  BG2 over BG1/BG3/OBJ/backdrop at 11/16 : 5/16; WININ/WINOUT opened so the blend applies everywhere. The text is a
+  BG0 window (16x7 tiles at the old description box's tiles 0x350, palette 12), solid. Battler sprites (priority 2)
+  sit under the panel, HP boxes (priority 1) over it. Opening saves BLDCNT, BLDALPHA, WININ, WINOUT, BG2CNT, BG2's
+  visibility and scroll, and the 7 BG2 map rows; closing puts them back. The "L Move info" prompt is hidden meanwhile.
 
 ## Open
 
