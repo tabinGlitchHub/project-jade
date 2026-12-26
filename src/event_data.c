@@ -204,10 +204,16 @@ u16 VarGetObjectEventGraphicsId(u8 id)
     return VarGet(VAR_OBJ_GFX_ID_0 + id);
 }
 
+STATIC_ASSERT(JADE_EXTRA_FLAGS_START == FLAGS_COUNT, JadeExtraFlagsFollowTheSavedOnes);
+STATIC_ASSERT(JADE_EXTRA_FLAGS_START % 8 == 0 && JADE_EXTRA_FLAGS_COUNT % 8 == 0, JadeExtraFlagsWholeBytes);
+STATIC_ASSERT(JADE_EXTRA_FLAGS_END - FLAG_HIDDEN_ITEMS_START < (1 << 13), JadeExtraFlagsFitHiddenItems);
+
 u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+    else if (id >= JADE_EXTRA_FLAGS_START && id <= JADE_EXTRA_FLAGS_END) // Project Jade (G3-l): in SaveBlock3
+        return &gSaveBlock3Ptr->jadeExtraFlags[(id - JADE_EXTRA_FLAGS_START) / 8];
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

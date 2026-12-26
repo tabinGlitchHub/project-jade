@@ -1643,6 +1643,18 @@
 
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
+// Project Jade (G3-l): extra saved flags, kept in SaveBlock3's jadeExtraFlags (src/event_data.c GetFlagPointer). Saves
+// from before them load every one as unset. Numbered right after the daily flags, so a hidden item can use one (its
+// flag is stored as a 13-bit offset from FLAG_HIDDEN_ITEMS_START). `placements apply` gives them out to placed items
+// and statics once the free flags above run out, and writes their names between the two markers below.
+#define JADE_EXTRA_FLAGS_START                      0x960
+#define JADE_EXTRA_FLAGS_COUNT                      512
+#define JADE_EXTRA_FLAGS_END                        (JADE_EXTRA_FLAGS_START + JADE_EXTRA_FLAGS_COUNT - 1) // 0xB5F
+// placements apply: extra flags begin (generated, don't edit)
+#define FLAG_JADE_STATIC_22_HIDE 0x960 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, hidden
+#define FLAG_JADE_STATIC_22_CAUGHT 0x961 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, caught
+// placements apply: extra flags end
+
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

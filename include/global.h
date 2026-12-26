@@ -341,6 +341,9 @@ struct SaveBlock3
     // Project Jade (G20-a): "beaten" flags of trainers JADE_TRAINER_FLAGS_IN_SB1 (864) and up, a bit each
     // (src/battle_setup.c). Saves from before it load them all as not beaten; ClearSav3 clears them for a new game.
     u8 jadeTrainerFlags[JADE_EXTRA_TRAINER_FLAG_BYTES];
+    // Project Jade (G3-l): flags JADE_EXTRA_FLAGS_START and up (constants/flags.h), a bit each, for placed items and
+    // statics. Zero (unset) in older saves; ClearSav3 clears them for a new game.
+    u8 jadeExtraFlags[JADE_EXTRA_FLAGS_COUNT / 8];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

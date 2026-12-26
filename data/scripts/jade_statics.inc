@@ -13,6 +13,11 @@ JadeStatics_EventScript_OnNewGame::
 	setflag FLAG_JADE_STATIC_19_HIDE
 	return
 
+@ Called when the Theta chapter is done (JADE_THETA_DONE, data/scripts/jade_theta.inc): the meteor's shards
+@ have fallen over Hoenn, so every placed Mega Stone appears.
+JadeStatics_EventScript_OnThetaDone::
+	return
+
 @ Called at every Hall of Fame entry: each one not caught (or given) is back, like Emerald's legendaries.
 JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_1_CAUGHT, JadeStatic_EventScript_1_Show
@@ -36,6 +41,7 @@ JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_19_CAUGHT, JadeStatic_EventScript_19_Show
 	call_if_unset FLAG_JADE_STATIC_20_CAUGHT, JadeStatic_EventScript_20_Show
 	call_if_unset FLAG_JADE_STATIC_21_CAUGHT, JadeStatic_EventScript_21_Show
+	call_if_unset FLAG_JADE_STATIC_22_CAUGHT, JadeStatic_EventScript_22_Show
 	return
 
 @ Snorlax Lv30, Route 115 tile 13,9: battle, from the start.
@@ -574,7 +580,7 @@ JadeStatic_EventScript_18::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_TOGEKISS, 45
-	createmon 1, 0, SPECIES_TOGEKISS, 45, abilityNum=1, move1=MOVE_EXTREME_SPEED, move2=MOVE_AURA_SPHERE, move3=MOVE_AIR_SLASH, move4=MOVE_MYSTICAL_FIRE
+	createmon 1, 0, SPECIES_TOGEKISS, 45, abilityNum=1, move1=MOVE_AURA_SPHERE, move2=MOVE_AIR_SLASH, move3=MOVE_MORNING_SUN, move4=MOVE_MYSTICAL_FIRE
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_18_Caught
@@ -670,6 +676,34 @@ JadeStatic_EventScript_21_Caught::
 	setflag FLAG_JADE_STATIC_21_CAUGHT
 JadeStatic_EventScript_21_Gone::
 	setflag FLAG_JADE_STATIC_21_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Kadabra Lv16, Granite Cave B 2F tile 27,13: battle, from the start.
+JadeStatic_EventScript_22_Show::
+	clearflag FLAG_JADE_STATIC_22_HIDE
+	return
+
+JadeStatic_EventScript_22::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_KADABRA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_KADABRA, 16
+	createmon 1, 0, SPECIES_KADABRA, 16, move1=MOVE_PSYCHIC, move2=MOVE_KINESIS, move3=MOVE_CONFUSION, move4=MOVE_NONE
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_22_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_22_Gone
+	release
+	end
+
+JadeStatic_EventScript_22_Caught::
+	setflag FLAG_JADE_STATIC_22_CAUGHT
+JadeStatic_EventScript_22_Gone::
+	setflag FLAG_JADE_STATIC_22_HIDE
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

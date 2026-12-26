@@ -19,14 +19,35 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-26: Mega Stones in the placer and 512 extra flags (G3-l); committed and pushed
+
+- **Built, the stones not placed yet** (the user places them in `jade.py placer`, Items > **Mega Stones**: the 53
+  stones for Pokémon in the game, tagged with the Pokémon, ⚠ if it can't be caught yet). Restart a running placer
+  server (SERVER_VERSION 8, the page needs it) and reload the page.
+- A placed Mega Stone starts hidden at a new game and appears when the Theta chapter reaches `JADE_THETA_DONE`
+  (`JadeStatics_EventScript_OnThetaDone`, generated; called in `data/scripts/jade_theta.inc`). A save started before a
+  stone was placed shows it at once. Generated test "Placed Mega Stones" appears once a stone is placed (checked with
+  two temporary stones, then removed).
+- **Extra flags:** the free flags below 0x500 had run out, which also blocked the user's Granite Cave B2F Kadabra
+  (placed 2026-12-21, now applied: `FLAG_JADE_STATIC_22_*` = 0x960/0x961). User's choice: 512 flags 0x960–0xB5F in
+  SaveBlock3 `jadeExtraFlags` (64 bytes, **put before the parallel session's `jadeMailGiven`**, so it can be
+  committed without G22: then `T_SAVEBLOCK3_SIZE` is 1532; with G22's 32 bytes 1564). `GetFlagPointer` routes them;
+  `placements apply` hands them out after the old pool. Test `test/jade_extra_flags.c`. Apply also moved Jade objects
+  to the end of six maps' object lists (its normal order; Theta objects had been added after them).
+- Files: `jade/tools/availability.py` (`mega_stone_species`), `placer.py`, `placer/index.html`,
+  `placements_apply.py`, `include/constants/flags.h`, `include/global.h`, `src/event_data.c`, `test/save.c`,
+  `test/jade_extra_flags.c`, `data/scripts/jade_theta.inc`, plus the apply outputs.
+
 ## Session 2026-12-25: space art, the meteor run (T5b), the take-off (T5) committed; the space cutscene (T6), the Theta-Deoxys battle (T7), Space Terrain and the way home (T8) committed and pushed 2026-12-26
 
 - Committed and pushed earlier this session: `91402ba4eb` (Theta T0-T4, T9, T10, the ability auto-fix, Zinnia's
   battle pic) and `0ef359d665` (the first space art drafts). **Then committed 2026-12-25 (user: "plays fine, commit the
   work so far"), not pushed:** the back-view ride, the great meteor, the battle backdrop, the run mocks, T5b and T5,
   both playtested OK by the user. Not in that commit: the parallel session's battle info menu (G21-g, below), which
-  still waits for its playtest. Waiting on the user: approval of the great meteor, the battle backdrop and suited
-  Brendan (T6 needs them).
+  still waits for its playtest. Later the same day the user approved the battle backdrop and the great meteor and
+  dropped floating Brendan (A17). T6, T7, Space Terrain and T8 were playtested by the user over two rounds of fixes and committed
+  and pushed 2026-12-26 (user: "playtested fine, commit and push it"); only the Theta chapter's files, so the
+  parallel session's AUTO RUN (G21-i) and mail delivery (G22) above stay uncommitted.
 
 ## Session 2026-12-25 (parallel session): the battle info menu redesign (G21-g) and the move info panel (G21-h); committed and pushed
 
@@ -203,7 +224,8 @@ flight. Replace it at the end of each session.
     falling shards (`JadeStoryText_StartPages`, `jade/tools/theta_glimpse_gfx.py`, art A19 awaiting approval);
     headless `theta_shards.txt` (on `--home`). Then reworked (user): two lines of text, full-width 30x15-tile glimpses,
     20 shards, each glimpse shown once (140 frames) and the page turns by itself. **Mega Stones themselves are not
-    placed yet** (the page only announces them).
+    placed yet** (the page only announces them; the placer can place them since G3-l, see the 2026-12-26 Mega Stones
+    session).
     Full `check` after the rework: 5940 passed, 0 failed (6364 total).
 - **Next:** a look at May's suit and a playtest of `--theta` and `--home` (or the whole chapter from
   `--ride`); then O14 (Zinnia afterwards), T11/T12.

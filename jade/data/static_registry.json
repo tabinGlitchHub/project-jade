@@ -104,6 +104,11 @@
       "id": 21,
       "hide": 1145,
       "caught": 1171
+    },
+    "MAP_GRANITE_CAVE_B2F|SPECIES_KADABRA": {
+      "id": 22,
+      "hide": 2400,
+      "caught": 2401
     }
   },
   "items": {

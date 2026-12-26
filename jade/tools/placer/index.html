@@ -42,6 +42,8 @@
   .itm.has { border-left-color: var(--have); }
   .itm.none { border-left-color: var(--miss); }
   .itm .evo { font-size: 10px; color: #fff; background: #7048e8; border-radius: 6px; padding: 0 4px; }
+  .itm .mega { font-size: 10px; color: #fff; background: #c2255c; border-radius: 6px; padding: 0 4px; }
+  .itm .warn { font-size: 10px; color: #ffa94d; }
   .itm .where { margin-left: auto; color: var(--mute); font-size: 11px; white-space: nowrap; }
   .itm .mine { color: var(--plan); font-size: 11px; white-space: nowrap; }
   #left { display: grid; grid-template-rows: auto auto 1fr auto; min-height: 0; border-right: 1px solid var(--line);
@@ -250,7 +252,7 @@
 </main>
 <script>
 "use strict";
-const PAGE_NEEDS_SERVER = 6;  // placer.py SERVER_VERSION this page expects
+const PAGE_NEEDS_SERVER = 8;  // placer.py SERVER_VERSION this page expects
 let SCALE = +localStorage.getItem("placerScale") || (innerHeight > 1000 ? 3 : 2), CELL = 8 * SCALE;
 const NEW_RATE = { land_mons: 20, water_mons: 4, rock_smash_mons: 20, fishing_mons: 30 };
 const ROD = { old_rod: "Old Rod", good_rod: "Good Rod", super_rod: "Super Rod" };
@@ -585,7 +587,7 @@ function renderDetail(c) {
 let LM = localStorage.getItem("placerLeft") === "items" ? "items" : "mons";
 let heldItem = null;  // an item picked up from the Items list: click a map tile or a map's Items box to place it
 const IF = Object.assign({ q: "", show: "evo" }, JSON.parse(localStorage.getItem("placerItemFilters") || "{}"));
-const ITEM_SHOW = { evo: "Evolution items", tm: "TMs", tmnone: "TMs, no source", none: "No source yet", placed: "Placed by you", all: "All items" };
+const ITEM_SHOW = { evo: "Evolution items", mega: "Mega Stones", tm: "TMs", tmnone: "TMs, no source", none: "No source yet", placed: "Placed by you", all: "All items" };
 function renderLeftTabs() {
   $("#lefttabs").replaceChildren(...[["mons", "Pokémon"], ["items", "Items"]].map(([k, v]) =>
     el("button", { class: LM === k ? "on" : "", onclick: () => { LM = k; localStorage.setItem("placerLeft", k); renderFilters(); renderList(); renderLeftDetail(); } }, v)));
@@ -596,6 +598,7 @@ const itemPlaced = c => P.items.filter(x => x.item === c);
 function itemMatches(it, show = IF.show) {
   if (IF.q && !it.name.toLowerCase().includes(IF.q.toLowerCase())) return false;
   if (show === "evo") return !!(D.evoItems || {})[it.const];
+  if (show === "mega") return !!(D.megaItems || {})[it.const];
   if (show === "tm") return isTm(it.const);
   if (show === "tmnone") return isTm(it.const) && !itemSrc(it.const).length && !itemPlaced(it.const).length;
   if (show === "none") return !itemSrc(it.const).length && !itemPlaced(it.const).length;
@@ -613,15 +616,22 @@ function renderItemFilters() {
       oninput: e => { IF.q = e.target.value; saveIF(); refreshFilters(); renderList(); } })),
     el("div", { id: "shown", class: "help" }, "Drag an item onto a map tile (open a place's map first), or click it to pick it up, then click a tile or a place's Items box."));
 }
+// Mega Stones (Theta chapter): placed ones stay hidden until the chapter is done; warn when the Pokémon can't be had yet.
+const megaOf = c => (D.megaItems || {})[c];
+const megaMissing = c => (megaOf(c) || []).filter(m => !cur.how[m.sp]);
+const megaText = c => megaOf(c).map(m => m.name).filter((n, i, a) => a.indexOf(n) === i).join(", ");
 function renderItemList() {
   const evo = D.evoItems || {};
   const rows = D.items.filter(it => itemMatches(it)).map(it => {
     const src = itemSrc(it.const), mine = itemPlaced(it.const);
     return el("div", { class: `itm ${src.length || mine.length ? "has" : "none"}${heldItem === it.const ? " sel" : ""}`, draggable: "true",
-                       title: (evo[it.const] ? `Evolves: ${evo[it.const].join(", ")}\n` : "") + (src.length ? "Found: " + src.join("; ") : "No source in the game yet"),
+                       title: (evo[it.const] ? `Evolves: ${evo[it.const].join(", ")}\n` : "")
+                              + (megaOf(it.const) ? `Mega Evolves: ${megaText(it.const)}\n` : "") + (src.length ? "Found: " + src.join("; ") : "No source in the game yet"),
                        ondragstart: e => { e.dataTransfer.setData("text/plain", "item:" + it.const); e.dataTransfer.effectAllowed = "copy"; },
                        onclick: () => selectItem(it.const) },
       el("span", {}, it.name), evo[it.const] ? el("span", { class: "evo" }, "evo") : null,
+      megaOf(it.const) ? el("span", { class: "mega", title: "Mega Stone for " + megaText(it.const) }, megaText(it.const)) : null,
+      megaOf(it.const) && megaMissing(it.const).length ? el("span", { class: "warn", title: "Can't be caught in Jade yet" }, "⚠") : null,
       mine.length ? el("span", { class: "mine" }, `placed ×${mine.length}`) : null,
       el("span", { class: "where" }, src.length ? `${src.length} source${src.length > 1 ? "s" : ""}` : "none"));
   });
@@ -640,6 +650,10 @@ function renderLeftDetail() {
     $("#detail").replaceChildren(...[
       el("h3", {}, itemName(c)),
       evo ? el("div", { class: "help" }, "Evolves: " + evo.join(", ")) : null,
+      megaOf(c) ? el("div", { class: "help" }, "Mega Evolves: " + megaOf(c).map(m => `${m.name} (${m.mega})`).filter((n, i, a) => a.indexOf(n) === i).join(", ")) : null,
+      megaOf(c) && megaMissing(c).length ? el("div", { class: "help", style: "color:#ffa94d" },
+        `${megaMissing(c).map(m => m.name).join(", ")} can't be caught in Jade yet.`) : null,
+      megaOf(c) ? el("div", { class: "help" }, "Placed Mega Stones stay hidden until the Theta chapter is done: the meteor's shards fall over Hoenn then.") : null,
       mine.length ? el("div", { class: "k" }, "Your placements") : null,
       mine.length ? el("ul", {}, mine.map(x => el("li", {}, el("a", { class: "jump", onclick: () => openSec(D.maps[x.map].mapsec) },
         `${D.maps[x.map].label}: ${ITEM_KINDS[x.kind]}${(x.quantity || 1) > 1 ? " ×" + x.quantity : ""}${x.x !== undefined ? ` at ${x.x}, ${x.y}` : " (no tile yet)"}`)))) : null,

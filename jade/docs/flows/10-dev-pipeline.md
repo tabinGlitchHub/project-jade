@@ -37,7 +37,7 @@ flowchart TD
         LS -.->|"abilities changed"| AF
         AF --> TA
         PL["jade placer<br/>local page: wild slots, statics, items<br/>→ jade/input/placements.json<br/>(stale tab: save refused, reload)"]
-        PA["jade placements apply<br/>vanilla wild table + placements<br/>→ wild_encounters.json, jade_statics.inc,<br/>map objects, hidden items, flags,<br/>generated test"]
+        PA["jade placements apply<br/>vanilla wild table + placements<br/>→ wild_encounters.json, jade_statics.inc,<br/>map objects, hidden items, flags<br/>(extra flags in SaveBlock3 once the free ones ran out),<br/>Mega Stones hidden until the Theta chapter ends,<br/>generated test"]
         PL --> PA
     end
     A --> E

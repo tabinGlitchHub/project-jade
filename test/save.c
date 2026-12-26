@@ -12,8 +12,9 @@
 // as zero; saves from the first layout (520, species-only lists) are converted when loaded
 // (JadeNuzlocke_UpgradeSave). Then 224 = goal 14 DexNav search levels (448 slots, 4 bits each), loaded as zero
 // from older saves. Then 1468 = G20-a's trainer flags for ids 864-895 (4 bytes), loaded as zero (not beaten)
-// from older saves. The cap is 1624 (save.c).
-#define T_SAVEBLOCK3_SIZE 1468
+// from older saves. Then 1532 = G3-l's extra flags (64 bytes), loaded as zero (unset).
+// The cap is 1624 (save.c).
+#define T_SAVEBLOCK3_SIZE 1532
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")

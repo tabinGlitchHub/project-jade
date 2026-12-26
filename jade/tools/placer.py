@@ -37,7 +37,7 @@ FORM_LABEL = {"isAlolanForm": "Alola", "isGalarianForm": "Galar", "isHisuianForm
 NEEDED_FORMS = ["SPECIES_ZIGZAGOON_GALAR", "SPECIES_MEOWTH_GALAR", "SPECIES_CORSOLA_GALAR",
                 "SPECIES_FARFETCHD_GALAR", "SPECIES_MR_MIME_GALAR", "SPECIES_WOOPER_PALDEA"]
 # Bumped when the page needs something new from the server; the page asks for a restart if it is older.
-SERVER_VERSION = 7  # 4: saves carry the file hash they were based on (stale pages get 409); 5: items; 6: evoItems
+SERVER_VERSION = 8  # 4: saves carry the file hash they were based on (stale pages get 409); 5: items; 6: evoItems; 8: megaItems
 METHOD_LABEL = {"land_mons": "Grass / cave", "water_mons": "Surf", "rock_smash_mons": "Rock Smash",
                 "fishing_mons": "Fishing"}
 
@@ -129,6 +129,17 @@ def evo_items(w: av.World) -> dict[str, list[str]]:
     return out
 
 
+def mega_items(w: av.World) -> dict[str, list[dict]]:
+    """Mega Stone -> the Pokémon it Mega Evolves, for the page's Mega Stones filter (Theta chapter: the shards that fell
+    over Hoenn). Only stones for a Pokémon that is in the game."""
+    out: dict[str, list[dict]] = {}
+    for item, pairs in av.mega_stone_species().items():
+        mons = [{"sp": base, "name": w.sname(base), "mega": w.sname(mega)} for base, mega in pairs if base in w.species]
+        if mons:
+            out[item] = mons
+    return out
+
+
 def file_hash() -> str:
     """Hash of placements.json as it is on disk now ("" if missing). A page sends back the hash it
     loaded with each save, so a page opened before someone else changed the file can't overwrite it."""
@@ -213,6 +224,7 @@ def static_data(w: av.World) -> dict:
         # Items for item balls and hidden items (G3-i): every real item, by name.
         "items": page_items(w),
         "evoItems": evo_items(w),
+        "megaItems": mega_items(w),
         "serverVersion": SERVER_VERSION,
         # Hours of each time of day for OW_TIMES_OF_DAY = GEN_6 (include/constants/rtc.h, the "<= GEN_6" block).
         "timeHours": {"morning": "4:00-11:00", "day": "11:00-18:00", "evening": "18:00-21:00", "night": "21:00-4:00"},

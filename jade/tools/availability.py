@@ -125,6 +125,21 @@ class World:
         return sp["name"] if sp else const.removeprefix("SPECIES_").title()
 
 
+MEGA_ITEM = re.compile(r"FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,\s*(SPECIES_\w+),\s*(ITEM_\w+)")
+
+
+@lru_cache(maxsize=1)
+def mega_stone_species() -> dict[str, list[tuple[str, str]]]:
+    """Each Mega Stone -> [(base species, Mega species)] from src/data/pokemon/form_change_tables.h (Theta chapter's
+    Mega shards: the placer lists them, placements apply holds them back until the chapter is done)."""
+    out: dict[str, list[tuple[str, str]]] = {}
+    for mega, item in MEGA_ITEM.findall(_read(ROOT / "src" / "data" / "pokemon" / "form_change_tables.h")):
+        base = re.sub(r"_MEGA(_[XYZ])?$", "", mega)
+        if (base, mega) not in out.setdefault(item, []):
+            out[item].append((base, mega))
+    return out
+
+
 # ------------------------------------------------------------------ direct sources
 @lru_cache(maxsize=1)
 def vanilla_wild_json() -> str:

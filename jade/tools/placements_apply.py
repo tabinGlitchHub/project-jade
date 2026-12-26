@@ -195,9 +195,23 @@ def evolution_line(species: dict, root: str) -> list[str]:
     return line
 
 
+EXTRA_BEGIN = "// placements apply: extra flags begin (generated, don't edit)\n"
+EXTRA_END = "// placements apply: extra flags end\n"
+
+
+def extra_flag_range() -> range:
+    """G3-l: the extra flags kept in SaveBlock3 (constants/flags.h JADE_EXTRA_FLAGS_START/COUNT)."""
+    text = FLAGS_H.read_text(encoding="utf-8")
+    start = int(re.search(r"^#define JADE_EXTRA_FLAGS_START\s+0x(\w+)", text, re.M).group(1), 16)
+    count = int(re.search(r"^#define JADE_EXTRA_FLAGS_COUNT\s+(\d+)", text, re.M).group(1))
+    return range(start, start + count)
+
+
 def free_flags() -> list[int]:
-    return [int(n, 16) for n in re.findall(r"^#define FLAG_UNUSED_0x(\w+)\s+0x\w+", FLAGS_H.read_text(encoding="utf-8"), re.M)
-            if int(n, 16) < TRAINER_FLAGS_START]
+    """The vanilla unused flags below the trainer flags first, then the extra flags (G3-l, user 2026-12-26: those ran out)."""
+    low = [int(n, 16) for n in re.findall(r"^#define FLAG_UNUSED_0x(\w+)\s+0x\w+", FLAGS_H.read_text(encoding="utf-8"), re.M)
+           if int(n, 16) < TRAINER_FLAGS_START]
+    return low + list(extra_flag_range())
 
 
 def used_flags(registry: dict) -> set[int]:
@@ -336,7 +350,7 @@ def build_items(placements: dict, item_names: dict[str, str], registry: dict) ->
             reg[key] = r = {"id": rid, "flag": pool[0]}
         quantity = max(1, min(99, int(it.get("quantity") or 1)))
         plans.append({**it, "key": key, "id": r["id"], "flag": r["flag"], "kind": kind, "quantity": quantity,
-                      "name": item_names[it["item"]]})
+                      "name": item_names[it["item"]], "afterTheta": it["item"] in av.mega_stone_species()})
     return {"plans": plans, "problems": problems}
 
 
@@ -358,6 +372,9 @@ def vanilla_flag_lines() -> dict[int, str]:
 
 def flags_text(registry: dict, species: dict, labels: dict, item_names: dict[str, str]) -> str:
     text = FLAGS_H.read_text(encoding="utf-8")
+    extra = extra_flag_range()
+    i, j = text.index(EXTRA_BEGIN) + len(EXTRA_BEGIN), text.index(EXTRA_END)
+    text = text[:i] + text[j:]  # the extra flags' names are written again below
     want: list[tuple[int, str, str]] = []  # (flag, name, comment)
     for key, r in registry.get("statics", {}).items():
         map_id, sp = key.split("#")[0].split("|")
@@ -376,13 +393,18 @@ def flags_text(registry: dict, species: dict, labels: dict, item_names: dict[str
             if num not in vanilla_flag_lines():
                 raise ApplyError(f"{m.group(1)}: 0x{num:X} wasn't a free flag in vanilla")
             text = text.replace(m.group(0), vanilla_flag_lines()[num], 1)
+    extra_lines = []
     for num, name, comment in want:
         line = f"#define {name} 0x{num:X} // Project Jade ({comment}"
+        if num in extra:
+            extra_lines.append((num, line))
+            continue
         pat = re.compile(rf"^#define (FLAG_UNUSED_0x{num:03X}|{name})\s+0x{num:X}\b.*$", re.M | re.I)
         if not pat.search(text):
             raise ApplyError(f"flag 0x{num:X} for {name} is no longer free in flags.h")
         text = pat.sub(line, text, count=1)
-    return text
+    i = text.index(EXTRA_BEGIN) + len(EXTRA_BEGIN)
+    return text[:i] + "".join(line + "\n" for _, line in sorted(extra_lines)) + text[i:]
 
 
 def args(**kw) -> str:
@@ -395,6 +417,15 @@ def script_text(built: dict, labels: dict) -> str:
     out += ["@ Called by EventScript_ResetAllMapFlags (new game): the after-the-Elite-Four ones start hidden.",
             "JadeStatics_EventScript_OnNewGame::"]
     out += [f"\tsetflag {flag_names(p)[0]}" for p in plans if p["afterE4"]]
+    mega = [p for p in built.get("items", []) if p["afterTheta"]]
+    if mega:
+        out += ["\t@ Mega Stones wait for the Theta chapter's end (its flag set = the ball or hidden item is gone)."]
+        out += [f"\tsetflag {item_flag_name(p)}" for p in mega]
+    out += ["\treturn", "",
+            "@ Called when the Theta chapter is done (JADE_THETA_DONE, data/scripts/jade_theta.inc): the meteor's shards",
+            "@ have fallen over Hoenn, so every placed Mega Stone appears.",
+            "JadeStatics_EventScript_OnThetaDone::"]
+    out += [f"\tclearflag {item_flag_name(p)}" for p in mega]
     out += ["\treturn", "",
             "@ Called at every Hall of Fame entry: each one not caught (or given) is back, like Emerald's legendaries.",
             "JadeStatics_EventScript_OnHallOfFame::"]
@@ -478,6 +509,23 @@ TEST("Placed items: every static and item has its own flag, and hidden items' fl
         EXPECT_GE(sHiddenItemFlags[i], FLAG_HIDDEN_ITEMS_START);
         EXPECT_LT(sHiddenItemFlags[i] - FLAG_HIDDEN_ITEMS_START, 1 << 13);  // BgEvent hiddenItemId:13
     }}
+}}
+"""
+    mega = [p for p in built.get("items", []) if p["afterTheta"]]
+    if mega:
+        body += f"""
+static const u16 sMegaStoneFlags[] = {{{", ".join(item_flag_name(p) for p in mega)}}};
+
+TEST("Placed Mega Stones: hidden at a new game, there once the Theta chapter is done")
+{{
+    for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
+        FlagClear(sMegaStoneFlags[i]);
+    RUN_OVERWORLD_SCRIPT(call JadeStatics_EventScript_OnNewGame;);
+    for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
+        EXPECT(FlagGet(sMegaStoneFlags[i]));
+    RUN_OVERWORLD_SCRIPT(call JadeStatics_EventScript_OnThetaDone;);
+    for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
+        EXPECT(!FlagGet(sMegaStoneFlags[i]));
 }}
 """
     if not plans:
@@ -682,11 +730,13 @@ def run(apply: bool, placements_path: Path = PLACEMENTS) -> list[str]:
                       + (f"; ability slot {p['abilityNum']}" if p["abilityNum"] is not None else ""))
     if built["items"]:
         report.append(f"{len(built['items'])} placed items "
-                      f"({sum(p['kind'] == 'hidden' for p in built['items'])} hidden)")
+                      f"({sum(p['kind'] == 'hidden' for p in built['items'])} hidden, "
+                      f"{sum(p['afterTheta'] for p in built['items'])} Mega Stones after the Theta chapter)")
     for p in built["items"]:
         report.append(f"  item #{p['id']} {p['name']}" + (f" x{p['quantity']}" if p["quantity"] > 1 else "")
                       + f" ({'hidden item' if p['kind'] == 'hidden' else 'item ball'}) on {labels.get(p['map'], p['map'])}"
                       + f" at {p['x']},{p['y']}, flag 0x{p['flag']:X}"
+                      + ("; after the Theta chapter" if p["afterTheta"] else "")
                       + (f"; item balls hold at most {MAX_BALL_QUANTITY}" if p["kind"] == "ball" and p["quantity"] > MAX_BALL_QUANTITY else ""))
     if dexnav_new:
         report.append(f"{len(dexnav_new)} new DexNav search-level slot(s): {', '.join(dexnav_new)}")

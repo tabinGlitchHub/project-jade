@@ -669,6 +669,7 @@ JadeTheta_EventScript_HomeBye::
 	removeobject LOCALID_SKY_PILLAR_THETA_WHISMUR
 	@ The chapter is done: the summit stays empty until the distant roar (T9).
 	setvar VAR_JADE_THETA, JADE_THETA_DONE
+	call JadeStatics_EventScript_OnThetaDone  @ the placed Mega Stones appear (the shards that fell over Hoenn)
 	releaseall
 	end
 
