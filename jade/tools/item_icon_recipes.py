@@ -124,3 +124,20 @@ def space_suit():
     icon.solid({(7, 17)}, RED[1])
     icon.solid({(8, 18)}, GREEN[1])
     return icon.image()
+
+
+def mail_box():
+    """Mail Box (G22): Mom's portable mailbox, a red box with a rounded top, a letter in its slot and a small flag."""
+    icon = Icon()
+    box = rrect(3, 7, 18, 20, 4) | rect(3, 14, 18, 20)
+    icon.shade(box, RED)
+    icon.solid(rect(3, 19, 18, 20), RED[0])
+    letter = rect(6, 4, 15, 11)
+    icon.solid(letter, WHITE[2])
+    icon.solid(rect(6, 11, 15, 11), RED[0])     # the slot's lip
+    icon.solid({(6, 4), (7, 5), (8, 6), (9, 7), (10, 8), (11, 8), (12, 7), (13, 6), (14, 5), (15, 4)}, WHITE[0])
+    icon.solid(rect(6, 14, 15, 17), WHITE[1])   # the name plate
+    icon.solid(rect(8, 15, 13, 15), STEEL[1])
+    icon.solid(rect(20, 6, 20, 15), STEEL[1])   # the flag's pole, up: there is mail
+    icon.solid(rect(20, 4, 22, 7), GREEN[1])
+    return icon.image()

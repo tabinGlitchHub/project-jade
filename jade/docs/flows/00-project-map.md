@@ -24,6 +24,7 @@ flowchart LR
     G13["G13 Soaring<br/>ORAS-style flight on Latios/Latias<br/>map + screen built; story, Mirage to do"]
     G14["G14 DexNav<br/>search spawns the Pokémon as a visible<br/>encounter; walk, don't run; search levels<br/>built"]
     G21["G21 Menu and UI QoL<br/>TM + Berries panels, EVOLVE + banner,<br/>start grid, FIELD MOVES, own item icons<br/>built and playtested"]
+    G22["G22 Mail delivery + holiday gifts<br/>deliveries, senders + gifts built;<br/>holiday gifts to do (flow 98)"]
     CHK["In-game check<br/>by the user in mGBA"]
 
     G0 --> D
@@ -44,6 +45,7 @@ flowchart LR
     G0 --> G13
     G9 & G5b --> G14
     G0 --> G21
+    G0 --> G22
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -58,6 +60,7 @@ flowchart LR
     class G13 todo
     class G14 done
     class G21 done
+    class G22 todo
     class G3 done
     class G5 done
     class G1 done

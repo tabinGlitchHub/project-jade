@@ -281,6 +281,8 @@ struct PokeblockFeeder
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+#include "constants/jade_mail.h"
+
 // Project Jade, goal 5b: one Pokémon in the Nuzlocke catch log or the park (jade/docs/design/NUZLOCKE.md §3).
 // The species as caught; nature (with mints), IVs (31 where hyper-trained) and shininess as they were when
 // the run was lost, or when it died. 6 bytes (packed: this ABI would round it up to 8).
@@ -344,6 +346,8 @@ struct SaveBlock3
     // Project Jade (G3-l): flags JADE_EXTRA_FLAGS_START and up (constants/flags.h), a bit each, for placed items and
     // statics. Zero (unset) in older saves; ClearSav3 clears them for a new game.
     u8 jadeExtraFlags[JADE_EXTRA_FLAGS_COUNT / 8];
+    // Project Jade (G22): once-only mail gifts already delivered, a bit per slot. Zero (none) in older saves.
+    u8 jadeMailGiven[JADE_MAIL_MAX_GIFTS / 8];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -675,7 +679,8 @@ struct SaveBlock2
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 optionsAnimSpeed:2; // Project Jade: OPTIONS_ANIM_SPEED_[X1/X2/X4/X8]. Was padding (0 = x1), so old saves load unchanged.
-             //u16 padding1:2;
+             u16 optionsAutoRun:1; // Project Jade (G21-i): run without holding B. Was padding (0 = off), so old saves load unchanged.
+             //u16 padding1:1;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];

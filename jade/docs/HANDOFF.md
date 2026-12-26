@@ -38,6 +38,20 @@ flight. Replace it at the end of each session.
   `placements_apply.py`, `include/constants/flags.h`, `include/global.h`, `src/event_data.c`, `test/save.c`,
   `test/jade_extra_flags.c`, `data/scripts/jade_theta.inc`, plus the apply outputs.
 
+## Session 2026-12-26: Running Shoes from the start, AUTO RUN (G21-i); mail delivery (G22); committed and pushed
+
+- **Built, not playtested by the user:** the shoes from a new game's start, Mom's Littleroot scene without them, Options >
+  AUTO RUN (flow 95 §8). Files: `src/field_player_avatar.c`, `src/option_menu.c`, `src/new_game.c`, `include/global.h`
+  (a padding bit, no layout change), the two Littleroot scripts, `test/jade_auto_run.c`, `jade/tools/shot/auto_run.txt`.
+  The quest log's "Get the Running Shoes" stage became "Say goodbye to Mom" (`quests.json`: reload an open quest page).
+  Build OK; headless capture OK (runs without B, walks with B). Full `check` 2026-12-26: 5940 passed, 0 failed, 6364 total (18 known-failing, 9 expect-failing, 393 TO_DO, the usual 4 assumptions).
+- **Goal 22 built except the holiday gifts, not playtested by the user** (G22-a, G22-b, flow 98): the Mail Box (item 929, own
+  icon), Mom's hand-over (Littleroot, or at home for older saves), the rolls, Delibird's scene, `play --mail`, the page
+  `jade.py mail` (port 8773). G22-c (same day): fixed senders and odds, champions met (`VAR_JADE_CHAMPIONS_MET`), 150 gifts (14 the user's, after their edit of Mom's list, 136 by Claude) applied.
+  SaveBlock3 grew by 32 bytes at its end (1564 of 1624 with the parallel session's `jadeExtraFlags`). Full `check` 2026-12-26 on a clean clone of the commit: 5951 passed, 0 failed, 6375 total (the usual 4 assumptions); use a separate clone when two sessions test at once, since in the shared one they replace each other's test filter. Captures redone after G22-c (delivery, Mail Box, AUTO RUN) OK; the full-Bag delivery wasn't in them (its test passes).
+- **Next:** the user's edits on the page (a page opened before G22-c must be restarted), `mail apply`, building what their notes ask for, and a build; the holiday
+  dates and gifts for M4.
+
 ## Session 2026-12-25: space art, the meteor run (T5b), the take-off (T5) committed; the space cutscene (T6), the Theta-Deoxys battle (T7), Space Terrain and the way home (T8) committed and pushed 2026-12-26
 
 - Committed and pushed earlier this session: `91402ba4eb` (Theta T0-T4, T9, T10, the ability auto-fix, Zinnia's
@@ -47,7 +61,7 @@ flight. Replace it at the end of each session.
   still waits for its playtest. Later the same day the user approved the battle backdrop and the great meteor and
   dropped floating Brendan (A17). T6, T7, Space Terrain and T8 were playtested by the user over two rounds of fixes and committed
   and pushed 2026-12-26 (user: "playtested fine, commit and push it"); only the Theta chapter's files, so the
-  parallel session's AUTO RUN (G21-i) and mail delivery (G22) above stay uncommitted.
+  parallel session's AUTO RUN (G21-i) and mail delivery (G22) above were committed separately, after it.
 
 ## Session 2026-12-25 (parallel session): the battle info menu redesign (G21-g) and the move info panel (G21-h); committed and pushed
 

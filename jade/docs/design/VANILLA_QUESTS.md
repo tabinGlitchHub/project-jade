@@ -20,7 +20,7 @@ Counts: jade main: 1, jade side: 1, vanilla main: 21, vanilla request: 3, vanill
 | Id | Title | Appears when | Stages | Reward |
 |---|---|---|---|---|
 | `QUEST_MAIN_01_NEW_HOME` | A new home | the game starts | Meet the neighbours next door; Save Prof. Birch on Route 101; Choose your first Pokémon | Your first Pokémon |
-| `QUEST_MAIN_02_RIVAL` | The professor's child | the chapter before is done | Battle your rival on Route 103; Get the Pokédex from Prof. Birch; Get the Running Shoes from Mom | Poke Ball, Pokédex, Running Shoes |
+| `QUEST_MAIN_02_RIVAL` | The professor's child | the chapter before is done | Battle your rival on Route 103; Get the Pokédex from Prof. Birch; Say goodbye to Mom in Littleroot | Poke Ball, Pokédex |
 | `QUEST_MAIN_03_DAD` | Dad's Gym | the chapter before is done | Visit Dad at the Petalburg Gym; Help Wally catch his first Pokémon | Dad's advice: get four badges before challenging him |
 | `QUEST_MAIN_04_STONE_BADGE` | The Stone Badge | the chapter before is done | Help the Devon researcher in Petalburg Woods; Beat Roxanne at the Rustboro Gym | Tm Rock Tomb, Stone Badge |
 | `QUEST_MAIN_05_DEVON_GOODS` | The stolen Devon Goods | the chapter before is done | Chase the thief into Rusturf Tunnel; Return the goods to the Devon researcher; Meet the president of Devon | Great Ball, PokéNav; two errands from Mr. Stone (chapters 6 and 7) |

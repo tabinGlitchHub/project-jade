@@ -189,8 +189,8 @@ quest("QUEST_MAIN_02_RIVAL", M, "The professor's child", "Battle your rival on R
       None, prev("QUEST_MAIN_01_NEW_HOME"), [
           S("Battle your rival on Route 103", "Route103", F("FLAG_DEFEATED_RIVAL_ROUTE103")),
           S("Get the Pokédex from Prof. Birch", "LittlerootTown_ProfessorBirchsLab", F("FLAG_SYS_POKEDEX_GET")),
-          S("Get the Running Shoes from Mom", "LittlerootTown", F("FLAG_SYS_B_DASH")),
-      ], R(items=[("ITEM_POKE_BALL", 5)], note="Pokédex, Running Shoes"))
+          S("Say goodbye to Mom in Littleroot", "LittlerootTown", V("VAR_LITTLEROOT_TOWN_STATE", ">=", 4)),
+      ], R(items=[("ITEM_POKE_BALL", 5)], note="Pokédex"))
 
 quest("QUEST_MAIN_03_DAD", M, "Dad's Gym", "Visit Dad at the Petalburg Gym.",
       "Your father Norman runs the Petalburg City Gym. Go and see him.",

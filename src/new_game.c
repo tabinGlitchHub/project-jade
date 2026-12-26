@@ -108,6 +108,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X1;
+    gSaveBlock2Ptr->optionsAutoRun = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 
@@ -224,6 +225,10 @@ void NewGameInitData(void)
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
 #endif
+    // Project Jade (G21-i): the player has the Running Shoes from the start (Mom no longer gives them); the second
+    // flag puts their booklet on the table at home.
+    FlagSet(FLAG_SYS_B_DASH);
+    FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
     InitLilycoveLady();

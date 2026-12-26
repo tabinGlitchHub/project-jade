@@ -50,6 +50,8 @@
 //   R+Start > Scripts > Jade Deoxys test starts another one.
 // - JADE_DEV_BOOT_BAG: on Route 101 like the battle boot, running Debug_EventScript_JadeBagTest (G21): a varied
 //   party with an egg, TMs (some learnable by all, some by few, one a party member knows) and berries.
+// - JADE_DEV_BOOT_MAIL: on Route 101 like the battle boot, running Debug_EventScript_JadeMailTest (G22): the bag
+//   boot's party and the Mail Box; Delibird comes every 10 steps (a test present while the gift list is empty).
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
@@ -119,6 +121,7 @@ extern const u8 Debug_EventScript_JadeSootoTest[];
 extern const u8 Debug_EventScript_JadeDeoxysTest[];
 extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
+extern const u8 Debug_EventScript_JadeMailTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
 extern const u8 Debug_EventScript_JadeThetaTest[];
@@ -360,6 +363,13 @@ static void FieldCB_BootBag(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootMail(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeMailTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootEvolve(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeEvolveTest);
@@ -533,6 +543,8 @@ void JadeDev_OnNewGame(void)
     WarpIntoMap();
     if (gJadeDevBootMode == JADE_DEV_BOOT_BAG)
         gFieldCallback = FieldCB_BootBag;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_MAIL)
+        gFieldCallback = FieldCB_BootMail;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_EVOLVE)
         gFieldCallback = FieldCB_BootEvolve;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR_RUN)

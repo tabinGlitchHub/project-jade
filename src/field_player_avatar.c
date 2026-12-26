@@ -845,6 +845,15 @@ static void PlayerNotOnBikeTurningInPlace(enum Direction direction, u16 heldKeys
     PlayerTurnInPlace(direction);
 }
 
+// Project Jade (G21-i): without AUTO RUN, B runs. With it, the player runs unless B is held. A DexNav target flees
+// from a running player, so AUTO RUN rests during a search (B runs, A creeps, as without it).
+bool32 JadeAutoRun_WantsToRun(u16 heldKeys)
+{
+    bool32 autoRun = gSaveBlock2Ptr->optionsAutoRun && !FlagGet(DN_FLAG_SEARCHING);
+
+    return autoRun != ((heldKeys & B_BUTTON) != 0);
+}
+
 static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
 {
     enum Collision collision = CheckForPlayerAvatarCollision(direction);
@@ -910,7 +919,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && (heldKeys & B_BUTTON)
+     && JadeAutoRun_WantsToRun(heldKeys)
      && FlagGet(FLAG_SYS_B_DASH)
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()

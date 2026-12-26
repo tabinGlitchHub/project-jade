@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Jade: mail gifts</title>
+<style>
+  :root { color-scheme:dark; --bg:#14171c; --panel:#1d222a; --deep:#12151a; --line:#2e3540; --text:#e6e9ee; --dim:#9aa4b2; --accent:#5ad19a; --warn:#f0b34a; --bad:#ff8f8f; --sel:#2d4a6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); padding:10px 16px; }
+  .top { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  h1 { margin:0; font-size:17px; } .grow { flex:1; }
+  #bar { display:flex; height:14px; margin:10px 0; border-radius:4px; overflow:hidden; background:var(--deep); }
+  #bar div { min-width:0; border-right:1px solid var(--bg); }
+  button, input, select, textarea { font:inherit; color:var(--text); background:var(--deep); border:1px solid var(--line); border-radius:5px; padding:5px 8px; }
+  button { cursor:pointer; } button:hover:not(:disabled) { border-color:var(--accent); } button:disabled { opacity:.45; cursor:default; }
+  button.main { background:#1f4030; border-color:#357a59; font-weight:600; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  main { max-width:1320px; margin:0 auto; padding:14px 16px 60px; display:grid; grid-template-columns:290px 1fr; gap:18px; align-items:start; }
+  #side { position:sticky; top:64px; max-height:calc(100vh - 78px); overflow:auto; }
+  #side table { width:100%; border-collapse:collapse; table-layout:fixed; } #side th:not(:first-child) { width:54px; }
+  #side th { font-size:12px; font-weight:600; color:var(--dim); text-align:right; padding:8px 8px 4px; } #side th:first-child { text-align:left; }
+  #side td { padding:0; text-align:right; font-variant-numeric:tabular-nums; }
+  #side tr.who { cursor:pointer; } #side tr.who td { padding:0 8px; height:32px; border-top:1px solid var(--line); } #side tr.who:hover td { background:var(--panel); }
+  #side tr.sel td { background:var(--sel) !important; } #side td:first-child { text-align:left !important; }
+  #side tr.who button { background:none; border:0; padding:4px 0; width:100%; text-align:left; } #side tr.sel button { font-weight:600; }
+  #side .zero { color:var(--warn); } #side td.na { color:var(--dim); }
+  #head { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; } #head h2 { margin:0; font-size:20px; }
+  #about { color:var(--dim); font-size:13px; margin:4px 0 0; max-width:80ch; }
+  .hint { color:var(--dim); font-size:13px; margin:0 0 12px; max-width:85ch; }
+  .gift { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:7px; padding:10px 12px; margin-bottom:10px; }
+  .r1 { display:grid; grid-template-columns:minmax(190px,1.4fr) 76px minmax(160px,1.1fr) 124px 34px; gap:10px; align-items:end; }
+  .r2 { display:grid; grid-template-columns:1fr 74px 62px 250px; gap:10px; align-items:center; margin:10px 0; }
+  details summary { cursor:pointer; color:var(--dim); font-size:13px; } details[open] summary { margin-bottom:8px; }
+  .r3 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  label.f { display:block; font-size:12px; color:var(--dim); } label.f > * { display:block; width:100%; margin-top:3px; font-size:14px; color:var(--text); }
+  textarea { resize:vertical; min-height:52px; }
+  label.f > .item { display:flex; align-items:center; gap:8px; text-align:left; width:100%; height:34px; overflow:hidden; white-space:nowrap; }
+  .item img, .opt img { width:24px; height:24px; image-rendering:pixelated; flex:none; }
+  .item.none { color:var(--warn); }
+  input[type=range] { width:100%; padding:0; accent-color:var(--c); }
+  .pct { display:flex; align-items:center; gap:4px; } .pct input { width:54px; text-align:right; }
+  .chk { display:flex; gap:6px; align-items:center; font-size:13px; } .chk input { accent-color:var(--accent); }
+  .now { font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .rm { color:var(--bad); height:34px; padding:0; }
+  #msgs { color:var(--warn); font-size:13px; margin:0 0 10px; padding-left:18px; } #msgs:empty { display:none; }
+  #conflict { display:none; background:#4a2326; color:#ffd0d0; padding:9px 16px; }
+  #status { color:var(--dim); font-size:13px; min-width:110px; text-align:right; }
+  .empty { border:1px dashed var(--line); border-radius:8px; padding:34px; text-align:center; color:var(--dim); }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:9px; width:min(620px,94vw); height:min(640px,86vh); padding:12px; }
+  dialog[open] { display:flex; flex-direction:column; gap:9px; } dialog::backdrop { background:#0009; }
+  .pick { display:flex; gap:8px; } .pick input { flex:1; }
+  #opts { overflow:auto; flex:1; display:grid; grid-template-columns:1fr 1fr; gap:4px; align-content:start; }
+  .opt { display:flex; align-items:center; gap:8px; text-align:left; border-color:transparent; height:34px; overflow:hidden; white-space:nowrap; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } #side { position:static; max-height:none; } .r1 { grid-template-columns:1fr 84px; } .r2 { grid-template-columns:1fr 74px; } .r3, #opts { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="conflict" role="alert">jade/input/mail.json changed on disk since this page loaded, so your last change was not saved. Reload the page.</div>
+<header>
+  <div class="top">
+    <h1>Mail gifts</h1>
+    <span class="grow"></span>
+    <span id="status" role="status">loading…</span>
+  </div>
+</header>
+<main>
+  <nav id="side" aria-label="Senders"></nav>
+  <div>
+    <p class="hint">Every 1,500 steps there is a 10% chance that Delibird comes. The sender is drawn first, at the fixed odds on the left; then one of that sender's gifts, at the odds you set here. Each sender's gifts always add up to 100: raise one and the unlocked others give way. Changes save by themselves.</p>
+    <ul id="msgs"></ul>
+    <div id="head"></div>
+    <p id="about"></p>
+    <div id="bar" aria-hidden="true"></div>
+    <div id="list"></div>
+  </div>
+</main>
+<dialog id="picker" aria-label="Choose an item">
+  <div class="pick"><input id="q" type="search" placeholder="Search items" aria-label="Search items"><select id="grp" aria-label="Group"></select><button id="close">Close</button></div>
+  <div id="opts"></div>
+</dialog>
+<script>
+"use strict";
+const COLORS = ["#5ad19a","#6aa8ff","#f0b34a","#e07ad0","#f2786b","#8fd3f4","#b79cff","#c6d65a","#ff9f6b","#58c7c0"];
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let D, cur = "mom", all = [], gifts = [], nextSlot = 0, hash, byC = {}, timer = null, saving = false, again = false, dead = false, pickFor = null;
+
+// Gives `amount` points to `rows` in proportion to their odds (evenly when all are 0), in whole numbers.
+function share(rows, amount) {
+  if (!rows.length) return;
+  const sum = rows.reduce((s, g) => s + g.odds, 0);
+  const want = rows.map(g => sum ? g.odds * amount / sum : amount / rows.length);
+  rows.forEach((g, i) => g.odds = Math.floor(want[i]));
+  let left = amount - rows.reduce((s, g) => s + g.odds, 0);
+  [...rows.keys()].sort((a, b) => (want[b] % 1) - (want[a] % 1)).forEach(i => { if (left > 0) { rows[i].odds++; left--; } });
+}
+// Sets one gift's odds; the unlocked others take what is left. Total stays 100.
+function setOdds(g, value) {
+  const others = gifts.filter(o => o !== g && !o.locked);
+  const room = 100 - gifts.filter(o => o !== g && o.locked).reduce((s, o) => s + o.odds, 0);
+  g.odds = others.length ? Math.max(0, Math.min(room, Math.round(value) || 0)) : room;
+  share(others, room - g.odds);
+}
+function addGift() {
+  if (nextSlot >= D.maxGifts) { alert("All " + D.maxGifts + " gift slots have been used."); return; }
+  const g = { slot: nextSlot++, item: "", amount: 1, sender: cur, odds: 0, locked: false, from: "start", once: false, message: "", note: "" };
+  gifts.push(g); all.push(g); setOdds(g, 100 / gifts.length); render(); changed(); openPicker(g);
+}
+function removeGift(g) {
+  if ((g.item || g.note || g.message) && !confirm("Remove " + (byC[g.item]?.n || "this gift") + "?")) return;
+  gifts = gifts.filter(o => o !== g); all = all.filter(o => o !== g);
+  let rows = gifts.filter(o => !o.locked);
+  if (!rows.length) rows = gifts;   // all locked: they must still add up to 100
+  share(rows, 100 - gifts.filter(o => !rows.includes(o)).reduce((s, o) => s + o.odds, 0));
+  render(); changed();
+}
+const who = id => D.senders.find(s => s.id === id);
+const of = id => all.filter(g => g.sender === id);
+const pct = v => v >= 9.95 ? v.toFixed(0) : v >= 0.1 ? v.toFixed(1) : v > 0 ? "<0.1" : "0";
+// A sender's share of the deliveries once everyone is met: the fixed odds, or an even part of the champions' slice.
+// Senders without a gift leave theirs to the others, as in the game (src/jade_mail.c JadeMail_PickSender).
+function shareOf(id, after) {
+  const canSend = s => of(s.id).some(g => g.odds > 0 && (after || g.from !== "champion"));
+  const pool = D.senders.filter(s => s.champion && canSend(s));
+  const raw = s => !canSend(s) ? 0 : after ? (s.champion ? D.championOdds / pool.length : s.after) : (s.before || 0);
+  const total = D.senders.reduce((sum, s) => sum + raw(s), 0);
+  return total ? raw(who(id)) * 100 / total : 0;
+}
+function chance(g, after) {
+  if (!after && g.from === "champion") return 0;
+  const sum = gifts.filter(o => after || o.from !== "champion").reduce((s, o) => s + o.odds, 0);
+  return sum ? shareOf(g.sender, after) * g.odds / sum : 0;
+}
+function side() {
+  const row = s => {
+    const n = of(s.id).length, name = el("button", { type: "button", textContent: s.n });
+    if (s.id === cur) name.setAttribute("aria-current", "true");
+    const cell = v => el("td", { textContent: v == null ? "–" : v + "%", className: v == null ? "na" : "" });
+    const tr = el("tr", { className: "who" + (s.id === cur ? " sel" : ""), onclick: () => open(s.id) }, el("td", {}, name), el("td", { textContent: n, className: n ? "" : "zero" }));
+    if (s.champion && s.before == null) tr.append(cell(null), cell(null)); else tr.append(cell(s.before), s.champion ? cell(null) : cell(s.after));
+    return tr;
+  };
+  const table = (title, rows, last) => { const t = el("table", {}, el("tr", {}, ...[title, "Gifts", "Before", "After"].map(h => el("th", { textContent: h, scope: "col" }))), ...rows.map(row)); if (last) t.append(last); return t; };
+  const slice = el("tr", { className: "who", style: "cursor:default" }, el("td", { textContent: "A random champion" }), el("td"), el("td", { textContent: "–", className: "na" }), el("td", { textContent: D.championOdds + "%" }));
+  const top = $("side").scrollTop;
+  $("side").replaceChildren(table("Family and friends", D.senders.filter(s => !s.champion)), table("Champions", D.senders.filter(s => s.champion), slice),
+    el("p", { className: "hint", textContent: "Before and after you first become champion." }));
+  $("side").scrollTop = top;
+}
+function open(id) { cur = id; gifts = of(id); render(); history.replaceState(null, "", "#" + id); scrollTo(0, 0); }
+function refresh() {   // everything that follows the odds, without rebuilding the inputs in use
+  $("even").disabled = gifts.filter(g => !g.locked).length < 2;
+  $("bar").replaceChildren(...gifts.map((g, i) => { const d = el("div", { title: `${byC[g.item]?.n || "?"} ${g.odds}%` }); d.style.cssText = `width:${g.odds}%;background:${COLORS[i % COLORS.length]}`; return d; }));
+  const free = gifts.filter(g => !g.locked).length;
+  gifts.forEach(g => { const u = g.ui; if (!u) return;
+    for (const c of [u.range, u.num]) { if (+c.value !== g.odds || c.value === "") c.value = g.odds; c.disabled = g.locked || free < 2; }
+    u.now.textContent = `Of all mail: ${pct(chance(g, false))}% before, ${pct(chance(g, true))}% after`; });
+}
+function render() {
+  const s = who(cur); side();
+  const even = el("button", { id: "even", type: "button", textContent: "Split evenly", onclick: () => { const rows = gifts.filter(g => !g.locked), sum = rows.reduce((s, g) => s + g.odds, 0); rows.forEach(g => g.odds = 1); share(rows, sum); refresh(); changed(); } });
+  $("head").replaceChildren(el("h2", { textContent: s.n }), el("span", { className: "grow" }), even, el("button", { id: "add", className: "main", type: "button", textContent: "Add a gift", onclick: addGift }));
+  const met = s.met === "from the start" ? "Sends presents from the start." : `Joins once ${s.met}.`;
+  $("about").textContent = met + (s.id === "wally" ? " He is a champion too, but has his own share, so the random champion is never him." : s.champion ? ` After your first title, shares ${D.championOdds}% evenly with the other champions you have met.` : "");
+  if (!gifts.length) { $("list").replaceChildren(el("div", { className: "empty", textContent: "No gifts yet. Until there is one, this share goes to the other senders." })); refresh(); return; }
+  $("list").replaceChildren(...gifts.map((g, i) => {
+    const f = (name, node) => el("label", { className: "f" }, name, node);
+    const it = byC[g.item];
+    const item = el("button", { className: "item" + (it ? "" : " none"), type: "button", onclick: () => openPicker(g) });
+    if (it) item.append(icon(g.item), it.n); else item.append("Choose an item");
+    const amount = el("input", { type: "number", min: 1, max: it ? it.max : 99, value: g.amount, disabled: it?.max === 1,
+      onchange: e => { g.amount = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)); e.target.value = g.amount; changed(); } });
+    const from = el("select", { onchange: e => { g.from = e.target.value; refresh(); changed(); } }, ...D.conditions.map(c => el("option", { value: c.id, textContent: c.n }))); from.value = g.from;
+    const once = el("select", { onchange: e => { g.once = e.target.value === "1"; changed(); } }, el("option", { value: "0", textContent: "Can repeat" }), el("option", { value: "1", textContent: "Only once" })); once.value = g.once ? "1" : "0";
+    const rm = el("button", { className: "rm", type: "button", textContent: "✕", title: "Remove this gift", onclick: () => removeGift(g) }); rm.setAttribute("aria-label", "Remove this gift");
+    const range = el("input", { type: "range", min: 0, max: 100, oninput: e => { setOdds(g, +e.target.value); refresh(); changed(); } }); range.setAttribute("aria-label", "Odds");
+    const num = el("input", { type: "number", min: 0, max: 100, onchange: e => { setOdds(g, +e.target.value); refresh(); changed(); } }); num.setAttribute("aria-label", "Odds in percent");
+    const lock = el("input", { type: "checkbox", checked: g.locked, onchange: e => { g.locked = e.target.checked; refresh(); changed(); } });
+    const now = el("span", { className: "now", title: "Share of all deliveries before and after your first title, once you have met everyone" });
+    g.ui = { range, num, now };
+    const message = el("textarea", { value: g.message, maxLength: 200, placeholder: "Optional. Shown after the item, e.g. “Keep warm up there! Love, Mom”", oninput: e => { g.message = e.target.value; changed(); } });
+    const note = el("textarea", { value: g.note, maxLength: 1000, placeholder: "e.g. only after the Slateport show; more often at night", oninput: e => { g.note = e.target.value; changed(); } });
+    const box = el("section", { className: "gift" },
+      el("div", { className: "r1" }, f("Item", item), f("Amount", amount), f("Can arrive from", from), f("How often", once), rm),
+      el("div", { className: "r2" }, range, el("span", { className: "pct" }, num, "%"), el("label", { className: "chk" }, lock, "Lock"), now),
+      el("details", { open: !!(g.note || g.message) }, el("summary", { textContent: "Notes and message" }), el("div", { className: "r3" }, f("Notes on when it arrives (for Claude to build)", note), f("Message from the sender", message))));
+    box.style.setProperty("--c", COLORS[i % COLORS.length]); return box;
+  }));
+  refresh();
+}
+const icon = c => el("img", { src: "/icon/" + c, alt: "", loading: "lazy", onerror: e => e.target.style.visibility = "hidden" });
+function openPicker(g) { pickFor = g; $("q").value = ""; options(); if (!$("picker").open) $("picker").showModal(); $("q").focus(); }
+function options() {
+  const q = $("q").value.trim().toLowerCase(), grp = $("grp").value;
+  const hits = D.items.filter(i => (!grp || i.g === grp) && i.n.toLowerCase().includes(q));
+  $("opts").replaceChildren(...(hits.length ? hits.map(i => el("button", { className: "opt", type: "button", onclick: () => { pickFor.item = i.c; pickFor.amount = Math.min(pickFor.amount, i.max); $("picker").close(); render(); changed(); } }, icon(i.c), i.n)) : ["No item matches."]));
+}
+function changed() { if (dead) return; $("status").textContent = "saving…"; clearTimeout(timer); timer = setTimeout(save, 400); }
+async function save() {
+  if (saving) { again = true; return; }
+  saving = true;
+  try {
+    const body = JSON.stringify({ nextSlot, gifts: all.map(({ ui, ...g }) => g) });
+    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", "X-Mail-Base": hash }, body });
+    if (r.status === 409) { dead = true; $("conflict").style.display = "block"; $("status").textContent = "not saved"; }
+    else if (!r.ok) $("status").textContent = "not saved: " + await r.text();
+    else { const j = await r.json(); hash = j.fileHash; $("status").textContent = "saved"; $("msgs").replaceChildren(...j.problems.map(p => el("li", { textContent: p }))); }
+  } catch { $("status").textContent = "not saved: is the tool still running?"; }
+  saving = false; if (again && !dead) { again = false; save(); }
+}
+addEventListener("beforeunload", e => { if (!dead && $("status").textContent !== "saved" && $("status").textContent !== "ready") e.preventDefault(); });
+fetch("/api/data").then(r => r.json()).then(d => {
+  if (!d.senders[0]?.id) { dead = true; $("status").textContent = "This tool was started before an update. Close it and run: py jade/tools/jade.py mail"; return; }
+  D = d; hash = d.fileHash; all = d.mail.gifts; nextSlot = d.mail.nextSlot;
+  d.items.forEach(i => byC[i.c] = i);
+  $("grp").append(el("option", { value: "", textContent: "All" }), ...[...new Set(d.items.map(i => i.g))].map(g => el("option", { value: g, textContent: g })));
+  $("q").oninput = options; $("grp").onchange = options; $("close").onclick = () => $("picker").close();
+  if (who(location.hash.slice(1))) cur = location.hash.slice(1);
+  gifts = of(cur);
+  render(); $("status").textContent = "ready";
+});
+</script>
+</body>
+</html>

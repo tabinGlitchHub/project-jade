@@ -29,6 +29,7 @@
 #define tSound data[4]
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
+#define tAutoRun data[7] // Project Jade (G21-i)
 
 enum
 {
@@ -38,6 +39,7 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_AUTORUN, // Project Jade (G21-i)
     // Project Jade, goal 5: read-only rows showing this run's settings. A on one opens a dialogue box
     // that explains it (the Nuzlocke one lists the rules). The list scrolls, OPTION_ROWS_VISIBLE rows
     // at a time.
@@ -69,6 +71,7 @@ enum
 #define YPOS_SOUND        RowY(MENUITEM_SOUND)
 #define YPOS_BUTTONMODE   RowY(MENUITEM_BUTTONMODE)
 #define YPOS_FRAMETYPE    RowY(MENUITEM_FRAMETYPE)
+#define YPOS_AUTORUN      RowY(MENUITEM_AUTORUN)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -87,6 +90,8 @@ static u8 FrameType_ProcessInput(u8 selection);
 static void FrameType_DrawChoices(u8 selection);
 static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
+static u8 AutoRun_ProcessInput(u8 selection);
+static void AutoRun_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
@@ -112,6 +117,8 @@ static const u8 gText_AnimSpeedX2[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_AnimSpeedX4[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}x4");
 static const u8 gText_AnimSpeedX8[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}x8");
 static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_AutoRunOn[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_AutoRunOff[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 
 // Project Jade, goal 1: the Battle Scene row is "x1 x2 x4 x8 OFF". x1..x8 play animations at that
 // speed (optionsAnimSpeed); OFF skips them as in vanilla (optionsBattleSceneOff).
@@ -155,6 +162,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_DIFFICULTY] =
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+    [MENUITEM_AUTORUN]     = COMPOUND_STRING("AUTO RUN"),
 };
 static const u8 gText_OptionCancel[]   = _("CANCEL");
 static const u8 gText_OptionDifficulty[] = _("DIFFICULTY");
@@ -330,6 +338,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
+        gTasks[taskId].tAutoRun = gSaveBlock2Ptr->optionsAutoRun;
 
         DrawAllOptionRows(taskId);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
@@ -435,6 +444,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tWindowFrameType)
                 FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
             break;
+        case MENUITEM_AUTORUN:
+            previousOption = gTasks[taskId].tAutoRun;
+            gTasks[taskId].tAutoRun = AutoRun_ProcessInput(gTasks[taskId].tAutoRun);
+
+            if (previousOption != gTasks[taskId].tAutoRun)
+                AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
+            break;
         default:
             return;
         }
@@ -463,6 +479,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    gSaveBlock2Ptr->optionsAutoRun = gTasks[taskId].tAutoRun;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -727,6 +744,18 @@ static void ButtonMode_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), YPOS_BUTTONMODE, styles[2]);
 }
 
+// Project Jade (G21-i): ON or OFF.
+static u8 AutoRun_ProcessInput(u8 selection)
+{
+    return CycleChoice(selection, 2);
+}
+
+static void AutoRun_DrawChoices(u8 selection)
+{
+    DrawOptionMenuChoice(gText_AutoRunOn, 104, YPOS_AUTORUN, selection == TRUE);
+    DrawOptionMenuChoice(gText_AutoRunOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoRunOff, 198), YPOS_AUTORUN, selection == FALSE);
+}
+
 static void DrawHeaderText(void)
 {
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
@@ -782,6 +811,7 @@ static void DrawAllOptionRows(u8 taskId)
     Sound_DrawChoices(gTasks[taskId].tSound);
     ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
     DrawRunSettingValues();
 }
 

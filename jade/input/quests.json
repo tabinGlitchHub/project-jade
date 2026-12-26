@@ -230,22 +230,23 @@
      "note": ""
     },
     {
-     "objective": "Get the Running Shoes from Mom",
+     "objective": "Say goodbye to Mom in Littleroot",
      "pointers": [
       {
        "map": "MAP_LITTLEROOT_TOWN",
        "tiles": [],
        "mode": "tiles",
-       "label": "Get the Running Shoes from Mom"
+       "label": "Say goodbye to Mom in Littleroot"
       }
      ],
      "success": {
       "mode": "all",
       "items": [
        {
-        "type": "flag",
-        "flag": "FLAG_SYS_B_DASH",
-        "set": "set"
+        "type": "varCmp",
+        "var": "VAR_LITTLEROOT_TOWN_STATE",
+        "op": ">=",
+        "value": 4
        }
       ],
       "note": ""
@@ -270,7 +271,7 @@
     "money": 0,
     "mons": [],
     "unlockQuests": [],
-    "note": "Pokédex, Running Shoes"
+    "note": "Pokédex"
    },
    "notes": "In the log once acquired: as soon as its unlock conditions hold. Vanilla: the game's own scripts run all of this; the quest only tracks their flags.",
    "origin": "vanilla"

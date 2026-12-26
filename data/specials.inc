@@ -683,3 +683,13 @@ gSpecials::
 	def_special JadeTheta_StartSpaceBattle, waitstate=1
 	def_special JadeTheta_GiveCherishBallIfNoBalls
 	def_special JadeTheta_ShowHomeText, waitstate=1
+	@ Project Jade (G22): mail delivery (src/jade_mail.c)
+	def_special JadeMail_PrepareDelivery
+	def_special JadeMail_CheckBagSpace
+	def_special JadeMail_BufferSender
+	def_special JadeMail_BufferMessage
+	def_special JadeMail_FinishDelivery
+	def_special JadeMail_PostponeDelivery
+	def_special JadeMail_DelibirdArrive, waitstate=1
+	def_special JadeMail_DelibirdHandOver, waitstate=1
+	def_special JadeMail_DelibirdLeave, waitstate=1

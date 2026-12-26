@@ -232,6 +232,25 @@ flowchart TD
   sit under the panel, HP boxes (priority 1) over it. Opening saves BLDCNT, BLDALPHA, WININ, WINOUT, BG2CNT, BG2's
   visibility and scroll, and the 7 BG2 map rows; closing puts them back. The "L Move info" prompt is hidden meanwhile.
 
+## 8. Running Shoes from the start and AUTO RUN (G21-i, built 2026-12-26)
+
+```mermaid
+flowchart TD
+    NG["New game (also the run after a lost one)<br/>NewGameInitData sets FLAG_SYS_B_DASH"] --> M{"Options > AUTO RUN"}
+    M -->|"OFF (default)"| V["walk; hold B to run"]
+    M -->|"ON"| D{"DexNav search running?<br/>(its target flees from a runner)"}
+    D -->|"yes"| V
+    D -->|"no"| R["run; hold B to walk"]
+    MOM["Mom in Littleroot after the Pokédex:<br/>sees the player off, no shoes"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class NG,M,V,D,R,MOM done
+```
+
+Code: `JadeAutoRun_WantsToRun` (`src/field_player_avatar.c`), `MENUITEM_AUTORUN` (`src/option_menu.c`),
+`optionsAutoRun` (a former padding bit in SaveBlock2: no layout change, old saves load OFF). Tests: `test/jade_auto_run.c`.
+Capture: `jade.py shot bag jade/tools/shot/auto_run.txt`. Wild Pokémon in the overworld notice a running player from any
+side, so sneaking up on one with AUTO RUN on needs B held.
+
 ## Open
 
 - Nothing open for goal 21.

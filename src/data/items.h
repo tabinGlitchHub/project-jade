@@ -14804,6 +14804,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_SpaceSuit,
         .iconPalette = gItemIconPalette_SpaceSuit,
     },
+    [ITEM_MAIL_BOX] = // Project Jade (G22)
+    {
+        .name = ITEM_NAME("Mail Box"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "From Mom. Delibird\n"
+            "finds its owner\n"
+            "anywhere to bring\n"
+            "presents."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MailBox,
+        .iconPalette = gItemIconPalette_MailBox,
+    },
 };
 
 #undef ITEM_NAME

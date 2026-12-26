@@ -270,9 +270,9 @@
 #define VAR_ROXANNE_CALL_STEP_COUNTER                    0x40F4
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
-#define VAR_UNUSED_0x40F7                                0x40F7 // Unused Var
-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
+#define VAR_JADE_MAIL_STEPS                                 0x40F7 // Project Jade (G22): steps toward the next delivery roll (src/jade_mail.c)
+#define VAR_JADE_MAIL_PENDING                               0x40F8 // Project Jade (G22): the gift on its way: its slot + 1, 0 = none
+#define VAR_JADE_CHAMPIONS_MET                           0x40F9 // Project Jade (G22): bit n = champion candidate n (JADE_CHAMP_*) was faced in the champion room
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var

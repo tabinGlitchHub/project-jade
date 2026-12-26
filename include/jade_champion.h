@@ -12,6 +12,8 @@
 
 bool32 JadeChampion_IsChampion(void);
 u32 JadeChampion_GetTrainerId(u32 candidate);
+// The player has met this candidate, in the story or in the champion room (G22: who sends mail).
+bool32 JadeChampion_HasMet(u32 candidate);
 u32 JadeChampion_GetStandIn(u32 room);
 u32 JadeChampion_GetStandInTrainerId(u32 leader);
 // battle_setup.c CreateNPCTrainerParty: levels to add to a gym leader standing in an Elite Four room, so their

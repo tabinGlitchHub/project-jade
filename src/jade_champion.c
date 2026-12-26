@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "fieldmap.h"
 #include "jade_champion.h"
@@ -103,6 +104,43 @@ bool32 JadeChampion_IsChampion(void)
 u32 JadeChampion_GetTrainerId(u32 candidate)
 {
     return IsCandidate(candidate) ? sChampions[candidate].trainerId : TRAINER_WALLACE;
+}
+
+static void SetMet(u32 candidate)
+{
+    VarSet(VAR_JADE_CHAMPIONS_MET, VarGet(VAR_JADE_CHAMPIONS_MET) | (1 << candidate));
+}
+
+bool32 JadeChampion_HasMet(u32 candidate)
+{
+    if (!IsCandidate(candidate))
+        return FALSE;
+    // The champion trainer's own flag covers those beaten before VAR_JADE_CHAMPIONS_MET existed.
+    if ((VarGet(VAR_JADE_CHAMPIONS_MET) >> candidate) & 1 || HasTrainerBeenFought(sChampions[candidate].trainerId))
+        return TRUE;
+    switch (candidate)
+    {
+    case JADE_CHAMP_WALLACE:
+        return FlagGet(FLAG_WALLACE_GOES_TO_SKY_PILLAR);     // the Cave of Origin
+    case JADE_CHAMP_LISIA:
+        return FlagGet(FLAG_JADE_GIFT_TM_DAZZLING_GLEAM);    // her Slateport show
+    case JADE_CHAMP_SCOTT:
+        return VarGet(VAR_SCOTT_STATE) != 0;                 // Petalburg City
+    case JADE_CHAMP_VITO:
+        return HasTrainerBeenFought(TRAINER_VITO);           // Victory Road
+    case JADE_CHAMP_WALLY:
+        return VarGet(VAR_PETALBURG_GYM_STATE) != 0;
+    case JADE_CHAMP_STEVEN:
+        return FlagGet(FLAG_DELIVERED_STEVEN_LETTER);        // Granite Cave
+    case JADE_CHAMP_SIDNEY:
+    case JADE_CHAMP_PHOEBE:
+    case JADE_CHAMP_GLACIA:
+    case JADE_CHAMP_DRAKE:
+        // No gym leader stands in for one before the first title, so a champion has beaten all four.
+        return FlagGet(sE4Rooms[candidate - JADE_CHAMP_FIRST_E4].defeatedFlag) || FlagGet(FLAG_JADE_CHAMPION_ONCE);
+    default:
+        return FALSE;
+    }
 }
 
 // ------------------------------------------------------------------ Elite Four line-up
@@ -246,6 +284,7 @@ void JadeChampion_SetupChampionRoom(void)
         if (!IsCandidate(id))
             id = JADE_CHAMP_WALLACE;
     }
+    SetMet(id);
     VarSet(VAR_OBJ_GFX_ID_1, sChampions[id].graphicsId);
     gSpecialVar_Result = id;
 }
@@ -326,6 +365,7 @@ void JadeChampion_StartDefence(void)
 {
     if (!FlagGet(FLAG_JADE_LEAGUE_PENDING) || !IsCandidate(VarGet(VAR_JADE_CHAMPION)))
         VarSet(VAR_JADE_CHAMPION, PickChallenger());
+    SetMet(VarGet(VAR_JADE_CHAMPION));
     FlagSet(FLAG_JADE_DEFENDING);
 }
 

@@ -1106,7 +1106,8 @@ enum __attribute__((packed)) Item
     ITEM_COSMIC_RUNE = 926, // Project Jade (G6-f): Deoxys's held item (Theta Deoxys), given when Deoxys is caught
     ITEM_METEOR_SAMPLE = 927, // Project Jade (G10-k): the Theta chapter, Prof. Cozmo's sample for the Space Center
     ITEM_SPACE_SUIT = 928, // Project Jade (G10-k): the Theta chapter, from the Space Center before Sky Pillar
-    ITEMS_COUNT = ITEM_SPACE_SUIT + 1, // Project Jade: the last id
+    ITEM_MAIL_BOX = 929, // Project Jade (G22): from Mom in Littleroot; switches on Delibird's mail deliveries
+    ITEMS_COUNT = ITEM_MAIL_BOX + 1, // Project Jade: the last id
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

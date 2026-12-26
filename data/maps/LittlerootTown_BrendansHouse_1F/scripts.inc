@@ -382,8 +382,9 @@ PlayersHouse_1F_Text_RunningShoesManual:
 	.string "RUNNING SHOES.\p"
 	.string "“Press the B Button to run while\n"
 	.string "wearing your RUNNING SHOES.\p"
-	.string "“Lace up your RUNNING SHOES and hit\n"
-	.string "the road running!”$"
+	.string "“Tired of holding it? Turn on AUTO RUN\n"
+	.string "in the OPTION menu. The B Button then\l"
+	.string "makes you walk!”$"
 
 PlayersHouse_1F_Text_TicketFromBrineyCameForYou:
 	.string "DAD: Hm?\p"

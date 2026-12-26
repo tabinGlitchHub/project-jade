@@ -33,6 +33,7 @@
 #define JADE_DEV_BOOT_HOME 29 // `jade.py play --home`: Sky Pillar's summit as after the catch, the way home on black and the home scene (G10-k, Theta chapter T8)
 #define JADE_DEV_BOOT_SPACE 27 // `jade.py play --space`: Route 101, straight into the space cutscene, then offered again (G10-k, Theta chapter T6)
 #define JADE_DEV_BOOT_METEOR_RUN 25 // `jade.py play --meteorrun`: Route 101, straight into the meteor run, then offered again (G10-k, Theta chapter T5b)
+#define JADE_DEV_BOOT_MAIL 30 // `jade.py play --mail`: Route 101 with the Mail Box, a Delibird delivery every 10 steps (G22)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

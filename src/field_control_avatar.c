@@ -46,6 +46,7 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 #include "jade_champion.h"
+#include "jade_mail.h"
 #include "jade_theta.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
@@ -833,6 +834,14 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             if (jadeThetaScript != NULL)
             {
                 ScriptContext_SetupScript(jadeThetaScript);
+                return TRUE;
+            }
+        }
+        {
+            const u8 *jadeMailScript = JadeMail_GetStepScript(); // Project Jade (G22): Delibird with a present
+            if (jadeMailScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeMailScript);
                 return TRUE;
             }
         }
