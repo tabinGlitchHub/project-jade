@@ -7,6 +7,7 @@
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/jade_mail.h"
+#include "constants/jade_theta.h"
 #include "constants/vars.h"
 #include "test/test.h"
 
@@ -213,6 +214,26 @@ TEST("Mail: a berry stack that is full counts as a full Bag (G22)")
     EXPECT_EQ(gSpecialVar_Result, FALSE);
     EXPECT(CheckBagHasItem(ITEM_ORAN_BERRY, MAX_BAG_ITEM_CAPACITY - 1));
     ClearBag();
+}
+
+TEST("Mail: a gift for after the Theta chapter waits for its end, then comes once (G22-d)")
+{
+    static const struct JadeMailGift gift[] =
+    {
+        {.item = ITEM_GARDEVOIRITE, .amount = 1, .odds = 100, .slot = 153, .flag = JADE_MAIL_AFTER_THETA, .once = TRUE, .sender = JADE_MAIL_SENDER_MOM},
+    };
+    u32 stage;
+
+    ResetMail();
+    for (stage = JADE_THETA_NONE; stage <= JADE_THETA_RAYQUAZA_DONE; stage++)
+    {
+        VarSet(VAR_JADE_THETA, stage);
+        EXPECT_EQ(JadeMail_PickGift(gift, 1, JADE_MAIL_SENDER_MOM, 0) != NULL, stage >= JADE_THETA_DONE);
+    }
+    JadeMail_SetGiven(153);
+    EXPECT(JadeMail_PickGift(gift, 1, JADE_MAIL_SENDER_MOM, 0) == NULL);
+    VarSet(VAR_JADE_THETA, JADE_THETA_NONE);
+    ResetMail();
 }
 
 TEST("The Mail Box is a key item with its own icon (G22)")

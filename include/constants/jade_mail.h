@@ -8,6 +8,8 @@
 #define JADE_MAIL_ROLL_CHANCE  10   // %
 #define JADE_MAIL_RETRY_STEPS  250  // steps until Delibird comes back when the Bag was full
 #define JADE_MAIL_MAX_GIFTS    256  // slots (a bit each in SaveBlock3); jade/tools/mail.py has the same number
+// A gift's `flag` when it waits for the end of the Theta chapter: that is a stage of VAR_JADE_THETA, not a flag.
+#define JADE_MAIL_AFTER_THETA  0xFFFF
 #define JADE_MAIL_TEST_SLOT    0xFFE // the test boot's own present, used while the gift list is empty
 
 // Who can send a present. Their names and odds are in src/data/jade_mail_gifts.h (jade/tools/mail.py SENDERS); when

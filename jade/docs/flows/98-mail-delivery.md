@@ -1,7 +1,7 @@
 # 98 Mail delivery and holiday gifts
 
 Goal 22. **Built 2026-12-26, not playtested by the user:** the Mail Box, the rolls, Delibird's scene, the gift page.
-Later the same day (G22-c): fixed senders with fixed odds, and 150 gifts. **Not built:** the holiday gifts.
+Later the same day (G22-c): fixed senders with fixed odds, and the gift list (155 gifts after the user's edit of 2026-12-27). **Not built:** the holiday gifts.
 Code: `src/jade_mail.c`, `include/constants/jade_mail.h` (the numbers), `data/scripts/jade_mail.inc`; tests `test/jade_mail.c`.
 Try it: `jade.py play --mail` (a delivery every 10 steps). Captures:
 `jade.py shot mail jade/tools/shot/mail_delivery.txt` and `mail_box.txt`. Background: [MAIL_DELIVERY.md](../design/MAIL_DELIVERY.md).
@@ -56,5 +56,7 @@ flowchart TD
 - **The page** groups the gifts by sender and keeps each sender's odds at 100: moving one slider shares the rest among
   the unlocked gifts in proportion. "Of all mail" is a gift's real share once everyone is met. The free notes are not read by the game: `mail check`
   lists them, and Claude builds the conditions they ask for (`CONDITIONS` in `jade/tools/mail.py`).
+- **"After the Theta chapter"** (G22-d) reads `VAR_JADE_THETA`'s stage, since no flag marks its end (`JADE_MAIL_AFTER_THETA`). Fit for Mega
+  Stones: the Mega Ring comes in that chapter, and placed stones appear at its end.
 - **A gift's slot** is its bit in the save. It is never reused, so removing a gift can't mark another as received.
 - A TM the player already has arrives as a Rare Candy (G17-e).

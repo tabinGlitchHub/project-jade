@@ -51,6 +51,7 @@ CONDITIONS = [
     ("badge7", "Badge 7 (Tate & Liza)", "FLAG_BADGE07_GET"),
     ("badge8", "Badge 8 (Juan)", "FLAG_BADGE08_GET"),
     ("champion", "Champion", "FLAG_SYS_GAME_CLEAR"),
+    ("theta", "After the Theta chapter", "JADE_MAIL_AFTER_THETA"),  # a story stage: src/jade_mail.c CanGiftCome
 ]
 CONDITION_FLAG = {c[0]: c[2] for c in CONDITIONS}
 

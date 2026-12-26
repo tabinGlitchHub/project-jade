@@ -25,6 +25,7 @@
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/jade_mail.h"
+#include "constants/jade_theta.h"
 #include "constants/map_types.h"
 #include "constants/songs.h"
 #include "constants/species.h"
@@ -69,6 +70,8 @@ static bool32 CanGiftCome(const struct JadeMailGift *gift)
 {
     if (gift->odds == 0 || (gift->once && JadeMail_WasGiven(gift->slot)))
         return FALSE;
+    if (gift->flag == JADE_MAIL_AFTER_THETA)
+        return VarGet(VAR_JADE_THETA) >= JADE_THETA_DONE;
     return gift->flag == 0 || FlagGet(gift->flag);
 }
 

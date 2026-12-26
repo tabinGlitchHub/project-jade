@@ -17,7 +17,7 @@ struct JadeMailGift
     const u8 *message;  // NULL: none
     u16 item;
     u16 slot;           // its bit in SaveBlock3's jadeMailGiven, and VAR_JADE_MAIL_PENDING - 1
-    u16 flag;           // it can come once this flag is set; 0 = from the start
+    u16 flag;           // it can come once this flag is set; 0 = from the start, or JADE_MAIL_AFTER_THETA
     u8 amount;
     u8 odds;            // the page's percentage: its weight among its sender's gifts that can come now
     u8 sender;          // JADE_MAIL_SENDER_*
