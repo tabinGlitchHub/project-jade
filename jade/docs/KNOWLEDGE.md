@@ -63,6 +63,7 @@ ROM, never as a ROM.
 | New-game settings screen | `src/jade_run_settings.c` | Difficulty + Nuzlocke; Birch's speech → this → `CB2_NewGame` |
 | Options menu | `src/option_menu.c` | Scrolls (7 rows visible). AUTO RUN (G21-i) is read by `JadeAutoRun_WantsToRun` in `src/field_player_avatar.c`. Read-only grey rows: difficulty, Nuzlocke; A opens a dialogue box (text in `jade_run_settings.c`) |
 | Mail delivery (goal 22) | `src/jade_mail.c`, `data/scripts/jade_mail.inc`, `src/data/jade_mail_gifts.h` (generated: `jade.py mail apply`; the senders and their odds are `SENDERS` in `jade/tools/mail.py`) | Flow 98. Called last in `TryStartStepCountScript`'s story block. `CheckBagHasSpace` says yes for a second berry stack that `AddBagItem` refuses, so scripts should trust `giveitem`'s result. A sprite template with `.images` needs a real `ANIMCMD_FRAME` animation: with `gDummySpriteAnimTable` its picture never reaches VRAM |
+| Holiday gifts (G22-e) | `src/jade_holiday.c`, `include/constants/jade_holiday.h`, `data/scripts/jade_holiday.inc` | Flow 98. The nurse's shared script calls it first. Real date = `RtcGetInfo` (BCD), not `GetMonth`/`GetDay`, which count from the clock Mom has the player set. New holidays go at the end (a save byte each) |
 | Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
 | Nuzlocke rules | `src/jade_nuzlocke.c` | Goal 5b. Hooks: `BattleStartClearSetData` and `ReturnFromBattleToOverworld` (battle_main.c), `DoFaintedEffectsBlock` and `Cmd_trygivecaughtmonnick` (battle_script_commands.c), `BufferStringBattle` (battle_message.c), `GetBallThrowableState` and the Revive check (item_use.c), the `ScriptGive*` gifts, `LoadPlayerParty` |
 | Losing a Nuzlocke run | `src/jade_nuzlocke.c`, `src/jade_run_settings.c` (`CB2_JadeRunLost`), `data/scripts/jade_nuzlocke.inc` (the next run's intro skip) | Hooks: `CB2_WhiteOut`, `CB2_NewGame`, `CB2_ContinueSavedGame` (overworld.c), start, middle and end of `NewGameInitData` (new_game.c) |
@@ -71,7 +72,7 @@ ROM, never as a ROM.
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
 | Main loop / sound | `src/main.c` (`VBlankIntr` → `m4aSoundMain`) | Music is serviced in VBlank |
 | Save layout | `include/global.h` (`SaveBlock1`, `SaveBlock2`) | Changing it breaks existing saves |
-| Spare save block | `include/global.h` `SaveBlock3` | Fields appended at its end load as 0 from older saves; 1624 B capacity (STATIC_ASSERT). Project Jade: Nuzlocke catch log and park list (6-byte `struct JadeParkMon` records, 100 each), used-area bits; then DexNav search levels (goal 14, 448 slots x 4 bits = 224 B); 1564 B in all with the trainer flags, the extra flags and the delivered mail gifts (`test/save.c`). Changing their layout needs a converter like `JadeNuzlocke_UpgradeSave` (marker `JADE_SAVE_MAGIC`). Expansion options that also use it (item description flags, Apricorn trees, Safari saving; not `USE_DEXNAV_SEARCH_LEVELS`, 1 B per species) must fit in the 60 B left |
+| Spare save block | `include/global.h` `SaveBlock3` | Fields appended at its end load as 0 from older saves; 1624 B capacity (STATIC_ASSERT). Project Jade: Nuzlocke catch log and park list (6-byte `struct JadeParkMon` records, 100 each), used-area bits; then DexNav search levels (goal 14, 448 slots x 4 bits = 224 B); 1584 B in all with the trainer flags, the extra flags and the delivered mail gifts and the holiday gifts' years (`test/save.c`). Changing their layout needs a converter like `JadeNuzlocke_UpgradeSave` (marker `JADE_SAVE_MAGIC`). Expansion options that also use it (item description flags, Apricorn trees, Safari saving; not `USE_DEXNAV_SEARCH_LEVELS`, 1 B per species) must fit in the 60 B left |
 | Pokémon data bits | `include/pokemon.h` `struct PokemonSubstruct0` | Project Jade uses the 6 + 2 bits that were `unused_02` / `unused_0A` for `MON_DATA_JADE_CATCH_ID` (the Nuzlocke catch log index). Check them when merging upstream: an expansion update may claim those bits |
 
 ## 4. Key mechanics for our goals
@@ -931,6 +932,8 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --bag` (mode 18, `out/project-jade-bag.gba`): Route 101 like `--battle`, no battle
   (`Debug_EventScript_JadeBagTest`): Pikachu, Geodude, Gyarados, Gengar (knows Shadow Ball), Blaziken and a Togepi egg; 8 TMs
   (Protect for all, Shadow Ball that Gengar knows), 13 berries, all badges, fast options. Open START > BAG (G21).
+- `jade play --holiday` (mode 31, `out/project-jade-holiday.gba`): Oldale's Pokémon Center below the nurse, the bag boot's
+  party (`Debug_EventScript_JadeHolidayTest`): each talk gives the next holiday's gift, whatever the date (G22-e).
 - `jade play --evolve` (mode 19, `out/project-jade-evolve.gba`): Route 101, straight into a wild battle against a Lv2
   Wurmple with Bulbasaur and Charmander (Exp. Share) one point short of Lv16 and a Lv10 Pidgey (`Debug_EventScript_JadeEvolveTest`,
   `callnative Debug_JadeSetExpToNextLevel`), 5 Rare Candies, badges, fast options: after the battle two banners, then

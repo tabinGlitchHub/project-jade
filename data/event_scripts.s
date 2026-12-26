@@ -1757,6 +1757,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_rogue.inc" @ Project Jade (G10-a): the rogue Zorua side story
 	.include "data/scripts/jade_champion.inc" @ Project Jade (G11): the champion system
 	.include "data/scripts/jade_mail.inc" @ Project Jade (G22): the Mail Box and Delibird's deliveries
+	.include "data/scripts/jade_holiday.inc" @ Project Jade (G22-e): the nurse's holiday gifts
 	.include "data/scripts/jade_theta.inc" @ Project Jade (G10-k): the post-game Theta chapter
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute

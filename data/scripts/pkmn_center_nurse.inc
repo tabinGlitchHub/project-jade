@@ -1,6 +1,9 @@
 Common_EventScript_PkmnCenterNurse::
 	lock
 	faceplayer
+.if !IS_FRLG
+	call JadeHoliday_EventScript_NurseGift @ Project Jade (G22-e)
+.endif
 	setvar VAR_0x8004, 0
 .if !IS_FRLG
 	specialvar VAR_RESULT, CountPlayerTrainerStars

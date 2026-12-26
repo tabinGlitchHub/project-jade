@@ -1194,6 +1194,12 @@ Debug_EventScript_JadeMailTest::
 	release
 	end
 
+@ Project Jade (G22-e): `jade.py play --holiday`.
+Debug_EventScript_JadeHolidayTest::
+	call Debug_EventScript_JadeBagTest_Setup
+	release
+	end
+
 @ Project Jade (G21): the bag's party panel. Debug menu (R+Start) > Scripts isn't wired; the boot ROM
 @ `jade.py play --bag` (src/jade_dev.c) runs this on Route 101, then the player opens the bag. A varied party with an
 @ egg; TMs that everyone, some or no one can learn, and Shadow Ball, which Gengar already knows; berries for the

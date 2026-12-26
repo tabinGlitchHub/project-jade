@@ -1,0 +1,42 @@
+# The nurse on the real date (G22-e), from the `play --mail` boot: a warp to Oldale's Pokémon Center. Run it on a holiday:
+# a talk gives the gift (a), the next one only heals (b), and with a full Bag the gift waits (c, claim undone).
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4); DoWarp(); }
+330 key DPAD_UP
+350 key A
+430 dump a00
+435 key B
+510 dump a01
+515 key B
+590 dump a02
+595 key B
+670 dump a03
+675 key B
+750 dump a04
+755 key B
+830 dump a05
+835 key B
+905 key B
+975 key B
+1045 key B
+1115 key A
+1195 dump b00
+1200 key A
+1615 dump b01
+1620 key B
+1695 key B
+1770 key B
+1845 key B
+1920 key B
+1990 c { memset(gSaveBlock3Ptr->jadeHolidayYear, 0, sizeof(gSaveBlock3Ptr->jadeHolidayYear)); AddBagItem(ITEM_ABILITY_PATCH, MAX_BAG_ITEM_CAPACITY - 1); for (u32 i = 1; i < ITEMS_COUNT && CheckBagHasSpace(ITEM_ABILITY_PATCH, 1); i++) if (i != ITEM_ABILITY_PATCH && GetItemPocket(i) == POCKET_ITEMS) AddBagItem(i, 1); }
+2010 key A
+2090 dump c00
+2095 key B
+2170 dump c01
+2175 key B
+2250 dump c02
+2255 key B
+2330 dump c03
+2335 key B
+2410 dump c04
+2415 key B
+2490 exit

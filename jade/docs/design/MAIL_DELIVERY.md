@@ -38,7 +38,7 @@ year per holiday (a byte each, appended to SaveBlock3 or in free vars). Old save
 - **Balance:** repeatable gifts are farmable by walking. The gift list should mark what is once-only.
 - **Nuzlocke:** a gift Pokémon or egg would need a rule; items don't.
 - **Dates:** read the cartridge clock's own date, not the in-game day count, which starts from the clock Mom has the
-  player set. In mGBA it should follow the PC's date (to verify when M4 is built); on a flash cartridge a new game
+  player set. In mGBA it follows the PC's date (checked 2026-12-27); on a flash cartridge a new game
   resets the clock to 2000 (`RtcReset`), so dates would be wrong there. Changing the PC's date gets the gift early; that
   can't be prevented. With a dead clock no gift is given.
 
@@ -52,4 +52,4 @@ year per holiday (a byte each, appended to SaveBlock3 or in free vars). Old save
 | ML-4 | Only on the day, or a window | the day itself, plus a longer window from Christmas to New Year |
 | ML-5 | After a lost Nuzlocke run, can this year's holiday gift come again | yes, it is a new game |
 
-Open for M4: which dates, and which gifts.
+M4 was built on 2026-12-27 (G22-e); the dates and gifts are in [flow 98](../flows/98-mail-delivery.md).

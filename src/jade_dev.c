@@ -52,6 +52,8 @@
 //   party with an egg, TMs (some learnable by all, some by few, one a party member knows) and berries.
 // - JADE_DEV_BOOT_MAIL: on Route 101 like the battle boot, running Debug_EventScript_JadeMailTest (G22): the bag
 //   boot's party and the Mail Box; Delibird comes every 10 steps (a test present while the gift list is empty).
+// - JADE_DEV_BOOT_HOLIDAY: in Oldale's Pokémon Center below the nurse, with the bag boot's party
+//   (Debug_EventScript_JadeHolidayTest, G22-e): each talk with her gives the next holiday's gift, whatever the date.
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
@@ -122,6 +124,7 @@ extern const u8 Debug_EventScript_JadeDeoxysTest[];
 extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
 extern const u8 Debug_EventScript_JadeMailTest[];
+extern const u8 Debug_EventScript_JadeHolidayTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
 extern const u8 Debug_EventScript_JadeThetaTest[];
@@ -370,6 +373,13 @@ static void FieldCB_BootMail(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootHoliday(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeHolidayTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootEvolve(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeEvolveTest);
@@ -410,6 +420,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, BOOT_ROGUE_X, BOOT_ROGUE_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootRogue;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_HOLIDAY)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_1F), WARP_ID_NONE, 7, 4);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootHoliday;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_DEXNAV)

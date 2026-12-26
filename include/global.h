@@ -282,6 +282,7 @@ struct PokeblockFeeder
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
 #include "constants/jade_mail.h"
+#include "constants/jade_holiday.h"
 
 // Project Jade, goal 5b: one Pokémon in the Nuzlocke catch log or the park (jade/docs/design/NUZLOCKE.md §3).
 // The species as caught; nature (with mints), IVs (31 where hyper-trained) and shininess as they were when
@@ -348,6 +349,9 @@ struct SaveBlock3
     u8 jadeExtraFlags[JADE_EXTRA_FLAGS_COUNT / 8];
     // Project Jade (G22): once-only mail gifts already delivered, a bit per slot. Zero (none) in older saves.
     u8 jadeMailGiven[JADE_MAIL_MAX_GIFTS / 8];
+    // Project Jade (G22-e): the year (2000 + n) each holiday's gift was last taken. Zero (never) in older saves;
+    // ClearSav3 clears it for a new game, so a new run gets this year's gifts again.
+    u8 jadeHolidayYear[JADE_HOLIDAY_SLOTS];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

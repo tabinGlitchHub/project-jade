@@ -24,7 +24,7 @@ flowchart LR
     G13["G13 Soaring<br/>ORAS-style flight on Latios/Latias<br/>map + screen built; story, Mirage to do"]
     G14["G14 DexNav<br/>search spawns the Pokémon as a visible<br/>encounter; walk, don't run; search levels<br/>built"]
     G21["G21 Menu and UI QoL<br/>TM + Berries panels, EVOLVE + banner,<br/>start grid, FIELD MOVES, own item icons<br/>built and playtested"]
-    G22["G22 Mail delivery + holiday gifts<br/>deliveries, senders + gifts built;<br/>holiday gifts to do (flow 98)"]
+    G22["G22 Mail delivery + holiday gifts<br/>deliveries, senders, gifts and holiday gifts built;<br/>to playtest (flow 98)"]
     CHK["In-game check<br/>by the user in mGBA"]
 
     G0 --> D

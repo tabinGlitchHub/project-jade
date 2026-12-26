@@ -693,3 +693,6 @@ gSpecials::
 	def_special JadeMail_DelibirdArrive, waitstate=1
 	def_special JadeMail_DelibirdHandOver, waitstate=1
 	def_special JadeMail_DelibirdLeave, waitstate=1
+	@ Project Jade (G22-e): holiday gifts (src/jade_holiday.c)
+	def_special JadeHoliday_PrepareGift
+	def_special JadeHoliday_Claim

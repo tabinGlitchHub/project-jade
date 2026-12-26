@@ -1244,7 +1244,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1264,6 +1264,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     deoxys: Route 101's grass, straight into a double battle to try Deoxys's Cosmic Reversion (G6-f).
     bag: Route 101 with a varied party, an egg, TMs and berries, to try the bag's party panel (G21).
     mail: Route 101 with the Mail Box, a Delibird delivery every 10 steps (G22).
+    holiday: Oldale's Pokémon Center below the nurse, each talk the next holiday's gift (G22-e).
     evolve: Route 101, straight into a weak wild battle that takes Bulbasaur and Charmander to Lv16 (G21-d).
     cozmo: Route 114 below Meteor Falls, the game cleared, Prof. Cozmo's call one step away (G10-k, Theta chapter T1).
     spacecenter / briefing: the Space Center 1F below the stairs, with the sample to hand over (T2) / the briefing ahead (T3).
@@ -1512,6 +1513,8 @@ def main():
                    help="new game on Route 101 with a varied party, an egg, TMs and berries: the bag's party panel (G21)")
     p.add_argument("--mail", action="store_true",
                    help="new game on Route 101 with the Mail Box: Delibird brings a present every 10 steps (G22)")
+    p.add_argument("--holiday", action="store_true",
+                   help="new game in Oldale's Pokémon Center: each talk with the nurse gives the next holiday's gift (G22-e)")
     p.add_argument("--evolve", action="store_true",
                    help="boot into a weak wild battle that takes Bulbasaur and Charmander to Lv16: the evolve banner and EVOLVE (G21-d)")
     p.add_argument("--cozmo", action="store_true",

@@ -45,12 +45,13 @@ flight. Replace it at the end of each session.
   (a padding bit, no layout change), the two Littleroot scripts, `test/jade_auto_run.c`, `jade/tools/shot/auto_run.txt`.
   The quest log's "Get the Running Shoes" stage became "Say goodbye to Mom" (`quests.json`: reload an open quest page).
   Build OK; headless capture OK (runs without B, walks with B). Full `check` 2026-12-26: 5940 passed, 0 failed, 6364 total (18 known-failing, 9 expect-failing, 393 TO_DO, the usual 4 assumptions).
-- **Goal 22 built except the holiday gifts, not playtested by the user** (G22-a, G22-b, flow 98): the Mail Box (item 929, own
+- **Goal 22 built, not playtested by the user** (G22-a, G22-b, flow 98): the Mail Box (item 929, own
   icon), Mom's hand-over (Littleroot, or at home for older saves), the rolls, Delibird's scene, `play --mail`, the page
-  `jade.py mail` (port 8773). G22-c (same day): fixed senders and odds, champions met (`VAR_JADE_CHAMPIONS_MET`), 150 gifts applied; 2026-12-27: the user's edit applied (155 gifts: Gardevoirite from Wally once, after the Theta chapter (G22-d, a new condition on the page), EXP. Candy L and Brave Mint from Red, Sassy Mint from Leaf, Adamant Mint from Blue; Mom's incenses except Luck come once; Dubious Disc from badge 7), committed and pushed; full `check` 5952 passed, 0 failed, 6376 total. The holiday gifts (M4) have a draft of dates and gifts, shown to the user 2026-12-27, waiting for their OK.
+  `jade.py mail` (port 8773). G22-c (same day): fixed senders and odds, champions met (`VAR_JADE_CHAMPIONS_MET`), 150 gifts applied; 2026-12-27: the user's edit applied (155 gifts: Gardevoirite from Wally once, after the Theta chapter (G22-d, a new condition on the page), EXP. Candy L and Brave Mint from Red, Sassy Mint from Leaf, Adamant Mint from Blue; Mom's incenses except Luck come once; Dubious Disc from badge 7), committed and pushed; full `check` 5952 passed, 0 failed, 6376 total..
   SaveBlock3 grew by 32 bytes at its end (1564 of 1624 with the parallel session's `jadeExtraFlags`). Full `check` 2026-12-26 on a clean clone of the commit: 5951 passed, 0 failed, 6375 total (the usual 4 assumptions); use a separate clone when two sessions test at once, since in the shared one they replace each other's test filter. Captures redone after G22-c (delivery, Mail Box, AUTO RUN) OK; the full-Bag delivery wasn't in them (its test passes).
-- **Next:** the user's edits on the page (a page opened before G22-c must be restarted), `mail apply`, building what their notes ask for, and a build; the holiday
-  dates and gifts for M4.
+- **Holiday gifts (M4, G22-e) built 2026-12-27, committed and pushed, not playtested by the user:** 15 holidays (flow 98), `play --holiday`. SaveBlock3 +20 bytes at its
+  end (1584 of 1624). Captures OK: all 15, the real date (Christmas), a second talk, a full Bag. Full `check` 2026-12-27: 5958 passed, 0 failed, 6382 total (the usual 4 assumptions).
+- **Next:** the user's playtest of deliveries and holiday gifts, and their edits on the gift page (then `mail apply` and a build).
 
 ## Session 2026-12-25: space art, the meteor run (T5b), the take-off (T5) committed; the space cutscene (T6), the Theta-Deoxys battle (T7), Space Terrain and the way home (T8) committed and pushed 2026-12-26
 
