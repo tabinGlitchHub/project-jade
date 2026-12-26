@@ -1,0 +1,189 @@
+"""Glimpses of Hoenn for a story page (src/jade_story_text.c): the Theta chapter's page about the meteor's shards
+(user, 2026-12-26: "show glimpses of a couple maps with shiny stuff falling like soot from the sky", the sign that
+Mega Stones are scattered over the region).
+
+Each glimpse is a 240x120 crop (30x15 tiles) of a real map, drawn from its tilesets by mapview.render_map (no
+objects: the places as they look, empty). The crop's tiles are packed into 15-colour palettes (BG palettes 1-13,
+colour 0 stays transparent, so the black screen shows nowhere inside the picture), one palette per tile. The
+falling shard is an 8x8 sprite of 4 twinkle frames with its own palette.
+
+Writes src/data/jade_story_glimpses.h (tiles, tilemaps, palettes as C arrays) and
+jade/art/drafts/space/glimpse_preview.png (the three crops as the game will show them, 2x).
+From the repo root: py -I jade/tools/theta_glimpse_gfx.py
+"""
+import io
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "jade" / "tools"))
+import mapview  # noqa: E402
+
+OUT = ROOT / "src" / "data" / "jade_story_glimpses.h"
+PREVIEW = ROOT / "jade" / "art" / "drafts" / "space" / "glimpse_preview.png"
+W, H = 240, 120              # the whole width under two lines of text (user, 2026-12-26: show more of the map)
+FIRST_PAL, MAX_PALS = 1, 13
+
+# (map, left, top): the crop's top-left in the map's pixels. Claude's picks, open to change.
+GLIMPSES = [
+    ("MAP_LITTLEROOT_TOWN", 40, 48, "Littleroot"),   # the two houses
+    ("MAP_FORTREE_CITY", 112, 0, "Fortree"),         # the treehouses
+    ("MAP_MOSSDEEP_CITY", 300, 180, "Mossdeep"),     # the Pokémon Center and its trees (the Space Center's city)
+]
+
+# The shard: 4 frames, a white core in a pink, cyan and gold glint (palette below; 0 transparent).
+SHARD_PAL = [(0, 0, 0), (31, 31, 31), (31, 22, 30), (18, 28, 31), (31, 27, 12), (24, 16, 31)]
+SHARD_FRAMES = [
+    ["........",
+     "........",
+     "...2....",
+     "..212...",
+     "...2....",
+     "........",
+     "........",
+     "........"],
+    ["...3....",
+     "...3....",
+     "..313...",
+     "33111335",
+     "..313...",
+     "...3....",
+     "...3....",
+     "........"],
+    ["........",
+     ".4...4..",
+     "..414...",
+     "..111...",
+     "..414...",
+     ".4...4..",
+     "........",
+     "........"],
+    ["........",
+     "...5....",
+     "...2....",
+     ".52125..",
+     "...2....",
+     "...5....",
+     "........",
+     "........"],
+]
+
+
+def to5(rgb):
+    return tuple(v >> 3 for v in rgb)
+
+
+def pack(tile_colours):
+    """Greedy: each tile's colour set into the palette that already holds most of it and still has room."""
+    pals = []
+    where = [None] * len(tile_colours)
+    order = sorted(range(len(tile_colours)), key=lambda i: -len(tile_colours[i]))
+    for i in order:
+        cs = tile_colours[i]
+        best, best_shared = None, -1
+        for p, pal in enumerate(pals):
+            if len(pal | cs) <= 15 and len(pal & cs) > best_shared:
+                best, best_shared = p, len(pal & cs)
+        if best is None:
+            pals.append(set(cs))
+            best = len(pals) - 1
+        else:
+            pals[best] |= cs
+        where[i] = best
+    return pals, where
+
+
+def glimpse(map_id, left, top):
+    full = Image.open(io.BytesIO(mapview.render_map(map_id))).convert("RGB")
+    crop = full.crop((left, top, left + W, top + H))
+    px = crop.load()
+    tiles = []
+    for ty in range(H // 8):
+        for tx in range(W // 8):
+            tiles.append([[to5(px[tx * 8 + x, ty * 8 + y]) for x in range(8)] for y in range(8)])
+    colours = [frozenset(c for row in t for c in row) for t in tiles]
+    assert all(len(c) <= 15 for c in colours), "a tile with more than 15 colours"
+    pals, where = pack(colours)
+    assert len(pals) <= MAX_PALS, (map_id, len(pals))
+    pal_lists = [sorted(p) for p in pals]
+    index = [{c: i + 1 for i, c in enumerate(pl)} for pl in pal_lists]
+    # 4bpp tiles, deduplicated (same pixels and palette), and the 28x10 tilemap
+    data, seen, tmap = [], {}, []
+    for t, p in zip(tiles, where):
+        nib = [index[p][c] for row in t for c in row]
+        key = bytes(nib)
+        if key not in seen:
+            seen[key] = len(data)
+            data.append(nib)
+        tmap.append(seen[key] | ((FIRST_PAL + p) << 12))
+    return crop, data, tmap, pal_lists
+
+
+def words32(nibbles):
+    out = []
+    for r in range(0, 64, 8):
+        row = nibbles[r:r + 8]
+        out.append(sum(v << (4 * k) for k, v in enumerate(row)))
+    return out
+
+
+def c_array(kind, name, values, per=8, fmt="0x{:08X}"):
+    lines = [f"static const {kind} {name}[] =", "{"]
+    for i in range(0, len(values), per):
+        lines.append("    " + ", ".join(fmt.format(v) for v in values[i:i + per]) + ",")
+    lines.append("};")
+    return "\n".join(lines)
+
+
+def rgb15(c):
+    return c[0] | (c[1] << 5) | (c[2] << 10)
+
+
+def main():
+    parts = [
+        "// Generated by jade/tools/theta_glimpse_gfx.py. Don't hand-edit.",
+        "// Story-page glimpses (src/jade_story_text.c): 240x120 crops of real maps, 4bpp, BG palettes 1-13; the shard.",
+        "",
+        f"#define GLIMPSE_W_TILES {W // 8}",
+        f"#define GLIMPSE_H_TILES {H // 8}",
+        f"#define GLIMPSE_FIRST_PAL {FIRST_PAL}",
+        "",
+    ]
+    previews, entries = [], []
+    for n, (map_id, left, top, short) in enumerate(GLIMPSES):
+        crop, data, tmap, pals = glimpse(map_id, left, top)
+        words = [w for t in data for w in words32(t)]
+        parts.append(f"// {short}: {map_id} at ({left}, {top}), {len(data)} tiles, {len(pals)} palettes")
+        parts.append(c_array("u32", f"sGlimpseTiles_{short}", words))
+        parts.append(c_array("u16", f"sGlimpseMap_{short}", tmap, per=14, fmt="0x{:04X}"))
+        pal_words = []
+        for pl in pals:
+            pal_words += [0] + [rgb15(c) for c in pl] + [0] * (15 - len(pl))
+        parts.append(c_array("u16", f"sGlimpsePals_{short}", pal_words, per=16, fmt="0x{:04X}"))
+        parts.append("")
+        entries.append(f"    {{sGlimpseTiles_{short}, sizeof(sGlimpseTiles_{short}), sGlimpseMap_{short}, "
+                       f"sGlimpsePals_{short}, {len(pals)}}},")
+        previews.append(crop)
+        print(f"{short}: {len(data)} tiles, {len(pals)} palettes")
+    parts += ["static const struct JadeStoryGlimpse sThetaShardGlimpses[] =", "{"] + entries + ["};", ""]
+    shard_words = []
+    for fr in SHARD_FRAMES:
+        nib = [0 if ch == "." else int(ch) for row in fr for ch in row]
+        shard_words += words32(nib)
+    parts.append(c_array("u32", "sGlimpseShardTiles", shard_words))
+    parts.append(c_array("u16", "sGlimpseShardPal", [rgb15(c) for c in SHARD_PAL] + [0] * (16 - len(SHARD_PAL)),
+                         per=16, fmt="0x{:04X}"))
+    OUT.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
+
+    # preview: the three crops, 2x, side by side under one another
+    pv = Image.new("RGB", (W * 2, (H * 2 + 8) * len(previews)), (0, 0, 0))
+    for i, c in enumerate(previews):
+        pv.paste(c.resize((W * 2, H * 2), Image.NEAREST), (0, i * (H * 2 + 8)))
+    pv.save(PREVIEW)
+    print(f"wrote {OUT.relative_to(ROOT)} and {PREVIEW.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

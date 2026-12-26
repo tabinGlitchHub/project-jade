@@ -526,6 +526,15 @@ JadeTheta_EventScript_TakeOff::
 	waitmessage
 	waitfanfare
 	call JadeTheta_EventScript_FaceZinniaToPlayer
+	@ T7: the catch can't be missed for want of a ball (O8): a Cherish Ball if the bag has none.
+	special JadeTheta_GiveCherishBallIfNoBalls
+	goto_if_eq VAR_RESULT, FALSE, JadeTheta_EventScript_TakeOffHoldOn
+	msgbox JadeTheta_Text_SummitCherishBall, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message JadeTheta_Text_GotCherishBall
+	waitmessage
+	waitfanfare
+JadeTheta_EventScript_TakeOffHoldOn::
 	msgbox JadeTheta_Text_SummitHoldOn, MSGBOX_DEFAULT
 	closemessage
 	@ Zinnia steps out of the way, whichever side the player talked from; the player walks up to 14,8.
@@ -575,18 +584,151 @@ JadeTheta_EventScript_TakeOffClimb::
 	fadescreenspeed FADE_TO_WHITE, 2
 	waitmovement LOCALID_SKY_PILLAR_THETA_RIDE
 	removeobject LOCALID_SKY_PILLAR_THETA_RIDE
-	special JadeMeteorRun_Start
-	@ Until T6 (space) is built: back on the summit. The field keeps its objects' state over the run, so Rayquaza
-	@ and the player are shown again (Rayquaza upright), and Rayquaza takes its place again.
-	showobjectat LOCALID_RAYQUAZA_SLEEPING, MAP_SKY_PILLAR_TOP
-	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeTheta_Movement_RayquazaUpright
-	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerVisible
+	@ Under the white: Zinnia waits at 14,10 looking up, whichever side she stepped to, for T8's landing.
+	call JadeTheta_EventScript_HomePlaceZinnia
+	@ The meteor run, then the space cutscene from its white fade (T6: Mega Evolution, Dragon Ascent, the face-off),
+	@ then the Theta-Deoxys battle from the cutscene's black (T7, src/jade_theta.c). A loss heals the party and plays
+	@ the cutscene and the battle again (a whiteout in a Nuzlocke run); the script goes on after the catch, with the
+	@ run's results in VAR_0x8004-0x8006 again.
+	special JadeTheta_StartSpaceAndBattle
+	@ T8: home. After the catch, the way home on black (src/jade_story_text.c), then the summit comes back.
+	goto JadeTheta_EventScript_Home
+
+@ ------------------------------------------------------------------ T8: home (quest 3's end)
+@ The summit after the catch: the field kept its state over the run and the battle (Zinnia at 14,10 looking up, the
+@ player and Rayquaza hidden at 14,8 and 14,7). Rayquaza drops back onto its spot, the player hops off in front of
+@ Zinnia (the normal sprite), her happy tears; Rayquaza flies off to clear the meteor's debris (the lent Rayquaza
+@ leaves the team; the Pokémon sent to the PC stays there); the Space Center calls; the Master Ball; she and Whismur
+@ walk off the bottom of the screen. The run's loot (VAR_0x8004/0x8005) is kept in 0x8008/0x8009, since ShakeCamera uses 0x8004-0x8007.
+JadeTheta_EventScript_Home::
+	copyvar VAR_0x8008, VAR_0x8004
+	copyvar VAR_0x8009, VAR_0x8005
+	delay 30
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_ExclamationMark
 	waitmovement 0
-	call JadeTheta_EventScript_GiveRunLoot
-	msgbox JadeTheta_Text_SpaceStandIn, MSGBOX_DEFAULT
+	waitmoncry
+	playse SE_M_FLY
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeTheta_Movement_RayquazaLands
+	waitmovement 0
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 4  @ num shakes
+	setvar VAR_0x8007, 4  @ shake delay
+	special ShakeCamera
+	waitstate
+	applymovement LOCALID_PLAYER, JadeTheta_Movement_PlayerHopsOff
+	waitmovement 0
+	msgbox JadeTheta_Text_HomeYoureBack, MSGBOX_DEFAULT
+	msgbox JadeTheta_Text_HomeThankYou, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_NORMAL
+	applymovement LOCALID_RAYQUAZA_SLEEPING, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	waitmoncry
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox JadeTheta_Text_HomeDebris, MSGBOX_DEFAULT
+	closemessage
 	special JadeTheta_RayquazaLeaves
+	playse SE_M_FLY
+	applymovement LOCALID_RAYQUAZA_SLEEPING, JadeTheta_Movement_RayquazaFliesOff
+	waitmovement 0
+	removeobject LOCALID_RAYQUAZA_SLEEPING
+	special JadeRogue_UnblockSleepingRayquaza  @ its tiles were made solid on load; nothing is left behind
+	msgbox JadeTheta_Text_HomeRayquazaLeft, MSGBOX_DEFAULT
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox JadeTheta_Text_HomeLiking, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	pokenavcall JadeTheta_Text_HomeSpaceCenterCall
+	waitmessage
+	closemessage
+	msgbox JadeTheta_Text_HomeMasterBall, MSGBOX_DEFAULT
+	giveitem ITEM_MASTER_BALL
+	msgbox JadeTheta_Text_HomeWink, MSGBOX_DEFAULT
+	closemessage
+	@ The loot from the meteor run, if any.
+	copyvar VAR_0x8004, VAR_0x8008
+	copyvar VAR_0x8005, VAR_0x8009
+	goto_if_ne VAR_0x8004, 0, JadeTheta_EventScript_HomeLoot
+	goto_if_eq VAR_0x8005, 0, JadeTheta_EventScript_HomeBye
+JadeTheta_EventScript_HomeLoot::
+	msgbox JadeTheta_Text_HomeLoot, MSGBOX_DEFAULT
+	call JadeTheta_EventScript_GiveRunLoot
+JadeTheta_EventScript_HomeBye::
+	msgbox JadeTheta_Text_HomeBye, MSGBOX_DEFAULT
+	closemessage
+	@ Down the summit's walkable path (12,11 to the stairs at 12,13-14) and off the bottom of the screen.
+	applymovement LOCALID_SKY_PILLAR_THETA_WHISMUR, JadeTheta_Movement_WhismurLeaves
+	applymovement LOCALID_SKY_PILLAR_THETA_ZINNIA, JadeTheta_Movement_ZinniaLeaves
+	waitmovement LOCALID_SKY_PILLAR_THETA_WHISMUR
+	waitmovement LOCALID_SKY_PILLAR_THETA_ZINNIA
+	removeobject LOCALID_SKY_PILLAR_THETA_ZINNIA
+	removeobject LOCALID_SKY_PILLAR_THETA_WHISMUR
+	@ The chapter is done: the summit stays empty until the distant roar (T9).
+	setvar VAR_JADE_THETA, JADE_THETA_DONE
 	releaseall
 	end
+
+@ Under the take-off's white (and in the --home boot): Zinnia at 14,10 and Whismur at 13,11, both looking up.
+JadeTheta_EventScript_HomePlaceZinnia::
+	setobjectxy LOCALID_SKY_PILLAR_THETA_ZINNIA, 14, 10
+	setobjectmovementtype LOCALID_SKY_PILLAR_THETA_ZINNIA, MOVEMENT_TYPE_FACE_UP
+	turnobject LOCALID_SKY_PILLAR_THETA_ZINNIA, DIR_NORTH
+	setobjectxy LOCALID_SKY_PILLAR_THETA_WHISMUR, 13, 11
+	setobjectmovementtype LOCALID_SKY_PILLAR_THETA_WHISMUR, MOVEMENT_TYPE_FACE_UP
+	turnobject LOCALID_SKY_PILLAR_THETA_WHISMUR, DIR_NORTH
+	return
+
+@ 13,11 -> 12,11 -> 12,16 (one row past the screen's bottom while the player stands at 14,9).
+JadeTheta_Movement_WhismurLeaves:
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+@ 14,10 -> 14,11 -> 12,11 -> 12,15, a step behind Whismur.
+JadeTheta_Movement_ZinniaLeaves:
+	walk_down
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+@ Its upright frame while still hidden, out of sight above, shown, then down onto its tile.
+JadeTheta_Movement_RayquazaLands:
+	walk_in_place_right
+	fly_up
+	set_visible
+	fly_down
+	step_end
+
+JadeTheta_Movement_PlayerHopsOff:
+	set_visible
+	jump_down
+	face_down
+	step_end
+
+@ As vanilla's RayquazaFlyOff (and meeting 7's): upright, then up and away.
+JadeTheta_Movement_RayquazaFliesOff:
+	walk_in_place_right
+	delay_8
+	walk_faster_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	slide_up
+	step_end
 
 JadeTheta_EventScript_FaceZinniaToPlayer::
 	getplayerxy VAR_0x8004, VAR_0x8005
@@ -1035,11 +1177,82 @@ JadeTheta_Text_SummitHoldOn:
 	.string "ZINNIA: Up you go.\n"
 	.string "Hold on tight, and don't look down!$"
 
-JadeTheta_Text_SpaceStandIn:
-	.string "(The trip into space comes in the\n"
-	.string "next part of the Theta chapter.)\p"
-	.string "RAYQUAZA brought {PLAYER} back\n"
-	.string "down to the summit.$"
+JadeTheta_Text_SummitCherishBall:
+	.string "ZINNIA: No POKé BALLS on you?\p"
+	.string "Take this one. Whatever's in that\n"
+	.string "meteor, don't let it get away!$"
+
+JadeTheta_Text_GotCherishBall:
+	.string "{PLAYER} received a CHERISH BALL.$"
+
+JadeTheta_Text_HomeYoureBack:
+	.string "ZINNIA: {PLAYER}! RAYQUAZA!\p"
+	.string "You're back…\n"
+	.string "You're both back!$"
+
+JadeTheta_Text_HomeThankYou:
+	.string "ZINNIA: I watched the sky the whole\n"
+	.string "time. A flash, way up high…\p"
+	.string "Then shooting stars.\n"
+	.string "Hundreds of them.\p"
+	.string "I was so sure today was the day I'd\n"
+	.string "fly up there and not come back.\p"
+	.string "That's how it went for every keeper\n"
+	.string "before me.\p"
+	.string "But RAYQUAZA chose you…\n"
+	.string "and you both came home.\p"
+	.string "Thank you, {PLAYER}. Really.$"
+
+JadeTheta_Text_HomeDebris:
+	.string "ZINNIA: Heh. It's not done yet.\p"
+	.string "Pieces of that meteor came down\n"
+	.string "all over HOENN.\p"
+	.string "The guardian of the sky won't rest\n"
+	.string "until they're all cleared away.$"
+
+JadeTheta_Text_HomeRayquazaLeft:
+	.string "RAYQUAZA flew off to clear away\n"
+	.string "the meteor's debris.$"
+
+JadeTheta_Text_HomeLiking:
+	.string "ZINNIA: It's taken a real liking\n"
+	.string "to you, you know.\p"
+	.string "Challenge it again sometime…\n"
+	.string "if you can find it, that is!$"
+
+JadeTheta_Text_HomeSpaceCenterCall:
+	.string "… … … … … …\n"
+	.string "… … … … … Beep!\p"
+	.string "DIRECTOR: {PLAYER}! It's the\n"
+	.string "SPACE CENTER!\p"
+	.string "Our telescopes saw the meteor break\n"
+	.string "apart. Its signal is gone!\p"
+	.string "HOENN is safe. We won't need those\n"
+	.string "rockets after all.\p"
+	.string "PROF. COZMO is beside himself!\n"
+	.string "On behalf of all of us… thank you!\p"
+	.string "… … … … … …\n"
+	.string "… … … … … Click!$"
+
+JadeTheta_Text_HomeMasterBall:
+	.string "ZINNIA: The SPACE CENTER, huh?\n"
+	.string "They owe you one. So do I.\p"
+	.string "Here. A keeper's thanks.$"
+
+JadeTheta_Text_HomeWink:
+	.string "ZINNIA: Use it well.\n"
+	.string "Or don't! It's yours now.\p"
+	.string "May the dragons watch over you,\n"
+	.string "{PLAYER}.$"
+
+JadeTheta_Text_HomeLoot:
+	.string "The treasures {PLAYER} broke out of\n"
+	.string "the meteors came down too!$"
+
+JadeTheta_Text_HomeBye:
+	.string "ZINNIA: Well, I'd best be off.\n"
+	.string "A keeper's work is never done!\p"
+	.string "See you around, {PLAYER}!$"
 
 JadeTheta_Text_SummitWhismur:
 	.string "ASTER: Whis! Whismur!$"

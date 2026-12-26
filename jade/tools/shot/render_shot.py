@@ -1,6 +1,6 @@
 # Renders "JD <tag> <kind> <offset> <hex>" dumps from a headless mGBA log into PNGs (mode 0 only:
 # text BGs + OBJs by priority, WIN0/WIN1/OBJ window, alpha blending (BLDCNT effect 1, semi-transparent OBJs);
-# brightness effects are ignored and affine OBJs are drawn unrotated).
+# brightness effects are ignored; affine OBJs are drawn through their OAM matrix: scaled, rotated, double-size).
 # usage: python render_shot.py <log> <outdir> [scale]
 import sys, re, struct
 from pathlib import Path
@@ -82,16 +82,26 @@ for tag, d in dumps.items():
             y = a0 & 255; x = a1 & 511
             if y >= 160: y -= 256
             if x >= 240: x -= 512
-            if affine and dbl:
-                x += w // 2; y += h // 2
             hf = (a1 >> 12) & 1 if not affine else 0; vf = (a1 >> 13) & 1 if not affine else 0
             prio, tile, palb, c256 = (a2 >> 10) & 3, a2 & 0x3FF, a2 >> 12, (a0 >> 13) & 1
-            for yy in range(h):
-                for xx in range(w):
+            # the box drawn on screen (double size: twice the sprite) and, for an affine sprite, its matrix
+            bw, bh = (w * 2, h * 2) if affine and dbl else (w, h)
+            if affine:
+                m = (a1 >> 9) & 31
+                pa, pb, pc, pd = (struct.unpack_from("<h", oam, (m * 4 + k) * 8 + 6)[0] for k in range(4))
+            for yy in range(bh):
+                for xx in range(bw):
                     sx, sy = x + xx, y + yy
                     if not (0 <= sx < 240 and 0 <= sy < 160):
                         continue
-                    tx = w - 1 - xx if hf else xx; ty = h - 1 - yy if vf else yy
+                    if affine:
+                        dx, dy = xx - bw // 2, yy - bh // 2
+                        tx = ((pa * dx + pb * dy) >> 8) + w // 2
+                        ty = ((pc * dx + pd * dy) >> 8) + h // 2
+                        if not (0 <= tx < w and 0 <= ty < h):
+                            continue
+                    else:
+                        tx = w - 1 - xx if hf else xx; ty = h - 1 - yy if vf else yy
                     if c256:
                         tt = tile + (ty // 8) * ((w // 8) * 2 if oned else 32) + (tx // 8) * 2
                         a = 0x10000 + (tt & 0x3FF) * 32 + (ty % 8) * 8 + tx % 8

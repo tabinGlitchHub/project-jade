@@ -569,7 +569,7 @@ ROM, never as a ROM.
 - **T5, Rayquaza joins and takes off (built 2026-12-25):** talking to Zinnia at PROVEN
   (`JadeTheta_EventScript_SummitZinnia`): Yes; a full party picks one for the PC (`special ChoosePartyMon`, then
   `JadeTheta_SendChosenMonToPC`, VAR_RESULT FALSE if the boxes are full); `special JadeTheta_RayquazaJoins` (Lv70,
-  IVs 31, Adamant, Dragon Ascent/Dragon Dance/Dragon Rush/Tailwind, in front) marks it with
+  IVs 31, Adamant, Dragon Ascent/Dragon Dance/Dragon Rush/Extreme Speed, in front) marks it with
   `JadeRogue_SetLentPartnerMon`: meeting 6's partner rules (no Nuzlocke death, no evolving, not counted alive) but
   `JadeRogue_EndPartnerBattle` leaves it in the party, so it lasts through T7's battles; `JadeTheta_RayquazaLeaves`
   takes it out. The take-off: Zinnia steps aside by where the player talked from, the player walks to 14,8,
@@ -578,11 +578,11 @@ ROM, never as a ROM.
   Rayquaza coiled, from `py -I jade/art/drafts/space/ride_coiled.py` then `ride_ow.py`), which walks up off the screen into `fadescreenspeed FADE_TO_WHITE`; the
   meteor run then fades in from white (it skips its own fade-out when the screen is already faded). **Returning to
   the field keeps objects' state** (invisible, frame), so after the run the script shows Rayquaza (upright:
-  `walk_in_place_right`) and the player again. Until T6: the Nuggets (`JadeTheta_EventScript_GiveRunLoot`), a
+  `walk_in_place_right`) and the player again. Until T7: the Nuggets (`JadeTheta_EventScript_GiveRunLoot`), a
   stand-in line, Rayquaza leaves. Boot `play --ride` (5F, then a warp to 14,10 below Zinnia, PROVEN, the full
   party); headless `jade/tools/shot/theta_ride.txt`.
-- **The meteor run (T5b, built 2026-12-25):** `src/jade_meteor_run.c`, `include/jade_meteor_run.h`,
-  `special JadeMeteorRun_Start` (it waits on its own: no `waitstate`; it fades the field out, runs its own screen
+- **The meteor run (T5b, built 2026-12-25; about 120 s clean since 2026-12-26, `RUN_LENGTH` in `jade/tools/meteor_run_gfx.py`):** `src/jade_meteor_run.c`, `include/jade_meteor_run.h`,
+  `special JadeMeteorRun_Start` (`waitstate=1`; it fades the field out, runs its own screen
   on the soaring screen's skeleton, then `CB2_ReturnToFieldContinueScriptPlayMapMusic` continues the calling script
   with VAR_RESULT = % HP lost, VAR_0x8004/8005 = Nuggets/Big Nuggets for the script to `giveitem`, VAR_0x8006 =
   restarts; the % is also kept in `VAR_JADE_METEOR_DAMAGE` (0x40DC, a free var), and `special
@@ -603,8 +603,106 @@ ROM, never as a ROM.
   writes `graphics/jade_meteor_run/*.bin` and `src/data/jade_meteor_run.h` (run it again after changing an art
   draft or the wave rules). Boot `play --meteorrun` (Route 101 on Hard, the run at once, then the damage, restarts and the
   Nuggets given, and another go);
-  headless `jade/tools/shot/meteor_run.txt` (`wait none`: frames from boot). Tests `test/jade_meteor_run.c`.
+  headless `jade/tools/shot/meteor_run.txt` (`wait none`: frames from boot). `render_shot.py` draws affine sprites
+  through their OAM matrix (scaled, double size) since 2026-12-25; before that it drew them at their own size. Tests `test/jade_meteor_run.c`.
   Where it starts and ends in the story is T5 and T6's job: T5's take-off calls the special, T6 warps into space.
+  `JadeMeteorRun_SetNext(cb)` makes the run's end go to `cb` instead of the field (once; T6 uses it).
+- **The space cutscene (T6, draft B, built 2026-12-25):** `src/jade_theta_space.c`, `include/jade_theta_space.h`.
+  `special JadeThetaSpace_StartAfterRun` (the take-off's) runs the meteor run and then the cutscene from its white
+  fade; `special JadeThetaSpace_Start` runs the cutscene alone (both `waitstate=1`); it ends on black and returns
+  through `CB2_ReturnToFieldContinueScriptPlayMapMusic`. Music `MUS_AWAKEN_LEGEND`. The steps, all on the meteor
+  run's backdrop (BG3): Rayquaza with the rider, side on (the user's art, 128x128 as four 64x64 sprites) roars at the
+  great meteor (top left); Mega Evolution as the battle does it (the particles, `SE_M_MEGA_KICK` x3, the yellow
+  pulse, `SE_M_SOLAR_BEAM` and the Mega Stone orb, then white; the orb glows *behind* Rayquaza, since a see-through
+  sprite blends only with backgrounds and Rayquaza turns white instead); under the white the Mega side view and the
+  Mega cry, a shake and the Mega symbol (above the head, SYMBOL_X/Y, user); the great meteor nears through all the
+  side views (`ApproachGreat`: 1x to 1.75x, growing with the square of the time, user); then a white cut to the attack scene: BG2 Dragon Ascent's own BG_COSMIC
+  (`cosmic.png` tiles, blended 6/16 toward RGB(21,31,27) like the move), sliding, the great meteor at 2x, and BG1
+  the user's two diagonal dash frames (one 19x17-tile map each, 431 tiles shared, swapped every 4 frames with the
+  map copied in VBlank) sweeping from bottom right to the meteor; the hit (`SE_M_MEGA_KICK2`, shake,
+  `SE_M_EXPLOSION`, white); then the face-off: the meteor's shards fly out, the Mega back view rises from below and
+  Theta-Deoxys (its battle front) fades in from white above with its cry; fade to black. Graphics are generated:
+  `py -I jade/tools/theta_space_gfx.py` reads the drafts made by `py -I jade/art/drafts/space/mega_draft.py`
+  (from the user's images in the git-ignored `src/`) and writes `graphics/jade_theta_space/*.bin` and
+  `src/data/jade_theta_space.h`. Boot `play --space` (Route 101, the cutscene at once, then another go); headless
+  `jade/tools/shot/theta_space.txt`. Draft A (`t6_mock.py`, the run's own sprites) stays a storyboard only.
+- **The Theta-Deoxys battle (T7, built 2026-12-25):** `src/jade_theta.c` ("T7"). The take-off's
+  `special JadeTheta_StartSpaceAndBattle` (`waitstate=1`) runs the meteor run, then the cutscene, whose end hands
+  over (`JadeThetaSpace_SetNext`) to `CB2_StartDeoxysBattle`: keeps the run's loot counts (VAR_0x8004-0x8006) for
+  the catch; `JadeTheta_CreateDeoxys` (`SPECIES_DEOXYS_THETA`, Lv70/77/84 by difficulty, the Cosmic Rune, Psycho
+  Boost, Cosmic Power, Recover, Giga Impact, random IVs raised until 4 are 31); the partner Rayquaza becomes
+  `SPECIES_RAYQUAZA_MEGA` (`JadeTheta_SetRayquazaForm`, so Delta Stream starts at once; no Mega button, it is
+  already Mega); the run's Radical HP loss; `FLAG_JADE_THETA_BATTLE` (0x881) and `WE_FLAG_NO_RUNNING`; a
+  `BATTLE_TYPE_LEGENDARY` battle with `MUS_RG_VS_DEOXYS`. `JadeTheta_IsDeoxysBattle()` (the flag, a wild battle)
+  is checked by: `jade_rogue.c` (the 1% HP floor, `JadeTheta_DeoxysHpFloor`, through the rogue clamp but without
+  its flee), `battle_script_commands.c` (any ball catches at the floor; after a missed throw an empty ball
+  pocket gets a Cherish Ball, `JadeTheta_TopUpBalls`; no party-swap prompt, so a full party sends Deoxys to the
+  PC; `jumpifnowhiteout` also jumps when `JadeTheta_IsReplayLoss()`, so a replayed loss costs no money and says
+  nothing of it), `battle_setup.c` (`BATTLE_ENVIRONMENT_SPACE`) and `jade_nuzlocke.c` (not an area-rule
+  battle; `battle_end_turn.c` `ENDTURN_JADE_CATCH_PROMPT`: once Deoxys is at its floor, every turn's end says "The wild
+  Deoxys can barely move! Now's the chance: throw a Poké Ball!", puts the action cursor on BAG and the bag on the
+  Poké Balls pocket, `JadeTheta_ShouldPromptCatch`). Caught, Deoxys is stored as `SPECIES_DEOXYS_NORMAL` holding the rune (Theta is its battle forme, G6-f).
+  `CB2_EndDeoxysBattle` puts Rayquaza back, clears the flags, then: caught: back to the script; lost in a Nuzlocke
+  run: a normal white-out (the run is lost, O9); otherwise lost: the party is healed and the cutscene plays again
+  from black (`CB2_JadeThetaSpace_FromBlack`), then the battle. Zinnia gives a Cherish Ball before the take-off if
+  the bag has no balls (`special JadeTheta_GiveCherishBallIfNoBalls`). The battle backdrop
+  (`BATTLE_ENVIRONMENT_SPACE`, A13) is `graphics/battle_environment/jade_space/`, written by
+  `py -I jade/tools/theta_battle_bg.py` from `jade/art/drafts/space/battle_space_bg.png` (446 tiles, 3 palettes at
+  BG palette 2-4, an empty entry layer, `PLAIN_BATTLE_INTRO_SLIDE`). Vanilla's background fades cover BG palettes 1-3
+  only, so in space battles `GetBattlePalettesMask`, `AnimTask_BlendColorCycleExclude` and `LaunchBallFadeMonTask`
+  (the send-out flash) add palette 4, or its tiles stayed dark in the flash; the stars behind the player's Pokémon
+  (x 36-107, y 36-79) are cleared from the picture, since they showed through Mega Rayquaza's frills. No enemy shadow
+  in space (`SpriteCB_EnemyShadow`). In this backdrop the player's back pic is the
+  suited one (`TRAINER_PIC_BRENDAN_SPACE` / `TRAINER_PIC_MAY_SPACE`, `PlayerGetTrainerBackPicId`), written by
+  `py -I jade/art/drafts/space/suit_back.py` (a palette remap of each back pic with a drawn helmet; May's throw frame
+  hides the arm behind the helmet) and copied to `graphics/trainers/back_pics/brendan_space.png` and `may_space.png`. Boot `play --theta`: the summit with Rayquaza joined, an optional empty ball pocket (for the
+  Cherish Ball), then the cutscene and the battle, again and again. Tests: `test/battle/jade_theta_deoxys.c`
+  (floor, catch, Mega Rayquaza, no money lost) and `test/jade_theta.c` (Deoxys by difficulty, Rayquaza's forme,
+  the Cherish Ball).
+- **Space Terrain (built 2026-12-25, reusable):** `src/jade_space_terrain.c`, `include/jade_space_terrain.h`. It is on
+  in **any battle whose environment is `BATTLE_ENVIRONMENT_SPACE`**, so a later space battle gets it by setting that
+  environment. A field bit, `STATUS_FIELD_JADE_SPACE` (`gFieldStatuses` bit 8), set at battle start in
+  `TryFieldEffects` (the overworld-weather step), together with permanent sun (`overworldWeatherPresent`): `TryChangeBattleWeather` fails for everything except
+  **Delta Stream**, whose strong winds replace it; when they end (`TryClearPrimalWeather`), `JadeSpace_TryRestoreSun`
+  (battle_util.c) brings the sun back with `BattleScript_JadeSpaceSunReturns` ("The harsh sunlight of space is back!"); `TryChangeBattleTerrain` fails
+  too. Script `BattleScript_JadeSpaceTerrainStarts` ("The battle is in space! Space Terrain is in effect!", then the
+  sun's text). Rules, each a small function the engine calls:
+  `JadeSpace_IsMoveBanned` (the canceler beside the sky-battle one, `BattleScript_JadeSpaceMoveFailed` "But it can't
+  work in Space Terrain!"; the AI scores these -20): weather moves, Weather Ball, terrain moves, Terrain Pulse,
+  Steel Roller, sound moves, wind moves (the expansion's wind flag plus Air Slash, Ominous Wind, Silver Wind, Razor
+  Wind), Ground moves except Thousand Arrows and Thousand Waves. `JadeSpace_AccuracyStageCut` (`GetTotalAccuracy`,
+  after Unaware): Normal or Fighting contact moves -1 stage. `JadeSpace_EvasionStageBonus`: Flying types and Levitate
+  +1 evasion stage (ignored like stages, e.g. by Keen Eye). `JadeSpace_PowerModifier`
+  (`CalcMoveBasePowerAfterModifiers`): Vacuum Wave ×1.5, Ice and Rock ×1.1. `JadeSpace_ModifySpeed`: Psychic types
+  ×1.05. `JadeSpace_ModifyMoveType`: Water moves become Ice (`GetDynamicMoveType` wraps the original, so they also
+  get the Ice ×1.1; the move menu shows Ice). Info menu: three entries (Space Terrain, Space: moves, Space: aim) with
+  a ringed-planet icon (`battleinfo_icons.py`). Tests: `test/battle/jade_space_terrain.c` (13).
+- **The way home (T8, built 2026-12-25):** after the catch `CB2_JadeTheta_HomeText` (`src/jade_story_text.c`,
+  `JadeStoryText_Start(pages, count, next)`: centred white pages on black, A or B turns the page, reusable;
+  `JadeStoryText_StartPages` takes `struct JadeStoryPage` pages, which may carry **glimpses**: the text moves to the
+  top two rows and full-width 30x15-tile map pictures follow each other below it on BG1 (140 frames each, a quick cut
+  through black), with 20 shard sprites falling over them like ash; each picture shows once and after the last the
+  page turns by itself, ignoring A/B (user, 2026-12-26: no cycling, no waiting for a press)) tells of the meteor's end, **the
+  shards that rained down with Mega energy** (user, 2026-12-26: the sign that Mega Stones are scattered over Hoenn;
+  glimpses of Littleroot, Fortree and Mossdeep, made by `py -I jade/tools/theta_glimpse_gfx.py` from
+  `mapview.render_map` into `src/data/jade_story_glimpses.h`, preview `jade/art/drafts/space/glimpse_preview.png`)
+  and Rayquaza's dive back to Sky Pillar, then returns to the take-off's script, which goes on in
+  `JadeTheta_EventScript_Home`: Zinnia and Whismur (moved to 14,10 and 13,11 facing up at the take-off's white,
+  `JadeTheta_EventScript_HomePlaceZinnia`; Whismur's own 13,9 is boxed in by rocks) see vanilla's Rayquaza drop
+  in (`fly_up`, `set_visible`, `fly_down`, camera shake), the player hops off; her thanks (no stage directions in
+  brackets: user, 2026-12-26); Rayquaza looks up at the debris, leaves the party (`JadeTheta_RayquazaLeaves`, which
+  also calls `UpdateFollowingPokemon`, or the follower object kept Rayquaza's look for one step) and flies off; the
+  Space Center Director's PokéNav call; the Master Ball; the run's loot (`JadeTheta_EventScript_GiveRunLoot`); Zinnia
+  and Whismur walk the summit's walkable path (12,11 down the stairs to 12,15/16) off the bottom of the screen
+  (O14 is still open) and the stage becomes `JADE_THETA_DONE`. Script movements ignore collision, so every NPC
+  path here is checked against the layout's collision bits. Nothing stays behind once Rayquaza flies off: `special
+  JadeRogue_UnblockSleepingRayquaza` frees the six tiles `JadeRogue_BlockSleepingRayquaza` made solid on load, and
+  the map's sign events there (`JadeRogue_EventScript_RayquazaSlumbers`) stay silent while
+  `FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA` is set (the removeobject sets it), on this visit and every later one. `special JadeTheta_ShowHomeText` (`waitstate=1`)
+  fades out and shows the same pages from a script. Boot `play --home` (the summit with Rayquaza joined and loot of
+  3 Nuggets and a Big Nugget, then the pages and the scene); headless `jade/tools/shot/theta_home.txt` (it ends by
+  walking up through Rayquaza's spot and pressing A), `theta_shards.txt` (the shard page)
+  (and `theta_battle.txt` on `--theta`: the suited intro, Space Terrain's texts, the info menu).
 
 ### Default trainer movesets
 A `.party` mon without `- Move` lines gets the last four distinct level-up moves at or below its

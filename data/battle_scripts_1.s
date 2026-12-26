@@ -1930,6 +1930,36 @@ BattleScript_OverworldWeatherStarts::
 	call BattleScript_ActivateWeatherAbilities
 	end3
 
+@ Jade (G10-k): Space Terrain at the start of a space battle, then its permanent sun (src/jade_space_terrain.c)
+BattleScript_JadeSpaceTerrainStarts::
+	printstring STRINGID_JADE_SPACE_TERRAIN
+	waitmessage B_WAIT_TIME_LONG
+	printfromtable gWeatherStartsStringIds
+	waitmessage B_WAIT_TIME_LONG
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	call BattleScript_ActivateWeatherAbilities
+	end3
+
+BattleScript_JadeThetaCatchPrompt::
+	printstring STRINGID_JADE_THETA_CATCH_PROMPT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_JadeSpaceSunReturns::
+	printstring STRINGID_STRONGWINDSDISSIPATED
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_JADE_SPACE_SUN_RETURNS
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_BATTLER_0, B_ANIM_SUN_CONTINUES
+	call BattleScript_ActivateWeatherAbilities
+	return
+
+BattleScript_JadeSpaceMoveFailed::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_JADE_SPACE_MOVE_FAILED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_OverworldSSWeatherStarts::
 	printfromtable gMoveWeatherChangeStringIds
 	waitmessage B_WAIT_TIME_LONG

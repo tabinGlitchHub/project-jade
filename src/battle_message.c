@@ -914,6 +914,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_JADE_NUZLOCKE_NAME_CAUGHT]            = COMPOUND_STRING("Every catch gets a nickname. Choose one for {B_DEF_NAME}!\p"),
     // Project Jade (G6-f): Deoxys holding the Cosmic Rune (Kyogre's is "Primal Reversion! It reverted to its primal state!")
     [STRINGID_JADE_THETA_REVERSION]                 = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s Cosmic Reversion! It unleashed its full potential!"),
+    [STRINGID_JADE_SPACE_TERRAIN]                   = COMPOUND_STRING("The battle is in space! Space Terrain is in effect!"),
+    [STRINGID_JADE_SPACE_MOVE_FAILED]               = COMPOUND_STRING("But it can't work in Space Terrain!"),
+    [STRINGID_JADE_SPACE_SUN_RETURNS]               = COMPOUND_STRING("The harsh sunlight of space is back!"),
+    [STRINGID_JADE_THETA_CATCH_PROMPT]              = COMPOUND_STRING("The wild {B_OPPONENT_MON1_NAME} can barely move!\nNow's the chance: throw a Poké Ball!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

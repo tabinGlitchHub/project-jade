@@ -65,6 +65,7 @@
 #include "jade_riki.h"
 #include "jade_difficulty.h"
 #include "jade_park.h"
+#include "jade_theta.h"
 
 enum TransitionType
 {
@@ -633,6 +634,10 @@ void BattleSetup_StartLegendaryBattle(void)
     case SPECIES_DEOXYS_ATTACK:
     case SPECIES_DEOXYS_DEFENSE:
     case SPECIES_DEOXYS_SPEED:
+    case SPECIES_DEOXYS_THETA:         // Project Jade (G6-f)
+    case SPECIES_DEOXYS_THETA_ATTACK:
+    case SPECIES_DEOXYS_THETA_DEFENSE:
+    case SPECIES_DEOXYS_THETA_SPEED:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_DEOXYS);
         break;
     case SPECIES_LUGIA:
@@ -798,6 +803,9 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     else
         PlayerGetDestCoords(&x, &y);
+
+    if (JadeTheta_IsDeoxysBattle())
+        return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 

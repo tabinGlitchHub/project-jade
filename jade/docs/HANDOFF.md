@@ -19,7 +19,7 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-25: space art, the meteor run (T5b) and the take-off (T5); committed
+## Session 2026-12-25: space art, the meteor run (T5b), the take-off (T5) committed; the space cutscene (T6), the Theta-Deoxys battle (T7), Space Terrain and the way home (T8) committed and pushed 2026-12-26
 
 - Committed and pushed earlier this session: `91402ba4eb` (Theta T0-T4, T9, T10, the ability auto-fix, Zinnia's
   battle pic) and `0ef359d665` (the first space art drafts). **Then committed 2026-12-25 (user: "plays fine, commit the
@@ -144,8 +144,69 @@ flight. Replace it at the end of each session.
   the flying 64 was cut off halfway; every ride now has vanilla Rayquaza's greens and reds (the aura keeps its own),
   the suit is outlined where it meets the body, and its seams are cleaned up (`ride_back.py` step 6). Rerun
   `py -I jade/tools/meteor_run_gfx.py` after changing `ride_back_96.png`.
-- **Next: T6, the space map and the meteor cutscene** (art A6, A8–A11, A17 still need the user: the great meteor, the
-  battle backdrop, suited Brendan).
+- **T6 storyboards (user, 2026-12-25):** no floating in the suit; the player stays on for Dragon Ascent (draft A,
+  `t6_mock.py`, the run's sprites; a storyboard only). The user then sent five Mega images (`src/mega_*_ai.png`,
+  git-ignored) for **draft B**: `mega_draft.py` (vanilla tones, specks and pale fringe cleaned, three palettes per dash
+  frame so the suit stays white) -> `mega_*.png`; storyboard `t6_mock_b.py`. User: "build B".
+- **T6 built 2026-12-25 (draft B), not yet playtested by the user, uncommitted:** `src/jade_theta_space.c` (KNOWLEDGE
+  "The space cutscene"), graphics from `py -I jade/tools/theta_space_gfx.py`, `JadeMeteorRun_SetNext` in the meteor run;
+  the take-off now calls `special JadeThetaSpace_StartAfterRun` (the run, then the cutscene); the stand-in after it
+  says the Theta-Deoxys battle comes next. Boot `play --space` (mode 27); headless `jade/tools/shot/theta_space.txt`
+  checked every step (roar, particles, the orb, white, Mega reveal with the symbol, the dash on BG_COSMIC, the hit,
+  shards, the back view, Deoxys from white, fade, back to the script). Fix found in captures: a see-through sprite
+  doesn't blend with sprites, so the Mega Stone orb glows behind Rayquaza and Rayquaza whitens instead. User's notes on it
+  (2026-12-25), done: the Mega symbol above the head; the great meteor grows as it approaches (1x to 1.75x through
+  the side views); floating Brendan dropped; the partial-Earth battle backdrop approved (for T7). Found then:
+  `render_shot.py` drew affine sprites unscaled (the orb and meteor looked fixed in captures); it now applies the OAM
+  matrix. The great meteor approved (user: "Great meteor looks good too, let's move on to next part").
+- **T7 built 2026-12-25, not yet playtested by the user, uncommitted** (KNOWLEDGE "The Theta-Deoxys battle"): the
+  take-off now calls `special JadeTheta_StartSpaceAndBattle` (run, cutscene, battle); `CB2_StartDeoxysBattle` /
+  `CB2_EndDeoxysBattle` in `src/jade_theta.c`; `FLAG_JADE_THETA_BATTLE` took the free system flag 0x881 (no save
+  change); hooks in `jade_rogue.c` (1% floor), `battle_script_commands.c` (catch, Cherish top-up, no swap prompt,
+  no money lost on a replay), `battle_setup.c` (space backdrop, Deoxys music), `jade_nuzlocke.c`; the backdrop
+  from `py -I jade/tools/theta_battle_bg.py`. Zinnia gives a Cherish Ball before the take-off if the bag has none.
+  The stand-in after the catch ends the chapter (stage DONE) until T8. Boot `play --theta` (mode 28). Headless
+  captures checked: the Earth backdrop, "Go! Rayquaza!" as Mega with Delta Stream, Cosmic Reversion, the quick
+  throw (R) catching at the floor, the dex entry and the PC; a forced loss replays the cutscene from black and
+  then the battle (after fixing a "You panicked and dropped ¥3000" message on the replay). Tests: 7 in
+  `test/battle/jade_theta_deoxys.c`, 3 more in `test/jade_theta.c`. Known: the player's back sprite in the
+  battle's intro is plain Brendan (no suit); the Nuzlocke white-out after a loss leaves the chapter at PROVEN with
+  the run lost.
+  Full `check` 2026-12-25 after T7: 5922 passed, 0 failed (6346 total; the usual 4 assumptions).
+- **The user's next message (2026-12-25), built the same day, uncommitted, not playtested** (ROADMAP G10-k,
+  THETA_CHAPTER §8c, KNOWLEDGE "Space Terrain" and "The way home"):
+  - **Suited back pics (A18):** `jade/art/drafts/space/suit_back.py` → `graphics/trainers/back_pics/brendan_space.png`
+    and `may_space.png`, `TRAINER_PIC_BRENDAN_SPACE` / `TRAINER_PIC_MAY_SPACE`, used when the environment is space.
+    Brendan's approved by the user; May's added after (headless `jade/tools/shot/theta_battle_may.txt`).
+  - **Space Terrain:** `src/jade_space_terrain.c`, field bit `STATUS_FIELD_JADE_SPACE`; on in any
+    `BATTLE_ENVIRONMENT_SPACE` battle with permanent sun; hooks in `battle_util.c` (weather/terrain blocked, start,
+    accuracy, evasion, power), `battle_main.c` (Speed, Water → Ice in `GetDynamicMoveType`), `battle_move_resolution.c`
+    (banned moves fail), `battle_ai_main.c`, `battle_controller_player.c` (move menu type, back pic), three info menu
+    entries. 13 tests in `test/battle/jade_space_terrain.c`. Only Delta Stream replaces the sun (user); when its
+    winds end the sun comes back (`JadeSpace_TryRestoreSun`). Rayquaza's Tailwind is now Extreme Speed (75% accurate in Space Terrain: a Normal
+    contact move).
+  - **T8:** `src/jade_story_text.c` (`JadeStoryText_Start`, reusable story pages on black), `CB2_JadeTheta_HomeText`
+    after the catch, `JadeTheta_EventScript_Home` in `data/scripts/jade_theta.inc` (replaces the stand-in). Zinnia and
+    Whismur walk off at the end, a placeholder until O14. Boot `play --home` (mode 29). Headless:
+    `jade/tools/shot/theta_home.txt` (on `--home`), `theta_battle.txt` (on `--theta`); both checked.
+  - Full `check` 2026-12-25 after all of it (May's suit and the Delta Stream change included): 5935 passed, 0 failed (6359 total; the usual 4 assumptions).
+- **The user's playtest (2026-12-26), fixed the same day, uncommitted:** bracketed texts gone; Zinnia and Whismur
+    walk off screen on walkable tiles (Whismur placed at 13,11); the meteor run 120 s (`meteor_run_gfx.py`
+    `RUN_LENGTH`, test updated); no enemy shadow in space; the space backdrop's palette 4 now fades with the rest
+    (send-out flash, BG blends) and the stars behind the player's Pokémon cleared; the 1% catch prompt
+    (`ENDTURN_JADE_CATCH_PROMPT`, test added); `UpdateFollowingPokemon` after Rayquaza leaves. Headless:
+    `theta_home.txt` (now with two steps after the scene), `theta_prompt.txt` (on `--theta`, Deoxys set to 2 HP).
+    Full `check` after these fixes: 5936 passed, 0 failed (6360 total).
+- **Second playtest round (2026-12-26), uncommitted:** the summit's sign tiles and solid tiles no longer outlive
+    Rayquaza (`JadeRogue_UnblockSleepingRayquaza`, the sign script checks `FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA`); a new
+    story page after the catch about the Mega-energy shards with glimpses of Littleroot, Fortree and Mossdeep and
+    falling shards (`JadeStoryText_StartPages`, `jade/tools/theta_glimpse_gfx.py`, art A19 awaiting approval);
+    headless `theta_shards.txt` (on `--home`). Then reworked (user): two lines of text, full-width 30x15-tile glimpses,
+    20 shards, each glimpse shown once (140 frames) and the page turns by itself. **Mega Stones themselves are not
+    placed yet** (the page only announces them).
+    Full `check` after the rework: 5940 passed, 0 failed (6364 total).
+- **Next:** a look at May's suit and a playtest of `--theta` and `--home` (or the whole chapter from
+  `--ride`); then O14 (Zinnia afterwards), T11/T12.
 - **T9 and T10 built (art-free, so ahead of T5–T8):** the distant roar at DONE once Kyogre and Groudon are caught
   (Nuzlocke: defeated counts), quest 4's Rayquaza on the summit, the 500-step returns of a defeated Kyogre, Groudon
   or Rayquaza outside Nuzlocke (`VAR_JADE_LEGEND_RETURN`, 0x40DB, a free var: no save-layout change), `play --roar`;
@@ -154,8 +215,7 @@ flight. Replace it at the end of each session.
 - **Capture tool:** `jade/tools/shot/patch_shot.py` now includes `battle.h`, so a `c` step can drive a battle
   (`theta_zinnia.txt` drops her side to 1 HP and keeps the lead at full HP so A wins; set
   `optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET` or A answers the Shift prompt).
-- **Art still to make for T6–T8:** A8's cracked frames, A10, A19's wrap, the Earth's edge for A6; May's versions of
-  the ride and the suit after the user approves Brendan's.
+- **Art still open:** May's version of the ride.
 
 ## Session 2026-12-24, last: tutors checked, mints in the shops (G3-k)
 

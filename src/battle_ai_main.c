@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_space_terrain.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
@@ -1442,6 +1443,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     moveType = GetBattleMoveType(move);
 
     if (gBattleStruct->battlerState[battlerDef].commandingDondozo)
+        RETURN_SCORE_MINUS(20);
+
+    if (JadeSpace_IsMoveBanned(move)) // Jade: it fails in Space Terrain
         RETURN_SCORE_MINUS(20);
 
     if (IsPowderMove(move) && !IsAffectedByPowderMove(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef]))

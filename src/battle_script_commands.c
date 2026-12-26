@@ -18,6 +18,7 @@
 #include "jade_champion.h"
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
+#include "jade_theta.h"
 #include "jade_park.h"
 #include "util.h"
 #include "pokemon.h"
@@ -75,6 +76,7 @@
 #include "constants/trainers.h"
 #include "test/battle.h"
 #include "battle_util.h"
+#include "jade_space_terrain.h"
 #include "constants/pokemon.h"
 #include "config/battle.h"
 #include "data/battle_move_effects.h"
@@ -5851,7 +5853,8 @@ static void SetBallThrowShakes(void)
     gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
 
     // Master Ball check occurs before critical capture check
-    if (odds == CAPTURE_GUARANTEED || IsVictoryCatchGuaranteed())
+    // Project Jade (G10-k, T7): any ball catches Theta-Deoxys at its HP floor
+    if (odds == CAPTURE_GUARANTEED || IsVictoryCatchGuaranteed() || JadeTheta_IsCatchGuaranteed(gBattlerTarget))
     {
         FinalizeCapture();
         return;
@@ -5892,6 +5895,8 @@ static void SetBallThrowShakes(void)
 
     if (!gHasFetchedBall)
         gLastUsedBall = gLastUsedItem;
+    if (JadeTheta_IsDeoxysBattle())
+        JadeTheta_TopUpBalls(); // Project Jade (G10-k, T7): never out of balls in the Theta-Deoxys battle
 
     if (IsCriticalCapture())
         gBattleCommunication[MULTISTRING_CHOOSER] = BALL_3_SHAKES_FAIL;
@@ -5947,7 +5952,8 @@ static void Cmd_givecaughtmon(void)
     switch (state)
     {
     case GIVECAUGHTMON_CHECK_PARTY_SIZE:
-        if (CalculatePlayerPartyCount() == PARTY_SIZE && B_CATCH_SWAP_INTO_PARTY >= GEN_7)
+        // Project Jade (G10-k, T7): no swap after the Theta-Deoxys catch, so the lent Rayquaza can't go to the PC
+        if (CalculatePlayerPartyCount() == PARTY_SIZE && B_CATCH_SWAP_INTO_PARTY >= GEN_7 && !JadeTheta_IsDeoxysBattle())
         {
             PrepareStringBattleWithWait(STRINGID_SENDCAUGHTMONPARTYORBOX, gBattlerAttacker);
             gBattleCommunication[MULTIUSE_STATE] = GIVECAUGHTMON_ASK_ADD_TO_PARTY;
@@ -6454,6 +6460,11 @@ static void TryClearPrimalWeather(void)
     else if (gBattleWeather & B_WEATHER_STRONG_WINDS)
     {
         gBattleWeather &= ~B_WEATHER_STRONG_WINDS;
+        if (JadeSpace_TryRestoreSun()) // Jade: Space Terrain's sun comes back
+        {
+            BattleScriptCall(BattleScript_JadeSpaceSunReturns);
+            return;
+        }
         PrepareStringBattleWithWait(STRINGID_STRONGWINDSDISSIPATED, gBattlerAttacker);
     }
 
@@ -7705,7 +7716,7 @@ void BS_JumpIfNoWhiteOut(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
 
-    if (FlagGet(B_FLAG_NO_WHITEOUT))
+    if (FlagGet(B_FLAG_NO_WHITEOUT) || JadeTheta_IsReplayLoss()) // Jade G10-k T7: a Theta-Deoxys loss replays the battle
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

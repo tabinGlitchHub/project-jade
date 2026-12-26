@@ -32,6 +32,7 @@ void JadeRogue_ObjectEmote(void);
 // special (waitstate): the object VAR_0x8004's palette pulses green twice (G10-i, Zorua's power-up at Sky Pillar).
 void JadeRogue_PulseObjectGreen(void);
 void JadeRogue_BlockSleepingRayquaza(void);
+void JadeRogue_UnblockSleepingRayquaza(void);
 // Meeting 6 (G10-h): Zorua in the player's party for Tabitha's fair double battle (specials, in script order).
 void JadeRogue_SetupFairFight(void);
 void JadeRogue_AddPartnerZorua(void);

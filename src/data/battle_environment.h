@@ -517,6 +517,11 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .secretPowerEffect = MOVE_EFFECT_FLINCH,
         .camouflageType = TYPE_DRAGON,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        // Project Jade (G10-k, T7): drawn, for the Theta-Deoxys battle (the user's AI image, approved 2026-12-25)
+        .entry = ENVIRONMENT_ENTRY(JadeSpace),
+        .background = ENVIRONMENT_BACKGROUND(JadeSpace),
+        .palette = gBattleEnvironmentPalette_JadeSpace,
+        .battleIntroSlide = PLAIN_BATTLE_INTRO_SLIDE,
     },
 
     [BATTLE_ENVIRONMENT_ULTRA_SPACE] =

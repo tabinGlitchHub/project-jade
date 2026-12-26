@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_space_terrain.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_speed.h"
@@ -1794,6 +1795,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
     }
+    type = JadeSpace_ModifyMoveType(type); // Jade: Water moves are Ice moves in Space Terrain
     end = StringCopy(txtPtr, gTypesInfo[type].name);
 
     PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
@@ -1898,6 +1900,15 @@ static enum TrainerPicID PlayerGetTrainerBackPicId(void)
         trainerPicId = LinkPlayerGetTrainerPicId(GetMultiplayerId());
     else
         trainerPicId = GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
+
+    // Project Jade (G10-k): the space suit in battles in space
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
+    {
+        if (trainerPicId == TRAINER_PIC_BRENDAN)
+            trainerPicId = TRAINER_PIC_BRENDAN_SPACE;
+        else if (trainerPicId == TRAINER_PIC_MAY)
+            trainerPicId = TRAINER_PIC_MAY_SPACE;
+    }
 
     return trainerPicId;
 }

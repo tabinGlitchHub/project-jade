@@ -30,7 +30,7 @@ RIDE_H, RIDE_PLAIN_W, RIDE_W = 96, 48, 80
 BIG_ROCKS = (9, 5, 12, 6, 7, 10)          # the six biggest 64s, leaving out 11 (the great meteor's source)
 
 # Wave table (travel units: one a frame in normal flight, two in Dragon Rush). Keep in step with jade_meteor_run.c.
-RUN_LENGTH = 4200                          # 70 s without boosts or hits
+RUN_LENGTH = 7200                          # 120 s without boosts or hits (was 70 s; user, 2026-12-26: "it all seemed to go by quick")
 APPROACH = 420                             # the last 7 s: no more rocks, the great meteor comes into view
 SEED = 0x7A5B
 

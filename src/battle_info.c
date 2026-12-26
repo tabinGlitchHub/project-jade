@@ -827,7 +827,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_SPACE_TERRAIN] =
     {
         COMPOUND_STRING("Space Terrain"),
-        COMPOUND_STRING("The whole battle is in space, with permanent sun. Terrain, weather, sound, wind and Ground moves fail (not Thousand Arrows or Waves).")
+        COMPOUND_STRING("In space: a sun only Delta Stream replaces. Terrain, weather, sound, wind and Ground moves fail (not Thousand Arrows or Waves).")
     },
     [INFO_SPACE_TERRAIN_MOVES] =
     {
@@ -3127,6 +3127,9 @@ static void BuildFieldEffects(void)
     sData->buildGroup = B_INFO_GROUP_FIELD;
     TryAddActiveWeather(GetStatusEffectFromWeather(), side);
     TryAddActiveTerrain(GetStatusEffectFromTerrain(), side);
+    TryAddActiveFieldStatus(INFO_SPACE_TERRAIN, STATUS_FIELD_JADE_SPACE, 0, 0, side); // Jade: permanent
+    TryAddActiveFieldStatus(INFO_SPACE_TERRAIN_MOVES, STATUS_FIELD_JADE_SPACE, 0, 0, side);
+    TryAddActiveFieldStatus(INFO_SPACE_TERRAIN_AIM, STATUS_FIELD_JADE_SPACE, 0, 0, side);
     TryAddActiveFieldStatus(INFO_TRICK_ROOM, STATUS_FIELD_TRICK_ROOM, fieldStatus->trickRoomTimer, 5, side);
     TryAddActiveFieldStatus(INFO_MAGIC_ROOM, STATUS_FIELD_MAGIC_ROOM, fieldStatus->magicRoomTimer, 5, side);
     TryAddActiveFieldStatus(INFO_WONDER_ROOM, STATUS_FIELD_WONDER_ROOM, fieldStatus->wonderRoomTimer, 5, side);

@@ -31,6 +31,25 @@ void JadeTheta_RayquazaLeaves(void);
 void JadeTheta_SendChosenMonToPC(void);
 bool32 JadeTheta_IsLentRayquaza(struct Pokemon *mon);
 
+// T7: the Theta-Deoxys battle (FLAG_JADE_THETA_BATTLE). JadeTheta_StartSpaceAndBattle (special, waitstate): the
+// meteor run, the space scene and the battle, back to the script after the catch; a loss replays the scene and the
+// battle (in a Nuzlocke run it whites out). JadeTheta_StartSpaceBattle: the same without the run. In the battle the
+// wild Deoxys's HP stops at JadeTheta_DeoxysHpFloor (1%, JadeRogue_ClampDamage) and any ball catches it there;
+// JadeTheta_TopUpBalls gives a Cherish Ball when the bag has no balls (TRUE if it did).
+bool32 JadeTheta_IsDeoxysBattle(void);
+// TRUE in that battle when losing only replays it (not a Nuzlocke run): no money lost, no whiteout text
+bool32 JadeTheta_IsReplayLoss(void);
+u32 JadeTheta_DeoxysLevel(void);
+u32 JadeTheta_DeoxysHpFloor(u32 maxHp);
+bool32 JadeTheta_ShouldPromptCatch(void); // end of turn: Deoxys at its floor, throw a ball
+bool32 JadeTheta_IsCatchGuaranteed(u32 battler);
+bool32 JadeTheta_TopUpBalls(void);
+void JadeTheta_GiveCherishBallIfNoBalls(void);
+void JadeTheta_CreateDeoxys(void);
+void JadeTheta_SetRayquazaForm(u32 species);
+void JadeTheta_StartSpaceAndBattle(void);
+void JadeTheta_StartSpaceBattle(void);
+
 extern const u8 JadeTheta_EventScript_CozmoCall[];
 extern const u8 JadeTheta_EventScript_DistantRoar[];
 extern const u8 JadeTheta_EventScript_SpaceCenterCall[];

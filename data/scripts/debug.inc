@@ -670,6 +670,76 @@ Debug_Text_JadeRideTest:
 	.string "Theta chapter test: ZINNIA beaten.\n"
 	.string "Talk to her on the summit to fly.$"
 
+@ G10-k T7: `play --theta`, on Sky Pillar 5F with the cleared game: Rayquaza lent (the sixth Pokémon to the PC), then
+@ the space cutscene and the Theta-Deoxys battle (special JadeTheta_StartSpaceBattle). The bag's balls can be
+@ emptied first to try the Cherish Ball. After the catch: another go, or Rayquaza leaves.
+Debug_EventScript_JadeThetaTest::
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_JADE_THETA, JADE_THETA_PROVEN
+	additem ITEM_SPACE_SUIT
+	additem ITEM_MEGA_RING
+	getpartysize
+	goto_if_lt VAR_RESULT, PARTY_SIZE, Debug_EventScript_JadeThetaTest_Join
+	setvar VAR_0x8004, PARTY_SIZE - 1
+	special JadeTheta_SendChosenMonToPC
+Debug_EventScript_JadeThetaTest_Join::
+	special JadeTheta_RayquazaJoins
+	msgbox Debug_Text_JadeThetaNoBalls, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Debug_EventScript_JadeThetaTest_Go
+	removeitem ITEM_ULTRA_BALL, 10
+	special JadeTheta_GiveCherishBallIfNoBalls
+	msgbox Debug_Text_JadeThetaCherish, MSGBOX_DEFAULT
+Debug_EventScript_JadeThetaTest_Go::
+	closemessage
+	special JadeTheta_StartSpaceBattle
+	msgbox Debug_Text_JadeThetaAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeThetaTest_Go
+	special JadeTheta_RayquazaLeaves
+	releaseall
+	end
+
+@ G10-k T8: `play --home`, on Sky Pillar's summit at 14,8 at PROVEN (src/jade_dev.c sets the vars before the warp):
+@ the cleared game, Rayquaza lent, the field as the take-off leaves it (Rayquaza and the player hidden, Zinnia at 14,10
+@ looking up), the meteor run's loot (3 Nuggets, 1 Big Nugget), then the way home on black and the home scene.
+Debug_EventScript_JadeHomeTest::
+	lockall
+	call Debug_EventScript_JadeCozmoTest_Setup
+	setvar VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1
+	setvar VAR_SKY_PILLAR_STATE, 3
+	setvar VAR_JADE_THETA, JADE_THETA_PROVEN
+	additem ITEM_SPACE_SUIT
+	additem ITEM_MEGA_RING
+	getpartysize
+	goto_if_lt VAR_RESULT, PARTY_SIZE, Debug_EventScript_JadeHomeTest_Join
+	setvar VAR_0x8004, PARTY_SIZE - 1
+	special JadeTheta_SendChosenMonToPC
+Debug_EventScript_JadeHomeTest_Join::
+	special JadeTheta_RayquazaJoins
+	hideobjectat LOCALID_RAYQUAZA_SLEEPING, MAP_SKY_PILLAR_TOP
+	applymovement LOCALID_PLAYER, Debug_Movement_JadeHomeHidePlayer
+	waitmovement 0
+	call JadeTheta_EventScript_HomePlaceZinnia
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, 1
+	special JadeTheta_ShowHomeText
+	goto JadeTheta_EventScript_Home
+
+Debug_Movement_JadeHomeHidePlayer:
+	set_invisible
+	step_end
+
+Debug_Text_JadeThetaNoBalls:
+	.string "Theta-Deoxys test. Empty the bag's\n"
+	.string "balls first (for the CHERISH BALL)?$"
+
+Debug_Text_JadeThetaCherish:
+	.string "The bag now holds one CHERISH BALL.$"
+
+Debug_Text_JadeThetaAgain:
+	.string "Caught! Space scene and battle again?$"
+
 @ G10-k T9: `play --roar`, the same place, the chapter over and Kyogre and Groudon caught (the PC: givemon).
 Debug_EventScript_JadeRoarTest::
 	call Debug_EventScript_JadeCozmoTest_Setup
@@ -1191,6 +1261,19 @@ Debug_Text_JadeMeteorRunDone:
 
 Debug_Text_JadeMeteorRunAgain:
 	.string "Fly it again?$"
+
+@ Project Jade (G10-k, Theta chapter T6): the space cutscene. The boot ROM `jade.py play --space` (src/jade_dev.c)
+@ runs this on Route 101: the cutscene at once (special JadeThetaSpace_Start), then another go.
+Debug_EventScript_JadeSpaceTest::
+	lockall
+	special JadeThetaSpace_Start
+	msgbox Debug_Text_JadeSpaceAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeSpaceTest
+	releaseall
+	end
+
+Debug_Text_JadeSpaceAgain:
+	.string "Watch the space scene again?$"
 
 @ Project Jade (G21-d): evolving from the party menu. The boot ROM `jade.py play --evolve` (src/jade_dev.c) runs this
 @ on Route 101: a Lv2 wild Wurmple; Bulbasaur and Charmander (holding an Exp. Share) are one point short of Lv16, so

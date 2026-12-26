@@ -41,6 +41,8 @@ enum
 // VAR_0x8004 the Nuggets and VAR_0x8005 the Big Nuggets picked up, for the script to give; VAR_0x8006 the times
 // the run started over.
 void JadeMeteorRun_Start(void);
+// The callback the run hands over to when it ends, its white fade still on screen (once; NULL: back to the script).
+void JadeMeteorRun_SetNext(void (*cb)(void));
 
 // special JadeMeteorRun_ApplyDamage, for the Theta-Deoxys battle (T7): on Radical, the party's lead loses the
 // meteor run's VAR_JADE_METEOR_DAMAGE % of its max HP (never below 1). Other difficulties: nothing. Clears the var.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_space_terrain.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -1114,6 +1115,12 @@ static enum CancelerResult CancelerSkyBattle(struct BattleCalcValues *cv)
     {
         CancelMultiTurnMoves(cv->battlerAtk);
         gBattlescriptCurrInstr = BattleScript_ButItFailed;
+        return CANCELER_RESULT_FAILURE;
+    }
+    if (JadeSpace_IsMoveBanned(gCurrentMove)) // Jade: Space Terrain
+    {
+        CancelMultiTurnMoves(cv->battlerAtk);
+        gBattlescriptCurrInstr = BattleScript_JadeSpaceMoveFailed;
         return CANCELER_RESULT_FAILURE;
     }
     return CANCELER_RESULT_SUCCESS;

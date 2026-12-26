@@ -9,6 +9,7 @@
 #include "fieldmap.h"
 #include "follower_helper.h"
 #include "jade_rogue.h"
+#include "jade_theta.h"
 #include "load_save.h"
 #include "palette.h"
 #include "pokemon.h"
@@ -39,14 +40,17 @@ bool32 JadeRogue_IsChaseBattle(void)
                             | BATTLE_TYPE_SAFARI);
 }
 
+// The Theta-Deoxys battle (G10-k, T7) has an HP floor too: 1%, and no fleeing.
 static bool32 IsChaseTarget(u32 battler)
 {
-    return JadeRogue_IsChaseBattle() && !IsOnPlayerSide(battler);
+    return (JadeRogue_IsChaseBattle() || JadeTheta_IsDeoxysBattle()) && !IsOnPlayerSide(battler);
 }
 
-// A tenth of the max HP, rounded up, and at least 1.
+// A tenth of the max HP, rounded up, and at least 1 (the Theta-Deoxys battle: a hundredth).
 u32 JadeRogue_GetHpFloor(u32 battler)
 {
+    if (JadeTheta_IsDeoxysBattle())
+        return JadeTheta_DeoxysHpFloor(gBattleMons[battler].maxHP);
     u32 floor = (gBattleMons[battler].maxHP + 9) / 10;
 
     return floor != 0 ? floor : 1;
@@ -188,13 +192,25 @@ void JadeRogue_PulseObjectGreen(void)
 #define SLEEPING_RAYQUAZA_X 14
 #define SLEEPING_RAYQUAZA_Y 7
 
-void JadeRogue_BlockSleepingRayquaza(void)
+static void SetSleepingRayquazaBlocked(bool32 blocked)
 {
     for (s32 y = SLEEPING_RAYQUAZA_Y - 2; y < SLEEPING_RAYQUAZA_Y; y++)
     {
         for (s32 x = SLEEPING_RAYQUAZA_X - 1; x <= SLEEPING_RAYQUAZA_X + 1; x++)
-            MapGridSetMetatileImpassabilityAt(x + MAP_OFFSET, y + MAP_OFFSET, TRUE);
+            MapGridSetMetatileImpassabilityAt(x + MAP_OFFSET, y + MAP_OFFSET, blocked);
     }
+}
+
+void JadeRogue_BlockSleepingRayquaza(void)
+{
+    SetSleepingRayquazaBlocked(TRUE);
+}
+
+// G10-k: when Rayquaza flies off the summit (the Theta chapter's end), its tiles are walkable again at once (both
+// summit layouts have them walkable), not only on the next visit.
+void JadeRogue_UnblockSleepingRayquaza(void)
+{
+    SetSleepingRayquazaBlocked(FALSE);
 }
 
 // ---------------------------------------------------------------------------------------------------------

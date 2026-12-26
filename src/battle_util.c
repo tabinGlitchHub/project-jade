@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "jade_space_terrain.h"
 #include "jade_rogue.h"
 #include "jade_difficulty.h"
 #include "battle_controllers.h"
@@ -1914,10 +1915,15 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
 
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability)
 {
+    // Jade: only Delta Stream replaces Space Terrain's sun (JadeSpace_TryRestoreSun brings it back)
+    bool32 jadeSpaceWinds = JadeSpace_IsActive() && ability == ABILITY_DELTA_STREAM;
+    if (JadeSpace_IsActive() && !jadeSpaceWinds)
+        return WEATHER_FAILURE_OVERWORLD;
+
     if (gBattleWeather & gBattleWeatherInfo[battleWeatherId].flag)
         return WEATHER_FAILURE_SAME_WEATHER;
 
-    if (gBattleStruct->overworldWeatherPresent)
+    if (gBattleStruct->overworldWeatherPresent && !jadeSpaceWinds)
         return WEATHER_FAILURE_OVERWORLD;
 
     if (gBattleWeather & B_WEATHER_PRIMAL_ANY
@@ -1968,12 +1974,29 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
     return WEATHER_FAILURE_SUCCESS;
 }
 
+// Jade (G10-k): when Delta Stream's winds end in Space Terrain, its permanent sun comes back
+bool32 JadeSpace_TryRestoreSun(void)
+{
+    if (!JadeSpace_IsActive() || gBattleWeather != B_WEATHER_NONE)
+        return FALSE;
+
+    gBattleWeather = B_WEATHER_SUN_NORMAL;
+    gBattleStruct->weatherDuration = 0;
+    gBattleStruct->weatherDurationTotal = 0;
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        gBattleMons[i].volatiles.weatherAbilityDone = FALSE;
+        ResetParadoxWeatherStat(i);
+    }
+    return TRUE;
+}
+
 bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain)
 {
     if (terrain == B_TERRAIN_NONE || terrain == gFieldTimers.terrain)
         return FALSE;
 
-    if (gBattleStruct->isSkyBattle)
+    if (gBattleStruct->isSkyBattle || JadeSpace_IsActive()) // Jade: no terrain over Space Terrain
         return FALSE;
 
     if (gFieldTimers.terrain != terrain)
@@ -2773,6 +2796,17 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         break;
     case FIELD_EFFECT_OVERWORLD_WEATHER:
+        if (JadeSpace_ShouldStart()) // Jade: Space Terrain and its permanent sun, for the whole battle
+        {
+            gFieldStatuses |= STATUS_FIELD_JADE_SPACE;
+            gBattleWeather = B_WEATHER_SUN_NORMAL;
+            gBattleStruct->weatherDuration = 0;
+            gBattleStruct->overworldWeatherPresent = TRUE;
+            gBattleScripting.animArg1 = B_ANIM_SUN_CONTINUES;
+            gBattleCommunication[MULTISTRING_CHOOSER] = WEATHER_DROUGHT;
+            BattleScriptPushCursorAndCallback(BattleScript_JadeSpaceTerrainStarts);
+            return TRUE;
+        }
         if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
         {
             switch (GetCurrentWeather())
@@ -6635,6 +6669,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_SPORT_DMG_REDUCTION) >= GEN_5 ? 0.33 : 0.5));
     if (IsFieldWaterSportAffected(ctx->moveType))
         modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_SPORT_DMG_REDUCTION) >= GEN_5 ? 0.33 : 0.5));
+    modifier = uq4_12_multiply(modifier, JadeSpace_PowerModifier(move, moveType)); // Jade: Space Terrain
 
     // attacker's abilities
     switch (ctx->abilities[battlerAtk])
@@ -10749,6 +10784,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     accStage = gBattleMons[battlerAtk].statStages[STAT_ACC];
     evasionStage = gBattleMons[battlerDef].statStages[STAT_EVASION];
+    evasionStage += JadeSpace_EvasionStageBonus(battlerDef, cv->abilities[battlerDef]); // Jade: ignored as stages are
 
     if (cv->abilities[battlerAtk] == ABILITY_UNAWARE
      || cv->abilities[battlerAtk] == ABILITY_KEEN_EYE
@@ -10759,6 +10795,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         evasionStage = DEFAULT_STAT_STAGE;
     if (cv->abilities[battlerDef] == ABILITY_UNAWARE)
         accStage = DEFAULT_STAT_STAGE;
+    accStage -= JadeSpace_AccuracyStageCut(cv->move); // Jade: Space Terrain, after Unaware (a field effect)
 
     if (gBattleMons[battlerDef].volatiles.foresight || gBattleMons[battlerDef].volatiles.miracleEye)
         buff = accStage;

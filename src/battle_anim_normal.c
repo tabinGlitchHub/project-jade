@@ -602,6 +602,8 @@ void AnimTask_BlendColorCycleExclude(u8 taskId)
 
     if (cmd->unk0 == 1)
         selectedPalettes |= 0xE;
+    if (cmd->unk0 == 1 && gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
+        selectedPalettes |= 0x10; // Project Jade (G10-k): the space backdrop's third palette, BG palette 4
 
     gTasks[taskId].tPalSelectorHi = selectedPalettes >> 16;
     gTasks[taskId].tPalSelectorLo = selectedPalettes & 0xFF;

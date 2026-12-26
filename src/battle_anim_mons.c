@@ -1341,6 +1341,8 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
     {
         if (!IsContest())
             selectedPalettes = 0xe; // Palettes 1, 2, and 3
+        if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
+            selectedPalettes |= 0x10; // Project Jade (G10-k): the space backdrop's third palette, BG palette 4
         else
             selectedPalettes = 1 << GetBattleBgPaletteNum();
     }

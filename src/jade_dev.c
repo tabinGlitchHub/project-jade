@@ -54,6 +54,8 @@
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
 //   Theta chapter T5b): the meteor run at once, on Hard; back on the field it shows the damage taken, gives the Nuggets and offers another run.
+// - JADE_DEV_BOOT_SPACE: on Route 101 like the battle boot, running Debug_EventScript_JadeSpaceTest (G10-k, Theta
+//   chapter T6): the space cutscene at once (Mega Evolution, Dragon Ascent, the face-off), then offered again.
 // - JADE_DEV_BOOT_COZMO: on Route 114, two steps below Meteor Falls' door, the champion test's cleared game (a Lv75
 //   party with Surf and Waterfall users) and the Theta chapter's step counter one short of Prof. Cozmo's call
 //   (Debug_EventScript_JadeCozmoTest, G10-k chunk T1): one step for the call, then Meteor Falls 1F's light-shaft nook
@@ -70,6 +72,12 @@
 // - JADE_DEV_BOOT_RIDE: the same place; its script sets Zinnia's battle as won (PROVEN, the Mega Ring) and warps
 //   onto the summit below her (14,10) with the cleared game's full party: talk to her for the PC choice, Rayquaza
 //   joining and the take-off into the meteor run (G10-k, Theta chapter T5).
+// - JADE_DEV_BOOT_THETA: the same place, PROVEN; its script lends Rayquaza (the sixth Pokémon to the PC), can empty
+//   the bag's balls (the Cherish Ball), then the space cutscene and the Theta-Deoxys battle; after the catch, another
+//   go (G10-k, Theta chapter T7).
+// - JADE_DEV_BOOT_HOME: Sky Pillar's summit at 14,8 (the take-off spot), the chapter's vars set before the warp so
+//   the summit sets itself up at PROVEN; its script puts the field as the take-off leaves it and plays the way home
+//   on black and the home scene (G10-k, Theta chapter T8).
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -85,6 +93,7 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "task.h"
+#include "constants/jade_theta.h"
 #include "constants/maps.h"
 #include "constants/species.h"
 #include "constants/vars.h"
@@ -111,6 +120,9 @@ extern const u8 Debug_EventScript_JadeDeoxysTest[];
 extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
+extern const u8 Debug_EventScript_JadeSpaceTest[];
+extern const u8 Debug_EventScript_JadeThetaTest[];
+extern const u8 Debug_EventScript_JadeHomeTest[];
 extern const u8 Debug_EventScript_JadeCozmoTest[];
 extern const u8 Debug_EventScript_JadeSpaceCenterTest[];
 extern const u8 Debug_EventScript_JadeBriefingTest[];
@@ -277,8 +289,17 @@ static void FieldCB_BootZinnia(void)
 {
     if (gJadeDevBootMode == JADE_DEV_BOOT_RIDE)
         ScriptContext_SetupScript(Debug_EventScript_JadeRideTest);
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_THETA)
+        ScriptContext_SetupScript(Debug_EventScript_JadeThetaTest);
     else
         ScriptContext_SetupScript(gJadeDevBootMode == JADE_DEV_BOOT_ROAR ? Debug_EventScript_JadeRoarTest : Debug_EventScript_JadeZinniaTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootHome(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeHomeTest);
     ScriptContext_Stop();
     FieldCB_ContinueScriptHandleMusic();
 }
@@ -354,6 +375,13 @@ static void FieldCB_BootMeteorRun(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootSpace(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSpaceTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootSoar(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeSoarTest);
@@ -419,11 +447,23 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootCozmo;
         return;
     }
-    if (gJadeDevBootMode == JADE_DEV_BOOT_ZINNIA || gJadeDevBootMode == JADE_DEV_BOOT_ROAR || gJadeDevBootMode == JADE_DEV_BOOT_RIDE)
+    if (gJadeDevBootMode == JADE_DEV_BOOT_ZINNIA || gJadeDevBootMode == JADE_DEV_BOOT_ROAR || gJadeDevBootMode == JADE_DEV_BOOT_RIDE
+     || gJadeDevBootMode == JADE_DEV_BOOT_THETA)
     {
         SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_5F), MAP_NUM(MAP_SKY_PILLAR_5F), WARP_ID_NONE, BOOT_ZINNIA_X, BOOT_ZINNIA_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootZinnia;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_HOME)
+    {
+        // before the warp, so the summit's ON_TRANSITION shows Zinnia and Rayquaza (JadeTheta_EventScript_SummitSetup)
+        VarSet(VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE, 1);
+        VarSet(VAR_SKY_PILLAR_STATE, 3);
+        VarSet(VAR_JADE_THETA, JADE_THETA_PROVEN);
+        SetWarpDestination(MAP_GROUP(MAP_SKY_PILLAR_TOP), MAP_NUM(MAP_SKY_PILLAR_TOP), WARP_ID_NONE, 14, 8);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootHome;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_SPACE_CENTER || gJadeDevBootMode == JADE_DEV_BOOT_BRIEFING)
@@ -497,6 +537,8 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootEvolve;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR_RUN)
         gFieldCallback = FieldCB_BootMeteorRun;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_SPACE)
+        gFieldCallback = FieldCB_BootSpace;
     else
         gFieldCallback = (gJadeDevBootMode == JADE_DEV_BOOT_DEOXYS) ? FieldCB_BootDeoxys : FieldCB_BootBattle;
 }

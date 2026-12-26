@@ -1960,6 +1960,10 @@ u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 spritePalNum, u32 selectedPalette
 {
     u8 taskId;
 
+    // Project Jade (G10-k): the space backdrop has a third palette (BG palette 4) that fades with the other two
+    if (gMain.inBattle && gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE && (selectedPalettes & 0xE))
+        selectedPalettes |= 0x10;
+
     taskId = CreateTask(Task_FadeMon_ToBallColor, 5);
     gTasks[taskId].tBallId = ballId;
     gTasks[taskId].tPalOffset = spritePalNum;

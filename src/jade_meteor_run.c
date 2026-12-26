@@ -392,6 +392,13 @@ u32 JadeMeteorRun_RockRadius(u32 size, u32 frame)
 
 // The colour the run fades in from: black, or the colour the screen already faded to (T5's take-off ends in white).
 static EWRAM_DATA u16 sFadeColor = 0;
+// Where the run goes when it ends: back to the script, or (T6) straight into the space cutscene.
+static EWRAM_DATA MainCallback sNext = NULL;
+
+void JadeMeteorRun_SetNext(MainCallback cb)
+{
+    sNext = cb;
+}
 
 static void Task_JadeMeteorRunFadeOut(u8 taskId)
 {
@@ -1155,7 +1162,17 @@ static void Task_JadeMeteorRun(u8 taskId)
             gSpecialVar_0x8006 = sRun->resets;
             DestroyTask(taskId);
             FreeRun();
-            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+            if (sNext != NULL)
+            {
+                // the screen stays white: the next screen fades in from it
+                MainCallback next = sNext;
+                sNext = NULL;
+                SetMainCallback2(next);
+            }
+            else
+            {
+                SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+            }
             return;
         }
         break;

@@ -482,6 +482,10 @@ const u16 gTrainerPalette_Zinnia[] = INCGFX_U16("graphics/trainers/front_pics/zi
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
+const u8 gTrainerBackPic_BrendanSpace[] = INCGFX_U8("graphics/trainers/back_pics/brendan_space.png", ".4bpp"); // Project Jade (G10-k)
+const u16 gTrainerBackPicPalette_BrendanSpace[] = INCGFX_U16("graphics/trainers/back_pics/brendan_space.png", ".gbapal");
+const u8 gTrainerBackPic_MaySpace[] = INCGFX_U8("graphics/trainers/back_pics/may_space.png", ".4bpp"); // Project Jade (G10-k)
+const u16 gTrainerBackPicPalette_MaySpace[] = INCGFX_U16("graphics/trainers/back_pics/may_space.png", ".gbapal");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
 const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red.png", ".4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf.png", ".4bpp");
@@ -1252,5 +1256,15 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ZINNIA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Zinnia, gTrainerPalette_Zinnia),
+    },
+    [TRAINER_PIC_BRENDAN_SPACE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_BrendanSpace, gTrainerBackPicPalette_BrendanSpace, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_MAY_SPACE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_MaySpace, gTrainerBackPicPalette_MaySpace, sBackAnims_Hoenn),
     },
 };

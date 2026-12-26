@@ -57,6 +57,13 @@ const u32 gBattleEnvironmentTiles_Rayquaza[] = INCGFX_U32("graphics/battle_envir
 const u16 gBattleEnvironmentPalette_Rayquaza[] = INCGFX_U16("graphics/battle_environment/sky/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/map.bin", ".smolTM");
 
+// Project Jade (G10-k, T7): space with the Earth below, for the Theta-Deoxys battle (jade/tools/theta_battle_bg.py)
+const u32 gBattleEnvironmentTiles_JadeSpace[] = INCGFX_U32("graphics/battle_environment/jade_space/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_JadeSpace[] = INCGFX_U16("graphics/battle_environment/jade_space/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_JadeSpace[] = INCGFX_U32("graphics/battle_environment/jade_space/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_JadeSpace[] = INCGFX_U32("graphics/battle_environment/jade_space/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_JadeSpace[] = INCGFX_U32("graphics/battle_environment/jade_space/anim_map.bin", ".smolTM");
+
 const u32 gBattleEnvironmentAnimTiles_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_map.bin", ".smolTM");
 

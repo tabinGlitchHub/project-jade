@@ -1819,6 +1819,7 @@ JadeRogue_EventScript_SkyPillarKeepAsleep::
 JadeRogue_EventScript_RayquazaSlumbers::
 	goto_if_eq VAR_JADE_THETA, JADE_THETA_PROVEN, JadeTheta_EventScript_SummitRayquaza @ G10-k: awake for the Theta chapter
 	goto_if_lt VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STANDIN, JadeRogue_EventScript_SlumbersEnd
+	goto_if_set FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA, JadeRogue_EventScript_SlumbersEnd @ G10-k: it isn't there (gone after the Theta chapter)
 	lock
 	msgbox JadeRogue_Text_RayquazaSlumbers, MSGBOX_DEFAULT
 	release

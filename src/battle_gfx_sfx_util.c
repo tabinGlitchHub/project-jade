@@ -1271,6 +1271,8 @@ void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)
 
     if (gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)
         invisible = TRUE;
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE) // Project Jade (G10-k): no floor in space, so no shadow
+        invisible = TRUE;
 
     shadowSprite->x = battlerSprite->x + xOffset;
     shadowSprite->x2 = battlerSprite->x2;

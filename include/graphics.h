@@ -269,6 +269,11 @@ extern const u32 gBattleEnvironmentTilemap_Rayquaza[];
 extern const u32 gBattleEnvironmentAnimTiles_Rayquaza[];
 extern const u32 gBattleEnvironmentAnimTilemap_Rayquaza[];
 extern const u16 gBattleEnvironmentPalette_Rayquaza[];
+extern const u32 gBattleEnvironmentTiles_JadeSpace[]; // Project Jade (G10-k, T7): the Theta-Deoxys battle
+extern const u32 gBattleEnvironmentTilemap_JadeSpace[];
+extern const u32 gBattleEnvironmentAnimTiles_JadeSpace[];
+extern const u32 gBattleEnvironmentAnimTilemap_JadeSpace[];
+extern const u16 gBattleEnvironmentPalette_JadeSpace[];
 extern const u16 gBattleEnvironmentPalette_Kyogre[];
 extern const u16 gBattleEnvironmentPalette_Groudon[];
 extern const u16 gBattleEnvironmentPalette_BuildingGym[];

@@ -16,6 +16,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "jade_space_terrain.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_safari.h"
@@ -4462,6 +4463,7 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     // various effects
     if (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
         speed *= 2;
+    speed = JadeSpace_ModifySpeed(battler, speed); // Jade: Space Terrain
 
     // paralysis drop
     if (gBattleMons[battler].status1 & STATUS1_PARALYSIS && ability != ABILITY_QUICK_FEET)
@@ -5553,7 +5555,7 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
 }
 
 // Returns TYPE_NONE if type doesn't change.
-enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum MonState state)
+static enum Type GetDynamicMoveTypeBase(struct Pokemon *mon, enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum MonState state)
 {
     enum Type moveType = GetMoveType(move);
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
@@ -5790,6 +5792,17 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     }
 
     return TYPE_NONE;
+}
+
+// Jade: Space Terrain turns Water moves into Ice moves, after every other change of type (TYPE_NONE: no change)
+enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum MonState state)
+{
+    enum Type type = GetDynamicMoveTypeBase(mon, move, battler, ability, holdEffect, state);
+    enum Type finalType = (type != TYPE_NONE) ? type : GetMoveType(move);
+
+    if (state == MON_IN_BATTLE && finalType == TYPE_WATER && JadeSpace_IsActive())
+        return TYPE_ICE;
+    return type;
 }
 
 void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)

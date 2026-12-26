@@ -24,12 +24,12 @@ static u32 FramesToFinish(bool32 rushing)
     return frames;
 }
 
-TEST("Meteor run: it lasts about a minute, and Dragon Rush flies twice as far (T5b)")
+TEST("Meteor run: it lasts about two minutes, and Dragon Rush flies twice as far (T5b)")
 {
     u32 clean = FramesToFinish(FALSE);
 
-    EXPECT_GE(clean, 60 * FRAMES_PER_SECOND);           // about 70 s
-    EXPECT_LE(clean, 80 * FRAMES_PER_SECOND);
+    EXPECT_GE(clean, 110 * FRAMES_PER_SECOND);          // 120 s (was 70; user, 2026-12-26)
+    EXPECT_LE(clean, 130 * FRAMES_PER_SECOND);
     EXPECT_LT(FramesToFinish(TRUE), clean);
 }
 

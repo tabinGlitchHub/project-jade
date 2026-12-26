@@ -646,6 +646,7 @@ gSpecials::
 	def_special JadeRogue_ObjectEmote
 	def_special JadeRogue_PulseObjectGreen, waitstate=1
 	def_special JadeRogue_BlockSleepingRayquaza
+	def_special JadeRogue_UnblockSleepingRayquaza
 	def_special JadeRogue_SetupFairFight
 	def_special JadeRogue_AddPartnerZorua
 	def_special JadeRogue_GiveZorua
@@ -676,3 +677,9 @@ gSpecials::
 	def_special JadeTheta_RayquazaJoins
 	def_special JadeTheta_RayquazaLeaves
 	def_special JadeTheta_SendChosenMonToPC
+	def_special JadeThetaSpace_Start, waitstate=1
+	def_special JadeThetaSpace_StartAfterRun, waitstate=1
+	def_special JadeTheta_StartSpaceAndBattle, waitstate=1
+	def_special JadeTheta_StartSpaceBattle, waitstate=1
+	def_special JadeTheta_GiveCherishBallIfNoBalls
+	def_special JadeTheta_ShowHomeText, waitstate=1

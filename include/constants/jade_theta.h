@@ -24,6 +24,9 @@
 // Quest 1: the Shelgon in Meteor Falls B1F 2R's den (Normal and Easy; Hard and Radical add 10% and 20%).
 #define JADE_THETA_SHELGON_LEVEL             55
 #define JADE_THETA_RAYQUAZA_LEVEL            70 // the lent Rayquaza (user, 2026-12-24)
+#define JADE_THETA_DEOXYS_LEVEL              70 // Theta-Deoxys on Normal and Easy (user, O8); Hard and Radical: O17
+#define JADE_THETA_DEOXYS_LEVEL_HARD         77
+#define JADE_THETA_DEOXYS_LEVEL_RADICAL      84
 
 // Quest 4 (T9): outside a Nuzlocke run a defeated Kyogre, Groudon or the later Rayquaza comes back 500 steps after
 // the defeat, to be caught (user, 2026-12-24). VAR_JADE_LEGEND_RETURN: bits 0-2 the legends waiting to return, the

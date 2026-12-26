@@ -326,7 +326,7 @@ TEST("Theta chapter: Rayquaza joins as the lent lead, Lv70 with its four moves, 
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE1), MOVE_DRAGON_ASCENT);
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE2), MOVE_DRAGON_DANCE);
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE3), MOVE_DRAGON_RUSH);
-    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE4), MOVE_TAILWIND);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_MOVE4), MOVE_EXTREME_SPEED);
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_ATK_IV), MAX_PER_STAT_IVS);
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPEED_IV), MAX_PER_STAT_IVS);
     EXPECT(JadeTheta_IsLentRayquaza(&party[0]));
@@ -379,4 +379,66 @@ TEST("Theta chapter: with a full party, the Pokémon the player picks goes to th
     JadeTheta_SendChosenMonToPC();
     EXPECT_EQ(gSpecialVar_Result, FALSE);
     EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE - 1);
+}
+
+TEST("Theta chapter: Theta-Deoxys is Lv70, 77 on Hard and 84 on Radical, holds the rune, has its four moves and 4+ perfect IVs (G10-k, T7)")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 difficulty = DIFFICULTY_NORMAL, level = 0, perfect = 0;
+
+    PARAMETRIZE { difficulty = DIFFICULTY_EASY;    level = 70; }
+    PARAMETRIZE { difficulty = DIFFICULTY_NORMAL;  level = 70; }
+    PARAMETRIZE { difficulty = DIFFICULTY_HARD;    level = 77; }
+    PARAMETRIZE { difficulty = DIFFICULTY_RADICAL; level = 84; }
+
+    SetCurrentDifficultyLevel(difficulty);
+    JadeTheta_CreateDeoxys();
+    SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_DEOXYS_THETA);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), level);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_HELD_ITEM), ITEM_COSMIC_RUNE);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_PSYCHO_BOOST);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE2), MOVE_COSMIC_POWER);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE3), MOVE_RECOVER);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE4), MOVE_GIGA_IMPACT);
+    for (u32 i = 0; i < NUM_STATS; i++)
+        perfect += GetMonData(mon, MON_DATA_HP_IV + i) == MAX_PER_STAT_IVS;
+    EXPECT_GE(perfect, 4);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP));
+}
+
+TEST("Theta chapter: the lent Rayquaza turns Mega for the battle and back, the rest of the party untouched (G10-k, T7)")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    ZeroPlayerPartyMons();
+    CreateMon(&party[0], SPECIES_RAYQUAZA, 75, 1, OTID_STRUCT_PLAYER_ID);  // a Rayquaza of the player's own
+    CalculatePlayerPartyCount();
+    JadeTheta_RayquazaJoins();
+
+    JadeTheta_SetRayquazaForm(SPECIES_RAYQUAZA_MEGA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA_MEGA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP), GetMonData(&party[0], MON_DATA_MAX_HP));
+    EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    JadeTheta_SetRayquazaForm(SPECIES_RAYQUAZA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    EXPECT(JadeTheta_IsLentRayquaza(&party[0]));
+    JadeTheta_RayquazaLeaves();
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_LEVEL), 75);
+}
+
+TEST("Theta chapter: a Cherish Ball only when the bag holds no balls (G10-k, T7)")
+{
+    ClearBag();
+    EXPECT(JadeTheta_TopUpBalls());
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_CHERISH_BALL), 1);
+    EXPECT(!JadeTheta_TopUpBalls());
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_CHERISH_BALL), 1);
+    ClearBag();
+    AddBagItem(ITEM_POKE_BALL, 1);
+    EXPECT(!JadeTheta_TopUpBalls());
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_CHERISH_BALL), 0);
+    ClearBag();
 }

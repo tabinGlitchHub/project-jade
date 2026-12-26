@@ -9,6 +9,7 @@
 #include "battle_gimmick.h"
 #include "battle_scripts.h"
 #include "battle_move_resolution.h"
+#include "jade_theta.h"
 #include "constants/battle.h"
 #include "constants/battle_string_ids.h"
 #include "constants/abilities.h"
@@ -1555,6 +1556,17 @@ static bool32 HandleEndTurnFaintedMonActions(struct BattleCalcValues *cv, enum B
     return FALSE;
 }
 
+static bool32 HandleEndTurnJadeCatchPrompt(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurn++;
+    if (JadeTheta_ShouldPromptCatch())
+    {
+        BattleScriptCall(BattleScript_JadeThetaCatchPrompt);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1632,6 +1644,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_ARENA_TURN_END] = HandleEndTurnArenaTurnEnd,
     [ENDTURN_FAINTED_MON_ACTIONS] = HandleEndTurnFaintedMonActions,
     [ENDTURN_DYNAMAX] = HandleEndTurnDynamax,
+    [ENDTURN_JADE_CATCH_PROMPT] = HandleEndTurnJadeCatchPrompt,
     [ENDTURN_TRAINER_A_SLIDES] = HandleEndTurnTrainerASlides,
     [ENDTURN_TRAINER_B_SLIDES] = HandleEndTurnTrainerBSlides,
     [ENDTURN_TRAINER_PARTNER_SLIDES] = HandleEndTurnTrainerPartnerSlides,
