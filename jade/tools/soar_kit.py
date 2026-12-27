@@ -328,22 +328,12 @@ def cmd_pack(a) -> None:
     print(f"{zp}: {zp.stat().st_size / 2 ** 20:.1f} MiB, {sum(p.is_file() for p in OUT.rglob('*'))} files, pack {f['id']}")
 
 
-def open_gaps(inside: np.ndarray) -> np.ndarray:
-    """The flight area with no walls inside the region (user's idea, 2026-12-27: secret places only soaring reaches): every
-    gap the flight area encloses, and the notch east of Route 111. The outer wall stays."""
-    lab, _ = sm._label(~inside)
-    outer = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])
-    out = inside | ~np.isin(lab, outer)
-    out[62:200, 286:330] = True
-    return out
-
-
 def cmd_touchup(a) -> None:
     """The draft with touchup.js on top, as a delivery (apply takes it), and pictures of it."""
     f = facts(guess=True)
     g = f["g"]
     T, ix = tiles_and_index(g)
-    fly = open_gaps(f["inside"])
+    fly = sm.open_gaps(f["inside"])
     r = run(ix, g.W, g.H, terrain=f["terrain"], real=f["real"], wall=f["wall"], treePhase=f["phase"], visible=f["visible"],
             land=f["land"], fly=fly, draft=True, touchup=True)
     print("audit:", r["audit"]["count"], r["audit"]["made"])
@@ -356,8 +346,7 @@ def cmd_touchup(a) -> None:
         z.writestr("height.png", png(np.repeat((r["height"] * 60)[..., None], 3, 2)))
         z.writestr("design.json", json.dumps({"schema": SCHEMA, "pack_id": f["id"], "decor": []}))
     img = draw(T, cells(r["tiles"], g.W * g.H), g.W, g.H, 4, g.render(4, "avg"))
-    al = sm.wall_alpha(fly, 4, 0.16, 0.45, 14, smooth=True)[..., None]
-    for n, p in (("4_touchup_no_haze", img), ("5_touchup_light_haze", (img * (1 - al) + 255 * al + 0.5).astype(np.uint8))):
+    for n, p in (("4_touchup_no_haze", img), ("5_touchup_light_haze", sm.haze(img, fly, 4))):
         Image.fromarray(p).resize((g.W * 2, g.H * 2), Image.BOX).save(out / f"{n}.png")
     print("saved", out)
 
@@ -435,8 +424,8 @@ def cmd_check(a, apply: bool = False) -> None:
         print(f"saved {DESIGN.relative_to(ROOT)}; next: soarmap.py --export, then a build")
 
 
-def lay(g, px: int, img: np.ndarray, folder: Path | None = None) -> None:
-    """Draw the saved design over the gaps of soarmap's picture (called by Grid.render)."""
+def saved(g, folder: Path | None = None) -> tuple[np.ndarray, list[tuple]]:
+    """The applied design: its tiles and each cell's stack of them."""
     folder = folder or DESIGN
     z = np.load(folder / "cells.npz")
     a, c = np.array(Image.open(folder / "atlas.png").convert("RGBA")), int(z["columns"])
@@ -444,7 +433,12 @@ def lay(g, px: int, img: np.ndarray, folder: Path | None = None) -> None:
     st = cells(z["tiles"], g.W * g.H)
     if any(bool(s) == bool(m) for s, m in zip(st, g.is_map.ravel().tolist())):
         raise SystemExit("soarmap: a real map moved since this soaring design was applied; run soar_kit.py apply again")
-    draw(T, st, g.W, g.H, px, img)
+    return T, st
+
+
+def lay(g, px: int, img: np.ndarray, folder: Path | None = None) -> None:
+    """Draw the saved design over the gaps of soarmap's picture (called by Grid.render)."""
+    draw(*saved(g, folder), g.W, g.H, px, img)
 
 
 def main() -> None:

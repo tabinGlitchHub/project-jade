@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_speed.h"
@@ -5732,12 +5733,12 @@ static enum Type GetDynamicMoveTypeBase(struct Pokemon *mon, enum Move move, enu
             switch (gWeatherPtr->currWeather)
             {
             case WEATHER_RAIN_THUNDERSTORM:
-                if (B_THUNDERSTORM_TERRAIN)
+                if (B_THUNDERSTORM_TERRAIN && !JadeSeason_IsWeatherSeasonal()) // Project Jade (goal 27)
                     return TYPE_ELECTRIC;
                 break;
             case WEATHER_FOG_HORIZONTAL:
             case WEATHER_FOG_DIAGONAL:
-                if (B_OVERWORLD_FOG >= GEN_8)
+                if (B_OVERWORLD_FOG >= GEN_8 && !JadeSeason_IsWeatherSeasonal())
                     return TYPE_FAIRY;
                 break;
             }

@@ -1,0 +1,34 @@
+# Seasons (goal 27): four places in each season, and rustling grass on Route 102. Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1; SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 12, 10); DoWarp(); }
+380 dump petal_spring
+400 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 41, 9); DoWarp(); }
+630 dump r102_spring
+650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1; SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 10, 10); DoWarp(); }
+880 dump fortree_spring
+900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1; SetWarpDestination(MAP_GROUP(MAP_FALLARBOR_TOWN), MAP_NUM(MAP_FALLARBOR_TOWN), WARP_ID_NONE, 10, 8); DoWarp(); }
+1130 dump fallarbor_spring
+1150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 12, 10); DoWarp(); }
+1380 dump petal_summer
+1400 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 41, 9); DoWarp(); }
+1630 dump r102_summer
+1650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 10, 10); DoWarp(); }
+1880 dump fortree_summer
+1900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_FALLARBOR_TOWN), MAP_NUM(MAP_FALLARBOR_TOWN), WARP_ID_NONE, 10, 8); DoWarp(); }
+2130 dump fallarbor_summer
+2150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3; SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 12, 10); DoWarp(); }
+2380 dump petal_autumn
+2400 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 41, 9); DoWarp(); }
+2630 dump r102_autumn
+2650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3; SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 10, 10); DoWarp(); }
+2880 dump fortree_autumn
+2900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3; SetWarpDestination(MAP_GROUP(MAP_FALLARBOR_TOWN), MAP_NUM(MAP_FALLARBOR_TOWN), WARP_ID_NONE, 10, 8); DoWarp(); }
+3130 dump fallarbor_autumn
+3150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 12, 10); DoWarp(); }
+3380 dump petal_winter
+3400 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 41, 9); DoWarp(); }
+3630 dump r102_winter
+3650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 10, 10); DoWarp(); }
+3880 dump fortree_winter
+3900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_FALLARBOR_TOWN), MAP_NUM(MAP_FALLARBOR_TOWN), WARP_ID_NONE, 10, 8); DoWarp(); }
+4130 dump fallarbor_winter
+4160 exit

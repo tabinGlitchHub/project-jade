@@ -1,0 +1,73 @@
+# Ice fishing on Petalburg's pond, all four directions (goal 27, stage 3). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 22, 9); DoWarp(); }
+440 hold DPAD_UP
+441 hold DPAD_UP
+442 hold DPAD_UP
+443 hold DPAD_UP
+444 hold DPAD_UP
+445 hold DPAD_UP
+446 hold DPAD_UP
+447 hold DPAD_UP
+448 hold DPAD_UP
+449 hold DPAD_UP
+450 hold DPAD_UP
+451 hold DPAD_UP
+452 hold DPAD_UP
+453 hold DPAD_UP
+454 hold DPAD_UP
+455 hold DPAD_UP
+456 hold DPAD_UP
+457 hold DPAD_UP
+458 hold DPAD_UP
+459 hold DPAD_UP
+460 hold DPAD_UP
+461 hold DPAD_UP
+462 hold DPAD_UP
+463 hold DPAD_UP
+464 hold DPAD_UP
+465 hold DPAD_UP
+466 hold DPAD_UP
+467 hold DPAD_UP
+468 hold DPAD_UP
+469 hold DPAD_UP
+470 hold DPAD_UP
+471 hold DPAD_UP
+472 hold DPAD_UP
+473 hold DPAD_UP
+474 hold DPAD_UP
+475 hold DPAD_UP
+476 hold DPAD_UP
+477 hold DPAD_UP
+478 hold DPAD_UP
+479 hold DPAD_UP
+500 c { extern void StartFishing(u8 rod); StartFishing(0); }
+545 dump up
+560 repeat 24 10 A
+820 dump after
+830 hold DPAD_LEFT
+831 hold DPAD_LEFT
+832 hold DPAD_LEFT
+860 c { extern void StartFishing(u8 rod); StartFishing(0); }
+867 dump left_0
+873 dump left_1
+905 dump left
+909 c { StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 10); }
+914 dump left_tug
+920 repeat 24 10 A
+1190 hold DPAD_RIGHT
+1191 hold DPAD_RIGHT
+1192 hold DPAD_RIGHT
+1220 c { extern void StartFishing(u8 rod); StartFishing(0); }
+1227 dump right_0
+1233 dump right_1
+1265 dump right
+1269 c { StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 11); }
+1274 dump right_tug
+1280 repeat 24 10 A
+1550 hold DPAD_DOWN
+1551 hold DPAD_DOWN
+1552 hold DPAD_DOWN
+1580 c { extern void StartFishing(u8 rod); StartFishing(0); }
+1625 dump down
+1640 repeat 24 10 A
+1910 exit

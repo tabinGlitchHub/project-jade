@@ -1,0 +1,23 @@
+# Seasonal weather in battle (goal 27, stage 4). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 10); DoWarp(); }
+400 c { extern void SetWeather(u32 weather); SetWeather(4); }
+640 c { extern void BattleSetup_StartTrainerBattle_Debug(void); gBattleTypeFlags = BATTLE_TYPE_TRAINER; TRAINER_BATTLE_PARAM.opponentA = TRAINER_WALLY_VR_1; TRAINER_BATTLE_PARAM.opponentB = 0xFFFF; BattleSetup_StartTrainerBattle_Debug(); }
+1000 dump b0
+1010 repeat 10 70 A
+1060 dump c0
+1061 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1105 dump c1
+1106 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1150 dump c2
+1151 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1195 dump c3
+1196 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1240 dump c4
+1241 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1285 dump c5
+1286 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1330 dump c6
+1331 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1375 dump c7
+1376 c { DebugPrintf("JSHOT weather %x outcome %d flags %x hp %d %d", gBattleWeather, gBattleOutcome, gBattleTypeFlags, gBattleMons[0].hp, gBattleMons[1].hp); }
+1430 exit

@@ -1,0 +1,18 @@
+# Frozen ponds (goal 27, stage 3). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 30, 18); DoWarp(); }
+410 dump r104
+420 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE111), MAP_NUM(MAP_ROUTE111), WARP_ID_NONE, 11, 112); DoWarp(); }
+680 dump r111
+690 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE117), MAP_NUM(MAP_ROUTE117), WARP_ID_NONE, 26, 8); DoWarp(); }
+950 dump r117
+960 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 27, 70); DoWarp(); }
+1220 dump r120
+1230 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 27, 65); DoWarp(); }
+1490 dump raikou
+1500 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 9, 79); DoWarp(); }
+1760 dump r120b
+1770 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 10); DoWarp(); }
+2030 dump r102
+2040 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_SOOTOPOLIS_CITY), MAP_NUM(MAP_SOOTOPOLIS_CITY), WARP_ID_NONE, 31, 32); DoWarp(); }
+2300 dump sooto
+2310 exit

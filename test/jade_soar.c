@@ -35,6 +35,23 @@ TEST("Soaring: the far corners of the picture are outside the flight bounds (G13
     EXPECT(!JadeSoar_IsInsideBounds(100, JADE_SOAR_WORLD_HEIGHT * JADE_SOAR_PX_PER_METATILE));
 }
 
+TEST("Soaring: no walls inside the region (G13-i)")
+{
+    EXPECT(JadeSoar_IsInsideBounds(300 * JADE_SOAR_PX_PER_METATILE, 100 * JADE_SOAR_PX_PER_METATILE)); // east of Route 111
+    EXPECT(JadeSoar_IsInsideBounds(547 * JADE_SOAR_PX_PER_METATILE, 234 * JADE_SOAR_PX_PER_METATILE)); // the sea west of Route 126
+}
+
+TEST("Soaring: each season's picture has all its tiles and palettes (G27-e)")
+{
+    u32 season;
+
+    PARAMETRIZE { season = JADE_SPRING; }
+    PARAMETRIZE { season = JADE_SUMMER; }
+    PARAMETRIZE { season = JADE_AUTUMN; }
+    PARAMETRIZE { season = JADE_WINTER; }
+    EXPECT(JadeSoar_IsPictureComplete(season));
+}
+
 TEST("Soaring: every landing tile is inside its map and not a wall (G13)")
 {
     u32 i;

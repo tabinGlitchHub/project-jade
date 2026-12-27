@@ -81,16 +81,22 @@ flight. Replace it at the end of each session.
   (`JadeSoar_GetDrawnPos`), `jade/input/map_stretch.json` (written on apply). Positions and tiles were identical before and after.
 - **In the game (G25-c, user's OK):** Routes 101 (28x44), 102 (78 wide), 117 (88 wide). Test boots moved with them (`BOOT_BATTLE_Y`, `BOOT_DEXNAV_X`).
 - **Quest places (G25-d):** `Route117_House` (empty, for the user), `RustboroCity_House4`, `SlateportCity_House2`, a boy on Route 101, a girl on Route 102;
-  opening lines only, ideas in QUEST_DRAFTS §6. The soaring picture doesn't show the two new town doors until the next `soarmap.py --export`.
+  opening lines only, ideas in QUEST_DRAFTS §6. The soaring picture doesn't show the two new town doors until G13-i's export (below).
 - **Test fix:** `test/jade_rogue.c` (Zorua meeting 6) failed when it ran right after the Nuzlocke release test; it now starts like a battle does.
 - **Route 118 (G25-e, committed and pushed separately, not playtested by the user):** the bay is in the game (110 wide), with Mauville's hidden
   house (`MauvilleCity_House3`, a hermit) behind it. The islet is empty on purpose: 42,12 is kept for a future item. `BOOT_LATI_X` moved to 74.
   Mauville's tileset has no free metatiles left. Surfed both ways, house, Steven's scene, landing and the joins to 119 and 123 tried in a headless run.
-  The soaring picture shows the old rocks until the next `soarmap.py --export`.
+  The soaring picture shows the old rocks until G13-i's export (below).
 - **Routes 107 and 122 (G25-f):** in the project 2026-12-27, committed and pushed. Free spots 107 (31,12) and 122 (51,17) are empty on
   purpose. Tested in the game: Briney's boat both ways, both routes across and back, Mt. Pyre's door, the cove, soaring; full suite
   5,970 passed on the last commit plus this change, 6,021 on the whole project plus this change. A save made on Route 122 should be
-  moved to another map first. The soaring picture shows the old rocks until the next `soarmap.py --export`.
+  moved to another map first. The soaring picture shows the old rocks until G13-i's export (below).
+- **Touched-up soaring map in four seasons (G13-i, G27-e):** in the game since 2026-12-27, committed with the
+  seasons (goal 27). `soarmap.py --export` (about 1 min) writes all four seasons to `graphics/jade_soar/`
+  (4 MB together) through `jade/tools/soar_seasons.py`, which reads the ground's colours from `src/jade_season.c`: export again after
+  changing a season colour or roof snow. Route 122 is drawn as it was (`as_before` in `map_stretch.json`). Tested in the game
+  (`jade.py shot holiday jade/tools/shot/soar_seasons.txt`: take-off, a former wall, landing, the outer wall) and full suite 6,025 passed.
+- **Seasons (goal 27, same day, flow 45):** stages 1 to 4 built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds), not playtested.
 - **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
   `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots
@@ -118,10 +124,10 @@ flight. Replace it at the end of each session.
   pack id: pack again.
 - **Touch-ups (user, 2026-12-27: Claude Design may not be needed):** `soar_kit.py touchup` puts `soarkit/touchup.js` on the draft:
   the two woods mixed, ground carried across real map edges, lakes, clearings, a ridge and 13 islets. Pictures and
-  `touchup_design.zip` (ready for `apply`) in `out/soar_maps/`. Shown to the user, **not in the game yet**.
+  `touchup_design.zip` (ready for `apply`) in `out/soar_maps/`. In the game since the same day (G13-i).
 - **Secret areas (user's idea, not decided in detail):** no walls in the enclosed gaps, so places there are reached only by
-  soaring. `open_gaps()` does it in the preview only. In the game it still needs the bounds in `soarmap.py`, the lighter haze
-  (preview: 16% at the wall to 45%, now 30% to solid white), landing spots and the maps themselves.
+  soaring. The walls are gone and the haze is lighter in the game (`open_gaps()` in `soarmap.py`, G13-i). Still needed: landing
+  spots and the maps themselves.
 - **Was open for the user:** keep the white haze outside the flight area once the gaps look good? It hides most of the new land.
 
 ## Session 2026-12-27: Surf foam width, the waterfall climb and the top splash (G18-c, flow 90); committed and pushed

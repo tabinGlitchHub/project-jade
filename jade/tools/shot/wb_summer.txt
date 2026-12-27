@@ -1,0 +1,10 @@
+# Seasonal weather in battle (goal 27, stage 4). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+400 c { extern void SetWeather(u32 weather); SetWeather(12); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 dump b0
+1010 repeat 10 70 A
+1450 dump b1
+2000 dump b2
+2010 c { extern u8 GetCurrentWeather(void); DebugPrintf("JSHOT weather %x duration %d fixed %d terrain %d current %d", gBattleWeather, gBattleStruct->weatherDuration, gBattleStruct->overworldWeatherPresent, gFieldTimers.terrain, GetCurrentWeather()); }
+2030 exit

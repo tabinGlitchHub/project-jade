@@ -38,12 +38,12 @@ flowchart TD
     EDGE -.->|"--fill auto only"| PAINT["The user's hand-drawn cells on top<br/>(jade/input/soar_paint.json, from jade.py soarpaint)"]
     ROCK -.-> PAINT
     PAINT --> R["render(): each metatile shrunk to 4 px (1/4 zoom),<br/>average colour (G13-a)"]
-    B --> FOG["White haze outside the bounds (default; --no-haze):<br/>30% at the wall, solid white 8 metatiles out.<br/>The old fog texture: --fog"]
+    B --> FOG["White haze outside the bounds (default; --no-haze):<br/>16% at the wall, 45% from 14 metatiles out (G13-i).<br/>The old fog texture: --fog"]
     FOG --> Q
-    R --> Q["gba_quantize(): RGB555, 8x8 4bpp tiles,<br/>15 palettes x 15 colours (palette 15 for text)<br/>10,413 tiles with tiles 09 and the haze"]
-    W --> B["Flight bounds: 12 metatiles round every map<br/>and Mirage spot; every pocket joined to the mainland<br/>by a corridor (one piece, checked)"]
+    R --> Q["gba_quantize(): RGB555, 8x8 4bpp tiles,<br/>15 palettes x 15 colours (palette 15 for text), hue before brightness<br/>about 17,800 tiles a season"]
+    W --> B["Flight bounds: 12 metatiles round every map<br/>and Mirage spot; every pocket joined to the mainland<br/>by a corridor (one piece, checked);<br/>no walls inside the region (open_gaps, G13-i)"]
     W --> SP["Spots: towns (Fly points), routes (a clear tile),<br/>Sootopolis, Battle Frontier, Southern Island,<br/>Sky Pillar, Mt. Pyre, Safari Zone"]
-    Q --> EX["--export: graphics/jade_soar/*.bin,<br/>constants + spots header"]
+    Q --> EX["--export: graphics/jade_soar/*.bin, one picture per season<br/>(soar_seasons.py: the ground's own season colours, G27-e),<br/>constants + spots header"]
     B --> EX
     SP --> EX
     EX --> PG["Preview page out/soar/index.html:<br/>fly, A to land, bounds, next day"]
@@ -55,7 +55,8 @@ flowchart TD
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     class CON,W,MM,ISL,CLS,BORD,PAINT,R,Q,B,SP,EX,PG,FOG done
     class KIT,KCHK done
-    class GAP,EDGE,ROCK,KDES todo
+    class KDES done
+    class GAP,EDGE,ROCK todo
 ```
 
 The tile painter (`py jade/tools/jade.py soarpaint`, page on port 8768) shows the stitched world with the

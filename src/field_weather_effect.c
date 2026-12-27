@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "battle_anim.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -182,6 +183,8 @@ static void CreateCloudSprites(void)
     struct Sprite *sprite;
 
     if (gWeatherPtr->cloudSpritesCreated == TRUE)
+        return;
+    if (JadeSeason_ArePondsFrozen()) // Project Jade (goal 27): ice does not mirror the clouds
         return;
 
     LoadSpriteSheet(&sCloudSpriteSheet);
@@ -2524,10 +2527,10 @@ u8 GetSavedWeather(void)
     return gSaveBlock1Ptr->weather;
 }
 
-void SetSavedWeatherFromCurrMapHeader(void)
+void SetSavedWeatherFromCurrMapHeader(bool32 isWarp)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    gSaveBlock1Ptr->weather = TranslateWeatherNum(JadeSeason_GetMapWeather(gMapHeader.weather, isWarp)); // Project Jade (goal 27)
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 

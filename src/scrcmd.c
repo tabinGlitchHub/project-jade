@@ -924,7 +924,7 @@ bool8 ScrCmd_resetweather(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
-    SetSavedWeatherFromCurrMapHeader();
+    SetSavedWeatherFromCurrMapHeader(FALSE);
     return FALSE;
 }
 

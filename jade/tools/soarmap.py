@@ -87,10 +87,11 @@ FOG_TEXTURE = ROOT / "graphics" / "weather" / "fog_horizontal.png"
 FOG_EDGE = 0.28       # fog opacity right outside the wall: the wall is a clear line, the sea still shows through
 FOG_FULL = 0.6        # the most it gets
 FOG_RAMP = 6          # metatiles from the wall to the most
-# White haze outside the flight bounds (user, 2026-12-15: "a fading white that goes completely white outside ...
-# it shows true boundaries so players don't keep hitting the wall"): on by default, `--no-haze` turns it off.
-HAZE_EDGE = 0.3       # white right outside the wall: the wall reads as a line, the terrain still shows
-HAZE_RAMP = 8         # metatiles from the wall to solid white
+# White haze outside the flight bounds, so that players see the wall: on by default, `--no-haze` turns it off. Lighter since
+# 2026-12-27 (user), so the land behind it shows; before, 0.3 at the wall to solid white 8 metatiles out.
+HAZE_EDGE = 0.16      # white right outside the wall: the wall reads as a line
+HAZE_FULL = 0.45      # the most it gets
+HAZE_RAMP = 14        # metatiles from the wall to the most
 
 
 WATER_BEHAVIOURS = {"MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", "MB_WATERFALL",
@@ -103,7 +104,8 @@ WATER_BEHAVIOURS = {"MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", 
 @lru_cache(maxsize=None)
 def stretch() -> dict:
     """What the map editor added, so the soaring map can leave it out: per map its size before ("w", "h"), its tiles
-    before ("orig") and the rows/columns put in or taken out since ("ops"); the neighbours' offsets before
+    before ("orig") and the rows/columns put in or taken out since ("ops"), and "as_before" (by hand) to draw it with its
+    tiles before; the neighbours' offsets before
     ("offsets", by "MAP_A|side|MAP_B"); and the maps made in the editor ("hidden")."""
     d = json.loads(STRETCH.read_text(encoding="utf-8")) if STRETCH.exists() else {}
     return {"maps": d.get("maps", {}), "offsets": d.get("offsets", {}), "hidden": d.get("hidden", [])}
@@ -151,6 +153,8 @@ def soar_layout(m: str) -> mv.Layout:
     rec = stretch()["maps"].get(m)
     if rec:
         a = unstretched(np.array(lay.blocks, np.uint16).reshape(lay.height, lay.width), rec)
+        if rec.get("as_before"):                        # its new shape was drawn for the new size: cut out, it ends in a straight line
+            a = np.frombuffer(base64.b64decode(rec["orig"]), "<u2").reshape(rec["h"], rec["w"])
         lay.height, lay.width = a.shape
         lay.blocks = a.reshape(-1).tolist()
     return lay
@@ -1233,6 +1237,9 @@ def spots(w: dict, g: Grid) -> list[dict]:
 
 
 # ------------------------------------------------------------------ GBA constraints
+HUE = 2.2               # how much more a wrong hue counts than a wrong brightness
+
+
 def _kmeans(points: np.ndarray, weights: np.ndarray, k: int, iters: int = 12, seed: int = 0) -> np.ndarray:
     points = points.astype(np.float32)
     uniq = np.unique(points, axis=0)
@@ -1252,55 +1259,83 @@ def _kmeans(points: np.ndarray, weights: np.ndarray, k: int, iters: int = 12, se
     return centres
 
 
-def gba_quantize(img: np.ndarray, rounds: int = 4) -> tuple[np.ndarray, dict]:
-    """Force img (H, W multiples of 8) into 4bpp tiles with NUM_BG_PALS palettes of COLOURS_PER_PAL colours."""
+def gba_quantize(img: np.ndarray, rounds: int = 16) -> tuple[np.ndarray, dict]:
+    """Force img (H, W multiples of 8) into 4bpp tiles with NUM_BG_PALS palettes of COLOURS_PER_PAL colours.
+    A tile counts by a power of how often it is there: a roof matters next to a thousand tiles of sea. A wrong hue counts
+    more than a wrong brightness (HUE), or autumn's red and gold trees meet in one brown."""
     H, W = img.shape[:2]
-    c5 = (img >> 3).astype(np.uint8)                                    # RGB555 per channel 0-31
-    tiles = c5.reshape(H // 8, 8, W // 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 64, 3)
-    uniq, inverse, freq = np.unique(tiles.reshape(len(tiles), -1), axis=0, return_inverse=True, return_counts=True)
-    inverse = inverse.reshape(-1)
-    ut = uniq.reshape(-1, 64, 3).astype(np.float32)
-    n = len(ut)
+    c5 = (img >> 3).astype(np.int32)                                    # RGB555 per channel 0-31
+    code = c5[..., 0] << 10 | c5[..., 1] << 5 | c5[..., 2]
+    tiles = code.reshape(H // 8, 8, W // 8, 8).transpose(0, 2, 1, 3).reshape(-1, 64)
+    ut, inverse, freq = np.unique(tiles, axis=0, return_inverse=True, return_counts=True)
+    inverse, n = inverse.reshape(-1), len(ut)
+    weight = freq.astype(np.float32) ** 0.7
+    every = np.arange(1 << 15)
+    rgb = np.stack([every >> 10, every >> 5 & 31, every & 31], -1).astype(np.float32)
+    space = (np.full((3, 3), 1 / 3) + HUE * (np.eye(3) - 1 / 3)).astype(np.float32)     # brightness kept, hue stretched
+    back, lev = np.linalg.inv(space), rgb.astype(np.int32) // 8
+    rgb = rgb @ space                                                   # distances from here on are measured in it
+    k, rng = min(NUM_BG_PALS, n), np.random.default_rng(0)
 
-    # Start: group tiles by a coarse colour histogram (8 levels per channel would be 512 bins; 4 levels is enough).
-    coarse = (ut // 8).astype(np.int32)
-    bins = coarse[..., 0] * 16 + coarse[..., 1] * 4 + coarse[..., 2]
+    def miss(pal):                                                      # squared error of all 32768 colours with this palette
+        return ((rgb ** 2).sum(1)[:, None] - 2 * rgb @ pal.T + (pal ** 2).sum(1)).min(1)
+
+    def fit(sel, start):
+        """The best 15 colours for these tiles, from the last round's."""
+        use = np.bincount(ut[sel].reshape(-1), np.repeat(weight[sel], 64), 1 << 15)
+        ids = np.nonzero(use)[0]
+        pts, w = rgb[ids], use[ids].astype(np.float32)
+        c = start
+        if c is None:                                                   # start: colours far from those already taken
+            c = pts[[w.argmax()]]
+            while len(c) < COLOURS_PER_PAL:
+                c = np.vstack([c, pts[(miss(c)[ids] * w).argmax()]])
+        for _ in range(6):
+            lab = ((c ** 2).sum(1) - 2 * pts @ c.T).argmin(1)
+            tot = np.bincount(lab, w, len(c))
+            new = np.stack([np.bincount(lab, w * pts[:, q], len(c)) for q in range(3)], -1)
+            c = np.where(tot[:, None] > 0, new / np.maximum(tot, 1e-9)[:, None], c)
+            for j in np.nonzero(tot == 0)[0]:                           # an unused place goes to the worst-drawn colour
+                c[j] = pts[(miss(c)[ids] * w).argmax()]
+        return c.astype(np.float32)
+
+    # Start: group tiles by a coarse colour histogram (4 levels a channel).
     hist = np.zeros((n, 64), np.float32)
-    np.add.at(hist, (np.repeat(np.arange(n), 64), bins.reshape(-1)), 1)
-    hist /= 64
-    k = min(NUM_BG_PALS, n)
-    groups = _kmeans(hist, freq.astype(np.float32), k, iters=10)
+    np.add.at(hist, (np.repeat(np.arange(n), 64), (lev[:, 0] * 16 + lev[:, 1] * 4 + lev[:, 2])[ut].reshape(-1)), 1 / 64)
+    groups = _kmeans(hist, weight, k, iters=10)
     assign = ((hist[:, None, :] - groups[None]) ** 2).sum(-1).argmin(1)
 
-    pals = np.zeros((k, COLOURS_PER_PAL, 3), np.float32)
+    pals, best = [None] * k, None
     for r in range(rounds):
         for p in range(k):
-            sel = assign == p
-            if not sel.any():
-                continue
-            pts = ut[sel].reshape(-1, 3)
-            wts = np.repeat(freq[sel], 64).astype(np.float32)
-            cols, idx = np.unique(pts, axis=0, return_inverse=True)
-            cw = np.bincount(idx.reshape(-1), weights=wts)
-            cen = _kmeans(cols, cw, COLOURS_PER_PAL, seed=r)
-            pals[p, :len(cen)] = cen
-            pals[p, len(cen):] = cen[0]
-        # reassign each tile to the palette that draws it with the least error
-        err = np.zeros((n, k), np.float32)
-        for p in range(k):
-            d = ((ut[:, :, None, :] - pals[p][None, None]) ** 2).sum(-1)    # n, 64, 15
-            err[:, p] = d.min(-1).sum(-1)
-        assign = err.argmin(1)
+            sel = np.nonzero(assign == p)[0]
+            if len(sel) == 0:                                           # an empty palette takes the worst-drawn tiles
+                sel, pals[p] = np.argsort(-(err.min(1) * weight))[:60], None
+            pals[p] = fit(sel, pals[p])
+        whole = [np.clip(np.round(p @ back), 0, 31).astype(np.float32) for p in pals]
+        err = np.stack([miss(p @ space)[ut].sum(1) for p in whole], 1)
+        assign = err.argmin(1)                                          # each tile to the palette that draws it best
+        total = float((err.min(1) * weight).sum())
+        if best is None or total < best[0]:
+            best = (total, assign.copy(), np.stack(whole))
+        # now and then the palette whose loss costs the least makes room for the worst-drawn tiles
+        if r % 3 == 2 and r < rounds - 4 and k > 1:
+            two = np.sort(err, 1)
+            cost = np.bincount(assign, (two[:, 1] - two[:, 0]) * weight, k)
+            p = int(cost.argmin())
+            assign[assign == p] = np.where(np.arange(k) == p, np.inf, err[assign == p]).argmin(1)
+            bad = np.argsort(-(err.min(1) * weight))[:max(60, n // 100)]
+            assign[bad], pals[p] = p, None
+    _, assign, pals = best
 
-    pals = np.clip(np.round(pals), 0, 31)
-    out = np.empty_like(ut)
+    out = np.empty((n, 64, 3), np.float32)
     uidx = np.zeros((n, 64), np.uint8)                                   # colour 1-15 of each pixel
     for p in range(k):
+        c = pals[p] @ space
+        near = ((c ** 2).sum(1) - 2 * rgb @ c.T).argmin(1)
         sel = assign == p
-        if sel.any():
-            d = ((ut[sel][:, :, None, :] - pals[p][None, None]) ** 2).sum(-1)
-            out[sel] = pals[p][d.argmin(-1)]
-            uidx[sel] = d.argmin(-1) + 1
+        uidx[sel] = near[ut[sel]] + 1
+        out[sel] = pals[p][near[ut[sel]]]
     q = out[inverse].reshape(H // 8, W // 8, 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(H, W, 3)
     q8 = (q * 8 + q // 4).astype(np.uint8)                              # RGB555 back to 8 bits
 
@@ -1354,9 +1389,8 @@ def wall_alpha(inside: np.ndarray, px: int, edge: float, full: float, ramp_len: 
 
 
 def haze(img: np.ndarray, inside: np.ndarray, px: int) -> np.ndarray:
-    """White outside the flight bounds: HAZE_EDGE at the wall, solid white HAZE_RAMP metatiles out."""
-    a = wall_alpha(inside, px, HAZE_EDGE, 1.0, HAZE_RAMP, smooth=True)
-    a = np.where(a > 0.985, 1.0, a)[..., None]            # the far field is exactly white (one tile, one colour)
+    """White outside the flight bounds: HAZE_EDGE at the wall, HAZE_FULL from HAZE_RAMP metatiles out."""
+    a = wall_alpha(inside, px, HAZE_EDGE, HAZE_FULL, HAZE_RAMP, smooth=True)[..., None]
     return (img.astype(np.float32) * (1 - a) + 255.0 * a + 0.5).astype(np.uint8)
 
 
@@ -1375,9 +1409,13 @@ def fog(img: np.ndarray, inside: np.ndarray, px: int) -> np.ndarray:
     return (img.astype(np.float32) * (1 - a) + tex_full * a + 0.5).astype(np.uint8)
 
 
-def build(px: int, method: str, g: Grid, inside: np.ndarray | None = None, overlay: str = "haze") -> dict:
+def build(px: int, method: str, g: Grid, inside: np.ndarray | None = None, overlay: str = "haze", season: str = "summer") -> dict:
     t = time.time()
-    img = g.render(px, method)
+    if season == "summer":
+        img = g.render(px, method)
+    else:
+        import soar_seasons
+        img = soar_seasons.render(g, season)
     if inside is not None and overlay == "fog":
         img = fog(img, inside, px)
     elif inside is not None and overlay == "haze":
@@ -1387,7 +1425,7 @@ def build(px: int, method: str, g: Grid, inside: np.ndarray | None = None, overl
     ph, pw = -H % 8, -W % 8
     if ph or pw:
         img = np.pad(img, ((0, ph), (0, pw), (0, 0)), mode="edge")
-    name = f"zoom{16 // px}_{method}"
+    name = f"zoom{16 // px}_{method}" + ("" if season == "summer" else f"_{season}")
     Image.fromarray(img).save(OUT / f"{name}_raw.png")
     q, stats = gba_quantize(img)
     Image.fromarray(q).save(OUT / f"{name}_gba.png")
@@ -1417,8 +1455,18 @@ def _write(path: Path, data) -> None:
     tmp.replace(path)
 
 
-def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) -> None:
-    """The game's copy of the soaring map (G13): graphics/jade_soar/*.bin, the spot table and the sizes."""
+def build_seasons(g: Grid, inside: np.ndarray, overlay: str) -> dict:
+    """The map in all four seasons, one process each. Each has its own tiles: with shared ones and four sets of palettes,
+    15 colours a tile were too few and autumn's red and gold trees came out as one orange."""
+    from concurrent.futures import ProcessPoolExecutor
+    from soar_seasons import SEASONS
+    with ProcessPoolExecutor(len(SEASONS)) as pool:
+        jobs = {s: pool.submit(build, 4, "avg", g, inside, overlay, s) for s in SEASONS}
+        return {s: j.result() for s, j in jobs.items()}
+
+
+def export_picture(stats: dict, season: str) -> int:
+    """A season's tiles, map and palettes in graphics/jade_soar/."""
     W8, H8 = stats["width_px"] // 8, stats["height_px"] // 8
     cell_idx, cell_pal = stats["_cell_idx"], stats["_cell_pal"]
     tiles: dict[bytes, int] = {}
@@ -1440,10 +1488,21 @@ def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) ->
         cols = [(0, 0, 0)] + [tuple(int(v) for v in pals[min(p, len(pals) - 1)][c]) for c in range(COLOURS_PER_PAL)]
         for r, gg, b in cols:
             pal_data += (r | gg << 5 | b << 10).to_bytes(2, "little")
+    if len(tiles) > 0x10000:
+        raise SystemExit("soarmap: too many tiles for map.bin's 16 bits")
+    _write(GFX_DIR / f"tiles_{season}.bin", bytes(tile_data))
+    _write(GFX_DIR / f"map_{season}.bin", cells.astype("<u4").tobytes())
+    _write(GFX_DIR / f"palettes_{season}.bin", bytes(pal_data))
+    print(f"exported {season}: {len(tiles)} tiles ({len(tile_data) // 1024} KiB), map {W8}x{H8} ({W8 * H8 * 4 // 1024} KiB)")
+    return len(tiles)
+
+
+def export(seasons: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) -> None:
+    """The game's copy of the soaring map (G13): graphics/jade_soar/*.bin, the spot table and the sizes."""
+    W8, H8 = seasons["summer"]["width_px"] // 8, seasons["summer"]["height_px"] // 8
+    for s, stats in seasons.items():
+        export_picture(stats, s)
     bits = np.packbits(inside.reshape(-1).astype(np.uint8), bitorder="little")
-    _write(GFX_DIR / "tiles.bin", bytes(tile_data))
-    _write(GFX_DIR / "map.bin", cells.astype("<u4").tobytes())
-    _write(GFX_DIR / "palettes.bin", bytes(pal_data))
     _write(GFX_DIR / "bounds.bin", bits.tobytes())
 
     _write(CONST_H, f"""// Generated by jade/tools/soarmap.py (goal 13, soaring). Do not edit; rerun the tool.
@@ -1455,7 +1514,6 @@ def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) ->
 #define JADE_SOAR_WORLD_HEIGHT {w["height"]}
 #define JADE_SOAR_MAP_WIDTH  {W8}   // 8x8 tiles
 #define JADE_SOAR_MAP_HEIGHT {H8}
-#define JADE_SOAR_NUM_TILES  {len(tiles)}
 #define JADE_SOAR_NUM_PALS   {NUM_BG_PALS}
 
 #define JADE_SOAR_SPOT_TOWN    0
@@ -1465,8 +1523,7 @@ def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) ->
 #endif // GUARD_CONSTANTS_JADE_SOAR_H
 """)
     export_spots(w, sp)
-    print(f"exported: {len(tiles)} tiles ({len(tile_data) // 1024} KiB), map {W8}x{H8} "
-          f"({W8 * H8 * 4 // 1024} KiB), bounds {len(bits) // 1024} KiB, "
+    print(f"exported: bounds {len(bits) // 1024} KiB, "
           f"{sum(1 for s in sp if s['kind'] in KIND_CONST)} spots -> {GFX_DIR.relative_to(ROOT)}, {SPOTS_H.relative_to(ROOT)}")
 
 
@@ -1566,6 +1623,16 @@ def apply_bounds(inside: np.ndarray, paint: dict, is_map: np.ndarray) -> np.ndar
     return out
 
 
+def open_gaps(inside: np.ndarray) -> np.ndarray:
+    """No walls inside the region (user, 2026-12-27: secret places that only soaring reaches): the flight area plus every gap
+    it encloses, and the notch east of Route 111. The outer wall stays."""
+    lab, _ = _label(~inside)
+    outer = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])
+    out = inside | ~np.isin(lab, outer)
+    out[62:200, 286:330] = True
+    return out
+
+
 def check_one_piece(inside: np.ndarray) -> None:
     lab, n = _label(inside)
     if n > 1:
@@ -1615,7 +1682,7 @@ def main() -> None:
     ap.add_argument("--raw", action="store_true", help="skip the GBA colour pass (quick look at the terrain)")
     ap.add_argument("--page", action="store_true", help="only rebuild the preview page from out/soar/stats.json")
     ap.add_argument("--export", action="store_true",
-                    help="also write the game's data: graphics/jade_soar/*.bin, src/data/jade_soar_spots.h, "
+                    help="write the game's data, in all four seasons: graphics/jade_soar/*.bin, src/data/jade_soar_spots.h, "
                          "include/constants/jade_soar.h")
     ap.add_argument("--spots", action="store_true", help="only rewrite src/data/jade_soar_spots.h (the picture stays)")
     ap.add_argument("--no-paint", action="store_true", help=f"leave out the hand-drawn cells ({PAINT.name})")
@@ -1652,7 +1719,7 @@ def main() -> None:
     sp = spots(w, g)
     inside = g.bounds(sp)
     if not args.no_paint:
-        inside = apply_bounds(inside, load_paint(), g.is_map)
+        inside = open_gaps(apply_bounds(inside, load_paint(), g.is_map))
     check_one_piece(inside)
     print(f"terrain ({FILL} fill): {len(getattr(g, 'tables', ()))} learned neighbourhoods, {left} edge cells still unknown to their tileset, "
           f"{misses} gap cells without a match, "
@@ -1662,10 +1729,12 @@ def main() -> None:
         print("wrote", OUT / "terrain_raw.png")
         return
     overlay = "fog" if args.fog else ("none" if args.no_haze else "haze")
-    results = [build(px, m, g, inside, overlay) for px in args.px for m in args.method]
-    chosen = next((r for r in results if r["px"] == 4 and r["method"] == "avg"), None)
-    if args.export and chosen:
-        export(chosen, w, g, inside, sp)
+    if args.export:
+        seasons = build_seasons(g, inside, overlay)
+        export(seasons, w, g, inside, sp)
+        results = [seasons["summer"]]
+    else:
+        results = [build(px, m, g, inside, overlay) for px in args.px for m in args.method]
     for r in results:
         for k in [k for k in r if k.startswith("_")]:
             del r[k]

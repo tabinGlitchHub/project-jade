@@ -2,6 +2,7 @@
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
+#include "jade_season.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
 #include "frontier_util.h"
@@ -394,6 +395,10 @@ u8 MapGridGetElevationAt(s32 x, s32 y)
     if (block == MAPGRID_UNDEFINED)
         return 0;
 
+    // Project Jade (goal 27): a frozen pond is as high as its banks
+    if (UNPACK_ELEVATION(block) == ELEVATION_SURF && MapGridGetMetatileBehaviorAt(x, y) == MB_FROZEN_POND)
+        return ELEVATION_DEFAULT;
+
     return UNPACK_ELEVATION(block);
 }
 
@@ -435,7 +440,11 @@ u32 MapGridGetMetatileIdAt(s32 x, s32 y)
 u32 MapGridGetMetatileAttributeAt(s16 x, s16 y, u8 attributeType)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
-    return GetAttributeByMetatileIdAndMapLayout(metatileId, attributeType, gMapHeader.mapLayout->isFrlg);
+    u32 attribute = GetAttributeByMetatileIdAndMapLayout(metatileId, attributeType, gMapHeader.mapLayout->isFrlg);
+
+    if (attributeType == METATILE_ATTRIBUTE_BEHAVIOR && (attribute == MB_POND_WATER || attribute == MB_PUDDLE) && JadeSeason_ArePondsFrozen()) // Project Jade (goal 27)
+        return MB_FROZEN_POND;
+    return attribute;
 }
 
 u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
@@ -952,6 +961,7 @@ static void CopyTilesetToVram(struct Tileset const *tileset, u16 numTiles, u16 o
             LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
         else
             DecompressAndCopyTileDataToVram(2, tileset->tiles, numTiles * 32, offset, 0);
+        JadeSeason_LoadTiles(tileset, offset); // Project Jade (goal 27)
     }
 }
 
@@ -963,6 +973,7 @@ static void CopyTilesetToVramUsingHeap(struct Tileset const *tileset, u16 numTil
             LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
         else
             DecompressAndLoadBgGfxUsingHeap(2, tileset->tiles, numTiles * 32, offset, 0);
+        JadeSeason_LoadTiles(tileset, offset); // Project Jade (goal 27)
     }
 }
 
@@ -987,6 +998,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 CpuFastCopy(tileset->palettes, &gPlttBufferUnfaded[destOffset], size); // always word-aligned
             else
                 LoadPaletteFast(tileset->palettes, destOffset, size);
+            JadeSeason_ApplyToPalettes(destOffset, size / sizeof(u16), skipFaded); // Project Jade (goal 27)
             gPlttBufferFaded[destOffset] = gPlttBufferUnfaded[destOffset] = RGB_BLACK;
             ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - 2) >> 1);
         }
@@ -998,6 +1010,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 CpuCopy16(tileset->palettes[numPalsInPrimary], &gPlttBufferUnfaded[destOffset], size);
             else
                 LoadPaletteFast(tileset->palettes[numPalsInPrimary], destOffset, size);
+            JadeSeason_ApplyToPalettes(destOffset, size / sizeof(u16), skipFaded); // Project Jade (goal 27)
         }
         else
         {
@@ -1009,6 +1022,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
 
 void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout)
 {
+    JadeSeason_OnMapLoad(); // Project Jade (goal 27): before the first thing drawn in the season
     CopyTilesetToVram(mapLayout->primaryTileset, GetNumTilesInPrimary(mapLayout), 0);
 }
 
@@ -1030,12 +1044,14 @@ static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
 void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFaded)
 {
     LoadTilesetPalette(mapLayout->secondaryTileset, GetNumPalsInPrimary(mapLayout) * 16, (NUM_PALS_TOTAL - GetNumPalsInPrimary(mapLayout)) * PLTT_SIZE_4BPP, skipFaded, GetNumPalsInPrimary(mapLayout));
+    JadeSeason_LoadTreePalettes(mapLayout->secondaryTileset, skipFaded); // Project Jade (goal 27)
 }
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
 {
     if (mapLayout)
     {
+        JadeSeason_OnMapLoad(); // Project Jade (goal 27)
         CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, GetNumTilesInPrimary(mapLayout), 0);
         CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
     }

@@ -1,0 +1,17 @@
+# Each season's weather on Route 102 (goal 27, stage 4). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern u32 JadeSeason_GetMapWeather(u32, bool32); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1;  SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+300 c { extern void SetWeather(u32 weather); SetWeather(3); }
+620 dump spring_rain
+640 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern u32 JadeSeason_GetMapWeather(u32, bool32); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1;  SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+790 c { extern void SetWeather(u32 weather); SetWeather(6); }
+1110 dump spring_fog
+1130 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern u32 JadeSeason_GetMapWeather(u32, bool32); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+1280 c { extern void SetWeather(u32 weather); SetWeather(12); }
+1600 dump summer_sun
+1620 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern u32 JadeSeason_GetMapWeather(u32, bool32); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3;  SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+1770 c { extern void SetWeather(u32 weather); SetWeather(5); }
+2090 dump autumn_storm
+2110 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern u32 JadeSeason_GetMapWeather(u32, bool32); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4;  SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+2260 c { extern void SetWeather(u32 weather); SetWeather(4); }
+2580 dump winter_snow
+2600 exit

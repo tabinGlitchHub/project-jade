@@ -9914,7 +9914,7 @@ static u8 ObjectEventGetNearbyReflectionType(struct ObjectEvent *objEvent)
 
 static u8 GetReflectionTypeByMetatileBehavior(u32 behavior)
 {
-    if (MetatileBehavior_IsIce(behavior))
+    if (MetatileBehavior_IsIce(behavior) || behavior == MB_FROZEN_POND)
         return REFL_TYPE_ICE;
     else if (MetatileBehavior_IsReflective(behavior))
         return REFL_TYPE_WATER;

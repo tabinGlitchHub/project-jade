@@ -687,7 +687,11 @@ struct SaveBlock2
              u16 optionsSizesOff:1; // Project Jade (goal 23): Options > POKéMON SIZES OFF draws every Pokémon M. Was padding (0 = sizes on), so old saves load unchanged.
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 filler_90[0x8];
+    /*0x90*/ u8 filler_90[0x2];
+    // Project Jade (goal 27), seasons. Was filler; zero (an older save) starts in the season of the clock's date.
+    /*0x92*/ u16 jadeSeasonSteps; // the champion's steps since the last change
+    /*0x94*/ u8 jadeSeasonBase;   // the season before the Badges' changes, + 1
+    /*0x95*/ u8 filler_95[0x3];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD

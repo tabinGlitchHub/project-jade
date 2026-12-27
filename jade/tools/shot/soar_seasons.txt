@@ -1,0 +1,38 @@
+# The soaring map in each season (goal 27, G27-e): take-off at Petalburg, south through a gap that had walls until G13-i, back,
+# landing; at the end the outer wall in the west. Keep the names short: a longer line loses its last byte. Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->jadeSeasonBase = 1; FlagSet(FLAG_VISITED_PETALBURG_CITY); JadeSoar_DebugPartnerInParty(); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 20, 17); DoWarp(); }
+410 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+850 dump sp_up
+860 repeat 1 100 DPAD_DOWN
+980 dump sp_gap
+990 repeat 1 100 DPAD_UP
+1110 key A
+1600 dump sp_land
+1650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_VISITED_PETALBURG_CITY); JadeSoar_DebugPartnerInParty(); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 20, 17); DoWarp(); }
+1910 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+2350 dump su_up
+2360 repeat 1 100 DPAD_DOWN
+2480 dump su_gap
+2490 repeat 1 100 DPAD_UP
+2610 key A
+3100 dump su_land
+3150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->jadeSeasonBase = 3; FlagSet(FLAG_VISITED_PETALBURG_CITY); JadeSoar_DebugPartnerInParty(); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 20, 17); DoWarp(); }
+3410 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+3850 dump au_up
+3860 repeat 1 100 DPAD_DOWN
+3980 dump au_gap
+3990 repeat 1 100 DPAD_UP
+4110 key A
+4600 dump au_land
+4650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->jadeSeasonBase = 4; FlagSet(FLAG_VISITED_PETALBURG_CITY); JadeSoar_DebugPartnerInParty(); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 20, 17); DoWarp(); }
+4910 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+5350 dump wi_up
+5360 repeat 1 100 DPAD_DOWN
+5480 dump wi_gap
+5490 repeat 1 100 DPAD_UP
+5610 key A
+6100 dump wi_land
+6150 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+6600 repeat 1 250 DPAD_LEFT
+6870 dump wi_wall
+6910 exit

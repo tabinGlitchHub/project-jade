@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2773,6 +2774,8 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         break;
     case FIELD_EFFECT_OVERWORLD_TERRAIN:   // terrain starting from overworld weather
+        if (JadeSeason_IsWeatherSeasonal()) // Project Jade (goal 27): the seasons' storms and fog bring no terrain
+            break;
         if (B_THUNDERSTORM_TERRAIN == TRUE
          && gFieldTimers.terrain != B_TERRAIN_ELECTRIC
          && GetCurrentWeather() == WEATHER_RAIN_THUNDERSTORM)
@@ -2809,7 +2812,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
         {
-            switch (GetCurrentWeather())
+            switch (JadeSeason_GetBattleWeather())
             {
             case WEATHER_RAIN:
             case WEATHER_RAIN_THUNDERSTORM:
@@ -2866,7 +2869,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         if (effect)
         {
-            if (GetConfig(B_OVERWORLD_WEATHER_OVERRIDE) >= GEN_9)
+            if (GetConfig(B_OVERWORLD_WEATHER_OVERRIDE) >= GEN_9 && !JadeSeason_IsWeatherSeasonal()) // Project Jade (goal 27): moves can replace the season's
                 gBattleStruct->overworldWeatherPresent = TRUE;
             gBattleCommunication[MULTISTRING_CHOOSER] = GetCurrentWeather();
             BattleScriptPushCursorAndCallback(BattleScript_OverworldWeatherStarts);

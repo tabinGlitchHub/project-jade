@@ -12,6 +12,7 @@
 #include "event_scripts.h"
 #include "fieldmap.h"
 #include "field_control_avatar.h"
+#include "jade_season.h"
 #include "jade_hm.h"
 #include "field_message_box.h"
 #include "field_move.h"
@@ -767,6 +768,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     IncrementRematchStepCounter();
     IncrementDaycareSteps();
     UpdateFriendshipStepCounter();
+    JadeSeason_OnStep(); // Project Jade (goal 27)
     JadeQuests_OnStep(); // Project Jade (G19-a)
     JadeQuestNpcs_OnStep(); // Project Jade (G19-i)
     UpdateFarawayIslandStepCounter();

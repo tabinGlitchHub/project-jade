@@ -6,6 +6,7 @@
 #include "field_camera.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
+#include "jade_season.h"
 #include "jade_surf.h"
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
@@ -872,6 +873,8 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
 {
     struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
     u32 paletteSlot = LoadSpritePalette(palette);
+    if (paletteSlot < 16)
+        JadeSeason_ApplyToPalettes(OBJ_PLTT_ID(paletteSlot), 16, FALSE); // Project Jade (goal 27): rustling grass
     (*script) += 4;
     SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
     (*script)++;
@@ -881,6 +884,8 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
 void FieldEffect_LoadFadedPalette(struct SpritePalette *palette, enum ColorMapType colorMap)
 {
     u32 paletteSlot = LoadSpritePalette(palette);
+    if (paletteSlot < 16)
+        JadeSeason_ApplyToPalettes(OBJ_PLTT_ID(paletteSlot), 16, FALSE); // Project Jade (goal 27): rustling grass
     SetPaletteColorMapType(paletteSlot + 16, colorMap);
     UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
 }

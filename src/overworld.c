@@ -1,5 +1,6 @@
 #include "global.h"
 #include "overworld.h"
+#include "jade_season.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -911,7 +912,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         MapResetTrainerRematches(mapGroup, mapNum);
 
     DoTimeBasedEvents();
-    SetSavedWeatherFromCurrMapHeader();
+    SetSavedWeatherFromCurrMapHeader(FALSE);
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
@@ -979,7 +980,7 @@ static void LoadMapFromWarp(bool32 a1)
 
     if (a1 != TRUE)
         DoTimeBasedEvents();
-    SetSavedWeatherFromCurrMapHeader();
+    SetSavedWeatherFromCurrMapHeader(TRUE);
     ChooseAmbientCrySpecies();
     if (isOutdoors)
         FlagClear(FLAG_SYS_USE_FLASH);
@@ -1872,6 +1873,7 @@ static void OverworldBasic(void)
     CameraUpdate();
     UpdateCameraPanning();
     JadeSize_SyncFieldSprites(); // Project Jade (goal 23): the Pokémon objects' sizes
+    JadeSeason_FieldUpdate(); // Project Jade (goal 27): petals, leaves and snow in the air
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

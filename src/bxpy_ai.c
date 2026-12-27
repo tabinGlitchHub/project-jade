@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
@@ -314,7 +315,7 @@ static u32 BXPY_GetWeather()
     u32 startingWeather = BXPY_GetStartingWeather();
     if (startingWeather != B_WEATHER_NONE)
         return startingWeather;
-    return GetWeatherFromOverworldWeather(GetCurrentWeather());
+    return GetWeatherFromOverworldWeather(JadeSeason_GetBattleWeather()); // Project Jade (goal 27)
 }
 
 static enum BattleTerrain BXPY_GetTerrain()
@@ -322,6 +323,8 @@ static enum BattleTerrain BXPY_GetTerrain()
     enum BattleTerrain startingTerrain = BXPY_GetStartingTerrain();
     if (startingTerrain != B_TERRAIN_NONE)
         return startingTerrain;
+    if (JadeSeason_IsWeatherSeasonal()) // Project Jade (goal 27)
+        return B_TERRAIN_NONE;
     return GetBattleTerrainFromOverworldWeather(GetCurrentWeather());
 }
 

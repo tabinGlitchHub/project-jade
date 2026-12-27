@@ -2,6 +2,7 @@
 #include "berry.h"
 #include "bike.h"
 #include "field_camera.h"
+#include "jade_season.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "event_object_movement.h"
@@ -226,10 +227,13 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+    u32 fullId;
+    u16 seasonTiles[NUM_TILES_PER_METATILE];
     const u16 *metatiles;
 
     if (metatileId > NUM_METATILES_TOTAL)
         metatileId = 0;
+    fullId = metatileId;
     if (metatileId < GetNumMetatilesInPrimary(mapLayout))
     {
         metatiles = mapLayout->primaryTileset->metatiles;
@@ -239,7 +243,10 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    metatiles += metatileId * NUM_TILES_PER_METATILE;
+    if (JadeSeason_ChangeMetatile(metatiles, seasonTiles, fullId, x, y)) // Project Jade (goal 27)
+        metatiles = seasonTiles;
+    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles, offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
@@ -480,7 +487,10 @@ void CameraUpdate(void)
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        if (crossedConnection && JadeSeason_TreesNeedRedraw()) // Project Jade (goal 27)
+            DrawWholeMapView();
+        else
+            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         if (crossedConnection)
             TryDespawnOWEsCrossingMapConnection();
     }

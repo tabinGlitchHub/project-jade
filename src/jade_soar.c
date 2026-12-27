@@ -1,8 +1,8 @@
 // Project Jade goal 13: soaring (ORAS style). See include/jade_soar.h and jade/docs/flows/60-soaring.md.
 //
 // The soaring map is Hoenn shrunk to 1/4 (one metatile = 4 pixels), made by jade/tools/soarmap.py --export:
-// graphics/jade_soar/tiles.bin (unique 4bpp tiles), map.bin (one u32 per 8x8 cell: tile, flips, palette),
-// palettes.bin (15 BG palettes) and bounds.bin (one bit per metatile: may the rider fly there?). The map is
+// for each season graphics/jade_soar/tiles_*.bin (unique 4bpp tiles), map_*.bin (one u32 per 8x8 cell: tile, flips,
+// palette) and palettes_*.bin (15 BG palettes), and bounds.bin (one bit per metatile: may the rider fly there?). The map is
 // far bigger than VRAM, so BG1 is a 32x32 ring: every cell of the ring owns one VRAM tile slot, and a cell's
 // tile is copied in when it scrolls into view.
 
@@ -17,6 +17,7 @@
 #include "follower_npc.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
+#include "jade_season.h"
 #include "jade_soar.h"
 #include "main.h"
 #include "malloc.h"
@@ -75,10 +76,37 @@ struct JadeSoarRouteFlag
 
 #include "data/jade_soar_spots.h"
 
-static const u32 sSoarTiles[] = INCBIN_U32("graphics/jade_soar/tiles.bin");
-static const u32 sSoarMap[] = INCBIN_U32("graphics/jade_soar/map.bin");
-static const u16 sSoarPalettes[] = INCBIN_U16("graphics/jade_soar/palettes.bin");
+static const u32 sSoarTiles_Spring[] = INCBIN_U32("graphics/jade_soar/tiles_spring.bin");
+static const u32 sSoarMap_Spring[] = INCBIN_U32("graphics/jade_soar/map_spring.bin");
+static const u16 sSoarPalettes_Spring[] = INCBIN_U16("graphics/jade_soar/palettes_spring.bin");
+static const u32 sSoarTiles_Summer[] = INCBIN_U32("graphics/jade_soar/tiles_summer.bin");
+static const u32 sSoarMap_Summer[] = INCBIN_U32("graphics/jade_soar/map_summer.bin");
+static const u16 sSoarPalettes_Summer[] = INCBIN_U16("graphics/jade_soar/palettes_summer.bin");
+static const u32 sSoarTiles_Autumn[] = INCBIN_U32("graphics/jade_soar/tiles_autumn.bin");
+static const u32 sSoarMap_Autumn[] = INCBIN_U32("graphics/jade_soar/map_autumn.bin");
+static const u16 sSoarPalettes_Autumn[] = INCBIN_U16("graphics/jade_soar/palettes_autumn.bin");
+static const u32 sSoarTiles_Winter[] = INCBIN_U32("graphics/jade_soar/tiles_winter.bin");
+static const u32 sSoarMap_Winter[] = INCBIN_U32("graphics/jade_soar/map_winter.bin");
+static const u16 sSoarPalettes_Winter[] = INCBIN_U16("graphics/jade_soar/palettes_winter.bin");
 static const u8 sSoarBounds[] = INCBIN_U8("graphics/jade_soar/bounds.bin");
+
+struct SoarPicture
+{
+    const u32 *tiles;
+    const u32 *map;
+    const u16 *palettes;
+    u32 numTiles;
+};
+
+#define SOAR_PICTURE(name) {sSoarTiles_##name, sSoarMap_##name, sSoarPalettes_##name, sizeof(sSoarTiles_##name) / TILE_SIZE_4BPP}
+
+static const struct SoarPicture sSoarPictures[JADE_SEASON_COUNT] = // goal 27
+{
+    [JADE_SPRING] = SOAR_PICTURE(Spring),
+    [JADE_SUMMER] = SOAR_PICTURE(Summer),
+    [JADE_AUTUMN] = SOAR_PICTURE(Autumn),
+    [JADE_WINTER] = SOAR_PICTURE(Winter),
+};
 
 extern const u32 gObjectEventPic_Latios[];
 extern const u32 gObjectEventPic_Latias[];
@@ -120,6 +148,7 @@ enum {
 
 struct SoarState
 {
+    const struct SoarPicture *picture; // the season the map below was drawn in
     s32 x, y;                    // rider, 1/16 pixel
     s32 camX, camY;              // camera, pixels
     u32 slotCell[RING * RING];   // which cell each ring slot holds (y * width + x + 1, 0 = none)
@@ -255,6 +284,18 @@ bool32 JadeSoar_IsInsideBounds(s32 px, s32 py)
         return FALSE;
     i = my * JADE_SOAR_WORLD_WIDTH + mx;
     return (sSoarBounds[i >> 3] >> (i & 7)) & 1;
+}
+
+bool32 JadeSoar_IsPictureComplete(enum JadeSeason season)
+{
+    const struct SoarPicture *picture = &sSoarPictures[season];
+
+    for (u32 i = 0; i < JADE_SOAR_MAP_WIDTH * JADE_SOAR_MAP_HEIGHT; i++)
+    {
+        if ((picture->map[i] & 0xFFFF) >= picture->numTiles || picture->map[i] >> 20 >= JADE_SOAR_NUM_PALS)
+            return FALSE;
+    }
+    return TRUE;
 }
 
 u32 JadeSoar_NumSpots(void)
@@ -513,8 +554,8 @@ static void LoadCell(s32 tx, s32 ty)
     if (tx < 0 || ty < 0 || tx >= JADE_SOAR_MAP_WIDTH || ty >= JADE_SOAR_MAP_HEIGHT)
         cell = 0;
     else
-        cell = sSoarMap[ty * JADE_SOAR_MAP_WIDTH + tx];
-    CpuFastCopy(&sSoarTiles[(cell & 0xFFFF) * 8], (void *)(BG_CHAR_ADDR(0) + slot * 32), 32);
+        cell = sSoar->picture->map[ty * JADE_SOAR_MAP_WIDTH + tx];
+    CpuFastCopy(&sSoar->picture->tiles[(cell & 0xFFFF) * 8], (void *)(BG_CHAR_ADDR(0) + slot * 32), 32);
     entry = slot | ((cell >> 16) & 1) << 10 | ((cell >> 17) & 1) << 11 | ((cell >> 20) & 0xF) << 12;
     ((u16 *)BG_SCREEN_ADDR(31))[slot] = entry;
 }
@@ -828,6 +869,7 @@ static void CB2_JadeSoar(void)
             SetMainCallback2(CB2_ReturnToField);
             return;
         }
+        sSoar->picture = &sSoarPictures[JadeSeason_GetShown()]; // as the ground the player took off from
         ResetPaletteFade();
         ResetSpriteData();
         FreeSpriteTileRanges();
@@ -845,7 +887,7 @@ static void CB2_JadeSoar(void)
         gMain.state++;
         break;
     case 2:
-        LoadPalette(sSoarPalettes, BG_PLTT_ID(0), JADE_SOAR_NUM_PALS * PLTT_SIZE_4BPP);
+        LoadPalette(sSoar->picture->palettes, BG_PLTT_ID(0), JADE_SOAR_NUM_PALS * PLTT_SIZE_4BPP);
         LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         {
             s32 px, py;

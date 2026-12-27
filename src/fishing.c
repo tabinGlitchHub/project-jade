@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/metatile_behaviors.h"
+#include "jade_season.h"
 #include "main.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -155,6 +157,7 @@ static void Task_Fishing(u8 taskId)
 static bool32 Fishing_Init(struct Task *task)
 {
     LockPlayerFieldControls();
+    JadeSeason_MakeFishingHole(); // Project Jade (goal 27): on a frozen pond
     gPlayerAvatar.preventStep = TRUE;
     task->tStep = FISHING_GET_ROD_OUT;
     return FALSE;
@@ -402,6 +405,7 @@ static bool32 Fishing_StartEncounter(struct Task *task)
         UnlockPlayerFieldControls();
         FishingWildEncounter(task->tFishingRod);
         RecordFishingAttemptForTV(TRUE);
+        JadeSeason_CloseFishingHole();
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }
     return FALSE;
@@ -464,6 +468,7 @@ static bool32 Fishing_EndNoMon(struct Task *task)
         UnfreezeObjectEvents();
         ClearDialogWindowAndFrame(0, TRUE);
         RecordFishingAttemptForTV(FALSE);
+        JadeSeason_CloseFishingHole();
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }
     return FALSE;

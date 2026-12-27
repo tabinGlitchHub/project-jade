@@ -67,6 +67,7 @@ ROM, never as a ROM.
 | Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
 | Nuzlocke rules | `src/jade_nuzlocke.c` | Goal 5b. Hooks: `BattleStartClearSetData` and `ReturnFromBattleToOverworld` (battle_main.c), `DoFaintedEffectsBlock` and `Cmd_trygivecaughtmonnick` (battle_script_commands.c), `BufferStringBattle` (battle_message.c), `GetBallThrowableState` and the Revive check (item_use.c), the `ScriptGive*` gifts, `LoadPlayerParty` |
 | Losing a Nuzlocke run | `src/jade_nuzlocke.c`, `src/jade_run_settings.c` (`CB2_JadeRunLost`), `data/scripts/jade_nuzlocke.inc` (the next run's intro skip) | Hooks: `CB2_WhiteOut`, `CB2_NewGame`, `CB2_ContinueSavedGame` (overworld.c), start, middle and end of `NewGameInitData` (new_game.c) |
+| Seasons | `src/jade_season.c` (when they change, colours, tiles, ponds, weather, battle backgrounds); a new behaviour `MB_FROZEN_POND` replaces pond water and puddles in winter; flow 45 |
 | Littleroot park | `src/jade_park.c`, `data/maps/LittlerootPark` (placeholder map, attendant inside), entrance: the house door (3,12) on `MAP_LITTLEROOT_PARK_ENTRANCE` (a 6x20 map joined to Littleroot's west edge) → park (14,6); the park's open gate (15,6) → that door; gate blocks are `gTileset_Petalburg` metatiles 656–659 | Its Pokémon are the expansion's generated overworld encounters: park hooks in `wild_encounter_ow.c` (look for `JadePark_`) make them from the park list's records (species, nature, IVs, shininess) and start the park battle. Specials `JadePark_IsOpen`, `JadePark_ClearSpawns` (end of `data/specials.inc`). The battle is a Safari battle with a third action set, `SAFARI_ACTIONS_JADE_PARK` (`safari_zone.c`, `battle_safari.c`, `battle_controller_safari.c`, `battle_interface.c`, `battle_main.c`); `BattleSetup_StartJadeParkBattle` (battle_setup.c); Park Ball guaranteed in `ComputeBallData`. Starter slot fix in `CB2_GiveStarter`. Map how-to: [PARK_MAP.md](PARK_MAP.md) |
 | Battle engine | `src/battle_*.c`, `data/battle_scripts_*.s` | |
 | Battle animations | `src/battle_anim*.c`, `data/battle_anim_scripts.s` | |
@@ -232,7 +233,7 @@ ROM, never as a ROM.
 ### Soaring (goal 13)
 - Flow [flows/60-soaring.md](flows/60-soaring.md).
 - **The map is generated:** `py -X utf8 jade/tools/soarmap.py --export` writes:
-  - `graphics/jade_soar/` (tiles, map, palettes, bounds);
+  - `graphics/jade_soar/` (tiles, map and palettes for each season; bounds);
   - `include/constants/jade_soar.h`;
   - `src/data/jade_soar_spots.h`.
 

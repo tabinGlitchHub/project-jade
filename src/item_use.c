@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/metatile_behaviors.h"
+#include "jade_season.h"
 #include "item_use.h"
 #include "jade_soar.h"
 #include "battle.h"
@@ -348,6 +350,8 @@ static bool32 CanFish(void)
     {
         if (IsPlayerFacingSurfableFishableWater())
             return TRUE;
+        if (tileBehavior == MB_FROZEN_POND) // Project Jade (goal 27): through a hole in the ice, if nothing stands there
+            return JadeSeason_CanFishThroughIce(x, y);
     }
     else
     {

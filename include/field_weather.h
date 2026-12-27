@@ -229,7 +229,7 @@ bool8 Bubbles_Finish(void);
 
 u8 GetSavedWeather(void);
 void SetSavedWeather(enum OverworldWeather weather);
-void SetSavedWeatherFromCurrMapHeader(void);
+void SetSavedWeatherFromCurrMapHeader(bool32 isWarp);
 void SetWeather(enum OverworldWeather weather);
 void DoCurrentWeather(void);
 void UpdateWeatherPerDay(u16 increment);

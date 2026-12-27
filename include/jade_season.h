@@ -1,0 +1,42 @@
+#ifndef GUARD_JADE_SEASON_H
+#define GUARD_JADE_SEASON_H
+
+// Project Jade, goal 27: seasons (jade/docs/ROADMAP.md, G27-a to c).
+
+enum JadeSeason
+{
+    JADE_SPRING,
+    JADE_SUMMER, // Emerald's own look
+    JADE_AUTUMN,
+    JADE_WINTER,
+    JADE_SEASON_COUNT,
+};
+
+#define JADE_SEASON_BADGES 2    // Badges per change, before the championship
+#define JADE_SEASON_STEPS 15000 // steps per change, after it
+
+enum JadeSeason JadeSeason_FromMonth(u32 month);
+enum JadeSeason JadeSeason_GetCurrent(void); // by Badges and steps
+enum JadeSeason JadeSeason_GetShown(void);   // the one the loaded map is drawn in; changes when a map loads
+void JadeSeason_OnStep(void);
+void JadeSeason_FieldUpdate(void);
+bool32 JadeSeason_ArePondsFrozen(void); // on this map: MB_POND_WATER and MB_PUDDLE are then MB_FROZEN_POND
+bool32 JadeSeason_CanFishThroughIce(s32 x, s32 y);
+void JadeSeason_MakeFishingHole(void); // in front of the player, if that is ice
+void JadeSeason_CloseFishingHole(void);
+void JadeSeason_OnMapLoad(void);
+u32 JadeSeason_GetColor(enum JadeSeason season, u32 color);
+struct Tileset;
+void JadeSeason_LoadTreePalettes(const struct Tileset *secondary, bool32 unfadedOnly);
+void JadeSeason_LoadTiles(const struct Tileset *tileset, u32 offset);
+bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId, s32 x, s32 y);
+bool32 JadeSeason_TreesNeedRedraw(void);
+u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp); // the map's own, or the season's
+u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning); // roll: any number
+bool32 JadeSeason_IsWeatherSeasonal(void); // the weather outside now
+u32 JadeSeason_GetBattleWeather(void); // the overworld weather a battle starts with
+bool32 JadeSeason_IsImportantTrainerClass(u32 trainerClass);
+const u16 *JadeSeason_GetBattlePalette(u32 environment, const u16 *palette);
+void JadeSeason_ApplyToPalettes(u32 offset, u32 count, bool32 unfadedOnly);
+
+#endif // GUARD_JADE_SEASON_H

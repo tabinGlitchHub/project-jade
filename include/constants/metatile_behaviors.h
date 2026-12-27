@@ -242,6 +242,7 @@ enum {
     MB_DOWN_RIGHT_STAIR_WARP,
     MB_DOWN_LEFT_STAIR_WARP,
     MB_ROCK_CLIMB,
+    MB_FROZEN_POND, // Project Jade (goal 27): what MB_POND_WATER and MB_PUDDLE are in winter. No tileset has it; MapGridGetMetatileBehaviorAt gives it
     NUM_METATILE_BEHAVIORS
 };
 

@@ -1,6 +1,8 @@
 #ifndef GUARD_JADE_SOAR_H
 #define GUARD_JADE_SOAR_H
 
+#include "jade_season.h"
+
 // Project Jade goal 13: soaring over Hoenn on Latios/Latias (ORAS style). The Eon Flute plays the first half
 // of the Fly animation, then opens the soaring screen (a shrunk Hoenn built by jade/tools/soarmap.py). Over a
 // marked place the player has visited, "A Land" fades to black and lands them with Fly's landing animation.
@@ -16,6 +18,7 @@ void JadeSoar_StartFromField(void);
 void JadeSoar_OnMapLoaded(void);
 
 // For tests and the soaring screen.
+bool32 JadeSoar_IsPictureComplete(enum JadeSeason season); // every cell's tile and palette exist
 bool32 JadeSoar_IsInsideBounds(s32 px, s32 py);       // soaring-map pixel inside the flight bounds
 s32 JadeSoar_SpotAt(s32 px, s32 py);                  // the marked place under a pixel, or -1
 bool32 JadeSoar_IsSpotLandable(s32 spot);             // visited
