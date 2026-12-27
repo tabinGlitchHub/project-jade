@@ -1,0 +1,28 @@
+# The `play --sizes` boot (goal 23): the double battle with sized Pokémon (Aggron XL and Shellder S against an
+# XL Aggron and an S Natu): the send-out, the action menu, then attacks (A picks Battle, the first move, a target).
+wait none
+300 dump b0300
+360 dump b0360
+420 dump b0420
+480 dump b0480
+540 dump b0540
+600 dump b0600
+660 dump b0660
+720 dump b0720
+780 dump b0780
+840 dump b0840
+900 repeat 30 20 A
+930 dump b0930
+990 dump b0990
+1050 dump b1050
+1110 dump b1110
+1170 dump b1170
+1230 dump b1230
+1290 dump b1290
+1350 dump b1350
+1410 dump b1410
+1470 dump b1470
+1530 dump b1530
+1590 dump b1590
+1650 dump b1650
+1710 exit

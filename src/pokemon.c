@@ -78,6 +78,7 @@
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
+#include "jade_size.h"
 
 extern enum Item gSpecialVar_ItemId;
 
@@ -1012,6 +1013,8 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
     value = BALL_POKE;
     SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value);
     SetBoxMonData(boxMon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
+    value = JadeSize_FromPersonality(personality); // Project Jade (goal 23): the same personality, the same size
+    SetBoxMonData(boxMon, MON_DATA_JADE_SIZE, &value);
 
     value = boxMon->personality & 0x1;
     enum Type teraType = value == 0 ? GetSpeciesType(species, 0) : GetSpeciesType(species, 1);
@@ -2432,6 +2435,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 retVal = substruct0->jadeCatchIdLow | (substruct0->jadeCatchIdHigh << 6);
             }
             break;
+        case MON_DATA_JADE_SIZE:
+            retVal = GetSubstruct0(boxMon)->jadeSize;
+            break;
         default:
             break;
         }
@@ -2871,6 +2877,13 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             SET8(catchId);
             substruct0->jadeCatchIdLow = catchId & 0x3F;
             substruct0->jadeCatchIdHigh = (catchId >> 6) & 0x3;
+            break;
+        }
+        case MON_DATA_JADE_SIZE:
+        {
+            u32 size;
+            SET8(size);
+            GetSubstruct0(boxMon)->jadeSize = size & 0x3;
             break;
         }
         default:

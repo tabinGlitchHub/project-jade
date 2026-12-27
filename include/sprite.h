@@ -330,6 +330,13 @@ u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum);
 void FreeSpritePaletteByTag(u16 tag);
 void SetSubspriteTables(struct Sprite *sprite, const struct SubspriteTable *subspriteTables);
 bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u8 *oamIndex);
+// Project Jade (goal 23): Pokémon sizes, drawn through an OAM matrix as the OAM buffer is built (sprite.c).
+void SetSpriteJadeScale(u32 spriteId, u32 scale, s32 yShift);
+u32 GetSpriteJadeScale(u32 spriteId);
+s32 GetSpriteJadeScaleYShift(u32 spriteId);
+void CopySpriteJadeScale(u32 dstSpriteId, u32 srcSpriteId);
+void SetSpriteJadeMark(u32 spriteId, u32 mark);
+u32 GetSpriteJadeMark(u32 spriteId);
 bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, u8 *oamIndex);
 void CopyToSprites(u8 *src);
 void CopyFromSprites(u8 *dest);

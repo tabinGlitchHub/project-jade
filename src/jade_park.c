@@ -13,6 +13,7 @@
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
+#include "jade_size.h"
 
 // Project Jade, goal 5b: the Littleroot park (jade/docs/design/NUZLOCKE.md §5, flows/20-run-lifecycle.md C).
 //
@@ -170,6 +171,7 @@ void JadePark_StartBattle(u32 localId, u32 species, u32 gender, bool32 isShiny)
     {
         CreateRandomMon(mon, species, JADE_PARK_MON_LEVEL);
     }
+    JadeSize_ApplyPendingWild(mon); // Project Jade (goal 23): the size seen on the map
     JadePark_SetBattleEntry(index);
     BattleSetup_StartJadeParkBattle();
 }

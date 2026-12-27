@@ -127,6 +127,9 @@ enum MonData {
     // Project Jade, goal 5b: 1 + this Pokémon's index in the Nuzlocke catch log, 0 if it wasn't caught this run
     // (jade_nuzlocke.c). Lets the log take its IVs, nature and shininess when the run is lost or it dies.
     MON_DATA_JADE_CATCH_ID,
+    // Project Jade, goal 23: the Pokémon's size, JADE_SIZE_M/S/L/XL (include/constants/jade_size.h). Only how
+    // big its sprite is drawn (jade_size.c); 0 = M, so a Pokémon from an old save is Medium.
+    MON_DATA_JADE_SIZE,
 };
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
@@ -139,7 +142,8 @@ struct PokemonSubstruct0
     u16 jadeCatchIdLow:6; // Project Jade (was unused_02): MON_DATA_JADE_CATCH_ID, low 6 bits.
     u32 experience:21;
     u32 nickname11:8; // 11th character of nickname.
-    u32 unused_04:3;
+    u32 jadeSize:2; // Project Jade (goal 23, was 2 of unused_04's 3 bits): MON_DATA_JADE_SIZE, 0 = M so old saves read Medium.
+    u32 unused_04:1;
     u8 ppBonuses;
     u8 friendship;
     u16 pokeball:6; // 63 balls.

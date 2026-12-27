@@ -87,6 +87,7 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "jade_size.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -1749,6 +1750,7 @@ static void CB2_HandleStartMultiBattle(void)
 void BattleMainCB2(void)
 {
     AnimateSprites();
+    JadeSize_SyncBattleSprites(); // Project Jade (goal 23): the battlers' sizes
     BuildOamBuffer();
     // Project Jade: the extra passes of a sped-up animation leave text alone, so it still prints at
     // the text speed and the "press A" arrow blinks normally (battle_anim_speed.c).

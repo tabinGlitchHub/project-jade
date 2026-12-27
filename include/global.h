@@ -684,7 +684,7 @@ struct SaveBlock2
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 optionsAnimSpeed:2; // Project Jade: OPTIONS_ANIM_SPEED_[X1/X2/X4/X8]. Was padding (0 = x1), so old saves load unchanged.
              u16 optionsAutoRun:1; // Project Jade (G21-i): run without holding B. Was padding (0 = off), so old saves load unchanged.
-             //u16 padding1:1;
+             u16 optionsSizesOff:1; // Project Jade (goal 23): Options > POKéMON SIZES OFF draws every Pokémon M. Was padding (0 = sizes on), so old saves load unchanged.
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];

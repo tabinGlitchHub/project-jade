@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "jade_size.h"
 #include "battle_interface.h"
 #include "bg.h"
 #include "contest.h"
@@ -925,6 +926,7 @@ void ClearBattleAnimBg(u32 bgId)
     LoadBgTiles(bgAnimData.bgId, bgAnimData.bgTiles, 0x2000, bgAnimData.tilesOffset);
     FillBgTilemapBufferRect(bgAnimData.bgId, 0, 0, 0, 32, 64, 17);
     CopyBgTilemapBufferToVram(bgAnimData.bgId);
+    JadeSize_ClearBattlerBg(bgAnimData.bgId); // Project Jade (goal 23): a scaled picture's wrapped edge
 }
 
 void AnimLoadCompressedBgGfx(u32 bgId, const u32 *src, u32 tilesOffset)
@@ -1340,11 +1342,15 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
     if (battleBackground)
     {
         if (!IsContest())
+        {
             selectedPalettes = 0xe; // Palettes 1, 2, and 3
-        if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
-            selectedPalettes |= 0x10; // Project Jade (G10-k): the space backdrop's third palette, BG palette 4
+            if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
+                selectedPalettes |= 0x10; // Project Jade (G10-k): the space backdrop's third palette, BG palette 4
+        }
         else
+        {
             selectedPalettes = 1 << GetBattleBgPaletteNum();
+        }
     }
     if (attacker)
     {
@@ -1586,6 +1592,7 @@ s16 CloneBattlerSpriteWithBlend(enum AnimBattler animBattler)
             if (!gSprites[i].inUse)
             {
                 gSprites[i] = gSprites[spriteId];
+                CopySpriteJadeScale(i, spriteId); // Project Jade (goal 23): the clone is the Pokémon's size
                 gSprites[i].oam.objMode = ST_OAM_OBJ_BLEND;
                 gSprites[i].invisible = FALSE;
                 return i;
@@ -2240,6 +2247,7 @@ u8 CreateInvisibleSpriteCopy(enum BattlerId battler, u8 spriteId, enum Species s
 {
     u8 newSpriteId = CreateInvisibleSpriteWithCallback(SpriteCallbackDummy);
     gSprites[newSpriteId] = gSprites[spriteId];
+    CopySpriteJadeScale(newSpriteId, spriteId); // Project Jade (goal 23): the shine's mask is the Pokémon's size
     gSprites[newSpriteId].usingSheet = TRUE;
     gSprites[newSpriteId].oam.priority = 0;
     gSprites[newSpriteId].oam.objMode = ST_OAM_OBJ_WINDOW;

@@ -25,6 +25,7 @@ flowchart LR
     G14["G14 DexNav<br/>search spawns the Pokémon as a visible<br/>encounter; walk, don't run; search levels<br/>built"]
     G21["G21 Menu and UI QoL<br/>TM + Berries panels, EVOLVE + banner,<br/>start grid, FIELD MOVES, own item icons<br/>built and playtested"]
     G22["G22 Mail delivery + holiday gifts<br/>deliveries, senders, gifts and holiday gifts built;<br/>to playtest (flow 98)"]
+    G23["G23 Pokémon sizes<br/>S/M/L/XL by scaling the sprite,<br/>battle + field, shadows, L lock, Options<br/>built, playtested (flow 99)"]
     CHK["In-game check<br/>by the user in mGBA"]
 
     G0 --> D
@@ -46,6 +47,7 @@ flowchart LR
     G9 & G5b --> G14
     G0 --> G21
     G0 --> G22
+    G0 --> G23
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -61,6 +63,7 @@ flowchart LR
     class G14 done
     class G21 done
     class G22 todo
+    class G23 done
     class G3 done
     class G5 done
     class G1 done
@@ -84,6 +87,7 @@ flowchart LR
 | G15 | Planned 2026-12-15, nothing built (priority 1): the HM items go and a party Pokémon that can learn an HM move uses it by itself after the badge (listed in the party menu too); damaging HMs become TMs; a move relearner screen (level-up, egg, tutor; no TM relearner); a tutor (the Wailmer Pail girl); newer TMs. [80-inherent-hms.md](80-inherent-hms.md) |
 | G7 | Lisia's introduction (G7-a) built 2026-12-21, playtested and approved by the user: ORAS's Slateport show restaged as a filmed fan meet-up outside the POKéMON FAN CLUB, on leaving by the north exit after the Devon Parts are delivered; she gives TM Dazzling Gleam. `data/scripts/jade_lisia.inc`, `jade.py play --lisia`. Her battle/champion sprites and teams are done (G11, ART-1). She also enters Master Rank Beauty contests (G7-b, `CONTEST_OPPONENT_LISIA`). New trainers on the G20-a ids: Drake of the Orange Islands first (G20-b); his battle sprite (`TRAINER_PIC_DRAKE_ORANGE`) and overworld sprite (`OBJ_EVENT_GFX_DRAKE_ORANGE`) are in, his team, id and place are next. |
 | G21 | Menu and UI quality of life (flow 95). TM pocket party panel (G21-a) built and playtested OK 2026-12-24; Berries pocket (G21-b), EVOLVE in the party menu and the after-battle banner (G21-d), the start menu grid (G21-c) and the FIELD MOVES sub-menu (G21-e) built and playtested OK 2026-12-24. Every Jade item has its own icon (G21-f, `jade/tools/item_icon.py`). |
+| G23 | Pokémon sizes (flow 99), built 2026-12-27, playtested in two rounds: S/M/L/XL stored in 2 free bits of each Pokémon (old saves read M), the normal sprite drawn at 0.8/1/1.1/1.15 in battle and on the map through an OAM matrix (and on the background when a move animation puts it there), the feet and shadows kept in place, big legendaries locked at L, Options > POKéMON SIZES. `jade.py play --sizes`. |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |
 | G6b | Fairy TMs TM51-54 (G6-b; TM51 from Lisia's Slateport show, goal 7, built 2026-12-21). Movepool page built (G6-a): `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. Types of 24 species hardcoded; abilities and base stats edited on the same page (G6-c). Dunsparce can't evolve (Hyper Drill is Gen 9 only); fix offered. **Theta Deoxys** (new forme, reverts with the new held item Cosmic Rune like Primal Kyogre; rune given on catching Deoxys) and its ability **Cosmic Reversion**, which shifts it into its own marked Attack/Defense/Speed Forme (new species Theta-Attack/-Defense/-Speed) with each move (G6-f, built 2026-12-23, not playtested; KNOWLEDGE "Theta Deoxys and Cosmic Reversion"). Theta's stats are placeholders; its front/back/icon files and those of its three shifted formes (all with the user's Theta markings) are edited with `jade.py surfedit --battle` (battle sprite editor, 2026-12-23). |
 | G6a | ORAS (`GEN_6`) level-up learnsets replace Emerald's and the Fairy pass (D6). Trainers that used default moves now list their Emerald moves, so Normal is unchanged. |

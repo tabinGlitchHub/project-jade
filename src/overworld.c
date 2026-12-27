@@ -90,6 +90,7 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "jade_size.h"
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -1867,6 +1868,7 @@ static void OverworldBasic(void)
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
+    JadeSize_SyncFieldSprites(); // Project Jade (goal 23): the Pokémon objects' sizes
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

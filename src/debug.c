@@ -55,6 +55,7 @@
 #include "tv.h"
 #include "pokemon_summary_screen.h"
 #include "wild_encounter.h"
+#include "jade_size.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_frontier.h"
@@ -1921,6 +1922,29 @@ void Debug_JadeKeepPartyMons(struct ScriptContext *ctx)
     for (u32 i = count; i < PARTY_SIZE; i++)
         ZeroMonData(&gParties[B_TRAINER_PLAYER][i]);
     CalculatePlayerPartyCount();
+}
+
+// Project Jade (goal 23): the sizes test boot (data/scripts/debug.inc: Debug_EventScript_JadeSizesTest). The party
+// in order: Aggron XL, Shellder S, Natu L, Rayquaza S (drawn L: a locked legendary), Diglett M, Wailord XL.
+void Debug_JadeSizesSetParty(struct ScriptContext *ctx)
+{
+    static const u8 sizes[PARTY_SIZE] = {JADE_SIZE_XL, JADE_SIZE_S, JADE_SIZE_L, JADE_SIZE_S, JADE_SIZE_M, JADE_SIZE_XL};
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 size = sizes[i];
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
+            SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_JADE_SIZE, &size);
+    }
+}
+
+// The boot's two wild foes, after setwildbattle made them: XL and S.
+void Debug_JadeSizesSetFoes(struct ScriptContext *ctx)
+{
+    u32 size = JADE_SIZE_XL;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_JADE_SIZE, &size);
+    size = JADE_SIZE_S;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_JADE_SIZE, &size);
 }
 
 void CheckSaveBlock1Size(struct ScriptContext *ctx)

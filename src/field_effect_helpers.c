@@ -400,6 +400,7 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
         sprite->y = linkedSprite->y + sprite->sYOffset;
         #endif
         sprite->invisible = linkedSprite->invisible;
+        SetSpriteJadeScale(sprite - gSprites, GetSpriteJadeScale(objectEvent->spriteId), 0); // Project Jade (goal 23)
         if (objectEvent->jumpDone)
         {
             //  Ugly signaling to disable shadows after a jump

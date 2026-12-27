@@ -21,6 +21,7 @@ renders Mermaid in Markdown.
 | [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
 | [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons, the battle info menu, the move info panel |
 | [98-mail-delivery.md](98-mail-delivery.md) | Goal 22: the Mail Box, Delibird's deliveries and the gift page (built), holiday gifts from the nurse (built) |
+| [99-pokemon-sizes.md](99-pokemon-sizes.md) | Goal 23: Pokémon sizes S/M/L/XL, drawn by scaling the normal sprite in battle and on the map; the L lock for big legendaries; the Options switch |
 | [97-theta-chapter.md](97-theta-chapter.md) | G10-k (planned): the post-game Theta chapter: Cozmo, the Space Center, Zinnia, Rayquaza and Theta-Deoxys in space |
 | [80-inherent-hms.md](80-inherent-hms.md) | Goal 15 (planned): inherent HMs, move relearner, move tutor, newer TMs |
 

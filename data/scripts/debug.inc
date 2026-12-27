@@ -1186,6 +1186,45 @@ Debug_EventScript_JadeDeoxysTest_Setup::
 Debug_EventScript_JadeDeoxysTest_SetupDone:
 	return
 
+@ Project Jade (goal 23): Pokémon sizes. The boot ROM `jade.py play --sizes` (src/jade_dev.c) runs this on Route 101:
+@ a party of fixed sizes (Debug_JadeSizesSetParty: Aggron XL, Shellder S, Natu L, Rayquaza stored S but drawn L as a
+@ locked legendary, Diglett M, Wailord XL), then a double wild battle against an XL Aggron and an S Natu. Afterwards
+@ the XL Aggron follows; the route's visible wild Pokémon show their sizes. Options > POKéMON SIZES turns them off.
+@ Gen 1-3 species only (a disabled one hangs `givemon`).
+Debug_EventScript_JadeSizesTest::
+	call Debug_EventScript_JadeSizesTest_Setup
+	special HealPlayerParty
+	setwildbattle SPECIES_AGGRON, 50, ITEM_NONE, SPECIES_NATU, 50
+	callnative Debug_JadeSizesSetFoes
+	dowildbattle
+	release
+	end
+
+@ test/jade_size.c
+Debug_EventScript_JadeSizesTest_Setup::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeSizesTest_SetupDone
+	givemon SPECIES_AGGRON, 50
+	givemon SPECIES_SHELLDER, 50
+	givemon SPECIES_NATU, 50
+	givemon SPECIES_RAYQUAZA, 50
+	givemon SPECIES_DIGLETT, 50
+	givemon SPECIES_WAILORD, 50
+	callnative Debug_JadeSizesSetParty
+	setflag FLAG_SYS_POKEMON_GET
+	@ All 8 badges, so the Lv50 party obeys (see Debug_EventScript_JadeBattleTest_Setup)
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	callnative Debug_JadeSetFastOptions
+Debug_EventScript_JadeSizesTest_SetupDone:
+	return
+
 @ Project Jade (G22): `jade.py play --mail`.
 Debug_EventScript_JadeMailTest::
 	call Debug_EventScript_JadeBagTest_Setup

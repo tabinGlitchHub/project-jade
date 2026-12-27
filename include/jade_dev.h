@@ -35,6 +35,7 @@
 #define JADE_DEV_BOOT_METEOR_RUN 25 // `jade.py play --meteorrun`: Route 101, straight into the meteor run, then offered again (G10-k, Theta chapter T5b)
 #define JADE_DEV_BOOT_MAIL 30 // `jade.py play --mail`: Route 101 with the Mail Box, a Delibird delivery every 10 steps (G22)
 #define JADE_DEV_BOOT_HOLIDAY 31 // `jade.py play --holiday`: Oldale's Pokémon Center below the nurse, each talk the next holiday's gift (G22-e)
+#define JADE_DEV_BOOT_SIZES 32 // `jade.py play --sizes`: Route 101, a party of fixed sizes, a double battle against XL and S foes (goal 23)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 
 extern const volatile u8 gJadeDevBootMode;

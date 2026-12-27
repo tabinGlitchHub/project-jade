@@ -35,6 +35,7 @@
 #include "constants/songs.h"
 #include "constants/vars.h"
 #include "constants/wild_encounter.h"
+#include "jade_size.h"
 
 
 #define sOverworldEncounterLevel        trainerRange_berryTreeId
@@ -423,6 +424,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     // Project Jade, goal 5b: the park's Pokémon come from its park entry (nature, IVs, shininess).
     if (JadePark_IsParkMap())
     {
+        JadeSize_SetPendingWild(JadeSize_ForOverworldEncounter(owe)); // Project Jade (goal 23): the size seen on the map
         JadePark_StartBattle(localId, speciesId, gender, shiny);
         return;
     }
@@ -430,6 +432,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     // Project Jade (G14): the DexNav target keeps its DexNav rolls (level, perfect IVs, ability, item, moves).
     if (DexNav_TryCreateBattleMon(localId, speciesId, gender, shiny))
     {
+        JadeSize_SetFromOverworldEncounter(&gParties[B_TRAINER_OPPONENT_A][0], owe); // Project Jade (goal 23)
         BattleSetup_StartWildBattle();
         return;
     }
@@ -439,6 +442,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], speciesId, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
+    JadeSize_SetFromOverworldEncounter(&gParties[B_TRAINER_OPPONENT_A][0], owe); // Project Jade (goal 23): as on the map
     
     if (StartWildBattleWithOWE_CheckBattleFrontier(headerId))
         return;

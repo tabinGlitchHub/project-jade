@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "jade_size.h"
 #include "bg.h"
 #include "contest.h"
 #include "data.h"
@@ -2358,6 +2359,8 @@ void AnimTask_HideSwapSprite(u8 taskId)
         dest = animBg.bgTiles;
         CpuCopy32(src, dest, MON_PIC_SIZE);
         LoadBgTiles(1, animBg.bgTiles, 0x800, animBg.tilesOffset);
+        if (!IsContest()) // Project Jade (goal 23): the new picture at its size
+            JadeSize_RedrawBattlerOnBg(gBattleAnimAttacker);
         if (IsContest())
         {
             if (IsSpeciesNotUnown(gContestResources->moveAnim->species) != IsSpeciesNotUnown(gContestResources->moveAnim->targetSpecies))
@@ -2478,6 +2481,8 @@ void AnimTask_TransformMon(u8 taskId)
         dest = animBg.bgTiles;
         CpuCopy32(src, dest, MON_PIC_SIZE);
         LoadBgTiles(1, animBg.bgTiles, 0x800, animBg.tilesOffset);
+        if (!IsContest()) // Project Jade (goal 23): the new picture at its size
+            JadeSize_RedrawBattlerOnBg(gBattleAnimAttacker);
         if (IsContest())
         {
             if (IsSpeciesNotUnown(gContestResources->moveAnim->species) != IsSpeciesNotUnown(gContestResources->moveAnim->targetSpecies))
@@ -3402,6 +3407,8 @@ void AnimTask_RolePlaySilhouette(u8 taskId)
     coord1 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
     coord2 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y);
     spriteId = CreateAdditionalMonSpriteForMoveAnim(species, isBackPic, 0, coord1 + xOffset, coord2, 5, personality, isShiny, gBattleAnimTarget);
+    if (!IsContest()) // Project Jade (goal 23): the target's picture at the target's size
+        SetSpriteJadeScale(spriteId, JadeSize_GetBattlerScale(gBattleAnimTarget), 0);
 
     gSprites[spriteId].oam.priority = priority;
     gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
@@ -5308,6 +5315,8 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
         }
 
         spriteId2 = CreateAdditionalMonSpriteForMoveAnim(species, isBackPic, 0, x, GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y), subpriority, personality, isShiny, gBattleAnimAttacker);
+        if (!IsContest()) // Project Jade (goal 23): the attacker's picture at the attacker's size
+            SetSpriteJadeScale(spriteId2, JadeSize_GetBattlerScale(gBattleAnimAttacker), 0);
         if (gBattleSpritesDataPtr->battlerData[gBattleAnimAttacker].transformSpecies != SPECIES_NONE)
             BlendPalette(OBJ_PLTT_ID(gSprites[spriteId2].oam.paletteNum), 16, 6, RGB_WHITE);
 

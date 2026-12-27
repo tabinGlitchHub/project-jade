@@ -278,6 +278,16 @@ EWRAM_DATA s16 gSpriteCoordOffsetY = 0;
 EWRAM_DATA struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] = {0};
 EWRAM_DATA bool8 gAffineAnimsDisabled = FALSE;
 
+// Project Jade (goal 23): Pokémon sizes. A sprite with a scale here is drawn bigger or smaller through an OAM matrix
+// as the OAM buffer is built (AddScaledSpriteToOamBuffer); the sprite itself (its affine mode, matrix, position and
+// animations) is never changed, so every animation keeps working and is scaled with it. Cleared by ResetSprite.
+EWRAM_DATA static u16 sJadeSpriteScale[MAX_SPRITES] = {0};      // 8.8 fixed point; 0 = drawn as it is
+EWRAM_DATA static s8 sJadeSpriteScaleYShift[MAX_SPRITES] = {0}; // added to y, so a scaled Pokémon keeps its feet in place
+EWRAM_DATA static u8 sJadeSpriteMark[MAX_SPRITES] = {0};        // the owner's tag (a battle Pokémon: its battler + 1)
+EWRAM_DATA static struct OamMatrix sJadeFrameMatrices[OAM_MATRIX_COUNT] = {0};
+EWRAM_DATA static u32 sJadeFrameMatrixMask = 0; // spare matrices given to scaled sprites this frame
+EWRAM_DATA static u32 sJadeUsedMatrices = 0;    // matrices the sprites drawn this frame use themselves
+
 void ResetSpriteData(void)
 {
     ResetOamRange(0, 128);
@@ -388,6 +398,9 @@ void BuildOamBuffer(void)
     oamLoadDisabled = gMain.oamLoadDisabled;
     gMain.oamLoadDisabled = TRUE;
 
+    sJadeUsedMatrices = matrices; // Project Jade (goal 23)
+    sJadeFrameMatrixMask = 0;
+
     for (i = 0, oamIndex = 0; i < toSort; i++)
     {
         if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
@@ -407,6 +420,20 @@ void BuildOamBuffer(void)
             gMain.oamBuffer[base + 1].affineParam = gOamMatrices[i].b;
             gMain.oamBuffer[base + 2].affineParam = gOamMatrices[i].c;
             gMain.oamBuffer[base + 3].affineParam = gOamMatrices[i].d;
+        }
+    }
+
+    // Project Jade (goal 23): the scaled sprites' matrices, written last like the others (an OAM entry copied in
+    // overwrites the matrix part it holds).
+    for (i = 0; sJadeFrameMatrixMask != 0 && i < OAM_MATRIX_COUNT; i++)
+    {
+        if (sJadeFrameMatrixMask & (1u << i))
+        {
+            u32 base = 4 * i;
+            gMain.oamBuffer[base + 0].affineParam = sJadeFrameMatrices[i].a;
+            gMain.oamBuffer[base + 1].affineParam = sJadeFrameMatrices[i].b;
+            gMain.oamBuffer[base + 2].affineParam = sJadeFrameMatrices[i].c;
+            gMain.oamBuffer[base + 3].affineParam = sJadeFrameMatrices[i].d;
         }
     }
 
@@ -638,7 +665,59 @@ void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d)
 
 void ResetSprite(struct Sprite *sprite)
 {
+    u32 id = sprite - gSprites;
+
     *sprite = sDummySprite;
+    if (id < MAX_SPRITES) // Project Jade (goal 23): a new sprite in this slot starts at its own size
+    {
+        sJadeSpriteScale[id] = 0;
+        sJadeSpriteScaleYShift[id] = 0;
+        sJadeSpriteMark[id] = 0;
+    }
+}
+
+// Project Jade (goal 23): a sprite's size. scale is 8.8 fixed point (0x100 = its own size); yShift moves it after
+// scaling (the caller's choice: a Pokémon keeps its feet where they were).
+void SetSpriteJadeScale(u32 spriteId, u32 scale, s32 yShift)
+{
+    if (spriteId >= MAX_SPRITES)
+        return;
+    sJadeSpriteScale[spriteId] = (scale == Q_8_8(1)) ? 0 : scale;
+    sJadeSpriteScaleYShift[spriteId] = (scale == Q_8_8(1)) ? 0 : yShift;
+}
+
+s32 GetSpriteJadeScaleYShift(u32 spriteId)
+{
+    return spriteId < MAX_SPRITES ? sJadeSpriteScaleYShift[spriteId] : 0;
+}
+
+// A copy of a sprite (a move animation's clone of a Pokémon) is drawn at the same size; it is not marked, so the
+// per-frame sync leaves it alone.
+void CopySpriteJadeScale(u32 dstSpriteId, u32 srcSpriteId)
+{
+    if (dstSpriteId >= MAX_SPRITES || srcSpriteId >= MAX_SPRITES)
+        return;
+    sJadeSpriteScale[dstSpriteId] = sJadeSpriteScale[srcSpriteId];
+    sJadeSpriteScaleYShift[dstSpriteId] = sJadeSpriteScaleYShift[srcSpriteId];
+    sJadeSpriteMark[dstSpriteId] = 0;
+}
+
+u32 GetSpriteJadeScale(u32 spriteId)
+{
+    if (spriteId >= MAX_SPRITES || sJadeSpriteScale[spriteId] == 0)
+        return Q_8_8(1);
+    return sJadeSpriteScale[spriteId];
+}
+
+void SetSpriteJadeMark(u32 spriteId, u32 mark)
+{
+    if (spriteId < MAX_SPRITES)
+        sJadeSpriteMark[spriteId] = mark;
+}
+
+u32 GetSpriteJadeMark(u32 spriteId)
+{
+    return spriteId < MAX_SPRITES ? sJadeSpriteMark[spriteId] : 0;
 }
 
 void CalcCenterToCornerVec(struct Sprite *sprite, u8 shape, u8 size, u8 affineMode)
@@ -1788,8 +1867,84 @@ void SetSubspriteTables(struct Sprite *sprite, const struct SubspriteTable *subs
     sprite->subspriteMode = SUBSPRITES_ON;
 }
 
+static inline s32 ClampMatrixParam(s32 value)
+{
+    return value > 0x7FFF ? 0x7FFF : (value < -0x8000 ? -0x8000 : value);
+}
+
+// Project Jade (goal 23): draws a sprite at its Jade scale. Its OAM entry gets a spare matrix (one no sprite holds
+// or uses this frame): the sprite's own matrix divided by the scale, or for a sprite without one, the scale with its
+// flips. A sprite growing past its box becomes double-size, its corner moved so the centre stays. A sprite drawn in
+// parts (an overworld object on a high elevation is cut into strips for priority) is drawn whole, with its first
+// part's priority, since the parts can't be scaled one by one. With no spare matrix it is drawn at its own size.
+static bool32 AddScaledSpriteToOamBuffer(struct Sprite *sprite, u32 id, u8 *oamIndex)
+{
+    struct OamData oam = sprite->oam;
+    u32 scale = sJadeSpriteScale[id];
+    u32 taken = gOamMatrixAllocBitmap | sJadeUsedMatrices | sJadeFrameMatrixMask;
+    s32 slot, inv, a, b, c, d;
+
+    if (oam.affineMode == ST_OAM_AFFINE_ERASE)
+        return FALSE; // hidden
+    for (slot = OAM_MATRIX_COUNT - 1; slot >= 0; slot--)
+    {
+        if (!(taken & (1u << slot)))
+            break;
+    }
+    if (slot < 0)
+        return AddToOamBuffer(oamIndex, &sprite->oam, sprite->copyToObjWin);
+
+    if (sprite->subspriteTables && sprite->subspriteMode != SUBSPRITES_OFF)
+    {
+        const struct SubspriteTable *table = &sprite->subspriteTables[sprite->subspriteTableNum];
+        if (table->subsprites != NULL && sprite->subspriteMode < SUBSPRITES_IGNORE_PRIORITY)
+            oam.priority = table->subsprites[0].priority;
+    }
+
+    inv = 0x10000 / scale; // the matrix maps the screen onto the picture: the inverse of the scale
+    if (oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+    {
+        const struct OamMatrix *own = &gOamMatrices[oam.matrixNum];
+        a = ClampMatrixParam((own->a * inv) >> 8); // an animation shrinking it to nothing is near the s16 limit
+        b = ClampMatrixParam((own->b * inv) >> 8);
+        c = ClampMatrixParam((own->c * inv) >> 8);
+        d = ClampMatrixParam((own->d * inv) >> 8);
+    }
+    else
+    {
+        a = (oam.matrixNum & (1 << 3)) ? -inv : inv; // without affine, matrixNum's bits 3 and 4 are the flips
+        d = (oam.matrixNum & (1 << 4)) ? -inv : inv;
+        b = c = 0;
+    }
+    if (oam.affineMode != ST_OAM_AFFINE_DOUBLE)
+    {
+        if (scale > Q_8_8(1))
+        {
+            oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+            oam.x -= gOamDimensions[oam.shape][oam.size].width / 2;
+            oam.y -= gOamDimensions[oam.shape][oam.size].height / 2;
+        }
+        else
+        {
+            oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        }
+    }
+    oam.matrixNum = slot;
+    oam.y += sJadeSpriteScaleYShift[id];
+    sJadeFrameMatrices[slot].a = a;
+    sJadeFrameMatrices[slot].b = b;
+    sJadeFrameMatrices[slot].c = c;
+    sJadeFrameMatrices[slot].d = d;
+    sJadeFrameMatrixMask |= 1u << slot;
+    return AddToOamBuffer(oamIndex, &oam, sprite->copyToObjWin);
+}
+
 bool8 AddSpriteToOamBuffer(struct Sprite *sprite, u8 *oamIndex)
 {
+    u32 id = sprite - gSprites;
+
+    if (id < MAX_SPRITES && sJadeSpriteScale[id] != 0) // Project Jade (goal 23)
+        return AddScaledSpriteToOamBuffer(sprite, id, oamIndex);
     if (!sprite->subspriteTables || sprite->subspriteMode == SUBSPRITES_OFF)
         return AddToOamBuffer(oamIndex, &sprite->oam, sprite->copyToObjWin);
     else

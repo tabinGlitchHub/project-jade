@@ -1,0 +1,22 @@
+# The `play --sizes` boot (goal 23), after the battle: flee it (Speed set high so Run works), then the XL Aggron
+# follows; walking about Route 101's grass for its visible wild Pokémon.
+wait none
+900 key A
+1000 c gBattleMons[0].speed = gBattleMons[2].speed = 999;
+1005 dump r1005
+1030 key DPAD_DOWN
+1040 key DPAD_RIGHT
+1050 key A
+1100 dump r1100
+1110 repeat 25 6 B
+1300 dump f00_stand
+1310 repeat 18 4 DPAD_DOWN
+1390 dump f01_walked
+1400 repeat 18 4 DPAD_RIGHT
+1480 dump f02_walked
+1490 repeat 18 4 DPAD_UP
+1570 dump f03_walked
+1800 dump f04_later
+2100 dump f05_later
+2400 dump f06_later
+2410 exit

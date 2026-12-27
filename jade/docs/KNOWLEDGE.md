@@ -811,6 +811,29 @@ built per group: `BuildFieldEffects`, `BuildSideEffects(side)`, `BuildPersonalEf
 
 L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the expansion's description box. Its damage estimate is `AI_CalcDamage` with `gAiLogicData->abilities` / `holdEffects` temporarily set to what the player knows (the battle info menu's reveal rules) and restored after; keep it that way rather than a second damage formula, so every engine change shows up in the panel. The estimate also saves and restores `gRngValue`/`gRng2Value` (Present rolls even in a dry run): anything new that calls the damage code outside a real hit must do the same, or opening a menu changes the battle's next roll. In doubles target selection the panel follows the cursor (`JadeMoveInfo_ShowTarget`). It draws on BG2 (alpha-blended) and a BG0 window and puts back every GPU register it touches; a new battle window must stay below BG0 tile 0x3F0 (the panel's BG2 tiles live at VRAM 0x7E00).
 
+### Pokémon sizes (goal 23)
+- Each Pokémon's size (`MON_DATA_JADE_SIZE`, `JADE_SIZE_M/S/L/XL`, 2 bits of `PokemonSubstruct0`) only changes how big
+  its sprite is drawn. The rules are in `src/jade_size.c` (flow 99); the drawing is generic: `SetSpriteJadeScale(spriteId,
+  scale 8.8, yShift)` in `sprite.c` makes `BuildOamBuffer` draw that sprite through a spare OAM matrix (its own matrix
+  divided by the scale, or the scale with its flips), double-size when it grows. The sprite's own affine mode, matrix
+  and position are never changed, so move animations, the send-out grow and the cry animations all run as before,
+  scaled. `ResetSprite` clears it, so a new sprite in the slot starts at its own size.
+- Who gets a scale is decided each frame: `JadeSize_SyncBattleSprites` (in `BattleMainCB2`) for battler sprites marked
+  with `JadeSize_MarkBattlerSprite` where they are created (battle_controllers.c, reshow_battle_screen.c; never the
+  trainer pictures `gBattlerSpriteIds` also holds), `JadeSize_SyncFieldSprites` (in `OverworldBasic`) for Pokémon
+  object events. A new screen that shows a Pokémon sprite needs its own call to scale it.
+- Move animations copy a battler's sprite (`CreateInvisibleSpriteCopy`: the stat-change and metallic shines' masks;
+  `CloneBattlerSpriteWithBlend`: Double Team and others). Both call `CopySpriteJadeScale`, or the effect is drawn at M
+  over a scaled Pokémon and it seems to shrink and grow (user's playtest, 2026-12-27).
+- **monbg:** hundreds of move animations hide a battler's sprite and draw its picture on BG1/BG2 (`MoveBattlerSpriteToBG`),
+  where no matrix applies. `JadeSize_DrawBattlerOnBg` draws it there already scaled (the matrix's own sampling), with
+  tile (0,0) still 32 px left of and above the sprite's centre so every animation's BG offsets stay right; a grown
+  picture spills over the tilemap's wrapped edges (columns 62-63, rows 30-31), cleared again in `ClearBattleAnimBg`.
+  Transform and form changes reload the picture's tiles in vanilla order, so they call `JadeSize_RedrawBattlerOnBg`.
+- Pitfall: `GetIllusionMonPtr` sets the illusion up on first call; per-frame code reads `gBattleStruct->illusion` instead.
+- A grown follower one tile below the player sorts in front of them (lower on screen) and would hide them, so the field
+  sync gives it a subpriority one past the player's.
+
 ### New items
 - Jade items take the ids after TM150 (goal 15 moved TM101-TM150 to 875-924); `ITEMS_COUNT` is the last Jade
   item + 1 and must stay at or below 1023 (`heldItem:10` in the box data). The Eon Flute (874) predates that.
@@ -934,6 +957,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   (Protect for all, Shadow Ball that Gengar knows), 13 berries, all badges, fast options. Open START > BAG (G21).
 - `jade play --holiday` (mode 31, `out/project-jade-holiday.gba`): Oldale's Pokémon Center below the nurse, the bag boot's
   party (`Debug_EventScript_JadeHolidayTest`): each talk gives the next holiday's gift, whatever the date (G22-e).
+- `jade play --sizes` (mode 32, `out/project-jade-sizes.gba`, goal 23): Route 101 like `--battle`, a Lv50 party of fixed sizes
+  (`Debug_EventScript_JadeSizesTest`, `Debug_JadeSizesSetParty`: Aggron XL, Shellder S, Natu L, Rayquaza stored S but drawn L,
+  Diglett M, Wailord XL), badges and fast options, straight into a double wild battle against an XL Aggron and an S Natu
+  (`Debug_JadeSizesSetFoes`). Afterwards the XL Aggron follows. Captures: `jade/tools/shot/sizes_battle.txt`, `sizes_field.txt`.
 - `jade play --evolve` (mode 19, `out/project-jade-evolve.gba`): Route 101, straight into a wild battle against a Lv2
   Wurmple with Bulbasaur and Charmander (Exp. Share) one point short of Lv16 and a Lv10 Pidgey (`Debug_EventScript_JadeEvolveTest`,
   `callnative Debug_JadeSetExpToNextLevel`), 5 Rare Candies, badges, fast options: after the battle two banners, then

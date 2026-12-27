@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_anim.h"
 
 // Project Jade (G10-k): Space Terrain (src/jade_space_terrain.c), on for the whole of any battle in
 // BATTLE_ENVIRONMENT_SPACE (the Theta-Deoxys battle), with permanent sun.
@@ -247,4 +248,20 @@ SINGLE_BATTLE_TEST("Space Terrain: only Delta Stream replaces the sun, which com
         EXPECT_EQ(gBattleWeather, B_WEATHER_SUN_NORMAL);
         EXPECT(gFieldStatuses & STATUS_FIELD_JADE_SPACE);
     }
+}
+
+// A move animation's background blend (Dragon Pulse darkening the screen, a flash) covers the battle background's
+// palettes 1-3, as in vanilla, and the space backdrop's fourth as well. The space change had made every other battle
+// blend palette 2 only, so the player's platform (palette 3) stayed bright (user's playtest, 2026-12-27).
+TEST("A move animation's background blend covers palettes 1-3, and 4 in space (G10-k)")
+{
+    u32 env = gBattleEnvironment;
+
+    gMain.inBattle = TRUE; // not a contest
+    gBattleEnvironment = BATTLE_ENVIRONMENT_GRASS;
+    EXPECT_EQ(GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE), 0xE);
+    gBattleEnvironment = BATTLE_ENVIRONMENT_SPACE;
+    EXPECT_EQ(GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE), 0x1E);
+    gBattleEnvironment = env;
+    gMain.inBattle = FALSE;
 }

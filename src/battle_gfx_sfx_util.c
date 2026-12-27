@@ -30,6 +30,7 @@
 #include "constants/battle_palace.h"
 #include "constants/battle_move_effects.h"
 #include "constants/event_objects.h" // only for SHADOW_SIZE constants
+#include "jade_size.h"
 
 // this file's functions
 static u8 GetBattlePalaceMoveGroup(enum BattlerId battler, enum Move move);
@@ -1273,6 +1274,15 @@ void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)
         invisible = TRUE;
     if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE) // Project Jade (G10-k): no floor in space, so no shadow
         invisible = TRUE;
+
+    // Project Jade (goal 23): the shadow is scaled with its Pokémon, so a big one doesn't look like it floats. Each
+    // half scales about its own centre, so their offsets from the Pokémon scale too and the halves stay joined.
+    if (B_ENEMY_MON_SHADOW_STYLE >= GEN_4 && P_GBA_STYLE_SPECIES_GFX == FALSE)
+    {
+        s32 scale = JadeSize_GetBattlerScale(battler);
+        xOffset = (xOffset * scale) / Q_8_8(1);
+        SetSpriteJadeScale(shadowSprite - gSprites, scale, 0);
+    }
 
     shadowSprite->x = battlerSprite->x + xOffset;
     shadowSprite->x2 = battlerSprite->x2;

@@ -30,6 +30,7 @@
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
 #define tAutoRun data[7] // Project Jade (G21-i)
+#define tSizes data[8] // Project Jade (goal 23): TRUE = Pokémon sizes on
 
 enum
 {
@@ -40,6 +41,7 @@ enum
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
     MENUITEM_AUTORUN, // Project Jade (G21-i)
+    MENUITEM_SIZES, // Project Jade (goal 23)
     // Project Jade, goal 5: read-only rows showing this run's settings. A on one opens a dialogue box
     // that explains it (the Nuzlocke one lists the rules). The list scrolls, OPTION_ROWS_VISIBLE rows
     // at a time.
@@ -72,6 +74,7 @@ enum
 #define YPOS_BUTTONMODE   RowY(MENUITEM_BUTTONMODE)
 #define YPOS_FRAMETYPE    RowY(MENUITEM_FRAMETYPE)
 #define YPOS_AUTORUN      RowY(MENUITEM_AUTORUN)
+#define YPOS_SIZES        RowY(MENUITEM_SIZES)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -92,6 +95,7 @@ static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
 static u8 AutoRun_ProcessInput(u8 selection);
 static void AutoRun_DrawChoices(u8 selection);
+static void Sizes_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
@@ -163,6 +167,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_DIFFICULTY] =
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
     [MENUITEM_AUTORUN]     = COMPOUND_STRING("AUTO RUN"),
+    [MENUITEM_SIZES]       = COMPOUND_STRING("POKéMON SIZES"),
 };
 static const u8 gText_OptionCancel[]   = _("CANCEL");
 static const u8 gText_OptionDifficulty[] = _("DIFFICULTY");
@@ -339,6 +344,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tAutoRun = gSaveBlock2Ptr->optionsAutoRun;
+        gTasks[taskId].tSizes = !gSaveBlock2Ptr->optionsSizesOff;
 
         DrawAllOptionRows(taskId);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
@@ -451,6 +457,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tAutoRun)
                 AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
             break;
+        case MENUITEM_SIZES:
+            previousOption = gTasks[taskId].tSizes;
+            gTasks[taskId].tSizes = AutoRun_ProcessInput(gTasks[taskId].tSizes); // ON or OFF, like AUTO RUN
+
+            if (previousOption != gTasks[taskId].tSizes)
+                Sizes_DrawChoices(gTasks[taskId].tSizes);
+            break;
         default:
             return;
         }
@@ -480,6 +493,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsAutoRun = gTasks[taskId].tAutoRun;
+    gSaveBlock2Ptr->optionsSizesOff = !gTasks[taskId].tSizes;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -756,6 +770,13 @@ static void AutoRun_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_AutoRunOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoRunOff, 198), YPOS_AUTORUN, selection == FALSE);
 }
 
+// Project Jade (goal 23): ON draws each Pokémon at its size (S, M, L, XL), OFF draws them all M.
+static void Sizes_DrawChoices(u8 selection)
+{
+    DrawOptionMenuChoice(gText_AutoRunOn, 104, YPOS_SIZES, selection == TRUE);
+    DrawOptionMenuChoice(gText_AutoRunOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoRunOff, 198), YPOS_SIZES, selection == FALSE);
+}
+
 static void DrawHeaderText(void)
 {
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
@@ -812,6 +833,7 @@ static void DrawAllOptionRows(u8 taskId)
     ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
+    Sizes_DrawChoices(gTasks[taskId].tSizes);
     DrawRunSettingValues();
 }
 

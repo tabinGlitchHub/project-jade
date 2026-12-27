@@ -54,6 +54,8 @@
 //   boot's party and the Mail Box; Delibird comes every 10 steps (a test present while the gift list is empty).
 // - JADE_DEV_BOOT_HOLIDAY: in Oldale's Pokémon Center below the nurse, with the bag boot's party
 //   (Debug_EventScript_JadeHolidayTest, G22-e): each talk with her gives the next holiday's gift, whatever the date.
+// - JADE_DEV_BOOT_SIZES: on Route 101 like the battle boot, running Debug_EventScript_JadeSizesTest (goal 23): a party
+//   of fixed sizes and a double battle against an XL Aggron and an S Natu; then the XL Aggron follows.
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
@@ -125,6 +127,7 @@ extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
 extern const u8 Debug_EventScript_JadeMailTest[];
 extern const u8 Debug_EventScript_JadeHolidayTest[];
+extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
 extern const u8 Debug_EventScript_JadeThetaTest[];
@@ -380,6 +383,13 @@ static void FieldCB_BootHoliday(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootSizes(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSizesTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootEvolve(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeEvolveTest);
@@ -564,6 +574,8 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootMail;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_EVOLVE)
         gFieldCallback = FieldCB_BootEvolve;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_SIZES)
+        gFieldCallback = FieldCB_BootSizes;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_METEOR_RUN)
         gFieldCallback = FieldCB_BootMeteorRun;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_SPACE)

@@ -1,4 +1,4 @@
-# Session handoff (2026-12-25)
+# Session handoff (2026-12-27)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -18,6 +18,34 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-27: Pokémon sizes S/M/L/XL (goal 23, flow 99); committed and pushed, playtested by the user in two rounds
+
+- **What:** each Pokémon has a size, drawn by scaling its one sprite with an affine OAM matrix (no extra graphics). Battle
+  S 0.8 / M 1.0 / L 1.1 / XL 1.15, on the field too (G23-a; first 0.875/1.125/1.25, field XL 1.2). Odds 15/55/20/10 from the personality, so trainer Pokémon
+  are fixed (G23-b). Purely visual (G23-d). Legendaries/mythicals with BST 600+ always L; Theta Deoxys and its formes
+  always M (G23-c). Shadows scale too; the screen edge may cut big sprites. Options > POKéMON SIZES (G23-e).
+- **Save:** 2 bits of `PokemonSubstruct0` (was `unused_04:3`, 0 = M, so old Pokémon read M) and SaveBlock2's last
+  options padding bit (`optionsSizesOff`). No layout change.
+- **How:** `src/sprite.c` applies a per-sprite scale at OAM-build time with a spare matrix (sprite state untouched, so
+  animations keep working); `src/jade_size.c` sets the scales each frame (`BattleMainCB2`, `OverworldBasic`). Battler
+  sprites are marked when made (battle_controllers.c, reshow_battle_screen.c). Visible wild Pokémon hash their size from
+  species/level/spawn and pass it to the battle (wild_encounter_ow.c, jade_park.c). An XL follower walking below the
+  player is drawn behind them, else it hides the player.
+- **Playtest fix (2026-12-27):** move animations' copies of a Pokémon (stat-change shine, Iron Defense, Double Team)
+  were drawn at M, so the Pokémon seemed to shrink and grow; they now copy its scale (`CopySpriteJadeScale`).
+- **Playtest round 2 (2026-12-27):** scales changed to 0.8/1/1.1/1.15; move animations that put a battler on a
+  background (monbg: Dragon Pulse and hundreds more) drew it at M, now scaled (`JadeSize_DrawBattlerOnBg`). Also fixed
+  a Theta-session bug in `GetBattlePalettesMask` (G10-k): outside space, a background blend/flash covered only palette
+  2, so the player's platform stayed bright during Dragon Pulse and the like (test in `test/battle/jade_space_terrain.c`).
+- **Not scaled:** summary/party/PC pictures, icons, contests, reflections.
+- **Test boot:** `play --sizes` (double battle, party of fixed sizes, then the follower on Route 101). Captures:
+  `jade/tools/shot/sizes_battle.txt`, `sizes_field.txt`. Test file `test/jade_size.c` (10 tests).
+- **Build OK; full `check` of the commit alone, on a clean clone, 2026-12-27: 5969 passed, 0 failed, 6393 total** (18 known-failing, 9 expect-failing, 393 TO_DO,
+  the usual 4 assumptions). Move animations checked with every Pokémon forced XL: `test/battle/move_animations/all_anims.c`
+  (leak tests, singles and all four doubles directions, all PASS); a headless sweep of moves 1-307 counted no failed, unscaled
+  or fallback BG picture (harness outside the repo).
+- **Next:** more playtesting by the user; then, if wanted, the summary screen or Pokédex at the Pokémon's size.
 
 ## Session 2026-12-26: Mega Stones in the placer and 512 extra flags (G3-l); committed and pushed
 
