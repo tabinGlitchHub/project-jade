@@ -62,11 +62,13 @@ flight. Replace it at the end of each session.
   (preview: 16% at the wall to 45%, now 30% to solid white), landing spots and the maps themselves.
 - **Was open for the user:** keep the white haze outside the flight area once the gaps look good? It hides most of the new land.
 
-## Session 2026-12-27: Surf foam width and the waterfall climb (G18-c, flow 90); committed and pushed
+## Session 2026-12-27: Surf foam width, the waterfall climb and the top splash (G18-c, flow 90); committed and pushed
 - **Foam:** each direction's foam is the body's width at the waterline plus 2 px a side (`surf_mounts.py` `foam_span`, table
   field `foamW[4]` replacing the unused `foam` index); all 129 mount pictures re-baked. Rider offsets unchanged.
 - **Climb:** `JadeSurf_UpdateMount` while Waterfall climbs: foam phases every 4 frames, 1 px shudder, big-splash spray at the
   foam's ends every 10 frames. Captures `jade/tools/shot/surf_waterfall.txt` / `surf_waterfall_gif.txt` (boot `surf`, needs `auto 30 B`).
+- **Top splash:** when the climb ends, spray at both foam ends, the mount dips and settles
+  (`sTopDip`, 16 frames), a wider pair 8 frames in. Capture `surf_waterfall_top.txt` (frames 420-520; the top is ~456-500).
 - **Not playtested by the user;** seen only in headless captures with Lapras. Check big mounts (Wailord) at the desk.
 
 ## Session 2026-12-27: Pokémon sizes S/M/L/XL (goal 23, flow 99); committed and pushed, playtested by the user in two rounds

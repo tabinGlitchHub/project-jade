@@ -41,6 +41,7 @@ static EWRAM_DATA const struct JadeSurfMount *sMount = NULL;     // the mount be
 static EWRAM_DATA const u16 *sMountPalette = NULL;
 static EWRAM_DATA bool8 sPalettesPending = FALSE;
 static EWRAM_DATA u16 sClimbTimer = 0;                           // frames into a waterfall climb, 0 when not climbing
+static EWRAM_DATA u8 sTopTimer = 0;                              // frames left of the splash at the top, 0 when none
 static EWRAM_DATA struct SpriteTemplate sSprayTemplate = {0};
 
 const struct JadeSurfMount *JadeSurf_Find(enum Species species)
@@ -195,7 +196,11 @@ u32 JadeSurf_CreateMount(s16 x, s16 y)
 // mount and rider shudder a pixel, and spray bursts up at the sides of the foam, one side then the other. The spray uses the
 // big splash of a jump into water; its sprites live only for their animation (32 frames, so about three at once), so a crowded map (Route 119) loses no slot for
 // long, and with no slot or palette free there is simply no spray.
+// At the top (user, 2026-12-27) the mount bursts out: spray at both ends of the foam at once, a second, wider pair a few frames
+// later, and the mount dips and settles as it levels out (sTopDip, one entry per frame).
 #define CLIMB_SPRAY_EVERY 10
+#define TOP_SECOND_BURST  8      // frames after the first burst
+static const s8 sTopDip[] = {1, 2, 3, 3, 3, 2, 2, 1, 1, 1, 0, 0, -1, -1, 0, 0};
 
 static bool32 IsClimbingWaterfall(void)
 {
@@ -221,7 +226,7 @@ static void SpriteCB_ClimbSpray(struct Sprite *sprite)
     sprite->subpriority = mount->subpriority > 0 ? mount->subpriority - 1 : 0;
 }
 
-static void ClimbSpray(struct Sprite *mount, u32 dir, bool32 left)
+static void ClimbSpray(struct Sprite *mount, u32 dir, bool32 left, s32 wider)
 {
     u32 paletteSlot, spriteId;
     bool32 loaded = IndexOfSpritePaletteTag(gSpritePalette_GeneralFieldEffect0.tag) != 0xFF;
@@ -246,7 +251,7 @@ static void ClimbSpray(struct Sprite *mount, u32 dir, bool32 left)
     }
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     // its 16x16 picture standing on the waterline, its middle 2 px inside the end of the foam
-    gSprites[spriteId].sSprayDx = sMount->foamDx[dir] + (left ? -(half - 2) : half - 2);
+    gSprites[spriteId].sSprayDx = sMount->foamDx[dir] + (left ? -(half - 2 + wider) : half - 2 + wider);
     gSprites[spriteId].sSprayDy = sMount->waterline[dir] - sMount->size / 2 - 7;
     gSprites[spriteId].hFlip = left;
     SpriteCB_ClimbSpray(&gSprites[spriteId]);
@@ -296,10 +301,30 @@ void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 
             playerSprite->y2 -= 1;
         }
         if (sClimbTimer % CLIMB_SPRAY_EVERY == 1)
-            ClimbSpray(mount, dir, (sClimbTimer / CLIMB_SPRAY_EVERY) & 1);
+            ClimbSpray(mount, dir, (sClimbTimer / CLIMB_SPRAY_EVERY) & 1, 0);
+        return;
     }
-    else
+    if (sClimbTimer != 0 && dir == DIR_N && bobState == BOB_PLAYER_AND_MON)
     {
-        sClimbTimer = 0;
+        // the climb has just ended: out over the top
+        ClimbSpray(mount, dir, TRUE, 0);
+        ClimbSpray(mount, dir, FALSE, 0);
+        sTopTimer = ARRAY_COUNT(sTopDip);
+    }
+    sClimbTimer = 0;
+    if (sTopTimer != 0)
+    {
+        u32 i = ARRAY_COUNT(sTopDip) - sTopTimer;
+
+        sTopTimer--;
+        if (bobState != BOB_PLAYER_AND_MON)
+            return;
+        mount->y += sTopDip[i];
+        playerSprite->y2 += sTopDip[i];
+        if (i == TOP_SECOND_BURST)
+        {
+            ClimbSpray(mount, dir, TRUE, 4);
+            ClimbSpray(mount, dir, FALSE, 4);
+        }
     }
 }
