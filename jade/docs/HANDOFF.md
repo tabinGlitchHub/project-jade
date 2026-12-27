@@ -35,6 +35,10 @@ flight. Replace it at the end of each session.
   house (`MauvilleCity_House3`, a hermit) behind it. The islet is empty on purpose: 42,12 is kept for a future item. `BOOT_LATI_X` moved to 74.
   Mauville's tileset has no free metatiles left. Surfed both ways, house, Steven's scene, landing and the joins to 119 and 123 tried in a headless run.
   The soaring picture shows the old rocks until the next `soarmap.py --export`.
+- **Routes 107 and 122 (G25-f):** in the project 2026-12-27, committed and pushed. Free spots 107 (31,12) and 122 (51,17) are empty on
+  purpose. Tested in the game: Briney's boat both ways, both routes across and back, Mt. Pyre's door, the cove, soaring; full suite
+  5,970 passed on the last commit plus this change, 6,021 on the whole project plus this change. A save made on Route 122 should be
+  moved to another map first. The soaring picture shows the old rocks until the next `soarmap.py --export`.
 - **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
   `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots
