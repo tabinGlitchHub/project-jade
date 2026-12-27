@@ -1654,6 +1654,9 @@
 #define FLAG_JADE_STATIC_22_HIDE 0x960 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, hidden
 #define FLAG_JADE_STATIC_22_CAUGHT 0x961 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, caught
 // placements apply: extra flags end
+// Hand-given extra flags, from the top of the range down (placements apply leaves any number defined here alone).
+#define FLAG_JADE_KARP_TRADED                       0xB5F // Project Jade (G19-i): the Dewford fisherman traded his shiny Feebas for a shiny XL Magikarp and retired
+#define FLAG_JADE_DAYCARE_DEPOSITED                 0xB5E // Project Jade (G19-i): the player has left a Pokémon at the Route 117 Day-Care at least once (A Hot Delivery)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

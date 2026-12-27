@@ -211,7 +211,11 @@ def free_flags() -> list[int]:
     """The vanilla unused flags below the trainer flags first, then the extra flags (G3-l, user 2026-12-26: those ran out)."""
     low = [int(n, 16) for n in re.findall(r"^#define FLAG_UNUSED_0x(\w+)\s+0x\w+", FLAGS_H.read_text(encoding="utf-8"), re.M)
            if int(n, 16) < TRAINER_FLAGS_START]
-    return low + list(extra_flag_range())
+    text = FLAGS_H.read_text(encoding="utf-8")
+    i, j = text.index(EXTRA_BEGIN) + len(EXTRA_BEGIN), text.index(EXTRA_END)
+    # Extra flags defined by hand (outside the generated block, e.g. G19-i's quest flags) are never given out.
+    hand = {int(n, 16) for n in re.findall(r"^#define FLAG_\w+\s+0x(\w+)\b", text[:i] + text[j:], re.M)}
+    return low + [f for f in extra_flag_range() if f not in hand]
 
 
 def used_flags(registry: dict) -> set[int]:

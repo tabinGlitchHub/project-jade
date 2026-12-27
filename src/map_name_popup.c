@@ -470,6 +470,12 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         SetGpuReg(REG_OFFSET_BG0VOFS, task->tYOffset);
 }
 
+// Project Jade (G19-a): the quest pop-ups wait for the map name's.
+bool32 IsMapNamePopupActive(void)
+{
+    return FuncIsActiveTask(Task_MapNamePopUpWindow);
+}
+
 void HideMapNamePopUpWindow(void)
 {
     if (FuncIsActiveTask(Task_MapNamePopUpWindow))

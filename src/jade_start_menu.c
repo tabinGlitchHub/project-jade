@@ -1,5 +1,6 @@
 #include "global.h"
 #include "jade_start_menu.h"
+#include "jade_quests.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "decompress.h"
@@ -348,6 +349,40 @@ static u8 AddMenuWindow(u8 left, u8 top, u8 width, u8 height, u16 baseBlock)
     return AddWindow(&template);
 }
 
+// Project Jade (G19-a): the current objective (the tracked quest's stage) on the right of the bottom bar, cut short
+// with "..." if it doesn't fit. Only once the quest log exists (the PokéNav).
+static void DrawObjective(u8 windowId, u32 left)
+{
+    static const u8 sText_Ellipsis[] = _("...");
+    u32 quest, right = 234 + BG0_SCROLL_X, width, i;
+    const u8 *objective;
+    u8 text[64];
+
+    if (!JadeQuests_HasLog() || (quest = JadeQuests_GetTracked()) >= JADE_QUEST_COUNT)
+        return;
+    objective = JadeQuests_GetObjective(quest);
+    if (objective == NULL || left + 24 >= right)
+        return;
+    width = right - left - 8;
+    StringCopyN(text, objective, sizeof(text) - 4);
+    text[sizeof(text) - 4] = EOS;
+    if (GetStringWidth(FONT_SMALL_NARROW, text, 0) > width)
+    {
+        for (i = StringLength(text); i > 0; i--)
+        {
+            StringCopy(&text[i], sText_Ellipsis);
+            if (GetStringWidth(FONT_SMALL_NARROW, text, 0) <= width)
+                break;
+        }
+    }
+    i = right - GetStringWidth(FONT_SMALL_NARROW, text, 0);
+    FillWindowPixelRect(windowId, PIXEL_FILL(13), i - 7, 6, 1, 7); // a small orange arrow
+    FillWindowPixelRect(windowId, PIXEL_FILL(13), i - 6, 7, 1, 5);
+    FillWindowPixelRect(windowId, PIXEL_FILL(13), i - 5, 8, 1, 3);
+    FillWindowPixelRect(windowId, PIXEL_FILL(13), i - 4, 9, 1, 1);
+    AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, i, 2, sColors_Bar, TEXT_SKIP_DRAW, text);
+}
+
 void JadeStartMenu_Open(const u8 *icons, const u8 *const *labels, u8 count, u8 cursor,
                         const u8 *topLeft, const u8 *topRight, const u8 *hints)
 {
@@ -408,6 +443,7 @@ void JadeStartMenu_Open(const u8 *icons, const u8 *const *labels, u8 count, u8 c
     FillWindowPixelBuffer(sMenu->bottomWin, PIXEL_FILL(6));
     FillWindowPixelRect(sMenu->bottomWin, PIXEL_FILL(7), 0, 0, 240, 1);
     AddTextPrinterParameterized3(sMenu->bottomWin, FONT_SMALL, 6 + BG0_SCROLL_X, 2, sColors_Bar, TEXT_SKIP_DRAW, hints);
+    DrawObjective(sMenu->bottomWin, 6 + BG0_SCROLL_X + GetStringWidth(FONT_SMALL, hints, 0) + 12);
     PutWindowTilemap(sMenu->bottomWin);
     CopyWindowToVram(sMenu->bottomWin, COPYWIN_GFX);
 

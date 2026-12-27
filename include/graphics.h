@@ -1339,6 +1339,8 @@ extern const u32 gItemIcon_Eviolite[];
 extern const u16 gItemIconPalette_Eviolite[];
 extern const u32 gItemIcon_CondensedWill[]; // Project Jade (G10-c)
 extern const u16 gItemIconPalette_CondensedWill[];
+extern const u32 gItemIcon_Incubator[]; // Project Jade: jade/tools/item_icon.py
+extern const u16 gItemIconPalette_Incubator[];
 extern const u32 gItemIcon_MailBox[]; // Project Jade: jade/tools/item_icon.py
 extern const u16 gItemIconPalette_MailBox[];
 extern const u32 gItemIcon_SpaceSuit[]; // Project Jade: jade/tools/item_icon.py

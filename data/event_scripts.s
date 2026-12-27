@@ -77,6 +77,8 @@
 #include "constants/jade_rogue.h"
 #include "constants/jade_champion.h"
 #include "constants/jade_theta.h"
+#include "constants/jade_quests.h"
+#include "constants/jade_quest_npcs.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
 #include "constants/bxpy.h" 

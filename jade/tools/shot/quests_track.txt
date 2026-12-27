@@ -1,0 +1,4 @@
+# The tracked quest's objective in the start menu's bottom bar (G19-a), on the `play --quests` boot.
+500 c extern void JadeQuests_SetTracked(u32); JadeQuests_SetTracked(46);
+520 key START
+600 dump s01_start_menu

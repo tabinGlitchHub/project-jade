@@ -2136,3 +2136,7 @@ const u16 gItemIconPalette_SpaceSuit[] = INCGFX_U16("graphics/items/icon_palette
 // Project Jade: jade/tools/item_icon.py
 const u32 gItemIcon_MailBox[] = INCGFX_U32("graphics/items/icons/mail_box.png", ".4bpp.smol");
 const u16 gItemIconPalette_MailBox[] = INCGFX_U16("graphics/items/icon_palettes/mail_box.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_Incubator[] = INCGFX_U32("graphics/items/icons/incubator.png", ".4bpp.smol");
+const u16 gItemIconPalette_Incubator[] = INCGFX_U16("graphics/items/icon_palettes/incubator.pal", ".gbapal");

@@ -26,6 +26,7 @@
 #define PALTAG_OPTIONS_PINK 6
 #define PALTAG_OPTIONS_BEIGE 7
 #define PALTAG_OPTIONS_RED 8
+#define PALTAG_OPTIONS_TEAL 9 // Project Jade (G19-a): QUESTS
 
 #define PALTAG_OPTIONS_START PALTAG_OPTIONS_DEFAULT
 
@@ -155,7 +156,7 @@ static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
 {
     {
         .data = gPokenavOptions_Gfx,
-        .size = 0x3400,
+        .size = 0x3800, // Project Jade (G19-a): + quests.png
         .tag = GFXTAG_OPTIONS
     },
     {
@@ -165,6 +166,13 @@ static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
     }
 };
 
+// Project Jade (G19-a): the default palette (Hoenn Map's) with a jade square for QUESTS.
+static const u16 sQuestsOptionPal[16] =
+{
+    RGB(0, 0, 0), RGB(31, 31, 31), RGB(10, 10, 9), RGB(21, 21, 21), RGB(30, 24, 6), RGB(31, 29, 12), RGB(28, 18, 0), RGB(0, 0, 0),
+    RGB(5, 23, 21), RGB(18, 31, 12), RGB(2, 13, 12), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(31, 31, 31),
+};
+
 static const struct SpritePalette sPokenavOptionsSpritePalettes[] =
 {
     {&gPokenavOptions_Pal[0x00], PALTAG_OPTIONS_DEFAULT},
@@ -172,6 +180,7 @@ static const struct SpritePalette sPokenavOptionsSpritePalettes[] =
     {&gPokenavOptions_Pal[0x20], PALTAG_OPTIONS_PINK},
     {&gPokenavOptions_Pal[0x30], PALTAG_OPTIONS_BEIGE},
     {&gPokenavOptions_Pal[0x40], PALTAG_OPTIONS_RED},
+    {sQuestsOptionPal, PALTAG_OPTIONS_TEAL},
     {sMatchCallBlueLightPal, PALTAG_BLUE_LIGHT},
     {}
 };
@@ -190,6 +199,7 @@ static const u16 sOptionsLabelGfx_Cute[]      = {0x120, PALTAG_OPTIONS_PINK - PA
 static const u16 sOptionsLabelGfx_Smart[]     = {0x140, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Tough[]     = {0x160, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Cancel[]    = {0x180, PALTAG_OPTIONS_BEIGE - PALTAG_OPTIONS_START};
+static const u16 sOptionsLabelGfx_Quests[]    = {0x1A0, PALTAG_OPTIONS_TEAL - PALTAG_OPTIONS_START};
 
 struct
 {
@@ -205,6 +215,7 @@ struct
         .gfx = {
             sOptionsLabelGfx_RegionMap,
             sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_Quests,
             sOptionsLabelGfx_SwitchOff
         }
     },
@@ -216,6 +227,7 @@ struct
             sOptionsLabelGfx_RegionMap,
             sOptionsLabelGfx_Condition,
             sOptionsLabelGfx_Ribbons,
+            sOptionsLabelGfx_Quests,
             sOptionsLabelGfx_SwitchOff
         }
     },
@@ -227,18 +239,20 @@ struct
             sOptionsLabelGfx_RegionMap,
             sOptionsLabelGfx_Condition,
             sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_Quests,
             sOptionsLabelGfx_SwitchOff
         }
     },
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] =
     {
-        .yStart = 42,
-        .deltaY = 20,
+        .yStart = 38, // Project Jade (G19-a): six options, clear of the help bar
+        .deltaY = 18,
         .gfx = {
             sOptionsLabelGfx_RegionMap,
             sOptionsLabelGfx_Condition,
             sOptionsLabelGfx_MatchCall,
             sOptionsLabelGfx_Ribbons,
+            sOptionsLabelGfx_Quests,
             sOptionsLabelGfx_SwitchOff
         }
     },
@@ -293,7 +307,8 @@ static const u8 *const sPageDescriptions[] =
     [POKENAV_MENUITEM_CONDITION_SEARCH_CUTE]   = COMPOUND_STRING("Find cute POKéMON."),
     [POKENAV_MENUITEM_CONDITION_SEARCH_SMART]  = COMPOUND_STRING("Find smart POKéMON."),
     [POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH]  = COMPOUND_STRING("Find tough POKéMON."),
-    [POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL] = COMPOUND_STRING("Return to the CONDITION menu.")
+    [POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL] = COMPOUND_STRING("Return to the CONDITION menu."),
+    [POKENAV_MENUITEM_QUESTS]                  = COMPOUND_STRING("Check your quests and requests."),
 };
 
 static const u8 sOptionDescTextColors[]  = {TEXT_COLOR_GREEN, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_GREEN};

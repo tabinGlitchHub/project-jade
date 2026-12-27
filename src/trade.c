@@ -162,6 +162,7 @@ struct InGameTrade {
     u8 otGender;
     u8 sheen;
     enum Species requestedSpecies;
+    bool8 isShiny; // Project Jade (G19-i)
 };
 
 static EWRAM_DATA u8 *sMenuTextTileBuffer = NULL;
@@ -4572,6 +4573,11 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
 
     CreateMon(pokemon, inGameTrade->species, level, inGameTrade->personality, OTID_STRUCT_PRESET(inGameTrade->otId));
     GiveMonInitialMoveset(pokemon);
+    if (inGameTrade->isShiny) // Project Jade (G19-i)
+    {
+        bool32 shiny = TRUE;
+        SetMonData(pokemon, MON_DATA_IS_SHINY, &shiny);
+    }
 
     SetMonData(pokemon, MON_DATA_HP_IV, &inGameTrade->ivs[0]);
     SetMonData(pokemon, MON_DATA_ATK_IV, &inGameTrade->ivs[1]);

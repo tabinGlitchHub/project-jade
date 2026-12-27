@@ -5,7 +5,7 @@ usually built with pixel_icon's shapes and ramps. Keep the body inside 1..22 so 
 colours, and keep colours on the GBA grid (multiples of 8). A recipe may take keyword options (e.g. a tint) to
 compare variants; `draw` calls it with none.
 """
-from pixel_icon import GREEN, RED, STEEL, WHITE, Icon, ell, poly, rect, rrect
+from pixel_icon import GREEN, RED, STEEL, WHITE, YELLOW, Icon, ell, poly, rect, rrect
 
 # Meteorite tints (darkest, dark, base, light), lit from the top left.
 ROCK_TINTS = {
@@ -140,4 +140,25 @@ def mail_box():
     icon.solid(rect(8, 15, 13, 15), STEEL[1])
     icon.solid(rect(20, 6, 20, 15), STEEL[1])   # the flag's pole, up: there is mail
     icon.solid(rect(20, 4, 22, 7), GREEN[1])
+    return icon.image()
+
+
+EGG = ((200, 184, 136), (240, 232, 200), (255, 255, 248))
+HEAT = ((168, 64, 24), (232, 120, 40), (248, 192, 88))
+
+
+def incubator():
+    """Incubator (G19-i): the Day-Care's egg warmer, a glass dome over a Pokémon egg (cream, green spots) on an
+    orange heating base with a glowing strip."""
+    icon = Icon()
+    dome = ell(3, 2, 20, 24) & rect(3, 2, 20, 16)
+    icon.shade(dome, GLASS)
+    icon.solid({(6, 6), (6, 7), (5, 8), (5, 9), (7, 5)}, GLASS[2])  # the glass's glint
+    egg = ell(8, 6, 15, 16)
+    icon.shade(egg, EGG)
+    icon.solid({(10, 9), (11, 9), (10, 10), (13, 12), (14, 12), (13, 13), (10, 14), (11, 14)}, GREEN[1])
+    base = rrect(2, 16, 21, 21, 2)
+    icon.shade(base, HEAT)
+    icon.solid(rect(5, 18, 18, 18), YELLOW[2])  # the warm glow strip
+    icon.solid(rect(3, 16, 20, 16), STEEL[1])   # the dome's metal rim
     return icon.image()

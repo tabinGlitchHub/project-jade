@@ -696,3 +696,24 @@ gSpecials::
 	@ Project Jade (G22-e): holiday gifts (src/jade_holiday.c)
 	def_special JadeHoliday_PrepareGift
 	def_special JadeHoliday_Claim
+	@ Project Jade (G19-a): the quest engine (src/jade_quests.c; macros quest_* in asm/macros/event.inc)
+	def_special JadeQuest_Start
+	def_special JadeQuest_Advance
+	def_special JadeQuest_SetStage
+	def_special JadeQuest_Complete
+	def_special JadeQuest_Fail
+	def_special JadeQuest_GetState
+	def_special JadeQuest_GetStage
+	def_special JadeQuest_DebugCatchUp
+	def_special JadeKarp_CheckShown
+	def_special JadeKarp_HasGyaradosite
+	def_special JadeDaycare_HotDeliveryState
+	def_special JadeDaycare_ManOut
+	def_special JadeDaycare_CheckWarmMon
+	def_special JadeDaycare_TakeWarmMon
+	def_special JadeDaycare_IncubatorInfo
+	def_special JadeDaycare_LeaveEgg
+	def_special JadeDaycare_IncubateDaycareEgg
+	def_special JadeDaycare_TakeHatched
+	def_special JadeDaycare_NextUnhatched
+	def_special JadeDaycare_TakeUnhatched

@@ -790,3 +790,218 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+@ Project Jade (G19-i): There's always a bigger MAGIKARP (src/jade_quest_npcs.c, flow 85). His Magikarp is L
+@ (jade_size.c draws it so); he rewards an XL one once, and offers his shiny Feebas for a shiny XL one, also after the
+@ reward. He is the quest's giver: the log takes it when a talk with him ends, unless that talk already finished it.
+DewfordTown_EventScript_KarpFisherman::
+	lock
+	faceplayer
+	goto_if_set FLAG_JADE_KARP_TRADED, DewfordTown_EventScript_KarpRetired
+	quest_getstate QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	goto_if_ne VAR_RESULT, QUEST_STATE_NONE, DewfordTown_EventScript_KarpAskShow
+	msgbox DewfordTown_Text_KarpIntro, MSGBOX_DEFAULT
+DewfordTown_EventScript_KarpAskShow::
+	msgbox DewfordTown_Text_KarpAskShow, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_KarpDecline
+	chooseboxmon SELECT_PC_MON_TRADE
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, DewfordTown_EventScript_KarpDecline
+	copyvar VAR_0x8008, VAR_0x8004
+	specialvar VAR_RESULT, JadeKarp_CheckShown
+	switch VAR_RESULT
+	case KARP_SMALLER, DewfordTown_EventScript_KarpSmaller
+	case KARP_SAME, DewfordTown_EventScript_KarpSame
+	case KARP_BIGGER, DewfordTown_EventScript_KarpBigger
+	case KARP_SHINY_BIGGER, DewfordTown_EventScript_KarpShinyBigger
+	msgbox DewfordTown_Text_KarpNotKarp, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpDecline::
+	msgbox DewfordTown_Text_KarpDecline, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpSmaller::
+	msgbox DewfordTown_Text_KarpSmaller, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpSame::
+	msgbox DewfordTown_Text_KarpSame, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpBigger::
+	quest_getstate QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	goto_if_eq VAR_RESULT, QUEST_STATE_DONE, DewfordTown_EventScript_KarpBiggerAgain
+	msgbox DewfordTown_Text_KarpBigger, MSGBOX_DEFAULT
+	call DewfordTown_EventScript_KarpReward
+	release
+	end
+
+DewfordTown_EventScript_KarpBiggerAgain::
+	msgbox DewfordTown_Text_KarpBiggerAgain, MSGBOX_DEFAULT
+	release
+	end
+
+@ VAR_RESULT: FALSE if the bag had no room (the quest stays open).
+DewfordTown_EventScript_KarpReward::
+	specialvar VAR_RESULT, JadeKarp_HasGyaradosite
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_EventScript_KarpRewardCandy
+	giveitem ITEM_GYARADOSITE
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_EventScript_KarpBagFull
+	msgbox DewfordTown_Text_KarpGyaradosite, MSGBOX_DEFAULT
+	quest_complete QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	setvar VAR_RESULT, TRUE
+	return
+
+DewfordTown_EventScript_KarpRewardCandy::
+	msgbox DewfordTown_Text_KarpHaveGyaradosite, MSGBOX_DEFAULT
+	giveitem ITEM_RAGE_CANDY_BAR, 10
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_EventScript_KarpBagFull
+	quest_complete QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	setvar VAR_RESULT, TRUE
+	return
+
+DewfordTown_EventScript_KarpBagFull::
+	msgbox DewfordTown_Text_KarpBagFull, MSGBOX_DEFAULT
+	setvar VAR_RESULT, FALSE
+	return
+
+@ The surprise: nothing before this hints at it.
+DewfordTown_EventScript_KarpShinyBigger::
+	quest_getstate QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	goto_if_eq VAR_RESULT, QUEST_STATE_DONE, DewfordTown_EventScript_KarpShinyOffer
+	msgbox DewfordTown_Text_KarpBigger, MSGBOX_DEFAULT
+	call DewfordTown_EventScript_KarpReward
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_EventScript_KarpEnd
+DewfordTown_EventScript_KarpShinyOffer::
+	msgbox DewfordTown_Text_KarpShiny, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_KarpKeepShiny
+	copyvar VAR_0x8004, VAR_0x8008
+	setvar VAR_0x8005, INGAME_TRADE_JADE_FEEBAS
+	special CreateInGameTradePokemon
+	special DoInGameTradeScene
+	setflag FLAG_JADE_KARP_TRADED
+	msgbox DewfordTown_Text_KarpTraded, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpKeepShiny::
+	msgbox DewfordTown_Text_KarpKeepShiny, MSGBOX_DEFAULT
+DewfordTown_EventScript_KarpEnd::
+	release
+	end
+
+DewfordTown_EventScript_KarpRetired::
+	msgbox DewfordTown_Text_KarpRetired, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_EventScript_KarpFishermansMagikarp::
+	lock
+	faceplayer
+	playmoncry SPECIES_MAGIKARP, CRY_MODE_NORMAL
+	msgbox DewfordTown_Text_KarpFishermansMagikarp, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+DewfordTown_Text_KarpIntro:
+	.string "Hah! Take a good look at my MAGIKARP!\p"
+	.string "Fished it out of this very channel.\n"
+	.string "Biggest one in all of HOENN, I'd bet\l"
+	.string "my best rod on it!\p"
+	.string "Eh? You reckon there's a bigger one\n"
+	.string "out there somewhere?\p"
+	.string "Tell you what. Show me a MAGIKARP\n"
+	.string "bigger than mine, and I'll give you\l"
+	.string "something special.$"
+
+DewfordTown_Text_KarpAskShow:
+	.string "Got a MAGIKARP bigger than mine\n"
+	.string "to show me?$"
+
+DewfordTown_Text_KarpDecline:
+	.string "Heh, thought not. Mine's the king\n"
+	.string "of this channel!$"
+
+DewfordTown_Text_KarpNotKarp:
+	.string "That's no MAGIKARP!\n"
+	.string "I only care about MAGIKARP, kid.$"
+
+DewfordTown_Text_KarpSmaller:
+	.string "{STR_VAR_1}, huh?\p"
+	.string "Hah! A tiddler next to mine!\n"
+	.string "Come back with a real whopper.$"
+
+DewfordTown_Text_KarpSame:
+	.string "Hmm… {STR_VAR_1} is about as big\n"
+	.string "as mine.\p"
+	.string "Close, but I said bigger!$"
+
+DewfordTown_Text_KarpBigger:
+	.string "W-what?! {STR_VAR_1} is…\n"
+	.string "bigger than mine!\p"
+	.string "There really is always a bigger\n"
+	.string "MAGIKARP…\p"
+	.string "A deal's a deal.\n"
+	.string "Here, this is yours!$"
+
+DewfordTown_Text_KarpGyaradosite:
+	.string "That stone brings out the fury\n"
+	.string "in a GYARADOS.\p"
+	.string "A MAGIKARP that size deserves it.$"
+
+DewfordTown_Text_KarpHaveGyaradosite:
+	.string "Hold on, you've already got\n"
+	.string "a GYARADOSITE?\p"
+	.string "Then have these instead.\n"
+	.string "Sweet enough to calm any GYARADOS!$"
+
+DewfordTown_Text_KarpBagFull:
+	.string "Your BAG's stuffed full!\n"
+	.string "Make some room and come back.$"
+
+DewfordTown_Text_KarpBiggerAgain:
+	.string "{STR_VAR_1}! Still bigger than\n"
+	.string "mine…\p"
+	.string "I'll hook a bigger one someday,\n"
+	.string "you'll see!$"
+
+DewfordTown_Text_KarpShiny:
+	.string "W-wait a second… That color…\n"
+	.string "{STR_VAR_1} is SHINY?!\p"
+	.string "A SHINY MAGIKARP, and bigger than\n"
+	.string "mine?!\p"
+	.string "… … … …\p"
+	.string "Kid, I've never shown this to anyone.\n"
+	.string "I've got a FEEBAS. A SHINY one.\p"
+	.string "Fished it up one morning I'll never\n"
+	.string "forget.\p"
+	.string "I'd give it to you for {STR_VAR_1}.\n"
+	.string "What do you say? Will you trade?$"
+
+DewfordTown_Text_KarpKeepShiny:
+	.string "Can't blame you. A MAGIKARP like that\n"
+	.string "is one in a million.\p"
+	.string "If you change your mind, show it to\n"
+	.string "me again.$"
+
+DewfordTown_Text_KarpTraded:
+	.string "Look at it… A SHINY MAGIKARP, bigger\n"
+	.string "than any I've ever caught.\p"
+	.string "Take good care of my FEEBAS, kid.$"
+
+DewfordTown_Text_KarpRetired:
+	.string "I've seen it all now.\n"
+	.string "A SHINY MAGIKARP, bigger than mine…\p"
+	.string "I reckon it's time I hung up my rod.\n"
+	.string "I'll just sit here and watch the water.$"
+
+DewfordTown_Text_KarpFishermansMagikarp:
+	.string "The fisherman's MAGIKARP.\n"
+	.string "It's a big one!\p"
+	.string "It flops about, very proud of itself.$"

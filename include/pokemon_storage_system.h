@@ -1,12 +1,26 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
+#include "constants/jade_quest_npcs.h" // Project Jade (G19-i): JADE_INCUBATOR_SLOTS
+
 #define TOTAL_BOXES_COUNT       14
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 #define MAX_FUSION_STORAGE      4
+
+// Project Jade (G19-i, A Hot Delivery): the Day-Care man's incubator. At the end of PokemonStorage, whose sectors had
+// room (a save from before it loads these as empty). An egg hatches here as the player walks, at the Incubator's
+// speed; the player collects it hatched for 1000, or before that for the share of the warming it has had
+// (src/jade_quest_npcs.c).
+struct JadeIncubator
+{
+    struct BoxPokemon eggs[JADE_INCUBATOR_SLOTS];
+    u8 startCycles[JADE_INCUBATOR_SLOTS]; // the egg's cycles left when he took it
+    u16 stepCounter;
+    u16 unused;
+};
 
 /*
             COLUMNS
@@ -24,6 +38,7 @@ struct PokemonStorage
     /*0x8344*/ u8 boxNames[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
     /*0x83C2*/ u8 boxWallpapers[TOTAL_BOXES_COUNT];
     /*0x8432*/ struct Pokemon fusions[MAX_FUSION_STORAGE];
+    struct JadeIncubator jadeIncubator; // Project Jade (G19-i)
 };
 
 extern struct PokemonStorage *gPokemonStoragePtr;

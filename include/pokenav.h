@@ -162,7 +162,12 @@ enum
     POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
     POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
     POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
+    POKENAV_MENUITEM_QUESTS, // Project Jade (G19-a): opens the quest log (src/jade_quest_log.c)
 };
+
+// Project Jade (G19-a): the QUESTS item (src/pokenav_menu_handler.c)
+bool32 Pokenav_TakeOpenQuestLog(void);
+void Pokenav_SetCursorOnQuests(void);
 
 // Max menu options (condition search uses 6)
 #define MAX_POKENAV_MENUITEMS 6

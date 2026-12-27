@@ -843,6 +843,33 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
 - Pitfall: `GetIllusionMonPtr` sets the illusion up on first call; per-frame code reads `gBattleStruct->illusion` instead.
 - A grown follower one tile below the player sorts in front of them (lower on screen) and would hide them, so the field
   sync gives it a subpriority one past the player's.
+- A map object can have a fixed size: `sSizedObjects` in `jade_size.c` (map, local id, size); the Dewford
+  fisherman's Magikarp is L (G19-i).
+
+### Quests (G19, flow 85)
+- **Data:** the user writes quests on `jade.py quests` (`jade/input/quests.json`); `jade.py quests apply` compiles them
+  into `src/data/jade_quests.h` and `include/constants/jade_quests.h`. `QUEST_*` is the quest's place in the file and
+  its save slot: `jade/data/quest_ids.json` remembers the order and `apply` refuses a change to it (new quests go at
+  the end). After editing quests.json by hand, the user reloads the page if it is open. Condition kinds the engine
+  knows are in `compile_cond` (`quest_apply.py`); free-text ("other") conditions it knows are the `CUSTOM` list;
+  anything else becomes "a script finishes it" and `quests check` says so.
+- **Engine** (`src/jade_quests.c`): state in SaveBlock1's `jadeQuests` (appended, 252 B). Hooks:
+  `JadeQuests_OnTalk` (field_control_avatar.c, both places that set `gSpecialVar_LastTalked`), `JadeQuests_OnStep`,
+  `JadeQuests_OnScriptEnd` (script.c), `JadeQuests_FieldUpdate` and `JadeQuests_HidePopup` (overworld.c,
+  `DoCB1_Overworld`). An NPC giver's quest is taken when a talk with that object (map + local id) ends while it is
+  unlocked, unless its last stage is done by then (never logged). A script can always start, set, finish or fail one
+  (`quest_*` macros); a quest finished by script without being taken is never logged either. Rewards are the
+  quest's script's job. Pop-ups need `FLAG_SYS_POKENAV_GET`; old saves and test boots catch up silently
+  (`special JadeQuest_DebugCatchUp` in a boot script).
+- **Log** (`src/jade_quest_log.c`): PokéNav main menu > QUESTS (`POKENAV_MENUITEM_QUESTS`, the button's art
+  `graphics/pokenav/options/quests.png`, teal palette tag 9); the PokéNav shuts down, the log runs as its own
+  screen and returns to the PokéNav with the cursor on QUESTS. Styled with `jade_settings_ui` (the Options menu's
+  look). The tracked objective also shows in the start menu's bottom bar (`jade_start_menu.c: DrawObjective`).
+- **The user's quests' people** (`src/jade_quest_npcs.c`, G19-i): the Dewford Magikarp fisherman (`DewfordTown`
+  scripts; the shiny Feebas is `INGAME_TRADE_JADE_FEEBAS`, `InGameTrade.isShiny` is Jade's) and the Route 117
+  Day-Care man's A Hot Delivery and incubator (`data/scripts/day_care.inc`; `struct JadeIncubator` at the end of
+  PokemonStorage; `Daycare_MakeEgg` builds the Day-Care's egg without giving it). Hand-given extra flags sit at the
+  top of the G3-l range, below `// placements apply: extra flags end`; `placements apply` never gives those out.
 
 ### New items
 - Jade items take the ids after TM150 (goal 15 moved TM101-TM150 to 875-924); `ITEMS_COUNT` is the last Jade
@@ -861,7 +888,7 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   the bag's background and on black | two vanilla icons for scale): look at it before going on. Then
   `wire ITEM_X <file_name>` writes the `INCGFX` lines, the externs and the item's `iconPic`/`iconPalette`.
   `audit` lists items still borrowing another item's icon outside the shared families (potions, mints, plates…);
-  it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare), Meteor Sample and Space Suit (drawn, G10-k),
+  it should print 0. Done so far: Eon Flute (adapted from ORAS), Cosmic Rune (drawn: a meteorite with a psychic-pink theta; `ROCK_TINTS` holds the rock tints to compare), Meteor Sample and Space Suit (drawn, G10-k), Incubator (drawn: an egg under a glass dome on a heated base, G19-i),
   Red and Blue Orbs (re-adapted from the 80x80 art, `--colors 12`, saturation 1.1/1.4). The orbs overwrite the
   expansion's own `red_orb`/`blue_orb` files: on an upstream merge that touches them, keep ours.
 - **Mints in the shops** (G3-k): the 21 mints (`ITEM_LONELY_MINT`..`ITEM_SERIOUS_MINT`, the expansion's) cost 3,000

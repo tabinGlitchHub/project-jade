@@ -84,6 +84,11 @@
 // - JADE_DEV_BOOT_HOME: Sky Pillar's summit at 14,8 (the take-off spot), the chapter's vars set before the warp so
 //   the summit sets itself up at PROVEN; its script puts the field as the take-off leaves it and plays the way home
 //   on black and the home scene (G10-k, Theta chapter T8).
+// - JADE_DEV_BOOT_KARP: in Dewford below the Magikarp fisherman (G19-i, Debug_EventScript_JadeKarpTest): Magikarp M,
+//   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
+// - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
+//   stay and the 200 steps set before the warp; Debug_EventScript_JadeDaycareTest): a Flame Body Slugma holding
+//   Charcoal and an egg one cycle from hatching, to give the Slugma, then leave the egg in his incubator.
 // - JADE_DEV_BOOT_LATI: the same cleared game on Route 118, two steps below Steven's trigger, with his
 //   scene not seen yet (Debug_EventScript_JadeLatiTest, goal 13): walk up for Steven, the Latis, Southern Island.
 
@@ -95,10 +100,12 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon_storage_system.h"
 #include "script.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "task.h"
+#include "constants/jade_quest_npcs.h"
 #include "constants/jade_theta.h"
 #include "constants/maps.h"
 #include "constants/species.h"
@@ -127,6 +134,9 @@ extern const u8 Debug_EventScript_JadeBagTest[];
 extern const u8 Debug_EventScript_JadeEvolveTest[];
 extern const u8 Debug_EventScript_JadeMailTest[];
 extern const u8 Debug_EventScript_JadeHolidayTest[];
+extern const u8 Debug_EventScript_JadeQuestTest[];
+extern const u8 Debug_EventScript_JadeKarpTest[];
+extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -376,6 +386,27 @@ static void FieldCB_BootMail(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootQuests(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeQuestTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootKarp(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeKarpTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootDaycare(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeDaycareTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootHoliday(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeHolidayTest);
@@ -430,6 +461,26 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, BOOT_ROGUE_X, BOOT_ROGUE_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootRogue;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_KARP)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 10, 1);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootKarp;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_DAYCARE)
+    {
+        u32 i;
+        // Before the warp: Route 117's map script puts the man outside the fence when his request is ready.
+        for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE04_GET; i++)
+            FlagSet(i);
+        FlagSet(FLAG_JADE_DAYCARE_DEPOSITED);
+        VarSet(VAR_JADE_HOT_DELIVERY_STEPS, HOT_DELIVERY_STEPS);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE117), MAP_NUM(MAP_ROUTE117), WARP_ID_NONE, 47, 7);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootDaycare;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_HOLIDAY)
@@ -572,6 +623,8 @@ void JadeDev_OnNewGame(void)
         gFieldCallback = FieldCB_BootBag;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_MAIL)
         gFieldCallback = FieldCB_BootMail;
+    else if (gJadeDevBootMode == JADE_DEV_BOOT_QUESTS)
+        gFieldCallback = FieldCB_BootQuests;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_EVOLVE)
         gFieldCallback = FieldCB_BootEvolve;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_SIZES)

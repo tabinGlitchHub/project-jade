@@ -3143,3 +3143,48 @@
 	.2byte \partnerId
 	waitstate
 	.endm
+
+	@ Project Jade (G19-a): the quest engine (src/jade_quests.c). Quests are QUEST_* (constants/jade_quests.h).
+	@ Most quests need none of these: stages finish by themselves when their conditions hold. A quest finished
+	@ with quest_complete before it was ever started is never shown in the log (done on the spot).
+
+	@ Takes a quest (shows it in the log with a pop-up). VAR_RESULT: TRUE if it was taken now.
+	.macro quest_start quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_Start
+	.endm
+
+	@ The current stage is done; after the last one the quest is complete.
+	.macro quest_advance quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_Advance
+	.endm
+
+	@ Moves a quest to a stage (0 = the first); the stage count completes it.
+	.macro quest_setstage quest:req, stage:req
+	setvar VAR_0x8004, \quest
+	setvar VAR_0x8005, \stage
+	special JadeQuest_SetStage
+	.endm
+
+	.macro quest_complete quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_Complete
+	.endm
+
+	.macro quest_fail quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_Fail
+	.endm
+
+	@ VAR_RESULT: QUEST_STATE_NONE, _ACTIVE, _DONE, _FAILED or _PAUSED
+	.macro quest_getstate quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_GetState
+	.endm
+
+	@ VAR_RESULT: the current stage (0 = the first)
+	.macro quest_getstage quest:req
+	setvar VAR_0x8004, \quest
+	special JadeQuest_GetStage
+	.endm

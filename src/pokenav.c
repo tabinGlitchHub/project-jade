@@ -7,6 +7,7 @@
 #include "palette.h"
 #include "pokemon_storage_system.h"
 #include "pokenav.h"
+#include "jade_quests.h"
 
 #define LOOPED_TASK_DECODE_STATE(action) (action - 5)
 
@@ -48,6 +49,7 @@ static void Task_RunLoopedTask_LinkMode(u8);
 static void Task_RunLoopedTask(u8);
 static void Task_Pokenav(u8);
 static void CB2_InitPokenavForTutorial(void);
+static void CB2_ReturnToPokenavQuests(void);
 
 const struct PokenavCallbacks PokenavMenuCallbacks[15] =
 {
@@ -330,6 +332,13 @@ void CB2_InitPokeNav(void)
     }
 }
 
+// Project Jade (G19-a): back from the quest log, with the cursor on QUESTS.
+static void CB2_ReturnToPokenavQuests(void)
+{
+    Pokenav_SetCursorOnQuests();
+    CB2_InitPokeNav();
+}
+
 void OpenPokenavForTutorial(void)
 {
     SetMainCallback2(CB2_InitPokenavForTutorial);
@@ -493,7 +502,9 @@ static void Task_Pokenav(u8 taskId)
 
             FreeMenuHandlerSubstruct1();
             FreePokenavResources();
-            if (calledFromScript)
+            if (Pokenav_TakeOpenQuestLog()) // Project Jade (G19-a)
+                JadeQuestLog_Open(CB2_ReturnToPokenavQuests);
+            else if (calledFromScript)
                 SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             else
                 SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);

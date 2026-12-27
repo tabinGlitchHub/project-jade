@@ -21,6 +21,8 @@ enum InGameTradeID
     INGAME_TRADE_ELECTRODE,
     INGAME_TRADE_TANGELA,
     INGAME_TRADE_SEEL,
+    // Project Jade (G19-i): the Dewford fisherman's shiny Feebas, for a shiny XL Magikarp
+    INGAME_TRADE_JADE_FEEBAS,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

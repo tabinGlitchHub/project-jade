@@ -19,6 +19,34 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-27: the quest system (G19-a) and the user's first two quests (G19-i, flow 85); committed and pushed 2026-12-27, not playtested by the user
+
+- **What:** the engine (`src/jade_quests.c`) reads `jade/input/quests.json` through `jade.py quests apply`
+  (`jade/tools/quest_apply.py` → `src/data/jade_quests.h`, `include/constants/jade_quests.h`; `jade/data/quest_ids.json`
+  pins the order = save slots). Pop-ups (NEW QUEST/REQUEST, stage, COMPLETE, FAILED) once the PokéNav is had; PokéNav >
+  QUESTS opens the log (`src/jade_quest_log.c`: MAIN/SIDE/REQUESTS tabs, a quest's page, START tracks); the tracked
+  objective shows in the start menu's bottom bar. Script macros `quest_start/advance/setstage/complete/fail/getstate/getstage`.
+- **Save layout (told to the user):** `struct JadeQuestSave` (252 B) appended to SaveBlock1 (15580 of 15872 B);
+  `struct JadeIncubator` (328 B) appended to PokemonStorage (34472 B, sectors hold 35712). Old saves load zeros and catch up silently.
+- **The user's quests (G19-i):** There's always a bigger MAGIKARP (new fisherman `LOCALID_DEWFORD_KARP_FISHERMAN` at
+  Dewford 10,0, his L Magikarp at 9,0 drawn L by `sSizedObjects` in `jade_size.c`; Gyaradosite or 10 Rage Candy Bars;
+  shiny XL → `INGAME_TRADE_JADE_FEEBAS`, shiny, Modest, XL; then `FLAG_JADE_KARP_TRADED`). A Hot Delivery (Route 117
+  Day-Care man; `VAR_JADE_HOT_DELIVERY_STEPS`, `FLAG_JADE_DAYCARE_DEPOSITED`; new key item `ITEM_INCUBATOR` 930 with a
+  drawn icon; the incubator service with 4 eggs, 1000 each hatched; an unhatched egg costs its share of the warming, rounded up to 50). Code `src/jade_quest_npcs.c`, scripts in
+  `data/maps/DewfordTown/scripts.inc`, `data/scripts/day_care.inc`, `data/maps/Route117/scripts.inc`.
+  quests.json got their stages, descriptions and the Incubator reward (the user should reload the quests page).
+- **Tags:** ROADMAP already had G19-b (the anime quests), so the user's quests are **G19-i**.
+- **Boots and captures:** `play --quests`, `--karp`, `--daycare`; `shot quests quests.txt`, `shot quests quests_track.txt`,
+  `shot karp karp.txt` (request, decline → NEW REQUEST, XL → reward → REQUEST COMPLETE), `shot karp karp_trade.txt`
+  (the shiny Feebas trade, retirement), `shot daycare daycare.txt` (request, Slugma, Incubator, egg left, hatched, paid), `shot daycare daycare_takeback.txt` (an
+  unhatched egg taken back for 35% = 350).
+  The shot folder is named after the steps file. Every step of both quests looked right in the captures.
+- **Tests:** `test/jade_quests.c` (7), `test/jade_quest_npcs.c` (7), `test/save.c` sizes. Full `check` 2026-12-27: 6021 passed,
+  0 failed (4 assumption skips: Revelation Dance x2, Leek, AI Focus Energy, none ours).
+- **Next:** the user's playtest (sound, timing, the log by hand); more of the user's quests as they come; the anime
+  quests (G19-b/e/f) and rogue reports (G19-c) still need building; the quest page's fetch and cutscene forms are only
+  read as notes so far (a script does the work).
+
 ## Session 2026-12-27 (parallel session): map editor page (goal 25, flow 96); committed and pushed, not playtested by the user
 
 - **What:** `jade.py mapedit` (port 8774): redraw, lengthen and add overworld maps. `jade/tools/mapedit.py`, `mapedit/index.html`.

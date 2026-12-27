@@ -14,6 +14,7 @@
 #include "overworld.h"
 #include "menu.h"
 #include "pokedex.h"
+#include "jade_quests.h"
 #include "constants/rgb.h"
 
 extern const u8 gText_DexNational[];
@@ -49,6 +50,7 @@ static const u32 sDiplomaTiles[] = INCGFX_U32("graphics/diploma/tiles.png", ".4b
 
 void CB2_ShowDiploma(void)
 {
+    JadeQuests_ForceStageDone(QUEST_SIDE_HOENN_DEX, 1); // Project Jade (G19-g): "Visit the game designer"
     SetVBlankCallback(NULL);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
     SetGpuReg(REG_OFFSET_BG3CNT, 0);

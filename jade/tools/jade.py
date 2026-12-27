@@ -24,7 +24,7 @@ Commands
                with recommended tiles and patches; jade/input/soar_paint.json.
     mapedit    Local page to redraw, lengthen and add overworld maps (goal 25); drafts in jade/input/maps/.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
-    quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
+    quests     Local page to write quests (main, side, requests) and world encounters; `quests apply` puts them in the game.
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
                --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
     play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --cozmo, --spacecenter, --briefing, --zinnia, --roar, --meteorrun, --ride, --space, --theta, --home, --fresh, --state FILE).
@@ -1045,6 +1045,9 @@ def cmd_mail(a):
 
 def cmd_quests(a):
     sys.path.insert(0, str(JADE / "tools"))
+    if a.action:
+        import quest_apply
+        sys.exit(quest_apply.run(a.action == "apply"))
     import quests
     quests.serve(a.port, not a.no_open)
 
@@ -1251,7 +1254,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "quests": 34, "karp": 35, "daycare": 36}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1452,7 +1455,8 @@ def main():
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--file", help="gift file to use instead of jade/input/mail.json")
     p.set_defaults(fn=cmd_mail)
-    p = sub.add_parser("quests", help="goal 17: local web page to write quests and world encounters (jade/input/quests.json)")
+    p = sub.add_parser("quests", help="G19: local web page to write quests and world encounters (jade/input/quests.json); quests apply writes them into the game")
+    p.add_argument("action", nargs="?", choices=["apply", "check"], help="without one: open the page")
     p.add_argument("--port", type=int, default=8772)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.set_defaults(fn=cmd_quests)
@@ -1525,6 +1529,12 @@ def main():
                    help="new game on Route 101 with a varied party, an egg, TMs and berries: the bag's party panel (G21)")
     p.add_argument("--mail", action="store_true",
                    help="new game on Route 101 with the Mail Box: Delibird brings a present every 10 steps (G22)")
+    p.add_argument("--quests", action="store_true",
+                   help="new game on Route 101 with the PokéNav, quests in the log and three quest pop-ups on the way (G19-a)")
+    p.add_argument("--karp", action="store_true",
+                   help="new game in Dewford below the Magikarp fisherman, with Magikarp M, XL and shiny XL (G19-i)")
+    p.add_argument("--daycare", action="store_true",
+                   help="new game on Route 117 below the Day-Care man with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)")
     p.add_argument("--holiday", action="store_true",
                    help="new game in Oldale's Pokémon Center: each talk with the nurse gives the next holiday's gift (G22-e)")
     p.add_argument("--sizes", action="store_true",

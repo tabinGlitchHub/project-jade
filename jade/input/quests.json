@@ -2695,6 +2695,10 @@
      {
       "item": "ITEM_TM_STRENGTH",
       "qty": 1
+     },
+     {
+      "item": "ITEM_DESTINY_KNOT",
+      "qty": 1
      }
     ],
     "money": 0,
@@ -4243,7 +4247,13 @@
    },
    "unlock": {
     "mode": "all",
-    "items": [],
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER",
+      "set": "set"
+     }
+    ],
     "note": ""
    },
    "pause": {
@@ -5548,8 +5558,13 @@
    },
    "unlock": {
     "mode": "all",
-    "items": [],
-    "note": ""
+    "items": [
+     {
+      "type": "onMap",
+      "map": "MAP_SEALED_CHAMBER_OUTER_ROOM"
+     }
+    ],
+    "note": "Taken in the outer room, where the braille is (engine: on entering the map)."
    },
    "pause": {
     "mode": "all",
@@ -5696,6 +5711,240 @@
    },
    "notes": "In the log once acquired: the player reads the braille in the Sealed Chamber's outer room. Vanilla: the game's own scripts run all of this; the quest only tracks their flags. Kept as a quest although nobody asks for it (user, 2026-12-22).",
    "origin": "vanilla"
+  },
+  {
+   "id": "QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP",
+   "category": "request",
+   "title": "There's always a bigger MAGIKARP",
+   "summary": "Show the fisherman a MAGIKARP bigger than his",
+   "description": "A fisherman in Dewford Town is proud of the big MAGIKARP sitting next to him. He'll give a prize to anyone who shows him a MAGIKARP even bigger than his.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_DEWFORD_TOWN",
+     "tiles": [
+      [
+       10,
+       0
+      ]
+     ],
+     "mode": "tile",
+     "obj": 6,
+     "objGfx": "OBJ_EVENT_GFX_FISHERMAN"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "talkTo",
+      "ptr": {
+       "map": "",
+       "tiles": [],
+       "mode": "tile"
+      }
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": {
+    "kind": "mon",
+    "variants": [
+     {
+      "items": [],
+      "mon": {
+       "nature": "",
+       "shiny": "either",
+       "species": "SPECIES_MAGIKARP"
+      },
+      "reward": ""
+     }
+    ],
+    "deliverTo": "giver",
+    "consume": false,
+    "validity": {
+     "mode": "none",
+     "value": 0
+    },
+    "expiredOutcome": "nothing",
+    "dialogue": {}
+   },
+   "stages": [
+    {
+     "objective": "Show the fisherman a MAGIKARP bigger than his",
+     "pointers": [
+      {
+       "map": "MAP_DEWFORD_TOWN",
+       "tiles": [
+        [
+         10,
+         0
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The fisherman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_GYARADOSITE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "if player already has gyaradosite, he gives ragecandybars x10."
+   },
+   "notes": "the fisherman wants to see magikarp bigger than his L size magikarp which is visible and sitting next to him in the overworld. additionally if a player shows him a shiny XL magikarp, he gets excited and offers to trade for his shiny feebas. but this is a surprise trade so he never indicates anything.\nplayer's can get a rewards successfully only once, but can still show shiny magikarp if the quest has already been completed. after trading the fisherman talks about retiring because he has seen it all."
+  },
+  {
+   "id": "QUEST_A_HOT_DELIVERY",
+   "category": "side",
+   "title": "A Hot delivery",
+   "summary": "Bring the Day-Care man a warm POKéMON",
+   "description": "The Day-Care man on Route 117 keeps his customers' EGGS warm, but his old bones aren't as warm as they used to be. He wants a POKéMON with MAGMA ARMOR or FLAME BODY to come and live at the DAY-CARE.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "map": "MAP_ROUTE117",
+     "tiles": [
+      [
+       47,
+       4
+      ]
+     ],
+     "mode": "tile",
+     "obj": 3,
+     "objGfx": "OBJ_EVENT_GFX_OLD_MAN"
+    },
+    "offer": "the quest is given by the old man after gym 4, and after you have given him the pokemon to raise at least once, after 200 steps he comes out in his position when he has an egg, but this time he gives you a pokemon delivery request, he asks for a pokemon that can provide  better warm to the eggs that they incubate for their costumers. (he wants any pokemon with magma armor or flame body) he takes away that pokemon after a confirmation from player. upon receiving the pokemon he gives out a custom item called 'Incubator' which does the same thing as having a pokemon with those ability and makes hatching pokemon much easier. he also now accepts request to store/incubate any 4 eggs you give him or that he found when breeding pokemon. for a cost of 1000 pokedollar per egg when accepting the hatched pokemon back. "
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "badge",
+      "count": 4
+     },
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_HOT_DELIVERY_STEPS",
+      "op": "≥",
+      "value": 200
+     }
+    ],
+    "note": "4 badges, a Pokémon left at the Day-Care at least once, then 200 steps (counted by src/jade_quest_npcs.c); he waits outside the fence"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": {
+    "kind": "items",
+    "variants": [
+     {
+      "items": [],
+      "mon": {
+       "nature": "",
+       "shiny": "either"
+      },
+      "reward": ""
+     }
+    ],
+    "deliverTo": "giver",
+    "consume": true,
+    "validity": {
+     "mode": "none",
+     "value": 0
+    },
+    "expiredOutcome": "fail",
+    "dialogue": {}
+   },
+   "stages": [
+    {
+     "objective": "Give the Day-Care man a POKéMON with MAGMA ARMOR or FLAME BODY",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE117",
+       "tiles": [
+        [
+         47,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The Day-Care man"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_INCUBATOR",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "He also keeps up to four of your EGGS warm."
+   },
+   "notes": ""
   }
  ],
  "encounters": []

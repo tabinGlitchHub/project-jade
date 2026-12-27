@@ -1211,7 +1211,26 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
-    }
+    },
+    // Project Jade (G19-i, There's always a bigger MAGIKARP): the Dewford fisherman's shiny Feebas, offered only for a
+    // shiny XL Magikarp. Modest; its personality also makes it XL (jade_size.c).
+    [INGAME_TRADE_JADE_FEEBAS] =
+    {
+        .nickname = _("Feebas"),
+        .species = SPECIES_FEEBAS,
+        .ivs = {31, 20, 31, 20, 31, 31},
+        .abilityNum = 0,
+        .otId = 51203,
+        .conditions = {5, 30, 5, 5, 5},
+        .personality = 0x1171,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("ANGUS"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_MAGIKARP,
+        .isShiny = TRUE,
+    },
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

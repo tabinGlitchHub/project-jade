@@ -1163,6 +1163,29 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// Project Jade (G19-a): quest progress (src/jade_quests.c, include/jade_quests.h).
+#define JADE_QUEST_CAPACITY 192 // quests the save has room for; quests are only appended
+#define JADE_QUEST_TIMERS   8
+
+struct JadeQuestTimer
+{
+    u8 quest;     // quest + 1, 0 = free
+    u8 isCooldown;
+    u16 start;    // stepCounter when its stage started, or the day it was finished (cooldown)
+};
+
+// SaveBlock1 jadeQuests (appended at its end: older saves load it as zero, and the first update then catches up
+// silently from their flags).
+struct JadeQuestSave
+{
+    u8 state[JADE_QUEST_CAPACITY];     // status (bits 0-2, enum JadeQuestStatus) | stage << 3
+    u8 unseen[JADE_QUEST_CAPACITY / 8]; // new or changed since the log last showed it
+    u8 tracked;                        // quest + 1 shown as the current objective; 0 = the newest Main quest
+    u8 version;                        // JADE_QUEST_SAVE_VERSION once caught up
+    u16 stepCounter;
+    struct JadeQuestTimer timers[JADE_QUEST_TIMERS];
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1281,6 +1304,9 @@ struct SaveBlock1
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
+    // Project Jade (G19-a): quest progress. Kept last: saves from before it load it as zero (the save code clears a
+    // sector before writing it), and the quest engine then catches up silently from the flags.
+    struct JadeQuestSave jadeQuests;
     // sizeof: 0x3???
 };
 

@@ -269,6 +269,7 @@ void StoreSelectedPokemonInDaycare(void)
         mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     }
     StorePokemonInEmptyDaycareSlot(mon, &gSaveBlock1Ptr->daycare);
+    FlagSet(FLAG_JADE_DAYCARE_DEPOSITED); // Project Jade (G19-i): A Hot Delivery waits for a first stay
     if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
         Free(mon);
 }
@@ -1002,7 +1003,8 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
     return eggSpecies;
 }
 
-static void _GiveEggFromDaycare(struct DayCare *daycare)
+// Project Jade (G19-i): split from _GiveEggFromDaycare, so the egg can go into the Day-Care man's incubator.
+static bool32 BuildDaycareEgg(struct DayCare *daycare, struct Pokemon *eggOut)
 {
     struct Pokemon egg;
     enum Species species;
@@ -1010,7 +1012,7 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
     bool8 isEgg;
 
     if (GetDaycareCompatibilityScore(daycare) == PARENTS_INCOMPATIBLE)
-        return;
+        return FALSE;
 
     species = DetermineEggSpeciesAndParentSlots(daycare, parentSlots);
     if (P_INCENSE_BREEDING < GEN_9)
@@ -1023,10 +1025,28 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
 
     isEgg = TRUE;
     SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
+    *eggOut = egg;
+    return TRUE;
+}
+
+static void _GiveEggFromDaycare(struct DayCare *daycare)
+{
+    struct Pokemon egg;
+
+    if (!BuildDaycareEgg(daycare, &egg))
+        return;
     gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1] = egg;
     CompactPartySlots();
     CalculatePlayerPartyCount();
     RemoveEggFromDayCare(daycare);
+}
+
+bool32 Daycare_MakeEgg(struct Pokemon *egg)
+{
+    if (!FlagGet(FLAG_PENDING_DAYCARE_EGG) || !BuildDaycareEgg(&gSaveBlock1Ptr->daycare, egg))
+        return FALSE;
+    RemoveEggFromDayCare(&gSaveBlock1Ptr->daycare);
+    return TRUE;
 }
 
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation)
@@ -1130,10 +1150,16 @@ static inline u32 GetEggCycleLength(void)
     }
 }
 
+u32 Daycare_GetEggCycleLength(void)
+{
+    return GetEggCycleLength();
+}
+
 static u32 GetEggCyclesToSubtract(void)
 {
     u32 result = 1;
-    if (DoesPartyHaveIncubatorMon())
+    // Project Jade (G19-i): the Incubator (A Hot Delivery's reward) works as Flame Body; the two don't add up.
+    if (DoesPartyHaveIncubatorMon() || CheckBagHasItem(ITEM_INCUBATOR, 1))
         result += 1;
     return result;
 }

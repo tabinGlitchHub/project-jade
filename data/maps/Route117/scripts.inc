@@ -44,7 +44,11 @@ Route117_EventScript_DaycareMonMaxCompatibility: @ facing; walk in place
 	return
 
 Route117_EventScript_TryMoveDayCareMan::
+	@ Project Jade (G19-i): also out with A Hot Delivery's request, or an egg hatched in his incubator.
+	specialvar VAR_RESULT, JadeDaycare_ManOut
+	goto_if_eq VAR_RESULT, TRUE, Route117_EventScript_MoveDayCareMan
 	goto_if_unset FLAG_PENDING_DAYCARE_EGG, Route117_EventScript_StopMoveDayCareMan
+Route117_EventScript_MoveDayCareMan::
 	setobjectxyperm LOCALID_DAYCARE_MAN, 47, 6
 Route117_EventScript_StopMoveDayCareMan::
 	return

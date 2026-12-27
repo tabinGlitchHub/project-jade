@@ -205,6 +205,7 @@ void NewGameInitData(void)
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
+    memset(&gPokemonStoragePtr->jadeIncubator, 0, sizeof(gPokemonStoragePtr->jadeIncubator)); // Project Jade (G19-i): the Day-Care man's eggs
     DeactivateAllRoamers();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();

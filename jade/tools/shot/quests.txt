@@ -1,0 +1,30 @@
+# The quest engine (G19-a) on the `play --quests` boot: three pop-ups as the setup script ends, then the PokéNav's
+# QUESTS, the log's tabs and a quest's page, and back to the PokéNav.
+30 dump p01_popup_new
+130 dump p02_popup_hold
+240 dump p03_popup_second
+430 dump p04_popup_third
+700 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+820 dump n01_pokenav
+830 key DPAD_DOWN
+840 key DPAD_DOWN
+850 key DPAD_DOWN
+880 dump n02_on_quests
+890 key A
+1000 dump q01_main
+1010 key R
+1040 dump q02_side
+1050 key A
+1080 dump q03_side_page
+1090 key B
+1100 key DPAD_DOWN
+1120 dump q04_side_row2
+1130 key R
+1160 dump q05_requests
+1170 key A
+1200 dump q06_request_page
+1210 key B
+1220 key START
+1250 dump q07_tracked
+1260 key B
+1400 dump n03_back

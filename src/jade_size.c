@@ -9,6 +9,8 @@
 #include "sprite.h"
 #include "wild_encounter_ow.h"
 #include "constants/event_objects.h"
+#include "constants/map_event_ids.h"
+#include "constants/maps.h"
 
 // Project Jade, goal 23: Pokémon sizes (flow 99, ROADMAP G23). Every Pokémon is S, M, L or XL; nothing changes but how
 // big its normal sprite is drawn, through an OAM matrix (sprite.c: SetSpriteJadeScale). Purely visual (G23-d): Heavy
@@ -39,6 +41,25 @@ static const u16 sScales[JADE_SIZE_COUNT] =
 };
 
 EWRAM_DATA static u8 sPendingWildSize = 0; // + 1; 0 = none
+
+// G19-i: map objects drawn at a set size: a quest giver's prize Pokémon (the Dewford fisherman's L Magikarp).
+static const struct { u8 mapGroup; u8 mapNum; u8 localId; u8 size; } sSizedObjects[] =
+{
+    {MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), LOCALID_DEWFORD_KARP, JADE_SIZE_L},
+};
+
+static u32 GetMapObjectSize(const struct ObjectEvent *obj)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSizedObjects); i++)
+    {
+        if (obj->mapGroup == sSizedObjects[i].mapGroup && obj->mapNum == sSizedObjects[i].mapNum
+         && obj->localId == sSizedObjects[i].localId)
+            return sSizedObjects[i].size;
+    }
+    return JADE_SIZE_M;
+}
 
 // The same personality always gives the same size. The personality's bits also decide the nature, gender, ability
 // and shininess, so they are mixed first (Fibonacci hashing) for a size that doesn't follow any of them.
@@ -237,7 +258,7 @@ void JadeSize_SyncFieldSprites(void)
         }
         else
         {
-            size = JadeSize_Shown(species, JADE_SIZE_M);
+            size = JadeSize_Shown(species, GetMapObjectSize(obj));
         }
         scale = JadeSize_FieldScale(size);
         // An overworld Pokémon stands on the bottom of its frame: the bottom stays on the tile.

@@ -7,7 +7,7 @@ ROM from source), not by hex-editing the .gba.
 **Start with [jade/docs/flows/README.md](jade/docs/flows/README.md)**: Mermaid flowcharts of every
 system (project map, dev pipeline, run lifecycle, Nuzlocke rules, frame loop/battle speed) with built/todo/open status. They are
 the compact version of the docs below. When behaviour or a decision changes, update the matching flow
-in the same change. `py jade/tools/jade.py flows` renders them all to `out/flows.html`.
+in the same change. `~/AppData/Local/Python/bin/python.exe jade/tools/jade.py flows` renders them all to `out/flows.html`.
 
 Then read [jade/docs/HANDOFF.md](jade/docs/HANDOFF.md): what the last session left in flight and what
 comes next. Rewrite it at the end of a session.
@@ -40,17 +40,22 @@ files whose content differs, judged from `git status` plus the last sync's dirty
 (`jade/data/sync_state.json`). It never touches unchanged files, so make stays incremental. Full
 build from scratch takes about 2 minutes.
 
+Run Python as `~/AppData/Local/Python/bin/python.exe` (works in Bash and PowerShell), not `py` or `python`: on this PC
+those go through Windows' app installer and start an update check on every run (measured 2026-12-27). Where another doc says
+`py jade/tools/...`, use this path too. The user can still type `py`.
+
 ```
-py jade/tools/jade.py build            # incremental build -> out/project-jade.gba, then refreshes gamedata.json
-py jade/tools/jade.py build --clean    # full rebuild
-py jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file (exact .c path) or a test-name prefix, not a folder
-py jade/tools/jade.py play [--build] [--battle|--rogue|--dexnav|--riki|--granite|--net|--meteor|--shelly|--hideout|--pillar|--sooto|--lisia|--soar|--lati|--deoxys|--bag|--evolve|--meteorrun|--ride|--space|--theta|--home|--mail|--holiday|--sizes]   # launch the ROM in mGBA; --battle boots into a test battle, --rogue into the rogue Zorua test, --dexnav into Route 102's grass with DexNav ready, --riki at Riki's door after the first sail to Dewford, --soar outside the League holding the champion title with the Eon Flute, --deoxys into a double battle to try Theta Deoxys's Cosmic Reversion, --bag with a varied party, TMs and berries, --evolve into a battle that brings two Pokémon to their evolution level, --meteorrun straight into the Theta chapter's meteor run on Hard, --ride on Sky Pillar's summit after Zinnia's battle, a full party, for Rayquaza joining and the take-off (then the meteor run and the space cutscene), --space straight into the space cutscene, --theta into the cutscene and the Theta-Deoxys battle, --mail onto Route 101 with the Mail Box and a Delibird delivery every 10 steps, --holiday into Oldale's Pokémon Center where each talk with the nurse gives the next holiday's gift, --home onto Sky Pillar's summit as after the catch, for the way home and the home scene, --sizes into a double battle with Pokémon of fixed sizes (goal 23) (KNOWLEDGE.md §5)
-py jade/tools/jade.py shot bag jade/tools/shot/bag_tm.txt   # headless screen captures of a boot ROM -> out/shots/<name>/*.png
-py jade/tools/jade.py mail             # page for Delibird's mail gifts -> jade/input/mail.json; `mail check`, `mail apply` writes src/data/jade_mail_gifts.h (flow 98)
-py jade/tools/jade.py mapedit          # page to redraw, lengthen and add overworld maps; drafts in jade/input/maps/, "Put into the game" writes data/ and moves every position that depends on the size (flow 96)
-py -X utf8 jade/tools/soar_kit.py pack | check ZIP | apply ZIP | remove   # soaring map redesign with Claude Design: pack in out/soar_kit.zip, a returned delivery checked for seams and applied (flow 60, G13-h)
-py -I jade/tools/item_icon.py adapt <png> <name> | draw <recipe> | wire ITEM_X <name> | audit   # every Jade item gets its own Emerald-style icon, unasked (KNOWLEDGE.md "New items")
-py jade/tools/battleinfo_icons.py export   # battle info menu icons/chrome -> graphics/jade/battle_info/ + src/data/jade_battle_info_gfx.h (flow 95 §6)
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py build            # incremental build -> out/project-jade.gba, then refreshes gamedata.json
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py build --clean    # full rebuild
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py check            # full test suite (~11 min); --filter test/save.c for one file (exact .c path) or a test-name prefix, not a folder
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py play [--build] [--battle|--rogue|--dexnav|--riki|--granite|--net|--meteor|--shelly|--hideout|--pillar|--sooto|--lisia|--soar|--lati|--deoxys|--bag|--evolve|--meteorrun|--ride|--space|--theta|--home|--mail|--holiday|--sizes|--quests|--karp|--daycare]   # launch the ROM in mGBA; --battle boots into a test battle, --rogue into the rogue Zorua test, --dexnav into Route 102's grass with DexNav ready, --riki at Riki's door after the first sail to Dewford, --soar outside the League holding the champion title with the Eon Flute, --deoxys into a double battle to try Theta Deoxys's Cosmic Reversion, --bag with a varied party, TMs and berries, --evolve into a battle that brings two Pokémon to their evolution level, --meteorrun straight into the Theta chapter's meteor run on Hard, --ride on Sky Pillar's summit after Zinnia's battle, a full party, for Rayquaza joining and the take-off (then the meteor run and the space cutscene), --space straight into the space cutscene, --theta into the cutscene and the Theta-Deoxys battle, --mail onto Route 101 with the Mail Box and a Delibird delivery every 10 steps, --holiday into Oldale's Pokémon Center where each talk with the nurse gives the next holiday's gift, --home onto Sky Pillar's summit as after the catch, for the way home and the home scene, --sizes into a double battle with Pokémon of fixed sizes (goal 23), --quests onto Route 101 with quest pop-ups and the PokéNav's QUESTS log, --karp below the Dewford Magikarp fisherman, --daycare below the Route 117 Day-Care man with A Hot Delivery's request (flow 85) (KNOWLEDGE.md §5)
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py shot bag jade/tools/shot/bag_tm.txt   # headless screen captures of a boot ROM -> out/shots/<name>/*.png
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py quests apply     # jade/input/quests.json (the `quests` page) -> src/data/jade_quests.h; `quests check` lists what a script must finish (flow 85)
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py mail             # page for Delibird's mail gifts -> jade/input/mail.json; `mail check`, `mail apply` writes src/data/jade_mail_gifts.h (flow 98)
+~/AppData/Local/Python/bin/python.exe jade/tools/jade.py mapedit          # page to redraw, lengthen and add overworld maps; drafts in jade/input/maps/, "Put into the game" writes data/ and moves every position that depends on the size (flow 96)
+~/AppData/Local/Python/bin/python.exe -X utf8 jade/tools/soar_kit.py pack | check ZIP | apply ZIP | remove   # soaring map redesign with Claude Design: pack in out/soar_kit.zip, a returned delivery checked for seams and applied (flow 60, G13-h)
+~/AppData/Local/Python/bin/python.exe -I jade/tools/item_icon.py adapt <png> <name> | draw <recipe> | wire ITEM_X <name> | audit   # every Jade item gets its own Emerald-style icon, unasked (KNOWLEDGE.md "New items")
+~/AppData/Local/Python/bin/python.exe jade/tools/battleinfo_icons.py export   # battle info menu icons/chrome -> graphics/jade/battle_info/ + src/data/jade_battle_info_gfx.h (flow 95 §6)
 ```
 
 - Always build with `DINFO=1` (jade.py does). It adds DWARF debug info to the ELF only, which

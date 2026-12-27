@@ -1924,6 +1924,26 @@ void Debug_JadeKeepPartyMons(struct ScriptContext *ctx)
     CalculatePlayerPartyCount();
 }
 
+// Project Jade (G19-i): the Magikarp fisherman's test boot (Debug_EventScript_JadeKarpTest): Zigzagoon, then Magikarp
+// M, XL and shiny XL.
+void Debug_JadeKarpSetParty(struct ScriptContext *ctx)
+{
+    static const u8 sizes[4] = {JADE_SIZE_M, JADE_SIZE_M, JADE_SIZE_XL, JADE_SIZE_XL};
+
+    for (u32 i = 0; i < ARRAY_COUNT(sizes); i++)
+    {
+        u32 size = sizes[i];
+        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_JADE_SIZE, &size);
+    }
+}
+
+// Project Jade (G19-i): the Day-Care test boot: the egg (third) one egg cycle from hatching.
+void Debug_JadeDaycareSetParty(struct ScriptContext *ctx)
+{
+    u32 cycles = 1;
+    SetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_FRIENDSHIP, &cycles);
+}
+
 // Project Jade (goal 23): the sizes test boot (data/scripts/debug.inc: Debug_EventScript_JadeSizesTest). The party
 // in order: Aggron XL, Shellder S, Natu L, Rayquaza S (drawn L: a locked legendary), Diglett M, Wailord XL.
 void Debug_JadeSizesSetParty(struct ScriptContext *ctx)

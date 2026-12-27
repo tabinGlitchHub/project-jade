@@ -47,6 +47,8 @@
 #include "constants/trainer_hill.h"
 #include "jade_champion.h"
 #include "jade_mail.h"
+#include "jade_quests.h"
+#include "jade_quest_npcs.h"
 #include "jade_theta.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
@@ -353,6 +355,7 @@ const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatil
 
     gSelectedObjectEvent = objectEventId;
     gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+    JadeQuests_OnTalk(gSpecialVar_LastTalked); // Project Jade (G19-a): a talk with a quest giver can give its quest
     gSpecialVar_Facing = direction;
     return GetObjectEventScriptPointerByObjectEventId(objectEventId);
 }
@@ -408,6 +411,7 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
 
     gSelectedObjectEvent = objectEventId;
     gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
+    JadeQuests_OnTalk(gSpecialVar_LastTalked); // Project Jade (G19-a): a talk with a quest giver can give its quest
 
     if (PlayerHasFollowerNPC() && objectEventId == GetFollowerNPCObjectId())
         script = GetFollowerNPCScriptPointer();
@@ -763,6 +767,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     IncrementRematchStepCounter();
     IncrementDaycareSteps();
     UpdateFriendshipStepCounter();
+    JadeQuests_OnStep(); // Project Jade (G19-a)
+    JadeQuestNpcs_OnStep(); // Project Jade (G19-i)
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
 

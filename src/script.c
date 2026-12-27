@@ -14,6 +14,7 @@
 #include "field_message_box.h"
 
 #include "dexnav.h"
+#include "jade_quests.h"
 
 #define RAM_SCRIPT_MAGIC 51
 
@@ -295,6 +296,7 @@ bool8 ScriptContext_RunScript(void)
     {
         sGlobalScriptContextStatus = CONTEXT_SHUTDOWN;
         UnlockPlayerFieldControls();
+        JadeQuests_OnScriptEnd(); // Project Jade (G19-a): a talk that ended can give a quest; flags may have changed
         return FALSE;
     }
 

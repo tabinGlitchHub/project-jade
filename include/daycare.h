@@ -24,6 +24,8 @@ void TriggerPendingDaycareEgg(void);
 void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation);
 void GiveEggFromDaycare(void);
+bool32 Daycare_MakeEgg(struct Pokemon *egg); // Project Jade (G19-i): the pending egg, built but not given
+u32 Daycare_GetEggCycleLength(void);         // Project Jade (G19-i)
 bool8 ShouldEggHatch(void);
 enum Species GetSelectedMonNicknameAndSpecies(void);
 void GetDaycareMonNicknames(void);

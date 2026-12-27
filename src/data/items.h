@@ -14820,6 +14820,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_MailBox,
         .iconPalette = gItemIconPalette_MailBox,
     },
+
+    [ITEM_INCUBATOR] = // Project Jade (G19-i): A Hot Delivery's reward
+    {
+        .name = ITEM_NAME("Incubator"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "From the Day-Care.\n"
+            "Eggs in the party\n"
+            "hatch as fast as\n"
+            "with Flame Body."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Incubator,
+        .iconPalette = gItemIconPalette_Incubator,
+    },
 };
 
 #undef ITEM_NAME

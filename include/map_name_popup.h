@@ -7,6 +7,7 @@
 
 // Exported ROM declarations
 void HideMapNamePopUpWindow(void);
+bool32 IsMapNamePopupActive(void); // Project Jade (G19-a)
 void ShowMapNamePopup(void);
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader);
 void MapNamePopUp_DrawThemedPlate(u8 windowId, mapsec_u16_t mapsec, u16 frameTile);

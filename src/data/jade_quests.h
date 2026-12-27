@@ -1,0 +1,1423 @@
+// Project Jade (G19-a): the quests. Written by `jade.py quests apply` from jade/input/quests.json (the page
+// `jade.py quests`) and jade/tools/quest_apply.py. Do not edit by hand. Included by src/jade_quests.c.
+
+static const struct JadeQuestCond sQ0_S0_Ok[] = {{JQC_FLAG, 0, FLAG_ADVENTURE_STARTED, 1}};
+static const struct JadeQuestCond sQ0_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RESCUED_BIRCH, 1}};
+static const struct JadeQuestCond sQ0_S2_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_POKEMON_GET, 1}};
+static const struct JadeQuestStage sQ0_Stages[] =
+{
+    {COMPOUND_STRING("Meet the neighbours next door"), {sQ0_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Save Prof. Birch on Route 101"), {sQ0_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Choose your first Pokémon"), {sQ0_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ1_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_01_NEW_HOME, 0}};
+static const struct JadeQuestCond sQ1_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_RIVAL_ROUTE103, 1}};
+static const struct JadeQuestCond sQ1_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_POKEDEX_GET, 1}};
+static const struct JadeQuestCond sQ1_S2_Ok[] = {{JQC_VAR, 1, VAR_LITTLEROOT_TOWN_STATE, 4}};
+static const struct JadeQuestStage sQ1_Stages[] =
+{
+    {COMPOUND_STRING("Battle your rival on Route 103"), {sQ1_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Get the Pokédex from Prof. Birch"), {sQ1_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Say goodbye to Mom in Littleroot"), {sQ1_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ1_Items[] = {{ITEM_POKE_BALL, 5}};
+
+static const struct JadeQuestCond sQ2_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_02_RIVAL, 0}};
+static const struct JadeQuestCond sQ2_S0_Ok[] = {{JQC_FLAG, 0, FLAG_HIDE_PETALBURG_CITY_WALLY, 1}};
+static const struct JadeQuestCond sQ2_S1_Ok[] = {{JQC_VAR, 1, VAR_PETALBURG_CITY_STATE, 3}};
+static const struct JadeQuestStage sQ2_Stages[] =
+{
+    {COMPOUND_STRING("Visit Dad at the Petalburg Gym"), {sQ2_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Help Wally catch his first Pokémon"), {sQ2_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ3_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_03_DAD, 0}};
+static const struct JadeQuestCond sQ3_S0_Ok[] = {{JQC_FLAG, 0, FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT, 1}};
+static const struct JadeQuestCond sQ3_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE01_GET, 1}};
+static const struct JadeQuestStage sQ3_Stages[] =
+{
+    {COMPOUND_STRING("Help the Devon researcher in Petalburg Woods"), {sQ3_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Roxanne at the Rustboro Gym"), {sQ3_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ3_Items[] = {{ITEM_TM_ROCK_TOMB, 1}};
+
+static const struct JadeQuestCond sQ4_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_04_STONE_BADGE, 0}};
+static const struct JadeQuestCond sQ4_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECOVERED_DEVON_GOODS, 1}};
+static const struct JadeQuestCond sQ4_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RETURNED_DEVON_GOODS, 1}};
+static const struct JadeQuestCond sQ4_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_POKENAV, 1}};
+static const struct JadeQuestStage sQ4_Stages[] =
+{
+    {COMPOUND_STRING("Chase the thief into Rusturf Tunnel"), {sQ4_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Return the goods to the Devon researcher"), {sQ4_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Meet the president of Devon"), {sQ4_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ4_Items[] = {{ITEM_GREAT_BALL, 1}};
+
+static const struct JadeQuestCond sQ5_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_05_DEVON_GOODS, 0}};
+static const struct JadeQuestCond sQ5_S0_Ok[] = {{JQC_FLAG, 0, FLAG_MR_BRINEY_SAILING_INTRO, 1}};
+static const struct JadeQuestCond sQ5_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE02_GET, 1}};
+static const struct JadeQuestCond sQ5_S2_Ok[] = {{JQC_FLAG, 0, FLAG_DELIVERED_STEVEN_LETTER, 1}};
+static const struct JadeQuestStage sQ5_Stages[] =
+{
+    {COMPOUND_STRING("Sail to Dewford with Mr. Briney"), {sQ5_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Brawly at the Dewford Gym"), {sQ5_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Give the letter to Steven in Granite Cave"), {sQ5_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ5_Items[] = {{ITEM_TM_STEEL_WING, 1}, {ITEM_TM_POWER_UP_PUNCH, 1}};
+
+static const struct JadeQuestCond sQ6_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_06_LETTER, 0}};
+static const struct JadeQuestCond sQ6_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DELIVERED_DEVON_GOODS, 1}};
+static const struct JadeQuestCond sQ6_S1_Ok[] = {{JQC_VAR, 1, VAR_ROUTE110_STATE, 1}};
+static const struct JadeQuestStage sQ6_Stages[] =
+{
+    {COMPOUND_STRING("Deliver the parts at the Oceanic Museum"), {sQ6_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Battle your rival on Route 110"), {sQ6_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ6_Items[] = {{ITEM_DOWSING_MACHINE, 1}};
+
+static const struct JadeQuestCond sQ7_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_07_DEVON_PARTS, 0}};
+static const struct JadeQuestCond sQ7_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_WALLY_MAUVILLE, 1}};
+static const struct JadeQuestCond sQ7_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE03_GET, 1}};
+static const struct JadeQuestStage sQ7_Stages[] =
+{
+    {COMPOUND_STRING("Battle Wally outside the Mauville Gym"), {sQ7_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Wattson at the Mauville Gym"), {sQ7_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ7_Items[] = {{ITEM_TM_SHOCK_WAVE, 1}};
+
+static const struct JadeQuestCond sQ8_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_08_DYNAMO_BADGE, 0}};
+static const struct JadeQuestCond sQ8_S0_Ok[] = {{JQC_FLAG, 0, FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA, 1}};
+static const struct JadeQuestCond sQ8_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, 1}};
+static const struct JadeQuestCond sQ8_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_METEORITE, 1}};
+static const struct JadeQuestStage sQ8_Stages[] =
+{
+    {COMPOUND_STRING("Follow Team Magma to Meteor Falls"), {sQ8_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop Maxie at the top of Mt. Chimney"), {sQ8_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Take the meteorite from the machine"), {sQ8_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ8_Items[] = {{ITEM_METEORITE, 1}};
+
+static const struct JadeQuestCond sQ9_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_09_CHIMNEY, 0}};
+static const struct JadeQuestCond sQ9_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE04_GET, 1}};
+static const struct JadeQuestCond sQ9_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GO_GOGGLES, 1}};
+static const struct JadeQuestStage sQ9_Stages[] =
+{
+    {COMPOUND_STRING("Beat Flannery at the Lavaridge Gym"), {sQ9_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Get the Go-Goggles from your rival"), {sQ9_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ9_Items[] = {{ITEM_TM_OVERHEAT, 1}, {ITEM_GO_GOGGLES, 1}};
+
+static const struct JadeQuestCond sQ10_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_10_HEAT_BADGE, 0}};
+static const struct JadeQuestCond sQ10_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE05_GET, 1}};
+static const struct JadeQuestCond sQ10_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_SURF, 1}};
+static const struct JadeQuestStage sQ10_Stages[] =
+{
+    {COMPOUND_STRING("Beat Dad at the Petalburg Gym"), {sQ10_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit Wally's family"), {sQ10_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ10_Items[] = {{ITEM_TM_FACADE, 1}};
+
+static const struct JadeQuestCond sQ11_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_11_BALANCE_BADGE, 0}};
+static const struct JadeQuestCond sQ11_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_CASTFORM, 1}};
+static const struct JadeQuestCond sQ11_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_FLY, 1}};
+static const struct JadeQuestStage sQ11_Stages[] =
+{
+    {COMPOUND_STRING("Drive Team Aqua out of the Weather Institute"), {sQ11_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Battle your rival on Route 119"), {sQ11_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const u16 sQ11_Mons[] = {SPECIES_CASTFORM};
+
+static const struct JadeQuestCond sQ12_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_12_WEATHER, 0}};
+static const struct JadeQuestCond sQ12_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_DEVON_SCOPE, 1}};
+static const struct JadeQuestCond sQ12_S1_Ok[] = {{JQC_FLAG, 0, FLAG_KECLEON_FLED_FORTREE, 1}};
+static const struct JadeQuestCond sQ12_S2_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE06_GET, 1}};
+static const struct JadeQuestStage sQ12_Stages[] =
+{
+    {COMPOUND_STRING("Find Steven on Route 120"), {sQ12_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Reveal the Kecleon in Fortree"), {sQ12_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Winona at the Fortree Gym"), {sQ12_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ12_Items[] = {{ITEM_TM_AERIAL_ACE, 1}, {ITEM_DEVON_SCOPE, 1}};
+
+static const struct JadeQuestCond sQ13_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_13_FEATHER_BADGE, 0}};
+static const struct JadeQuestCond sQ13_S0_Ok[] = {{JQC_FLAG, 0, FLAG_MET_RIVAL_LILYCOVE, 1}};
+static const struct JadeQuestCond sQ13_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_RED_OR_BLUE_ORB, 1}};
+static const struct JadeQuestStage sQ13_Stages[] =
+{
+    {COMPOUND_STRING("Meet your rival in Lilycove"), {sQ13_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Reach the summit of Mt. Pyre"), {sQ13_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ13_Items[] = {{ITEM_MAGMA_EMBLEM, 1}};
+
+static const struct JadeQuestCond sQ14_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_14_ORBS, 0}};
+static const struct JadeQuestCond sQ14_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS, 1}};
+static const struct JadeQuestCond sQ14_S1_Ok[] = {{JQC_FLAG, 0, FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, 1}};
+static const struct JadeQuestStage sQ14_Stages[] =
+{
+    {COMPOUND_STRING("Find the hideout on Jagged Pass"), {sQ14_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Reach Groudon before Maxie does"), {sQ14_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ15_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_15_MAGMA_HIDEOUT, 0}};
+static const struct JadeQuestCond sQ15_S0_Ok[] = {{JQC_FLAG, 0, FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, 1}};
+static const struct JadeQuestStage sQ15_Stages[] =
+{
+    {COMPOUND_STRING("Search the Aqua Hideout"), {sQ15_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ16_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_16_AQUA_HIDEOUT, 0}};
+static const struct JadeQuestCond sQ16_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE07_GET, 1}};
+static const struct JadeQuestCond sQ16_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_MAGMA_SPACE_CENTER, 1}};
+static const struct JadeQuestCond sQ16_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_DIVE, 1}};
+static const struct JadeQuestStage sQ16_Stages[] =
+{
+    {COMPOUND_STRING("Beat Tate and Liza at the Mossdeep Gym"), {sQ16_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop Team Magma at the Space Center"), {sQ16_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit Steven at home"), {sQ16_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ16_Items[] = {{ITEM_TM_CALM_MIND, 1}};
+
+static const struct JadeQuestCond sQ17_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_17_MIND_BADGE, 0}};
+static const struct JadeQuestCond sQ17_S0_Ok[] = {{JQC_FLAG, 0, FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, 1}};
+static const struct JadeQuestStage sQ17_Stages[] =
+{
+    {COMPOUND_STRING("Dive into the Seafloor Cavern"), {sQ17_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ18_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_18_SEAFLOOR, 0}};
+static const struct JadeQuestCond sQ18_S0_Ok[] = {{JQC_FLAG, 0, FLAG_LEGENDARIES_IN_SOOTOPOLIS, 1}};
+static const struct JadeQuestCond sQ18_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, 1}};
+static const struct JadeQuestCond sQ18_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_WATERFALL, 1}};
+static const struct JadeQuestStage sQ18_Stages[] =
+{
+    {COMPOUND_STRING("Go to Sootopolis City"), {sQ18_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Climb Sky Pillar"), {sQ18_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to Wallace in Sootopolis"), {sQ18_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ19_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_19_SOOTOPOLIS, 0}};
+static const struct JadeQuestCond sQ19_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE08_GET, 1}};
+static const struct JadeQuestStage sQ19_Stages[] =
+{
+    {COMPOUND_STRING("Beat Juan at the Sootopolis Gym"), {sQ19_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ19_Items[] = {{ITEM_TM_WATER_PULSE, 1}};
+
+static const struct JadeQuestCond sQ20_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_20_RAIN_BADGE, 0}};
+static const struct JadeQuestCond sQ20_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_WALLY_VICTORY_ROAD, 1}};
+static const struct JadeQuestCond sQ20_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestStage sQ20_Stages[] =
+{
+    {COMPOUND_STRING("Battle Wally in Victory Road"), {sQ20_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat the Elite Four and the Champion"), {sQ20_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ21_Unlock[] = {{JQC_FLAG, 0, FLAG_RECEIVED_METEORITE, 1}};
+static const struct JadeQuestCond sQ21_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_TM_RETURN, 1}};
+static const struct JadeQuestStage sQ21_Stages[] =
+{
+    {COMPOUND_STRING("Give the meteorite to Prof. Cozmo in Fallarbor Town"), {sQ21_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ21_Items[] = {{ITEM_TM_RETURN, 1}, {ITEM_MOON_STONE, 1}};
+
+static const struct JadeQuestCond sQ22_Unlock[] = {{JQC_FLAG, 0, FLAG_RECOVERED_DEVON_GOODS, 1}};
+static const struct JadeQuestCond sQ22_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RUSTURF_TUNNEL_OPENED, 1}};
+static const struct JadeQuestCond sQ22_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_STRENGTH, 1}};
+static const struct JadeQuestStage sQ22_Stages[] =
+{
+    {COMPOUND_STRING("Smash the boulder in Rusturf Tunnel"), {sQ22_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("See Wanda and her boyfriend reunited"), {sQ22_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ22_Items[] = {{ITEM_TM_STRENGTH, 1}, {ITEM_DESTINY_KNOT, 1}};
+
+static const struct JadeQuestCond sQ23_Unlock[] = {{JQC_FLAG, 0, FLAG_BADGE05_GET, 1}};
+static const struct JadeQuestCond sQ23_S0_Ok[] = {{JQC_VAR, 1, VAR_NEW_MAUVILLE_STATE, 2}};
+static const struct JadeQuestCond sQ23_S1_Ok[] = {{JQC_FLAG, 0, FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, 1}};
+static const struct JadeQuestStage sQ23_Stages[] =
+{
+    {COMPOUND_STRING("Switch off the generator in New Mauville"), {sQ23_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Tell Wattson"), {sQ23_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ23_Items[] = {{ITEM_TM_THUNDERBOLT, 1}, {ITEM_ELECTIRIZER, 1}};
+
+static const struct JadeQuestCond sQ24_Unlock[] = {{JQC_FLAG, 0, FLAG_LANDMARK_TRICK_HOUSE, 1}};
+static const struct JadeQuestCond sQ24_S0_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 1}};
+static const struct JadeQuestCond sQ24_S1_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 2}};
+static const struct JadeQuestCond sQ24_S2_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 3}};
+static const struct JadeQuestCond sQ24_S3_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 4}};
+static const struct JadeQuestCond sQ24_S4_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 5}};
+static const struct JadeQuestCond sQ24_S5_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 6}};
+static const struct JadeQuestCond sQ24_S6_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 7}};
+static const struct JadeQuestCond sQ24_S7_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 8}};
+static const struct JadeQuestStage sQ24_Stages[] =
+{
+    {COMPOUND_STRING("Solve Trick House puzzle 1"), {sQ24_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 2"), {sQ24_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 3"), {sQ24_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 4"), {sQ24_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 5"), {sQ24_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 6"), {sQ24_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 7"), {sQ24_S6_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 8"), {sQ24_S7_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ24_Items[] = {{ITEM_RARE_CANDY, 1}, {ITEM_TIMER_BALL, 1}, {ITEM_HARD_STONE, 1}, {ITEM_SMOKE_BALL, 1}, {ITEM_TM_TAUNT, 1}, {ITEM_MAGNET, 1}, {ITEM_PP_MAX, 1}};
+
+static const struct JadeQuestCond sQ25_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_SEASHORE_HOUSE, 1}};
+static const struct JadeQuestCond sQ25_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_6_SODA_POP, 1}};
+static const struct JadeQuestStage sQ25_Stages[] =
+{
+    {COMPOUND_STRING("Beat the three trainers"), {sQ25_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to the owner"), {sQ25_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ25_Items[] = {{ITEM_SODA_POP, 6}};
+
+static const struct JadeQuestCond sQ26_S0_Ok[] = {{JQC_FLAG, 0, FLAG_WINGULL_DELIVERED_MAIL, 1}};
+static const struct JadeQuestCond sQ26_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_MENTAL_HERB, 1}};
+static const struct JadeQuestStage sQ26_Stages[] =
+{
+    {COMPOUND_STRING("Find the Wingull in Mossdeep"), {sQ26_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Tell the boy in Fortree"), {sQ26_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ26_Items[] = {{ITEM_MENTAL_HERB, 1}};
+
+static const struct JadeQuestCond sQ27_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_COIN_CASE, 1}};
+static const struct JadeQuestStage sQ27_Stages[] =
+{
+    {COMPOUND_STRING("Bring her a Harbor Mail"), {sQ27_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ27_Items[] = {{ITEM_COIN_CASE, 1}};
+
+static const struct JadeQuestCond sQ28_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_TM_GIGA_DRAIN, 1}};
+static const struct JadeQuestStage sQ28_Stages[] =
+{
+    {COMPOUND_STRING("Show her a Grass-type Pokémon in your party"), {sQ28_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ28_Items[] = {{ITEM_TM_GIGA_DRAIN, 1}};
+
+static const struct JadeQuestCond sQ29_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_RED_SCARF, 1}};
+static const struct JadeQuestCond sQ29_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_BLUE_SCARF, 1}};
+static const struct JadeQuestCond sQ29_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_PINK_SCARF, 1}};
+static const struct JadeQuestCond sQ29_S3_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GREEN_SCARF, 1}};
+static const struct JadeQuestCond sQ29_S4_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_YELLOW_SCARF, 1}};
+static const struct JadeQuestCond sQ29_S5_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_SOOTHE_BELL, 1}};
+static const struct JadeQuestStage sQ29_Stages[] =
+{
+    {COMPOUND_STRING("Show a Pokémon with high Cool condition"), {sQ29_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Pokémon with high Beauty condition"), {sQ29_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Pokémon with high Cute condition"), {sQ29_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Pokémon with high Smart condition"), {sQ29_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Pokémon with high Tough condition"), {sQ29_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show the woman a Pokémon that loves you"), {sQ29_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ29_Items[] = {{ITEM_RED_SCARF, 1}, {ITEM_BLUE_SCARF, 1}, {ITEM_PINK_SCARF, 1}, {ITEM_GREEN_SCARF, 1}, {ITEM_YELLOW_SCARF, 1}, {ITEM_SOOTHE_BELL, 1}};
+
+static const struct JadeQuestCond sQ30_S0_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_SHOAL_SALT, 4}};
+static const struct JadeQuestCond sQ30_S1_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_SHOAL_SHELL, 4}};
+static const struct JadeQuestCond sQ30_S2_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_SHELL_BELL, 1}};
+static const struct JadeQuestStage sQ30_Stages[] =
+{
+    {COMPOUND_STRING("Collect 4 Shoal Salt"), {sQ30_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Collect 4 Shoal Shells"), {sQ30_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Bring them to the old man"), {sQ30_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ30_Items[] = {{ITEM_SHELL_BELL, 1}};
+
+static const struct JadeQuestCond sQ31_S0_Ok[] = {{JQC_FLAG, 0, FLAG_COOL_PAINTING_MADE, 1}};
+static const struct JadeQuestCond sQ31_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BEAUTY_PAINTING_MADE, 1}};
+static const struct JadeQuestCond sQ31_S2_Ok[] = {{JQC_FLAG, 0, FLAG_CUTE_PAINTING_MADE, 1}};
+static const struct JadeQuestCond sQ31_S3_Ok[] = {{JQC_FLAG, 0, FLAG_SMART_PAINTING_MADE, 1}};
+static const struct JadeQuestCond sQ31_S4_Ok[] = {{JQC_FLAG, 0, FLAG_TOUGH_PAINTING_MADE, 1}};
+static const struct JadeQuestCond sQ31_S5_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GLASS_ORNAMENT, 1}};
+static const struct JadeQuestStage sQ31_Stages[] =
+{
+    {COMPOUND_STRING("Win a Master Rank Cool contest"), {sQ31_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Win a Master Rank Beauty contest"), {sQ31_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Win a Master Rank Cute contest"), {sQ31_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Win a Master Rank Smart contest"), {sQ31_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Win a Master Rank Tough contest"), {sQ31_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit the museum curator"), {sQ31_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ31_Items[] = {{ITEM_POKEBLOCK_CASE, 1}};
+
+static const struct JadeQuestCond sQ32_Unlock[] = {{JQC_FLAG, 0, FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER, 1}};
+static const struct JadeQuestCond sQ32_S0_Ok[] = {{JQC_FLAG, 0, FLAG_EXCHANGED_SCANNER, 1}};
+static const struct JadeQuestStage sQ32_Stages[] =
+{
+    {COMPOUND_STRING("Give it to Capt. Stern at Slateport Harbor"), {sQ32_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ33_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_POKEDEX_GET, 1}};
+static const struct JadeQuestCond sQ33_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_HOENN_DEX, 0}};
+static const struct JadeQuestCond sQ33_S1_Ok[] = {{JQC_NEVER, 0, 0, 0}};
+static const struct JadeQuestStage sQ33_Stages[] =
+{
+    {COMPOUND_STRING("Catch all the Hoenn Pokémon"), {sQ33_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit the game designer in Lilycove's Cove Lily Motel"), {sQ33_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ34_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ34_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_KYOGRE, 1}, {JQC_DEX_CAUGHT, 0, SPECIES_KYOGRE, 0}};
+static const struct JadeQuestCond sQ34_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_GROUDON, 1}, {JQC_DEX_CAUGHT, 0, SPECIES_GROUDON, 0}};
+static const struct JadeQuestStage sQ34_Stages[] =
+{
+    {COMPOUND_STRING("Find Kyogre in the Marine Cave"), {sQ34_S0_Ok, 2, TRUE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find Groudon in the Terra Cave"), {sQ34_S1_Ok, 2, TRUE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ35_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ35_S0_Ok[] = {{JQC_ON_MAP, 0, MAP_BATTLE_FRONTIER_SCOTTS_HOUSE, 0}};
+static const struct JadeQuestCond sQ35_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_SILVER_SHIELD, 1}};
+static const struct JadeQuestCond sQ35_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GOLD_SHIELD, 1}};
+static const struct JadeQuestStage sQ35_Stages[] =
+{
+    {COMPOUND_STRING("Visit Scott at the Battle Frontier"), {sQ35_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Earn all seven silver symbols"), {sQ35_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Earn all seven gold symbols"), {sQ35_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ35_Items[] = {{ITEM_LANSAT_BERRY, 1}, {ITEM_STARF_BERRY, 1}};
+
+static const struct JadeQuestCond sQ36_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_RALTS, 0}};
+static const struct JadeQuestCond sQ36_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RUSTBORO_NPC_TRADE_COMPLETED, 1}};
+static const struct JadeQuestStage sQ36_Stages[] =
+{
+    {COMPOUND_STRING("Catch a Ralts"), {sQ36_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Make the trade"), {sQ36_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ37_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_VOLBEAT, 0}};
+static const struct JadeQuestCond sQ37_S1_Ok[] = {{JQC_FLAG, 0, FLAG_FORTREE_NPC_TRADE_COMPLETED, 1}};
+static const struct JadeQuestStage sQ37_Stages[] =
+{
+    {COMPOUND_STRING("Catch a Volbeat"), {sQ37_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Make the trade"), {sQ37_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ38_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_BAGON, 0}};
+static const struct JadeQuestCond sQ38_S1_Ok[] = {{JQC_FLAG, 0, FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED, 1}};
+static const struct JadeQuestStage sQ38_Stages[] =
+{
+    {COMPOUND_STRING("Catch a Bagon"), {sQ38_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Make the trade"), {sQ38_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ39_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ39_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_SKITTY, 0}};
+static const struct JadeQuestCond sQ39_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BATTLE_FRONTIER_TRADE_DONE, 1}};
+static const struct JadeQuestStage sQ39_Stages[] =
+{
+    {COMPOUND_STRING("Catch a Skitty"), {sQ39_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Make the trade"), {sQ39_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ40_S0_Ok[] = {{JQC_VAR, 1, VAR_GLASS_WORKSHOP_STATE, 10}};
+static const struct JadeQuestStage sQ40_Stages[] =
+{
+    {COMPOUND_STRING("Collect ash and trade it for glass"), {sQ40_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ41_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_LOTAD_RECORD, 0}};
+static const struct JadeQuestCond sQ41_S1_Ok[] = {{JQC_CHECK, 0, JQCHECK_SEEDOT_RECORD, 0}};
+static const struct JadeQuestStage sQ41_Stages[] =
+{
+    {COMPOUND_STRING("Show a Lotad bigger than the record"), {sQ41_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Seedot bigger than the record"), {sQ41_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ41_Items[] = {{ITEM_ELIXIR, 2}};
+
+static const struct JadeQuestCond sQ42_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_FAVOR_LADY, 0}};
+static const struct JadeQuestStage sQ42_Stages[] =
+{
+    {COMPOUND_STRING("Bring her an item she likes"), {sQ42_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ43_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 1}};
+static const struct JadeQuestCond sQ43_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 4}};
+static const struct JadeQuestStage sQ43_Stages[] =
+{
+    {COMPOUND_STRING("Chase the thief from Route 102 to Petalburg Woods"), {sQ43_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ44_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ44_S0_Ok[] = {{JQC_CHAMPION, 0, 0, 1}};
+static const struct JadeQuestStage sQ44_Stages[] =
+{
+    {COMPOUND_STRING("Hold the champion title"), {sQ44_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ45_Unlock[] = {{JQC_ON_MAP, 0, MAP_SEALED_CHAMBER_OUTER_ROOM, 0}};
+static const struct JadeQuestCond sQ45_S0_Ok[] = {{JQC_FLAG, 0, FLAG_REGI_DOORS_OPENED, 1}};
+static const struct JadeQuestCond sQ45_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, 1}};
+static const struct JadeQuestCond sQ45_S2_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_BRAILLE_REGICE_COMPLETED, 1}};
+static const struct JadeQuestCond sQ45_S3_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED, 1}};
+static const struct JadeQuestStage sQ45_Stages[] =
+{
+    {COMPOUND_STRING("Open the doors in the Sealed Chamber"), {sQ45_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve the Desert Ruins puzzle"), {sQ45_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve the Island Cave puzzle"), {sQ45_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve the Ancient Tomb puzzle"), {sQ45_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ46_Stages[] =
+{
+    {COMPOUND_STRING("Show the fisherman a MAGIKARP bigger than his"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ46_Items[] = {{ITEM_GYARADOSITE, 1}};
+
+static const struct JadeQuestCond sQ47_Unlock[] = {{JQC_BADGES, 1, 0, 4}, {JQC_VAR, 1, VAR_JADE_HOT_DELIVERY_STEPS, 200}};
+static const struct JadeQuestStage sQ47_Stages[] =
+{
+    {COMPOUND_STRING("Give the Day-Care man a POKéMON with MAGMA ARMOR or FLAME BODY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+static const struct JadeQuestReward sQ47_Items[] = {{ITEM_INCUBATOR, 1}};
+
+static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
+{
+    [QUEST_MAIN_01_NEW_HOME] =
+    {
+        .title = COMPOUND_STRING("A new home"),
+        .summary = COMPOUND_STRING("Move into Littleroot and meet Prof. Birch."),
+        .description = COMPOUND_STRING("You've just moved to Littleroot Town. Say hello to the neighbours, then find the professor."),
+        .rewardNote = COMPOUND_STRING("Your first Pokémon"),
+        .stages = sQ0_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_02_RIVAL] =
+    {
+        .title = COMPOUND_STRING("The professor's child"),
+        .summary = COMPOUND_STRING("Battle your rival on Route 103."),
+        .description = COMPOUND_STRING("Prof. Birch's child is out on Route 103. Go and find them."),
+        .rewardNote = COMPOUND_STRING("Pokédex"),
+        .stages = sQ1_Stages,
+        .unlock = {sQ1_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ1_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_03_DAD] =
+    {
+        .title = COMPOUND_STRING("Dad's Gym"),
+        .summary = COMPOUND_STRING("Visit Dad at the Petalburg Gym."),
+        .description = COMPOUND_STRING("Your father Norman runs the Petalburg City Gym. Go and see him."),
+        .rewardNote = COMPOUND_STRING("Dad's advice: get four badges before challenging him"),
+        .stages = sQ2_Stages,
+        .unlock = {sQ2_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_04_STONE_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Stone Badge"),
+        .summary = COMPOUND_STRING("Challenge Roxanne in Rustboro City."),
+        .description = COMPOUND_STRING("Head through Petalburg Woods to Rustboro City and its Gym."),
+        .rewardNote = COMPOUND_STRING("Stone Badge"),
+        .stages = sQ3_Stages,
+        .unlock = {sQ3_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ3_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_05_DEVON_GOODS] =
+    {
+        .title = COMPOUND_STRING("The stolen Devon Goods"),
+        .summary = COMPOUND_STRING("Get the Devon Goods back from Team Aqua."),
+        .description = COMPOUND_STRING("A Team Aqua grunt stole a Devon researcher's package and ran toward Rusturf Tunnel."),
+        .rewardNote = COMPOUND_STRING("PokéNav; two errands from Mr. Stone (chapters 6 and 7)"),
+        .stages = sQ4_Stages,
+        .unlock = {sQ4_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ4_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_06_LETTER] =
+    {
+        .title = COMPOUND_STRING("A letter for Steven"),
+        .summary = COMPOUND_STRING("Take Mr. Stone's letter to Steven in Dewford."),
+        .description = COMPOUND_STRING("Mr. Stone's son Steven is exploring Granite Cave near Dewford Town. Mr. Briney can sail you there."),
+        .rewardNote = COMPOUND_STRING("Knuckle Badge"),
+        .stages = sQ5_Stages,
+        .unlock = {sQ5_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ5_Items,
+        .numRewardItems = 2,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_07_DEVON_PARTS] =
+    {
+        .title = COMPOUND_STRING("Parts for Capt. Stern"),
+        .summary = COMPOUND_STRING("Deliver the Devon Parts in Slateport."),
+        .description = COMPOUND_STRING("Capt. Stern at Slateport's Oceanic Museum is waiting for Devon's parts."),
+        .stages = sQ6_Stages,
+        .unlock = {sQ6_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ6_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_08_DYNAMO_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Dynamo Badge"),
+        .summary = COMPOUND_STRING("Challenge Wattson in Mauville City."),
+        .description = COMPOUND_STRING("Mauville City's Gym Leader Wattson is next."),
+        .rewardNote = COMPOUND_STRING("Dynamo Badge"),
+        .stages = sQ7_Stages,
+        .unlock = {sQ7_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ7_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_09_CHIMNEY] =
+    {
+        .title = COMPOUND_STRING("Trouble at Mt. Chimney"),
+        .summary = COMPOUND_STRING("Stop Team Magma's plan for the volcano."),
+        .description = COMPOUND_STRING("Team Magma took Prof. Cozmo's meteorite. They're heading for Mt. Chimney."),
+        .rewardNote = COMPOUND_STRING("Return it to Prof. Cozmo: QUEST_SIDE_COZMO"),
+        .stages = sQ8_Stages,
+        .unlock = {sQ8_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ8_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_10_HEAT_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Heat Badge"),
+        .summary = COMPOUND_STRING("Challenge Flannery in Lavaridge Town."),
+        .description = COMPOUND_STRING("Down the mountain, Lavaridge Town's Gym is run by Flannery."),
+        .rewardNote = COMPOUND_STRING("Heat Badge; the desert is open"),
+        .stages = sQ9_Stages,
+        .unlock = {sQ9_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ9_Items,
+        .numRewardItems = 2,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_11_BALANCE_BADGE] =
+    {
+        .title = COMPOUND_STRING("Dad's challenge"),
+        .summary = COMPOUND_STRING("Challenge Norman in Petalburg City."),
+        .description = COMPOUND_STRING("With four badges, Dad will accept your challenge."),
+        .rewardNote = COMPOUND_STRING("Balance Badge; Surf"),
+        .stages = sQ10_Stages,
+        .unlock = {sQ10_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ10_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_12_WEATHER] =
+    {
+        .title = COMPOUND_STRING("The Weather Institute"),
+        .summary = COMPOUND_STRING("Team Aqua has taken over the Weather Institute."),
+        .description = COMPOUND_STRING("North on Route 119, Team Aqua is after the Weather Institute's research."),
+        .rewardNote = COMPOUND_STRING("Castform; Fly"),
+        .stages = sQ11_Stages,
+        .unlock = {sQ11_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardMons = sQ11_Mons,
+        .numRewardMons = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_13_FEATHER_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Feather Badge"),
+        .summary = COMPOUND_STRING("Get past the invisible Pokémon in Fortree."),
+        .description = COMPOUND_STRING("Something invisible blocks the way to Fortree's Gym. Steven may know what it is."),
+        .rewardNote = COMPOUND_STRING("Feather Badge"),
+        .stages = sQ12_Stages,
+        .unlock = {sQ12_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ12_Items,
+        .numRewardItems = 2,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_14_ORBS] =
+    {
+        .title = COMPOUND_STRING("The orbs of Mt. Pyre"),
+        .summary = COMPOUND_STRING("Team Aqua and Team Magma want Mt. Pyre's orbs."),
+        .description = COMPOUND_STRING("In Lilycove, Team Aqua blocks a cave. Both teams are heading for Mt. Pyre."),
+        .stages = sQ13_Stages,
+        .unlock = {sQ13_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ13_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_15_MAGMA_HIDEOUT] =
+    {
+        .title = COMPOUND_STRING("Team Magma's hideout"),
+        .summary = COMPOUND_STRING("Stop Maxie from waking Groudon."),
+        .description = COMPOUND_STRING("The Magma Emblem opens a hidden way on Jagged Pass."),
+        .stages = sQ14_Stages,
+        .unlock = {sQ14_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_16_AQUA_HIDEOUT] =
+    {
+        .title = COMPOUND_STRING("Team Aqua's hideout"),
+        .summary = COMPOUND_STRING("Raid Team Aqua's base in Lilycove."),
+        .description = COMPOUND_STRING("With the guards gone, Team Aqua's cave in Lilycove is open."),
+        .rewardNote = COMPOUND_STRING("The Master Ball is hidden here"),
+        .stages = sQ15_Stages,
+        .unlock = {sQ15_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_17_MIND_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Mind Badge"),
+        .summary = COMPOUND_STRING("Challenge Tate and Liza in Mossdeep City."),
+        .description = COMPOUND_STRING("Mossdeep City's twin leaders, and trouble at the Space Center."),
+        .rewardNote = COMPOUND_STRING("Mind Badge; Dive"),
+        .stages = sQ16_Stages,
+        .unlock = {sQ16_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ16_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_18_SEAFLOOR] =
+    {
+        .title = COMPOUND_STRING("The Seafloor Cavern"),
+        .summary = COMPOUND_STRING("Stop Archie from waking Kyogre."),
+        .description = COMPOUND_STRING("Team Aqua's submarine went down near Route 128."),
+        .stages = sQ17_Stages,
+        .unlock = {sQ17_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_19_SOOTOPOLIS] =
+    {
+        .title = COMPOUND_STRING("Sootopolis in crisis"),
+        .summary = COMPOUND_STRING("Groudon and Kyogre are fighting in Sootopolis."),
+        .description = COMPOUND_STRING("The weather has gone wild. Steven and Wallace are in Sootopolis City."),
+        .stages = sQ18_Stages,
+        .unlock = {sQ18_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_20_RAIN_BADGE] =
+    {
+        .title = COMPOUND_STRING("The Rain Badge"),
+        .summary = COMPOUND_STRING("Challenge Juan in Sootopolis City."),
+        .description = COMPOUND_STRING("The last Gym is open again."),
+        .rewardNote = COMPOUND_STRING("Rain Badge"),
+        .stages = sQ19_Stages,
+        .unlock = {sQ19_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ19_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MAIN_21_LEAGUE] =
+    {
+        .title = COMPOUND_STRING("The Pokémon League"),
+        .summary = COMPOUND_STRING("Cross Victory Road and challenge the League."),
+        .description = COMPOUND_STRING("Ever Grande City's Pokémon League is the last step."),
+        .rewardNote = COMPOUND_STRING("Champion title; the post-game"),
+        .stages = sQ20_Stages,
+        .unlock = {sQ20_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_COZMO] =
+    {
+        .title = COMPOUND_STRING("Deliver the meteorite"),
+        .summary = COMPOUND_STRING("Take the meteorite back to Prof. Cozmo in Fallarbor Town."),
+        .description = COMPOUND_STRING("You took the meteorite out of Team Magma's machine on Mt. Chimney. It belongs to Prof. Cozmo, who lives in Fallarbor Town."),
+        .stages = sQ21_Stages,
+        .unlock = {sQ21_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ21_Items,
+        .numRewardItems = 2,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_PEEKO_TUNNEL] =
+    {
+        .title = COMPOUND_STRING("Wanda's boyfriend"),
+        .summary = COMPOUND_STRING("Help clear Rusturf Tunnel."),
+        .description = COMPOUND_STRING("Wanda's boyfriend is digging Rusturf Tunnel through by hand to reach her in Verdanturf."),
+        .stages = sQ22_Stages,
+        .unlock = {sQ22_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ22_Items,
+        .numRewardItems = 2,
+        .giverMap = MAP_RUSTURF_TUNNEL,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_NEW_MAUVILLE] =
+    {
+        .title = COMPOUND_STRING("The generator under Mauville"),
+        .summary = COMPOUND_STRING("Turn off New Mauville's generator."),
+        .description = COMPOUND_STRING("Wattson's old generator under the city is running wild. He gives you the key."),
+        .stages = sQ23_Stages,
+        .unlock = {sQ23_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ23_Items,
+        .numRewardItems = 2,
+        .giverMap = MAP_MAUVILLE_CITY,
+        .giverLocalId = 8,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_TRICK_HOUSE] =
+    {
+        .title = COMPOUND_STRING("The Trick House"),
+        .summary = COMPOUND_STRING("Solve the Trick Master's eight puzzles."),
+        .description = COMPOUND_STRING("The Trick Master on Route 110 hides a new puzzle every time you earn a badge."),
+        .rewardNote = COMPOUND_STRING("Puzzle 8: a tent decoration"),
+        .stages = sQ24_Stages,
+        .unlock = {sQ24_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ24_Items,
+        .numRewardItems = 7,
+        .giverMap = MAP_ROUTE110_TRICK_HOUSE_ENTRANCE,
+        .giverLocalId = 1,
+        .numStages = 8,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_SEASHORE_HOUSE] =
+    {
+        .title = COMPOUND_STRING("The Seashore House"),
+        .summary = COMPOUND_STRING("Beat the three trainers in the Seashore House."),
+        .description = COMPOUND_STRING("The owner of the Seashore House on Route 109 rewards anyone who beats his three regulars."),
+        .stages = sQ25_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ25_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_ROUTE109_SEASHORE_HOUSE,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_WINGULL_MAIL] =
+    {
+        .title = COMPOUND_STRING("Wingull's errand"),
+        .summary = COMPOUND_STRING("See whether the Wingull delivered its letter."),
+        .description = COMPOUND_STRING("A boy in Fortree sent his Wingull to Mossdeep with a letter."),
+        .stages = sQ26_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ26_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_FORTREE_CITY_HOUSE4,
+        .giverLocalId = 2,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_COIN_CASE] =
+    {
+        .title = COMPOUND_STRING("Harbor Mail for a Coin Case"),
+        .summary = COMPOUND_STRING("Bring a Harbor Mail to the woman in Mauville."),
+        .description = COMPOUND_STRING("A woman in Mauville wants a Harbor Mail and will trade her Coin Case for it."),
+        .stages = sQ27_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ27_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_MAUVILLE_CITY_HOUSE2,
+        .giverLocalId = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_GIGA_DRAIN] =
+    {
+        .title = COMPOUND_STRING("A Grass-type lover"),
+        .summary = COMPOUND_STRING("Show the girl on Route 123 a Grass-type Pokémon."),
+        .description = COMPOUND_STRING("A girl on Route 123 loves Grass-type Pokémon."),
+        .stages = sQ28_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ28_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_ROUTE123,
+        .giverLocalId = 22,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_FAN_CLUB] =
+    {
+        .title = COMPOUND_STRING("The Fan Club chairman"),
+        .summary = COMPOUND_STRING("Impress the Pokémon Fan Club chairman."),
+        .description = COMPOUND_STRING("The chairman of Slateport's Pokémon Fan Club gives scarves to Pokémon in great condition, and a bell to a Pokémon that loves its trainer."),
+        .stages = sQ29_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ29_Items,
+        .numRewardItems = 6,
+        .giverMap = MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB,
+        .giverLocalId = 5,
+        .numStages = 6,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_SHELL_BELL] =
+    {
+        .title = COMPOUND_STRING("Salt and shells"),
+        .summary = COMPOUND_STRING("Bring 4 Shoal Salt and 4 Shoal Shells to the old man."),
+        .description = COMPOUND_STRING("An old man in Shoal Cave makes Shell Bells from the cave's salt and shells. The deep rooms only open at low tide."),
+        .stages = sQ30_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ30_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM,
+        .giverLocalId = 2,
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_CONTESTS] =
+    {
+        .title = COMPOUND_STRING("Contest star"),
+        .summary = COMPOUND_STRING("Win the Master Rank in every contest category."),
+        .description = COMPOUND_STRING("Lilycove's Contest Hall runs contests in five categories, from Normal Rank up to Master Rank. Win a Master Rank contest and the museum asks for your Pokémon's portrait."),
+        .rewardNote = COMPOUND_STRING("Glass Ornament decoration"),
+        .stages = sQ31_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ31_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F,
+        .giverLocalId = 2,
+        .numStages = 6,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_ABANDONED_SHIP] =
+    {
+        .title = COMPOUND_STRING("The Scanner"),
+        .summary = COMPOUND_STRING("Bring the Abandoned Ship's Scanner to Capt. Stern."),
+        .description = COMPOUND_STRING("You found a Scanner in the Abandoned Ship's flooded rooms. Capt. Stern would like to see it."),
+        .rewardNote = COMPOUND_STRING("Deep Sea Tooth or Deep Sea Scale (your choice)"),
+        .stages = sQ32_Stages,
+        .unlock = {sQ32_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_HOENN_DEX] =
+    {
+        .title = COMPOUND_STRING("Complete the Hoenn Pokédex"),
+        .summary = COMPOUND_STRING("Catch every Pokémon of the Hoenn Pokédex."),
+        .description = COMPOUND_STRING("Prof. Birch rates your Pokédex. Someone in Lilycove has a prize for a complete one."),
+        .rewardNote = COMPOUND_STRING("Diploma"),
+        .stages = sQ33_Stages,
+        .unlock = {sQ33_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_WEATHER_LEGENDS] =
+    {
+        .title = COMPOUND_STRING("Abnormal weather"),
+        .summary = COMPOUND_STRING("Find Groudon and Kyogre again."),
+        .description = COMPOUND_STRING("After the League, the Weather Institute tracks strange weather around Hoenn: the sign of Groudon or Kyogre."),
+        .stages = sQ34_Stages,
+        .unlock = {sQ34_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_ROUTE119_WEATHER_INSTITUTE_2F,
+        .giverLocalId = 5,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_FRONTIER] =
+    {
+        .title = COMPOUND_STRING("The Battle Frontier"),
+        .summary = COMPOUND_STRING("Earn the Frontier Brains' symbols."),
+        .description = COMPOUND_STRING("Scott invites you to the Battle Frontier. He rewards trainers who earn the Brains' symbols."),
+        .rewardNote = COMPOUND_STRING("Silver and Gold Shield decorations"),
+        .stages = sQ35_Stages,
+        .unlock = {sQ35_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ35_Items,
+        .numRewardItems = 2,
+        .giverMap = MAP_BATTLE_FRONTIER_SCOTTS_HOUSE,
+        .giverLocalId = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_TRADE_SEEDOT] =
+    {
+        .title = COMPOUND_STRING("Ralts for Seedot"),
+        .summary = COMPOUND_STRING("Trade Ralts with a man in Rustboro."),
+        .description = COMPOUND_STRING("A man in Rustboro would trade their Seedot (DOTS) for a Ralts."),
+        .rewardNote = COMPOUND_STRING("Seedot (DOTS)"),
+        .stages = sQ36_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_RUSTBORO_CITY_HOUSE1,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_TRADE_PLUSLE] =
+    {
+        .title = COMPOUND_STRING("Volbeat for Plusle"),
+        .summary = COMPOUND_STRING("Trade Volbeat with a girl in Fortree."),
+        .description = COMPOUND_STRING("A girl in Fortree would trade their Plusle (PLUSES) for a Volbeat."),
+        .rewardNote = COMPOUND_STRING("Plusle (PLUSES)"),
+        .stages = sQ37_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_FORTREE_CITY_HOUSE1,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_TRADE_HORSEA] =
+    {
+        .title = COMPOUND_STRING("Bagon for Horsea"),
+        .summary = COMPOUND_STRING("Trade Bagon with a man in Pacifidlog."),
+        .description = COMPOUND_STRING("A man in Pacifidlog would trade their Horsea (SEASOR) for a Bagon."),
+        .rewardNote = COMPOUND_STRING("Horsea (SEASOR)"),
+        .stages = sQ38_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_PACIFIDLOG_TOWN_HOUSE3,
+        .giverLocalId = 2,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_TRADE_MEOWTH] =
+    {
+        .title = COMPOUND_STRING("Skitty for Meowth"),
+        .summary = COMPOUND_STRING("Trade Skitty with a woman at the Battle Frontier."),
+        .description = COMPOUND_STRING("A woman at the Battle Frontier would trade their Meowth (MEOWOW) for a Skitty."),
+        .rewardNote = COMPOUND_STRING("Meowth (MEOWOW)"),
+        .stages = sQ39_Stages,
+        .unlock = {sQ39_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_BATTLE_FRONTIER_LOUNGE6,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_REQ_GLASS_WORKSHOP] =
+    {
+        .title = COMPOUND_STRING("Ash for the glassblower"),
+        .summary = COMPOUND_STRING("Collect volcanic ash on Route 113 for glass."),
+        .description = COMPOUND_STRING("The glassblower on Route 113 turns volcanic ash into flutes and furniture. Collect ash in his Soot Sack by walking through the ashy grass."),
+        .rewardNote = COMPOUND_STRING("Blue/Yellow/Red/White/Black Flute, glass decorations"),
+        .stages = sQ40_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_ROUTE113_GLASS_WORKSHOP,
+        .giverLocalId = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_REQUEST,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_REQ_BIG_LOTAD] =
+    {
+        .title = COMPOUND_STRING("The biggest Lotad"),
+        .summary = COMPOUND_STRING("Show the Sootopolis brothers a bigger Lotad or Seedot."),
+        .description = COMPOUND_STRING("Two brothers in Sootopolis keep records of the biggest Lotad and Seedot they've seen."),
+        .stages = sQ41_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ41_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE,
+        .giverLocalId = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_REQUEST,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_REQ_LILYCOVE_LADY] =
+    {
+        .title = COMPOUND_STRING("The favour lady"),
+        .summary = COMPOUND_STRING("Find the item the lady in Lilycove's Pokémon Center wants."),
+        .description = COMPOUND_STRING("When she is the favour lady, the lady in Lilycove's Pokémon Center asks for an item of a certain kind. Her wish changes after you help."),
+        .rewardNote = COMPOUND_STRING("Depends on the wish"),
+        .stages = sQ42_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .giverMap = MAP_LILYCOVE_CITY_POKEMON_CENTER_1F,
+        .giverLocalId = 4,
+        .numStages = 1,
+        .category = JADE_QUEST_REQUEST,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_ZORUA] =
+    {
+        .title = COMPOUND_STRING("The fox who steals"),
+        .summary = COMPOUND_STRING("Get the TM case back from the thief."),
+        .description = COMPOUND_STRING("Something that looks like Mew stole your TM case on Route 102."),
+        .rewardNote = COMPOUND_STRING("the TM case"),
+        .stages = sQ43_Stages,
+        .unlock = {sQ43_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JADE_CHAMPION] =
+    {
+        .title = COMPOUND_STRING("Champion duties"),
+        .summary = COMPOUND_STRING("Defend your title."),
+        .description = COMPOUND_STRING("As champion, the League calls you back to face challengers, and rogue reports come in."),
+        .rewardNote = COMPOUND_STRING("Champion perks"),
+        .stages = sQ44_Stages,
+        .unlock = {sQ44_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SIDE_REGIS] =
+    {
+        .title = COMPOUND_STRING("The Sealed Chamber"),
+        .summary = COMPOUND_STRING("Solve the braille puzzles and wake the three giants."),
+        .description = COMPOUND_STRING("Underwater off Route 134, the Sealed Chamber's walls are written in braille."),
+        .rewardNote = COMPOUND_STRING("Regirock, Regice and Registeel can be met"),
+        .stages = sQ45_Stages,
+        .unlock = {sQ45_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 4,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP] =
+    {
+        .title = COMPOUND_STRING("There's always a bigger MAGIKARP"),
+        .summary = COMPOUND_STRING("Show the fisherman a MAGIKARP bigger than his"),
+        .description = COMPOUND_STRING("A fisherman in Dewford Town is proud of the big MAGIKARP sitting next to him. He'll give a prize to anyone who shows him a MAGIKARP even bigger than his."),
+        .stages = sQ46_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ46_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_DEWFORD_TOWN,
+        .giverLocalId = 6,
+        .numStages = 1,
+        .category = JADE_QUEST_REQUEST,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_A_HOT_DELIVERY] =
+    {
+        .title = COMPOUND_STRING("A Hot delivery"),
+        .summary = COMPOUND_STRING("Bring the Day-Care man a warm POKéMON"),
+        .description = COMPOUND_STRING("The Day-Care man on Route 117 keeps his customers' EGGS warm, but his old bones aren't as warm as they used to be. He wants a POKéMON with MAGMA ARMOR or FLAME BODY to come and live at the DAY-CARE."),
+        .rewardNote = COMPOUND_STRING("He also keeps up to four of your EGGS warm."),
+        .stages = sQ47_Stages,
+        .unlock = {sQ47_Unlock, 2, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ47_Items,
+        .numRewardItems = 1,
+        .giverMap = MAP_ROUTE117,
+        .giverLocalId = 3,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+};

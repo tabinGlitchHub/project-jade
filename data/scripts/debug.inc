@@ -1233,6 +1233,67 @@ Debug_EventScript_JadeMailTest::
 	release
 	end
 
+@ Project Jade (G19-a): `jade.py play --quests`. The early story done up to the PokéNav, so the log has quests; then,
+@ after the quests have caught up silently, three changes that each bring a pop-up once the script ends.
+Debug_EventScript_JadeQuestTest::
+	call Debug_EventScript_JadeBagTest_Setup
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_RECOVERED_DEVON_GOODS
+	special JadeQuest_DebugCatchUp
+	setflag FLAG_RECEIVED_METEORITE
+	setflag FLAG_DEFEATED_RIVAL_ROUTE103
+	quest_start QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP
+	release
+	end
+
+@ Project Jade (G19-i): `jade.py play --karp`, below the Dewford fisherman.
+Debug_EventScript_JadeKarpTest::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeKarpTest_Done
+	givemon SPECIES_ZIGZAGOON, 20
+	givemon SPECIES_MAGIKARP, 15
+	givemon SPECIES_MAGIKARP, 18
+	givemon SPECIES_MAGIKARP, 22, shinyMode=SHINY_MODE_ALWAYS
+	callnative Debug_JadeKarpSetParty
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_BADGE01_GET
+	special JadeQuest_DebugCatchUp
+Debug_EventScript_JadeKarpTest_Done::
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
+@ Project Jade (G19-i): `jade.py play --daycare`, below the Day-Care man on Route 117.
+Debug_EventScript_JadeDaycareTest::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeDaycareTest_Done
+	givemon SPECIES_ZIGZAGOON, 30
+	givemon SPECIES_SLUGMA, 30, item=ITEM_CHARCOAL, abilityNum=1
+	givemon SPECIES_TORCHIC, 1, isEgg=TRUE
+	callnative Debug_JadeDaycareSetParty
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	special JadeQuest_DebugCatchUp
+	addmoney 5000
+Debug_EventScript_JadeDaycareTest_Done::
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G22-e): `jade.py play --holiday`.
 Debug_EventScript_JadeHolidayTest::
 	call Debug_EventScript_JadeBagTest_Setup
