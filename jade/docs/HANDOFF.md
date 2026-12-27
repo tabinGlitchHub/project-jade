@@ -19,6 +19,14 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Waiting to build: legendary quests (G19-k), drafted 2026-12-27
+
+The user asked for four quests to be drafted now and built once the mechanics exist: Regigigas on an island in area F (Atlas' Lair), the forgotten Regis (Regieleki, Regidrago) in a storm-only cave on Route 134, the Kanto birds circling the soaring map in their seasons, then Lugia under Sootopolis. Drafts: [design/QUEST_DRAFTS.md](design/QUEST_DRAFTS.md) §7; decision ROADMAP G19-k.
+
+- **Trigger 1:** when area F's hidden island is in the game (G25-h), build §7a and §7b.
+- **Trigger 2:** when soaring encounters work (a Pokémon flying a loop on the soaring map, contact starts a wild battle), build §7c and then §7d.
+- Any session that finishes one of those two mechanics: tell the user these quests can be built now.
+
 ## Session 2026-12-27 (later): the Mega Stone quests (G19-j, flow 85); committed and pushed 2026-12-27, not playtested by the user
 
 - **What:** 14 Side quests, unlocked by the Mega Ring and taken silently in Zinnia's win scene

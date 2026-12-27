@@ -108,3 +108,24 @@ flowchart TD
   open ground off chokepoints and 2+ tiles from objects; Birch, Cozmo and Mr. Stone take the talk only when they have
   something to say about the stones; Steven talks after his battle line.
 - Save: six hand-given extra flags (0xB58–0xB5D), nothing else.
+
+## Legendary quests (G19-k): drafted, waiting on two mechanics
+
+Not built. The drafts are in [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §7.
+
+```mermaid
+flowchart TD
+    B2["B2: area F's hidden island (G25-h)"] --> R0["third of Regirock, Regice, Registeel caught"]
+    R0 --> RA["7a Atlas' Lair: land on the island,<br/>the rock opens, braille wall"]
+    RA --> RP{"party: 3 Regis + 3 fainted<br/>(Nuzlocke: 3 Regis, 3 empty slots)"}
+    RP -->|"yes"| RG["Regigigas appears, Lv70"]
+    RA --> RB["7b The Forgotten Regis (side braille wall):<br/>Route 134 cave, open only in a thunderstorm"]
+    RB --> RE["Regieleki and Regidrago, Lv70"]
+    B1["B1: soaring encounters"] --> C0["first Hall of Fame"]
+    C0 --> BC["7c Wings of the Seasons (visible):<br/>Articuno winter, Moltres summer, Zapdos autumn,<br/>each circles its landmark on the soaring map"]
+    BC --> L0["all three Kanto birds caught"]
+    L0 --> LU["7d The Guardian of the Seas:<br/>a shadow under Sootopolis, Lugia in a trench, Lv70"]
+
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC,L0,LU todo
+```
