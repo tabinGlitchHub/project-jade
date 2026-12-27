@@ -551,6 +551,118 @@
     "MAP_MOSSDEEP_CITY|ITEM_TM_HIDDEN_POWER": {
       "id": 110,
       "flag": 1263
+    },
+    "MAP_MT_PYRE_EXTERIOR|ITEM_GENGARITE": {
+      "id": 111,
+      "flag": 2402
+    },
+    "MAP_MT_PYRE_4F|ITEM_BANETTITE": {
+      "id": 112,
+      "flag": 2403
+    },
+    "MAP_MT_PYRE_SUMMIT|ITEM_CHIMECHITE": {
+      "id": 113,
+      "flag": 2404
+    },
+    "MAP_ROUTE120|ITEM_ABSOLITE": {
+      "id": 114,
+      "flag": 2405
+    },
+    "MAP_ROUTE119|ITEM_ABSOLITE_Z": {
+      "id": 115,
+      "flag": 2406
+    },
+    "MAP_ROUTE119|ITEM_SKARMORITE": {
+      "id": 116,
+      "flag": 2407
+    },
+    "MAP_JAGGED_PASS|ITEM_CAMERUPTITE": {
+      "id": 117,
+      "flag": 2408
+    },
+    "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM|ITEM_GLALITITE": {
+      "id": 118,
+      "flag": 2409
+    },
+    "MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM|ITEM_FROSLASSITE": {
+      "id": 119,
+      "flag": 2410
+    },
+    "MAP_SAFARI_ZONE_NORTHWEST|ITEM_VICTREEBELITE": {
+      "id": 120,
+      "flag": 2411
+    },
+    "MAP_SAFARI_ZONE_NORTH|ITEM_PINSIRITE": {
+      "id": 121,
+      "flag": 2412
+    },
+    "MAP_SAFARI_ZONE_NORTHEAST|ITEM_HERACRONITE": {
+      "id": 122,
+      "flag": 2413
+    },
+    "MAP_SAFARI_ZONE_SOUTHWEST|ITEM_KANGASKHANITE": {
+      "id": 123,
+      "flag": 2414
+    },
+    "MAP_SAFARI_ZONE_SOUTHEAST|ITEM_BEEDRILLITE": {
+      "id": 124,
+      "flag": 2415
+    },
+    "MAP_ROUTE124|ITEM_SLOWBRONITE": {
+      "id": 125,
+      "flag": 2416
+    },
+    "MAP_ROUTE127|ITEM_STARMINITE": {
+      "id": 126,
+      "flag": 2417
+    },
+    "MAP_ROUTE133|ITEM_SHARPEDONITE": {
+      "id": 127,
+      "flag": 2418
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_MANECTITE": {
+      "id": 128,
+      "flag": 2419
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_AMPHAROSITE": {
+      "id": 129,
+      "flag": 2420
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_RAICHUNITE_X": {
+      "id": 130,
+      "flag": 2421
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_RAICHUNITE_Y": {
+      "id": 131,
+      "flag": 2422
+    },
+    "MAP_FORTREE_CITY|ITEM_PIDGEOTITE": {
+      "id": 132,
+      "flag": 2423
+    },
+    "MAP_ROUTE111|ITEM_AERODACTYLITE": {
+      "id": 133,
+      "flag": 2424
+    },
+    "MAP_ROUTE111|ITEM_HOUNDOOMINITE": {
+      "id": 134,
+      "flag": 2425
+    },
+    "MAP_DESERT_UNDERPASS|ITEM_TYRANITARITE": {
+      "id": 135,
+      "flag": 2426
+    },
+    "MAP_SOOTOPOLIS_CITY|ITEM_ALAKAZITE": {
+      "id": 136,
+      "flag": 2427
+    },
+    "MAP_SOOTOPOLIS_CITY|ITEM_MEDICHAMITE": {
+      "id": 137,
+      "flag": 2428
+    },
+    "MAP_CAVE_OF_ORIGIN_1F|ITEM_GALLADITE": {
+      "id": 138,
+      "flag": 2429
     }
   }
 }

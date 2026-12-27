@@ -16,12 +16,17 @@ MeteorFalls_StevensCave_EventScript_Steven::
 	trainerbattle_no_intro TRAINER_STEVEN, MeteorFalls_StevensCave_Text_StevenDefeat
 	msgbox MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_METEOR_FALLS_STEVEN
+	setvar VAR_0x8009, JADE_MEGA_GIVER_STEVEN @ Project Jade (G19-j)
+	call JadeMega_EventScript_Talk
 	release
 	end
 
 MeteorFalls_StevensCave_EventScript_Defeated::
 	applymovement LOCALID_METEOR_FALLS_STEVEN, Common_Movement_FacePlayer
 	waitmovement 0
+	setvar VAR_0x8009, JADE_MEGA_GIVER_STEVEN @ Project Jade (G19-j)
+	call JadeMega_EventScript_Talk
+	goto_if_eq VAR_RESULT, TRUE, JadeMega_EventScript_ReleaseEnd
 	msgbox MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MSGBOX_DEFAULT
 	release
 	end

@@ -1254,7 +1254,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "quests": 34, "karp": 35, "daycare": 36}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1533,6 +1533,8 @@ def main():
                    help="new game on Route 101 with the PokéNav, quests in the log and three quest pop-ups on the way (G19-a)")
     p.add_argument("--karp", action="store_true",
                    help="new game in Dewford below the Magikarp fisherman, with Magikarp M, XL and shiny XL (G19-i)")
+    p.add_argument("--megastones", action="store_true",
+                   help="new game on Route 120 below a Mega Stone's twinkle: champion, Mega Ring, the stones and their quests (G19-j)")
     p.add_argument("--daycare", action="store_true",
                    help="new game on Route 117 below the Day-Care man with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)")
     p.add_argument("--holiday", action="store_true",

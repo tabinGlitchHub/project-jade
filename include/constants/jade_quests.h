@@ -51,8 +51,22 @@
 #define QUEST_SIDE_REGIS                      45
 #define QUEST_THERE_S_ALWAYS_BIGGER_MAGIKARP  46
 #define QUEST_A_HOT_DELIVERY                  47
+#define QUEST_MEGA_MT_PYRE                    48
+#define QUEST_MEGA_STORM_CHASER               49
+#define QUEST_MEGA_SAFARI                     50
+#define QUEST_MEGA_DEEP_SEA                   51
+#define QUEST_MEGA_NEW_MAUVILLE               52
+#define QUEST_MEGA_FORTREE                    53
+#define QUEST_MEGA_DESERT                     54
+#define QUEST_MEGA_SOOTOPOLIS                 55
+#define QUEST_MEGA_TRAVELLER                  56
+#define QUEST_MEGA_BIRCH                      57
+#define QUEST_MEGA_STEVEN                     58
+#define QUEST_MEGA_ELDER                      59
+#define QUEST_MEGA_COZMO                      60
+#define QUEST_MEGA_MR_STONE                   61
 
-#define JADE_QUEST_COUNT 48
+#define JADE_QUEST_COUNT 62
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

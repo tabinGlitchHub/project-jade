@@ -19,6 +19,30 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-27 (later): the Mega Stone quests (G19-j, flow 85); committed and pushed 2026-12-27, not playtested by the user
+
+- **What:** 14 Side quests, unlocked by the Mega Ring and taken silently in Zinnia's win scene
+  (`data/scripts/jade_theta.inc`, `special JadeQuest_UpdateSilently` + one PokéNav line). 8 survey quests point at
+  28 stones placed on the map (placements.json items 111–138, note "Mega Stone (G19-j)"); 6 giver quests send the
+  player to the League traveller (new hiker, League 1F 14,8), Prof. Birch, Steven (after his Meteor Falls battle),
+  a dragon elder (new, Meteor Falls 1F 24,17), Cozmo and Mr. Stone ("Last Requests").
+- **Twinkle:** `OBJ_EVENT_GFX_JADE_MEGA_TWINKLE` (`graphics/object_events/pics/misc/jade_mega_twinkle.png`, 4 frames,
+  pal tag 0x1176). `placements apply` draws every Mega Stone ball with it; the stones appear in
+  `JadeStatics_EventScript_OnMegaRing` (renamed from OnThetaDone, the "afterTheta" rule is now "mega").
+- **Engine:** `hasItem` with `"where": "anywhere"` (op 1, `JadeQuests_PlayerOwnsItem`: bag, PC, held); the quest page
+  has the field. Givers: `sJadeMegaGifts` + `JadeMega_GiverState`/`JadeMega_NextGift` in `src/jade_quest_npcs.c`,
+  `data/scripts/jade_mega.inc` (`JadeMega_EventScript_Talk`, giver in VAR_0x8009), hooks in the Birch lab, Cozmo's
+  house, Devon 3F and Steven's cave scripts. Flags `FLAG_JADE_MEGA_MET_*` 0xB58–0xB5D (hand-given extra flags).
+- **Boot and captures:** `play --megastones` (37, Route 120 below the Absolite, ring held); `shot megastones
+  megastones.txt` (twinkle, pickup, log), `megagivers.txt` (warps beside the traveller with a Charizard: both
+  Charizardites), `megaelder.txt` (Salamencite). All checked.
+- **Tests:** `test/jade_quests.c` has a survey test and a giver test (9 pass); full check 2026-12-27: 6031 passed, 0 failed (18 known-failing, 4 assumptions).
+- **Inputs edited directly:** `jade/input/quests.json` (62 quests) and `jade/input/placements.json`: the user must
+  reload the quests and placer pages before saving from them.
+- **Committed and pushed 2026-12-27**, split by hunk from the other sessions' uncommitted work (seasons, goal 24 and
+  more), which stays in the tree for their own commits.
+- **Next:** the user's playtest (`play --megastones`; Birch/Steven/Cozmo/Mr. Stone need a save with the ring).
+
 ## Session 2026-12-27: the quest system (G19-a) and the user's first two quests (G19-i, flow 85); committed and pushed 2026-12-27, not playtested by the user
 
 - **What:** the engine (`src/jade_quests.c`) reads `jade/input/quests.json` through `jade.py quests apply`

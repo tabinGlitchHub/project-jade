@@ -468,7 +468,11 @@ JadeTheta_EventScript_SummitWon::
 	msgbox JadeTheta_Text_ZinniaMegaRing, MSGBOX_DEFAULT
 	checkitem ITEM_MEGA_RING
 	call_if_eq VAR_RESULT, FALSE, JadeTheta_EventScript_GiveMegaRing
+	call JadeStatics_EventScript_OnMegaRing  @ G19-j: the placed Mega Stones appear (the shards that fell over Hoenn), with their quests
 	msgbox JadeTheta_Text_ZinniaMegaStones, MSGBOX_DEFAULT
+	special JadeQuest_UpdateSilently  @ G19-j: the Mega Stone quests come with the ring, without a pop-up each
+	playse SE_POKENAV_CALL
+	msgbox JadeTheta_Text_MegaQuestsAdded, MSGBOX_DEFAULT
 	msgbox JadeTheta_Text_ZinniaRestUp, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -669,7 +673,6 @@ JadeTheta_EventScript_HomeBye::
 	removeobject LOCALID_SKY_PILLAR_THETA_WHISMUR
 	@ The chapter is done: the summit stays empty until the distant roar (T9).
 	setvar VAR_JADE_THETA, JADE_THETA_DONE
-	call JadeStatics_EventScript_OnThetaDone  @ the placed Mega Stones appear (the shards that fell over Hoenn)
 	releaseall
 	end
 
@@ -1137,6 +1140,11 @@ JadeTheta_Text_MegaUnlocked:
 JadeTheta_Text_ZinniaMegaStones:
 	.string "Find a MEGA STONE, trust each\n"
 	.string "other, and see what happens.$"
+
+JadeTheta_Text_MegaQuestsAdded:
+	.string "{PLAYER}'s POKéNAV beeped!\p"
+	.string "Leads on MEGA STONES were added\n"
+	.string "to the QUESTS log.$"
 
 JadeTheta_Text_ZinniaRestUp:
 	.string "Rest up first. The Dragon Lord\n"

@@ -293,6 +293,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JadeStatic_EventScript_18",
       "flag": "FLAG_JADE_STATIC_18_HIDE"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_136",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 43,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ALAKAZITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_136"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_137",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 52,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MEDICHAMITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_137"
     }
   ],
   "warp_events": [

@@ -142,6 +142,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_NUGGET",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_122",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 11,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_HERACRONITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_122"
     }
   ],
   "warp_events": [],

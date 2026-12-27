@@ -38,6 +38,7 @@
 #define JADE_DEV_BOOT_SIZES 32 // `jade.py play --sizes`: Route 101, a party of fixed sizes, a double battle against XL and S foes (goal 23)
 #define JADE_DEV_BOOT_QUESTS 34 // `jade.py play --quests`: Route 101 with the PokéNav, some quests in the log and three pop-ups on the way (G19-a)
 #define JADE_DEV_BOOT_KARP 35 // `jade.py play --karp`: Dewford below the Magikarp fisherman, Magikarp M, XL and shiny XL in the party (G19-i)
+#define JADE_DEV_BOOT_MEGASTONES 37 // `jade.py play --megastones`: Route 120 below the Absolite, champion, the Mega Ring, every Mega Stone out and its quests in the log (G19-j)
 #define JADE_DEV_BOOT_DAYCARE 36 // `jade.py play --daycare`: Route 117 below the Day-Care man, out with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)
 

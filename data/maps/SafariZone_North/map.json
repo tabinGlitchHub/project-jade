@@ -147,6 +147,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_CALCIUM",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_121",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 17,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PINSIRITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_121"
     }
   ],
   "warp_events": [],

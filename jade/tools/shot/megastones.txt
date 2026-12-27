@@ -1,0 +1,55 @@
+# Mega Stone survey (G19-j) on the `play --megastones` boot: the Absolite's twinkle on Route 120 (its animation), picked up,
+# then the PokéNav's QUESTS: the SIDE tab with the Mega Stone leads and Storm Chaser's page.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT;
+40 dump a040
+46 dump a046
+52 dump a052
+58 dump a058
+64 dump a064
+70 dump a070
+76 dump a076
+82 dump a082
+88 dump a088
+94 dump a094
+100 dump a100
+106 dump a106
+112 dump a112
+118 dump a118
+124 dump a124
+130 dump a130
+136 dump a136
+200 key DPAD_UP
+230 key DPAD_UP
+250 key DPAD_UP
+268 dump b00_below
+275 key A
+320 dump b01_found
+330 key A
+380 dump b02_pocket
+390 key A
+440 dump b03_gone
+450 key A
+500 dump b04_after
+510 key A
+560 key B
+620 dump b05_free
+700 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+820 dump n01_pokenav
+830 key DPAD_DOWN
+840 key DPAD_DOWN
+850 key DPAD_DOWN
+880 dump n02_on_quests
+890 key A
+1000 dump q01_main
+1010 key R
+1040 dump q02_side
+1050 key DPAD_DOWN
+1070 dump q03_side_down
+1080 key DPAD_DOWN
+1100 dump q04_side_down
+1110 key A
+1150 dump q05_page
+1160 key DPAD_DOWN
+1170 key DPAD_DOWN
+1180 key DPAD_DOWN
+1200 dump q06_page_scroll

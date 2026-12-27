@@ -1653,10 +1653,44 @@
 // placements apply: extra flags begin (generated, don't edit)
 #define FLAG_JADE_STATIC_22_HIDE 0x960 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, hidden
 #define FLAG_JADE_STATIC_22_CAUGHT 0x961 // Project Jade (G3-h, placements apply): Kadabra on Granite Cave B 2F, caught
+#define FLAG_JADE_ITEM_111 0x962 // Project Jade (G3-i, placements apply): Gengarite on Mt Pyre Exterior, found
+#define FLAG_JADE_ITEM_112 0x963 // Project Jade (G3-i, placements apply): Banettite on Mt Pyre 4F, found
+#define FLAG_JADE_ITEM_113 0x964 // Project Jade (G3-i, placements apply): Chimechite on Mt Pyre Summit, found
+#define FLAG_JADE_ITEM_114 0x965 // Project Jade (G3-i, placements apply): Absolite on Route 120, found
+#define FLAG_JADE_ITEM_115 0x966 // Project Jade (G3-i, placements apply): Absolite Z on Route 119, found
+#define FLAG_JADE_ITEM_116 0x967 // Project Jade (G3-i, placements apply): Skarmorite on Route 119, found
+#define FLAG_JADE_ITEM_117 0x968 // Project Jade (G3-i, placements apply): Cameruptite on Jagged Pass, found
+#define FLAG_JADE_ITEM_118 0x969 // Project Jade (G3-i, placements apply): Glalitite on Shoal Cave Low Tide Ice Room, found
+#define FLAG_JADE_ITEM_119 0x96A // Project Jade (G3-i, placements apply): Froslassite on Shoal Cave Low Tide Lower Room, found
+#define FLAG_JADE_ITEM_120 0x96B // Project Jade (G3-i, placements apply): Victreebelite on Safari Zone Northwest, found
+#define FLAG_JADE_ITEM_121 0x96C // Project Jade (G3-i, placements apply): Pinsirite on Safari Zone North, found
+#define FLAG_JADE_ITEM_122 0x96D // Project Jade (G3-i, placements apply): Heracronite on Safari Zone Northeast, found
+#define FLAG_JADE_ITEM_123 0x96E // Project Jade (G3-i, placements apply): Kangaskhanite on Safari Zone Southwest, found
+#define FLAG_JADE_ITEM_124 0x96F // Project Jade (G3-i, placements apply): Beedrillite on Safari Zone Southeast, found
+#define FLAG_JADE_ITEM_125 0x970 // Project Jade (G3-i, placements apply): Slowbronite on Route 124, found
+#define FLAG_JADE_ITEM_126 0x971 // Project Jade (G3-i, placements apply): Starminite on Route 127, found
+#define FLAG_JADE_ITEM_127 0x972 // Project Jade (G3-i, placements apply): Sharpedonite on Route 133, found
+#define FLAG_JADE_ITEM_128 0x973 // Project Jade (G3-i, placements apply): Manectite on New Mauville Inside, found
+#define FLAG_JADE_ITEM_129 0x974 // Project Jade (G3-i, placements apply): Ampharosite on New Mauville Inside, found
+#define FLAG_JADE_ITEM_130 0x975 // Project Jade (G3-i, placements apply): Raichunite X on New Mauville Inside, found
+#define FLAG_JADE_ITEM_131 0x976 // Project Jade (G3-i, placements apply): Raichunite Y on New Mauville Inside, found
+#define FLAG_JADE_ITEM_132 0x977 // Project Jade (G3-i, placements apply): Pidgeotite on Fortree City, found
+#define FLAG_JADE_ITEM_133 0x978 // Project Jade (G3-i, placements apply): Aerodactylite on Route 111, found
+#define FLAG_JADE_ITEM_134 0x979 // Project Jade (G3-i, placements apply): Houndoominite on Route 111, found
+#define FLAG_JADE_ITEM_135 0x97A // Project Jade (G3-i, placements apply): Tyranitarite on Desert Underpass, found
+#define FLAG_JADE_ITEM_136 0x97B // Project Jade (G3-i, placements apply): Alakazite on Sootopolis City, found
+#define FLAG_JADE_ITEM_137 0x97C // Project Jade (G3-i, placements apply): Medichamite on Sootopolis City, found
+#define FLAG_JADE_ITEM_138 0x97D // Project Jade (G3-i, placements apply): Galladite on Cave Of Origin 1F, found
 // placements apply: extra flags end
 // Hand-given extra flags, from the top of the range down (placements apply leaves any number defined here alone).
 #define FLAG_JADE_KARP_TRADED                       0xB5F // Project Jade (G19-i): the Dewford fisherman traded his shiny Feebas for a shiny XL Magikarp and retired
 #define FLAG_JADE_DAYCARE_DEPOSITED                 0xB5E // Project Jade (G19-i): the player has left a Pokémon at the Route 117 Day-Care at least once (A Hot Delivery)
+#define FLAG_JADE_MEGA_MET_TRAVELLER               0xB5D // Project Jade (G19-j): the traveller in the League lobby has told the player about the Mega Stones they give
+#define FLAG_JADE_MEGA_MET_BIRCH                   0xB5C // Project Jade (G19-j): Prof. Birch has told the player about the Mega Stones they give
+#define FLAG_JADE_MEGA_MET_STEVEN                  0xB5B // Project Jade (G19-j): Steven in Meteor Falls has told the player about the Mega Stones they give
+#define FLAG_JADE_MEGA_MET_ELDER                   0xB5A // Project Jade (G19-j): the dragon elder in Meteor Falls has told the player about the Mega Stones they give
+#define FLAG_JADE_MEGA_MET_COZMO                   0xB59 // Project Jade (G19-j): Prof. Cozmo has told the player about the Mega Stones they give
+#define FLAG_JADE_MEGA_MET_MR_STONE                0xB58 // Project Jade (G19-j): Mr. Stone has told the player about the Mega Stones they give
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

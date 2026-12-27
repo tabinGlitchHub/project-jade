@@ -36,4 +36,20 @@
 #define LEAVE_EGG_DONE      1
 #define LEAVE_EGG_FULL      2
 
+// The Mega Stone givers (G19-j). JadeMega_GiverState and JadeMega_NextGift read the giver from VAR_0x8009.
+#define JADE_MEGA_GIVER_TRAVELLER   0 // the traveller in the League's lobby: the Kanto and Johto starters
+#define JADE_MEGA_GIVER_BIRCH       1 // Prof. Birch: the Hoenn starters
+#define JADE_MEGA_GIVER_STEVEN      2 // Steven in Meteor Falls: steel and rock Pokémon
+#define JADE_MEGA_GIVER_ELDER       3 // the dragon elder in Meteor Falls: dragons
+#define JADE_MEGA_GIVER_COZMO       4 // Prof. Cozmo in Fallarbor: Clefable
+#define JADE_MEGA_GIVER_MR_STONE    5 // Mr. Stone at Devon: Latias, Latios and Mewtwo
+#define JADE_MEGA_GIVER_COUNT       6
+
+// JadeMega_GiverState
+#define JADE_MEGA_NO_RING   0 // the player has no Mega Ring yet
+#define JADE_MEGA_FIRST     1 // the ring, and the giver hasn't explained yet
+#define JADE_MEGA_WAITING   2 // explained; nothing in the party he can give a stone for
+#define JADE_MEGA_GIFT      3 // a Pokémon in the party gets a stone from him
+#define JADE_MEGA_ALL_GIVEN 4 // every stone he has is the player's
+
 #endif // GUARD_CONSTANTS_JADE_QUEST_NPCS_H

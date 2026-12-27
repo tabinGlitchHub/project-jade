@@ -175,7 +175,7 @@ const C={
   talkTo:       ['Talk to NPC', [['ptr','object',{}]]],
   defeatTrainer:['Defeat trainer', [['trainer','list',{list:'trainers'}]]],
   defeatMon:    ['Defeat / catch Pokémon', [['how','select',{options:['defeat','catch','defeat or catch']}],['species','list',{list:'species'}],['enc','list',{list:'encs',ph:'or a world encounter'}],['count','number',{min:1,ph:'times'}]]],
-  hasItem:      ['Has item', [['item','list',{list:'items'}],['qty','number',{min:1}]]],
+  hasItem:      ['Has item', [['item','list',{list:'items'}],['qty','number',{min:1}],['where','select',{options:[['bag','in the bag'],['anywhere','bag, PC or held by a Pokémon']]}]]],
   hasMon:       ['Has Pokémon', [['species','list',{list:'species'}],['where','select',{options:['in party','party or PC','as the lead']}]]],
   partySize:    ['Party size ≥', [['count','number',{min:1,max:6}]]],
   money:        ['Money ≥', [['amount','number',{min:0,step:100}]]],

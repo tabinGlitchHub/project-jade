@@ -124,30 +124,10 @@ u16 JadeKarp_CheckShown(void)
     return KARP_SMALLER;
 }
 
-static bool32 AnyMonHolds(enum Item item)
-{
-    u32 i, box, pos;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM) == item)
-            return TRUE;
-    }
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
-    {
-        for (pos = 0; pos < IN_BOX_COUNT; pos++)
-        {
-            if (GetBoxMonDataAt(box, pos, MON_DATA_HELD_ITEM) == item)
-                return TRUE;
-        }
-    }
-    return FALSE;
-}
-
 // The reward is a Gyaradosite, unless the player has one: in the bag, the PC or held by a Pokémon.
 u16 JadeKarp_HasGyaradosite(void)
 {
-    return CheckBagHasItem(ITEM_GYARADOSITE, 1) || CheckPCHasItem(ITEM_GYARADOSITE, 1) || AnyMonHolds(ITEM_GYARADOSITE);
+    return JadeQuests_PlayerOwnsItem(ITEM_GYARADOSITE);
 }
 
 // --- A Hot Delivery ------------------------------------------------------------------------------------------------
@@ -369,4 +349,117 @@ u16 JadeDaycare_TakeUnhatched(void)
     Incubator()->startCycles[slot] = 0;
     CalculatePlayerPartyCount();
     return RETURN_EGG_DONE;
+}
+
+// --- The Mega Stone givers (G19-j) ---------------------------------------------------------------------------------
+
+// Who gives which stone, and for which Pokémon. A stone may be listed for more than one Pokémon (Mr. Stone gives both
+// Lati stones to whoever shows him either Lati); a Pokémon may get more than one stone (Charizard, Mewtwo).
+struct JadeMegaGift
+{
+    u8 giver;
+    u16 species;
+    u16 item;
+};
+
+static const struct JadeMegaGift sJadeMegaGifts[] =
+{
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_VENUSAUR,   ITEM_VENUSAURITE },
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_CHARIZARD,  ITEM_CHARIZARDITE_X },
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_CHARIZARD,  ITEM_CHARIZARDITE_Y },
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_BLASTOISE,  ITEM_BLASTOISINITE },
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_MEGANIUM,   ITEM_MEGANIUMITE },
+    { JADE_MEGA_GIVER_TRAVELLER, SPECIES_FERALIGATR, ITEM_FERALIGITE },
+    { JADE_MEGA_GIVER_BIRCH,     SPECIES_SCEPTILE,   ITEM_SCEPTILITE },
+    { JADE_MEGA_GIVER_BIRCH,     SPECIES_BLAZIKEN,   ITEM_BLAZIKENITE },
+    { JADE_MEGA_GIVER_BIRCH,     SPECIES_SWAMPERT,   ITEM_SWAMPERTITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_METAGROSS,  ITEM_METAGROSSITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_AGGRON,     ITEM_AGGRONITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_STEELIX,    ITEM_STEELIXITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_MAWILE,     ITEM_MAWILITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_SABLEYE,    ITEM_SABLENITE },
+    { JADE_MEGA_GIVER_STEVEN,    SPECIES_SCIZOR,     ITEM_SCIZORITE },
+    { JADE_MEGA_GIVER_ELDER,     SPECIES_SALAMENCE,  ITEM_SALAMENCITE },
+    { JADE_MEGA_GIVER_ELDER,     SPECIES_ALTARIA,    ITEM_ALTARIANITE },
+    { JADE_MEGA_GIVER_ELDER,     SPECIES_DRAGONITE,  ITEM_DRAGONINITE },
+    { JADE_MEGA_GIVER_COZMO,     SPECIES_CLEFABLE,   ITEM_CLEFABLITE },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_LATIAS,     ITEM_LATIASITE },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_LATIAS,     ITEM_LATIOSITE },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_LATIOS,     ITEM_LATIASITE },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_LATIOS,     ITEM_LATIOSITE },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_MEWTWO,     ITEM_MEWTWONITE_X },
+    { JADE_MEGA_GIVER_MR_STONE,  SPECIES_MEWTWO,     ITEM_MEWTWONITE_Y },
+};
+
+static const u16 sJadeMegaMetFlags[JADE_MEGA_GIVER_COUNT] =
+{
+    [JADE_MEGA_GIVER_TRAVELLER] = FLAG_JADE_MEGA_MET_TRAVELLER,
+    [JADE_MEGA_GIVER_BIRCH]     = FLAG_JADE_MEGA_MET_BIRCH,
+    [JADE_MEGA_GIVER_STEVEN]    = FLAG_JADE_MEGA_MET_STEVEN,
+    [JADE_MEGA_GIVER_ELDER]     = FLAG_JADE_MEGA_MET_ELDER,
+    [JADE_MEGA_GIVER_COZMO]     = FLAG_JADE_MEGA_MET_COZMO,
+    [JADE_MEGA_GIVER_MR_STONE]  = FLAG_JADE_MEGA_MET_MR_STONE,
+};
+
+static bool32 PartyHasSpecies(u32 species)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == species && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The next stone giver VAR_0x8009 has for a Pokémon in the party that the player doesn't own yet, or ITEM_NONE.
+// STR_VAR_1 = that Pokémon's species name.
+static u32 NextMegaGift(u32 giver)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJadeMegaGifts); i++)
+    {
+        const struct JadeMegaGift *gift = &sJadeMegaGifts[i];
+
+        if (gift->giver != giver || JadeQuests_PlayerOwnsItem(gift->item) || !PartyHasSpecies(gift->species))
+            continue;
+        StringCopy(gStringVar1, GetSpeciesName(gift->species));
+        return gift->item;
+    }
+    return ITEM_NONE;
+}
+
+static bool32 AllMegaStonesGiven(u32 giver)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJadeMegaGifts); i++)
+    {
+        if (sJadeMegaGifts[i].giver == giver && !JadeQuests_PlayerOwnsItem(sJadeMegaGifts[i].item))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// What giver VAR_0x8009 does when talked to: JADE_MEGA_* . It doesn't set his met flag; the script does.
+u16 JadeMega_GiverState(void)
+{
+    u32 giver = gSpecialVar_0x8009;
+
+    if (giver >= JADE_MEGA_GIVER_COUNT || !JadeQuests_PlayerOwnsItem(ITEM_MEGA_RING))
+        return JADE_MEGA_NO_RING;
+    if (AllMegaStonesGiven(giver))
+        return JADE_MEGA_ALL_GIVEN;
+    if (!FlagGet(sJadeMegaMetFlags[giver]))
+        return JADE_MEGA_FIRST;
+    return NextMegaGift(giver) != ITEM_NONE ? JADE_MEGA_GIFT : JADE_MEGA_WAITING;
+}
+
+// The next stone for giver VAR_0x8009 (ITEM_NONE if none), in VAR_0x800B too. STR_VAR_1 = the Pokémon it is for.
+u16 JadeMega_NextGift(void)
+{
+    gSpecialVar_0x800B = gSpecialVar_0x8009 < JADE_MEGA_GIVER_COUNT ? NextMegaGift(gSpecialVar_0x8009) : ITEM_NONE;
+    return gSpecialVar_0x800B;
 }

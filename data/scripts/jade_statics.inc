@@ -11,11 +11,68 @@ JadeStatics_EventScript_OnNewGame::
 	setflag FLAG_JADE_STATIC_15_HIDE
 	setflag FLAG_JADE_STATIC_17_HIDE
 	setflag FLAG_JADE_STATIC_19_HIDE
+	@ Mega Stones wait for the Mega Ring (its flag set = the twinkle is gone).
+	setflag FLAG_JADE_ITEM_111
+	setflag FLAG_JADE_ITEM_112
+	setflag FLAG_JADE_ITEM_113
+	setflag FLAG_JADE_ITEM_114
+	setflag FLAG_JADE_ITEM_115
+	setflag FLAG_JADE_ITEM_116
+	setflag FLAG_JADE_ITEM_117
+	setflag FLAG_JADE_ITEM_118
+	setflag FLAG_JADE_ITEM_119
+	setflag FLAG_JADE_ITEM_120
+	setflag FLAG_JADE_ITEM_121
+	setflag FLAG_JADE_ITEM_122
+	setflag FLAG_JADE_ITEM_123
+	setflag FLAG_JADE_ITEM_124
+	setflag FLAG_JADE_ITEM_125
+	setflag FLAG_JADE_ITEM_126
+	setflag FLAG_JADE_ITEM_127
+	setflag FLAG_JADE_ITEM_128
+	setflag FLAG_JADE_ITEM_129
+	setflag FLAG_JADE_ITEM_130
+	setflag FLAG_JADE_ITEM_131
+	setflag FLAG_JADE_ITEM_132
+	setflag FLAG_JADE_ITEM_133
+	setflag FLAG_JADE_ITEM_134
+	setflag FLAG_JADE_ITEM_135
+	setflag FLAG_JADE_ITEM_136
+	setflag FLAG_JADE_ITEM_137
+	setflag FLAG_JADE_ITEM_138
 	return
 
-@ Called when the Theta chapter is done (JADE_THETA_DONE, data/scripts/jade_theta.inc): the meteor's shards
-@ have fallen over Hoenn, so every placed Mega Stone appears.
-JadeStatics_EventScript_OnThetaDone::
+@ Called when Zinnia gives the Mega Ring (data/scripts/jade_theta.inc): the meteor's shards have fallen over
+@ Hoenn, so every placed Mega Stone appears, with the Mega Stone quests (G19-j, user 2026-12-27).
+JadeStatics_EventScript_OnMegaRing::
+	clearflag FLAG_JADE_ITEM_111
+	clearflag FLAG_JADE_ITEM_112
+	clearflag FLAG_JADE_ITEM_113
+	clearflag FLAG_JADE_ITEM_114
+	clearflag FLAG_JADE_ITEM_115
+	clearflag FLAG_JADE_ITEM_116
+	clearflag FLAG_JADE_ITEM_117
+	clearflag FLAG_JADE_ITEM_118
+	clearflag FLAG_JADE_ITEM_119
+	clearflag FLAG_JADE_ITEM_120
+	clearflag FLAG_JADE_ITEM_121
+	clearflag FLAG_JADE_ITEM_122
+	clearflag FLAG_JADE_ITEM_123
+	clearflag FLAG_JADE_ITEM_124
+	clearflag FLAG_JADE_ITEM_125
+	clearflag FLAG_JADE_ITEM_126
+	clearflag FLAG_JADE_ITEM_127
+	clearflag FLAG_JADE_ITEM_128
+	clearflag FLAG_JADE_ITEM_129
+	clearflag FLAG_JADE_ITEM_130
+	clearflag FLAG_JADE_ITEM_131
+	clearflag FLAG_JADE_ITEM_132
+	clearflag FLAG_JADE_ITEM_133
+	clearflag FLAG_JADE_ITEM_134
+	clearflag FLAG_JADE_ITEM_135
+	clearflag FLAG_JADE_ITEM_136
+	clearflag FLAG_JADE_ITEM_137
+	clearflag FLAG_JADE_ITEM_138
 	return
 
 @ Called at every Hall of Fame entry: each one not caught (or given) is back, like Emerald's legendaries.

@@ -4565,6 +4565,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeRayquazaRide =
     .images = sPicTable_JadeRayquazaRide,
 };
 
+// Project Jade (G19-j): a Mega Stone lying in the field (placements apply puts every placed Mega Stone here instead
+// of an item ball). Drawn like the item ball, in its own palette, twinkling.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeMegaTwinkle = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_MEGA_TWINKLE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_JadeMegaTwinkle,
+    .images = sPicTable_JadeMegaTwinkle,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,

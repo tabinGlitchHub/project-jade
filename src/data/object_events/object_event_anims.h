@@ -1197,6 +1197,26 @@ static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };
 
+// Project Jade (G19-j): a Mega Stone's twinkle in the field; the star flashes, then a glint, over and over.
+static const union AnimCmd sAnim_JadeMegaTwinkle[] =
+{
+    ANIMCMD_FRAME(0, 40),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_FRAME(3, 6),
+    ANIMCMD_JUMP(0),
+};
+
+// Every facing plays it, whatever anim the object is started on.
+static const union AnimCmd *const sAnimTable_JadeMegaTwinkle[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_JadeMegaTwinkle,
+    [ANIM_STD_FACE_NORTH] = sAnim_JadeMegaTwinkle,
+    [ANIM_STD_FACE_WEST]  = sAnim_JadeMegaTwinkle,
+    [ANIM_STD_FACE_EAST]  = sAnim_JadeMegaTwinkle,
+};
+
 static const union AnimCmd *const sAnimTable_QuintyPlump[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_QuintyPlumpFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_QuintyPlumpFaceNorth,

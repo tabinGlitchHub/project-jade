@@ -1294,6 +1294,19 @@ Debug_EventScript_JadeDaycareTest_Done::
 	release
 	end
 
+@ Project Jade (G19-j): `jade.py play --megastones`. The champion boot's save with every place visited (FLY), the Theta
+@ chapter done and the Mega Ring: the Mega Stones are out and their quests in the log. The warp brings the twinkles in.
+Debug_EventScript_JadeMegaStonesTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	setvar VAR_JADE_THETA, JADE_THETA_DONE
+	additem ITEM_MEGA_RING
+	call JadeStatics_EventScript_OnMegaRing
+	special JadeQuest_UpdateSilently
+	warpsilent MAP_ROUTE120, 38, 65
+	waitstate
+	end
+
 @ Project Jade (G22-e): `jade.py play --holiday`.
 Debug_EventScript_JadeHolidayTest::
 	call Debug_EventScript_JadeBagTest_Setup

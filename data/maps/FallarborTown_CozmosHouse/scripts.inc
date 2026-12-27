@@ -5,6 +5,9 @@ FallarborTown_CozmosHouse_EventScript_ProfCozmo::
 	lock
 	faceplayer
 	call JadeTmGift_cozmo
+	setvar VAR_0x8009, JADE_MEGA_GIVER_COZMO @ Project Jade (G19-j)
+	call JadeMega_EventScript_Talk
+	goto_if_eq VAR_RESULT, TRUE, JadeMega_EventScript_ReleaseEnd
 	goto_if_set FLAG_RECEIVED_TM_RETURN, FallarborTown_CozmosHouse_EventScript_GaveMeteorite
 	checkitem ITEM_METEORITE
 	goto_if_eq VAR_RESULT, TRUE, FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite

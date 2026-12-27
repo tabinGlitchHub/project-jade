@@ -300,6 +300,8 @@ static bool32 EvalCond(u32 quest, const struct JadeQuestCond *cond)
         return FALSE;
     }
     case JQC_HAS_ITEM:
+        if (cond->op == 1)
+            return JadeQuests_PlayerOwnsItem(cond->a);
         return CheckBagHasItem(cond->a, cond->b);
     case JQC_HAS_MON:
         return HasMon(cond->a, cond->op);
@@ -585,6 +587,35 @@ const u8 *JadeQuests_GetObjective(u32 quest)
     if (stage >= info->numStages)
         return info->summary;
     return info->stages[stage].objective;
+}
+
+// --- items -------------------------------------------------------------------------------------------------
+
+static bool32 AnyMonHolds(enum Item item)
+{
+    u32 i, box, pos;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM) == item)
+            return TRUE;
+    }
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            if (GetBoxMonDataAt(box, pos, MON_DATA_HELD_ITEM) == item)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// The player has one somewhere: in the bag, the PC or held by a Pokémon (G19-j: a Mega Stone given to its Pokémon
+// still counts as found).
+bool32 JadeQuests_PlayerOwnsItem(u32 item)
+{
+    return CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1) || AnyMonHolds(item);
 }
 
 // --- checking every quest ----------------------------------------------------------------------------------
@@ -972,6 +1003,13 @@ void JadeQuest_GetStage(void)
 
 // The `play --quests` boot: catch up now, so the changes after it bring pop-ups.
 void JadeQuest_DebugCatchUp(void)
+{
+    JadeQuests_Update(TRUE);
+}
+
+// G19-j: a script hands over something that unlocks many quests at once (the Mega Ring): they're taken without a
+// pop-up each, and the script says so in one line.
+void JadeQuest_UpdateSilently(void)
 {
     JadeQuests_Update(TRUE);
 }

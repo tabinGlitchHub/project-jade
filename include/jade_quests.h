@@ -66,7 +66,7 @@ enum JadeQuestCondType
     JQC_BADGES,       // b: at least this many badges
     JQC_CHAMPION,     // b: 0 ever been champion, 1 holds the title now, 2 never been champion
     JQC_QUEST,        // a: quest, op: 0 not started 1 active 2 done 3 failed 4 paused, b: active at stage >= b
-    JQC_HAS_ITEM,     // a: item, b: quantity
+    JQC_HAS_ITEM,     // a: item, b: quantity; op 1: one owned anywhere (bag, PC, held by a Pokémon; G19-j)
     JQC_HAS_MON,      // a: species, op: 0 in the party, 1 party or PC, 2 the lead
     JQC_PARTY_SIZE,   // b: at least
     JQC_MONEY,        // b: at least
@@ -177,6 +177,7 @@ const u8 *JadeQuests_GetObjective(u32 quest);
 
 // Hooks
 void JadeQuests_OnNewGame(void);
+bool32 JadeQuests_PlayerOwnsItem(u32 item);
 void JadeQuests_OnTalk(u32 localId);   // a talk with an object starts (src/field_control_avatar.c)
 void JadeQuests_OnScriptEnd(void);     // the global script ended (src/script.c)
 void JadeQuests_OnStep(void);

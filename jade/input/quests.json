@@ -5945,6 +5945,2046 @@
     "note": "He also keeps up to four of your EGGS warm."
    },
    "notes": ""
+  },
+  {
+   "id": "QUEST_MEGA_MT_PYRE",
+   "category": "side",
+   "title": "Glimmers on Mt. Pyre",
+   "summary": "Mega Stones rest on MT. PYRE.",
+   "description": "Mourners on MT. PYRE say the spirits there guard glittering stones: one on the misty slopes outside, one among the graves within, and one by the shrine at the summit.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find GENGARITE on MT. PYRE's slopes",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_EXTERIOR",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find GENGARITE on MT. PYRE's slopes"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_GENGARITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_MT_PYRE_EXTERIOR 8,35 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find BANETTITE among MT. PYRE's graves",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_4F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find BANETTITE among MT. PYRE's graves"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_BANETTITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_MT_PYRE_4F 5,10 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find CHIMECHITE at MT. PYRE's summit",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_SUMMIT",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find CHIMECHITE at MT. PYRE's summit"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_CHIMECHITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_MT_PYRE_SUMMIT 29,27 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_STORM_CHASER",
+   "category": "side",
+   "title": "Storm Chaser",
+   "summary": "Glints where the weather runs wild.",
+   "description": "The WEATHER INSTITUTE has spotted strange glints wherever the weather runs wild: in ROUTE 120's rain, in the storms on ROUTE 119, in the ash of JAGGED PASS, and in the ice of SHOAL CAVE at low tide.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find ABSOLITE in ROUTE 120's rain",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find ABSOLITE in ROUTE 120's rain"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_ABSOLITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE120 38,62 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find ABSOLITE Z north of the INSTITUTE",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find ABSOLITE Z north of the INSTITUTE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_ABSOLITE_Z",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE119 10,16 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find CAMERUPTITE in JAGGED PASS",
+     "pointers": [
+      {
+       "map": "MAP_JAGGED_PASS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find CAMERUPTITE in JAGGED PASS"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_CAMERUPTITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_JAGGED_PASS 13,13 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find GLALITITE in SHOAL CAVE's ice",
+     "pointers": [
+      {
+       "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find GLALITITE in SHOAL CAVE's ice"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_GLALITITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM 5,17 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find FROSLASSITE deep in SHOAL CAVE",
+     "pointers": [
+      {
+       "map": "MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find FROSLASSITE deep in SHOAL CAVE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_FROSLASSITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM 19,2 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_SAFARI",
+   "category": "side",
+   "title": "Safari Census",
+   "summary": "Mega Stones in the SAFARI ZONE.",
+   "description": "The SAFARI ZONE's rangers keep finding odd stones while they count the POKéMON, one in each of the outer areas: northwest, north, northeast, southwest and southeast.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find VICTREEBELITE, SAFARI northwest",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_NORTHWEST",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find VICTREEBELITE, SAFARI northwest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_VICTREEBELITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SAFARI_ZONE_NORTHWEST 35,8 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find PINSIRITE, SAFARI north",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_NORTH",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find PINSIRITE, SAFARI north"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_PINSIRITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SAFARI_ZONE_NORTH 17,6 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find HERACRONITE, SAFARI northeast",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_NORTHEAST",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find HERACRONITE, SAFARI northeast"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_HERACRONITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SAFARI_ZONE_NORTHEAST 11,21 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find KANGASKHANITE, SAFARI southwest",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_SOUTHWEST",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find KANGASKHANITE, SAFARI southwest"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_KANGASKHANITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SAFARI_ZONE_SOUTHWEST 11,12 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find BEEDRILLITE, SAFARI southeast",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_SOUTHEAST",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find BEEDRILLITE, SAFARI southeast"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_BEEDRILLITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SAFARI_ZONE_SOUTHEAST 12,32 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_DEEP_SEA",
+   "category": "side",
+   "title": "Deep Sea Survey",
+   "summary": "Stones washed up on Hoenn's islets.",
+   "description": "The OCEANIC MUSEUM says the sea has been washing glittering stones onto lonely sand: a sandbar on ROUTE 124, a shore on ROUTE 127 and a beach far out on ROUTE 133.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find SLOWBRONITE, ROUTE 124 sandbar",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE124",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find SLOWBRONITE, ROUTE 124 sandbar"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SLOWBRONITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE124 58,39 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find STARMINITE on ROUTE 127's shore",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE127",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find STARMINITE on ROUTE 127's shore"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_STARMINITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE127 50,23 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find SHARPEDONITE on ROUTE 133's beach",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE133",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find SHARPEDONITE on ROUTE 133's beach"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SHARPEDONITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE133 42,15 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_NEW_MAUVILLE",
+   "category": "side",
+   "title": "New Mauville Upgrade",
+   "summary": "Four stones in NEW MAUVILLE.",
+   "description": "Since the generator was fixed, the electric POKéMON of NEW MAUVILLE have been gathering around stones that hum with power. Four lie in its halls.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find MANECTITE in NEW MAUVILLE",
+     "pointers": [
+      {
+       "map": "MAP_NEW_MAUVILLE_INSIDE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find MANECTITE in NEW MAUVILLE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_MANECTITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_NEW_MAUVILLE_INSIDE 24,36 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find AMPHAROSITE in NEW MAUVILLE",
+     "pointers": [
+      {
+       "map": "MAP_NEW_MAUVILLE_INSIDE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find AMPHAROSITE in NEW MAUVILLE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_AMPHAROSITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_NEW_MAUVILLE_INSIDE 36,35 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find RAICHUNITE X by the generator",
+     "pointers": [
+      {
+       "map": "MAP_NEW_MAUVILLE_INSIDE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find RAICHUNITE X by the generator"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_RAICHUNITE_X",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_NEW_MAUVILLE_INSIDE 31,2 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find RAICHUNITE Y in the storerooms",
+     "pointers": [
+      {
+       "map": "MAP_NEW_MAUVILLE_INSIDE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find RAICHUNITE Y in the storerooms"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_RAICHUNITE_Y",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_NEW_MAUVILLE_INSIDE 7,23 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_FORTREE",
+   "category": "side",
+   "title": "Fortree Heights",
+   "summary": "Stones where the birds rest.",
+   "description": "FORTREE's bird keepers say their POKéMON keep bringing back shiny stones: one up in the treetop city itself, one on the cliffs of southern ROUTE 119.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find PIDGEOTITE in FORTREE's treetops",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find PIDGEOTITE in FORTREE's treetops"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_PIDGEOTITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_FORTREE_CITY 18,10 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find SKARMORITE on ROUTE 119's cliffs",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find SKARMORITE on ROUTE 119's cliffs"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SKARMORITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE119 13,82 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_DESERT",
+   "category": "side",
+   "title": "The Sandstorm Beast",
+   "summary": "Stones under the desert sand.",
+   "description": "Travellers tell of a beast in ROUTE 111's sandstorm. Its tracks lead past two buried stones in the desert, and a third waits in the DESERT UNDERPASS.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find AERODACTYLITE in ROUTE 111's sand",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find AERODACTYLITE in ROUTE 111's sand"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_AERODACTYLITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE111 31,46 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find HOUNDOOMINITE in ROUTE 111's sand",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find HOUNDOOMINITE in ROUTE 111's sand"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_HOUNDOOMINITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_ROUTE111 37,69 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find TYRANITARITE in DESERT UNDERPASS",
+     "pointers": [
+      {
+       "map": "MAP_DESERT_UNDERPASS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find TYRANITARITE in DESERT UNDERPASS"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_TYRANITARITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_DESERT_UNDERPASS 135,12 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_SOOTOPOLIS",
+   "category": "side",
+   "title": "Mind and Body",
+   "summary": "Stones in SOOTOPOLIS.",
+   "description": "SOOTOPOLIS's people say the city's calm water reflects the stars into stones of mind and body: two in the city, and one in the CAVE OF ORIGIN.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find ALAKAZITE in SOOTOPOLIS CITY",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find ALAKAZITE in SOOTOPOLIS CITY"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_ALAKAZITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SOOTOPOLIS_CITY 43,8 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find MEDICHAMITE in SOOTOPOLIS CITY",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find MEDICHAMITE in SOOTOPOLIS CITY"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_MEDICHAMITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_SOOTOPOLIS_CITY 52,17 (placements.json, G19-j)"
+    },
+    {
+     "objective": "Find GALLADITE in the CAVE OF ORIGIN",
+     "pointers": [
+      {
+       "map": "MAP_CAVE_OF_ORIGIN_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Find GALLADITE in the CAVE OF ORIGIN"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_GALLADITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "A twinkle at MAP_CAVE_OF_ORIGIN_1F 5,7 (placements.json, G19-j)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones themselves"
+   },
+   "notes": "Survey quest (G19-j, user 2026-12-27): only points to where the Mega Stones lie; each stage is done when that stone is in the bag."
+  },
+  {
+   "id": "QUEST_MEGA_TRAVELLER",
+   "category": "side",
+   "title": "Stones from Afar",
+   "summary": "A traveller in the LEAGUE's lobby.",
+   "description": "A traveller from KANTO and JOHTO waits in the POKéMON LEAGUE's lobby with MEGA STONES. Talk to him to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to the traveller at the LEAGUE",
+     "pointers": [
+      {
+       "map": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
+       "tiles": [
+        [
+         14,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The traveller"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_TRAVELLER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show him the POKéMON he asks for",
+     "pointers": [
+      {
+       "map": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
+       "tiles": [
+        [
+         14,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The traveller"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_VENUSAURITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_CHARIZARDITE_X",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_CHARIZARDITE_Y",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_BLASTOISINITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_MEGANIUMITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_FERALIGITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_MEGA_BIRCH",
+   "category": "side",
+   "title": "Birch's Fieldwork",
+   "summary": "PROF. BIRCH found something.",
+   "description": "PROF. BIRCH turned up a few MEGA STONES on his fieldwork. Talk to him in his LITTLEROOT lab to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to PROF. BIRCH in his lab",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [
+        [
+         6,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. BIRCH"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_BIRCH",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show PROF. BIRCH what he asks for",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [
+        [
+         6,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. BIRCH"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SCEPTILITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_BLAZIKENITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_SWAMPERTITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_MEGA_STEVEN",
+   "category": "side",
+   "title": "Steven's Collection",
+   "summary": "STEVEN's rare stones.",
+   "description": "STEVEN's rare stone collection holds MEGA STONES. He is somewhere deep in METEOR FALLS. Find him and talk to him to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to STEVEN deep in METEOR FALLS",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_STEVENS_CAVE",
+       "tiles": [
+        [
+         19,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "STEVEN"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_STEVEN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show STEVEN the POKéMON he asks for",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_STEVENS_CAVE",
+       "tiles": [
+        [
+         19,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "STEVEN"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_METAGROSSITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_AGGRONITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_STEELIXITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_MAWILITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_SABLENITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_SCIZORITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_MEGA_ELDER",
+   "category": "side",
+   "title": "The Dragons' Stones",
+   "summary": "An elder in METEOR FALLS.",
+   "description": "An elder of ZINNIA's people keeps the stones of the dragons just inside METEOR FALLS, by the way in from ROUTE 114. Talk to her to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to the elder in METEOR FALLS",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [
+        [
+         24,
+         17
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The elder"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_ELDER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show the elder the dragons she wants",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [
+        [
+         24,
+         17
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The elder"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_SALAMENCITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_ALTARIANITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_DRAGONINITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_MEGA_COZMO",
+   "category": "side",
+   "title": "A Stone from the Stars",
+   "summary": "PROF. COZMO's meteorite.",
+   "description": "PROF. COZMO in FALLARBOR TOWN found a MEGA STONE inside a meteorite. Talk to him to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to PROF. COZMO in FALLARBOR",
+     "pointers": [
+      {
+       "map": "MAP_FALLARBOR_TOWN_COZMOS_HOUSE",
+       "tiles": [
+        [
+         6,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. COZMO"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_COZMO",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show PROF. COZMO a CLEFABLE",
+     "pointers": [
+      {
+       "map": "MAP_FALLARBOR_TOWN_COZMOS_HOUSE",
+       "tiles": [
+        [
+         6,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. COZMO"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_CLEFABLITE",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_MEGA_MR_STONE",
+   "category": "side",
+   "title": "Last Requests",
+   "summary": "DEVON's rarest stones.",
+   "description": "DEVON's president, MR. STONE, keeps the rarest MEGA STONES of all. Talk to him at DEVON CORPORATION in RUSTBORO to learn more.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     }
+    ],
+    "note": "Zinnia's Mega Ring (Sky Pillar, Theta chapter); taken silently there with the others"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to MR. STONE at DEVON",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_DEVON_CORP_3F",
+       "tiles": [
+        [
+         17,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "MR. STONE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MEGA_MET_MR_STONE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "his script sets the flag (data/scripts/jade_mega.inc)"
+    },
+    {
+     "objective": "Show MR. STONE what he asks for",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_DEVON_CORP_3F",
+       "tiles": [
+        [
+         17,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "MR. STONE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_LATIASITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_LATIOSITE",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_MEWTWONITE_X",
+        "qty": 1,
+        "where": "anywhere"
+       },
+       {
+        "type": "hasItem",
+        "item": "ITEM_MEWTWONITE_Y",
+        "qty": 1,
+        "where": "anywhere"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "done when every stone he gives is the player's (src/jade_quest_npcs.c, sJadeMegaGifts)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The stones, handed over one per Pokémon shown"
+   },
+   "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
   }
  ],
  "encounters": []

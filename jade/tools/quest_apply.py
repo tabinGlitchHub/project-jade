@@ -98,7 +98,7 @@ def compile_cond(it: dict, quest_ids: dict, where: str, p: Problems):
             return ("JQC_NEVER", 0, 0, 0)
         return ("JQC_QUEST", STATES.get(it.get("state", "done"), 2), q, int(it.get("stage") or 0))
     if t == "hasItem":
-        return ("JQC_HAS_ITEM", 0, it["item"], int(it.get("qty") or 1))
+        return ("JQC_HAS_ITEM", 1 if it.get("where") == "anywhere" else 0, it["item"], int(it.get("qty") or 1))
     if t == "hasMon":
         return ("JQC_HAS_MON", WHERE.get(it.get("where", "in party"), 0), it["species"], 0)
     if t == "partySize":

@@ -8928,6 +8928,286 @@
       "x": 8,
       "y": 2,
       "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_EXTERIOR",
+      "item": "ITEM_GENGARITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Lost Dolls",
+      "x": 8,
+      "y": 35,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_4F",
+      "item": "ITEM_BANETTITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Lost Dolls",
+      "x": 5,
+      "y": 10,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_MT_PYRE_SUMMIT",
+      "item": "ITEM_CHIMECHITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Lost Dolls",
+      "x": 29,
+      "y": 27,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "item": "ITEM_ABSOLITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Storm Chaser",
+      "x": 38,
+      "y": 62,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_ABSOLITE_Z",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Storm Chaser",
+      "x": 10,
+      "y": 16,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "item": "ITEM_SKARMORITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Fortree Heights",
+      "x": 13,
+      "y": 82,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_JAGGED_PASS",
+      "item": "ITEM_CAMERUPTITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Storm Chaser",
+      "x": 13,
+      "y": 13,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
+      "item": "ITEM_GLALITITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Storm Chaser",
+      "x": 5,
+      "y": 17,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM",
+      "item": "ITEM_FROSLASSITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Storm Chaser",
+      "x": 19,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_NORTHWEST",
+      "item": "ITEM_VICTREEBELITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Safari Census",
+      "x": 35,
+      "y": 8,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_NORTH",
+      "item": "ITEM_PINSIRITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Safari Census",
+      "x": 17,
+      "y": 6,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_NORTHEAST",
+      "item": "ITEM_HERACRONITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Safari Census",
+      "x": 11,
+      "y": 21,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_SOUTHWEST",
+      "item": "ITEM_KANGASKHANITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Safari Census",
+      "x": 11,
+      "y": 12,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SAFARI_ZONE_SOUTHEAST",
+      "item": "ITEM_BEEDRILLITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Safari Census",
+      "x": 12,
+      "y": 32,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE124",
+      "item": "ITEM_SLOWBRONITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Deep Sea Survey",
+      "x": 58,
+      "y": 39,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE127",
+      "item": "ITEM_STARMINITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Deep Sea Survey",
+      "x": 50,
+      "y": 23,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE133",
+      "item": "ITEM_SHARPEDONITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Deep Sea Survey",
+      "x": 42,
+      "y": 15,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_MANECTITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): New Mauville Upgrade",
+      "x": 24,
+      "y": 36,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_AMPHAROSITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): New Mauville Upgrade",
+      "x": 36,
+      "y": 35,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_RAICHUNITE_X",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): New Mauville Upgrade",
+      "x": 31,
+      "y": 2,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
+      "item": "ITEM_RAICHUNITE_Y",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): New Mauville Upgrade",
+      "x": 7,
+      "y": 23,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_FORTREE_CITY",
+      "item": "ITEM_PIDGEOTITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Fortree Heights",
+      "x": 18,
+      "y": 10,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_AERODACTYLITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Sandstorm Beast",
+      "x": 31,
+      "y": 46,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "item": "ITEM_HOUNDOOMINITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Sandstorm Beast",
+      "x": 37,
+      "y": 69,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_DESERT_UNDERPASS",
+      "item": "ITEM_TYRANITARITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): The Sandstorm Beast",
+      "x": 135,
+      "y": 12,
+      "elevation": 0
+    },
+    {
+      "map": "MAP_SOOTOPOLIS_CITY",
+      "item": "ITEM_ALAKAZITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Mind and Body",
+      "x": 43,
+      "y": 8,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SOOTOPOLIS_CITY",
+      "item": "ITEM_MEDICHAMITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Mind and Body",
+      "x": 52,
+      "y": 17,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_CAVE_OF_ORIGIN_1F",
+      "item": "ITEM_GALLADITE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "Mega Stone (G19-j): Mind and Body",
+      "x": 5,
+      "y": 7,
+      "elevation": 3
     }
   ]
 }

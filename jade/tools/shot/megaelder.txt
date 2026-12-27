@@ -1,0 +1,26 @@
+# Mega Stone givers (G19-j) on the `play --megastones` boot: a Salamence joins and the player meets the dragon elder just
+# inside Meteor Falls from Route 114.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CreateMon(&gPlayerParty[5], SPECIES_SALAMENCE, 50, 32, OTID_STRUCT_PLAYER_ID); CalculatePlayerPartyCount(); SetWarpDestination(MAP_GROUP(MAP_METEOR_FALLS_1F_1R), MAP_NUM(MAP_METEOR_FALLS_1F_1R), WARP_ID_NONE, 24, 18); DoWarp();
+200 dump e00_cave
+210 key DPAD_UP
+240 key A
+280 dump e01
+290 key A
+325 dump e02
+335 key A
+370 dump e03
+380 key A
+415 dump e04
+425 key A
+460 dump e05
+470 key A
+505 dump e06
+515 key A
+550 dump e07
+560 key A
+595 dump e08
+605 key A
+640 dump e09
+650 key A
+760 dump e10_free
+770 exit

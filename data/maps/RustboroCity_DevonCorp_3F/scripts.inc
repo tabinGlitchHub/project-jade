@@ -149,6 +149,9 @@ RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
 RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	lock
 	faceplayer
+	setvar VAR_0x8009, JADE_MEGA_GIVER_MR_STONE @ Project Jade (G19-j)
+	call JadeMega_EventScript_Talk
+	goto_if_eq VAR_RESULT, TRUE, JadeMega_EventScript_ReleaseEnd
 	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
 	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
 	msgbox RustboroCity_DevonCorp_3F_Text_CountingOnYou, MSGBOX_DEFAULT

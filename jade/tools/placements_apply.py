@@ -354,7 +354,7 @@ def build_items(placements: dict, item_names: dict[str, str], registry: dict) ->
             reg[key] = r = {"id": rid, "flag": pool[0]}
         quantity = max(1, min(99, int(it.get("quantity") or 1)))
         plans.append({**it, "key": key, "id": r["id"], "flag": r["flag"], "kind": kind, "quantity": quantity,
-                      "name": item_names[it["item"]], "afterTheta": it["item"] in av.mega_stone_species()})
+                      "name": item_names[it["item"]], "mega": it["item"] in av.mega_stone_species()})
     return {"plans": plans, "problems": problems}
 
 
@@ -421,14 +421,14 @@ def script_text(built: dict, labels: dict) -> str:
     out += ["@ Called by EventScript_ResetAllMapFlags (new game): the after-the-Elite-Four ones start hidden.",
             "JadeStatics_EventScript_OnNewGame::"]
     out += [f"\tsetflag {flag_names(p)[0]}" for p in plans if p["afterE4"]]
-    mega = [p for p in built.get("items", []) if p["afterTheta"]]
+    mega = [p for p in built.get("items", []) if p["mega"]]
     if mega:
-        out += ["\t@ Mega Stones wait for the Theta chapter's end (its flag set = the ball or hidden item is gone)."]
+        out += ["\t@ Mega Stones wait for the Mega Ring (its flag set = the twinkle is gone)."]
         out += [f"\tsetflag {item_flag_name(p)}" for p in mega]
     out += ["\treturn", "",
-            "@ Called when the Theta chapter is done (JADE_THETA_DONE, data/scripts/jade_theta.inc): the meteor's shards",
-            "@ have fallen over Hoenn, so every placed Mega Stone appears.",
-            "JadeStatics_EventScript_OnThetaDone::"]
+            "@ Called when Zinnia gives the Mega Ring (data/scripts/jade_theta.inc): the meteor's shards have fallen over",
+            "@ Hoenn, so every placed Mega Stone appears, with the Mega Stone quests (G19-j, user 2026-12-27).",
+            "JadeStatics_EventScript_OnMegaRing::"]
     out += [f"\tclearflag {item_flag_name(p)}" for p in mega]
     out += ["\treturn", "",
             "@ Called at every Hall of Fame entry: each one not caught (or given) is back, like Emerald's legendaries.",
@@ -515,19 +515,19 @@ TEST("Placed items: every static and item has its own flag, and hidden items' fl
     }}
 }}
 """
-    mega = [p for p in built.get("items", []) if p["afterTheta"]]
+    mega = [p for p in built.get("items", []) if p["mega"]]
     if mega:
         body += f"""
 static const u16 sMegaStoneFlags[] = {{{", ".join(item_flag_name(p) for p in mega)}}};
 
-TEST("Placed Mega Stones: hidden at a new game, there once the Theta chapter is done")
+TEST("Placed Mega Stones: hidden at a new game, there once Zinnia gives the Mega Ring (G19-j)")
 {{
     for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
         FlagClear(sMegaStoneFlags[i]);
     RUN_OVERWORLD_SCRIPT(call JadeStatics_EventScript_OnNewGame;);
     for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
         EXPECT(FlagGet(sMegaStoneFlags[i]));
-    RUN_OVERWORLD_SCRIPT(call JadeStatics_EventScript_OnThetaDone;);
+    RUN_OVERWORLD_SCRIPT(call JadeStatics_EventScript_OnMegaRing;);
     for (u32 i = 0; i < ARRAY_COUNT(sMegaStoneFlags); i++)
         EXPECT(!FlagGet(sMegaStoneFlags[i]));
 }}
@@ -630,7 +630,15 @@ def map_objects(statics: list[dict], items: list[dict]) -> tuple[dict[str, list]
             "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
             "script": f"JadeStatic_EventScript_{p['id']}", "flag": flag_names(p)[0]})
     for p in items:
-        if p["kind"] == "ball":
+        if p["mega"]:
+            # G19-j (user, 2026-12-27): every Mega Stone in the field is a twinkle, never a ball or a hidden item.
+            objs.setdefault(p["map"], []).append({
+                "local_id": f"LOCALID_JADE_ITEM_{p['id']}", "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+                "x": p["x"], "y": p["y"], "elevation": p.get("elevation", 3),
+                "movement_type": "MOVEMENT_TYPE_NONE", "movement_range_x": 1, "movement_range_y": 0,
+                "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": p["item"],
+                "script": "Common_EventScript_FindItem", "flag": item_flag_name(p)})
+        elif p["kind"] == "ball":
             objs.setdefault(p["map"], []).append({
                 "local_id": f"LOCALID_JADE_ITEM_{p['id']}", "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
                 "x": p["x"], "y": p["y"], "elevation": p.get("elevation", 3),
@@ -735,12 +743,12 @@ def run(apply: bool, placements_path: Path = PLACEMENTS) -> list[str]:
     if built["items"]:
         report.append(f"{len(built['items'])} placed items "
                       f"({sum(p['kind'] == 'hidden' for p in built['items'])} hidden, "
-                      f"{sum(p['afterTheta'] for p in built['items'])} Mega Stones after the Theta chapter)")
+                      f"{sum(p['mega'] for p in built['items'])} Mega Stones with the Mega Ring)")
     for p in built["items"]:
         report.append(f"  item #{p['id']} {p['name']}" + (f" x{p['quantity']}" if p["quantity"] > 1 else "")
                       + f" ({'hidden item' if p['kind'] == 'hidden' else 'item ball'}) on {labels.get(p['map'], p['map'])}"
                       + f" at {p['x']},{p['y']}, flag 0x{p['flag']:X}"
-                      + ("; after the Theta chapter" if p["afterTheta"] else "")
+                      + ("; with the Mega Ring, a twinkle" if p["mega"] else "")
                       + (f"; item balls hold at most {MAX_BALL_QUANTITY}" if p["kind"] == "ball" and p["quantity"] > MAX_BALL_QUANTITY else ""))
     if dexnav_new:
         report.append(f"{len(dexnav_new)} new DexNav search-level slot(s): {', '.join(dexnav_new)}")

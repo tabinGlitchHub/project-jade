@@ -964,6 +964,13 @@ static const struct SpriteFrameImage sPicTable_JadeRayquazaRide[] = {
     overworld_ascending_frames(gObjectEventPic_JadeRayquazaRide, 8, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_JadeMegaTwinkle[] = {
+    overworld_frame(gObjectEventPic_JadeMegaTwinkle, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JadeMegaTwinkle, 2, 4, 1),
+    overworld_frame(gObjectEventPic_JadeMegaTwinkle, 2, 4, 2),
+    overworld_frame(gObjectEventPic_JadeMegaTwinkle, 2, 4, 3),
+};
+
 static const struct SpriteFrameImage sPicTable_BirthIslandStone[] = {
     obj_frame_tiles(gObjectEventPic_BirthIslandStone),
 };

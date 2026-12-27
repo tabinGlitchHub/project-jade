@@ -471,6 +471,156 @@ static const struct JadeQuestStage sQ47_Stages[] =
 };
 static const struct JadeQuestReward sQ47_Items[] = {{ITEM_INCUBATOR, 1}};
 
+static const struct JadeQuestCond sQ48_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ48_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_GENGARITE, 1}};
+static const struct JadeQuestCond sQ48_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_BANETTITE, 1}};
+static const struct JadeQuestCond sQ48_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_CHIMECHITE, 1}};
+static const struct JadeQuestStage sQ48_Stages[] =
+{
+    {COMPOUND_STRING("Find GENGARITE on MT. PYRE's slopes"), {sQ48_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find BANETTITE among MT. PYRE's graves"), {sQ48_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find CHIMECHITE at MT. PYRE's summit"), {sQ48_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ49_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ49_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_ABSOLITE, 1}};
+static const struct JadeQuestCond sQ49_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_ABSOLITE_Z, 1}};
+static const struct JadeQuestCond sQ49_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_CAMERUPTITE, 1}};
+static const struct JadeQuestCond sQ49_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_GLALITITE, 1}};
+static const struct JadeQuestCond sQ49_S4_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_FROSLASSITE, 1}};
+static const struct JadeQuestStage sQ49_Stages[] =
+{
+    {COMPOUND_STRING("Find ABSOLITE in ROUTE 120's rain"), {sQ49_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find ABSOLITE Z north of the INSTITUTE"), {sQ49_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find CAMERUPTITE in JAGGED PASS"), {sQ49_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find GLALITITE in SHOAL CAVE's ice"), {sQ49_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find FROSLASSITE deep in SHOAL CAVE"), {sQ49_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ50_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ50_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_VICTREEBELITE, 1}};
+static const struct JadeQuestCond sQ50_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_PINSIRITE, 1}};
+static const struct JadeQuestCond sQ50_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_HERACRONITE, 1}};
+static const struct JadeQuestCond sQ50_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_KANGASKHANITE, 1}};
+static const struct JadeQuestCond sQ50_S4_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_BEEDRILLITE, 1}};
+static const struct JadeQuestStage sQ50_Stages[] =
+{
+    {COMPOUND_STRING("Find VICTREEBELITE, SAFARI northwest"), {sQ50_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find PINSIRITE, SAFARI north"), {sQ50_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find HERACRONITE, SAFARI northeast"), {sQ50_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find KANGASKHANITE, SAFARI southwest"), {sQ50_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find BEEDRILLITE, SAFARI southeast"), {sQ50_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ51_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ51_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SLOWBRONITE, 1}};
+static const struct JadeQuestCond sQ51_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_STARMINITE, 1}};
+static const struct JadeQuestCond sQ51_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SHARPEDONITE, 1}};
+static const struct JadeQuestStage sQ51_Stages[] =
+{
+    {COMPOUND_STRING("Find SLOWBRONITE, ROUTE 124 sandbar"), {sQ51_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find STARMINITE on ROUTE 127's shore"), {sQ51_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find SHARPEDONITE on ROUTE 133's beach"), {sQ51_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ52_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ52_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_MANECTITE, 1}};
+static const struct JadeQuestCond sQ52_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_AMPHAROSITE, 1}};
+static const struct JadeQuestCond sQ52_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_RAICHUNITE_X, 1}};
+static const struct JadeQuestCond sQ52_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_RAICHUNITE_Y, 1}};
+static const struct JadeQuestStage sQ52_Stages[] =
+{
+    {COMPOUND_STRING("Find MANECTITE in NEW MAUVILLE"), {sQ52_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find AMPHAROSITE in NEW MAUVILLE"), {sQ52_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find RAICHUNITE X by the generator"), {sQ52_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find RAICHUNITE Y in the storerooms"), {sQ52_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ53_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ53_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_PIDGEOTITE, 1}};
+static const struct JadeQuestCond sQ53_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SKARMORITE, 1}};
+static const struct JadeQuestStage sQ53_Stages[] =
+{
+    {COMPOUND_STRING("Find PIDGEOTITE in FORTREE's treetops"), {sQ53_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find SKARMORITE on ROUTE 119's cliffs"), {sQ53_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ54_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ54_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_AERODACTYLITE, 1}};
+static const struct JadeQuestCond sQ54_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_HOUNDOOMINITE, 1}};
+static const struct JadeQuestCond sQ54_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_TYRANITARITE, 1}};
+static const struct JadeQuestStage sQ54_Stages[] =
+{
+    {COMPOUND_STRING("Find AERODACTYLITE in ROUTE 111's sand"), {sQ54_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find HOUNDOOMINITE in ROUTE 111's sand"), {sQ54_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find TYRANITARITE in DESERT UNDERPASS"), {sQ54_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ55_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ55_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_ALAKAZITE, 1}};
+static const struct JadeQuestCond sQ55_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_MEDICHAMITE, 1}};
+static const struct JadeQuestCond sQ55_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_GALLADITE, 1}};
+static const struct JadeQuestStage sQ55_Stages[] =
+{
+    {COMPOUND_STRING("Find ALAKAZITE in SOOTOPOLIS CITY"), {sQ55_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find MEDICHAMITE in SOOTOPOLIS CITY"), {sQ55_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find GALLADITE in the CAVE OF ORIGIN"), {sQ55_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ56_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ56_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_TRAVELLER, 1}};
+static const struct JadeQuestCond sQ56_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_VENUSAURITE, 1}, {JQC_HAS_ITEM, 1, ITEM_CHARIZARDITE_X, 1}, {JQC_HAS_ITEM, 1, ITEM_CHARIZARDITE_Y, 1}, {JQC_HAS_ITEM, 1, ITEM_BLASTOISINITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MEGANIUMITE, 1}, {JQC_HAS_ITEM, 1, ITEM_FERALIGITE, 1}};
+static const struct JadeQuestStage sQ56_Stages[] =
+{
+    {COMPOUND_STRING("Talk to the traveller at the LEAGUE"), {sQ56_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show him the POKéMON he asks for"), {sQ56_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ57_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ57_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_BIRCH, 1}};
+static const struct JadeQuestCond sQ57_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SCEPTILITE, 1}, {JQC_HAS_ITEM, 1, ITEM_BLAZIKENITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SWAMPERTITE, 1}};
+static const struct JadeQuestStage sQ57_Stages[] =
+{
+    {COMPOUND_STRING("Talk to PROF. BIRCH in his lab"), {sQ57_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show PROF. BIRCH what he asks for"), {sQ57_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ58_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ58_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_STEVEN, 1}};
+static const struct JadeQuestCond sQ58_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_METAGROSSITE, 1}, {JQC_HAS_ITEM, 1, ITEM_AGGRONITE, 1}, {JQC_HAS_ITEM, 1, ITEM_STEELIXITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MAWILITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SABLENITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SCIZORITE, 1}};
+static const struct JadeQuestStage sQ58_Stages[] =
+{
+    {COMPOUND_STRING("Talk to STEVEN deep in METEOR FALLS"), {sQ58_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show STEVEN the POKéMON he asks for"), {sQ58_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ59_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ59_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_ELDER, 1}};
+static const struct JadeQuestCond sQ59_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SALAMENCITE, 1}, {JQC_HAS_ITEM, 1, ITEM_ALTARIANITE, 1}, {JQC_HAS_ITEM, 1, ITEM_DRAGONINITE, 1}};
+static const struct JadeQuestStage sQ59_Stages[] =
+{
+    {COMPOUND_STRING("Talk to the elder in METEOR FALLS"), {sQ59_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show the elder the dragons she wants"), {sQ59_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ60_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ60_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_COZMO, 1}};
+static const struct JadeQuestCond sQ60_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_CLEFABLITE, 1}};
+static const struct JadeQuestStage sQ60_Stages[] =
+{
+    {COMPOUND_STRING("Talk to PROF. COZMO in FALLARBOR"), {sQ60_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show PROF. COZMO a CLEFABLE"), {sQ60_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestCond sQ61_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
+static const struct JadeQuestCond sQ61_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_MET_MR_STONE, 1}};
+static const struct JadeQuestCond sQ61_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_LATIASITE, 1}, {JQC_HAS_ITEM, 1, ITEM_LATIOSITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MEWTWONITE_X, 1}, {JQC_HAS_ITEM, 1, ITEM_MEWTWONITE_Y, 1}};
+static const struct JadeQuestStage sQ61_Stages[] =
+{
+    {COMPOUND_STRING("Talk to MR. STONE at DEVON"), {sQ61_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show MR. STONE what he asks for"), {sQ61_S1_Ok, 4, FALSE}, {NULL, 0, FALSE}},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -1414,6 +1564,258 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .numStages = 1,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NPC,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_MT_PYRE] =
+    {
+        .title = COMPOUND_STRING("Glimmers on Mt. Pyre"),
+        .summary = COMPOUND_STRING("Mega Stones rest on MT. PYRE."),
+        .description = COMPOUND_STRING("Mourners on MT. PYRE say the spirits there guard glittering stones: one on the misty slopes outside, one among the graves within, and one by the shrine at the summit."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ48_Stages,
+        .unlock = {sQ48_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_STORM_CHASER] =
+    {
+        .title = COMPOUND_STRING("Storm Chaser"),
+        .summary = COMPOUND_STRING("Glints where the weather runs wild."),
+        .description = COMPOUND_STRING("The WEATHER INSTITUTE has spotted strange glints wherever the weather runs wild: in ROUTE 120's rain, in the storms on ROUTE 119, in the ash of JAGGED PASS, and in the ice of SHOAL CAVE at low tide."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ49_Stages,
+        .unlock = {sQ49_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 5,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_SAFARI] =
+    {
+        .title = COMPOUND_STRING("Safari Census"),
+        .summary = COMPOUND_STRING("Mega Stones in the SAFARI ZONE."),
+        .description = COMPOUND_STRING("The SAFARI ZONE's rangers keep finding odd stones while they count the POKéMON, one in each of the outer areas: northwest, north, northeast, southwest and southeast."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ50_Stages,
+        .unlock = {sQ50_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 5,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_DEEP_SEA] =
+    {
+        .title = COMPOUND_STRING("Deep Sea Survey"),
+        .summary = COMPOUND_STRING("Stones washed up on Hoenn's islets."),
+        .description = COMPOUND_STRING("The OCEANIC MUSEUM says the sea has been washing glittering stones onto lonely sand: a sandbar on ROUTE 124, a shore on ROUTE 127 and a beach far out on ROUTE 133."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ51_Stages,
+        .unlock = {sQ51_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_NEW_MAUVILLE] =
+    {
+        .title = COMPOUND_STRING("New Mauville Upgrade"),
+        .summary = COMPOUND_STRING("Four stones in NEW MAUVILLE."),
+        .description = COMPOUND_STRING("Since the generator was fixed, the electric POKéMON of NEW MAUVILLE have been gathering around stones that hum with power. Four lie in its halls."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ52_Stages,
+        .unlock = {sQ52_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 4,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_FORTREE] =
+    {
+        .title = COMPOUND_STRING("Fortree Heights"),
+        .summary = COMPOUND_STRING("Stones where the birds rest."),
+        .description = COMPOUND_STRING("FORTREE's bird keepers say their POKéMON keep bringing back shiny stones: one up in the treetop city itself, one on the cliffs of southern ROUTE 119."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ53_Stages,
+        .unlock = {sQ53_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_DESERT] =
+    {
+        .title = COMPOUND_STRING("The Sandstorm Beast"),
+        .summary = COMPOUND_STRING("Stones under the desert sand."),
+        .description = COMPOUND_STRING("Travellers tell of a beast in ROUTE 111's sandstorm. Its tracks lead past two buried stones in the desert, and a third waits in the DESERT UNDERPASS."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ54_Stages,
+        .unlock = {sQ54_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_SOOTOPOLIS] =
+    {
+        .title = COMPOUND_STRING("Mind and Body"),
+        .summary = COMPOUND_STRING("Stones in SOOTOPOLIS."),
+        .description = COMPOUND_STRING("SOOTOPOLIS's people say the city's calm water reflects the stars into stones of mind and body: two in the city, and one in the CAVE OF ORIGIN."),
+        .rewardNote = COMPOUND_STRING("The stones themselves"),
+        .stages = sQ55_Stages,
+        .unlock = {sQ55_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_TRAVELLER] =
+    {
+        .title = COMPOUND_STRING("Stones from Afar"),
+        .summary = COMPOUND_STRING("A traveller in the LEAGUE's lobby."),
+        .description = COMPOUND_STRING("A traveller from KANTO and JOHTO waits in the POKéMON LEAGUE's lobby with MEGA STONES. Talk to him to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ56_Stages,
+        .unlock = {sQ56_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_BIRCH] =
+    {
+        .title = COMPOUND_STRING("Birch's Fieldwork"),
+        .summary = COMPOUND_STRING("PROF. BIRCH found something."),
+        .description = COMPOUND_STRING("PROF. BIRCH turned up a few MEGA STONES on his fieldwork. Talk to him in his LITTLEROOT lab to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ57_Stages,
+        .unlock = {sQ57_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_STEVEN] =
+    {
+        .title = COMPOUND_STRING("Steven's Collection"),
+        .summary = COMPOUND_STRING("STEVEN's rare stones."),
+        .description = COMPOUND_STRING("STEVEN's rare stone collection holds MEGA STONES. He is somewhere deep in METEOR FALLS. Find him and talk to him to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ58_Stages,
+        .unlock = {sQ58_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_ELDER] =
+    {
+        .title = COMPOUND_STRING("The Dragons' Stones"),
+        .summary = COMPOUND_STRING("An elder in METEOR FALLS."),
+        .description = COMPOUND_STRING("An elder of ZINNIA's people keeps the stones of the dragons just inside METEOR FALLS, by the way in from ROUTE 114. Talk to her to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ59_Stages,
+        .unlock = {sQ59_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_COZMO] =
+    {
+        .title = COMPOUND_STRING("A Stone from the Stars"),
+        .summary = COMPOUND_STRING("PROF. COZMO's meteorite."),
+        .description = COMPOUND_STRING("PROF. COZMO in FALLARBOR TOWN found a MEGA STONE inside a meteorite. Talk to him to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ60_Stages,
+        .unlock = {sQ60_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEGA_MR_STONE] =
+    {
+        .title = COMPOUND_STRING("Last Requests"),
+        .summary = COMPOUND_STRING("DEVON's rarest stones."),
+        .description = COMPOUND_STRING("DEVON's president, MR. STONE, keeps the rarest MEGA STONES of all. Talk to him at DEVON CORPORATION in RUSTBORO to learn more."),
+        .rewardNote = COMPOUND_STRING("The stones, handed over one per Pokémon shown"),
+        .stages = sQ61_Stages,
+        .unlock = {sQ61_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,

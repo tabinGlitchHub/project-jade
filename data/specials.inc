@@ -705,6 +705,7 @@ gSpecials::
 	def_special JadeQuest_GetState
 	def_special JadeQuest_GetStage
 	def_special JadeQuest_DebugCatchUp
+	def_special JadeQuest_UpdateSilently
 	def_special JadeKarp_CheckShown
 	def_special JadeKarp_HasGyaradosite
 	def_special JadeDaycare_HotDeliveryState
@@ -717,3 +718,5 @@ gSpecials::
 	def_special JadeDaycare_TakeHatched
 	def_special JadeDaycare_NextUnhatched
 	def_special JadeDaycare_TakeUnhatched
+	def_special JadeMega_GiverState
+	def_special JadeMega_NextGift

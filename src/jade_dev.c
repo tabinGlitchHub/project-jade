@@ -86,6 +86,8 @@
 //   on black and the home scene (G10-k, Theta chapter T8).
 // - JADE_DEV_BOOT_KARP: in Dewford below the Magikarp fisherman (G19-i, Debug_EventScript_JadeKarpTest): Magikarp M,
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
+// - JADE_DEV_BOOT_MEGASTONES: on Route 120 three steps below the Absolite's twinkle (G19-j,
+//   Debug_EventScript_JadeMegaStonesTest): the champion boot's save, FLY anywhere, the Mega Ring, the stones and quests.
 // - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
 //   stay and the 200 steps set before the warp; Debug_EventScript_JadeDaycareTest): a Flame Body Slugma holding
 //   Charcoal and an egg one cycle from hatching, to give the Slugma, then leave the egg in his incubator.
@@ -137,6 +139,7 @@ extern const u8 Debug_EventScript_JadeHolidayTest[];
 extern const u8 Debug_EventScript_JadeQuestTest[];
 extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
+extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -400,6 +403,13 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootMegaStones(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeMegaStonesTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootDaycare(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeDaycareTest);
@@ -468,6 +478,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 10, 1);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootKarp;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_MEGASTONES)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 38, 65);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootMegaStones;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_DAYCARE)

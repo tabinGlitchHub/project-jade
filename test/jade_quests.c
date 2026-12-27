@@ -1,10 +1,15 @@
 #include "global.h"
 #include "test/test.h"
+#include "test/overworld_script.h"
 #include "event_data.h"
+#include "item.h"
+#include "pokemon.h"
 #include "jade_quests.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/jade_quest_npcs.h"
 #include "constants/jade_quests.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
@@ -173,4 +178,83 @@ TEST("Quests: the tracked quest is the current objective until it is done (G19-a
     EXPECT(JadeQuests_GetObjective(QUEST_A_HOT_DELIVERY) != NULL);
     JadeQuests_Complete(QUEST_A_HOT_DELIVERY);
     EXPECT_EQ(JadeQuests_GetTracked(), QUEST_MAIN_01_NEW_HOME);
+}
+
+void JadeQuest_UpdateSilently(void);
+
+// G19-j: the Mega Stone survey quests come with the Mega Ring and follow the stones wherever they end up.
+TEST("Quests: a Mega Stone survey is taken with the Mega Ring; a stone held by a Pokemon counts as found (G19-j)")
+{
+    ResetQuests(TRUE);
+    ClearBag();
+    ZeroPlayerPartyMons();
+    JadeQuests_Update(TRUE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_STORM_CHASER), JQS_NONE);
+
+    AddBagItem(ITEM_MEGA_RING, 1);
+    JadeQuest_UpdateSilently();
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_STORM_CHASER), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_STORM_CHASER), 0);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_NEW_MAUVILLE), JQS_ACTIVE);
+
+    // The second stone first, handed straight to a Pokemon: the first stage still waits.
+    RUN_OVERWORLD_SCRIPT(givemon SPECIES_ABSOL, 50, item=ITEM_ABSOLITE_Z;);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_STORM_CHASER), 0);
+    // Then the first: both stages are done at once.
+    AddBagItem(ITEM_ABSOLITE, 1);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_STORM_CHASER), 2);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_STORM_CHASER), JQS_ACTIVE);
+}
+
+// G19-j: a Mega Stone giver explains once, then hands over a stone for each Pokemon of his in the party; his quest
+// follows his met flag and then the stones.
+u16 JadeMega_GiverState(void);
+u16 JadeMega_NextGift(void);
+
+TEST("Quests: a Mega Stone giver explains first, then gives every stone for the party's Pokemon (G19-j)")
+{
+    ResetQuests(TRUE);
+    ClearBag();
+    ZeroPlayerPartyMons();
+    FlagClear(FLAG_JADE_MEGA_MET_MR_STONE);
+    gSpecialVar_0x8009 = JADE_MEGA_GIVER_MR_STONE;
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_NO_RING);
+
+    AddBagItem(ITEM_MEGA_RING, 1);
+    JadeQuest_UpdateSilently();
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_MR_STONE), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_MR_STONE), 0);
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_FIRST);
+
+    // Explained, with nothing to show him: he waits, and the quest asks for the Pokemon.
+    FlagSet(FLAG_JADE_MEGA_MET_MR_STONE);
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_WAITING);
+    EXPECT_EQ(JadeMega_NextGift(), ITEM_NONE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_MR_STONE), 1);
+
+    // A Latias gets both Lati stones, one after the other.
+    RUN_OVERWORLD_SCRIPT(givemon SPECIES_LATIAS, 50;);
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_GIFT);
+    EXPECT_EQ(JadeMega_NextGift(), ITEM_LATIASITE);
+    EXPECT_EQ(gSpecialVar_0x800B, ITEM_LATIASITE);
+    AddBagItem(ITEM_LATIASITE, 1);
+    EXPECT_EQ(JadeMega_NextGift(), ITEM_LATIOSITE);
+    AddBagItem(ITEM_LATIOSITE, 1);
+    EXPECT_EQ(JadeMega_NextGift(), ITEM_NONE);
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_WAITING);
+
+    // Mewtwo's two stones; one is already held by a Pokemon, so only the other is given.
+    RUN_OVERWORLD_SCRIPT(givemon SPECIES_MEWTWO, 70, item=ITEM_MEWTWONITE_X;);
+    EXPECT_EQ(JadeMega_NextGift(), ITEM_MEWTWONITE_Y);
+    AddBagItem(ITEM_MEWTWONITE_Y, 1);
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_ALL_GIVEN);
+    JadeQuests_Update(FALSE);
+    EXPECT_NE(JadeQuests_GetStatus(QUEST_MEGA_MR_STONE), JQS_ACTIVE);
+
+    // The other givers keep their own stones.
+    gSpecialVar_0x8009 = JADE_MEGA_GIVER_COZMO;
+    EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_FIRST);
 }

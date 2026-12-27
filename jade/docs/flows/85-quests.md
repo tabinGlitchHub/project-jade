@@ -77,3 +77,34 @@ flowchart TD
   Feebas trade can be offered again after a "no". The Day-Care man won't take the party's only Pokémon that can
   battle; he returns its held item; an egg the Day-Care found goes into the incubator when the player says no to it,
   or has no room; the hatched Pokémon is met on Route 117 (the hatching scene's map); Steam Engine doesn't count.
+
+## Mega Stone quests (G19-j)
+
+```mermaid
+flowchart TD
+    Z["Sky Pillar: Zinnia beaten, gives the MEGA RING"] --> Z1["JadeStatics_EventScript_OnMegaRing:<br/>the 28 placed stones appear (twinkle objects)"]
+    Z --> Z2["JadeQuest_UpdateSilently: 14 Side quests taken,<br/>one line: leads were added to the QUESTS log"]
+    Z2 --> S["8 survey quests: Mt. Pyre, Storm Chaser, Safari,<br/>Deep Sea, New Mauville, Fortree, Sandstorm, Sootopolis"]
+    S --> S1["a stage per stone: done when it is owned<br/>(bag, PC or held: hasItem where anywhere)"]
+    Z2 --> G["6 giver quests: League traveller, Birch, Steven,<br/>Meteor Falls elder, Cozmo, Mr. Stone"]
+    G --> G1["stage 1: talk to him with the ring:<br/>he explains, FLAG_JADE_MEGA_MET_* set"]
+    G1 --> G2{"his Pokémon in the party,<br/>stone not owned yet?"}
+    G2 -->|"yes"| G3["he gives each such stone (sJadeMegaGifts)"]
+    G2 -->|"no"| G4["existing givers: their usual talk;<br/>new NPCs: who to bring"]
+    G3 --> G5["stage 2 done when all his stones are owned"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class Z,Z1,Z2,S,S1,G,G1,G2,G3,G4,G5 done
+```
+
+- 53 Mega Stones are in the game: Gyaradosite (the Magikarp fisherman) and Gardevoirite (mail) were already given; the
+  givers hand out 23, the map holds 28 (placements.json, notes "Mega Stone (G19-j): <quest>"). Rayquaza needs none.
+- Givers and their stones: the traveller (hiker, League 1F 14,8): Venusaurite, Charizardite X and Y, Blastoisinite,
+  Meganiumite, Feraligite; Prof. Birch: Sceptilite, Blazikenite, Swampertite; Steven (after his Meteor Falls battle):
+  Metagrossite, Aggronite, Steelixite, Mawilite, Sablenite, Scizorite; the elder (Meteor Falls 1F 24,17):
+  Salamencite, Altarianite, Dragoninite; Cozmo: Clefablite; Mr. Stone: Latiasite and Latiosite (either Lati),
+  Mewtwonite X and Y.
+- Claude's choices (open to change): every stone twinkles (user's choice) and none is hidden; spots are on walkable
+  open ground off chokepoints and 2+ tiles from objects; Birch, Cozmo and Mr. Stone take the talk only when they have
+  something to say about the stones; Steven talks after his battle line.
+- Save: six hand-given extra flags (0xB58–0xB5D), nothing else.
