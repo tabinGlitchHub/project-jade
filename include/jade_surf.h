@@ -18,11 +18,11 @@ struct JadeSurfMount
     u16 species;
     u8 size;            // frame size in pixels: 32 or 64
     u8 frames;          // 3: down, up, left (right is the left frame flipped); 4: right has its own frame
-    u8 foam;            // index into sJadeSurfFoamPieces (the foam's width)
+    u8 foamW[4];        // the foam's width in pixels, per direction (the body's width at the waterline, 2 px more on each side)
     s8 riderDy[4];      // how far the player's sprite moves from its usual place, per direction: down, up, left, right
     s8 riderDx[4];      // sideways, to the right on screen (the mount moves the other way so the rider's own sprite is left alone)
     u8 waterline[4];    // row of the frame where the water cuts the Pokémon
-    s8 foamDx[4];       // where the foam's centre is, from the frame's centre
+    s8 foamDx[4];       // where the foam's centre is, from the frame's centre (right of it on screen; the right view as shown)
     u8 foamIdx[2];      // palette indices the foam draws in: foam white, foam light blue
     u8 foamOver;        // bit 0 / 1: that index is unused by the frames, so the foam colour is written there (else: borrowed colour)
     const u32 *gfx;     // the frames one after the other, in 8x8-tile blocks: two pictures per direction, the foam's two phases (it is part of the picture)

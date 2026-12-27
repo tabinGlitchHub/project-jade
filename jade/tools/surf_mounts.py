@@ -209,6 +209,18 @@ def ripple_width(frame: Image.Image, wl: int) -> int:
     return 64
 
 
+def foam_span(frame: Image.Image, wl, fallback_cx: int):
+    """Where the foam goes in one direction's frame: centred on the body where it meets the water, 2 px wider on each side
+    (user, 2026-12-27: the foam used one width for all four directions, measured on the front view and rounded up, so the
+    longer side views had foam narrower than the body). Returns (centre x, width)."""
+    ext = row_extent(frame, wl - 1) if wl is not None else None
+    if not ext:
+        return fallback_cx, 16
+    w = ext[1] - ext[0] + 1 + 4
+    w += w % 2
+    return (ext[0] + ext[1] + 1) // 2, w
+
+
 def pick_foam_indices(cut_idx: dict, colors) -> tuple[list[int], int]:
     """Which palette indices the foam draws in. The foam has no palette slot of its own (sprite palettes are scarce on a crowded
     map), so in the game its two colours are written into indices of the Pokémon's palette that its frames never use. With none
@@ -316,8 +328,8 @@ def compose(mount: Image.Image, wl, bb, ripple_w, rider: Image.Image, direction:
     mount_layer = Image.new("RGBA", pan.size, (0, 0, 0, 0))
     mount_layer.alpha_composite(m, (ox, oy + drop))
     if wl is not None:
-        cx = ox + ((mb[0] + mb[2]) // 2 if mb else size // 2)
-        draw_ripple(mount_layer, cx, oy + drop + wl - 1, ripple_w)
+        fcx, fw = foam_span(m, wl, (mb[0] + mb[2]) // 2 if mb else size // 2)
+        draw_ripple(mount_layer, ox + fcx, oy + drop + wl - 1, fw)
 
     def rider_at(dy):
         layer = Image.new("RGBA", pan.size, (0, 0, 0, 0))
@@ -387,7 +399,7 @@ def load_edits() -> dict:
 
 GAME_GFX = ROOT / "graphics" / "jade_surf"
 GAME_HEADER = ROOT / "src" / "data" / "jade_surf_mounts.h"
-FOAM_WIDTHS = [16, 24, 32, 40, 48, 64]      # the ripple widths the sprites use; index = the "foam" field in the C table
+FOAM_WIDTHS = [16, 24, 32, 40, 48, 64]      # the review sheet ripples.png only; the game uses each direction's own width (foam_span)
 # (variant of the 32x8 foam frame, how many pieces, half the distance between pieces) per width
 FOAM_PIECES = {16: (0, 1, 0), 24: (1, 1, 0), 32: (2, 1, 0), 40: (1, 2, 10), 48: (1, 2, 12), 64: (2, 2, 16)}
 
@@ -425,15 +437,13 @@ def apply_to_game(meta: dict) -> list[str]:
         flags = "-mwidth 4 -mheight 4" if size == 32 else "-mwidth 8 -mheight 8"
         lines.append(f'static const u32 sJadeSurfMount_{key}[] = INCGFX_U32("graphics/jade_surf/mounts/{key}.png", ".4bpp", "{flags}");')
         order = ("S", "N", "W", "E")
-        entries.append(f"    {{ {sp}, {size}, {len(m['frames'])}, {FOAM_WIDTHS.index(m['ripple_width'])}, "
+        fw = m["foam_w"]
+        entries.append(f"    {{ {sp}, {size}, {len(m['frames'])}, {{ {', '.join(str(fw[d]) for d in order)} }}, "
                        f"{{ {', '.join(str(rd[d]) for d in order)} }}, {{ {', '.join(str(rx[d]) for d in order)} }}, "
                        f"{{ {', '.join(str(wl[d]) for d in order)} }}, "
                        f"{{ {', '.join(str(fx[d]) for d in order)} }}, {{ {m['foam_idx'][0]}, {m['foam_idx'][1]} }}, {m['foam_over']}, "
                        f"sJadeSurfMount_{key} }},")
     lines += ["", "static const struct JadeSurfMount sJadeSurfMounts[] =", "{"] + entries + ["};", ""]
-    lines += ["// Foam pieces by width index: variant (0 = 16 wide, 1 = 24, 2 = 32), pieces, half the distance between two pieces.",
-              "static const u8 sJadeSurfFoamPieces[][3] =", "{"]
-    lines += [f"    {{ {FOAM_PIECES[w][0]}, {FOAM_PIECES[w][1]}, {FOAM_PIECES[w][2]} }}, // {w} wide" for w in FOAM_WIDTHS] + ["};", ""]
     text = "\n".join(lines)
     old = GAME_HEADER.read_text(encoding="utf-8") if GAME_HEADER.exists() else ""
     if old != text:
@@ -518,11 +528,11 @@ def main():
         foamed = []
         for d in dirs:
             box = cut_rgba[d].getchannel("A").getbbox()
-            cxf = (box[0] + box[2]) // 2 if box else cut_rgba[d].width // 2
+            cxf, fw = foam_span(cut_rgba[d], wls[d], (box[0] + box[2]) // 2 if box else cut_rgba[d].width // 2)
             for ph in (0, 1):
-                foamed.append(bake_foam(cut_idx[d], wls[d], cxf, rw, ph, foam_idx[0], foam_idx[1]))
+                foamed.append(bake_foam(cut_idx[d], wls[d], cxf, fw, ph, foam_idx[0], foam_idx[1]))
         save_indexed(foamed, colors, OUT / "mounts" / f"{key}.png")
-        row, offs, wl_dir, foam_dx = [], {}, {}, {}
+        row, offs, wl_dir, foam_dx, foam_w = [], {}, {}, {}, {}
         offs_x = {"S": 0, "N": 0, "W": 0, "E": 0}
         lower = RIDER_LOWER.get(sp, 0)
         for name in ("S", "N", "W", "E"):
@@ -544,12 +554,13 @@ def main():
             wl_dir[name] = wl
             shown = m_img.transpose(Image.FLIP_LEFT_RIGHT) if (name == "E" and flip_mount) else m_img
             sb = shown.getchannel("A").getbbox()
-            foam_dx[name] = (sb[0] + sb[2]) // 2 - shown.width // 2 if sb else 0
+            fcx, foam_w[name] = foam_span(shown, wl, (sb[0] + sb[2]) // 2 if sb else shown.width // 2)
+            foam_dx[name] = fcx - shown.width // 2
             overlaps.setdefault(name, {})[key] = ov
             if pushed:
                 pushed_log.setdefault(key, {})[name] = pushed
         meta[sp] = {"class": cls, "height": h, "frame": e["size"], "waterline": [wls[d] for d in dirs], "ripple_width": rw,
-                    "rider_dy": offs, "rider_dx": offs_x, "waterline_dir": wl_dir, "foam_dx": foam_dx, "frames": dirs, "east": "own frame" if use["E"] is not None else "flip of west",
+                    "rider_dy": offs, "rider_dx": offs_x, "waterline_dir": wl_dir, "foam_dx": foam_dx, "foam_w": foam_w, "frames": dirs, "east": "own frame" if use["E"] is not None else "flip of west",
                     "foam_idx": foam_idx, "foam_over": foam_over, "tail_rows_erased": erased, "rider_lower": lower,
                     "png": str(e["png"].relative_to(ROOT)).replace("\\", "/")}
         panels["normal" if e["size"] == 32 else "large"].append((key, cls, row))

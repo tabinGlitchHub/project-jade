@@ -23,9 +23,11 @@ flowchart TD
     Q -->|"no"| OLD["the old blue blob"]
     Q -->|"yes"| MS["a blob sprite with the Pokémon's pictures:<br/>its own overworld palette, 32x32 or 64x64,<br/>animations down / up / left / right<br/>foam baked into the pictures"]
     MS --> UPD["every frame, UpdateSurfBlobFieldEffect -> JadeSurf_UpdateMount:<br/>the mount sits lower than the blob did, the player's sprite moves by this Pokémon's rider offset,<br/>facing down the mount is in front of the player (lower subpriority), otherwise behind"]
-    UPD --> FOAM["the foam is in the picture: 2 phases per direction, 16 ticks each"]
+    UPD --> FOAM["the foam is in the picture: 2 phases per direction, 16 ticks each,<br/>as wide as the body at the waterline in that direction (G18-c)"]
+    UPD --> CLIMB{"climbing a waterfall?<br/>(FLDEFF_USE_WATERFALL active, facing up)"}
+    CLIMB -->|"yes"| FX["foam phases every 4 ticks, 1 px shudder,<br/>big splash at alternating ends of the foam every 10 frames"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class USE,LOAD,JUMP,Q,OLD,MS,UPD,FOAM done
+    class USE,LOAD,JUMP,Q,OLD,MS,UPD,FOAM,CLIMB,FX done
 ```
 
 Numbers (from `jade/tools/surf_mounts.py`, as the review sheets draw it): the mount hangs `size / 5` pixels below the player's
@@ -66,6 +68,13 @@ The same server has a **battle sprite editor** at `/battle` (`jade.py surfedit -
 shifted formes, all with the user's markings; Normal Deoxys for reference), drawn only in the
 palette the game uses for them. A 4×4 "Restore to vanilla" brush puts only changed pixels back. It saves straight into the PNGs
 under `graphics/`; "Revert to vanilla" restores the picture from the `expansion/1.18.0` tag. Then build.
+
+**Waterfall climb (G18-c, 2026-12-27):** `JadeSurf_UpdateMount` sees the climb (`IsClimbingWaterfall`: the Waterfall field
+effect is active and its Pokémon picture is gone) and, facing up, caps the animation delay at 3 (the foam's phases every 4
+frames), lifts mount and rider 1 px every other 4 frames (on `y`, which the blob's update resets each frame; `y2` holds the
+bob), and every 10 frames makes a spray sprite from `FLDEFFOBJ_JUMP_BIG_SPLASH` at one end of the foam (`foamW`, `foamDx`),
+which follows the mount and frees itself when its animation ends. Captures: `jade/tools/shot/surf_waterfall.txt`
+(stills) and `surf_waterfall_gif.txt` (every 2 frames of the climb), boot `surf`.
 
 The foam is part of the mount's picture (two pictures per direction, the foam's two phases, 16 ticks each), baked in by
 `surf_mounts.py` (`bake_foam`) in two palette indices the mount never uses (`pick_foam_indices`; written into the palette at load,

@@ -93,7 +93,8 @@ TEST("Surf mounts: the table is well formed (G18-a)")
 
         EXPECT(m->size == 32 || m->size == 64);
         EXPECT(m->frames == 3 || m->frames == 4);
-        EXPECT_LT(m->foam, 6);
+        EXPECT_GT(m->foamW[0], 0);
+        EXPECT_LE(m->foamW[2], m->size + 4);
         EXPECT(m->gfx != NULL);
         for (u32 d = 0; d < 4; d++)
         {

@@ -1,12 +1,14 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_weather.h"
 #include "jade_surf.h"
 #include "pokemon.h"
 #include "sprite.h"
 #include "task.h"
+#include "constants/field_effects.h"
 #include "constants/map_types.h"
 #include "constants/rgb.h"
 
@@ -38,6 +40,8 @@ static EWRAM_DATA const struct JadeSurfMount *sMount = NULL;     // the mount be
 // The two palettes are loaded by the first update, once the weather has taken its own palette slot (see TryLoadPalettes).
 static EWRAM_DATA const u16 *sMountPalette = NULL;
 static EWRAM_DATA bool8 sPalettesPending = FALSE;
+static EWRAM_DATA u16 sClimbTimer = 0;                           // frames into a waterfall climb, 0 when not climbing
+static EWRAM_DATA struct SpriteTemplate sSprayTemplate = {0};
 
 const struct JadeSurfMount *JadeSurf_Find(enum Species species)
 {
@@ -187,6 +191,70 @@ u32 JadeSurf_CreateMount(s16 x, s16 y)
     return spriteId;
 }
 
+// Climbing a waterfall (user, 2026-12-27): the mount strains up through the falling water. The foam churns four times as fast,
+// mount and rider shudder a pixel, and spray bursts up at the sides of the foam, one side then the other. The spray uses the
+// big splash of a jump into water; its sprites live only for their animation (32 frames, so about three at once), so a crowded map (Route 119) loses no slot for
+// long, and with no slot or palette free there is simply no spray.
+#define CLIMB_SPRAY_EVERY 10
+
+static bool32 IsClimbingWaterfall(void)
+{
+    return FieldEffectActiveListContains(FLDEFF_USE_WATERFALL) && !FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON);
+}
+
+#define sSprayDx data[0]
+#define sSprayDy data[1]
+
+static void SpriteCB_ClimbSpray(struct Sprite *sprite)
+{
+    struct Sprite *mount = &gSprites[sMountSpriteId];
+
+    if (sprite->animEnded || !mount->inUse || !JadeSurf_IsMountSprite(mount))
+    {
+        FieldEffectFreeGraphicsResources(sprite);
+        return;
+    }
+    sprite->x = mount->x + mount->x2 + sprite->sSprayDx;
+    sprite->y = mount->y + sprite->sSprayDy;
+    sprite->y2 = mount->y2;
+    sprite->oam.priority = mount->oam.priority;
+    sprite->subpriority = mount->subpriority > 0 ? mount->subpriority - 1 : 0;
+}
+
+static void ClimbSpray(struct Sprite *mount, u32 dir, bool32 left)
+{
+    u32 paletteSlot, spriteId;
+    bool32 loaded = IndexOfSpritePaletteTag(gSpritePalette_GeneralFieldEffect0.tag) != 0xFF;
+    s32 half = sMount->foamW[dir] / 2;
+
+    paletteSlot = LoadSpritePalette(&gSpritePalette_GeneralFieldEffect0);
+    if (paletteSlot == 0xFF)
+        return;
+    if (!loaded)
+    {
+        SetPaletteColorMapType(paletteSlot + 16, COLOR_MAP_DARK_CONTRAST);
+        UpdateSpritePaletteWithWeather(paletteSlot, FALSE);
+    }
+    sSprayTemplate = *gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_BIG_SPLASH];
+    sSprayTemplate.callback = SpriteCB_ClimbSpray;
+    spriteId = CreateSpriteAtEndUnchecked(&sSprayTemplate, mount->x, mount->y, 0);
+    if (spriteId == MAX_SPRITES)
+    {
+        if (!loaded)
+            FieldEffectFreePaletteIfUnused(paletteSlot);
+        return;
+    }
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+    // its 16x16 picture standing on the waterline, its middle 2 px inside the end of the foam
+    gSprites[spriteId].sSprayDx = sMount->foamDx[dir] + (left ? -(half - 2) : half - 2);
+    gSprites[spriteId].sSprayDy = sMount->waterline[dir] - sMount->size / 2 - 7;
+    gSprites[spriteId].hFlip = left;
+    SpriteCB_ClimbSpray(&gSprites[spriteId]);
+}
+
+#undef sSprayDx
+#undef sSprayDy
+
 void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState, bool32 hasPlayerOffset)
 {
     u32 dir = mount->animNum;
@@ -216,4 +284,22 @@ void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 
         mount->subpriority = playerSprite->subpriority > 0 ? playerSprite->subpriority - 1 : 0;
     else
         mount->subpriority = playerSprite->subpriority < 255 ? playerSprite->subpriority + 1 : 255;
+
+    if (dir == DIR_N && bobState == BOB_PLAYER_AND_MON && IsClimbingWaterfall())
+    {
+        sClimbTimer++;
+        if (mount->animDelayCounter > 3)
+            mount->animDelayCounter = 3;     // the foam's phases every 4 frames instead of 16
+        if (sClimbTimer & 4)
+        {
+            mount->y -= 1;                   // the blob's update sets y each frame (y2 holds the bob), so this lasts one frame
+            playerSprite->y2 -= 1;
+        }
+        if (sClimbTimer % CLIMB_SPRAY_EVERY == 1)
+            ClimbSpray(mount, dir, (sClimbTimer / CLIMB_SPRAY_EVERY) & 1);
+    }
+    else
+    {
+        sClimbTimer = 0;
+    }
 }

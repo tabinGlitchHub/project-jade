@@ -1,0 +1,24 @@
+# `play --surf` (goal 16): swim north to Route 119's first waterfall, use Waterfall, climb. Captures of the climb.
+auto 30 B
+0 dump w000_start
+10 repeat 18 8 DPAD_UP
+160 dump w160
+170 key A
+200 repeat 20 6 A
+230 dump w230
+330 dump w330
+400 dump w400
+420 dump w420
+440 dump w440
+460 dump w460
+480 dump w480
+500 dump w500
+520 dump w520
+540 dump w540
+560 dump w560
+600 dump w600
+640 dump w640
+680 dump w680
+720 dump w720
+760 dump w760
+800 exit

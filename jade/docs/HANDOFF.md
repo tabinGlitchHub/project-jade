@@ -19,6 +19,13 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-27: Surf foam width and the waterfall climb (G18-c, flow 90); committed and pushed
+- **Foam:** each direction's foam is the body's width at the waterline plus 2 px a side (`surf_mounts.py` `foam_span`, table
+  field `foamW[4]` replacing the unused `foam` index); all 129 mount pictures re-baked. Rider offsets unchanged.
+- **Climb:** `JadeSurf_UpdateMount` while Waterfall climbs: foam phases every 4 frames, 1 px shudder, big-splash spray at the
+  foam's ends every 10 frames. Captures `jade/tools/shot/surf_waterfall.txt` / `surf_waterfall_gif.txt` (boot `surf`, needs `auto 30 B`).
+- **Not playtested by the user;** seen only in headless captures with Lapras. Check big mounts (Wailord) at the desk.
+
 ## Session 2026-12-27: Pokémon sizes S/M/L/XL (goal 23, flow 99); committed and pushed, playtested by the user in two rounds
 
 - **What:** each Pokémon has a size, drawn by scaling its one sprite with an affine OAM matrix (no extra graphics). Battle
