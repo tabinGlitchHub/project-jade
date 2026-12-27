@@ -72,6 +72,7 @@ static const u8 sFiller2[0x140] = {};
 static const u8 sDoorAnimTiles_UnusedBottoms[] = INCGFX_U8("graphics/door_anims/unused_bottom.png", ".4bpp");
 static const u16 sDoorNullPalette11[16] = {};
 static const u8 sDoorAnimTiles_Mauville[] = INCGFX_U8("graphics/door_anims/mauville.png", ".4bpp");
+static const u8 sDoorAnimTiles_MauvilleBrick[] = INCGFX_U8("graphics/door_anims/mauville_brick.png", ".4bpp"); // Project Jade: the hermit's house (G25-e)
 static const u16 sDoorNullPalette12[16] = {};
 static const u8 sDoorAnimTiles_Verdanturf[] = INCGFX_U8("graphics/door_anims/verdanturf.png", ".4bpp");
 static const u16 sDoorNullPalette13[16] = {};
@@ -438,6 +439,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .sound = DOOR_SOUND_NORMAL,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Mauville,
+        .palettes = sDoorAnimPalettes_Mauville
+    },
+    {
+        .metatileNum = METATILE_Mauville_Door_Brick,
+        .tileset = &gTileset_Mauville,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_MauvilleBrick,
         .palettes = sDoorAnimPalettes_Mauville
     },
     {

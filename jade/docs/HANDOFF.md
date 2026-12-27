@@ -31,6 +31,12 @@ flight. Replace it at the end of each session.
 - **Quest places (G25-d):** `Route117_House` (empty, for the user), `RustboroCity_House4`, `SlateportCity_House2`, a boy on Route 101, a girl on Route 102;
   opening lines only, ideas in QUEST_DRAFTS §6. The soaring picture doesn't show the two new town doors until the next `soarmap.py --export`.
 - **Test fix:** `test/jade_rogue.c` (Zorua meeting 6) failed when it ran right after the Nuzlocke release test; it now starts like a battle does.
+- **Route 118 (G25-e, committed and pushed separately, not playtested by the user):** the bay is in the game (110 wide), with Mauville's hidden
+  house (`MauvilleCity_House3`, a hermit) behind it. The islet is empty on purpose: 42,12 is kept for a future item. `BOOT_LATI_X` moved to 74.
+  Mauville's tileset has no free metatiles left. Surfed both ways, house, Steven's scene, landing and the joins to 119 and 123 tried in a headless run.
+  The soaring picture shows the old rocks until the next `soarmap.py --export`.
+- **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
+  `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots
   for hidden maps reached only by soaring, and wild Pokémon and names for new maps.
 

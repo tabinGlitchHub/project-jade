@@ -155,7 +155,7 @@ extern const u8 Debug_EventScript_JadeRoarTest[];
 #define BOOT_RIKI_X 66
 #define BOOT_RIKI_Y 17
 // Route 118, two steps below Steven's trigger tiles (43-45, 11).
-#define BOOT_LATI_X 44
+#define BOOT_LATI_X 74
 #define BOOT_LATI_Y 13
 // Slateport City, one step below Lisia's trigger row at the north exit (x 16-20, y 5); not under the market awning (rows 7-8).
 #define BOOT_GRANITE_X 48

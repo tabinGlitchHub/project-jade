@@ -1059,7 +1059,7 @@ Text: (its cry)
 
 ---
 
-## 6. Quest givers waiting for a quest (G25-d)
+## 6. Quest givers waiting for a quest (G25-d, G25-e)
 
 2026-12-27, Claude's ideas for the people the user asked for; **open to change, nothing decided**. Each one stands in the
 game with an opening line and no quest behind it. Write the quest on the quest page, or replace the line in
@@ -1072,3 +1072,4 @@ game with an opening line and no quest behind it. Write the quest on the quest p
 | Old woman, Slateport, `MAP_SLATEPORT_CITY_HOUSE2` | Her brother wrote from sea in bottles; number 4 washed up last week | **Letters in Bottles** [Side]: find letters 1 to 3 on three beaches (Dewford, Route 109, Route 104); read in order, they tell where he settled |
 | Hiding boy, Route 101, west clearing (2,24) | He has been hiding since morning and thinks he is winning | **Still Hiding** [Side, early]: his friends in Oldale forgot the game; bring them back, or be the one who finds him |
 | Sketching girl, Route 102, by the pond (39,5) | Every Pokémon dives before she can draw it | **The Pond Sketchbook** [Request, repeats]: show her a Pokémon that lives in or by water, a new one each time |
+| Hermit, Mauville, `MAP_MAUVILLE_CITY_HOUSE3`, reached only by Route 118's hidden channel | He can't believe anyone found him. He counts the waves; last night one went by the wrong way | **The Wave That Went Back** [Side, hidden]: something large crosses the bay at night against the tide; watch from the islet with him and find out what it is looking for |

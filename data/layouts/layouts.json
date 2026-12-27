@@ -367,7 +367,7 @@
     {
       "id": "LAYOUT_ROUTE118",
       "name": "Route118_Layout",
-      "width": 80,
+      "width": 110,
       "height": 20,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Mauville",

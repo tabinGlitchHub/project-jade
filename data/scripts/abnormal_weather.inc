@@ -29,8 +29,8 @@ AbnormalWeather_EventScript_PlaceTilesRoute116South::
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute118East::
-	setmetatile 42, 5, METATILE_General_CaveEntrance_Top, TRUE
-	setmetatile 42, 6, METATILE_General_CaveEntrance_Bottom, FALSE
+	setmetatile 72, 5, METATILE_General_CaveEntrance_Top, TRUE
+	setmetatile 72, 6, METATILE_General_CaveEntrance_Bottom, FALSE
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute118West::
@@ -251,8 +251,8 @@ AbnormalWeather_EventScript_CleanupRoute116South::
 	return
 
 AbnormalWeather_EventScript_CleanupRoute118East::
-	setmetatile 42, 5, METATILE_General_RockWall_RockBase, TRUE
-	setmetatile 42, 6, METATILE_General_RockWall_GrassBase, TRUE
+	setmetatile 72, 5, METATILE_General_RockWall_RockBase, TRUE
+	setmetatile 72, 6, METATILE_General_RockWall_GrassBase, TRUE
 	return
 
 AbnormalWeather_EventScript_CleanupRoute118West::
