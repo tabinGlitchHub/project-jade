@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map editor</title>
+<style>
+  html { color-scheme:dark; }
+  :root { --bg:#16181d; --panel:#1f232b; --line:#323844; --text:#e6e8ec; --dim:#a4adbb; --accent:#5aa9ff; --warn:#ffb454; --bad:#ff7b7b; --ok:#6bd68a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, "Segoe UI", sans-serif; }
+  body { display:grid; grid-template-rows:auto 1fr auto; grid-template-columns:220px 1fr 340px; height:100vh; }
+  header, footer { grid-column:1 / 4; background:var(--panel); padding:6px 10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  header { border-bottom:1px solid var(--line); } footer { border-top:1px solid var(--line); color:var(--dim); font-size:12px; min-height:28px; }
+  h1 { font-size:15px; margin:0 8px 0 0; } h2 { font-size:12px; color:var(--dim); margin:0 0 6px; font-weight:600; }
+  button, select, input { background:#2a303b; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:4px 8px; font:inherit; }
+  button, select { cursor:pointer; } button:hover { border-color:#59637a; } button.on { background:#24405f; border-color:var(--accent); }
+  button.go { background:#1f5136; border-color:#3a8a5c; } button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  input[type=number] { width:66px; } label { color:var(--dim); display:inline-flex; gap:4px; align-items:center; }
+  .grp { display:flex; gap:3px; align-items:center; padding-right:8px; border-right:1px solid var(--line); }
+  nav { background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; padding:8px; gap:6px; }
+  #maps { overflow:auto; flex:1; } #maps button { display:block; width:100%; text-align:left; border:0; background:none; padding:3px 6px; }
+  #maps button:hover { background:#2a303b; } #maps button.on { background:#24405f; } #maps button.d::after { content:" ●"; color:var(--warn); }
+  #maps h2 { margin:10px 0 2px; position:sticky; top:0; background:var(--panel); }
+  #view { position:relative; overflow:hidden; background:#0d0f12; min-width:0; } #cv { position:absolute; inset:0; cursor:crosshair; }
+  #hint { position:absolute; left:10px; bottom:10px; background:rgba(15,18,24,.88); border:1px solid var(--line); border-radius:6px; padding:6px 10px; max-width:560px; }
+  aside { background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  aside section { padding:8px 10px; border-bottom:1px solid var(--line); }
+  #palWrap { flex:1; overflow:auto; background:#0d0f12; min-height:0; } canvas { image-rendering:pixelated; }
+  #pal { display:block; cursor:pointer; } .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  #fits { display:flex; flex-wrap:wrap; gap:3px; min-height:34px; } #fits canvas { width:32px; height:32px; cursor:pointer; border:1px solid var(--line); }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; width:min(760px,92vw); max-height:86vh; overflow:auto; }
+  dialog::backdrop { background:rgba(0,0,0,.6); } dialog li { margin:3px 0; } dialog code { color:var(--dim); font-size:12px; }
+  #save.bad, .bad { color:var(--bad); } .warn { color:var(--warn); } .dim { color:var(--dim); } [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Map editor</h1>
+  <div class="grp" id="tools">
+    <button data-t="brush" title="Paint with the brush. Shift+drag fills a box. (B)">Brush</button>
+    <button data-t="fill" title="Fill the area of the same tile (F)">Fill</button>
+    <button data-t="pick" title="Copy: click a tile or drag a box to paint with it; right-drag does this with any tool. It stays when you open another map with the same tiles. (C)">Copy</button>
+    <button data-t="walk" title="Set where the player can walk, without changing the picture (W)">Walking</button>
+    <button data-t="size" title="Add or remove rows and columns anywhere (S)">Lengthen</button>
+    <button data-t="move" title="Drag people, items, signs, triggers and doors (M)">Move things</button>
+    <button data-t="door" title="Add a door to another map (D)">Add door</button>
+  </div>
+  <div class="grp"><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button></div>
+  <div class="grp">
+    <label><input type="checkbox" id="vWalk"> Show walking</label>
+    <label><input type="checkbox" id="vEv" checked> Show things</label>
+    <label><input type="checkbox" id="vGrid"> Grid</label>
+  </div>
+  <span id="save" class="dim" role="status"></span>
+  <span style="flex:1"></span>
+  <button id="discard" title="Throw away this map's draft">Discard draft</button>
+  <button id="undoApply" hidden>Take back last change to the game</button>
+  <button id="apply" class="go">Put into the game…</button>
+</header>
+<nav>
+  <button id="newMap">New map…</button>
+  <input id="find" type="search" placeholder="Find a map" aria-label="Find a map">
+  <div id="maps"></div>
+</nav>
+<div id="view"><canvas id="cv"></canvas><div id="hint"></div></div>
+<aside>
+  <section id="pTiles">
+    <h2>Brush</h2>
+    <div class="row"><canvas id="br" width="96" height="96" style="background:#0d0f12"></canvas>
+      <div><div id="brInfo" class="dim"></div><label title="Keep each tile's walking setting as it is on the map"><input type="checkbox" id="picOnly"> Picture only</label></div></div>
+    <h2 style="margin-top:8px">Fits the tile under the cursor</h2><div id="fits"></div>
+  </section>
+  <section id="pWalk" hidden>
+    <h2>Walking</h2>
+    <div class="row"><button data-w="0,3">Ground</button><button data-w="1,0">Solid</button><button data-w="0,1">Water (Surf)</button><button data-w="0,0">Joins two heights</button></div>
+    <p class="row"><label>Solid <select id="wC"><option value="0">no</option><option value="1">yes</option></select></label>
+      <label>Height <input type="number" id="wE" min="0" max="15" value="3"></label></p>
+    <p class="dim">Ground is height 3 almost everywhere. The player can't step between two different heights, except through height 0. High ground is usually 4 or 5; 15 is a bridge.</p>
+  </section>
+  <section id="pSize" hidden>
+    <h2>Lengthen</h2>
+    <div class="row"><select id="sAxis"><option value="x">Wider (columns)</option><option value="y">Taller (rows)</option></select>
+      <select id="sMode"><option value="1">Add</option><option value="-1">Remove</option></select><input type="number" id="sN" min="1" max="100" value="10" aria-label="How many"></div>
+    <p class="row" id="sRepRow"><label>Repeat the last <input type="number" id="sP" min="1" max="40" value="2"> rows or columns</label></p>
+    <p id="sInfo"></p>
+    <p><button id="air">From the air</button></p>
+    <p class="dim">The soaring map never shows a part you add. From the air shows what it will draw.</p>
+    <p class="dim">Click the map where the new part should go. It starts as a repeat of what is just before the line, so trees and paths carry on; then paint over it. Keep the number even: trees are 2 tiles wide and tall.</p>
+  </section>
+  <section id="pThing" hidden><h2>Things on this map</h2><div id="thing" class="dim">Drag anything with a marker. A script that walks somebody from here doesn't follow a move by hand.</div></section>
+  <section id="pDoor" hidden>
+    <h2>Doors</h2>
+    <p class="dim">Click a door, cave mouth, stairs or ladder tile. Then choose where it leads. Both ends need a door.</p><div id="doors"></div>
+  </section>
+  <div id="palWrap"><canvas id="pal"></canvas></div>
+</aside>
+<footer><span id="st"></span></footer>
+<dialog id="dlg"></dialog>
+
+<script>
+"use strict";
+const $ = i => document.getElementById(i), PR = 16;
+const HINTS = { brush:"Left: paint. Shift+drag: fill a box. Right-drag: copy from the map. Wheel: zoom. Space+drag or middle: move the view.",
+  fill:"Click an area to fill it with the brush.", pick:"Click a tile, or drag a box, to paint with it.",
+  walk:"Paint where the player can walk. Red is solid, blue is water, the number is the height.", size:"Click the line where rows or columns should go in or out.",
+  move:"Drag a marker to move it.", door:"Click the door's tile." };
+let maps = [], M = null, S = null, tool = "brush", brush = null, cam = { x:0, y:0, z:2 }, hover = null, drag = null, space = false;
+let undoS = [], redoS = [], timer = null, saving = Promise.resolve(), dirty = false, board = null, last = null, fitAt = -1;
+const pairs = new Map(), cv = $("cv"), g = cv.getContext("2d");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) } : undefined);
+  const j = await r.json();
+  if (j && j.error) throw new Error(j.error);
+  return j;
+}
+function dialog(html) { $("dlg").innerHTML = html; $("dlg").showModal(); $("dlg").querySelectorAll("[data-x]").forEach(b => b.onclick = () => $("dlg").close()); }
+const fail = e => dialog(`<h3>That didn't work</h3><p>${esc(e.message)}</p><button data-x>Close</button>`);
+async function pair(k) {
+  const id = k.join("|");
+  if (!pairs.has(id)) pairs.set(id, (async () => {
+    const q = `p=${k[0]}&s=${k[1]}`, d = await api("/api/pair?" + q), im = new Image();
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = "/atlas.png?" + q; });
+    return { ...d, id, im, has:new Set(d.mids) };
+  })());
+  return pairs.get(id);
+}
+
+// ---------------------------------------------------------------- maps
+async function loadMaps() {
+  const r = await api("/api/maps"); maps = r.maps; last = r.last;
+  $("undoApply").hidden = !last; if (last) $("undoApply").title = "Puts back: " + last.maps.join(", ");
+  listMaps();
+}
+function listMaps() {
+  const f = $("find").value.trim().toLowerCase(), box = $("maps"); let grp = null; box.textContent = "";
+  for (const m of maps) {
+    if (f ? !m.name.toLowerCase().includes(f) : (m.group.startsWith("Kanto") && !m.draft)) continue;
+    if (m.group !== grp) { const h = document.createElement("h2"); h.textContent = grp = m.group; box.append(h); }
+    const b = document.createElement("button"); b.textContent = m.name; b.className = (m.draft ? "d " : "") + (M && M.id === m.id ? "on" : "");
+    if (m.draft) b.title = "Has a draft"; b.onclick = () => open(m.id).catch(fail); box.append(b);
+  }
+  $("apply").disabled = !maps.some(m => m.draft);
+}
+async function open(id) {
+  await flush();
+  const d = await api("/api/map?id=" + id), p = await pair(d.pair);
+  for (const n of d.near) n.P = await pair(n.pair);
+  M = d; M.P = p; const r = d.draft;
+  const ev = {}; for (const k in d.events) ev[k] = d.events[k].map((e, i) => r && r.events[k] ? r.events[k][i] : [e.x, e.y]);
+  S = r ? { w:r.w, h:r.h, blocks:r.blocks.slice(), ops:r.ops || [], events:ev, newWarps:r.newWarps || [], neu:r.new, base:r.base }
+        : { w:d.w, h:d.h, blocks:d.blocks.slice(), ops:[], events:ev, newWarps:[], neu:null, base:d.base };
+  undoS = []; redoS = []; dirty = false; fitAt = -1;
+  if (!brush || brush.pair !== p.id) setBrush({ w:1, h:1, c:[S.blocks[0]] });
+  $("title").textContent = d.name; document.title = d.name + " · Map editor"; $("save").textContent = r ? "draft saved" : ""; $("save").className = "dim";
+  $("discard").disabled = !r; location.hash = id;
+  drawPal(); rebuild(); fitView(); listMaps(); setTool(tool); doors();
+  if (d.stale) dialog(`<h3>This map changed in the game</h3><p>The draft was drawn on an older version of ${esc(d.name)}, so it can't be put into the game as it is. Discard it to start from the map as it is now, or ask Claude to carry the draft over.</p><button data-x>Close</button>`);
+}
+function fitView() {
+  const z = Math.min(cv.width / (S.w + 14), cv.height / (S.h + 14)) / 16;
+  cam.z = [4, 3, 2, 1, .5, .25].find(v => v <= z) || .25;
+  cam.x = S.w * 8 - cv.width / cam.z / 2; cam.y = S.h * 8 - cv.height / cam.z / 2;
+}
+
+// ---------------------------------------------------------------- edits
+const snap = () => JSON.stringify({ w:S.w, h:S.h, blocks:S.blocks, ops:S.ops, events:S.events, newWarps:S.newWarps });
+function mark() { undoS.push(snap()); if (undoS.length > 80) undoS.shift(); redoS = []; }
+function back(from, to) { if (!from.length || drag) return; to.push(snap()); Object.assign(S, JSON.parse(from.pop())); rebuild(); touched(); doors(); }
+function touched() {
+  dirty = true; $("save").textContent = "saving…"; $("save").className = "dim"; $("discard").disabled = false;
+  $("undo").disabled = !undoS.length; $("redo").disabled = !redoS.length;
+  clearTimeout(timer); timer = setTimeout(flush, 700);
+}
+function flush() {
+  clearTimeout(timer); if (!dirty) return saving; dirty = false;
+  const id = M.id, body = { version:1, map:id, w:S.w, h:S.h, blocks:S.blocks, ops:S.ops, events:S.neu ? {} : S.events, newWarps:S.newWarps, ...(S.neu ? { new:S.neu } : { base:S.base }) };
+  return saving = saving.then(() => api("/api/save", body)).then(async r => {
+    for (const n of r.near) n.P = await pair(n.pair);
+    if (M.id === id) { M.near = r.near; if (!dirty) $("save").textContent = "draft saved"; draw(); }
+    const m = maps.find(m => m.id === id); if (m && !m.draft) { m.draft = true; listMaps(); }
+  }).catch(e => { if (M.id === id) dirty = true; $("save").textContent = "not saved: " + e.message; $("save").className = "bad"; });
+}
+function put(x, y, v, picOnly) {
+  if (x < 0 || y < 0 || x >= S.w || y >= S.h) return;
+  const i = y * S.w + x; S.blocks[i] = picOnly ? (S.blocks[i] & 0xFC00) | (v & 0x3FF) : v; cell(i);
+}
+function stamp(x, y, ox, oy) {                         // the brush, tiled from where the stroke began
+  const m = (a, n) => ((a % n) + n) % n;
+  put(x, y, brush.c[m(y - oy, brush.h) * brush.w + m(x - ox, brush.w)], $("picOnly").checked);
+}
+function paintAt(x, y) {
+  if (tool === "walk") { const c = +$("wC").value, e = Math.max(0, Math.min(15, +$("wE").value)); if (x >= 0 && y >= 0 && x < S.w && y < S.h) { const i = y * S.w + x; S.blocks[i] = (S.blocks[i] & 0x3FF) | c << 10 | e << 12; } return; }
+  for (let j = 0; j < brush.h; j++) for (let i = 0; i < brush.w; i++) stamp(x + i, y + j, drag.x0, drag.y0);
+}
+function fill(x, y) {
+  const t = S.blocks[y * S.w + x] & 0x3FF, seen = new Set([y * S.w + x]), q = [[x, y]];
+  while (q.length) { const [a, b] = q.pop();
+    for (const [c, d] of [[a+1,b],[a-1,b],[a,b+1],[a,b-1]]) { const i = d * S.w + c; if (c >= 0 && d >= 0 && c < S.w && d < S.h && !seen.has(i) && (S.blocks[i] & 0x3FF) === t) { seen.add(i); q.push([c, d]); } } }
+  for (const i of seen) stamp(i % S.w, Math.floor(i / S.w), x, y);
+}
+function pickBox(b) {
+  const c = []; for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) c.push(S.blocks[y * S.w + x]);
+  setBrush({ w:b.w, h:b.h, c }); if (tool === "pick") setTool("brush");
+}
+function boxOf(a, b, clip) {
+  let x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+  if (clip) { x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(S.w - 1, x1); y1 = Math.min(S.h - 1, y1); }
+  return { x:x0, y:y0, w:x1 - x0 + 1, h:y1 - y0 + 1 };
+}
+function sizeProblem(at) {
+  const ax = $("sAxis").value, n = +$("sN").value * +$("sMode").value, len = ax === "x" ? S.w : S.h;
+  if (M.resizeBlock) return "This map can't change size: " + M.resizeBlock + ".";
+  if (!Number.isInteger(n) || !n) return "Enter how many.";
+  const w = S.w + (ax === "x" ? n : 0), h = S.h + (ax === "y" ? n : 0);
+  if (Math.min(w, h) < M.minSide) return `A map must stay at least ${M.minSide} tiles wide and tall.`;
+  if ((w + 15) * (h + 14) > M.maxCells) return `Too big for the game. At this ${ax === "x" ? "height" : "width"} the most is ${Math.floor(M.maxCells / (ax === "x" ? h + 14 : w + 15)) - (ax === "x" ? 15 : 14)} ${ax === "x" ? "wide" : "tall"}.`;
+  if (at != null && n < 0) {
+    if (at - n > len) return "There aren't that many past this line.";
+    const k = ax === "x" ? 0 : 1, all = [...Object.values(S.events).flat(), ...S.newWarps.map(v => [v.x, v.y])];
+    if (all.some(e => e[k] >= at && e[k] < at - n)) return "People, doors or signs stand there. Move them first.";
+  }
+  return null;
+}
+function resize(at) {
+  const bad = sizeProblem(at); if (bad) { dialog(`<p>${esc(bad)}</p><button data-x>Close</button>`); return; }
+  mark();
+  const ax = $("sAxis").value, n = +$("sN").value * +$("sMode").value, X = ax === "x", len = X ? S.w : S.h, ow = S.w, old = S.blocks;
+  const p = Math.max(1, Math.min(+$("sP").value || 2, len)), src = [];
+  for (let i = 0; i < at; i++) src.push(i);
+  if (n > 0) for (let i = 0; i < n; i++) src.push(at >= p ? at - p + i % p : at + i % p);
+  for (let i = n > 0 ? at : at - n; i < len; i++) src.push(i);
+  if (X) S.w += n; else S.h += n;
+  S.blocks = []; for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) S.blocks.push(X ? old[y * ow + src[x]] : old[src[y] * ow + x]);
+  const k = X ? 0 : 1, mv = v => n > 0 ? (v >= at ? v + n : v) : (v >= at - n ? v + n : v);
+  for (const l of Object.values(S.events)) for (const e of l) e[k] = mv(e[k]);
+  for (const v of S.newWarps) v[ax] = mv(v[ax]);
+  if (!S.neu) S.ops.push({ axis:ax, at, n });
+  rebuild(); touched(); sizeInfo();
+}
+
+function fromAir() {                                    // the map without its added rows and columns, at the soaring map's 1/4
+  const kept = (n, ax) => { const o = Array.from({ length:n }, (_, i) => i), ops = [...M.added, ...S.ops].filter(p => p.axis === ax);
+    for (const p of [...ops].reverse()) { if (p.n > 0) o.splice(p.at, p.n); else o.splice(p.at, 0, ...Array(-p.n).fill(-1)); } return o; };
+  const xs = kept(S.w, "x"), ys = kept(S.h, "y"), k = Math.max(4, Math.min(12, Math.floor(680 / xs.length / 4) * 4));
+  if (S.neu) { dialog(`<p>A map made here isn't on the soaring map at all.</p><button data-x>Close</button>`); return; }
+  dialog(`<h3>${esc(M.name)} from the air</h3><canvas id="airC" style="max-width:100%"></canvas><p class="dim">Added rows and columns are left out${xs.concat(ys).includes(-1) ? "; black rows or columns were removed here and stay as they were" : ""}. Red marks show where they are, so you can check that paths still meet.</p><button data-x>Close</button>`);
+  const a = document.createElement("canvas"), c = $("airC"), P = M.P; a.width = xs.length * 4; a.height = ys.length * 4; const g1 = a.getContext("2d");
+  ys.forEach((y, j) => xs.forEach((x, i) => { if (x >= 0 && y >= 0) tile(g1, P, S.blocks[y * S.w + x], i * 4, j * 4, 4); }));
+  c.width = xs.length * k + 12; c.height = ys.length * k + 12; const g2 = c.getContext("2d"); g2.imageSmoothingEnabled = false; g2.drawImage(a, 12, 12, xs.length * k, ys.length * k); g2.fillStyle = "#ff5050";
+  xs.forEach((x, i) => { if (i && x !== xs[i - 1] + 1) g2.fillRect(12 + i * k - 1, 0, 3, 10); }); ys.forEach((y, j) => { if (j && y !== ys[j - 1] + 1) g2.fillRect(0, 12 + j * k - 1, 10, 3); });
+}
+
+// ---------------------------------------------------------------- drawing
+function setBrush(b) {
+  brush = { ...b, pair:M.P.id }; const c = $("br"), x = c.getContext("2d"), z = Math.min(3, 96 / (16 * Math.max(b.w, b.h)));
+  x.imageSmoothingEnabled = false; x.clearRect(0, 0, 96, 96);
+  b.c.forEach((v, i) => tile(x, M.P, v, (i % b.w) * 16 * z, Math.floor(i / b.w) * 16 * z, 16 * z));
+  const m = b.c[0] & 0x3FF; $("brInfo").textContent = b.w * b.h > 1 ? `${b.w} × ${b.h} tiles` : `Tile ${m}, ${(M.P.beh[m] || "").slice(3).replace(/_/g, " ").toLowerCase() || "plain"}, ${b.c[0] >> 10 & 3 ? "solid" : "walkable"}`;
+}
+function tile(c, P, v, x, y, s) { const m = v & 0x3FF; c.drawImage(P.im, (m % PR) * 16, Math.floor(m / PR) * 16, 16, 16, x, y, s, s); }
+function rebuild() {
+  board = document.createElement("canvas"); board.width = S.w * 16; board.height = S.h * 16;
+  const c = board.getContext("2d"); S.blocks.forEach((v, i) => tile(c, M.P, v, (i % S.w) * 16, Math.floor(i / S.w) * 16, 16));
+  for (const n of M.near) if (!n.img) nearImg(n);
+  $("undo").disabled = !undoS.length; $("redo").disabled = !redoS.length; fitAt = -1; draw();
+}
+function cell(i) { tile(board.getContext("2d"), M.P, S.blocks[i], (i % S.w) * 16, Math.floor(i / S.w) * 16, 16); }
+function nearImg(n) {
+  n.img = document.createElement("canvas"); n.img.width = n.w * 16; n.img.height = n.h * 16; const c = n.img.getContext("2d");
+  n.blocks.forEach((v, i) => tile(c, n.P, v, (i % n.w) * 16, Math.floor(i / n.w) * 16, 16));
+}
+let queued = false;
+function draw() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } }
+const COL = { object:"#ff5ad1", warp:"#ffd24a", coord:"#7cf27c", bg:"#5ad7ff" };
+function paint() {
+  const z = cam.z, T = 16 * z, X = x => Math.round((x * 16 - cam.x) * z), Y = y => Math.round((y * 16 - cam.y) * z);
+  g.imageSmoothingEnabled = z < 1; g.fillStyle = "#0d0f12"; g.fillRect(0, 0, cv.width, cv.height); if (!S) return;
+  g.globalAlpha = .45;
+  for (const n of M.near) { if (!n.img) nearImg(n); const nx = n.side === "left" ? -n.w : n.side === "right" ? S.w : n.offset, ny = n.side === "up" ? -n.h : n.side === "down" ? S.h : n.offset;
+    g.drawImage(n.img, X(nx), Y(ny), n.w * T, n.h * T); n.at = [nx, ny]; }
+  g.globalAlpha = 1; g.drawImage(board, X(0), Y(0), S.w * T, S.h * T);
+  g.strokeStyle = "#fff"; g.lineWidth = 1; g.strokeRect(X(0) - .5, Y(0) - .5, S.w * T + 1, S.h * T + 1);
+  g.font = "600 13px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (const n of M.near) { const at = { up:[Math.max(0, n.offset) + 3, -2], down:[Math.max(0, n.offset) + 3, S.h + 1.5], left:[-3, Math.max(0, n.offset) + 3], right:[S.w + 3, Math.max(0, n.offset) + 3] }[n.side];
+    g.lineWidth = 4; g.strokeStyle = "#000"; g.strokeText(n.name, X(at[0]), Y(at[1])); g.fillStyle = "#fff"; g.fillText(n.name, X(at[0]), Y(at[1])); }
+  const walk = $("vWalk").checked || tool === "walk", x0 = Math.max(0, Math.floor(cam.x / 16)), y0 = Math.max(0, Math.floor(cam.y / 16)), x1 = Math.min(S.w, x0 + cv.width / T + 2), y1 = Math.min(S.h, y0 + cv.height / T + 2);
+  if (walk) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const v = S.blocks[y * S.w + x], e = v >> 12;
+    g.fillStyle = v >> 10 & 3 ? "rgba(255,40,40,.42)" : e === 1 ? "rgba(40,110,255,.4)" : e === 3 ? "rgba(255,255,255,.12)" : "rgba(255,200,40,.35)"; g.fillRect(X(x), Y(y), T, T);
+    if (z >= 1 && !(v >> 10 & 3)) { g.fillStyle = "#fff"; g.font = `${Math.min(14, 9 * z)}px system-ui`; g.fillText(e, X(x) + T / 2, Y(y) + T / 2); } }
+  if ($("vGrid").checked && z >= 1) { g.strokeStyle = "rgba(255,255,255,.18)"; g.beginPath(); for (let x = x0; x <= x1; x++) { g.moveTo(X(x) + .5, Y(0)); g.lineTo(X(x) + .5, Y(S.h)); } for (let y = y0; y <= y1; y++) { g.moveTo(X(0), Y(y) + .5); g.lineTo(X(S.w), Y(y) + .5); } g.stroke(); }
+  if ($("vEv").checked || tool === "move" || tool === "door") {
+    const mk = (x, y, k, l) => { g.strokeStyle = "#000"; g.lineWidth = 4; g.strokeRect(X(x) + 2, Y(y) + 2, T - 4, T - 4); g.strokeStyle = COL[k]; g.lineWidth = 2; g.strokeRect(X(x) + 2, Y(y) + 2, T - 4, T - 4);
+      if (z >= 1) { g.font = `700 ${Math.min(13, 9 * z)}px system-ui`; g.lineWidth = 3; g.strokeStyle = "#000"; g.strokeText(l, X(x) + T / 2, Y(y) + T / 2); g.fillStyle = COL[k]; g.fillText(l, X(x) + T / 2, Y(y) + T / 2); } };
+    for (const k in S.events) S.events[k].forEach((e, i) => mk(e[0], e[1], k, { object:"P", warp:"D" + i, coord:"T", bg:M.events[k][i].t.startsWith("hidden") ? "?" : "S" }[k]));
+    S.newWarps.forEach((v, i) => mk(v.x, v.y, "warp", "D" + (S.events.warp.length + i)));
+  }
+  if (drag && drag.box) { const b = boxOf([drag.x0, drag.y0], drag.now); g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(X(b.x), Y(b.y), b.w * T, b.h * T); }
+  else if (hover && tool === "size") { const at = lineAt(), n = +$("sN").value, rm = $("sMode").value < 0, ax = $("sAxis").value; g.fillStyle = sizeProblem(at) ? "rgba(255,90,90,.9)" : "rgba(90,169,255,.95)";
+    if (ax === "x") { g.fillRect(X(at) - 1, Y(0), 3, S.h * T); if (rm) { g.globalAlpha = .3; g.fillRect(X(at), Y(0), n * T, S.h * T); } } else { g.fillRect(X(0), Y(at) - 1, S.w * T, 3); if (rm) { g.globalAlpha = .3; g.fillRect(X(0), Y(at), S.w * T, n * T); } } g.globalAlpha = 1; }
+  else if (hover) { const b = tool === "brush" && brush ? brush : { w:1, h:1 }; g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(X(hover[0]), Y(hover[1]), b.w * T, b.h * T); }
+}
+function drawPal() {
+  const c = $("pal"), P = M.P, x = c.getContext("2d"); c.width = P.im.width; c.height = P.im.height; c.style.width = PR * 20 + "px";
+  x.drawImage(P.im, 0, 0); x.fillStyle = "rgba(0,0,0,.45)"; for (const m of P.mids) if (!P.use[m]) x.fillRect((m % PR) * 16, Math.floor(m / PR) * 16, 16, 16);
+}
+function fits() {                                       // what the game's maps put between these four neighbours
+  if (!hover || tool === "walk" || drag) return; const [x, y] = hover, i = y * S.w + x; if (x < 0 || y < 0 || x >= S.w || y >= S.h || i === fitAt) return; fitAt = i;
+  const score = new Map(); let sides = 0;
+  [[0,-1,2],[1,0,3],[0,1,0],[-1,0,1]].forEach(([dx, dy, from]) => { const a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= S.w || b >= S.h) return; const l = (M.P.adj[S.blocks[b * S.w + a] & 0x3FF] || [])[from]; if (!l) return; sides++;
+    const tot = Object.values(l).reduce((p, q) => p + q, 0) || 1; for (const m in l) { const s = score.get(m) || [0, 0]; s[0]++; s[1] += l[m] / tot; score.set(m, s); } });
+  const best = [...score].sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]).slice(0, 16), box = $("fits"); box.textContent = "";
+  for (const [m, s] of best) { const c = document.createElement("canvas"); c.width = c.height = 16; tile(c.getContext("2d"), M.P, +m, 0, 0, 16); c.title = `Tile ${m}: fits ${s[0]} of ${sides} sides`; c.onclick = () => { setBrush({ w:1, h:1, c:[val(+m)] }); setTool("brush"); }; box.append(c); }
+}
+const val = m => { const ce = M.P.ce[m] || 0; return m | (ce & 3) << 10 | (ce >> 2) << 12; };
+
+// ---------------------------------------------------------------- tools
+function setTool(t) {
+  tool = t; document.querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t)); $("hint").textContent = HINTS[t];
+  for (const [p, l] of [["pTiles", ["brush", "fill", "pick"]], ["pWalk", ["walk"]], ["pSize", ["size"]], ["pThing", ["move"]], ["pDoor", ["door"]]]) $(p).hidden = !l.includes(t);
+  $("palWrap").hidden = !["brush", "fill", "pick"].includes(t); if (t === "size") sizeInfo(); if (t === "door") doors(); draw();
+}
+function sizeInfo() { if (!S) return; const bad = sizeProblem(null); $("sInfo").className = bad ? "warn" : ""; $("sInfo").textContent = `Now ${S.w} wide and ${S.h} tall.` + (bad ? " " + bad : ""); $("sRepRow").hidden = $("sMode").value < 0; draw(); }
+const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / cam.z + cam.x, (e.clientY - r.top) / cam.z + cam.y]; };
+let raw = [0, 0];
+const lineAt = () => { const X = $("sAxis").value === "x"; return Math.max(0, Math.min(X ? S.w : S.h, $("sMode").value < 0 ? Math.floor(raw[X ? 0 : 1] / 16) : Math.round(raw[X ? 0 : 1] / 16))); };
+function things(x, y) { const o = []; for (const k in S.events) S.events[k].forEach((e, i) => { if (e[0] === x && e[1] === y) o.push([k, i]); }); S.newWarps.forEach((v, i) => { if (v.x === x && v.y === y) o.push(["new", i]); }); return o; }
+const label = ([k, i]) => k === "new" ? "new door" : M.events[k][i].t;
+cv.onpointerdown = e => {
+  if (!S || drag) return; cv.setPointerCapture(e.pointerId); const p = at(e); raw = p; const x = Math.floor(p[0] / 16), y = Math.floor(p[1] / 16), inside = x >= 0 && y >= 0 && x < S.w && y < S.h;
+  if (e.button === 1 || space) { drag = { pan:[e.clientX, e.clientY, cam.x, cam.y] }; return; }
+  if (e.button === 2 || tool === "pick") { drag = { x0:x, y0:y, now:[x, y], box:"pick" }; draw(); return; }
+  if (e.button) return;
+  if (tool === "size") { resize(lineAt()); return; }
+  if (tool === "door") { if (inside) addDoor(x, y); return; }
+  if (tool === "move") { const l = things(x, y); if (l.length) { mark(); drag = { thing:l[0], x0:x, y0:y, moved:false }; } $("thing").textContent = l.length ? l.map(label).join(", ") : "Nothing here."; return; }
+  if (tool === "fill") { if (inside) { mark(); fill(x, y); draw(); touched(); } return; }
+  if (e.shiftKey) { drag = { x0:x, y0:y, now:[x, y], box:"fill" }; draw(); return; }
+  mark(); drag = { x0:x, y0:y, paint:true, now:[x, y] }; paintAt(x, y); draw();
+};
+cv.onpointermove = e => {
+  if (!S) return; raw = at(e); const x = Math.floor(raw[0] / 16), y = Math.floor(raw[1] / 16);
+  if (drag && drag.pan) { cam.x = drag.pan[2] - (e.clientX - drag.pan[0]) / cam.z; cam.y = drag.pan[3] - (e.clientY - drag.pan[1]) / cam.z; draw(); return; }
+  const same = hover && hover[0] === x && hover[1] === y; hover = [x, y];
+  if (drag && !same) {
+    if (drag.box) drag.now = [x, y];
+    if (drag.paint) { const [a, b] = drag.now, n = Math.max(Math.abs(x - a), Math.abs(y - b)); for (let i = 1; i <= n; i++) paintAt(Math.round(a + (x - a) * i / n), Math.round(b + (y - b) * i / n)); drag.now = [x, y]; }
+    if (drag.thing && x >= 0 && y >= 0 && x < S.w && y < S.h) { const [k, i] = drag.thing; if (k === "new") Object.assign(S.newWarps[i], { x, y }); else S.events[k][i] = [x, y]; drag.moved = true; }
+  }
+  if (!same) { info(x, y); fits(); } if (!same || tool === "size") draw();
+};
+function done() {
+  if (!drag) return; const d = drag; drag = null;
+  if (d.box) { const b = boxOf([d.x0, d.y0], d.now, true); if (b.w > 0 && b.h > 0) { if (d.box === "pick") pickBox(b); else { mark(); drag = d; for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) if (tool === "walk") paintAt(x, y); else stamp(x, y, b.x, b.y); drag = null; touched(); } } }
+  if (d.paint) touched(); if (d.thing) { if (d.moved) { touched(); doors(); } else undoS.pop(); } fitAt = -1; draw();
+}
+cv.onpointerup = done; cv.onpointercancel = done; cv.oncontextmenu = e => e.preventDefault();
+cv.onpointerleave = () => { if (!drag) { hover = null; draw(); } };
+cv.addEventListener("wheel", e => { e.preventDefault(); const p = at(e), Z = [.25, .5, 1, 2, 3, 4], i = Z.indexOf(cam.z) + (e.deltaY < 0 ? 1 : -1); if (i < 0 || i >= Z.length) return; const r = cv.getBoundingClientRect(); cam.z = Z[i]; cam.x = p[0] - (e.clientX - r.left) / cam.z; cam.y = p[1] - (e.clientY - r.top) / cam.z; draw(); }, { passive:false });
+function info(x, y) {
+  if (x < 0 || y < 0 || x >= S.w || y >= S.h) { const n = M.near.find(n => n.at && x >= n.at[0] && y >= n.at[1] && x < n.at[0] + n.w && y < n.at[1] + n.h); $("st").textContent = n ? n.name + " (open it to edit it)" : ""; return; }
+  const v = S.blocks[y * S.w + x], l = things(x, y).map(label);
+  $("st").textContent = `${x}, ${y} · tile ${v & 0x3FF} · ${v >> 10 & 3 ? "solid" : "walkable"}, height ${v >> 12}` + (l.length ? " · " + l.join(", ") : "") + ` · map ${S.w} × ${S.h}`;
+}
+
+// ---------------------------------------------------------------- doors
+function addDoor(x, y) {
+  if (things(x, y).some(t => t[0] === "warp" || t[0] === "new")) return; mark(); S.newWarps.push({ x, y, dest_map:"", dest_warp_id:0 }); touched(); doors(); draw();
+}
+function doors() {
+  const box = $("doors"); if (!S) return; box.textContent = ""; const base = S.events.warp.length;
+  if (!S.newWarps.length) box.innerHTML = '<p class="dim">No new doors yet.</p>';
+  S.newWarps.forEach((v, i) => {
+    const d = document.createElement("div"); d.style.margin = "0 0 12px";
+    d.innerHTML = `<b>D${base + i}</b> at ${v.x}, ${v.y} <button class="rm">Remove</button><div class="row" style="margin-top:4px"><select class="m" aria-label="Leads to map" style="max-width:100%"><option value="">Leads to…</option>${maps.map(m => `<option value="${m.id}" ${m.id === v.dest_map ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select><select class="w" aria-label="Which door" style="max-width:100%"></select></div>`;
+    d.querySelector(".rm").onclick = () => { mark(); S.newWarps.splice(i, 1); touched(); doors(); draw(); };
+    const W = d.querySelector(".w"), load = async () => { if (!v.dest_map) { W.hidden = true; return; } W.hidden = false; await flush(); const l = await api("/api/warps?id=" + v.dest_map);
+      W.innerHTML = l.map((t, n) => `<option value="${n}" ${n == v.dest_warp_id ? "selected" : ""}>D${n} at ${t.x}, ${t.y} (${esc(t.t)})</option>`).join("") || `<option value="0">its first new door (add it there next)</option>`; };
+    d.querySelector(".m").onchange = e => { mark(); v.dest_map = e.target.value; v.dest_warp_id = 0; touched(); load().catch(fail); };
+    W.onchange = () => { mark(); v.dest_warp_id = +W.value; touched(); }; load().catch(fail); box.append(d);
+  });
+}
+
+// ---------------------------------------------------------------- dialogs
+$("newMap").onclick = () => {
+  const opt = maps.filter(m => m.group !== "new (not in the game yet)").map(m => `<option value="${m.id}" ${M && M.id === m.id ? "selected" : ""}>${esc(m.name)}</option>`).join("");
+  dialog(`<h3>New map</h3><p>Name <input id="nN" placeholder="SecretCove"> <span class="dim">letters and digits, no spaces</span></p>
+    <p>Tiles, music and weather from <select id="nL">${opt}</select></p>
+    <p>Size <input type="number" id="nW" value="24" min="8"> wide, <input type="number" id="nH" value="20" min="8"> tall</p>
+    <p>Reached <select id="nR"><option value="door">through a door you add (a hidden place)</option><option value="edge">by walking off another map's edge</option></select></p>
+    <p id="nE" hidden>Joined to <select id="nM">${opt}</select> on its <select id="nS"><option value="up">top</option><option value="down">bottom</option><option value="left">left</option><option value="right">right</option></select> side, starting at tile <input type="number" id="nO" value="0"></p>
+    <p id="nB" class="bad"></p><button id="nGo" class="go">Make it</button> <button data-x>Cancel</button>`);
+  $("nR").onchange = () => $("nE").hidden = $("nR").value !== "edge";
+  $("nGo").onclick = async () => { const go = $("nGo"); go.disabled = true; go.textContent = "Making it…"; $("nB").textContent = ""; try { const edge = $("nR").value === "edge", d = await api("/api/new", { name:$("nN").value.trim(), like:$("nL").value, w:+$("nW").value, h:+$("nH").value, joins:edge ? [{ map:$("nM").value, side:$("nS").value, offset:+$("nO").value }] : [] }); $("dlg").close(); await loadMaps(); await open(d.map); } catch (e) { if (go.isConnected && $("dlg").open) { $("nB").textContent = e.message; go.disabled = false; go.textContent = "Make it"; } else fail(e); } };
+};
+$("apply").onclick = async () => {
+  try {
+    $("apply").textContent = "Working out…"; $("apply").disabled = true;
+    await flush(); if (dirty) throw new Error("The draft couldn't be saved. " + $("save").textContent); const r = await api("/api/plan", {});
+    dialog(`<h3>Put into the game</h3><p>All drafts go in together.</p><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("") || "<li>Nothing changes.</li>"}</ul>
+      ${r.checks.length ? `<h3 class="warn">To check by hand (${r.checks.length})</h3><p class="dim">The editor can't change these safely. Claude can go through them.</p><ul>${r.checks.map(c => `<li>${esc(c.why)}<br><code>${esc(c.where)}</code></li>`).join("")}</ul>` : ""}
+      <button id="aGo" class="go" ${r.files.length ? "" : "disabled"}>Change ${r.files.length} files</button> <button data-x>Not now</button>`);
+    $("aGo").onclick = async () => { try { $("aGo").disabled = true; $("aGo").textContent = "Writing…"; await api("/api/apply", { files:r.files }); await loadMaps(); const id = M && M.id; if (id) await open(id); dialog(`<h3>Done</h3><p>The maps are in the game's files. Build to play them: <code>py jade/tools/jade.py play --build</code></p><p>You can take this back with the button at the top right.</p><button data-x>Close</button>`); } catch (e) { fail2(e); } };
+  } catch (e) { fail(e); } finally { $("apply").textContent = "Put into the game…"; $("apply").disabled = false; }
+};
+function fail2(e) { $("dlg").close(); fail(e); }
+$("undoApply").onclick = () => { dialog(`<h3>Take back the last change?</h3><p>${esc(last.maps.join(", "))} go back to how they were in the game, and the drafts come back.</p><button id="uGo" class="go">Take it back</button> <button data-x>Cancel</button>`);
+  $("uGo").onclick = async () => { try { $("uGo").disabled = true; await flush(); await api("/api/undo", {}); $("dlg").close(); await loadMaps(); if (M && maps.some(m => m.id === M.id)) await open(M.id); } catch (e) { fail2(e); } }; };
+$("discard").onclick = () => { dialog(`<h3>Discard the draft of ${esc(M.name)}?</h3><p>${S.neu ? "The new map goes away." : "The map goes back to how it is in the game."}</p><button id="dGo">Discard</button> <button data-x>Cancel</button>`);
+  $("dGo").onclick = async () => { try { clearTimeout(timer); dirty = false; await saving; const id = M.id, neu = S.neu; await api("/api/discard", { map:id }); $("dlg").close(); await loadMaps(); await open(neu ? "MAP_ROUTE101" : id); } catch (e) { fail2(e); } }; };
+
+// ---------------------------------------------------------------- wiring
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => setTool(b.dataset.t));
+document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const [c, e] = b.dataset.w.split(","); $("wC").value = c; $("wE").value = e; });
+$("undo").onclick = () => back(undoS, redoS); $("redo").onclick = () => back(redoS, undoS); $("find").oninput = listMaps; $("air").onclick = fromAir;
+for (const i of ["vWalk", "vEv", "vGrid"]) $(i).onchange = draw; for (const i of ["sAxis", "sMode", "sN", "sP"]) $(i).oninput = sizeInfo;
+let pd = null; const pc = e => { const r = $("pal").getBoundingClientRect(), s = r.width / PR; return [Math.max(0, Math.min(PR - 1, Math.floor((e.clientX - r.left) / s))), Math.floor((e.clientY - r.top) / s)]; };
+$("pal").onpointerdown = e => { if (M) { pd = pc(e); $("pal").setPointerCapture(e.pointerId); } };
+$("pal").onpointerup = e => { if (!pd) return; const b = boxOf(pd, pc(e)), c = []; pd = null; for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) { const m = y * PR + x; if (!M.P.has.has(m)) return; c.push(val(m)); } setBrush({ w:b.w, h:b.h, c }); if (tool === "pick") setTool("brush"); };
+addEventListener("keydown", e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "checkbox" || $("dlg").open) return;
+  if (e.key === " ") { space = true; e.preventDefault(); return; } const k = e.key.toLowerCase();
+  if (e.ctrlKey || e.metaKey) { if (k === "z") { e.preventDefault(); e.shiftKey ? back(redoS, undoS) : back(undoS, redoS); } if (k === "y") { e.preventDefault(); back(redoS, undoS); } return; }
+  const t = { b:"brush", f:"fill", c:"pick", w:"walk", s:"size", m:"move", d:"door" }[k]; if (t) setTool(t);
+});
+addEventListener("keyup", e => { if (e.key === " ") space = false; }); addEventListener("beforeunload", e => { if (dirty) { flush(); e.preventDefault(); } });
+new ResizeObserver(() => { cv.width = $("view").clientWidth; cv.height = $("view").clientHeight; draw(); }).observe($("view"));
+cv.width = $("view").clientWidth; cv.height = $("view").clientHeight;
+loadMaps().then(() => { const id = location.hash.slice(1); return open(maps.some(m => m.id === id) ? id : "MAP_ROUTE101"); }).catch(fail);
+</script>
+</body>
+</html>

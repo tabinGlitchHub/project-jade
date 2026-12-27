@@ -20,6 +20,7 @@ bool32 JadeSoar_IsInsideBounds(s32 px, s32 py);       // soaring-map pixel insid
 s32 JadeSoar_SpotAt(s32 px, s32 py);                  // the marked place under a pixel, or -1
 bool32 JadeSoar_IsSpotLandable(s32 spot);             // visited
 u32 JadeSoar_NumSpots(void);
+void JadeSoar_GetDrawnPos(u16 map, s32 *x, s32 *y);  // map coordinates -> the tile the soaring map draws (added rows and columns left out)
 void JadeSoar_GetStartPos(s32 *px, s32 *py);          // above the player's current place
 void JadeSoar_GetSpotPos(s32 spot, s32 *px, s32 *py);
 void JadeSoar_GetSpotLand(s32 spot, u16 *map, s32 *x, s32 *y);

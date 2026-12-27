@@ -60,6 +60,13 @@ struct JadeSoarMapPos
     s16 x, y;               // metatiles
 };
 
+struct JadeSoarStretch
+{
+    u16 map;
+    bool8 isRow;            // rows, else columns
+    s16 at, n;              // n > 0: put in before `at`; n < 0: taken out from `at` on
+};
+
 struct JadeSoarRouteFlag
 {
     u16 map;
@@ -293,17 +300,49 @@ void JadeSoar_GetSpotLand(s32 spot, u16 *map, s32 *x, s32 *y)
     *y = sJadeSoarSpots[spot].landY;
 }
 
+// The map editor's added rows and columns aren't on the soaring map (G25-b): from map coordinates to the tile it
+// draws. On an added one that is the last tile before it. soarmap.py's drawn() is the same sum.
+void JadeSoar_GetDrawnPos(u16 map, s32 *x, s32 *y)
+{
+    u32 i;
+
+    for (i = 0; sJadeSoarStretches[i].map != MAP_UNDEFINED; i++)
+    {
+        s32 at = sJadeSoarStretches[i].at, n = sJadeSoarStretches[i].n;
+        s32 *v = sJadeSoarStretches[i].isRow ? y : x;
+
+        if (sJadeSoarStretches[i].map != map || *v < at)
+            continue;
+        if (n < 0 || *v >= at + n)
+            *v -= n;
+        else
+            *v = max(at - 1, 0);
+    }
+}
+
 void JadeSoar_GetStartPos(s32 *px, s32 *py)
 {
     u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    s32 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
     u32 i;
 
     for (i = 0; i < ARRAY_COUNT(sJadeSoarMapPos); i++)
     {
         if (sJadeSoarMapPos[i].map == here)
         {
-            *px = (sJadeSoarMapPos[i].x + gSaveBlock1Ptr->pos.x) * JADE_SOAR_PX_PER_METATILE + 2;
-            *py = (sJadeSoarMapPos[i].y + gSaveBlock1Ptr->pos.y) * JADE_SOAR_PX_PER_METATILE + 2;
+            JadeSoar_GetDrawnPos(here, &x, &y);
+            *px = (sJadeSoarMapPos[i].x + x) * JADE_SOAR_PX_PER_METATILE + 2;
+            *py = (sJadeSoarMapPos[i].y + y) * JADE_SOAR_PX_PER_METATILE + 2;
+            return;
+        }
+    }
+    // A map made in the map editor: over the spot it is entered from.
+    for (i = 0; sJadeSoarHiddenPos[i].map != MAP_UNDEFINED; i++)
+    {
+        if (sJadeSoarHiddenPos[i].map == here)
+        {
+            *px = sJadeSoarHiddenPos[i].x * JADE_SOAR_PX_PER_METATILE + 2;
+            *py = sJadeSoarHiddenPos[i].y * JADE_SOAR_PX_PER_METATILE + 2;
             return;
         }
     }

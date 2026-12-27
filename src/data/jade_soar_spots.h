@@ -120,14 +120,14 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .x = 710, .y = 1278,
         .kind = JADE_SOAR_SPOT_ROUTE,
         .flag = FLAG_JADE_VISITED_ROUTE101,
-        .landMap = MAP_ROUTE101, .landX = 9, .landY = 9,
+        .landMap = MAP_ROUTE101, .landX = 9, .landY = 33,
         .name = COMPOUND_STRING("ROUTE 101"),
     },
     {
         .x = 570, .y = 1198,
         .kind = JADE_SOAR_SPOT_ROUTE,
         .flag = FLAG_JADE_VISITED_ROUTE102,
-        .landMap = MAP_ROUTE102, .landX = 24, .landY = 9,
+        .landMap = MAP_ROUTE102, .landX = 52, .landY = 9,
         .name = COMPOUND_STRING("ROUTE 102"),
     },
     {
@@ -440,6 +440,23 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 578, 357},
     {MAP_BATTLE_FRONTIER_OUTSIDE_EAST, 634, 357},
     {MAP_SOUTHERN_ISLAND_EXTERIOR, 372, 411},
+};
+
+// Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
+// them out, so take-off counts back to the tile it does draw (jade/input/map_stretch.json).
+static const struct JadeSoarStretch sJadeSoarStretches[] =
+{
+    {MAP_ROUTE101, FALSE, 20, 8},
+    {MAP_ROUTE101, TRUE, 4, 24},
+    {MAP_ROUTE102, FALSE, 20, 28},
+    {MAP_ROUTE117, FALSE, 55, 28},
+    {MAP_UNDEFINED},
+};
+
+// Maps made in the map editor aren't drawn here: take-off starts where they are entered.
+static const struct JadeSoarMapPos sJadeSoarHiddenPos[] =
+{
+    {MAP_UNDEFINED},
 };
 
 // Routes whose first visit sets a flag (FLAG_JADE_VISITED_*), for landing there later.

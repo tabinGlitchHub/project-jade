@@ -401,6 +401,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE117_POKEMON_DAY_CARE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 74,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE117_HOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

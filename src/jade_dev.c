@@ -141,7 +141,7 @@ extern const u8 Debug_EventScript_JadeRoarTest[];
 
 // Tall grass, away from Route 101's NPCs and story triggers.
 #define BOOT_BATTLE_X 14
-#define BOOT_BATTLE_Y 11
+#define BOOT_BATTLE_Y 35
 // Oldale Town, two steps from its west exit to Route 102.
 #define BOOT_ROGUE_X 2
 #define BOOT_ROGUE_Y 10
@@ -149,7 +149,7 @@ extern const u8 Debug_EventScript_JadeRoarTest[];
 #define BOOT_CHAMPION_X 18
 #define BOOT_CHAMPION_Y 6
 // Route 102's middle patch of tall grass, away from its trainers and the rogue Zorua trigger (x 46).
-#define BOOT_DEXNAV_X 21
+#define BOOT_DEXNAV_X 49
 #define BOOT_DEXNAV_Y 9
 // Route 106, one step south of Riki's door.
 #define BOOT_RIKI_X 66

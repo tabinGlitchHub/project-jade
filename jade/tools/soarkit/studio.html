@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Soar kit studio</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:270px 1fr;font:13px/1.4 system-ui,sans-serif;background:#14171c;color:#e3e6ea}
+aside{overflow:hidden auto;padding:12px;background:#1b1f26;border-right:1px solid #2c323c}h1{font-size:15px;margin:0 0 6px}h2{font-size:12px;margin:14px 0 5px;color:#9fb0c6}
+button,select,input[type=number]{font:inherit;color:inherit;background:#28303b;border:1px solid #3a4452;border-radius:5px;padding:4px 8px;cursor:pointer}button:hover{background:#344050}button.on{background:#2f5d8c;border-color:#5b94cc}
+button:focus-visible,select:focus-visible{outline:2px solid #7db8f0}.row{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}label{display:flex;gap:6px;align-items:center;margin:3px 0}
+#terr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#terr button{display:flex;gap:6px;align-items:center;padding:3px 6px;text-align:left}#terr i{width:12px;height:12px;border-radius:2px;flex:none}
+main{position:relative;overflow:hidden}canvas{position:absolute;inset:0;image-rendering:pixelated;cursor:crosshair}#info{position:absolute;left:8px;bottom:8px;background:#000b;padding:4px 8px;border-radius:5px;pointer-events:none}
+#rep div{padding:3px 5px;border-radius:4px;cursor:pointer}#rep div:hover{background:#28303b}.bad{color:#ff9b8f}.warn{color:#f2cf7a}.good{color:#8fdc9b}
+</style></head><body>
+<aside><h1>Soar kit studio</h1><div id="state">Loading…</div>
+<h2>View</h2><div class="row" id="zoom"></div>
+<label><input type="checkbox" id="vRaw">Terrain colours</label><label><input type="checkbox" id="vZ">Heights</label><label><input type="checkbox" id="vMark" checked>Audit marks</label>
+<label><input type="checkbox" id="vMap">Real map outlines</label><label><input type="checkbox" id="vFly">Flight area</label><label><input type="checkbox" id="vTown">Town Map over it</label>
+<h2>Brush</h2><div class="row"><label>Size <input type="number" id="size" value="5" min="1" max="60" style="width:60px"></label><button id="pan">Pan</button><button id="undo">Undo</button></div>
+<div class="row"><span>Height</span><button data-z="0">0</button><button data-z="1">1</button><button data-z="2">2</button><button data-z="3">3</button></div><div id="terr"></div>
+<h2>Fix</h2><div class="row"><button id="finish">Finish pass</button><button id="wob">Wobble all</button><button id="audit">Audit</button></div><div id="rep"></div>
+<h2>Files</h2><div class="row"><button id="save">Download delivery files</button><label class="row">Load PNGs <input type="file" id="load" multiple accept="image/png"></label></div></aside>
+<main><canvas id="c"></canvas><div id="info"></div></main>
+<script src="kit/atlas.js"></script><script src="world/world.js"></script><script src="kit/soarkit.js"></script><script src="kit/draft.js"></script><script src="design.js"></script>
+<script>
+(async () => {
+const $ = i => document.getElementById(i), kit = SoarKit(SOAR_ATLAS.index), D = SOAR_WORLD, W = D.W, H = D.H, n = W * H;
+const u8 = k => SoarKit.unpack(D.layers[k], n), img = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
+const o = {W, H, terrain: u8('draft_terrain'), height: u8('draft_height'), real: u8('real'), wall: u8('wall'), treePhase: u8('phase'), visible: u8('visible'), land: u8('land'), decor: []};
+const fly = u8('fly'), idx = Uint8Array.from(atob(D.real_index), c => c.charCodeAt(0)), realAt = i => idx[i * 2] | idx[i * 2 + 1] << 8;
+const [atlas, reals, town] = await Promise.all([img(SOAR_ATLAS.png), img(D.real_png), img(D.town_png)]);
+const cols = SOAR_ATLAS.index.columns, RC = D.real_columns, rgb = SOAR_ATLAS.index.terrains.map(t => `rgb(${t.rgb})`);
+// 1/4 size tile sheets, averaged as the game does
+const quarter = i => { const c = document.createElement('canvas'); c.width = i.width / 4; c.height = i.height / 4; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height); return c; };
+const small = {a: quarter(atlas), r: quarter(reals)};
+o.decor = design(kit, o) || [];
+let world = kit.world(o), report = null, z = 4, cx = W / 2, cy = H / 2, brush = null, undo = [], raf = 0;
+const cv = $('c'), g = cv.getContext('2d'), view = () => ({x: Math.floor(cx - cv.width / z / 2), y: Math.floor(cy - cv.height / z / 2)});
+// the picture is kept in 32x32-cell blocks per zoom, redrawn when their cells change
+const blocks = new Map(), B = 32;
+function block(bx, by, q) { const k = q + ':' + bx + ',' + by; if (blocks.has(k)) return blocks.get(k);
+  const c = document.createElement('canvas'); c.width = c.height = B * q; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; const a = q === 16 ? atlas : small.a, r = q === 16 ? reals : small.r;
+  for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) { const X = bx * B + i, Y = by * B + j; if (X >= W || Y >= H) continue; const p = Y * W + X;
+    if (o.real[p]) { const t = realAt(p); x.drawImage(r, t % RC * q, (t / RC | 0) * q, q, q, i * q, j * q, q, q); }
+    else for (const t of world.tiles(X, Y)) x.drawImage(a, t % cols * q, (t / cols | 0) * q, q, q, i * q, j * q, q, q); }
+  if (blocks.size > 900) blocks.clear(); blocks.set(k, c); return c; }
+function paint() { raf = 0; cv.width = cv.parentElement.clientWidth; cv.height = cv.parentElement.clientHeight; const v = view(), q = z > 4 ? 16 : 4; g.imageSmoothingEnabled = z < q;
+  for (let by = Math.max(0, v.y / B | 0); by * B < Math.min(H, v.y + cv.height / z + 1); by++) for (let bx = Math.max(0, v.x / B | 0); bx * B < Math.min(W, v.x + cv.width / z + 1); bx++)
+    g.drawImage(block(bx, by, q), (bx * B - v.x) * z, (by * B - v.y) * z, B * z, B * z);
+  const each = f => { for (let y = Math.max(0, v.y); y < Math.min(H, v.y + cv.height / z + 1); y++) for (let x = Math.max(0, v.x); x < Math.min(W, v.x + cv.width / z + 1); x++) f(x, y, y * W + x, (x - v.x) * z, (y - v.y) * z); };
+  if ($('vRaw').checked) each((x, y, i, a, b) => { if (!o.real[i]) { g.fillStyle = rgb[o.terrain[i]]; g.fillRect(a, b, z, z); } });
+  if ($('vZ').checked) each((x, y, i, a, b) => { if (o.height[i] && !o.real[i]) { g.fillStyle = `rgba(255,255,255,${.18 * o.height[i]})`; g.fillRect(a, b, z, z); } });
+  if ($('vFly').checked) each((x, y, i, a, b) => { if (!fly[i]) { g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(a, b, z, z); } });
+  if ($('vTown').checked) { g.globalAlpha = .5; g.drawImage(town, -v.x * z, -v.y * z, W * z, H * z); g.globalAlpha = 1; }
+  if ($('vMap').checked) for (const m of D.maps) { g.strokeStyle = '#fff'; g.strokeRect((m.x - v.x) * z, (m.y - v.y) * z, m.w * z, m.h * z); g.fillStyle = '#ff0'; g.fillText(m.name, (m.x - v.x) * z + 4, (m.y - v.y) * z + 12); }
+  if ($('vMark').checked && report) for (const k in report.found) { g.strokeStyle = report.must.includes(k) ? '#ff3b30' : '#ffcc00'; g.lineWidth = 2; for (const [x, y] of report.found[k]) { g.beginPath(); g.arc((x - v.x + .5) * z, (y - v.y + .5) * z, Math.max(5, z * 1.5), 0, 7); g.stroke(); } } }
+const draw = () => { raf = raf || requestAnimationFrame(paint); };
+function check() { report = kit.audit(world, {visible: o.visible}); $('state').innerHTML = report.ok ? '<span class="good">No seams found. Ready to deliver.</span>' : '<span class="bad">Not ready: fix the red counts.</span>';
+  $('rep').replaceChildren(...Object.entries(report.count).map(([k, c]) => { const d = document.createElement('div'); d.className = c ? (report.must.includes(k) ? 'bad' : 'warn') : 'good'; d.textContent = `${k}: ${c}`; let at = 0;
+    d.onclick = () => { const m = report.found[k][at++ % Math.max(1, c)]; if (m) { [cx, cy] = m; $('info').textContent = `${m[0]}, ${m[1]}: ${m[2]}`; draw(); } }; return d; })); draw(); return report; }
+const rebuild = () => { world = kit.world(o); blocks.clear(); check(); }, keep = () => { undo.push([o.terrain.slice(), o.height.slice()]); if (undo.length > 12) undo.shift(); };
+for (const q of [1, 2, 4, 8, 16]) { const b = document.createElement('button'); b.textContent = q === 4 ? '4 (in game)' : q; b.onclick = () => { z = q; mark(); draw(); }; b.dataset.q = q; $('zoom').append(b); }
+const mark = () => { document.querySelectorAll('#zoom button').forEach(b => b.classList.toggle('on', +b.dataset.q === z)); document.querySelectorAll('[data-t],[data-z]').forEach(b => b.classList.toggle('on', !!brush && (brush.t !== undefined ? b.dataset.t == brush.t : b.dataset.z == brush.z))); $('pan').classList.toggle('on', !brush); };
+SOAR_ATLAS.index.terrains.forEach((t, i) => { const b = document.createElement('button'); b.dataset.t = i; b.title = t.use; b.innerHTML = `<i style="background:${rgb[i]}"></i>${t.name}`; b.onclick = () => { brush = {t: i}; mark(); }; $('terr').append(b); });
+document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { brush = {z: +b.dataset.z}; mark(); });
+$('pan').onclick = () => { brush = null; mark(); }; $('undo').onclick = () => { const u = undo.pop(); if (u) { o.terrain.set(u[0]); o.height.set(u[1]); rebuild(); } };
+$('finish').onclick = () => { keep(); finish(kit, o); rebuild(); }; $('wob').onclick = () => { keep(); kit.wobble(o, 3, 12, Math.random() * 999 | 0); rebuild(); }; $('audit').onclick = check;
+for (const i of ['vRaw', 'vZ', 'vMark', 'vMap', 'vFly', 'vTown']) $(i).onchange = draw;
+let drag = null; const cell = e => { const v = view(), r = cv.getBoundingClientRect(); return [Math.floor(v.x + (e.clientX - r.left) / z), Math.floor(v.y + (e.clientY - r.top) / z)]; };
+function dab(x, y) { const r = $('size').value / 2; for (let Y = Math.max(0, y - r | 0); Y <= Math.min(H - 1, y + r); Y++) for (let X = Math.max(0, x - r | 0); X <= Math.min(W - 1, x + r); X++) { const i = Y * W + X; if (o.real[i] || Math.hypot(X - x, Y - y) > r) continue; if (brush.t !== undefined) o.terrain[i] = brush.t; else o.height[i] = brush.z; }
+  const v = view(); g.fillStyle = brush.t !== undefined ? rgb[brush.t] : '#fff8'; g.beginPath(); g.arc((x - v.x + .5) * z, (y - v.y + .5) * z, r * z, 0, 7); g.fill(); }
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); drag = {x: e.clientX, y: e.clientY, cx, cy, paint: brush && e.button === 0}; if (drag.paint) { keep(); dab(...cell(e)); } };
+cv.onpointermove = e => { const [x, y] = cell(e), i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && !drag) $('info').textContent = `${x}, ${y}: ${o.terrain[i] === 255 ? 'building or road' : kit.names[o.terrain[i]]}${o.real[i] ? ' (real map)' : ' height ' + o.height[i]}`;
+  if (drag) { if (drag.paint) dab(x, y); else { cx = drag.cx - (e.clientX - drag.x) / z; cy = drag.cy - (e.clientY - drag.y) / z; draw(); } } };
+cv.onpointerup = () => { if (drag && drag.paint) rebuild(); drag = null; }; cv.oncontextmenu = e => e.preventDefault();
+cv.onwheel = e => { e.preventDefault(); const q = [1, 2, 4, 8, 16], k = q.indexOf(z) + (e.deltaY < 0 ? 1 : -1); if (q[k]) { const [x, y] = cell(e); cx = x + (cx - x) * z / q[k]; cy = y + (cy - y) * z / q[k]; z = q[k]; mark(); draw(); } }; addEventListener('resize', draw);
+// delivery files: two pictures at 1 px a cell, and design.json
+const toPng = f => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), d = x.createImageData(W, H); for (let i = 0; i < n; i++) { const p = o.real[i] ? [0, 0, 0] : f(i); d.data.set([...p, 255], i * 4); } x.putImageData(d, 0, 0); return c.toDataURL('image/png'); };
+const files = () => ({'terrain.png': toPng(i => SOAR_ATLAS.index.terrains[o.terrain[i]].rgb), 'height.png': toPng(i => Array(3).fill(o.height[i] * 60)),
+  'design.json': 'data:application/json,' + encodeURIComponent(JSON.stringify({schema: 'jade-soar-kit/1', pack_id: D.pack_id, decor: o.decor, audit: report && report.count}, null, 1))});
+$('save').onclick = () => { check(); for (const [k, v] of Object.entries(files())) { const a = document.createElement('a'); a.href = v; a.download = k; a.click(); } };
+$('load').onchange = async e => { keep(); for (const f of e.target.files) { const i = await img(URL.createObjectURL(f)); if (i.width !== W || i.height !== H) { alert(`${f.name} must be ${W}x${H}`); continue; } const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, W, H).data, isZ = /height/i.test(f.name);
+  for (let p = 0; p < n; p++) { if (o.real[p]) continue; if (isZ) { o.height[p] = Math.round(d[p * 4] / 60); continue; } let b = 0, bd = 1e9; SOAR_ATLAS.index.terrains.forEach((t, k) => { const q = Math.abs(t.rgb[0] - d[p * 4]) + Math.abs(t.rgb[1] - d[p * 4 + 1]) + Math.abs(t.rgb[2] - d[p * 4 + 2]); if (q < bd) { bd = q; b = k; } }); o.terrain[p] = b; } } rebuild(); };
+window.studio = {kit, o, files, rebuild, check, goto(x, y, q = z) { cx = x; cy = y; z = q; mark(); draw(); }};
+mark(); check();
+})().catch(e => { document.getElementById('state').textContent = 'Error: ' + e.message; throw e; });
+</script></body></html>

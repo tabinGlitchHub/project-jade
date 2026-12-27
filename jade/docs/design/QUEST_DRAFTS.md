@@ -1056,3 +1056,19 @@ Set: vanilla's
 Battle: catchable y, can run y, HP floor none; a normal static under N-11
 Text: (its cry)
 ```
+
+---
+
+## 6. Quest givers waiting for a quest (G25-d)
+
+2026-12-27, Claude's ideas for the people the user asked for; **open to change, nothing decided**. Each one stands in the
+game with an opening line and no quest behind it. Write the quest on the quest page, or replace the line in
+`data/maps/<Map>/scripts.inc`.
+
+| Who and where | Opening line says | Idea |
+|---|---|---|
+| (empty) Route 117's new house, `MAP_ROUTE117_HOUSE`, 11x9 | nobody there yet | The user's own quest givers. Free floor: x 1-9, y 3-7 |
+| Retired Devon engineer, Rustboro, `MAP_RUSTBORO_CITY_HOUSE4` | His first Ball never shut; the test Pokémon wandered off, yet stones turn up on his doorstep | **The Ball That Wouldn't Close** [Side]: follow the trail of stones over Route 116 to an old Nosepass, and decide with it whether it comes home. Reward: an evolution stone |
+| Old woman, Slateport, `MAP_SLATEPORT_CITY_HOUSE2` | Her brother wrote from sea in bottles; number 4 washed up last week | **Letters in Bottles** [Side]: find letters 1 to 3 on three beaches (Dewford, Route 109, Route 104); read in order, they tell where he settled |
+| Hiding boy, Route 101, west clearing (2,24) | He has been hiding since morning and thinks he is winning | **Still Hiding** [Side, early]: his friends in Oldale forgot the game; bring them back, or be the one who finds him |
+| Sketching girl, Route 102, by the pond (39,5) | Every Pokémon dives before she can draw it | **The Pond Sketchbook** [Request, repeats]: show her a Pokémon that lives in or by water, a new one each time |

@@ -22,9 +22,11 @@ unique tiles left over says how the game has to load the map (see `report`).
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import time
 from collections import Counter, deque
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -68,6 +70,9 @@ BOUND = 12            # the rider may fly at most this many metatiles from a map
 # The user's hand-drawn metatiles over the gap fill (user, 2026-12-14: "just give me a tile maker tool and I will
 # redraw them by hand"), written by `jade.py soarpaint` (jade/tools/soarpaint.py).
 PAINT = ROOT / "jade" / "input" / "soar_paint.json"
+STRETCH = ROOT / "jade" / "input" / "map_stretch.json"   # written by the map editor (mapedit.py)
+# A soaring design brought back with soar_kit.py apply: when it's there, the gaps are drawn from it, not from PAINT's cells.
+DESIGN = ROOT / "jade" / "input" / "soar_design" / "cells.npz"
 # How the gaps between maps are drawn. "border" (user, 2026-12-14, after the learned fill drew pond water, sand
 # specks and broken trees): every gap cell repeats the nearest map's border pattern, as the first prototype did
 # and as the game draws past a map's edge; the user draws the coasts by hand in `jade.py soarpaint`.
@@ -94,9 +99,115 @@ WATER_BEHAVIOURS = {"MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", 
                     "MB_NORTHWARD_CURRENT", "MB_SOUTHWARD_CURRENT", "MB_SEAWEED", "MB_DEEP_SEAWEED"}
 
 
-def _dims(m: str) -> tuple[int, int]:
+# ------------------------------------------------------------------ maps the map editor lengthened (goal 25, G25-b)
+@lru_cache(maxsize=None)
+def stretch() -> dict:
+    """What the map editor added, so the soaring map can leave it out: per map its size before ("w", "h"), its tiles
+    before ("orig") and the rows/columns put in or taken out since ("ops"); the neighbours' offsets before
+    ("offsets", by "MAP_A|side|MAP_B"); and the maps made in the editor ("hidden")."""
+    d = json.loads(STRETCH.read_text(encoding="utf-8")) if STRETCH.exists() else {}
+    return {"maps": d.get("maps", {}), "offsets": d.get("offsets", {}), "hidden": d.get("hidden", [])}
+
+
+def rows_now(n: int, ops: list[dict], axis: str) -> list[int]:
+    """For each row (axis y) or column (x) of the map now, which one it was before; -1 for an added one."""
+    out = list(range(n))
+    for op in ops:
+        if op["axis"] == axis:
+            at, k = op["at"], op["n"]
+            out[at:at + max(0, -k)] = [-1] * max(0, k)
+    return out
+
+
+def drawn(m: str, x: int, y: int) -> tuple[int, int]:
+    """Map coordinates -> where the soaring map draws that tile; an added one counts as the last before it.
+    src/jade_soar.c does the same sum for take-off."""
+    for op in reversed(stretch()["maps"].get(m, {}).get("ops", [])):
+        v, at, n = (x if op["axis"] == "x" else y), op["at"], op["n"]
+        if n > 0:
+            v = v - n if v >= at + n else max(at - 1, 0) if v >= at else v
+        elif v >= at:
+            v -= n
+        x, y = (v, y) if op["axis"] == "x" else (x, v)
+    return x, y
+
+
+def unstretched(blocks: np.ndarray, rec: dict) -> np.ndarray:
+    """A map's tiles without its added rows and columns; removed ones come back as they were."""
+    was = np.frombuffer(base64.b64decode(rec["orig"]), "<u2").reshape(rec["h"], rec["w"])
+    cols, rows = rows_now(rec["w"], rec["ops"], "x"), rows_now(rec["h"], rec["ops"], "y")
+    if blocks.shape != (len(rows), len(cols)):
+        raise SystemExit(f"soarmap: a map is {blocks.shape[1]}x{blocks.shape[0]}, but {STRETCH.name} expects "
+                         f"{len(cols)}x{len(rows)}. Was it resized outside the map editor?")
+    out = was.copy()
+    ry, rx = np.array([i for i, r in enumerate(rows) if r >= 0]), np.array([i for i, c in enumerate(cols) if c >= 0])
+    out[np.ix_([rows[i] for i in ry], [cols[i] for i in rx])] = blocks[np.ix_(ry, rx)]
+    return out
+
+
+def soar_layout(m: str) -> mv.Layout:
+    """The map as the soaring map draws it."""
+    lay = mv.Layout(m)
+    rec = stretch()["maps"].get(m)
+    if rec:
+        a = unstretched(np.array(lay.blocks, np.uint16).reshape(lay.height, lay.width), rec)
+        lay.height, lay.width = a.shape
+        lay.blocks = a.reshape(-1).tolist()
+    return lay
+
+
+def soar_connections(m: str) -> list[dict]:
+    """The map's connections at their offsets before any lengthening, without the editor's own maps."""
+    s = stretch()
+    return [{**c, "offset": s["offsets"].get(f"{m}|{c['direction']}|{c['map']}", c["offset"])}
+            for c in mv.map_json(m).get("connections") or [] if c["map"] not in s["hidden"]]
+
+
+def near_visible(w: dict) -> dict[str, tuple[int, int]]:
+    """Each map made in the editor -> the spot on the soaring map to take off from: where it is entered."""
+    hidden = [m for m in stretch()["hidden"] if m in mv.map_folders()]
+    out: dict[str, tuple[int, int]] = {}
+
+    def spot(m, x, y):
+        if m in out:
+            return out[m]
+        if m in w["maps"]:
+            x, y = drawn(m, x, y)
+            return w["maps"][m]["x"] + x, w["maps"][m]["y"] + y
+        return None
+    for _ in hidden:                                     # a hidden map behind a hidden map: once more round
+        for m in hidden:
+            if m in out:
+                continue
+            j = mv.map_json(m)
+            for c in j.get("connections") or []:
+                if c["map"] not in mv.map_folders() or c["direction"] not in mv.DIRS:
+                    continue
+                (mw, mh), (nw, nh), o = mv_dims(m), mv_dims(c["map"]), -c["offset"]
+                mid = max(0, min(o + (mw if c["direction"] in ("up", "down") else mh) // 2,
+                                 (nw if c["direction"] in ("up", "down") else nh) - 1))
+                at = {"up": (mid, nh - 1), "down": (mid, 0), "left": (nw - 1, mid), "right": (0, mid)}[c["direction"]]
+                if p := spot(c["map"], *at):
+                    out[m] = p
+                    break
+            else:
+                for wv in j.get("warp_events") or []:
+                    back = mv.map_json(wv["dest_map"]).get("warp_events") if wv["dest_map"] in mv.map_folders() else None
+                    i = int(wv["dest_warp_id"]) if str(wv["dest_warp_id"]).isdigit() else -1
+                    if back and 0 <= i < len(back) and (p := spot(wv["dest_map"], back[i]["x"], back[i]["y"])):
+                        out[m] = p
+                        break
+    return out
+
+
+def mv_dims(m: str) -> tuple[int, int]:
     lay = mv.layouts()[mv.map_json(m)["layout"]]
     return lay["width"], lay["height"]
+
+
+def _dims(m: str) -> tuple[int, int]:
+    rec = stretch()["maps"].get(m)
+    return (rec["w"], rec["h"]) if rec else mv_dims(m)
 
 
 def _delta(m: str, d: str, n: str, o: int) -> tuple[int, int]:
@@ -110,7 +221,7 @@ def _seam_weight(m: str, d: str, n: str, o: int) -> int:
     path, a town's edge), 1 for each that is water on both sides (a sea route). Trees and cliffs count 0."""
     beh = mv.behaviors()
     water = {i for i, b in enumerate(beh) if b in WATER_BEHAVIOURS}
-    la, lb = mv.Layout(m), mv.Layout(n)
+    la, lb = soar_layout(m), soar_layout(n)
     A = np.array(la.blocks).reshape(la.height, la.width)
     B = np.array(lb.blocks).reshape(lb.height, lb.width)
     if d in ("left", "right"):
@@ -145,7 +256,7 @@ def stitch(start: str) -> tuple[dict, list]:
     found = [start]                                     # discovery order: the maps' order everywhere after
     while q:
         m = q.popleft()
-        for c in mv.map_json(m).get("connections") or []:
+        for c in soar_connections(m):
             d, n, o = c["direction"], c["map"], c["offset"]
             if d not in ("up", "down", "left", "right"):
                 continue
@@ -458,6 +569,7 @@ class Grid:
         self.pairs: list[Pair] = []
         self.pair_of: dict[tuple, int] = {}
         self.names = list(w["maps"])
+        self.design = False                             # draw the gaps from DESIGN (terrain() sets it)
         self.borders = {}
         self.rng = np.random.default_rng(seed)
         self._colour = {}
@@ -495,7 +607,7 @@ class Grid:
 
     def _place_maps(self):
         for i, (m, v) in enumerate(self.w["maps"].items()):
-            lay = mv.Layout(m)
+            lay = soar_layout(m)
             p = self._pair_index(lay)
             meta = mv.layouts()[lay.json["layout"]]
             bb = (ROOT / meta["border_filepath"]).read_bytes()
@@ -928,6 +1040,9 @@ class Grid:
                 if k not in small:
                     small[k] = shrink(self.pairs[k[0]].metatile(k[1]), px, method)
                 img[y * px:(y + 1) * px, x * px:(x + 1) * px] = small[k]
+        if self.design:                                 # the gaps from Claude Design's terrain picture
+            import soar_kit
+            soar_kit.lay(self, px, img)
         return img
 
 
@@ -995,12 +1110,17 @@ def pretty_map(m: str) -> str:
 
 def _clear_tile(m: str, near: tuple[float, float] | None = None) -> tuple[int, int] | None:
     """The safe, reachable land tile closest to `near` (map coords; default: the map's middle), with its
-    8 neighbours also open, so the landing animation has room."""
+    8 neighbours also open, so the landing animation has room. On a lengthened map only the tiles the soaring
+    map draws count, measured as it draws them, so the marker stays where it was."""
     info = mv.tile_info(m)
     w, h = info["width"], info["height"]
     unsafe = set(info["blocked"]) | set(info["water"]) | {int(k) for k in info["reasons"]}
     blocked = set(info["blocked"]) | set(info["water"])
-    cx, cy = near if near else ((w - 1) / 2, (h - 1) / 2)
+    rec = stretch()["maps"].get(m)
+    cols, rows = ((rows_now(rec["w"], rec["ops"], "x"), rows_now(rec["h"], rec["ops"], "y")) if rec
+                  else (range(w), range(h)))
+    (sw, sh) = _dims(m)
+    cx, cy = drawn(m, *near) if near else ((sw - 1) / 2, (sh - 1) / 2)
     # room all round, else the 4 sides, else just the tile; last, a tile the walk check can't reach (an
     # island reached by Surf, which the player has by the time they get the Eon Flute)
     for around, bad in ((N8, unsafe | set(info["unreachable"])), (N4, unsafe | set(info["unreachable"])),
@@ -1010,11 +1130,11 @@ def _clear_tile(m: str, near: tuple[float, float] | None = None) -> tuple[int, i
             if i in bad:
                 continue
             x, y = i % w, i // w
-            if not (1 <= x < w - 1 and 1 <= y < h - 1):
+            if not (1 <= x < w - 1 and 1 <= y < h - 1) or cols[x] < 0 or rows[y] < 0:
                 continue
             if any((y + dy) * w + x + dx in blocked for dx, dy in around):
                 continue
-            d = (x - cx) ** 2 + (y - cy) ** 2
+            d = (cols[x] - cx) ** 2 + (rows[y] - cy) ** 2
             if best is None or d < best[0]:
                 best = (d, x, y)
         if best:
@@ -1031,6 +1151,7 @@ def spots(w: dict, g: Grid) -> list[dict]:
 
     def add(kind, name, m, x, y, land=None, flag=None):
         v = maps[m]
+        x, y = drawn(m, x, y)                           # land keeps the tile on the map itself
         out.append({"kind": kind, "name": name, "map": m, "x": v["x"] + x + 0.5, "y": v["y"] + y + 0.5,
                     "land": land, "flag": flag})
 
@@ -1343,6 +1464,15 @@ def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) ->
 
 #endif // GUARD_CONSTANTS_JADE_SOAR_H
 """)
+    export_spots(w, sp)
+    print(f"exported: {len(tiles)} tiles ({len(tile_data) // 1024} KiB), map {W8}x{H8} "
+          f"({W8 * H8 * 4 // 1024} KiB), bounds {len(bits) // 1024} KiB, "
+          f"{sum(1 for s in sp if s['kind'] in KIND_CONST)} spots -> {GFX_DIR.relative_to(ROOT)}, {SPOTS_H.relative_to(ROOT)}")
+
+
+def export_spots(w: dict, sp: list[dict]) -> None:
+    """The landing spots and where every map sits, for src/jade_soar.c. `--spots` rewrites only this (a few seconds):
+    enough after a map was lengthened, as the picture leaves the added part out."""
     secs = {s["id"]: s for s in json.loads((ROOT / "src" / "data" / "region_map" / "region_map_sections.json").read_text(encoding="utf-8"))["map_sections"]}
     special_names = {"Battle Frontier": "BATTLE FRONTIER", "Southern Island": "SOUTHERN ISLAND", "Sky Pillar": "SKY PILLAR",
                      "Mt. Pyre": "MT. PYRE", "Safari Zone": "SAFARI ZONE", "Sootopolis City": "SOOTOPOLIS CITY"}
@@ -1369,15 +1499,23 @@ def export(stats: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) ->
               "static const struct JadeSoarMapPos sJadeSoarMapPos[] =", "{"]
     for m, v in w["maps"].items():
         lines.append(f"    {{{m}, {v['x']}, {v['y']}}},")
+    lines += ["};", "", "// Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves",
+              "// them out, so take-off counts back to the tile it does draw (jade/input/map_stretch.json).",
+              "static const struct JadeSoarStretch sJadeSoarStretches[] =", "{"]
+    for m, rec in sorted(stretch()["maps"].items()):
+        if m in w["maps"]:
+            lines += [f"    {{{m}, {'TRUE' if op['axis'] == 'y' else 'FALSE'}, {op['at']}, {op['n']}}},"
+                      for op in reversed(rec["ops"])]
+    lines += ["    {MAP_UNDEFINED},", "};", "", "// Maps made in the map editor aren't drawn here: take-off starts where they are entered.",
+              "static const struct JadeSoarMapPos sJadeSoarHiddenPos[] =", "{"]
+    lines += [f"    {{{m}, {x}, {y}}}," for m, (x, y) in sorted(near_visible(w).items())]
+    lines += ["    {MAP_UNDEFINED},"]
     lines += ["};", "", "// Routes whose first visit sets a flag (FLAG_JADE_VISITED_*), for landing there later.",
               "static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =", "{"]
     for m in sorted(x for x in w["maps"] if x.startswith("MAP_ROUTE")):
         lines.append(f"    {{{m}, FLAG_JADE_VISITED_{m.removeprefix('MAP_')}}},")
     lines += ["};", ""]
     _write(SPOTS_H, "\n".join(lines))
-    print(f"exported: {len(tiles)} tiles ({len(tile_data) // 1024} KiB), map {W8}x{H8} "
-          f"({W8 * H8 * 4 // 1024} KiB), bounds {len(bits) // 1024} KiB, "
-          f"{sum(1 for s in sp if s['kind'] in KIND_CONST)} spots -> {GFX_DIR.relative_to(ROOT)}, {SPOTS_H.relative_to(ROOT)}")
 
 
 def stand_in_sprite() -> None:
@@ -1462,7 +1600,9 @@ def terrain(w: dict, paint: bool = True) -> tuple[Grid, dict]:
         g.learn()
         g.grow()
         info = {"left": g.legalize(), "misses": g.paint()}
-    if paint:
+    if paint and DESIGN.exists():
+        g.design = True                                 # replaces the painted cells; their file is left alone
+    elif paint:
         info["painted"] = g.apply_paint(load_paint())
     return g, info
 
@@ -1477,6 +1617,7 @@ def main() -> None:
     ap.add_argument("--export", action="store_true",
                     help="also write the game's data: graphics/jade_soar/*.bin, src/data/jade_soar_spots.h, "
                          "include/constants/jade_soar.h")
+    ap.add_argument("--spots", action="store_true", help="only rewrite src/data/jade_soar_spots.h (the picture stays)")
     ap.add_argument("--no-paint", action="store_true", help=f"leave out the hand-drawn cells ({PAINT.name})")
     ap.add_argument("--paint", help=f"hand-drawn cells from this file instead of {PAINT.relative_to(ROOT)}")
     ap.add_argument("--fog", action="store_true", help="fog outside the flight bounds instead of the white haze")
@@ -1498,6 +1639,10 @@ def main() -> None:
           f"{len(w['mismatches'])} connection mismatches")
     for mm in w["mismatches"]:
         print(f"  {mm['from']} -> {mm['to']}: placed at {mm['kept']}, this connection says {mm['other']}")
+    if args.spots:
+        export_spots(w, spots(w, Grid(w)))
+        print("wrote", SPOTS_H.relative_to(ROOT))
+        return
     t = time.time()
     g, info = terrain(w, paint=not args.no_paint)
     left, misses = info["left"], info["misses"]

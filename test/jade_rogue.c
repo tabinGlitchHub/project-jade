@@ -378,6 +378,7 @@ TEST("Rogue Zorua meeting 6: Zorua leads the chosen Pokémon, and the whole part
     u32 hp;
 
     FlagClear(FLAG_JADE_NUZLOCKE);
+    JadeNuzlocke_OnBattleStart(); // as every battle does: forgets the dead of the test that ran before
     ZeroPlayerPartyMons();
     CreateMon(&party[0], SPECIES_MUDKIP, 30, 1, OTID_STRUCT_PLAYER_ID);
     CreateMon(&party[1], SPECIES_TAILLOW, 30, 2, OTID_STRUCT_PLAYER_ID);

@@ -9,6 +9,7 @@ Files:
   `jade/input/soar_paint.json`;
 - tool `jade/tools/soarmap.py`; `--export` writes `graphics/jade_soar/*.bin`, `include/constants/jade_soar.h`
   and `src/data/jade_soar_spots.h`. Re-run it after a map edit.
+- soar kit for Claude Design `jade/tools/soar_kit.py` + `jade/tools/soarkit/` (pack, check, apply);
 - preview page `out/soar/index.html`;
 - engine `src/jade_soar.c`;
 - tests `test/jade_soar.c`;
@@ -28,6 +29,10 @@ flowchart TD
     BORD --> PAINT
     PAINT --> PACK["soar_design_pack.py: map, masks, Town Map fit,<br/>every tileset grouped + vanilla neighbours,<br/>bounds/: walkable + soarable maps (soar_bounds_pack.py,<br/>design/SOAR_BOUNDS_GUIDE.md; alone: soar_bounds_addon.zip)<br/>→ Claude Design (brief: design/SOAR_MAP_BRIEF.md)<br/>returns handover zips (design/SOAR_MAP_HANDOVER.md)"]
     PACK --> IMP["soar_design_import.py: pack_id, MUST rules (M3 seams, M10 barrier<br/>behind the player's ground...) → refuse;<br/>SHOULD rules → warn; --apply backs up and merges<br/>into soar_paint.json → export, build, check.<br/>Tiles 09 merged 2026-12-15, curated: no real-map cells,<br/>gap grass → forest, region 5 still today's fill (seams blended)"]
+    KIT["soar_kit.py pack (G13-h, second attempt): 29 terrains, 11 of them made,<br/>edges for every pair, cliffs, a draft, a studio page and a tile guide<br/>→ Claude Design paints terrain.png + height.png<br/>(brief: design/SOAR_KIT_README.md)"] --> KCHK{"soar_kit.py check:<br/>straight or slanted borders,<br/>missing steps, open ground<br/>behind walkable ground?"}
+    KCHK -->|"any"| KIT
+    KCHK -->|"none: apply"| KDES["jade/input/soar_design/:<br/>draws the gaps instead of the painted cells"]
+    KDES --> R
     GAP --> EDGE["Edge metatiles learned per tileset from the real maps<br/>(class + 8 neighbours), nearest map's tileset first;<br/>odd-coloured metatiles never used"]
     GAP --> ROCK["Rock: height map, a cliff face under each step"]
     EDGE -.->|"--fill auto only"| PAINT["The user's hand-drawn cells on top<br/>(jade/input/soar_paint.json, from jade.py soarpaint)"]
@@ -49,7 +54,8 @@ flowchart TD
     classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     class CON,W,MM,ISL,CLS,BORD,PAINT,R,Q,B,SP,EX,PG,FOG done
-    class GAP,EDGE,ROCK todo
+    class KIT,KCHK done
+    class GAP,EDGE,ROCK,KDES todo
 ```
 
 The tile painter (`py jade/tools/jade.py soarpaint`, page on port 8768) shows the stitched world with the

@@ -1,5 +1,7 @@
 # Soaring map: what to hand back
 
+> **Replaced 2026-12-27** by the soar kit ([SOAR_KIT_README.md](SOAR_KIT_README.md), G13-h). Kept as the record of the first attempt.
+
 **Read this before you deliver anything.** Your deliveries go straight into the project's tools.
 `soar_design_import.py` reads them, checks them against the brief's rules and merges them into the game's
 soaring map. A delivery in exactly this shape lands with no hand-fixing; anything else comes back to you.

@@ -222,7 +222,8 @@
     "SlateportCity_House",
     "SlateportCity_PokemonCenter_1F",
     "SlateportCity_PokemonCenter_2F",
-    "SlateportCity_Mart"
+    "SlateportCity_Mart",
+    "SlateportCity_House2"
   ],
   "gMapGroup_IndoorMauville": [
     "MauvilleCity_Gym",
@@ -251,7 +252,8 @@
     "RustboroCity_Flat2_1F",
     "RustboroCity_Flat2_2F",
     "RustboroCity_Flat2_3F",
-    "RustboroCity_House3"
+    "RustboroCity_House3",
+    "RustboroCity_House4"
   ],
   "gMapGroup_IndoorFortree": [
     "FortreeCity_House1",
@@ -360,7 +362,8 @@
     "Route116_TunnelersRestHouse"
   ],
   "gMapGroup_IndoorRoute117": [
-    "Route117_PokemonDayCare"
+    "Route117_PokemonDayCare",
+    "Route117_House"
   ],
   "gMapGroup_IndoorRoute121": [
     "Route121_SafariZoneEntrance"

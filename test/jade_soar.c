@@ -88,6 +88,15 @@ TEST("Soaring: entering a route marks it visited, and soaring starts above the p
     EXPECT_NE(JadeSoar_SpotAt(px, py), -1);
 }
 
+TEST("Soaring: a map nobody lengthened keeps its coordinates on the soaring map (G25-b)")
+{
+    s32 x = 13, y = 7;
+
+    JadeSoar_GetDrawnPos(MAP_LITTLEROOT_TOWN, &x, &y);
+    EXPECT_EQ(x, 13);
+    EXPECT_EQ(y, 7);
+}
+
 TEST("Soaring: the Eon Flute is a key item used in the field (G13)")
 {
     EXPECT_EQ(GetItemPocket(ITEM_EON_FLUTE), POCKET_KEY_ITEMS);

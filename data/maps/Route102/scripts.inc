@@ -112,3 +112,14 @@ Route102_Text_RouteSignOldale:
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"
+
+Route102_EventScript_SketchGirl::
+	msgbox Route102_Text_SketchGirl, MSGBOX_NPC
+	end
+
+Route102_Text_SketchGirl:
+	.string "I'm drawing every POKéMON that\n"
+	.string "comes to this pond.\p"
+	.string "But they hear my pencil and dive!\n"
+	.string "My book is nothing but ripples…$"
+

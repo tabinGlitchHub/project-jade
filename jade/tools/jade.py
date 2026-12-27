@@ -22,6 +22,7 @@ Commands
                time-of-day tables, placed statics and gifts (`apply`, or `check`).
     soarpaint  Local page to redraw the soaring map's gap fill by hand (goal 13),
                with recommended tiles and patches; jade/input/soar_paint.json.
+    mapedit    Local page to redraw, lengthen and add overworld maps (goal 25); drafts in jade/input/maps/.
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
     quests     Local page to write quests (main, side, requests) and world encounters (rogues, totems).
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
@@ -989,6 +990,12 @@ def cmd_soarpaint(a):
     soarpaint.serve(a.port, not a.no_open, a.file)
 
 
+def cmd_mapedit(a):
+    sys.path.insert(0, str(JADE / "tools"))
+    import mapedit
+    mapedit.serve(a.port, not a.no_open)
+
+
 def cmd_movepool(a):
     sys.path.insert(0, str(JADE / "tools"))
     import movepools
@@ -1477,6 +1484,10 @@ def main():
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--file", help="paint file to use instead of jade/input/soar_paint.json")
     p.set_defaults(fn=cmd_soarpaint)
+    p = sub.add_parser("mapedit", help="goal 25: local web page to redraw, lengthen and add overworld maps (drafts in jade/input/maps/)")
+    p.add_argument("--port", type=int, default=8774)
+    p.add_argument("--no-open", action="store_true", help="don't open a browser")
+    p.set_defaults(fn=cmd_mapedit)
     p = sub.add_parser("play", help="launch the built ROM in mGBA (quick test: KNOWLEDGE.md)")
     p.add_argument("--build", action="store_true", help="build first")
     p.add_argument("--battle", action="store_true",

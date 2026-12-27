@@ -19,6 +19,49 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-27 (parallel session): map editor page (goal 25, flow 96); committed and pushed, not playtested by the user
+
+- **What:** `jade.py mapedit` (port 8774): redraw, lengthen and add overworld maps. `jade/tools/mapedit.py`, `mapedit/index.html`.
+- **Tested before use** on a copy of the project: page flow in headless Edge, apply and
+  take-back byte for byte, and a ROM with Route 101 twice as long and a new map reached and left through its door.
+- **Soaring map vs. the real maps (user's question):** all 53 towns and routes match; only colours differ a little.
+- **Added parts stay off the soaring map (G25-b):** `soarmap.py` (`stretch`, `drawn`, `--spots`), `src/jade_soar.c`
+  (`JadeSoar_GetDrawnPos`), `jade/input/map_stretch.json` (written on apply). Positions and tiles were identical before and after.
+- **In the game (G25-c, user's OK):** Routes 101 (28x44), 102 (78 wide), 117 (88 wide). Test boots moved with them (`BOOT_BATTLE_Y`, `BOOT_DEXNAV_X`).
+- **Quest places (G25-d):** `Route117_House` (empty, for the user), `RustboroCity_House4`, `SlateportCity_House2`, a boy on Route 101, a girl on Route 102;
+  opening lines only, ideas in QUEST_DRAFTS §6. The soaring picture doesn't show the two new town doors until the next `soarmap.py --export`.
+- **Test fix:** `test/jade_rogue.c` (Zorua meeting 6) failed when it ran right after the Nuzlocke release test; it now starts like a battle does.
+- **Next:** the user's playtest; people for Route 117's room; landing spots
+  for hidden maps reached only by soaring, and wild Pokémon and names for new maps.
+
+## Session 2026-12-27 (parallel session): soar kit for Claude Design's second attempt at the soaring map (G13-h); committed and pushed
+
+- **Ready to hand over:** `out/soar_kit.zip` (2.2 MB, pack `347de3dd48e6`; git-ignored, rebuild with
+  `py -X utf8 jade/tools/soar_kit.py pack`, about 1 min). Claude Design starts at its `README.md`, then `TILE_GUIDE.md`.
+- **What changed from the first attempt:** Claude Design no longer picks metatile ids. It paints two pictures, 1 px per cell:
+  terrain (29 kinds) and height (0-3). `jade/tools/soarkit/soarkit.js` picks the tiles; the importer runs the same file.
+- **Made because Emerald has none:** 11 in-between terrains (scorched ground, three screes, ash grass, dry grass, tufted sand,
+  three rock blends, dusty and singed trees) and ragged edges for every terrain, so any two can meet.
+- **Seams are checked:** the audit refuses straight runs of 10 cells, slanted runs of 16 steps, terrains that need a step
+  between them, and open ground behind walkable ground.
+- **A draft fills every gap already** and passes those checks; 45 notes remain where ground stops along a real map's edge.
+  The game still uses the 2026-12-15 map: nothing in `graphics/jade_soar/` or `soar_paint.json` changed.
+- **When a delivery comes back:** `soar_kit.py check FILE.zip` (picture in `out/soar_kit_check/map.png`), look at it with the
+  user, `soar_kit.py apply FILE.zip`, `soarmap.py --export` (about 2 min), build, `check`, `play --soar`. `soar_kit.py remove`
+  goes back to the painted map. The draft measured 14,644 tiles with the haze (10,413 today).
+- **Tested:** a good, a seamed, a wrong-pack and a wrong-colour delivery; the studio page in Edge, and its export through the
+  importer; `soarmap.py` draws an applied design exactly as `check` shows it, and today's map unchanged without one. No game code
+  changed, so the game's test suite wasn't run.
+- **Known limits:** the painter (`jade.py soarpaint`) doesn't show an applied design. Moving or editing a real map changes the
+  pack id: pack again.
+- **Touch-ups (user, 2026-12-27: Claude Design may not be needed):** `soar_kit.py touchup` puts `soarkit/touchup.js` on the draft:
+  the two woods mixed, ground carried across real map edges, lakes, clearings, a ridge and 13 islets. Pictures and
+  `touchup_design.zip` (ready for `apply`) in `out/soar_maps/`. Shown to the user, **not in the game yet**.
+- **Secret areas (user's idea, not decided in detail):** no walls in the enclosed gaps, so places there are reached only by
+  soaring. `open_gaps()` does it in the preview only. In the game it still needs the bounds in `soarmap.py`, the lighter haze
+  (preview: 16% at the wall to 45%, now 30% to solid white), landing spots and the maps themselves.
+- **Was open for the user:** keep the white haze outside the flight area once the gaps look good? It hides most of the new land.
+
 ## Session 2026-12-27: Surf foam width and the waterfall climb (G18-c, flow 90); committed and pushed
 - **Foam:** each direction's foam is the body's width at the waterline plus 2 px a side (`surf_mounts.py` `foam_span`, table
   field `foamW[4]` replacing the unused `foam` index); all 129 mount pictures re-baked. Rider offsets unchanged.

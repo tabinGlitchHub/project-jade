@@ -1,5 +1,7 @@
 # Soaring map redesign: brief for Claude Design
 
+> **Replaced 2026-12-27** by the soar kit ([SOAR_KIT_README.md](SOAR_KIT_README.md), G13-h). Kept as the record of the first attempt.
+
 **Goal:** one cohesive, seamless world map of Hoenn for the soaring screen. It should read like the Town Map
 come to life, drawn only with Emerald's own tiles, used the way Emerald uses them.
 

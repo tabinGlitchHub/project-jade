@@ -38,7 +38,7 @@ def _water(name: str) -> bool:
 
 def _map_cells(m: str):
     """(layout, blocked set without ledges, ledges, water, behaviour names per cell)."""
-    lay = mv.Layout(m)
+    lay = sm.soar_layout(m)
     beh = mv.behaviors()
     blocked, ledges, water = set(), set(), set()
     names = []
@@ -86,7 +86,7 @@ def open_edges(w: dict, cls: np.ndarray) -> list[dict]:
     runs = []
     for m, v in w["maps"].items():
         conns = {}
-        for c in mv.map_json(m).get("connections") or []:
+        for c in sm.soar_connections(m):
             conns.setdefault(c.get("direction"), set()).add(c.get("map"))
 
         def between(x, y, dx, dy, d) -> bool:

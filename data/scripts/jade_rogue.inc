@@ -21,7 +21,7 @@ JadeRogue_EventScript_Route102::
 	call_if_eq VAR_0x8005, 8, JadeRogue_EventScript_Route102StepDown
 	call_if_eq VAR_0x8005, 13, JadeRogue_EventScript_Route102StepUp
 	getplayerxy VAR_0x8004, VAR_0x8005
-	setobjectxyperm LOCALID_ROUTE102_ROGUE_MEW, 39, VAR_0x8005
+	setobjectxyperm LOCALID_ROUTE102_ROGUE_MEW, 67, VAR_0x8005
 	addobject LOCALID_ROUTE102_ROGUE_MEW
 	applymovement LOCALID_ROUTE102_ROGUE_MEW, JadeRogue_Movement_Route102MewRunIn
 	waitmovement 0
