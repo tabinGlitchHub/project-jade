@@ -372,7 +372,7 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .x = 1962, .y = 722,
         .kind = JADE_SOAR_SPOT_SPECIAL,
         .flag = FLAG_JADE_VISITED_ROUTE122,
-        .landMap = MAP_ROUTE122, .landX = 22, .landY = 30,
+        .landMap = MAP_ROUTE122, .landX = 27, .landY = 36,
         .name = COMPOUND_STRING("MT. PYRE"),
     },
     {
@@ -451,6 +451,9 @@ static const struct JadeSoarStretch sJadeSoarStretches[] =
     {MAP_ROUTE102, FALSE, 20, 28},
     {MAP_ROUTE117, FALSE, 55, 28},
     {MAP_ROUTE118, FALSE, 24, 30},
+    {MAP_ROUTE122, FALSE, 41, 14},
+    {MAP_ROUTE122, FALSE, 1, 5},
+    {MAP_ROUTE122, TRUE, 4, 6},
     {MAP_UNDEFINED},
 };
 

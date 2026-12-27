@@ -16,20 +16,20 @@
   "connections": [
     {
       "map": "MAP_ROUTE121",
-      "offset": -20,
+      "offset": -15,
       "direction": "up"
     },
     {
       "map": "MAP_ROUTE123",
-      "offset": -100,
+      "offset": -95,
       "direction": "down"
     }
   ],
   "object_events": [],
   "warp_events": [
     {
-      "x": 22,
-      "y": 29,
+      "x": 27,
+      "y": 35,
       "elevation": 0,
       "dest_map": "MAP_MT_PYRE_1F",
       "dest_warp_id": "0"

@@ -25,6 +25,7 @@ from functools import lru_cache
 import numpy as np
 
 import mapview as mv
+import soarmap as sm
 
 GAP, BLOCKED, WALK, SURF, LEDGE, SCENERY = -1, 0, 1, 2, 3, 4
 NAMES = {GAP: "gap", BLOCKED: "blocked", WALK: "walk", SURF: "surf", LEDGE: "ledge", SCENERY: "scenery"}

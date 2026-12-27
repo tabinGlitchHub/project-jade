@@ -33,10 +33,12 @@ flowchart TD
   They also change the soar kit's pack id (flow 60). Lengthening alone changes neither.
 - **Resizing in Porymap** a map listed in `jade/input/map_stretch.json` stops soarmap.py with a message: use the editor.
 - **Saves:** a save made on a lengthened map puts the player at the old position. Save elsewhere first.
-- **In the game so far (G25-c to G25-e):** Routes 101, 102, 117 and 118 are longer; Route 117 has an empty house for quest givers,
+- **In the game so far (G25-c to G25-f):** Routes 101, 102, 117, 118 and 122 are bigger, 107 has a sandbank with quiet water; Route 117 has an empty house for quest givers,
   and a filler building in Rustboro and one in Slateport got a door. Rooms aren't made in the page: they were added by hand at
   the end of their town's map group, and the page's doors lead to them.
 - **Route 118 (G25-e):** a wider bay to surf across, and a hidden channel to a hermit's house in Mauville. A door in a wall that has none
   needs its own metatile and opening picture (`src/field_door.c`), or the wrong wall flashes above it as it opens.
+- **Scenes that cross a map:** the page doesn't know them. Mr. Briney's boat sails tile by tile over Routes 104, 105, 106, 107, 108 and 109 (107: row 8,
+  end to end), so those maps can't be lengthened along its course or get rocks on it without changing `Movement_SailTo...` too.
 - **New maps** go at the end of `gMapGroup_TownsAndRoutes`, so old saves keep their map numbers. They have no wild
   Pokémon and show the copied map's name until given their own.
