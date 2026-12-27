@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_battle_weather.h"
 #include "sprite.h"
 #include "main.h"
 #include "overworld.h"
@@ -463,6 +464,18 @@ static void SortSprites(u32 *spritePriorities, s32 n)
     InsertionSort(spritePriorities, n);
 }
 
+// Project Jade (flow 95 §11): a full table takes the slot of a battle's raindrop or snowflake, which are only
+// decoration; a weather particle itself never does.
+static u32 CreateSpriteInWeatherSlot(const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority)
+{
+    u32 i;
+
+    if (template->tileTag >= 0x7830 && template->tileTag <= 0x7831 && template->paletteTag == 0x7830)
+        return MAX_SPRITES;
+    i = JadeBattleWeather_TakeSpriteSlot();
+    return i < MAX_SPRITES ? CreateSpriteAt(i, template, x, y, subpriority) : MAX_SPRITES;
+}
+
 u32 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority)
 {
     u32 spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
@@ -476,7 +489,7 @@ u32 CreateSpriteUnchecked(const struct SpriteTemplate *template, s16 x, s16 y, u
         if (!gSprites[i].inUse)
             return CreateSpriteAt(i, template, x, y, subpriority);
 
-    return MAX_SPRITES;
+    return CreateSpriteInWeatherSlot(template, x, y, subpriority);
 }
 
 u32 CreateSpriteAtEnd(const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority)
@@ -492,7 +505,7 @@ u32 CreateSpriteAtEndUnchecked(const struct SpriteTemplate *template, s16 x, s16
         if (!gSprites[i].inUse)
             return CreateSpriteAt(i, template, x, y, subpriority);
 
-    return MAX_SPRITES;
+    return CreateSpriteInWeatherSlot(template, x, y, subpriority);
 }
 
 u32 CreateInvisibleSprite(void (*callback)(struct Sprite *))

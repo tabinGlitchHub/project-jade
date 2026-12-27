@@ -20,8 +20,8 @@ renders Mermaid in Markdown.
 | [70-dexnav.md](70-dexnav.md) | Goal 14: DexNav with the overworld encounters: the search, fleeing, the battle, saved search levels, the Nuzlocke switch |
 | [85-quests.md](85-quests.md) | G19: the quest engine, pop-ups and the PokéNav quest log; the user's first quests (the Dewford Magikarp fisherman, A Hot Delivery's Incubator and egg service); the 14 Mega Stone quests (G19-j) |
 | [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
-| [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons, the battle info menu, the move info panel |
-| [45-seasons.md](45-seasons.md) | Goal 27: seasons: when they change, colours, tiles, frozen ponds, weather (built); wild Pokémon and Berries (todo) |
+| [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons, the battle info menu, the move info panel; the Options menu (goal 24); the HP boxes (goal 26); weather on screen in battle |
+| [45-seasons.md](45-seasons.md) | Goal 27: seasons: when they change, colours, tiles, frozen ponds, weather, wild Pokémon (built); Berries (todo) |
 | [96-map-editor.md](96-map-editor.md) | Goal 25: the map editor page: redraw, lengthen and add overworld maps, what moves along, what to check by hand |
 | [98-mail-delivery.md](98-mail-delivery.md) | Goal 22: the Mail Box, Delibird's deliveries and the gift page (built), holiday gifts from the nurse (built) |
 | [99-pokemon-sizes.md](99-pokemon-sizes.md) | Goal 23: Pokémon sizes S/M/L/XL, drawn by scaling the normal sprite in battle and on the map; the L lock for big legendaries; the Options switch |

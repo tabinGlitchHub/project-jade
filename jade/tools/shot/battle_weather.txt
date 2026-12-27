@@ -1,0 +1,45 @@
+# Weather that stays on screen in battle (flow 95, part 11). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 60 8 A
+1500 c { gBattleWeather = 2; }
+1650 dump rain
+1653 dump rain_b
+1654 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT rain sprites %d", n); }
+1660 c { gBattleWeather = 4; }
+1810 dump heavy_rain
+1813 dump heavy_rain_b
+1814 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT heavy_rain sprites %d", n); }
+1820 c { gBattleWeather = 256; }
+1970 dump snow
+1973 dump snow_b
+1974 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT snow sprites %d", n); }
+1980 c { gBattleWeather = 128; }
+2130 dump hail
+2133 dump hail_b
+2134 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT hail sprites %d", n); }
+2140 c { gBattleWeather = 64; }
+2290 dump sand
+2293 dump sand_b
+2294 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT sand sprites %d", n); }
+2300 c { gBattleWeather = 1024; }
+2450 dump wind
+2453 dump wind_b
+2454 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT wind sprites %d", n); }
+2460 c { gBattleWeather = 16; }
+2610 dump sun
+2613 dump sun_b
+2614 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT sun sprites %d", n); }
+2620 c { gBattleWeather = 32; }
+2770 dump harsh_sun
+2773 dump harsh_sun_b
+2774 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT harsh_sun sprites %d", n); }
+2780 c { gBattleWeather = 512; }
+2930 dump fog
+2933 dump fog_b
+2934 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT fog sprites %d", n); }
+2940 c { gBattleWeather = 0; }
+3090 dump none
+3093 dump none_b
+3094 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT none sprites %d", n); }
+3100 exit

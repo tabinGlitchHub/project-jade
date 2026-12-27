@@ -95,6 +95,25 @@ flowchart TD
   Summer is Emerald's. Leaders keep their own background, like in vanilla.
 - When snow gives way to other weather, the last flakes need about 10 seconds to leave (Emerald's rule); a capture must wait for it.
 
+## 3d. Wild Pokémon (stage 5, G27-g)
+
+```mermaid
+flowchart TD
+  P["placer page: Spring, Autumn, Winter tabs<br/>(Summer = the normal tables)"] -->|saves| J["jade/input/placements.json<br/>wild_seasons: season, map, grass or Surf, from -> to"]
+  J -->|placements apply: checks each 'from' is in that table| H[src/data/jade_season_wild.h]
+  J --> D[DexNav slots get the new species]
+  H --> G{a wild Pokémon is picked on grass or Surf}
+  G -->|summer, or no swap here| E[Emerald's species]
+  G -->|this season swaps it| S["the season's species, same slot, chance and levels"]
+```
+
+- A swap takes one species' slots on one map's grass or Surf table, at every time of day. Fishing and Rock Smash are the same in
+  every season. Summer is Emerald's (user, 2026-12-27).
+- What reads the swap: wild battles (`TryGenerateWildMon`), DexNav's lists, search and level ranges, Match Call's "seen on this
+  route", and the Pokédex area map (`JadeSeason_GetWildSpeciesAt`/`Here`). Repel and Lure levels don't change.
+- The lists the user accepted: spring 18 swaps, autumn 17, winter 23 (no species loses its last place in a season). Tweak them in
+  the placer; `jade.py route ROUTE101` prints each season's swaps.
+
 ## 4. Checks against vanilla (user, 2026-12-27: for every changed tile)
 
 Run both after any change to season tiles or trees, each in under a minute:
@@ -119,8 +138,8 @@ Run both after any change to season tiles or trees, each in under a minute:
 | 2 | mixed trees, petals and leaves on the ground and in the air, snow on roofs | built, not playtested |
 | 3 | frozen small ponds: walkable, ice fishing | built, not playtested |
 | 4 | weather, battle weather, battle backgrounds | built, not playtested |
-| 5 | wild Pokémon per season (the list goes to the user first) | todo |
+| 5 | wild Pokémon per season, tabs in the placer | built, not playtested |
 | 6 | Berries' favourite seasons | todo |
 
 Tests: `test/jade_season.c`. Captures (boot `holiday`): `jade/tools/shot/seasons.txt`, `season_tiles.txt`, `season_ponds.txt`, `season_fish.txt`, `season_weather.txt`, `season_roll.txt` (the real roll, a map edge,
-indoors and back), `wb_*.txt` (battles). Mock-ups: `jade/tools/seasons_mock.py`.
+indoors and back), `wb_*.txt` (battles), `season_wild.txt` (300 Route 101 picks in winter and in summer). Mock-ups: `jade/tools/seasons_mock.py`.

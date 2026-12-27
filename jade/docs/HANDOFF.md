@@ -96,11 +96,35 @@ flight. Replace it at the end of each session.
   (4 MB together) through `jade/tools/soar_seasons.py`, which reads the ground's colours from `src/jade_season.c`: export again after
   changing a season colour or roof snow. Route 122 is drawn as it was (`as_before` in `map_stretch.json`). Tested in the game
   (`jade.py shot holiday jade/tools/shot/soar_seasons.txt`: take-off, a former wall, landing, the outer wall) and full suite 6,025 passed.
-- **Seasons (goal 27, same day, flow 45):** stages 1 to 4 built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds), not playtested.
 - **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
   `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots
   for hidden maps reached only by soaring, and wild Pokémon and names for new maps.
+
+## Session 2026-12-27: Options menu in tabs (goal 24, flow 95 §9); built, not committed, not playtested by the user
+
+- **What:** `src/option_menu.c` rewritten: icon tabs (GAME, BATTLE, CONTROLS, DISPLAY, SOUND, RUN), current value + help per choice,
+  slow moving stripes, FRAME sample. Same settings and saved bits as before; goal 23's POKéMON SIZES is on DISPLAY.
+- **New-game steps (same day):** `src/jade_run_settings.c` rewritten: Difficulty, Nuzlocke, Leveling, Battle Rules, Ready?; the five
+  new run settings work in battle and show on the RUN page, which now scrolls (8 rows). Try: `jade.py play --newgame`. Shared
+  drawing moved to `src/jade_settings_ui.c`. Fixed on the way: the lost-run text never showed its Littleroot Park page.
+- **GAME page (same day):** first tab; FOLLOWER, NICKNAMES, REPEL, EVOLVE NOTICE, AUTOSAVE (`src/jade_game_options.c`), 5 of the 16
+  padding bits in SaveBlock2, so old saves load unchanged. Captures: `options_game.txt` (boot `holiday`).
+- LEVEL CAP stays locked after the start of a run (user, G24-l).
+- **BATTLE page (same day):** BATTLE TEXT, EFFECTIVENESS, TYPE ICONS, FOE HP (6 more padding bits).
+- **Type analysis unlock (same day, G24-h):** Birch calls through the Pokédex on the third step outside after Roxanne; until then
+  both type settings are off and locked. Captures: `type_analysis.txt`.
+- **CONTROLS page (same day, G24-i):** BIKE (changes the bike in the Bag), B IN BATTLE, R IN BATTLE (2 more bits, 3 left).
+- **DISPLAY page (same day, G24-j):** AUTO TEXT, DAY TINT (the last 3 padding bits).
+- **SOUND page (same day, G24-k):** MUSIC, SOUND EFFECTS, LOW HP ALARM (2 bytes of `filler_90`, 6 left). Every approved setting is built.
+- **HP boxes (goal 26, same day, flow 95 §10):** `src/jade_healthbox.c` draws them; `battle_interface.c` lost its old box drawing. Not
+  playtested by the user. Look at in play: `--battle`, a Trainer, a Mega Evolution, a level up.
+  Full suite with it: 6009 passed, no new failures (2026-12-27). `MAX_SPRITES` is now 68. Not captured: the Mega trigger in doubles,
+  2-vs-1 and link battles. Two sessions building at once break each other's link: check nothing runs in `/root/jade-build` first.
+- **Weather on screen in battle (G26-e, same day, flow 95 §11):** rain, snow, hail, sand and wind particles all battle long, sun and fog
+  tint the background; the weather icon and the turn's weather animations are gone. Not playtested.
+- **Seasons (goal 27, same day, flow 45):** stages 1 to 5 built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds, wild Pokémon per season with Spring/Autumn/Winter tabs in the placer, G27-g), not playtested.
+- **Next:** seasons stage 6: Berries' favourite seasons.
 
 ## Session 2026-12-27 (parallel session): soar kit for Claude Design's second attempt at the soaring map (G13-h); committed and pushed
 

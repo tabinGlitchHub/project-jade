@@ -15,6 +15,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "item.h"
+#include "jade_game_options.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "m4a.h"
@@ -2725,7 +2726,8 @@ void BtlController_HandleHealthBarUpdate(enum BattlerId battler)
         if (BattlerIsPlayer(battler)
          || IsControllerRecordedPartner(battler)
          || IsControllerOakOldMan(battler)
-         || IsControllerWally(battler))
+         || IsControllerWally(battler)
+         || (JadeBattle_ShowsFoePercent() && !IsOnPlayerSide(battler))) // Project Jade (goal 24)
             UpdateHpTextInHealthbox(gHealthboxSpriteIds[battler], HP_CURRENT, 0, maxHP);
         TestRunner_Battle_RecordHP(battler, curHP, 0);
     }

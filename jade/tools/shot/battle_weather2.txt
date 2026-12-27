@@ -1,0 +1,48 @@
+# Weather that stays on screen in battle (flow 95, part 11). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 8 60 A
+1500 c { gBattleWeather = 4; gBattleMons[0].moves[0] = MOVE_BLIZZARD; gBattleMons[0].pp[0] = 5; gBattleMons[1].hp = 999; gBattleMons[1].maxHP = 999; }
+1800 key A
+1830 key A
+1840 dump move_0
+1841 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move0 sprites %d anim %d", n, gAnimScriptActive); }
+1848 dump move_1
+1849 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move1 sprites %d anim %d", n, gAnimScriptActive); }
+1856 dump move_2
+1857 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move2 sprites %d anim %d", n, gAnimScriptActive); }
+1864 dump move_3
+1865 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move3 sprites %d anim %d", n, gAnimScriptActive); }
+1872 dump move_4
+1873 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move4 sprites %d anim %d", n, gAnimScriptActive); }
+1880 dump move_5
+1881 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move5 sprites %d anim %d", n, gAnimScriptActive); }
+1888 dump move_6
+1889 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move6 sprites %d anim %d", n, gAnimScriptActive); }
+1896 dump move_7
+1897 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move7 sprites %d anim %d", n, gAnimScriptActive); }
+1904 dump move_8
+1905 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move8 sprites %d anim %d", n, gAnimScriptActive); }
+1912 dump move_9
+1913 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move9 sprites %d anim %d", n, gAnimScriptActive); }
+1920 dump move_10
+1921 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move10 sprites %d anim %d", n, gAnimScriptActive); }
+1928 dump move_11
+1929 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move11 sprites %d anim %d", n, gAnimScriptActive); }
+1936 dump move_12
+1937 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move12 sprites %d anim %d", n, gAnimScriptActive); }
+1944 dump move_13
+1945 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move13 sprites %d anim %d", n, gAnimScriptActive); }
+1952 dump move_14
+1953 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move14 sprites %d anim %d", n, gAnimScriptActive); }
+1960 dump move_15
+1961 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move15 sprites %d anim %d", n, gAnimScriptActive); }
+1968 dump move_16
+1969 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move16 sprites %d anim %d", n, gAnimScriptActive); }
+1976 dump move_17
+1977 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move17 sprites %d anim %d", n, gAnimScriptActive); }
+1984 dump move_18
+1985 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move18 sprites %d anim %d", n, gAnimScriptActive); }
+1992 dump move_19
+1993 c { extern bool8 gAnimScriptActive; u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT move19 sprites %d anim %d", n, gAnimScriptActive); }
+2020 exit

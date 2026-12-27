@@ -1,0 +1,56 @@
+# The Options menu in pages (goal 24, flow 95 §8). Boot: bag. OPTION is four cards right of the first.
+160 key START
+200 key DPAD_RIGHT
+210 key DPAD_RIGHT
+220 key DPAD_RIGHT
+230 key DPAD_RIGHT
+250 key A
+300 dump o00_game
+305 key R
+330 dump o01_battle
+340 key DPAD_RIGHT
+350 dump o02_battle_x2
+360 key R
+370 key DPAD_DOWN
+380 dump o03_controls
+390 key R
+400 key DPAD_DOWN
+410 dump o04_frame1
+420 key DPAD_RIGHT
+430 key DPAD_RIGHT
+440 key DPAD_RIGHT
+450 dump o05_frame4
+460 key DPAD_DOWN
+470 dump o06_sizes
+480 key R
+490 dump o07_sound
+500 key R
+510 dump o08_run
+520 key DPAD_DOWN
+530 key A
+700 dump o09_message
+710 key B
+720 dump o10_closed
+730 key DPAD_UP
+740 key DPAD_UP
+750 dump o11_tabs
+760 key DPAD_LEFT
+770 dump o12_tabs_left
+780 key DPAD_DOWN
+790 key L
+800 key L
+# L=A: L acts as A, so it must not change the page
+810 key DPAD_RIGHT
+820 key DPAD_RIGHT
+830 dump o13_l_equals_a
+840 key L A
+850 dump o14_l_stays
+860 c { extern void SetCurrentDifficultyLevel(enum DifficultyLevel); SetCurrentDifficultyLevel(DIFFICULTY_HARD); }
+870 key DPAD_UP
+880 key DPAD_LEFT
+890 key DPAD_UP
+900 key DPAD_RIGHT
+910 dump o15_hard_lock
+920 key B
+1050 dump o16_field
+1060 exit

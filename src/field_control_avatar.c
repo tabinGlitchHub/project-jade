@@ -24,6 +24,7 @@
 #include "fldeff_misc.h"
 #include "follower_npc.h"
 #include "item_menu.h"
+#include "jade_game_options.h"
 #include "link.h"
 #include "match_call.h"
 #include "metatile_behavior.h"
@@ -187,6 +188,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         OWE_DespawnForCutscene(); // Project Jade: no wild Pokémon left standing in a scene
         return TRUE;
     }
+
+    if (JadeAutosave_TryStart()) // Project Jade (goal 24)
+        return TRUE;
 
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
@@ -828,6 +832,14 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         {
             ScriptContext_SetupScript(EventScript_VsSeekerChargingDone);
             return TRUE;
+        }
+        {
+            const u8 *jadeAnalysisScript = JadeTypeAnalysis_GetStepScript(); // Project Jade (G24-h): PROF. BIRCH's call
+            if (jadeAnalysisScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeAnalysisScript);
+                return TRUE;
+            }
         }
         {
             const u8 *jadeChampionScript = JadeChampion_GetStepScript(); // Project Jade (G11): the League's calls

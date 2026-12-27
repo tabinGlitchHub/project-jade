@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -8,6 +9,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "jade_game_options.h"
 #include "main.h"
 #include "match_call.h"
 #include "menu.h"
@@ -1339,7 +1341,9 @@ static bool32 MatchCall_PrintIntro(u8 taskId)
 static bool32 MatchCall_PrintMessage(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    if (!RunMatchCallTextPrinter(tWindowId) && !IsSEPlaying() && JOY_NEW(A_BUTTON | B_BUTTON))
+    if (RunMatchCallTextPrinter(tWindowId))
+        JadeAutoText_ResetWait(); // Project Jade (G24-j)
+    else if (!IsSEPlaying() && (JOY_NEW(A_BUTTON | B_BUTTON) || JadeAutoText_IsWaitOver()))
     {
         FillWindowPixelBuffer(tWindowId, PIXEL_FILL(8));
         CopyWindowToVram(tWindowId, COPYWIN_GFX);
@@ -1758,7 +1762,8 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
             if (gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo)
             {
                 slot = GetLandEncounterSlotForMatchCall();
-                species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[slot].species;
+                species[numSpecies] = JadeSeason_GetWildSpeciesAt(gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[slot].species,
+                                                                  gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum, WILD_AREA_LAND, JadeSeason_GetCurrent());
                 numSpecies++;
             }
 
@@ -1766,7 +1771,8 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
             if (gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo)
             {
                 slot = GetWaterEncounterSlotForMatchCall();
-                species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[slot].species;
+                species[numSpecies] = JadeSeason_GetWildSpeciesAt(gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[slot].species,
+                                                                  gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum, WILD_AREA_WATER, JadeSeason_GetCurrent());
                 numSpecies++;
             }
 

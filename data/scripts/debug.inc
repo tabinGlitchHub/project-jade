@@ -41,6 +41,7 @@ Debug_CheatStart::
 	setvar VAR_ROUTE116_STATE, 2
 	setflag FLAG_HIDE_ROUTE_116_MR_BRINEY
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -97,6 +98,7 @@ Debug_CheatStartFrlg::
 	special EnableNationalPokedex
 	setflag FLAG_SYS_B_DASH
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -227,6 +229,7 @@ Debug_EventScript_JadeBattleTest_Setup::
 	@ All 8 badges: with B_OBEDIENCE_MECHANICS GEN_LATEST even the player's own Pokemon disobey above
 	@ the badge level cap (by met level), so a Lv50 test party needs every badge to obey.
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -332,6 +335,7 @@ Debug_EventScript_JadeRikiTest_Setup::
 	settrainerflag TRAINER_ROXANNE_1
 	setflag FLAG_DEFEATED_RUSTBORO_GYM
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setvar VAR_RUSTBORO_CITY_STATE, 1
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	setvar VAR_0x8008, 1
@@ -465,6 +469,7 @@ Debug_EventScript_JadeDexNavTest_Setup::
 	settrainerflag TRAINER_ALLEN
 	@ Obedience up to Lv20
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	givemon SPECIES_SMEARGLE, 15, move1=MOVE_FALSE_SWIPE, move2=MOVE_SPORE, move3=MOVE_THUNDER_WAVE, move4=MOVE_QUICK_ATTACK
 	additem ITEM_POKE_BALL, 25
 	additem ITEM_GREAT_BALL, 10
@@ -498,6 +503,7 @@ Debug_EventScript_JadeSurfTest::
 	setflag FLAG_RECEIVED_RUNNING_SHOES
 	setflag FLAG_SYS_B_DASH
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -814,6 +820,7 @@ Debug_EventScript_JadeChampionTest_Setup::
 	setflag FLAG_HAS_MATCH_CALL
 	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -1009,6 +1016,7 @@ Debug_EventScript_JadePillarTest_Setup::
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -1175,6 +1183,7 @@ Debug_EventScript_JadeDeoxysTest_Setup::
 	setflag FLAG_SYS_POKEMON_GET
 	@ All 8 badges, so the Lv50 party obeys (see Debug_EventScript_JadeBattleTest_Setup)
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -1214,6 +1223,7 @@ Debug_EventScript_JadeSizesTest_Setup::
 	setflag FLAG_SYS_POKEMON_GET
 	@ All 8 badges, so the Lv50 party obeys (see Debug_EventScript_JadeBattleTest_Setup)
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -1334,6 +1344,7 @@ Debug_EventScript_JadeBagTest_Setup::
 	giveegg SPECIES_TOGEPI
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET
@@ -1423,6 +1434,7 @@ Debug_EventScript_JadeEvolveTest_Setup::
 	callnative Debug_JadeSetExpToNextLevel
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_BADGE01_GET
+	setflag FLAG_JADE_TYPE_ANALYSIS
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
 	setflag FLAG_BADGE04_GET

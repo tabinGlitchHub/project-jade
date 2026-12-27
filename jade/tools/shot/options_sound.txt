@@ -1,0 +1,31 @@
+# The Options menu's SOUND page (G24-k, flow 95 §9). Boot: holiday.
+150 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+220 key R
+230 key R
+240 key R
+250 key R
+270 key DPAD_DOWN
+280 key DPAD_DOWN
+295 dump s01_full
+300 key DPAD_LEFT
+308 key DPAD_LEFT
+316 key DPAD_LEFT
+324 key DPAD_LEFT
+340 dump s02_music6
+345 key DPAD_DOWN
+350 key DPAD_LEFT
+358 key DPAD_LEFT
+366 key DPAD_LEFT
+374 key DPAD_LEFT
+382 key DPAD_LEFT
+390 key DPAD_LEFT
+398 key DPAD_LEFT
+406 key DPAD_LEFT
+414 key DPAD_LEFT
+422 key DPAD_LEFT
+430 key DPAD_LEFT
+445 dump s03_effects0
+450 key DPAD_DOWN
+460 key DPAD_RIGHT
+475 dump s04_once
+480 exit

@@ -574,7 +574,7 @@ TEST("Nuzlocke next run: name, gender, trainer ID, options and the park are kept
     SetCatchLog(caught, ARRAY_COUNT(caught));
     JadeNuzlocke_EndRun();
 
-    JadeRunSettings_SetPendingNextRun(DIFFICULTY_HARD, FALSE, TRUE);
+    JadeRunSettings_SetPendingNextRun(&(struct JadeRunSettings){.difficulty = DIFFICULTY_HARD});
     NewGameInitData();
 
     // Kept.
@@ -645,7 +645,7 @@ TEST("Nuzlocke: a New Game from the title screen keeps nothing from a lost run a
     SetCatchLog(caught, ARRAY_COUNT(caught));
     JadeNuzlocke_EndRun();
 
-    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE, TRUE);
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_NORMAL, .nuzlocke = TRUE});
     gSaveBlock3Ptr->jadeSaveMagic = 0;
     NewGameInitData();
     EXPECT_EQ(gSaveBlock3Ptr->jadeSaveMagic, JADE_SAVE_MAGIC); // its saves are never converted

@@ -1,0 +1,18 @@
+# Weather that stays on screen in battle (flow 95, part 11). Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 8 60 A
+1500 c { gBattleWeather = 0x10; }
+1800 dump sun_before
+1810 c { u32 ok = 0, n = 0, p = 0; u8 ids[80]; for (u32 i = 0; i < 80; i++) { ids[i] = CreateSpriteUnchecked(&gDummySpriteTemplate, 0, 0, 0); ok += ids[i] < MAX_SPRITES; } for (u32 i = 0; i < 80; i++) if (ids[i] < MAX_SPRITES) DestroySprite(&gSprites[ids[i]]); DebugPrintf("JSHOT sun full table: %d created", ok); }
+1820 c { gBattleWeather = 4; }
+1900 c { u32 ok = 0, used = 0, parts = 0; u8 ids[80]; for (u32 i = 0; i < MAX_SPRITES; i++) { used += gSprites[i].inUse; } for (u32 i = 0; i < 80; i++) { ids[i] = CreateSpriteUnchecked(&gDummySpriteTemplate, 0, 0, 0); ok += ids[i] < MAX_SPRITES; } for (u32 i = 0; i < 80; i++) if (ids[i] < MAX_SPRITES) DestroySprite(&gSprites[ids[i]]); DebugPrintf("JSHOT rain full table: %d used before, %d created", used, ok); }
+1960 dump rain_after_fill
+1970 key DPAD_RIGHT
+1980 key A
+2100 dump bag
+2110 key B
+2300 dump back_0
+2400 dump back_1
+2401 c { u32 n = 0; for (u32 i = 0; i < MAX_SPRITES; i++) n += gSprites[i].inUse; DebugPrintf("JSHOT back sprites %d", n); }
+2420 exit

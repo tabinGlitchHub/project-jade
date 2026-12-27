@@ -1,0 +1,48 @@
+# The Options menu's CONTROLS page and what it does in battle (G24-i, flow 95 §9). Boot: holiday.
+# Without a bike, with one (changed to ACRO), then a wild battle: B moves to RUN, no BALL window with R off, then both as before.
+150 c extern bool32 RemoveBagItem(enum Item, u16); RemoveBagItem(ITEM_MACH_BIKE, 1); RemoveBagItem(ITEM_ACRO_BIKE, 1); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+220 key R
+230 key R
+250 key DPAD_DOWN
+260 key DPAD_DOWN
+275 dump c01_nobike
+280 key B
+400 c extern bool32 AddBagItem(enum Item, u16); AddBagItem(ITEM_MACH_BIKE, 1); AddBagItem(ITEM_POKE_BALL, 5); gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE; CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+470 key R
+480 key R
+500 key DPAD_DOWN
+510 key DPAD_DOWN
+525 dump c02_mach
+530 key DPAD_RIGHT
+545 dump c03_acro
+550 key DPAD_DOWN
+560 key DPAD_RIGHT
+575 dump c04_b
+580 key DPAD_DOWN
+590 key DPAD_RIGHT
+605 dump c05_r
+610 key B
+700 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 17); DoWarp(); }
+900 key SELECT
+960 dump c06_riding
+970 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+1040 key R
+1050 key R
+1070 key DPAD_DOWN
+1080 key DPAD_DOWN
+1095 dump c06b_locked
+1100 key B
+1220 key SELECT
+1300 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); u32 item = ITEM_SMOKE_BALL; SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM, &item); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1900 key A
+2040 dump c07_menu
+2050 key B
+2065 dump c08_run
+2070 key A
+2160 key A
+2650 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); gSaveBlock2Ptr->optionsBMovesToRun = 0; gSaveBlock2Ptr->optionsLastBallOff = 0; CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+3250 key A
+3390 dump c09_before
+3400 key B
+3415 dump c10_nothing
+3420 exit

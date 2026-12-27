@@ -1,0 +1,133 @@
+# The Options menu's GAME page in play (goal 24, flow 95 §9). Boot: holiday (Oldale's Pokémon Center, a full party).
+# FOLLOWER off in the menu, REPEL AUTO, AUTOSAVE after the nurse, then Continue from the autosave.
+145 c extern void UpdateFollowingPokemon(void); UpdateFollowingPokemon();
+150 hold DPAD_DOWN
+151 hold DPAD_DOWN
+152 hold DPAD_DOWN
+153 hold DPAD_DOWN
+154 hold DPAD_DOWN
+155 hold DPAD_DOWN
+156 hold DPAD_DOWN
+157 hold DPAD_DOWN
+158 hold DPAD_DOWN
+159 hold DPAD_DOWN
+160 hold DPAD_DOWN
+161 hold DPAD_DOWN
+162 hold DPAD_DOWN
+163 hold DPAD_DOWN
+164 hold DPAD_DOWN
+165 hold DPAD_DOWN
+200 dump g01_follower
+210 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+270 dump g02_page
+280 key DPAD_RIGHT
+290 dump g03_menu
+300 key B
+420 dump g04_off
+436 dump g04b_off
+430 c extern bool32 AddBagItem(enum Item, u16); extern bool32 CheckBagHasItem(enum Item, u16); gSaveBlock2Ptr->optionsRepelAuto = TRUE; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; AddBagItem(ITEM_REPEL, 1); AddBagItem(ITEM_SUPER_REPEL, 1); VarSet(VAR_REPEL_STEP_COUNT, 1);
+440 hold DPAD_LEFT
+441 hold DPAD_LEFT
+442 hold DPAD_LEFT
+443 hold DPAD_LEFT
+444 hold DPAD_LEFT
+445 hold DPAD_LEFT
+446 hold DPAD_LEFT
+447 hold DPAD_LEFT
+448 hold DPAD_LEFT
+449 hold DPAD_LEFT
+450 hold DPAD_LEFT
+451 hold DPAD_LEFT
+452 hold DPAD_LEFT
+453 hold DPAD_LEFT
+454 hold DPAD_LEFT
+455 hold DPAD_LEFT
+475 dump g05_repel
+560 c extern bool32 CheckBagHasItem(enum Item, u16); DebugPrintf("JSHOT repel steps=%d repel=%d super=%d locked=%d", VarGet(VAR_REPEL_STEP_COUNT), CheckBagHasItem(ITEM_REPEL, 1), CheckBagHasItem(ITEM_SUPER_REPEL, 1), ArePlayerFieldControlsLocked());
+570 hold DPAD_RIGHT
+571 hold DPAD_RIGHT
+572 hold DPAD_RIGHT
+573 hold DPAD_RIGHT
+574 hold DPAD_RIGHT
+575 hold DPAD_RIGHT
+576 hold DPAD_RIGHT
+577 hold DPAD_RIGHT
+578 hold DPAD_RIGHT
+579 hold DPAD_RIGHT
+580 hold DPAD_RIGHT
+581 hold DPAD_RIGHT
+582 hold DPAD_RIGHT
+583 hold DPAD_RIGHT
+584 hold DPAD_RIGHT
+585 hold DPAD_RIGHT
+610 hold DPAD_UP
+611 hold DPAD_UP
+612 hold DPAD_UP
+613 hold DPAD_UP
+614 hold DPAD_UP
+615 hold DPAD_UP
+616 hold DPAD_UP
+617 hold DPAD_UP
+618 hold DPAD_UP
+619 hold DPAD_UP
+620 hold DPAD_UP
+621 hold DPAD_UP
+622 hold DPAD_UP
+623 hold DPAD_UP
+624 hold DPAD_UP
+625 hold DPAD_UP
+650 key DPAD_UP
+660 c extern bool8 gDifferentSaveFile; gSaveBlock2Ptr->optionsAutosave = TRUE; gDifferentSaveFile = FALSE;
+680 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+720 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+760 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+800 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+840 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+880 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+920 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+960 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1000 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1040 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1080 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1120 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1160 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1200 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1240 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1280 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1320 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1360 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1400 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1440 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1480 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1520 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1560 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1600 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1640 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1680 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1720 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1760 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1800 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1840 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1880 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1920 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+1960 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2000 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2040 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2080 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2120 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2160 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2200 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2240 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2280 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2320 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2360 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2400 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2440 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2480 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2520 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+2560 c if (GetGameStat(GAME_STAT_SAVED_GAME) == 0) { gMain.newKeys |= A_BUTTON; gMain.newAndRepeatedKeys |= A_BUTTON; }
+680 c } { extern bool32 JadeAutosave_IsPending(void); extern u16 gSaveAttemptStatus; static u8 was, t; if (was && !JadeAutosave_IsPending() && t < 250) { t++; if (t == 1) DebugPrintf("JSHOT autosave starts f=%d", sF - sBase); if (t == 12) JadeShot_Dump("g06_saving"); if (t == 200) { JadeShot_Dump("g07_saved"); DebugPrintf("JSHOT saves=%d status=%d locked=%d", GetGameStat(GAME_STAT_SAVED_GAME), gSaveAttemptStatus, ArePlayerFieldControlsLocked()); } } if (JadeAutosave_IsPending()) was = TRUE;
+2700 c extern void ReloadSave(void); DebugPrintf("JSHOT reload, saves=%d", GetGameStat(GAME_STAT_SAVED_GAME)); SetMainCallback1(NULL); ReloadSave();
+3000 dump i01_continued
+3010 c DebugPrintf("JSHOT continued saves=%d locked=%d map=%d", GetGameStat(GAME_STAT_SAVED_GAME), ArePlayerFieldControlsLocked(), gSaveBlock1Ptr->location.mapNum);
+3020 exit

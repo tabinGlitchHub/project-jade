@@ -107,13 +107,13 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
-#define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
-#define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
+#define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (42) // Project Jade: 30; the HP boxes start further left (goal 26)
+#define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (43)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
 #define SINGLES_GIMMICK_TRIGGER_POS_Y_DIFF (-5)
 
-#define DOUBLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
-#define DOUBLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
+#define DOUBLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (42) // Project Jade: 30; the HP boxes start further left (goal 26)
+#define DOUBLES_GIMMICK_TRIGGER_POS_X_PRIORITY (43)
 #define DOUBLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
 #define DOUBLES_GIMMICK_TRIGGER_POS_Y_DIFF (-2)
 
@@ -271,6 +271,22 @@ void LoadIndicatorSpritesGfx(void)
     LoadSpritePalette(&sSpritePalette_TeraIndicator);
 }
 
+static void LoadIndicatorPalette(u32 palTag)
+{
+    switch (palTag)
+    {
+    case TAG_MEGA_INDICATOR_PAL:
+        LoadSpritePalette(&sSpritePalette_MegaIndicator);
+        break;
+    case TAG_TERA_INDICATOR_PAL:
+        LoadSpritePalette(&sSpritePalette_TeraIndicator);
+        break;
+    default:
+        LoadSpritePalette(&sSpritePalette_MiscIndicator);
+        break;
+    }
+}
+
 static void SpriteCb_GimmickIndicator(struct Sprite *sprite)
 {
     enum BattlerId battler = sprite->tBattler;
@@ -337,6 +353,9 @@ void UpdateIndicatorVisibilityAndType(u32 healthboxId, bool32 invisible)
 
     if (palTag != TAG_NONE)
     {
+        // Loaded when first shown, not for every battle: the HP boxes' types use one more palette (goal 26).
+        if (IndexOfSpritePaletteTag(palTag) == 0xFF)
+            LoadIndicatorPalette(palTag);
         sprite->oam.paletteNum = IndexOfSpritePaletteTag(palTag);
         sprite->invisible = invisible;
 
@@ -360,24 +379,19 @@ void UpdateIndicatorOamPriority(u32 healthboxId, u32 oamPriority)
     gSprites[GetIndicatorSpriteId(healthboxId)].oam.priority = oamPriority;
 }
 
-void UpdateIndicatorLevelData(u32 healthboxId, u32 level)
+// Project Jade (goal 26): the indicator stands left of the level, which moves with the types on the HP box.
+void SetIndicatorPosition(u32 healthboxId, s32 x)
 {
-    s32 xDelta = 0;
-
-    if (level >= 100)
-        xDelta -= 4;
-    else if (level < 10)
-        xDelta += 5;
-
-    gSprites[GetIndicatorSpriteId(healthboxId)].tLevelXDelta = xDelta;
+    gSprites[GetIndicatorSpriteId(healthboxId)].tPosX = x;
+    gSprites[GetIndicatorSpriteId(healthboxId)].tLevelXDelta = 0;
 }
 
 static const s8 sIndicatorPositions[][2] =
 {
-    [B_POSITION_PLAYER_LEFT] = {49, -9},
-    [B_POSITION_OPPONENT_LEFT] = {40, -9},
-    [B_POSITION_PLAYER_RIGHT] = {48, -9},
-    [B_POSITION_OPPONENT_RIGHT] = {40, -9},
+    [B_POSITION_PLAYER_LEFT] = {49, -12},
+    [B_POSITION_OPPONENT_LEFT] = {40, -12},
+    [B_POSITION_PLAYER_RIGHT] = {48, -12},
+    [B_POSITION_OPPONENT_RIGHT] = {40, -12},
 };
 
 void CreateIndicatorSprite(enum BattlerId battler)

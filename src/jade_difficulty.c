@@ -149,13 +149,15 @@ bool32 JadeTier_ForcesSetStyle(void)
     return IsHardOrRadical();
 }
 
+// Hard and Radical, or BATTLE ITEMS off (G24-c).
 bool32 JadeTier_BlocksBagVsTrainers(void)
 {
-    return IsHardOrRadical();
+    return IsHardOrRadical() || FlagGet(FLAG_JADE_NO_BATTLE_ITEMS);
 }
 
 // The cap is the level of the next gym leader's ace: the vanilla level on Radical (15, 19 … 58),
-// the leader's Hard team on Hard. Easy and Normal have no cap.
+// the leader's Hard team on Hard. Easy and Normal have one only with LEVEL CAP on (G24-c): the level of the ace
+// the player will meet there.
 static const struct {
     u16 flag;
     u16 trainerId;
@@ -173,12 +175,17 @@ static const struct {
     {FLAG_IS_CHAMPION, TRAINER_WALLACE,         58},
 };
 
+bool32 JadeTier_HasLevelCap(void)
+{
+    return IsHardOrRadical() || FlagGet(FLAG_JADE_LEVEL_CAP);
+}
+
 u32 JadeTier_GetLevelCap(void)
 {
     enum DifficultyLevel tier = GetCurrentDifficultyLevel();
     u32 i, ace;
 
-    if (tier != DIFFICULTY_HARD && tier != DIFFICULTY_RADICAL)
+    if (!JadeTier_HasLevelCap())
         return MAX_LEVEL;
 
     for (i = 0; i < ARRAY_COUNT(sLevelCaps); i++)

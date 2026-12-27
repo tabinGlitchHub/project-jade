@@ -36,6 +36,9 @@ u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning); 
 bool32 JadeSeason_IsWeatherSeasonal(void); // the weather outside now
 u32 JadeSeason_GetBattleWeather(void); // the overworld weather a battle starts with
 bool32 JadeSeason_IsImportantTrainerClass(u32 trainerClass);
+// Stage 5 (G27-g): a wild table's species in a season (area: WILD_AREA_LAND or WILD_AREA_WATER; others never change).
+u32 JadeSeason_GetWildSpeciesAt(u32 species, u32 mapGroup, u32 mapNum, u32 area, enum JadeSeason season);
+u32 JadeSeason_GetWildSpeciesHere(u32 species, u32 area); // on the current map, in the season it is drawn in
 const u16 *JadeSeason_GetBattlePalette(u32 environment, const u16 *palette);
 void JadeSeason_ApplyToPalettes(u32 offset, u32 count, bool32 unfadedOnly);
 

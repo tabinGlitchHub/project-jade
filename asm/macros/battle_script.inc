@@ -956,6 +956,12 @@
 	.4byte \ptr
 	.endm
 
+	@ Project Jade (goal 24)
+	.macro jadejumpifnicknameskipped ptr:req
+	callnative BS_JadeJumpIfNicknameSkipped
+	.4byte \ptr
+	.endm
+
 	.macro jumpifcantloseitem ptr:req
 	callnative BS_JumpIfCantLoseItem
 	.4byte \ptr

@@ -685,9 +685,29 @@ struct SaveBlock2
              u16 optionsAnimSpeed:2; // Project Jade: OPTIONS_ANIM_SPEED_[X1/X2/X4/X8]. Was padding (0 = x1), so old saves load unchanged.
              u16 optionsAutoRun:1; // Project Jade (G21-i): run without holding B. Was padding (0 = off), so old saves load unchanged.
              u16 optionsSizesOff:1; // Project Jade (goal 23): Options > POKéMON SIZES OFF draws every Pokémon M. Was padding (0 = sizes on), so old saves load unchanged.
-             //u16 padding2;
+    // Project Jade (goal 24), the GAME page of the Options menu. Was padding (0 = as before), so old saves load unchanged.
+    /*0x16*/ u16 optionsFollowerOff:1;
+             u16 optionsNicknamesSkip:1; // no nickname question after a catch
+             u16 optionsRepelAuto:1; // the next Repel is used without asking
+             u16 optionsEvolveNoticeOff:1;
+             u16 optionsAutosave:1; // after healing or a badge
+             // The BATTLE page
+             u16 optionsFastBattleText:1; // battle messages wait half as long
+             u16 optionsEffectiveness:2; // JADE_EFFECTIVENESS_*
+             u16 optionsTypeIcons:2; // JADE_TYPE_ICONS_*
+             u16 optionsFoeHpPercent:1;
+             // The CONTROLS page (G24-i)
+             u16 optionsBMovesToRun:1; // B in the battle menu, wild battles
+             u16 optionsLastBallOff:1; // R in the battle menu
+             // The DISPLAY page (G24-j)
+             u16 optionsAutoText:1; // messages go on without a button
+             u16 optionsDayTint:2; // JADE_DAY_TINT_*
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 filler_90[0x2];
+    // Project Jade (G24-k), the SOUND page of the Options menu. Was filler (0 = as before), so old saves load unchanged.
+    /*0x90*/ u8 optionsMusicDown:4; // steps below full volume, 0-10
+             u8 optionsEffectsDown:4;
+    /*0x91*/ u8 optionsLowHpAlarm:2; // JADE_LOW_HP_ALARM_*
+             //u8 padding:6;
     // Project Jade (goal 27), seasons. Was filler; zero (an older save) starts in the season of the clock's date.
     /*0x92*/ u16 jadeSeasonSteps; // the champion's steps since the last change
     /*0x94*/ u8 jadeSeasonBase;   // the season before the Badges' changes, + 1

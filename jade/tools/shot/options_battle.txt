@@ -1,0 +1,40 @@
+# The Options menu's BATTLE page in play (goal 24, flow 95 §9). Boot: holiday.
+# a: FOE HP PERCENT, TYPE ICONS and EFFECTIVENESS ALWAYS, BATTLE TEXT FAST, against a paralysed Skarmory. b: EFFECTIVENESS OFF,
+# the rest as before. c: a double battle with PERCENT and TYPE ICONS SEEN; START swaps bars and numbers.
+150 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); extern void CreateScriptedDoubleWildMon(enum Species, u8, enum Item, enum Species, u8, enum Item); extern void BattleSetup_StartScriptedDoubleWildBattle(void); u32 item = ITEM_SMOKE_BALL, st = STATUS1_PARALYSIS; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsEffectiveness = 1; gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 1; gSaveBlock2Ptr->optionsFastBattleText = 1; SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM, &item); CreateWildMon(SPECIES_SKARMORY, 40); SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_STATUS, &st); BattleSetup_StartWildBattle();
+750 key A
+890 dump a1_menu
+900 key A
+950 dump a2_moves
+990 dump a2b_types
+995 key A
+1150 dump a3_3
+1350 dump a3_7
+1650 dump a4_after
+1660 key DPAD_DOWN
+1668 key DPAD_RIGHT
+1680 key A
+1770 key A
+2100 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); extern void CreateScriptedDoubleWildMon(enum Species, u8, enum Item, enum Species, u8, enum Item); extern void BattleSetup_StartScriptedDoubleWildBattle(void); FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsEffectiveness = 2; gSaveBlock2Ptr->optionsTypeIcons = 0; gSaveBlock2Ptr->optionsFoeHpPercent = 0; gSaveBlock2Ptr->optionsFastBattleText = 0; CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+2700 key A
+2840 dump b1_menu
+2850 key A
+2900 dump b2_moves
+2910 key B
+2950 key DPAD_DOWN
+2958 key DPAD_RIGHT
+2970 key A
+3060 key A
+3450 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); extern void CreateScriptedDoubleWildMon(enum Species, u8, enum Item, enum Species, u8, enum Item); extern void BattleSetup_StartScriptedDoubleWildBattle(void); FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsEffectiveness = 0; gSaveBlock2Ptr->optionsTypeIcons = 2; gSaveBlock2Ptr->optionsFoeHpPercent = 1; gSaveBlock2Ptr->optionsFastBattleText = 0; CreateScriptedDoubleWildMon(SPECIES_SKARMORY, 40, ITEM_NONE, SPECIES_WURMPLE, 40, ITEM_NONE); BattleSetup_StartScriptedDoubleWildBattle();
+4050 key A
+4350 dump c1_menu
+4360 key START
+4380 dump c2_start
+4390 key START
+4410 dump c3_back
+4420 key START
+4430 key A
+4530 dump c4_moves
+4540 key A
+4580 dump c5_target
+4590 exit

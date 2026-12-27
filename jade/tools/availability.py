@@ -208,6 +208,7 @@ def wild_sources(w: World, placements: dict | None = None) -> dict[str, list[str
     out: dict[str, list[str]] = defaultdict(list)
     group = encounter_group()
     fields = group["fields"]
+    seasons = (placements or {}).get("wild_seasons") or {}  # G27-g: {season: {map: {method: {from: to}}}}
     for e in apply_placements(group, placements):
         m = w.map_by_id.get(e.get("map", ""))
         if not m or not m["reachable"] or e["base_label"] in EVENT_ONLY_TABLES:
@@ -238,6 +239,10 @@ def wild_sources(w: World, placements: dict | None = None) -> dict[str, list[str
                     where = "Mirage Island (Route 130, appears on some days)"
                 for sp, (pct, lo, hi) in agg.items():
                     out[sp].append(f"{where} ({label} {pct}%, Lv{lo}-{hi})")
+                    for season, maps in seasons.items():
+                        to = maps.get(e["map"], {}).get(f["type"], {}).get(sp)
+                        if to and to != sp:
+                            out[to].append(f"{where} ({season} only: {label} {pct}%, Lv{lo}-{hi})")
     out["SPECIES_FEEBAS"].append("Route 119 (fishing on 6 hidden tiles, Lv20-25)")
     outbreaks = _read(ROOT / "src" / "mass_outbreak.c")
     for sp, lv, where in re.findall(r"\.species\s*=\s*(SPECIES_\w+).*?\.level\s*=\s*(\d+).*?\.location\s*=\s*(MAP_\w+)",

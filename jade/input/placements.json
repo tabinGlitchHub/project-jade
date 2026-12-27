@@ -9209,5 +9209,263 @@
       "y": 7,
       "elevation": 3
     }
-  ]
+  ],
+  "wild_seasons": {
+    "spring": {
+      "MAP_ROUTE101": {
+        "land_mons": {
+          "SPECIES_ZIGZAGOON": "SPECIES_IGGLYBUFF"
+        }
+      },
+      "MAP_ROUTE102": {
+        "land_mons": {
+          "SPECIES_ZIGZAGOON": "SPECIES_CLEFFA",
+          "SPECIES_POOCHYENA": "SPECIES_BUDEW"
+        },
+        "water_mons": {
+          "SPECIES_MARILL": "SPECIES_LOTAD"
+        }
+      },
+      "MAP_ROUTE103": {
+        "land_mons": {
+          "SPECIES_WEEDLE": "SPECIES_LEDYBA"
+        }
+      },
+      "MAP_ROUTE104": {
+        "land_mons": {
+          "SPECIES_POOCHYENA": "SPECIES_PICHU"
+        }
+      },
+      "MAP_PETALBURG_WOODS": {
+        "land_mons": {
+          "SPECIES_RATTATA_ALOLA": "SPECIES_ODDISH"
+        }
+      },
+      "MAP_ROUTE110": {
+        "land_mons": {
+          "SPECIES_GRIMER": "SPECIES_ROSELIA"
+        }
+      },
+      "MAP_ROUTE114": {
+        "land_mons": {
+          "SPECIES_PARAS": "SPECIES_HOPPIP"
+        },
+        "water_mons": {
+          "SPECIES_MARILL": "SPECIES_LOTAD"
+        }
+      },
+      "MAP_ROUTE115": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_SKIPLOOM"
+        }
+      },
+      "MAP_ROUTE116": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_AZURILL"
+        }
+      },
+      "MAP_ROUTE117": {
+        "land_mons": {
+          "SPECIES_GRIMER": "SPECIES_ROSELIA",
+          "SPECIES_MANKEY": "SPECIES_TOGEPI"
+        },
+        "water_mons": {
+          "SPECIES_PSYDUCK": "SPECIES_LOTAD"
+        }
+      },
+      "MAP_ROUTE121": {
+        "land_mons": {
+          "SPECIES_MURKROW": "SPECIES_SKIPLOOM"
+        }
+      },
+      "MAP_ROUTE123": {
+        "land_mons": {
+          "SPECIES_SHUPPET": "SPECIES_JUMPLUFF"
+        }
+      },
+      "MAP_ROUTE107": {
+        "water_mons": {
+          "SPECIES_CORSOLA": "SPECIES_LUVDISC"
+        }
+      }
+    },
+    "autumn": {
+      "MAP_ROUTE101": {
+        "land_mons": {
+          "SPECIES_WURMPLE": "SPECIES_SHROOMISH"
+        }
+      },
+      "MAP_ROUTE102": {
+        "land_mons": {
+          "SPECIES_WURMPLE": "SPECIES_PINECO"
+        },
+        "water_mons": {
+          "SPECIES_MARILL": "SPECIES_GOLDEEN"
+        }
+      },
+      "MAP_ROUTE103": {
+        "land_mons": {
+          "SPECIES_CATERPIE": "SPECIES_HOOTHOOT",
+          "SPECIES_WEEDLE": "SPECIES_SEEDOT"
+        }
+      },
+      "MAP_ROUTE104": {
+        "land_mons": {
+          "SPECIES_HOPPIP": "SPECIES_SEEDOT"
+        }
+      },
+      "MAP_PETALBURG_WOODS": {
+        "land_mons": {
+          "SPECIES_WURMPLE": "SPECIES_PARAS"
+        }
+      },
+      "MAP_ROUTE110": {
+        "land_mons": {
+          "SPECIES_BUDEW": "SPECIES_PARAS"
+        }
+      },
+      "MAP_ROUTE114": {
+        "land_mons": {
+          "SPECIES_SWABLU": "SPECIES_TEDDIURSA"
+        },
+        "water_mons": {
+          "SPECIES_MARILL": "SPECIES_GOLDEEN"
+        }
+      },
+      "MAP_ROUTE115": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_NOCTOWL"
+        }
+      },
+      "MAP_ROUTE116": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_SENTRET"
+        }
+      },
+      "MAP_ROUTE117": {
+        "land_mons": {
+          "SPECIES_MANKEY": "SPECIES_PINECO"
+        }
+      },
+      "MAP_ROUTE118": {
+        "land_mons": {
+          "SPECIES_HOPPIP": "SPECIES_SHROOMISH"
+        }
+      },
+      "MAP_ROUTE119": {
+        "land_mons": {
+          "SPECIES_BEEDRILL": "SPECIES_NUZLEAF"
+        }
+      },
+      "MAP_ROUTE120": {
+        "land_mons": {
+          "SPECIES_EXEGGCUTE": "SPECIES_MISDREAVUS"
+        }
+      },
+      "MAP_ROUTE121": {
+        "land_mons": {
+          "SPECIES_MEOWTH_ALOLA": "SPECIES_GASTLY"
+        }
+      }
+    },
+    "winter": {
+      "MAP_ROUTE101": {
+        "land_mons": {
+          "SPECIES_WURMPLE": "SPECIES_SWINUB"
+        }
+      },
+      "MAP_ROUTE102": {
+        "land_mons": {
+          "SPECIES_WURMPLE": "SPECIES_SNORUNT",
+          "SPECIES_POOCHYENA": "SPECIES_SMOOCHUM"
+        }
+      },
+      "MAP_ROUTE103": {
+        "land_mons": {
+          "SPECIES_CATERPIE": "SPECIES_DELIBIRD"
+        },
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SPHEAL"
+        }
+      },
+      "MAP_ROUTE104": {
+        "land_mons": {
+          "SPECIES_HOPPIP": "SPECIES_SNORUNT"
+        }
+      },
+      "MAP_PETALBURG_WOODS": {
+        "land_mons": {
+          "SPECIES_SHROOMISH": "SPECIES_SNEASEL"
+        }
+      },
+      "MAP_ROUTE110": {
+        "land_mons": {
+          "SPECIES_BUDEW": "SPECIES_DELIBIRD"
+        },
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SEEL"
+        }
+      },
+      "MAP_ROUTE112": {
+        "land_mons": {
+          "SPECIES_SANDSHREW": "SPECIES_SWINUB"
+        }
+      },
+      "MAP_ROUTE114": {
+        "land_mons": {
+          "SPECIES_SWABLU": "SPECIES_SNORUNT"
+        }
+      },
+      "MAP_ROUTE115": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_DELIBIRD"
+        },
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SEEL"
+        }
+      },
+      "MAP_ROUTE116": {
+        "land_mons": {
+          "SPECIES_TAILLOW": "SPECIES_SWINUB"
+        }
+      },
+      "MAP_ROUTE117": {
+        "land_mons": {
+          "SPECIES_GRIMER": "SPECIES_SMOOCHUM"
+        }
+      },
+      "MAP_ROUTE118": {
+        "land_mons": {
+          "SPECIES_TANGELA": "SPECIES_SNEASEL"
+        },
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SPHEAL"
+        }
+      },
+      "MAP_ROUTE120": {
+        "land_mons": {
+          "SPECIES_MURKROW": "SPECIES_SNEASEL"
+        }
+      },
+      "MAP_ROUTE121": {
+        "land_mons": {
+          "SPECIES_ODDISH": "SPECIES_JYNX"
+        }
+      },
+      "MAP_ROUTE123": {
+        "land_mons": {
+          "SPECIES_TEDDIURSA": "SPECIES_SWINUB",
+          "SPECIES_URSARING": "SPECIES_PILOSWINE"
+        },
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SEEL"
+        }
+      },
+      "MAP_ROUTE105": {
+        "water_mons": {
+          "SPECIES_WINGULL": "SPECIES_SPHEAL"
+        }
+      }
+    }
+  }
 }

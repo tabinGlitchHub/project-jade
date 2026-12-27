@@ -1,0 +1,57 @@
+# The Options menu's DISPLAY page (G24-j, flow 95 §9). Boot: holiday, moved outside in Oldale at 23:00.
+# FULL, then SOFT and OFF chosen in the menu, then PROF. BIRCH's call with AUTO TEXT on and no button pressed.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 17); DoWarp(); }
+340 c { extern u16 SetTimeOfDay(u16); SetTimeOfDay(23); }
+350 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+420 key R
+430 key R
+440 key R
+455 key DPAD_DOWN
+465 key DPAD_RIGHT
+480 dump d01_auto
+490 key DPAD_DOWN
+500 key DPAD_DOWN
+510 key DPAD_DOWN
+530 dump d02_tint
+535 c { extern u16 SetTimeOfDay(u16); SetTimeOfDay(23); }
+540 key B
+670 dump d03_full
+700 c gSaveBlock2Ptr->optionsDayTint = 1; CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+775 key R
+785 key R
+795 key R
+805 key DPAD_DOWN
+813 key DPAD_DOWN
+821 key DPAD_DOWN
+829 key DPAD_DOWN
+850 dump d04_msoft
+855 c { extern u16 SetTimeOfDay(u16); SetTimeOfDay(23); }
+860 key B
+990 dump d05_soft
+1050 c gSaveBlock2Ptr->optionsDayTint = 2; CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
+1125 key R
+1135 key R
+1145 key R
+1155 key DPAD_DOWN
+1163 key DPAD_DOWN
+1171 key DPAD_DOWN
+1179 key DPAD_DOWN
+1200 dump d06_moff
+1205 c { extern u16 SetTimeOfDay(u16); SetTimeOfDay(23); }
+1210 key B
+1340 dump d07_off
+1420 c extern const u8 JadeTypeAnalysis_EventScript_BirchCall[]; ScriptContext_SetupScript(JadeTypeAnalysis_EventScript_BirchCall);
+1510 dump d200
+1660 dump d201
+1810 dump d202
+1960 dump d203
+2110 dump d204
+2260 dump d205
+2410 dump d206
+2560 dump d207
+2710 dump d208
+2860 dump d209
+3010 dump d210
+3160 dump d211
+3310 dump d212
+3470 exit

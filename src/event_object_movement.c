@@ -22,6 +22,7 @@
 #include "follower_helper.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "jade_game_options.h"
 #include "item.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
@@ -2381,6 +2382,7 @@ void UpdateFollowingPokemon(void)
     // 2. Map is indoors and gfx is larger than 32x32
     // 3. flag is set
     // 4. a follower NPC is present
+    // 5. the player turned followers off
     if (OW_POKEMON_OBJECT_EVENTS == FALSE
      || OW_FOLLOWERS_ENABLED == FALSE
      || FlagGet(B_FLAG_FOLLOWERS_DISABLED)
@@ -2389,6 +2391,7 @@ void UpdateFollowingPokemon(void)
      || (gMapHeader.mapType == MAP_TYPE_INDOOR && SpeciesToGraphicsInfo(species, shiny, female)->oam->size > ST_OAM_SIZE_2)
      || FlagGet(FLAG_TEMP_HIDE_FOLLOWER)
      || PlayerHasFollowerNPC()
+     || gSaveBlock2Ptr->optionsFollowerOff // Project Jade (goal 24): Options > FOLLOWER
      )
     {
         RemoveFollowingPokemon();
@@ -2789,7 +2792,7 @@ void UpdateLightSprite(struct Sprite *sprite)
         return;
     }
 
-    if (gTimeOfDay != TIME_NIGHT)
+    if (JadeDayTint_GetDrawnTime() != TIME_NIGHT) // Project Jade (G24-j)
     {
         sprite->invisible = TRUE;
         return;

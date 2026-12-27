@@ -51,6 +51,7 @@ EventScript_PkmnCenterNurse_TakeAndHealPkmn::
 	applymovement VAR_0x800B, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	special HealPlayerParty
+	callnative JadeAutosave_Request @ Project Jade (goal 24)
 	callnative UpdateFollowingPokemon
 	return
 

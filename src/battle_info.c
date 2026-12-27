@@ -18,6 +18,7 @@
 #include "line_break.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "jade_game_options.h"
 #include "item.h"
 #include "frontier_util.h"
 #include "link.h"
@@ -1855,6 +1856,10 @@ static void Detail_RefreshTypeIcons(void)
         type1 = GetBattlerTeraType(battler);
         type2 = type1;
     }
+
+    // Project Jade (G24-h): a "?" until PROF. BIRCH has updated the POKéDEX
+    if (!IsOnPlayerSide(battler) && !JadeBattle_HasTypeAnalysis())
+        type1 = type2 = TYPE_MYSTERY;
 
     s32 windowLeftPx = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) * 8;
     s32 windowTopPx = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) * 8;

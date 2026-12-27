@@ -106,7 +106,7 @@ void JadeEvolve_QueueNotice(struct Pokemon *mon)
 {
     u32 i, personality = GetMonData(mon, MON_DATA_PERSONALITY);
 
-    if (!JadeEvolve_CanEvolve(mon))
+    if (gSaveBlock2Ptr->optionsEvolveNoticeOff || !JadeEvolve_CanEvolve(mon))
         return;
     for (i = 0; i < sNoticeCount; i++)
     {

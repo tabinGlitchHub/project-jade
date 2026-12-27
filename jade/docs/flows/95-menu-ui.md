@@ -246,7 +246,7 @@ flowchart TD
     class NG,M,V,D,R,MOM done
 ```
 
-Code: `JadeAutoRun_WantsToRun` (`src/field_player_avatar.c`), `MENUITEM_AUTORUN` (`src/option_menu.c`),
+Code: `JadeAutoRun_WantsToRun` (`src/field_player_avatar.c`), the AUTO RUN entry in `src/option_menu.c`,
 `optionsAutoRun` (a former padding bit in SaveBlock2: no layout change, old saves load OFF). Tests: `test/jade_auto_run.c`.
 Capture: `jade.py shot bag jade/tools/shot/auto_run.txt`. Wild Pokémon in the overworld notice a running player from any
 side, so sneaking up on one with AUTO RUN on needs B held.
@@ -254,3 +254,182 @@ side, so sneaking up on one with AUTO RUN on needs B held.
 ## Open
 
 - Nothing open for goal 21.
+
+## 9. Grouped Options menu (goal 24, G24-a to k; design approved 2026-12-27)
+
+**Built 2026-12-27:** the tabbed menu with the settings that existed, the new-game steps with the five run settings, and the GAME,
+BATTLE, CONTROLS, DISPLAY and SOUND pages: every approved setting; not playtested by the user.
+
+Code: `src/option_menu.c` (rewritten), `include/option_menu.h`; tab icons from `py jade/tools/options_mock.py export`
+(`graphics/jade/options/`). Tests: `test/jade_options.c`. Captures: `jade.py shot bag jade/tools/shot/options.txt`.
+A setting is one entry in its page's table (label, choices, help per choice, get/set on the save); changes are saved at
+once and B leaves (no CANCEL row). The help box shows the chosen FRAME as a sample. Up from the first row (or Down from the
+last) goes to the tabs, in every button mode. RUN rows and a Hard/Radical BATTLE STYLE are locked.
+
+New-game steps: `src/jade_run_settings.c` (rewritten; same JadeOption entries, on a copy of the choices until the game starts).
+The look of both screens (rows, boxes, stripes) is `src/jade_settings_ui.c`. Hard/Radical lock LEVEL CAP and BATTLE ITEMS and
+the cursor skips them. Try: `jade.py play --newgame` (steps, then Route 101 with a party). Tests: `test/jade_run_settings.c`.
+Captures: `jade.py shot newgame jade/tools/shot/new_game.txt`.
+
+| Run setting | Flag | Read by |
+|---|---|---|
+| LEVEL CAP | `FLAG_JADE_LEVEL_CAP` | `JadeTier_HasLevelCap` → `GetCurrentLevelCap` |
+| PARTY EXP. | `FLAG_JADE_PARTY_EXP` (`I_EXP_SHARE_FLAG`) | `IsGen6ExpShareEnabled` |
+| BATTLE ITEMS (set = off) | `FLAG_JADE_NO_BATTLE_ITEMS` | `JadeTier_BlocksBagVsTrainers` → `IsAllowedToUseBag` |
+| SLEEP CLAUSE | `FLAG_JADE_SLEEP_CLAUSE` (`B_FLAG_SLEEP_CLAUSE`) | `IsSleepClauseEnabled` |
+| INVERSE TYPES | `FLAG_JADE_INVERSE_RUN` | `IsInverseBattle` in `battle_util.c` (with the one-battle flag `B_FLAG_INVERSE_BATTLE`) |
+
+GAME page (G24-f): `src/jade_game_options.c`; SaveBlock2 bits, 0 = as before. Captures in play:
+`jade.py shot holiday jade/tools/shot/options_game.txt` (and `options_nickname.txt` for a catch with SKIP and with ASK).
+
+| Setting | Bit | Read by |
+|---|---|---|
+| FOLLOWER ON/OFF | `optionsFollowerOff` | `UpdateFollowingPokemon`; walking steps for evolutions still count |
+| NICKNAMES ASK/SKIP | `optionsNicknamesSkip` | `BattleScript_TryNicknameCaughtMon`; catches only (gifts still ask), Nuzlocke still names |
+| REPEL ASK/AUTO | `optionsRepelAuto` | `EventScript_SprayWoreOff`; the weakest one in the Bag, Lures too, a short message without a button |
+| EVOLVE NOTICE ON/OFF | `optionsEvolveNoticeOff` | `JadeEvolve_QueueNotice`; the party menu's EVOLVE stays |
+| AUTOSAVE OFF/ON | `optionsAutosave` | below |
+
+```mermaid
+flowchart LR
+    H["nurse, or a heal outside a Center<br/>(Mom, rest stops)"] --> Q["JadeAutosave_Request"]
+    BA["badge fanfare"] --> Q
+    Q --> W{"script over, controls free,<br/>player standing still?"}
+    W -->|"no: wait"| W
+    W -->|"yes"| C{"saved by hand once in this game,<br/>and START has SAVE here?"}
+    C -->|"no"| X["dropped"]
+    C -->|"yes"| SV["message, save, chime<br/>jade_autosave.inc"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class H,BA,Q,W,C,X,SV done
+```
+
+BATTLE page (G24-g): `src/jade_game_options.c`; captures `jade.py shot holiday jade/tools/shot/options_battle.txt`.
+"Seen" and "caught" are the Pokédex's; a species counts as seen from the battle after its first one.
+
+| Setting | Bits | Read by |
+|---|---|---|
+| BATTLE TEXT NORMAL/FAST | `optionsFastBattleText` | `Cmd_waitmessage`, `Cmd_pause`: half the wait; not in link battles |
+| EFFECTIVENESS OFF/SEEN/ALWAYS | `optionsEffectiveness` (0 = SEEN) | `ShouldShowTypeEffectiveness`, the mark beside PP; the move info panel (L) isn't affected |
+| TYPE ICONS OFF/CAUGHT/SEEN/ALWAYS | `optionsTypeIcons` | `src/type_icons.c`: in the corner of the HP box (§10), "?" for a foe the setting hides; an Illusion shows its disguise |
+| FOE HP BAR/PERCENT | `optionsFoeHpPercent` | `battle_interface.c`: a taller box with bar and percentage in single battles; START swaps to it in doubles |
+
+Type analysis is unlocked after the first badge (G24-h): `FLAG_JADE_TYPE_ANALYSIS`, `JadeTypeAnalysis_GetStepScript`,
+`data/scripts/jade_type_analysis.inc`; captures `jade.py shot holiday jade/tools/shot/type_analysis.txt`. The test boots that set the
+badge also set the flag.
+
+```mermaid
+flowchart LR
+    S0["new run<br/>EFFECTIVENESS and TYPE ICONS: OFF, locked<br/>foes' types in the battle info menu: ?"] --> B1["Roxanne beaten:<br/>FLAG_BADGE01_GET"]
+    B1 --> O{"third step in a town,<br/>city or route?"}
+    O -->|"no"| O
+    O -->|"yes"| CALL["the POKéDEX rings: PROF. BIRCH<br/>has updated it"]
+    CALL --> U["FLAG_JADE_TYPE_ANALYSIS<br/>both rows unlocked<br/>(SEEN and OFF unless chosen before)"]
+    OLD["older save with the badge"] --> O
+    U -->|"a lost run starts over"| S0
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class S0,B1,O,CALL,U,OLD done
+```
+
+CONTROLS page (G24-i): captures `jade.py shot holiday jade/tools/shot/options_controls.txt`.
+
+| Setting | Saved as | Read by |
+|---|---|---|
+| BUTTON MODE, AUTO RUN | as before | |
+| BIKE MACH/ACRO | the bike in the Bag itself (`JadeBike_Change`), also the registered one | nothing else: Rydel's shop and this row always agree. Locked without a bike in the Bag and while riding |
+| B IN BATTLE NOTHING/RUN | `optionsBMovesToRun` | `HandleInputChooseAction` in the player and Safari controllers; wild battles only |
+| R IN BATTLE BALL/OFF | `optionsLastBallOff` | `CanThrowLastUsedBall`: no window and no throw |
+
+DISPLAY page (G24-j): captures `jade.py shot holiday jade/tools/shot/options_display.txt`.
+
+| Setting | Bits | Read by |
+|---|---|---|
+| TEXT SPEED, FRAME, POKéMON SIZES | as before | |
+| AUTO TEXT OFF/ON | `optionsAutoText` | A finished page goes on after 150 frames (2.5 s); A and B still work. Pages: `TextPrinterWait*` in `src/text.c`; the last page: `waitbuttonpress` and phone calls. Questions, menus and braille still wait |
+| DAY TINT FULL/SOFT/OFF | `optionsDayTint` | `UpdateTimeOfDay` → `JadeDayTint_Apply`: SOFT halves the tint, OFF draws the day (no lit windows, no lamps). `gTimeOfDay` is unchanged, so encounters, evolutions and night music follow the clock |
+
+SOUND page (G24-k): captures `jade.py shot holiday jade/tools/shot/options_sound.txt`. Two bytes of SaveBlock2's old `filler_90`; 6 are left.
+The volumes are drawn as ten bars and stop at both ends (`isVolume` in the row's entry).
+
+| Setting | Saved as | Read by |
+|---|---|---|
+| OUTPUT | as before | |
+| MUSIC, SOUND EFFECTS 0-10 | `optionsMusicDown`, `optionsEffectsDown` (steps below full) | `TrkVolPitSet` in `src/m4a.c` → `JadeSound_ScaleVolume`: the BGM player, and every other one (effects, cries, short tunes) |
+| LOW HP ALARM ON/ONCE/OFF | `optionsLowHpAlarm` | `HandleLowHpMusicChange` → `JadeSound_StartLowHpAlarm`; ONCE stops it after 150 frames (`JadeSound_Update`, main loop) |
+
+Renders: `py jade/tools/options_mock.py`. Layout A: icon tabs on top, L/R changes page
+(with L=A on, Up from the first row reaches the tabs).
+The stripes slide on both screens (G24-d): their own BG layer, scrolled 1 px every 12 frames and reset after 12 px (one
+period), so the loop is seamless. Preview: `out/options_mock/stripes.gif`.
+
+```mermaid
+flowchart LR
+    OPT["OPTION"] --> G["GAME<br/>built: follower, nicknames, Repel,<br/>evolve notice, autosave"]
+    OPT --> B["BATTLE<br/>built: animations, style, text,<br/>effectiveness, type icons, foe HP"]
+    OPT --> C["CONTROLS<br/>built: button mode, auto run, bike,<br/>B in battle, R in battle"]
+    OPT --> D["DISPLAY<br/>built: text speed, auto text, frame,<br/>Pokémon sizes, day tint"]
+    OPT --> S["SOUND<br/>built: output, music, sound effects,<br/>low HP alarm"]
+    OPT --> R["RUN (read-only)<br/>difficulty, Nuzlocke, DexNav, level cap,<br/>party EXP., battle items, sleep clause, inverse types"]
+    READY -->|"locked for the run"| R
+    NEW["new-game settings (also after a lost run)"] --> S1["1 Difficulty"] -->|"A"| S2["2 Nuzlocke<br/>+ DexNav only when it is on"] -->|"A"| S3["3 Leveling<br/>level cap, party EXP."] -->|"A"| S4["4 Battle rules<br/>battle items, sleep clause, inverse types"] -->|"A"| READY["5 Ready? summary"]
+    S1 -.->|"START skips; B goes back a step"| READY
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    class OPT,G,B,C,D,S,R,NEW,S1,S2,S3,S4,READY done
+```
+
+## 10. HP boxes (goal 26, G26-a to d; built 2026-12-27, not playtested)
+
+```mermaid
+flowchart LR
+    ENG["battle_interface.c<br/>sprites, bar timing"] -->|"SetBar, SetHp, DrawHeader, DrawLowerRow"| BOX["jade_healthbox.c<br/>draws inside the card"]
+    ART["jade/tools/hpbox_art.py"] -->|"cards, colours, signs"| BOX
+    BAR["the bar's sprite callback"] -->|"every 8 frames: types, stat stages, Trainer's party"| BOX
+    BAR -->|"24 frames after a hit"| DRAIN["pale lost HP drains"]
+```
+
+An index card with the types merged into its top right corner, inside the card's outline.
+
+| Part | Single battles | Double battles |
+|---|---|---|
+| Header | name, gender, level (the Mega sign replaces "Lv"), types | the same |
+| Bar | 100 px, marks at 1/2 and 1/4, lost HP pale and then draining | the same, shorter beside a status |
+| Lower row | caught ball, status, stat changes (three dots when more), HP (foe: FOE HP PERCENT) | caught ball and status left of the bar; START swaps bar and number |
+| Below the foe's card | the Trainer's Pokémon, gray once fainted | - |
+
+- Types follow TYPE ICONS and Birch's call (`GetBattlerPublicType` in `src/type_icons.c`); unknown ones show "?". They stay on the
+  card, no longer only while choosing a move. With TYPE ICONS OFF the card is plain.
+- The types are a sprite of their own with one shared palette (`TAG_JADE_BOX_TYPES_PAL`). To make room, the Mega/Tera/Primal palettes
+  now load when first shown instead of in every battle.
+- That sprite is one more per battler, so `MAX_SPRITES` is 68 instead of 64: Gen 3's animations in double battles come close to the
+  limit, and passing it is a crash screen. `JadeBox_Create` raises `gOamLimit` with it.
+- Stat changes are not drawn in link battles. Predicted damage was left out (user); the move info panel (L) has it.
+- Captures (boot `holiday`): `hpbox.txt`, `hpbox_doubles.txt`, `hpbox_trainer.txt`, `hpbox_special.txt`, `hpbox_safari.txt`.
+  Tests: `test/jade_healthbox.c`. New look: edit `hpbox_art.py` and run it; the mock-ups are `hpbar_mock.py`, `hpbox_concepts.py`, `hpbox_dex.py`.
+
+## 11. Weather on screen in battle (G26-e, built 2026-12-27, not playtested)
+
+```mermaid
+flowchart TD
+    W["gBattleWeather, read every frame<br/>(JadeBattleWeather_Update in BattleMainCB2)"] --> K{kind}
+    K -->|rain, heavy rain| R["Emerald's raindrops fall and splash on the field, background a little darker"]
+    K -->|snow, hail| S["flakes or hailstones drift down to the text box"]
+    K -->|sandstorm, strong winds| D["sand grains or wind streaks blow from the right"]
+    K -->|sun, harsh sun, fog| T["the background is tinted; sunlight pulses slowly"]
+    R & S & D --> L{"more than 12 sprite slots free?"}
+    L -->|yes| N["a new particle"]
+    L -->|no| X["none until slots free up"]
+    FULL["a move's animation finds the table full"] -->|"takes a particle's slot"| OK["no crash screen"]
+```
+
+- The user, 2026-12-27: the weather plays all battle long, so the weather icon is gone (`B_SHOW_WEATHER_INDICATOR` FALSE) and
+  the one-off "rain continues" animations of every turn are left out. The turn's message ("Rain continues to fall.") stays.
+- `src/jade_battle_weather.c`. Particles: Emerald's raindrops (`graphics/weather/rain.png`) and `graphics/jade/battle_weather/particles.png`
+  (Emerald's two snowflakes, hail, sand, a wind streak; one palette: the rain's, with sand colours in 9 to 11).
+- Particles stay during move animations. Blizzard in heavy rain peaked at 54 of 68 sprites. When the table is full, `CreateSprite`
+  takes a particle's slot (`JadeBattleWeather_TakeSpriteSlot`, `src/sprite.c`). Checked by filling the table in rain: every slot
+  a particle held was given up, and the game did not crash.
+- The tint changes palettes 2 to 4 (the battle background) only while no fade or animation runs. A redrawn background (after the Bag,
+  or a move that restores it) gets the tint again.
+- They use their own random numbers, so battles play out as before. Off in the test runner (`TESTING`), which still checks the old animations.
+- Captures (boot `holiday`): `battle_weather.txt` (every kind), `battle_weather2.txt` (Blizzard in heavy rain), `battle_weather3.txt`
+  (a full sprite table, the Bag and back).

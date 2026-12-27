@@ -32,6 +32,7 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "item.h"
+#include "jade_game_options.h"
 #include "item_icon.h"
 #include "jade_evolve.h"
 #include "jade_champion.h"
@@ -1787,6 +1788,9 @@ void UpdateTimeOfDay(bool32 updateBlend)
         }
         gTimeOfDay = TIME_DAY;
     }
+
+    if (updateBlend)
+        JadeDayTint_Apply(&gTimeBlend); // Project Jade (G24-j)
 }
 
 #undef MORNING_HOUR_MIDDLE

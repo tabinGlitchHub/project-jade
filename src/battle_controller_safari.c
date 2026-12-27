@@ -8,6 +8,7 @@
 #include "bg.h"
 #include "data.h"
 #include "item_menu.h"
+#include "jade_game_options.h"
 #include "jade_park.h"
 #include "link.h"
 #include "main.h"
@@ -167,7 +168,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
             ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
         }
     }
-    else if (B_QUICK_MOVE_CURSOR_TO_RUN && JOY_NEW(B_BUTTON))
+    else if ((B_QUICK_MOVE_CURSOR_TO_RUN || JadeBattle_BMovesToRun()) && JOY_NEW(B_BUTTON)) // Project Jade (G24-i)
     {
         PlaySE(SE_SELECT);
         ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);

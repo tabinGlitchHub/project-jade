@@ -6,6 +6,7 @@
 #include "field_name_box.h"
 #include "fonts.h"
 #include "m4a.h"
+#include "jade_game_options.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
@@ -1259,6 +1260,18 @@ void SetResultWithButtonPress(bool32 *result)
     }
 }
 
+// Project Jade (G24-j): Options > AUTO TEXT. The arrow stays, because A and B still work.
+static bool32 JadeAutoTextWait(struct TextPrinter *textPrinter)
+{
+    static u32 sLastFrame;
+
+    // With instant text a printer runs many times in one frame.
+    if (!JadeAutoText_IsOn() || sLastFrame == gMain.vblankCounter2)
+        return FALSE;
+    sLastFrame = gMain.vblankCounter2;
+    return ++textPrinter->autoScrollDelay >= JADE_AUTO_TEXT_FRAMES;
+}
+
 bool32 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
 {
     bool32 result = FALSE;
@@ -1272,7 +1285,10 @@ bool32 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
     else
     {
         TextPrinterDrawDownArrow(textPrinter);
+        result = JadeAutoTextWait(textPrinter);
         SetResultWithButtonPress(&result);
+        if (result)
+            textPrinter->autoScrollDelay = 0;
     }
     return result;
 }
@@ -1289,7 +1305,10 @@ bool32 TextPrinterWait(struct TextPrinter *textPrinter)
     }
     else
     {
+        result = JadeAutoTextWait(textPrinter);
         SetResultWithButtonPress(&result);
+        if (result)
+            textPrinter->autoScrollDelay = 0;
     }
     return result;
 }

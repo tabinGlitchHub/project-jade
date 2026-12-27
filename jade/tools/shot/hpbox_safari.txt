@@ -1,0 +1,5 @@
+# The HP boxes in the SAFARI ZONE (goal 26). Boot: holiday.
+150 c extern void EnterSafariMode(u32); extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 1; EnterSafariMode(1); CreateWildMon(SPECIES_PIKACHU, 25); BattleSetup_StartWildBattle();
+750 key A
+1000 dump f1_menu
+1010 exit

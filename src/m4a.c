@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_game_options.h"
 #include "gba/m4a_internal.h"
 #include "global.h"
 
@@ -716,7 +717,7 @@ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *tr
         s32 x;
         s32 y;
 
-        x = (u32)(track->vol * track->volX) >> 5;
+        x = JadeSound_ScaleVolume(mplayInfo, (u32)(track->vol * track->volX) >> 5); // Project Jade (G24-k)
 
         if (track->modT == 1)
             x = (u32)(x * (track->modM + 128)) >> 7;

@@ -143,6 +143,9 @@
   .tabs button.on { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
   .tabs .hrs { font-size: 10px; opacity: .7; }
   .tabs .cnt { font-size: 10px; background: var(--plan); color: #fff; border-radius: 7px; padding: 0 5px; }
+  .tabs.seasons button.on { background: var(--plan); border-color: var(--plan); color: #fff; }
+  .slot.season { border-color: var(--plan); border-style: dashed; background: var(--chg-bg); }
+  .tbl .noseason { font-size: 11px; color: var(--mute); padding: 4px 0; }
   .tnote { margin-bottom: 4px; font-size: 12px; }
   .mapblock { border-top: 1px solid var(--line); padding: 8px 0; }
   .mapblock > h4 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
@@ -287,6 +290,29 @@ const TIMES = ["morning", "day", "evening", "night"];
 const OTHER_TIMES = ["day", "evening", "night"];
 const TIME_LABEL = { morning: "Morning / default", day: "Day", evening: "Evening", night: "Night" };
 let T = "morning";
+// Seasons (goal 27 stage 5, G27-g): summer is Emerald's tables. In spring, autumn and winter a map can swap one
+// species of its land or Surf table for another, at every time of day, same chance and levels.
+// P.wild_seasons[season][map][method][fromSpecies] = toSpecies
+const SEASONS = ["summer", "spring", "autumn", "winter"];
+const SEASON_LABEL = { summer: "Summer (Emerald's)", spring: "Spring", autumn: "Autumn", winter: "Winter" };
+const SEASON_METHODS = ["land_mons", "water_mons"];
+let SEA = "summer";
+function seasonSwaps(map, method, sea = SEA) { return (((P.wild_seasons || {})[sea] || {})[map] || {})[method] || {}; }
+function setSwap(map, method, from, to) {
+  P.wild_seasons = P.wild_seasons || {};
+  const s = P.wild_seasons[SEA] = P.wild_seasons[SEA] || {};
+  s[map] = s[map] || {}; s[map][method] = s[map][method] || {};
+  if (!to || to === from) delete s[map][method][from]; else s[map][method][from] = to;
+  if (!Object.keys(s[map][method]).length) delete s[map][method];
+  if (!Object.keys(s[map]).length) delete s[map];
+  if (!Object.keys(s).length) delete P.wild_seasons[SEA];
+  changed();
+}
+function seasonCount(maps, sea) {
+  let n = 0;
+  for (const m of maps) for (const method of SEASON_METHODS) n += Object.keys(seasonSwaps(m, method, sea)).length;
+  return n;
+}
 function root(time) {  // the placements object for one time of day, created if needed (for writing)
   if (time === "morning") return P.wild;
   return P.wild_times[time] = P.wild_times[time] || {};
@@ -328,11 +354,14 @@ function whereOf(c) {  // map ids where the species is placed or found directly
   }
   for (const s of P.static) if (s.species === c) out.add(s.map);
   for (const m of D.giftMaps[c] || []) if (D.maps[m]) out.add(m);
+  for (const sea of Object.values(P.wild_seasons || {})) for (const map in sea)
+    for (const method in sea[map]) if (Object.values(sea[map][method]).includes(c) && D.maps[map]) out.add(map);
   return out;
 }
 function countChanges() {
   let n = P.static.length + P.items.length;
   for (const [, r] of allRoots()) for (const m in r) for (const t in r[m]) n += Object.keys(r[m][t].slots || {}).length;
+  for (const sea of Object.values(P.wild_seasons || {})) for (const m in sea) for (const t in sea[m]) n += Object.keys(sea[m][t]).length;
   return n;
 }
 
@@ -762,10 +791,18 @@ function renderLoc() {
                           onclick: () => { T = t; renderLoc(); } },
       TIME_LABEL[t], el("span", { class: "hrs" }, D.timeHours[t]), t !== "morning" && n ? el("span", { class: "cnt" }, n) : null);
   }));
+  const seasonTabs = el("div", { class: "tabs seasons" }, SEASONS.map(sea => {
+    const n = sea === "summer" ? 0 : seasonCount(s.maps, sea);
+    return el("button", { class: SEA === sea ? "on" : "", title: sea === "summer" ? "Emerald's tables: edit them here" : `What changes in ${sea}`,
+                          onclick: () => { SEA = sea; renderLoc(); } }, SEASON_LABEL[sea], n ? el("span", { class: "cnt" }, n) : null);
+  }));
+  const seaNote = SEA === "summer" ? null : el("div", { class: "help tnote" },
+    `${SEASON_LABEL[SEA]}: drop a Pokémon on a grass or Surf slot to swap that species on this map in ${SEA}, at every time of day `
+    + "(same chance and levels). × gives the slot back. Fishing and Rock Smash don't change with the seasons.");
   const note = T === "morning"
     ? "Morning tables are the default: the game also uses them at day, evening and night on any map (and for any method) without a table for that time."
     : `${TIME_LABEL[T]} (${D.timeHours[T]}): a map uses its ${T} table where it has one, and its morning table for every other method.`;
-  $("#loc").replaceChildren(el("h2", {}, s.name), tabs, el("div", { class: "help tnote" }, note), ...blocks);
+  $("#loc").replaceChildren(el("h2", {}, s.name), seasonTabs, seaNote, tabs, el("div", { class: "help tnote" }, note), ...blocks);
 }
 function mapBlock(map) {
   const m = D.maps[map];
@@ -792,7 +829,7 @@ function mapBlock(map) {
   return el("div", { class: "mapblock" },
     el("h4", {}, m.label, m.island ? el("span", { class: "isl" }, "Mystery Gift island: opens in-game under decision G3-b") : null),
     tables,
-    missing.length ? el("div", { class: "addtbl" }, el("span", { class: "help" }, T === "morning" ? "Add a table: " : `Add a ${T} table: `),
+    missing.length && SEA === "summer" ? el("div", { class: "addtbl" }, el("span", { class: "help" }, T === "morning" ? "Add a table: " : `Add a ${T} table: `),
       missing.map(method => {
         const morning = T !== "morning" && table(map, method, "morning");
         return el("button", { title: morning ? `Starts as a copy of the morning ${D.methods[method].label} table; change the slots you want` : "Starts empty: every slot needs a Pokémon",
@@ -965,7 +1002,32 @@ function preview(map) {
       el("span", { class: "lg" }, el("i", { style: "background:rgba(40,110,255,.35)" }), "water (Surf)")),
     wrap);
 }
+function seasonTableView(map, method, t) {
+  const def = D.methods[method];
+  if (!SEASON_METHODS.includes(method))
+    return el("div", { class: "tbl" }, el("div", { class: "th" }, el("b", {}, def.label)),
+      el("div", { class: "noseason" }, "The same in every season (Emerald's, as on the summer tab)."));
+  const swaps = seasonSwaps(map, method);
+  const slot = i => {
+    const base = t.mons[i].species, to = base && swaps[base];
+    const e = el("div", { class: `slot${to ? " season" : ""}${base ? "" : " empty"}`,
+                          title: base ? `Drop a Pokémon here: every ${nameOf(base)} on this map is that Pokémon in ${SEA}` : "",
+                          onclick: ev => { if (held && base && !ev.target.classList.contains("x")) setSwap(map, method, base, held);
+                                           else if (!held && (to || base)) select(to || base); } },
+      el("span", { class: "rt" }, def.rates[i] + "%"),
+      to ? el("span", { class: "x", title: `Give ${nameOf(base)} back in ${SEA}`, onclick: () => setSwap(map, method, base, null) }, "×") : null,
+      icon(to || base), el("span", { class: "nm" }, (to || base) ? nameOf(to || base) : "empty"),
+      el("span", { class: "lv" }, `Lv${t.mons[i].min_level}${t.mons[i].max_level !== t.mons[i].min_level ? "-" + t.mons[i].max_level : ""}`),
+      to ? el("span", { class: "was" }, nameOf(base)) : null);
+    if (base) dropTarget(e, c => setSwap(map, method, base, c));
+    return e;
+  };
+  return el("div", { class: "tbl" },
+    el("div", { class: "th" }, el("b", {}, def.label), el("span", {}, `${SEASON_LABEL[SEA]} · encounter rate ${t.rate}`)),
+    el("div", { class: "slots" }, t.mons.map((_, i) => slot(i))));
+}
 function tableView(map, method, t) {
+  if (SEA !== "summer") return seasonTableView(map, method, t);
   const def = D.methods[method];
   const pt = placedTable(map, method);
   const follows = !!(pt && pt.copyOf === "morning" && t.time !== "morning");
@@ -1026,7 +1088,7 @@ function renderAll() { renderHeader(); refreshFilters(); renderList(); renderLoc
 
 (async () => {
   D = await (await fetch("/api/data")).json();
-  P = D.placements; P.wild = P.wild || {}; P.wild_times = P.wild_times || {}; P.static = P.static || []; P.items = P.items || []; cur = D.current;
+  P = D.placements; P.wild_seasons = P.wild_seasons || {}; P.wild = P.wild || {}; P.wild_times = P.wild_times || {}; P.static = P.static || []; P.items = P.items || []; cur = D.current;
   const dl = el("datalist", { id: "itemlist" });
   for (const it of D.items || []) { ITEMS[it.const] = it.name; ITEM_BY_NAME[it.name.toLowerCase()] = ITEM_BY_NAME[it.name.toLowerCase()] || it.const;
                                      dl.append(el("option", { value: it.name })); }
@@ -1040,6 +1102,8 @@ function renderAll() { renderHeader(); refreshFilters(); renderList(); renderLoc
   D.timeHours = D.timeHours || { morning: "4:00-11:00", day: "11:00-18:00", evening: "18:00-21:00", night: "21:00-4:00" };
   $("#saved").textContent = "Loaded";
   renderFilters(); buildMap(); renderAll();
+  const sea = new URLSearchParams(location.search).get("season");  // e.g. ?season=winter#ROUTE101
+  if (SEASONS.includes(sea)) SEA = sea;
   const h = location.hash.slice(1);
   if (D.sections[h]) openSec(h);
 })();

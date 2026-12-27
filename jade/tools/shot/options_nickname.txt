@@ -1,0 +1,40 @@
+# NICKNAMES in the Options menu's GAME page (goal 24, flow 95 §9). Boot: holiday. A Wurmple caught with SKIP (k), then a Zigzagoon with ASK (n).
+150 c extern bool32 AddBagItem(enum Item, u16); extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); gSaveBlock2Ptr->optionsNicknamesSkip = TRUE; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; AddBagItem(ITEM_MASTER_BALL, 1); gBagPosition.pocket = POCKET_POKE_BALLS; CreateWildMon(SPECIES_WURMPLE, 5); BattleSetup_StartWildBattle();
+750 key A
+890 key DPAD_RIGHT
+900 key A
+1010 key A
+1040 key A
+1250 key A
+1320 dump k01
+1330 key A
+1400 dump k02
+1410 key A
+1480 dump k03
+1490 key A
+1560 dump k04
+1570 key A
+1640 dump k05
+1650 key A
+1720 dump k06
+1740 key A
+1900 dump k07_field
+2000 c extern bool32 AddBagItem(enum Item, u16); extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); gSaveBlock2Ptr->optionsNicknamesSkip = FALSE; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; AddBagItem(ITEM_MASTER_BALL, 1); gBagPosition.pocket = POCKET_POKE_BALLS; CreateWildMon(SPECIES_ZIGZAGOON, 5); BattleSetup_StartWildBattle();
+2600 key A
+2740 key DPAD_RIGHT
+2750 key A
+2860 key A
+2890 key A
+3100 key A
+3170 dump n01
+3180 key A
+3250 dump n02
+3260 key A
+3330 dump n03
+3340 key A
+3410 dump n04
+3420 key A
+3490 dump n05
+3500 key A
+3570 dump n06
+3600 exit

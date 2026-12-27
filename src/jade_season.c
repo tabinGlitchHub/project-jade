@@ -26,6 +26,7 @@
 #include "rtc.h"
 #include "siirtc.h"
 #include "constants/rgb.h"
+#include "wild_encounter.h"
 
 // Project Jade, goal 27: seasons. The clock's date gives a new game its first season, every second Badge moves it on by
 // one, and once the player is champion so do every 15,000 steps. Maps outdoors are drawn in the season's colours: the
@@ -935,4 +936,46 @@ const u16 *JadeSeason_GetBattlePalette(u32 environment, const u16 *palette)
         return JadeSeason_ArePondsFrozen() ? sBattlePalette_FrozenPond : sBattlePalettes_PondWater[season];
     }
     return palette;
+}
+
+// ---------------------------------------------------------------- stage 5: wild Pokemon (G27-g)
+// In spring, autumn and winter some maps swap one species of their land or Surf table for a seasonal one, at the
+// same chance and levels, at every time of day. Summer is Emerald's. The list is made by `jade.py placements apply`
+// from jade/input/placements.json ("wild_seasons", edited in the placer's season tabs).
+struct JadeSeasonWild
+{
+    u8 season;
+    u8 mapGroup;
+    u8 mapNum;
+    bool8 water;
+    u16 from;
+    u16 to;
+};
+
+#include "data/jade_season_wild.h"
+
+u32 JadeSeason_GetWildSpeciesAt(u32 species, u32 mapGroup, u32 mapNum, u32 area, enum JadeSeason season)
+{
+    bool32 water;
+
+    if (area == WILD_AREA_LAND)
+        water = FALSE;
+    else if (area == WILD_AREA_WATER)
+        water = TRUE;
+    else
+        return species;
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSeasonWild); i++)
+    {
+        const struct JadeSeasonWild *e = &sJadeSeasonWild[i];
+
+        if (e->from == species && e->season == season && e->mapNum == mapNum && e->mapGroup == mapGroup && e->water == water)
+            return e->to;
+    }
+    return species;
+}
+
+u32 JadeSeason_GetWildSpeciesHere(u32 species, u32 area)
+{
+    return JadeSeason_GetWildSpeciesAt(species, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                                       area, JadeSeason_GetShown());
 }

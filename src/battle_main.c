@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_battle_weather.h"
 #include "jade_season.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1750,6 +1751,7 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    JadeBattleWeather_Update(); // Project Jade (flow 95 §11): the weather stays on screen
     AnimateSprites();
     JadeSize_SyncBattleSprites(); // Project Jade (goal 23): the battlers' sizes
     BuildOamBuffer();
@@ -2827,6 +2829,7 @@ static void BattleStartClearSetData(void)
     gEffectBattler = 0;
     gBattlerAbility = 0;
     gBattleWeather = 0;
+    JadeBattleWeather_Reset(); // Project Jade (flow 95 §11)
     gHitMarker = 0;
 
     if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
@@ -3477,7 +3480,6 @@ static void TryDoEventsBeforeFirstTurn(void)
     switch (gBattleStruct->eventState.beforeFirstTurn)
     {
     case FIRST_TURN_EVENTS_START:
-        LoadIndicatorSpritesGfx();
         // Set invalid mons as absent(for example when starting a double battle with only one Pokémon).
         if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
         {

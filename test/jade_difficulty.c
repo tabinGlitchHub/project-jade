@@ -177,7 +177,7 @@ TEST("Difficulty: Hard and Radical force Set style and block the bag in trainer 
 
 TEST("Settings screen: the chosen difficulty and Nuzlocke are applied once, after the new-game wipe")
 {
-    JadeRunSettings_SetPending(DIFFICULTY_RADICAL, TRUE, TRUE);
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_RADICAL, .nuzlocke = TRUE});
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_RADICAL);
@@ -189,42 +189,11 @@ TEST("Settings screen: the chosen difficulty and Nuzlocke are applied once, afte
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_NORMAL);
 
-    JadeRunSettings_SetPending(DIFFICULTY_EASY, FALSE, TRUE);
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_EASY});
     JadeRunSettings_ApplyPending();
     EXPECT_EQ(GetCurrentDifficultyLevel(), DIFFICULTY_EASY);
     EXPECT(!JadeRun_IsNuzlocke());
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
-}
-
-TEST("Settings screen: every help line fits its box")
-{
-    const u32 maxWidth = 26 * 8 - 8; // window width minus the left margin
-    const struct JadeRunSettingsHelp *help;
-
-    for (u32 tier = DIFFICULTY_EASY; tier <= DIFFICULTY_RADICAL; tier++)
-    {
-        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_DIFFICULTY, tier);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
-    }
-    for (u32 on = 0; on < 2; on++)
-    {
-        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_NUZLOCKE, on);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
-    }
-    for (u32 value = 0; value <= JADE_DEXNAV_HELP_ALWAYS_ON; value++) // off, on, on without Nuzlocke (G14)
-    {
-        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_DEXNAV, value);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
-    }
-    for (u32 nextRun = 0; nextRun < 2; nextRun++) // a new game, or the run after a lost one (goal 5b)
-    {
-        help = JadeRunSettings_GetHelp(JADE_RUN_ROW_START, nextRun);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line1, 0), maxWidth);
-        EXPECT_LE(GetStringWidth(FONT_NORMAL, help->line2, 0), maxWidth);
-    }
 }
 
 // A dialogue box message: every line fits the 27-tile box with room for the down arrow after it, and
@@ -301,15 +270,15 @@ TEST("Options menu: the read-only rows fit, and A's dialogue box fits for every 
 
 TEST("Settings screen: DexNav can only be switched off in a Nuzlocke run (G14)")
 {
-    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE, FALSE);
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_NORMAL, .nuzlocke = TRUE, .dexNavOff = TRUE});
     JadeRunSettings_ApplyPending();
     EXPECT(FlagGet(FLAG_JADE_DEXNAV_OFF));
 
-    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, TRUE, TRUE);
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_NORMAL, .nuzlocke = TRUE});
     JadeRunSettings_ApplyPending();
     EXPECT(!FlagGet(FLAG_JADE_DEXNAV_OFF));
 
-    JadeRunSettings_SetPending(DIFFICULTY_NORMAL, FALSE, FALSE); // the row shows ON without Nuzlocke
+    JadeRunSettings_SetPending(&(struct JadeRunSettings){.difficulty = DIFFICULTY_NORMAL, .dexNavOff = TRUE}); // the row shows ON without Nuzlocke
     JadeRunSettings_ApplyPending();
     EXPECT(!FlagGet(FLAG_JADE_DEXNAV_OFF));
     FlagClear(FLAG_JADE_NUZLOCKE);

@@ -5,6 +5,7 @@
 #include "battle_gimmick.h"
 #include "decompress.h"
 #include "graphics.h"
+#include "jade_game_options.h"
 #include "pokedex.h"
 #include "sprite.h"
 #include "type_icons.h"
@@ -14,9 +15,6 @@ static void LoadTypeIconsPerBattler(enum BattlerId, u32);
 
 static bool32 UseDoubleBattleCoords(u32);
 
-static enum Type GetMonPublicType(enum BattlerId, u32);
-static bool32 ShouldHideUncaughtType(enum Species species);
-static bool32 ShouldHideUnseenType(enum Species species);
 static enum Type GetMonDefensiveTeraType(struct Pokemon *, struct Pokemon *, enum BattlerId, u32, enum Species, enum Species);
 static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *, enum Species, enum BattlerId);
 
@@ -236,11 +234,7 @@ void LoadTypeIcons(enum BattlerId battler)
 {
     u32 position;
 
-    struct Pokemon* mon = GetBattlerMon(battler);
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-
-    if (B_SHOW_TYPES == SHOW_TYPES_NEVER
-        || (B_SHOW_TYPES == SHOW_TYPES_SEEN && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN)))
+    if (gSaveBlock2Ptr->optionsTypeIcons == JADE_TYPE_ICONS_OFF) // Project Jade (goal 24): Options > TYPE ICONS
         return;
 
     LoadTypeSpritesAndPalettes();
@@ -271,7 +265,7 @@ static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
         return;
 
     for (typeNum = 0; typeNum < 2; ++typeNum)
-        types[typeNum] = GetMonPublicType(battlerId, typeNum);
+        types[typeNum] = GetBattlerPublicType(battlerId, typeNum);
 
     for (typeNum = 0; typeNum < 2; ++typeNum)
         CreateSpriteFromType(position, useDoubleBattleCoords, types, typeNum, battler);
@@ -291,18 +285,19 @@ static bool32 UseDoubleBattleCoords(u32 position)
     return TRUE;
 }
 
-static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
+enum Type GetBattlerPublicType(enum BattlerId battlerId, u32 typeNum)
 {
     struct Pokemon *mon = GetBattlerMon(battlerId);
     enum Species monSpecies = GetMonData(mon,MON_DATA_SPECIES,NULL);
     struct Pokemon *monIllusion;
     enum Species illusionSpecies;
 
-    if (ShouldHideUncaughtType(monSpecies) || ShouldHideUnseenType(monSpecies))
-        return TYPE_MYSTERY;
-
     monIllusion = GetIllusionMonPtr(battlerId);
-    illusionSpecies = GetMonData(monIllusion,MON_DATA_SPECIES,NULL);
+    illusionSpecies = monIllusion != NULL ? GetMonData(monIllusion,MON_DATA_SPECIES,NULL) : SPECIES_NONE;
+
+    // Project Jade: the POKéDEX check looks at the disguise, or the "?" would give an Illusion away.
+    if (!IsOnPlayerSide(battlerId) && !JadeBattle_ShowsTypes(monIllusion != NULL ? illusionSpecies : monSpecies))
+        return TYPE_MYSTERY;
 
     if (GetActiveGimmick(battlerId) == GIMMICK_TERA)
         return GetMonDefensiveTeraType(mon,monIllusion,battlerId,typeNum,illusionSpecies,monSpecies);
@@ -311,28 +306,6 @@ static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
         return GetSpeciesType(illusionSpecies, typeNum);
 
     return gBattleMons[battlerId].types[typeNum];
-}
-
-static bool32 ShouldHideUncaughtType(enum Species species)
-{
-    if (B_SHOW_TYPES != SHOW_TYPES_CAUGHT)
-        return FALSE;
-
-    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
-        return FALSE;
-
-    return TRUE;
-}
-
-static bool32 ShouldHideUnseenType(enum Species species)
-{
-    if (B_SHOW_TYPES != SHOW_TYPES_SEEN)
-        return FALSE;
-
-    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
-        return FALSE;
-
-    return TRUE;
 }
 
 static enum Type GetMonDefensiveTeraType(struct Pokemon *mon, struct Pokemon *monIllusion, enum BattlerId battlerId, u32 typeNum, enum Species illusionSpecies, enum Species monSpecies)

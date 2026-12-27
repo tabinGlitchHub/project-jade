@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_season.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -564,7 +565,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+    CreateWildMon(JadeSeason_GetWildSpeciesHere(wildMonInfo->wildPokemon[wildMonIndex].species, area), level); // Project Jade (G27-g): the season's
     return TRUE;
 }
 
@@ -1034,22 +1035,22 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
         return SPECIES_NONE;
     // Land Pokémon
     else if (landMonsInfo != NULL && waterMonsInfo == NULL)
-        return landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+        return JadeSeason_GetWildSpeciesHere(landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species, WILD_AREA_LAND);
     // Water Pokémon
     else if (landMonsInfo == NULL && waterMonsInfo != NULL)
     {
         *isWaterMon = TRUE;
-        return waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+        return JadeSeason_GetWildSpeciesHere(waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species, WILD_AREA_WATER);
     }
     // Either land or water Pokémon
     if ((Random() % 100) < 80)
     {
-        return landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+        return JadeSeason_GetWildSpeciesHere(landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species, WILD_AREA_LAND);
     }
     else
     {
         *isWaterMon = TRUE;
-        return waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+        return JadeSeason_GetWildSpeciesHere(waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species, WILD_AREA_WATER);
     }
 }
 
@@ -1065,7 +1066,7 @@ u16 GetLocalWaterMon(void)
         const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
 
         if (waterMonsInfo)
-            return waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+            return JadeSeason_GetWildSpeciesHere(waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species, WILD_AREA_WATER);
     }
     return SPECIES_NONE;
 }

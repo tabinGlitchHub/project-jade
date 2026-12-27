@@ -5,6 +5,7 @@
 #include "battle_anim_speed.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
+#include "jade_game_options.h"
 #include "jade_move_info.h"
 #include "battle_dome.h"
 #include "battle_interface.h"
@@ -401,7 +402,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_CANCEL_PARTNER, 0);
             BtlController_Complete(battler);
         }
-        else if (B_QUICK_MOVE_CURSOR_TO_RUN)
+        else if (JOY_NEW(B_BUTTON) && (B_QUICK_MOVE_CURSOR_TO_RUN || JadeBattle_BMovesToRun())) // Project Jade (G24-i)
         {
             if (!IsTrainerBattle()) // If wild battle, pressing B moves cursor to "Run".
             {
@@ -2156,7 +2157,6 @@ void PlayerHandleChooseMove(enum BattlerId battler)
 
 void InitMoveSelectionsVarsAndStrings(enum BattlerId battler)
 {
-    LoadTypeIcons(battler);
     MoveSelectionDisplayMoveNames(battler);
     gMultiUsePlayerCursor = 0xFF;
     MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
@@ -2395,13 +2395,7 @@ static bool32 ShouldShowTypeEffectiveness(u32 targetId)
     if (IsGhostBattleWithoutScope())
         return FALSE;
 
-    if (B_SHOW_EFFECTIVENESS == SHOW_EFFECTIVENESS_CAUGHT)
-        return GetSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[targetId].species), FLAG_GET_CAUGHT);
-
-    if (B_SHOW_EFFECTIVENESS == SHOW_EFFECTIVENESS_SEEN)
-        return GetSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[targetId].species), FLAG_GET_SEEN);
-
-    return TRUE;
+    return JadeBattle_ShowsEffectiveness(gBattleMons[targetId].species); // Project Jade (goal 24): Options > EFFECTIVENESS
 }
 
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_battle_weather.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -16,6 +17,7 @@
 #include "item.h"
 #include "item_menu.h"
 #include "jade_champion.h"
+#include "jade_game_options.h"
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
 #include "jade_theta.h"
@@ -1209,7 +1211,7 @@ static void Cmd_waitmessage(void)
         }
         else
         {
-            u16 toWait = cmd->time;
+            u16 toWait = JadeBattle_GetMessageWait(cmd->time); // Project Jade (goal 24): Options > BATTLE TEXT
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)
@@ -2465,7 +2467,7 @@ static void Cmd_pause(void)
 
     if (gBattleControllerExecFlags == 0)
     {
-        u16 value = cmd->frames;
+        u16 value = JadeBattle_GetMessageWait(cmd->frames); // Project Jade (goal 24)
         if (gTestRunnerHeadless)
             gPauseCounterBattle = value;
         if (++gPauseCounterBattle >= value)
@@ -2619,6 +2621,11 @@ static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, 
           || animId == B_ANIM_SNOW_CONTINUES
           || animId == B_ANIM_FOG_CONTINUES)
     {
+        if (JadeBattleWeather_ReplacesWeatherAnims()) // Project Jade (flow 95 §11): the weather is always on screen
+        {
+            gBattlescriptCurrInstr = nextInstr;
+            return;
+        }
         BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, *argPtr);
         MarkBattlerForControllerExec(battler);
         gBattlescriptCurrInstr = nextInstr;
@@ -6317,6 +6324,22 @@ static void Cmd_trygivecaughtmonnick(void)
         gBattleCommunication[MULTIUSE_STATE] = 0;
         gBattlescriptCurrInstr = cmd->nextInstr;
         break;
+    }
+}
+
+// Project Jade (goal 24): NICKNAMES SKIP goes straight to givecaughtmon, as answering NO does.
+void BS_JadeJumpIfNicknameSkipped(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+
+    if (JadeGame_SkipsCatchNickname())
+    {
+        gBattleCommunication[MULTIUSE_STATE] = 0;
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
+    else
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }
 

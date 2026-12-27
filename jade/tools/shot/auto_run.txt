@@ -1,12 +1,9 @@
-# AUTO RUN (G21-i) on the `play --bag` boot: the option row, then walking and running with it on.
+# AUTO RUN (G21-i) on the `play --bag` boot: the option row (CONTROLS page), then walking and running with it on.
 150 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitOptionMenu(void); gMain.savedCallback = CB2_ReturnToField; SetMainCallback2(CB2_InitOptionMenu); }
 200 dump f00_options
-210 key DPAD_DOWN
-220 key DPAD_DOWN
-230 key DPAD_DOWN
-240 key DPAD_DOWN
-250 key DPAD_DOWN
-260 key DPAD_DOWN
+205 key R
+215 key R
+225 key DPAD_DOWN
 270 dump f01_row_off
 280 key DPAD_RIGHT
 295 dump f02_row_on

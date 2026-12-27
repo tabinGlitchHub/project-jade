@@ -8,9 +8,9 @@ All rules agreed 2026-12-07 (D3, D4, Q-a, Q-b, Q-c, Q-d, P-1, P-2); park details
 ```mermaid
 flowchart TD
     NG["New Game"] --> IN["Birch intro: name, gender"]
-    IN --> SM["Settings screen<br/>jade_run_settings.c<br/>Difficulty: Easy / Normal / Hard / Radical<br/>Nuzlocke: Off / On<br/>DexNav: Off / On (Off only with Nuzlocke, G14)"]
+    IN --> SM["Settings in steps (G24-c)<br/>jade_run_settings.c<br/>1 Difficulty: Easy / Normal / Hard / Radical<br/>2 Nuzlocke, DexNav (only with Nuzlocke, G14)<br/>3 Level cap, party EXP.<br/>4 Battle items, sleep clause, inverse types<br/>5 Summary"]
     SM --> NGI["NewGameInitData<br/>new_game.c (wipes the save)"]
-    NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE,<br/>DexNav off → FLAG_JADE_DEXNAV_OFF<br/>locked for the whole run"]
+    NGI --> LK["JadeRunSettings_ApplyPending:<br/>tier → VAR_JADE_DIFFICULTY, Nuzlocke → FLAG_JADE_NUZLOCKE,<br/>DexNav off → FLAG_JADE_DEXNAV_OFF,<br/>the five others → a flag each (flow 95 §9)<br/>locked for the whole run"]
     LK --> TR["Moving truck → Littleroot"]
     TR -->|"optional, any time,<br/>map always open"| PARK["Littleroot park → C<br/>house west of Littleroot"]
     TR --> R101["Route 101: Birch event,<br/>pick starter<br/>battle_setup.c: CB2_GiveStarter"]
@@ -43,9 +43,9 @@ flowchart TD
     TX --> NOGIFT["Never logged: starter, gifts,<br/>trades, eggs, fossils<br/>(they never pass through a ball catch)"]
     TX --> CLR["Clear run catch log<br/>mark the run lost (SaveBlock3)"]
     CLR --> SAVE1["Save at once<br/>a reset can't undo the loss"]
-    SAVE1 --> END["'Your journey ends' text<br/>black screen, jade_run_settings.c:<br/>CB2_JadeRunLost"]
+    SAVE1 --> END["'Your journey ends' text<br/>black screen, with the park page if<br/>the run caught anything; jade_run_settings.c:<br/>CB2_JadeRunLost"]
     CONT["Continue on a save<br/>of a lost run"] --> END
-    END --> SM2["NEXT RUN SETTINGS<br/>Nuzlocke On/Off + difficulty<br/>start from the lost run's"]
+    END --> SM2["The same steps, starting<br/>from the lost run's settings"]
     SM2 --> RST["Run reset = NewGameInitData, but keep:<br/>name, gender, trainer ID, options,<br/>park list<br/>Reset: items, money, flags, vars,<br/>badges, Pokédex, party, PC, Hall of Fame"]
     RST --> SKIP["Intro skipped (N-6)<br/>jade_nuzlocke.inc: truck, Mom, clock,<br/>TV, rival met; clock keeps its time"]
     SKIP --> SAVE2["Save at once (N-4)<br/>Continue on it: same spot"]

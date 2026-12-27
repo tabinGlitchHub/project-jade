@@ -948,6 +948,12 @@ def cmd_route(a):
             print(f"    {sp:<26} {pct:>3}%  Lv{lo}-{hi}")
     if not found:
         sys.exit(f"no encounter table for {key}")
+    pl = ROOT / "jade" / "input" / "placements.json"  # goal 27 stage 5: the seasons' swaps (G27-g)
+    seasons = json.loads(pl.read_text(encoding="utf-8")).get("wild_seasons", {}) if pl.exists() else {}
+    for season, maps in seasons.items():
+        for method, swaps in maps.get(key, {}).items():
+            for a, b in swaps.items():
+                print(f"  {season}: {a} -> {b} ({METHOD_LABEL.get(method, method)}, every time of day)")
 
 
 def cmd_avail(a):
@@ -1254,7 +1260,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1276,6 +1282,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     mail: Route 101 with the Mail Box, a Delibird delivery every 10 steps (G22).
     holiday: Oldale's Pokémon Center below the nurse, each talk the next holiday's gift (G22-e).
     sizes: Route 101, a party of fixed sizes, straight into a double battle against an XL Aggron and an S Natu (goal 23).
+    newgame: the new-game settings steps, then Route 101 with the bag boot's party to try them (G24-c).
     evolve: Route 101, straight into a weak wild battle that takes Bulbasaur and Charmander to Lv16 (G21-d).
     cozmo: Route 114 below Meteor Falls, the game cleared, Prof. Cozmo's call one step away (G10-k, Theta chapter T1).
     spacecenter / briefing: the Space Center 1F below the stairs, with the sample to hand over (T2) / the briefing ahead (T3).
@@ -1539,6 +1546,8 @@ def main():
                    help="new game on Route 117 below the Day-Care man with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)")
     p.add_argument("--holiday", action="store_true",
                    help="new game in Oldale's Pokémon Center: each talk with the nurse gives the next holiday's gift (G22-e)")
+    p.add_argument("--newgame", action="store_true",
+                   help="open on the new-game settings steps, then Route 101 with the bag boot's party to try them (G24-c)")
     p.add_argument("--sizes", action="store_true",
                    help="boot into a double battle with a party of fixed sizes against XL and S foes: Pokémon sizes (goal 23)")
     p.add_argument("--evolve", action="store_true",

@@ -1390,11 +1390,11 @@
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
 
 #define FLAG_JADE_THETA_BATTLE                      (SYSTEM_FLAGS + 0x21) // Project Jade (G10-k, T7): the Theta-Deoxys battle (1% floor, any ball catches there); set and cleared by jade_theta.c
-#define FLAG_UNUSED_0x882                           (SYSTEM_FLAGS + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x883                           (SYSTEM_FLAGS + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x884                           (SYSTEM_FLAGS + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x885                           (SYSTEM_FLAGS + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
+#define FLAG_JADE_LEVEL_CAP                         (SYSTEM_FLAGS + 0x22) // Project Jade (G24-c), a run setting: level cap chosen (HARD and RADICAL always have one)
+#define FLAG_JADE_PARTY_EXP                         (SYSTEM_FLAGS + 0x23) // Project Jade (G24-c), a run setting: I_EXP_SHARE_FLAG; the whole party gets Exp. Points
+#define FLAG_JADE_SLEEP_CLAUSE                      (SYSTEM_FLAGS + 0x24) // Project Jade (G24-c), a run setting: B_FLAG_SLEEP_CLAUSE
+#define FLAG_JADE_NO_BATTLE_ITEMS                   (SYSTEM_FLAGS + 0x25) // Project Jade (G24-c), a run setting: no bag in trainer battles (always so on HARD and RADICAL)
+#define FLAG_JADE_INVERSE_RUN                       (SYSTEM_FLAGS + 0x26) // Project Jade (G24-c), a run setting: every battle uses the inverted type chart
 #define FLAG_UNUSED_0x887                           (SYSTEM_FLAGS + 0x27) // Unused Flag
 
 #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)
@@ -1405,7 +1405,7 @@
 #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C) // Unused Flag
 #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
 
-#define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
+#define FLAG_JADE_TYPE_ANALYSIS                     (SYSTEM_FLAGS + 0x2E) // Project Jade (G24-h): PROF. BIRCH has updated the POKéDEX to analyse types in battle
 #define FLAG_UNUSED_0x88F                           (SYSTEM_FLAGS + 0x2F) // Unused Flag
 
 #define FLAG_SYS_TV_HOME                            (SYSTEM_FLAGS + 0x30)

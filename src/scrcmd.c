@@ -16,6 +16,7 @@
 #include "field_door.h"
 #include "field_effect.h"
 #include "field_move.h"
+#include "jade_game_options.h"
 #include "jade_hm.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
@@ -1766,12 +1767,17 @@ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
     return FALSE;
 }
 
+static EWRAM_DATA bool8 sBrailleOnScreen = FALSE; // AUTO TEXT must not close a puzzle's text
+
 static bool8 WaitForAorBPress(void)
 {
-    if (JOY_NEW(A_BUTTON))
+    if (!sBrailleOnScreen && JadeAutoText_IsWaitOver()) // Project Jade (G24-j)
         return TRUE;
-    if (JOY_NEW(B_BUTTON))
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        sBrailleOnScreen = FALSE;
         return TRUE;
+    }
     return FALSE;
 }
 
@@ -1779,6 +1785,7 @@ bool8 ScrCmd_waitbuttonpress(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
+    JadeAutoText_ResetWait();
     SetupNativeScript(ctx, WaitForAorBPress);
     return TRUE;
 }
@@ -2044,6 +2051,7 @@ bool8 ScrCmd_showcontestpainting(struct ScriptContext *ctx)
 bool8 ScrCmd_braillemessage(struct ScriptContext *ctx)
 {
     u8 *ptr = (u8 *)ScriptReadWord(ctx);
+    sBrailleOnScreen = TRUE;
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
@@ -2102,6 +2110,7 @@ bool8 ScrCmd_closebraillemessage(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
+    sBrailleOnScreen = FALSE;
     CloseBrailleWindow();
     return FALSE;
 }

@@ -12,6 +12,7 @@
 #include "battle_setup.h"
 #include "field_weather.h"
 #include "constants/trainers.h"
+#include "wild_encounter.h"
 
 // Project Jade, goal 27: when seasons change.
 
@@ -232,4 +233,24 @@ TEST("Seasons: wild battles and everyday trainers start in the season's weather,
     gWeatherPtr->currWeather = currWeather;
     EXPECT_EQ(wild, WEATHER_SNOW);
     EXPECT_EQ(ownWeather, WEATHER_SNOW);
+}
+
+TEST("Seasons: Route 101's Wurmple are Swinub in winter, and summer keeps Emerald's Pokemon")
+{
+    struct MapHeader header = gMapHeader;
+    u32 area, from, expected;
+    enum JadeSeason season;
+    PARAMETRIZE { season = JADE_WINTER; area = WILD_AREA_LAND;    from = SPECIES_WURMPLE; expected = SPECIES_SWINUB; }
+    PARAMETRIZE { season = JADE_SPRING; area = WILD_AREA_LAND;    from = SPECIES_WURMPLE; expected = SPECIES_WURMPLE; }
+    PARAMETRIZE { season = JADE_SUMMER; area = WILD_AREA_LAND;    from = SPECIES_WURMPLE; expected = SPECIES_WURMPLE; }
+    PARAMETRIZE { season = JADE_WINTER; area = WILD_AREA_FISHING; from = SPECIES_WURMPLE; expected = SPECIES_WURMPLE; } // fishing never changes
+    PARAMETRIZE { season = JADE_WINTER; area = WILD_AREA_WATER;   from = SPECIES_WURMPLE; expected = SPECIES_WURMPLE; }
+
+    LoadMapInSeason(MAP_ROUTE101, season, 0, 0);
+    u32 here = JadeSeason_GetWildSpeciesHere(from, area);
+    u32 at = JadeSeason_GetWildSpeciesAt(from, MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), area, season);
+    LoadMapInSeason(MAP_ROUTE102, JADE_SUMMER, 0, 0);
+    gMapHeader = header;
+    EXPECT_EQ(here, expected);
+    EXPECT_EQ(at, expected);
 }

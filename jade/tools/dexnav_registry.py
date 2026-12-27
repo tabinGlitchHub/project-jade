@@ -61,10 +61,11 @@ def existing_slots() -> list[str]:
     return [found[i] for i in range(1, len(found) + 1)]
 
 
-def updated_slots(wild_json_text: str) -> tuple[list[str], list[str]]:
-    """(all slots, the ones added now). Existing slots keep their place; new species are appended in name order."""
+def updated_slots(wild_json_text: str, extra: set[str] = frozenset()) -> tuple[list[str], list[str]]:
+    """(all slots, the ones added now). Existing slots keep their place; new species are appended in name order.
+    extra: species that only appear in some seasons (G27-g)."""
     old = existing_slots()
-    new = sorted(dexnav_species(wild_json_text) - set(old))
+    new = sorted((dexnav_species(wild_json_text) | set(extra)) - set(old))
     slots = old + new
     if len(slots) > capacity():
         raise RegistryError(f"{len(slots)} DexNav slots needed, JADE_DEXNAV_SLOTS is {capacity()}: raising it grows "
@@ -83,9 +84,9 @@ def header_text(slots: list[str]) -> str:
     return "\n".join(lines)
 
 
-def files(wild_json_text: str) -> tuple[dict[Path, str], list[str]]:
+def files(wild_json_text: str, extra: set[str] = frozenset()) -> tuple[dict[Path, str], list[str]]:
     """{path: text} for the header, and the species added now."""
-    slots, new = updated_slots(wild_json_text)
+    slots, new = updated_slots(wild_json_text, extra)
     return {HEADER: header_text(slots)}, new
 
 

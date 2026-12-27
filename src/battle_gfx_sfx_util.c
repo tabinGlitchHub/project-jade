@@ -30,6 +30,8 @@
 #include "constants/battle_palace.h"
 #include "constants/battle_move_effects.h"
 #include "constants/event_objects.h" // only for SHADOW_SIZE constants
+#include "jade_game_options.h"
+#include "jade_healthbox.h"
 #include "jade_size.h"
 
 // this file's functions
@@ -45,11 +47,6 @@ static void ClearSpritesBattlerHealthboxAnimData(void);
 static const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox =
 {
     gHealthboxSinglesPlayerGfx, 0x1000, TAG_HEALTHBOX_PLAYER1_TILE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentHealthbox =
-{
-    gHealthboxSinglesOpponentGfx, 0x1000, TAG_HEALTHBOX_OPPONENT1_TILE
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentLargeHealthbox =
@@ -76,16 +73,10 @@ static const struct CompressedSpriteSheet sSpriteSheet_SafariHealthbox =
 
 static const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_COUNT] =
 {
-    {gBlankGfxCompressed, 0x0100, TAG_HEALTHBAR_PLAYER1_TILE},
-    {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT1_TILE},
-    {gBlankGfxCompressed, 0x0100, TAG_HEALTHBAR_PLAYER2_TILE},
-    {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT2_TILE}
-};
-
-const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] =
-{
-    {gBattleInterface_BallStatusBarPal, TAG_HEALTHBOX_PAL},
-    {gBattleInterface_BallDisplayPal, TAG_HEALTHBAR_PAL}
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_PLAYER1_TILE},
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT1_TILE},
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_PLAYER2_TILE},
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT2_TILE}
 };
 
 const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
@@ -714,8 +705,7 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
 {
     if (state == 1)
     {
-        LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[0]);
-        LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[1]);
+        JadeBox_LoadPalettes();
         CategoryIcons_LoadSpritesGfx();
     }
 
@@ -746,7 +736,7 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
         case 4:
             if (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)) == BATTLE_COORDS_SINGLES)
             {
-                spriteSheet = B_HP_PERCENTAGE_DISPLAY ? &sSpriteSheet_SinglesOpponentLargeHealthbox : &sSpriteSheet_SinglesOpponentHealthbox;
+                spriteSheet = &sSpriteSheet_SinglesOpponentLargeHealthbox;
             }
             else
             {
@@ -774,7 +764,7 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
             spriteSheet = HasAnyBattleFlags(BATTLE_TYPE_SAFARI) ? &sSpriteSheet_SafariHealthbox : &sSpriteSheet_SinglesPlayerHealthbox;
             break;
         case 3:
-            spriteSheet = B_HP_PERCENTAGE_DISPLAY ? &sSpriteSheet_SinglesOpponentLargeHealthbox : &sSpriteSheet_SinglesOpponentHealthbox;
+            spriteSheet = &sSpriteSheet_SinglesOpponentLargeHealthbox;
             break;
         case 4:
         case 5:
@@ -1058,7 +1048,7 @@ void HandleLowHpMusicChange(struct Pokemon *mon, enum BattlerId battler)
         if (!gBattleSpritesDataPtr->battlerData[battler].lowHpSong)
         {
             if (!gBattleSpritesDataPtr->battlerData[GetPartnerBattler(battler)].lowHpSong)
-                PlaySE(SE_LOW_HEALTH);
+                JadeSound_StartLowHpAlarm(); // Project Jade (G24-k): Options > LOW HP ALARM
             gBattleSpritesDataPtr->battlerData[battler].lowHpSong = 1;
         }
     }

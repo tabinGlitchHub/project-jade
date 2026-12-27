@@ -1251,6 +1251,7 @@ Common_EventScript_SetAbnormalWeather::
 	return
 
 Common_EventScript_PlayGymBadgeFanfare::
+	callnative JadeAutosave_Request @ Project Jade (goal 24): saves once the scene is over
 	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	return
@@ -1260,6 +1261,7 @@ Common_EventScript_OutOfCenterPartyHeal::
 	playfanfare MUS_HEAL
 	waitfanfare
 	special HealPlayerParty
+	callnative JadeAutosave_Request @ Project Jade (goal 24)
 	callnative UpdateFollowingPokemon
 	fadescreenswapbuffers FADE_FROM_BLACK
 	return
@@ -1763,6 +1765,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_rogue.inc" @ Project Jade (G10-a): the rogue Zorua side story
 	.include "data/scripts/jade_champion.inc" @ Project Jade (G11): the champion system
 	.include "data/scripts/jade_mail.inc" @ Project Jade (G22): the Mail Box and Delibird's deliveries
+	.include "data/scripts/jade_autosave.inc" @ Project Jade (goal 24): AUTOSAVE
+	.include "data/scripts/jade_type_analysis.inc" @ Project Jade (G24-h): PROF. BIRCH updates the POKéDEX
 	.include "data/scripts/jade_holiday.inc" @ Project Jade (G22-e): the nurse's holiday gifts
 	.include "data/scripts/jade_theta.inc" @ Project Jade (G10-k): the post-game Theta chapter
 	.include "data/scripts/jade_mega.inc" @ Project Jade (G19-j): the Mega Stone givers

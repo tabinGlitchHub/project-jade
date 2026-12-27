@@ -26,6 +26,7 @@ u32 JadeTier_GetTrainerAceLevel(u16 trainerId);
 u64 JadeTier_GetExtraAiFlags(u16 trainerId);
 bool32 JadeTier_ForcesSetStyle(void);
 bool32 JadeTier_BlocksBagVsTrainers(void);
+bool32 JadeTier_HasLevelCap(void);
 u32 JadeTier_GetLevelCap(void);
 
 #endif // GUARD_JADE_DIFFICULTY_H

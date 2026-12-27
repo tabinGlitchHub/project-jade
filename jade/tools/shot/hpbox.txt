@@ -1,0 +1,36 @@
+# The HP boxes (goal 26, flow 95 §10). Boot: holiday. a: single battle, paralysed Skarmory with stat changes and the caught ball;
+# the hit shows the pale part draining. Doubles: hpbox_doubles.txt.
+150 c extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); u32 item = ITEM_SMOKE_BALL, st = STATUS1_PARALYSIS; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM, &item); CreateWildMon(SPECIES_SKARMORY, 40); SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_STATUS, &st); BattleSetup_StartWildBattle();
+400 dump a00
+560 dump a0
+750 key A
+880 c gBattleMons[1].statStages[STAT_DEF] = 8; gBattleMons[1].statStages[STAT_ATK] = 5; gBattleMons[0].statStages[STAT_SPEED] = 7; gBattleMons[0].statStages[STAT_SPATK] = 8; gBattleMons[0].statStages[STAT_DEF] = 9; gBattleMons[0].statStages[STAT_ACC] = 4;
+900 dump a1_menu
+905 key A
+950 dump a2_moves
+985 key DPAD_DOWN
+995 key A
+1040 dump a3_1040
+1052 dump a3_1052
+1064 dump a3_1064
+1076 dump a3_1076
+1088 dump a3_1088
+1100 dump a3_1100
+1112 dump a3_1112
+1124 dump a3_1124
+1136 dump a3_1136
+1148 dump a3_1148
+1160 dump a3_1160
+1172 dump a3_1172
+1184 dump a3_1184
+1196 dump a3_1196
+1208 dump a3_1208
+1220 dump a3_1220
+1232 dump a3_1232
+1244 dump a3_1244
+1256 dump a3_1256
+1268 dump a3_1268
+1280 dump a3_1280
+1292 dump a3_1292
+1700 dump a5_after
+1710 exit

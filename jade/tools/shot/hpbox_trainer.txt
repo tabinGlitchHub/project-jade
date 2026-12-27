@@ -1,0 +1,15 @@
+# The HP boxes against a Trainer (goal 26): the balls below the foe's card. Then, without type analysis, a plain card. Boot: holiday.
+150 c extern void BattleSetup_StartTrainerBattle(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 0; gTrainerBattleParameter.params.opponentA = TRAINER_WINONA_1; BattleSetup_StartTrainerBattle();
+700 key A
+900 key A
+1100 key A
+1300 dump t1_menu
+1310 c { u32 hp = 0; SetMonData(&gParties[B_TRAINER_OPPONENT_A][2], MON_DATA_HP, &hp); }
+1330 key A
+1390 dump t2_moves
+1400 key A
+1700 dump t3
+2000 dump t4
+2100 c FlagClear(FLAG_JADE_TYPE_ANALYSIS);
+2130 dump t5_locked
+2140 exit

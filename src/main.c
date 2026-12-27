@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_game_options.h"
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -229,6 +230,7 @@ void AgbMainLoop(void)
         }
 
         PlayTimeCounter_Update();
+        JadeSound_Update(); // Project Jade (G24-k)
         MapMusicMain();
         WaitForVBlank();
     }

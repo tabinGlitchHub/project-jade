@@ -1,0 +1,73 @@
+# The new-game settings in steps (goal 24, flow 95 §9). Boot: newgame.
+wait none
+500 dump n01_difficulty
+510 key DPAD_DOWN
+520 dump n02_hard
+530 key A
+540 dump n03_nuzlocke_off
+550 key DPAD_RIGHT
+560 dump n04_nuzlocke_on
+570 key DPAD_DOWN
+580 key DPAD_RIGHT
+590 dump n05_dexnav_off
+600 key A
+# Hard: the cap is locked, the cursor starts on PARTY EXP. and Down stays there
+610 key DPAD_DOWN
+620 key DPAD_RIGHT
+630 dump n06_leveling_hard
+640 key A
+650 key DPAD_RIGHT
+660 dump n07_rules_hard
+670 key DPAD_DOWN
+680 key DPAD_RIGHT
+690 dump n08_inverse
+700 key START
+710 dump n09_ready
+720 key B
+730 key B
+740 key B
+750 key B
+760 key B
+# B on the first step does nothing
+770 dump n10_back_first
+780 key DPAD_UP
+790 key START
+800 dump n11_ready_normal
+810 key B
+820 key DPAD_RIGHT
+830 dump n12_rules_normal
+840 key START
+850 key A
+# in the field: START > OPTION > RUN
+1500 dump n13_field
+1510 key START
+1550 key DPAD_RIGHT
+1560 key DPAD_RIGHT
+1570 key DPAD_RIGHT
+1580 key DPAD_RIGHT
+1600 key A
+1700 key L
+1720 dump n14_run_page
+1730 key DPAD_DOWN
+1740 key DPAD_DOWN
+1750 key DPAD_DOWN
+1760 key DPAD_DOWN
+1770 key DPAD_DOWN
+1780 key DPAD_DOWN
+1790 key DPAD_DOWN
+1800 dump n15_run_scrolled
+1810 key B
+# a lost run: the text with the park page, then the steps from this run's settings
+2000 c { extern void CB2_JadeRunLost(void); gSaveBlock3Ptr->jadeParkCount = 1; gSaveBlock3Ptr->jadePark[0].species = SPECIES_ZIGZAGOON; SetMainCallback2(CB2_JadeRunLost); }
+2200 key A
+2350 key A
+2500 dump n16_lost_park
+2510 key A
+2660 key A
+2810 key A
+3100 dump n17_next_run
+3110 key START
+3120 dump n18_next_ready
+3130 key A
+3700 dump n19_next_run_field
+3710 exit

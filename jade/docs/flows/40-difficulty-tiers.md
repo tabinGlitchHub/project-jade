@@ -41,7 +41,7 @@ exactly the boosted team above, and editing it turns it into the tier's own team
 
 ```mermaid
 flowchart LR
-    T{"Tier"} -->|"Easy, Normal"| V["Vanilla AI, rules and EXP<br/>no level cap"]
+    T{"Tier"} -->|"Easy, Normal"| V["Vanilla AI, rules and EXP<br/>level cap and no-bag rule only if<br/>chosen at new game (G24-c)"]
     T -->|"Hard"| H["AI + Smart Trainer<br/>Set style forced<br/>no bag in trainer battles<br/>cap = next leader's Hard ace"]
     T -->|"Radical"| X["AI + Smart Trainer + Prediction<br/>Set style forced<br/>no bag in trainer battles<br/>cap = vanilla ace level"]
     H & X --> CAP["Hard cap: no EXP and no Rare Candy<br/>past the cap (caps.c: GetCurrentLevelCap)"]
@@ -64,5 +64,5 @@ flowchart LR
 | Extra AI flags | `battle_ai_main.c: GetAiFlags` ORs in `JadeTier_GetExtraAiFlags` |
 | Set style | `battle_main.c` where `gBattleScripting.battleStyle` is read; `option_menu.c` locks the row |
 | No bag | `battle_util.c: IsAllowedToUseBag` |
-| Level cap | `caps.c: GetCurrentLevelCap` → `JadeTier_GetLevelCap` |
-| Shown to the player | `option_menu.c`: greyed DIFFICULTY and NUZLOCKE rows; A opens a dialogue box (tier description, or the Nuzlocke rules one per page; text from `JadeRun_BuildSettingMessage`); the list scrolls |
+| Level cap | `caps.c: GetCurrentLevelCap` → `JadeTier_GetLevelCap`; Easy/Normal only with LEVEL CAP on (G24-c) |
+| Shown to the player | `option_menu.c`, RUN page: locked DIFFICULTY and NUZLOCKE rows; A opens a dialogue box (tier description, or the Nuzlocke rules one per page; text from `JadeRun_BuildSettingMessage`) |

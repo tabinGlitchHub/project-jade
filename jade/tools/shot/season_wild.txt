@@ -1,0 +1,6 @@
+# Seasonal wild Pokemon (goal 27 stage 5): 300 Route 101 grass encounters in winter and in summer. Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4; SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 10); DoWarp(); }
+400 c { extern u16 GetLocalWildMon(bool8 *isWaterMon); u32 n[3] = {0}; bool8 w; for (u32 i = 0; i < 300; i++) { u32 s = GetLocalWildMon(&w); n[s == SPECIES_SWINUB ? 0 : s == SPECIES_WURMPLE ? 1 : 2]++; } DebugPrintf("JSHOT winter swinub %d wurmple %d other %d", n[0], n[1], n[2]); }
+420 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 10); DoWarp(); }
+700 c { extern u16 GetLocalWildMon(bool8 *isWaterMon); u32 n[3] = {0}; bool8 w; for (u32 i = 0; i < 300; i++) { u32 s = GetLocalWildMon(&w); n[s == SPECIES_SWINUB ? 0 : s == SPECIES_WURMPLE ? 1 : 2]++; } DebugPrintf("JSHOT summer swinub %d wurmple %d other %d", n[0], n[1], n[2]); }
+720 exit

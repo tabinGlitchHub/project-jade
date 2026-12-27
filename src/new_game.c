@@ -52,6 +52,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "jade_game_options.h"
 #include "jade_nuzlocke.h"
 #include "jade_run_settings.h"
 
@@ -155,6 +156,7 @@ void Sav2_ClearSetDefault(void)
 void ResetMenuAndMonGlobals(void)
 {
     gDifferentSaveFile = FALSE;
+    JadeAutosave_Cancel(); // Project Jade (goal 24)
     ResetPokedexScrollPositions();
     ZeroPlayerPartyMons();
     ZeroEnemyPartyMons();

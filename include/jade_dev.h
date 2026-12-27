@@ -36,6 +36,7 @@
 #define JADE_DEV_BOOT_MAIL 30 // `jade.py play --mail`: Route 101 with the Mail Box, a Delibird delivery every 10 steps (G22)
 #define JADE_DEV_BOOT_HOLIDAY 31 // `jade.py play --holiday`: Oldale's Pokémon Center below the nurse, each talk the next holiday's gift (G22-e)
 #define JADE_DEV_BOOT_SIZES 32 // `jade.py play --sizes`: Route 101, a party of fixed sizes, a double battle against XL and S foes (goal 23)
+#define JADE_DEV_BOOT_NEW_GAME 33 // `jade.py play --newgame`: the new-game settings, then the bag boot's party on Route 101 to try them (G24-c)
 #define JADE_DEV_BOOT_QUESTS 34 // `jade.py play --quests`: Route 101 with the PokéNav, some quests in the log and three pop-ups on the way (G19-a)
 #define JADE_DEV_BOOT_KARP 35 // `jade.py play --karp`: Dewford below the Magikarp fisherman, Magikarp M, XL and shiny XL in the party (G19-i)
 #define JADE_DEV_BOOT_MEGASTONES 37 // `jade.py play --megastones`: Route 120 below the Absolite, champion, the Mega Ring, every Mega Stone out and its quests in the log (G19-j)

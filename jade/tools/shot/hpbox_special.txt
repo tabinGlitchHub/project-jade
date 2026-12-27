@@ -1,0 +1,40 @@
+# The HP boxes' special cases (goal 26). Boot: holiday. The Mega trigger beside the card, the move info panel, back from the BAG,
+# Mega Evolution (the sign stands in for "Lv"), then a level up.
+150 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); u32 item = ITEM_MANECTITE, ex, sp = SPECIES_MANECTRIC; struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0]; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; AddBagItem(ITEM_MEGA_RING, 1); SetMonData(mon, MON_DATA_SPECIES, &sp); ex = gExperienceTables[gSpeciesInfo[sp].growthRate][31] - 1; SetMonData(mon, MON_DATA_EXP, &ex); CalculateMonStats(mon); SetMonData(mon, MON_DATA_HELD_ITEM, &item); CreateWildMon(SPECIES_WURMPLE, 5); BattleSetup_StartWildBattle();
+750 key A
+900 key DPAD_RIGHT
+910 key A
+1010 key B
+1100 dump s1_from_bag
+1105 key DPAD_LEFT
+1115 key A
+1170 dump s2_trigger
+1175 key L
+1200 dump s3_info
+1205 key L
+1225 key START
+1245 dump s4_chosen
+1250 key DPAD_DOWN
+1260 key A
+1420 dump s5_mega
+1584 dump s6_1584
+1608 dump s6_1608
+1620 dump s6_1620
+1632 dump s6_1632
+1960 key A
+2080 key A
+2090 dump t_2090
+2105 dump t_2105
+2120 dump t_2120
+2135 dump t_2135
+2150 dump t_2150
+2165 dump t_2165
+2180 dump t_2180
+2195 dump t_2195
+2210 dump t_2210
+2225 dump t_2225
+2240 dump t_2240
+2255 dump t_2255
+2270 dump t_2270
+2285 dump t_2285
+2310 exit

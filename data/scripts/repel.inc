@@ -23,12 +23,31 @@ EventScript_BufferSprayName_2:
 EventScript_SprayWoreOff::
 	lock
 	call EventScript_BufferSprayName
+	callnative JadeGame_CheckAutoRepel @ Project Jade (goal 24): Options > REPEL
+	goto_if_eq VAR_RESULT, TRUE, EventScript_JadeAutoSpray
 	specialvar LOCAL_VAR_NUM_SPRAY_STRENGTH, GetNumberSprayStrength
 	switch LOCAL_VAR_NUM_SPRAY_STRENGTH
 	case 0, EventScript_SprayWoreOffMessage
 	case 1, EventScript_UseSingleSpray
 	goto EventScript_HandleMultipleSprays
 	return
+
+@ Project Jade (goal 24): the weakest one in the Bag, no question and no button to press.
+EventScript_JadeAutoSpray::
+	specialvar LOCAL_VAR_NEW_SPRAY, GetSprayId
+	copyvar LOCAL_VAR_SPRAY, LOCAL_VAR_NEW_SPRAY
+	setvar VAR_RESULT, 0
+	playse SE_REPEL
+	callnative HandleSprayMenuChoice
+	removeitem LOCAL_VAR_SPRAY, 1
+	bufferitemname STR_VAR_2, LOCAL_VAR_NEW_SPRAY
+	message Text_JadeAutoSpray
+	waitmessage
+	waitse
+	delay 30
+	closemessage
+	releaseall
+	end
 
 EventScript_HandleMultipleSprays::
 .if I_REPEL_LURE_MENU == TRUE
@@ -135,6 +154,10 @@ EventScript_UseSpray::
 	msgbox Text_SprayWoreOffUseX, MSGBOX_SIGN
 	return
 
+
+Text_JadeAutoSpray::
+	.string "{STR_VAR_1}'s effect wore off…\n"
+	.string "{PLAYER} used a {STR_VAR_2}.$"
 
 Text_SprayWoreOff::
 	.string "{STR_VAR_1}'s effect wore off…$"

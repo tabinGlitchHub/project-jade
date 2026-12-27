@@ -56,6 +56,7 @@
 //   (Debug_EventScript_JadeHolidayTest, G22-e): each talk with her gives the next holiday's gift, whatever the date.
 // - JADE_DEV_BOOT_SIZES: on Route 101 like the battle boot, running Debug_EventScript_JadeSizesTest (goal 23): a party
 //   of fixed sizes and a double battle against an XL Aggron and an S Natu; then the XL Aggron follows.
+// - JADE_DEV_BOOT_NEW_GAME: the new-game settings steps first (G24-c), then as the bag boot, to try them.
 // - JADE_DEV_BOOT_EVOLVE: on Route 101 like the battle boot, running Debug_EventScript_JadeEvolveTest (G21-d): a
 //   Lv2 wild Wurmple against Bulbasaur and Charmander (holding an Exp. Share), both one point short of Lv16.
 // - JADE_DEV_BOOT_METEOR_RUN: on Route 101 like the battle boot, running Debug_EventScript_JadeMeteorRunTest (G10-k,
@@ -99,6 +100,7 @@
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "jade_dev.h"
+#include "jade_run_settings.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -234,7 +236,7 @@ void JadeDev_StartBoot(void)
     ResetPaletteFade();
     gSaveBlock2Ptr->playerGender = MALE;
     StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sText_PlayerName);
-    SetMainCallback2(CB2_NewGame);
+    SetMainCallback2(gJadeDevBootMode == JADE_DEV_BOOT_NEW_GAME ? CB2_JadeRunSettings : CB2_NewGame);
 }
 
 static void FieldCB_BootBattle(void)
@@ -636,7 +638,7 @@ void JadeDev_OnNewGame(void)
     }
     SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, BOOT_BATTLE_X, BOOT_BATTLE_Y);
     WarpIntoMap();
-    if (gJadeDevBootMode == JADE_DEV_BOOT_BAG)
+    if (gJadeDevBootMode == JADE_DEV_BOOT_BAG || gJadeDevBootMode == JADE_DEV_BOOT_NEW_GAME)
         gFieldCallback = FieldCB_BootBag;
     else if (gJadeDevBootMode == JADE_DEV_BOOT_MAIL)
         gFieldCallback = FieldCB_BootMail;
