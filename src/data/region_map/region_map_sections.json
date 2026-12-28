@@ -1694,6 +1694,22 @@
       "y": 3,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_FORTREE_LILYCOVE_JUNGLE",
+      "name": "FORTREE-LILYCOVE JUNGLE",
+      "x": 13,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_TREECKO_VILLAGE",
+      "name": "TREECKO VILLAGE",
+      "x": 12,
+      "y": 1,
+      "width": 1,
+      "height": 1
     }
   ]
 }

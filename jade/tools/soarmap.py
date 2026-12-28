@@ -153,7 +153,7 @@ def unstretched(blocks: np.ndarray, rec: dict) -> np.ndarray:
 @lru_cache(maxsize=None)
 def hidden_places() -> list[dict]:
     """The maps in the gaps between the routes (G25-g): "map", "x"/"y" where its corner sits on this map (metatiles), "land"
-    the landing tile on it (left out for a second map joined to one), "flag" set on the first visit, "blend": the tiles in
+    the landing tile on it (left out for a second map joined to one), "flag" set on the first visit, "needs" a flag without which its landing isn't there at all, "blend": the tiles in
     soar_design/blend_mask.png are drawn (soar_kit.py blend). Of the others, their middle is drawn like a real map; their plain woods at the
     edge stay the gap's own, so no rectangle shows."""
     d = json.loads(PLACES.read_text(encoding="utf-8")) if PLACES.exists() else {}
@@ -1251,7 +1251,7 @@ def spots(w: dict, g: Grid) -> list[dict]:
             continue
         (x, y), m = p["land"], p["map"]
         out.append({"kind": "hidden", "name": secs[mv.map_json(m)["region_map_section"]], "map": m, "x": p["x"] + x + 0.5,
-                    "y": p["y"] + y + 0.5, "land": {"map": m, "x": x, "y": y}, "flag": p["flag"]})
+                    "y": p["y"] + y + 0.5, "land": {"map": m, "x": x, "y": y}, "flag": p["flag"], "needs": p.get("needs")})
 
     # Mirage spots: just outside the anchor map on the named side, nudged clear of every map.
     rects = [(v["x"], v["y"], v["w"], v["h"]) for v in maps.values()]
@@ -1631,6 +1631,7 @@ def export_spots(w: dict, sp: list[dict]) -> None:
                   f"        .x = {int(round(s['x'] * 4))}, .y = {int(round(s['y'] * 4))},",
                   f"        .kind = {KIND_CONST[s['kind']]},",
                   f"        .flag = {s['flag']},",
+                  *([f"        .needs = {s['needs']},"] if s.get("needs") else []),
                   f"        .landMap = {l['map']}, .landX = {l['x']}, .landY = {l['y']},",
                   f"        .name = COMPOUND_STRING(\"{name}\"),",
                   "    },"]

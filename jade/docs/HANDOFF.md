@@ -188,7 +188,12 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **Area D is in the game (G25-i), 2026-12-28, full suite 6,041 passed, 0 failed:** the Mauville-Fortree Gorge, `MauvilleFortreeGorge` (40x134, one map, at 288,54 on the
   soaring map) and `MauvilleFortreeGorgeHouse`, the empty cottage by the spring lake for the user's quest person. `soar_kit.py blend` learned its ground
   (`gorge` in `blend.py`). Captures: `jade.py shot holiday jade/tools/shot/gorge.txt`. Scripts in `out/drafts/area_d/` (only on this PC; change `plan.py`, not
-  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i). Next areas: E, C, F. Next free flag going down: 0xB4F.
+  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i). Next areas: C, F.
+- **Area E is in the game (G25-j), 2026-12-28, pushed, not playtested by the user:** the Fortree-Lilycove Jungle (two joined maps), Treecko Village with five empty rooms, and the explorer
+  in the gorge's house, whose talk makes the "???" landing exist (`"needs"` in `hidden_places.json`, `needs` in `sJadeSoarSpots`). Full suite 6,041 passed, 0 failed.
+  Captures: `jade.py shot holiday jade/tools/shot/treecko.txt`. Scripts in `out/drafts/area_e/` (only on this PC). **Next: the user picks the village's
+  trouble** (elder = a very old Treecko; no sick tree, that is the Shiftry story's), then the villagers and the story. Then areas C and F. Next free flag going down: 0xB4D.
+  The soaring map was exported without the Great Tree that the Rogue-story work adds to Route 120: run `soar_kit.py blend` and `soarmap.py --export` when that work is committed.
   three rock blends, dusty and singed trees) and ragged edges for every terrain, so any two can meet.
 - **Seams are checked:** the audit refuses straight runs of 10 cells, slanted runs of 16 steps, terrains that need a step
   between them, and open ground behind walkable ground.

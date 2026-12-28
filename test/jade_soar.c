@@ -25,6 +25,7 @@ TEST("Soaring: every marked place lies inside the flight bounds (G13)")
     u32 i;
     s32 px, py;
 
+    FlagSet(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE); // G25-j: that landing isn't there before
     for (i = 0; i < JadeSoar_NumSpots(); i++)
     {
         JadeSoar_GetSpotPos(i, &px, &py);
@@ -104,6 +105,7 @@ TEST("Soaring: a hidden place shows ??? and can be landed on before the first vi
     PARAMETRIZE { map = MAP_PETALBURG_RUSTBORO_CLEARING; flag = FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING; x = 15; y = 10; }
     PARAMETRIZE { map = MAP_LAVARIDGE_VERDANTURF_TRAIL; flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL; x = 71; y = 34; }
     PARAMETRIZE { map = MAP_MAUVILLE_FORTREE_GORGE; flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE; x = 28; y = 15; }
+    PARAMETRIZE { map = MAP_FORTREE_LILYCOVE_JUNGLE; flag = FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE; x = 76; y = 19; }
 
     for (i = 0; i < JadeSoar_NumSpots(); i++)
     {
@@ -121,6 +123,14 @@ TEST("Soaring: a hidden place shows ??? and can be landed on before the first vi
     }
     EXPECT_EQ(count, 1);
     FlagClear(flag);
+    if (map == MAP_FORTREE_LILYCOVE_JUNGLE)   // nobody has told of it yet: no sign and no landing (G25-j)
+    {
+        FlagClear(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE);
+        JadeSoar_GetSpotPos(spot, &px, &py);
+        EXPECT_NE(JadeSoar_SpotAt(px, py), spot);
+        EXPECT(!JadeSoar_IsSpotLandable(spot));
+        FlagSet(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE);
+    }
     EXPECT(JadeSoar_IsSpotSecret(spot));
     EXPECT(JadeSoar_IsSpotLandable(spot));
     JadeSoar_GetSpotPos(spot, &px, &py);

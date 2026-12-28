@@ -73,29 +73,32 @@ or the PC.
 Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
 marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots, plus the hidden places.
 
-### Hidden places (G25-g, G25-h, G25-i)
+### Hidden places (G25-g to G25-j)
 
 Places inside the region that no road leads to. They are listed in `jade/input/hidden_places.json`: the map, its top-left cell on
-the soaring map, the landing tile and the "visited" flag. Eight are in the game. Six lie between Verdanturf and Petalburg (area B):
+the soaring map, the landing tile and the "visited" flag. Nine are in the game. Six lie between Verdanturf and Petalburg (area B):
 Verdanturf-Petalburg Glade, Rustboro-Petalburg Lake, Oldale-Verdanturf Spring (4 berry plots), Verdanturf-Rustboro Hollow (a cave with
 one small room), Verdanturf-Mauville Meadow and Petalburg-Rustboro Clearing. The seventh is a longer route (area A), the **Lavaridge-Verdanturf Trail**:
 two joined maps climbing from a meadow over nine terraces to a lake at the top, with a hot spring hollow and four side nooks.
 The eighth (area D) is the **Mauville-Fortree Gorge**: a river from a spring lake over three falls, a rocky left bank and a wooded right one,
-and a house by the lake for a quest person.
+and a house by the lake with an explorer in it. The ninth (area E) is the **Fortree-Lilycove Jungle**: a cove west of Mt. Pyre, a forest lake
+and a jungle path up to **Treecko Village**, which the air doesn't show. Its landing doesn't exist, not even as "???", until the explorer has told of it.
 
 ```mermaid
 flowchart TD
     HP["jade/input/hidden_places.json"] --> DRAW["soarmap.py --export draws the real map into the gap<br/>(its plain forest border stays the soaring map's own woods),<br/>in all four seasons"]
-    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, with uneven edges"] --> DRAW
+    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, jungle round Treecko Village, with uneven edges"] --> DRAW
     HP --> SPOT["A landing spot of kind HIDDEN"]
-    SPOT --> OVER{"Lati above it:<br/>visited before?"}
+    SPOT --> KNOWN{"Does it need a hint<br/>(needs flag) not heard yet?"}
+    KNOWN -->|"yes"| NONE["Nothing there: no sign, no landing"]
+    KNOWN -->|"no"| OVER{"Lati above it:<br/>visited before?"}
     OVER -->|"no"| SEC["No marker; the sign says ???"]
     OVER -->|"yes"| NAME["Marker and the place's name"]
     SEC -->|"A"| LAND["Land on the place's landing tile;<br/>its flag is set on arrival"]
     NAME -->|"A"| LAND
     LAND --> OUT["The way out: soar again, or Fly"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class HP,DRAW,BL,SPOT,OVER,SEC,NAME,LAND,OUT done
+    class HP,DRAW,BL,SPOT,KNOWN,NONE,OVER,SEC,NAME,LAND,OUT done
 ```
 
 ## B. Soaring in game

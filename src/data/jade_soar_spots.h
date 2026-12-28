@@ -438,6 +438,14 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_MAUVILLE_FORTREE_GORGE, .landX = 28, .landY = 15,
         .name = COMPOUND_STRING("MAUVILLE-FORTREE GORGE"),
     },
+    {
+        .x = 1778, .y = 702,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE,
+        .needs = FLAG_JADE_HEARD_OF_TREECKO_VILLAGE,
+        .landMap = MAP_FORTREE_LILYCOVE_JUNGLE, .landX = 76, .landY = 19,
+        .name = COMPOUND_STRING("FORTREE-LILYCOVE JUNGLE"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -505,6 +513,9 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_LAVARIDGE_VERDANTURF_TRAIL, 144, 140}, // hidden
     {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, 144, 80}, // hidden
     {MAP_MAUVILLE_FORTREE_GORGE, 288, 54}, // hidden
+    {MAP_FORTREE_LILYCOVE_JUNGLE, 368, 156}, // hidden
+    {MAP_FORTREE_LILYCOVE_JUNGLE_NORTH, 368, 106}, // hidden
+    {MAP_TREECKO_VILLAGE, 368, 70}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -574,4 +585,7 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_LAVARIDGE_VERDANTURF_TRAIL, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
     {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
     {MAP_MAUVILLE_FORTREE_GORGE, FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE},
+    {MAP_FORTREE_LILYCOVE_JUNGLE, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
+    {MAP_FORTREE_LILYCOVE_JUNGLE_NORTH, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
+    {MAP_TREECKO_VILLAGE, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
 };

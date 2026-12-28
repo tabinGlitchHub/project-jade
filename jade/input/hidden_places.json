@@ -88,6 +88,33 @@
       ],
       "flag": "FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE",
       "blend": "gorge"
+    },
+    {
+      "map": "MAP_FORTREE_LILYCOVE_JUNGLE",
+      "x": 368,
+      "y": 156,
+      "land": [
+        76,
+        19
+      ],
+      "needs": "FLAG_JADE_HEARD_OF_TREECKO_VILLAGE",
+      "flag": "FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE",
+      "blend": "jungle"
+    },
+    {
+      "map": "MAP_FORTREE_LILYCOVE_JUNGLE_NORTH",
+      "x": 368,
+      "y": 106,
+      "flag": "FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE",
+      "blend": "jungle"
+    },
+    {
+      "map": "MAP_TREECKO_VILLAGE",
+      "x": 368,
+      "y": 70,
+      "flag": "FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE",
+      "blend": "jungle",
+      "canopy": true
     }
   ]
 }
