@@ -187,10 +187,10 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .name = COMPOUND_STRING("ROUTE 110"),
     },
     {
-        .x = 1082, .y = 478,
+        .x = 1082, .y = 474,
         .kind = JADE_SOAR_SPOT_ROUTE,
         .flag = FLAG_JADE_VISITED_ROUTE111,
-        .landMap = MAP_ROUTE111, .landX = 22, .landY = 69,
+        .landMap = MAP_ROUTE111, .landX = 22, .landY = 68,
         .name = COMPOUND_STRING("ROUTE 111"),
     },
     {
@@ -424,6 +424,13 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_PETALBURG_RUSTBORO_CLEARING, .landX = 15, .landY = 10,
         .name = COMPOUND_STRING("PETALBURG-RUSTBORO CLEARING"),
     },
+    {
+        .x = 862, .y = 698,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL,
+        .landMap = MAP_LAVARIDGE_VERDANTURF_TRAIL, .landX = 71, .landY = 34,
+        .name = COMPOUND_STRING("LAVARIDGE-VERDANTURF TRAIL"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -488,6 +495,8 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_VERDANTURF_RUSTBORO_HOLLOW, 142, 201}, // hidden
     {MAP_VERDANTURF_MAUVILLE_MEADOW, 170, 208}, // hidden
     {MAP_PETALBURG_RUSTBORO_CLEARING, 112, 240}, // hidden
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL, 144, 140}, // hidden
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, 144, 80}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -554,4 +563,6 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_VERDANTURF_RUSTBORO_HOLLOW, FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW},
     {MAP_VERDANTURF_MAUVILLE_MEADOW, FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW},
     {MAP_PETALBURG_RUSTBORO_CLEARING, FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING},
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
 };

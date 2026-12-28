@@ -1697,6 +1697,7 @@
 #define FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW  0xB54 // Project Jade (G25-g): the player has landed in this hidden place
 #define FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW  0xB53 // Project Jade (G25-g): the player has landed in this hidden place
 #define FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING 0xB52 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL  0xB51 // Project Jade (G25-h): the player has landed in this hidden place
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

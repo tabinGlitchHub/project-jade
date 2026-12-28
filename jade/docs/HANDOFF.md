@@ -139,6 +139,12 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   120 frames lost to none on Route 120, at most single dropped frames elsewhere (rain, snow, a wild Pokémon appearing). Also faster: season trees
   (same picture on every square of 4 maps in 4 seasons) and the rustling grass's colours. Full suite, together with the hidden places and the
   rogue reports: 6,041 passed, 0 failed (2026-12-28).
+- **Area A is in the game (G25-h), 2026-12-28, full suite 6,041 passed, 0 failed:** the Lavaridge-Verdanturf Trail, `LavaridgeVerdanturfTrail` (landing) and
+  `LavaridgeVerdanturfTrailNorth`, joined at row 140 of the soaring map. The user approved the trail and asked for the cliff joints to be
+  fixed first (rules in KNOWLEDGE.md "Red rock"). New: `soar_kit.py blend` fits it into the soaring map; captures with
+  `jade.py shot holiday jade/tools/shot/trail.txt`. The drawing scripts are in `out/drafts/area_a/` (only on this PC): change `plan.py`
+  there, not the map by hand. Empty so far: no wild Pokémon, people or items (free spots in ROADMAP G25-h).
+  `layout_check.py` now knows the red rock: numbers from 512 on differ per tileset.
 - **Layout check (user's rule, 2026-12-28):** run `jade/tools/layout_check.py` on every map that is drawn, and look at what it lists. The hits
   still listed on Routes 107, 117 and 122 (sandbars, houses, fences) were looked at and are fine.
 - **Soaring colours:** `gba_quantize` changed (common colours the same everywhere, KNOWLEDGE.md); all four seasons are exported with it.

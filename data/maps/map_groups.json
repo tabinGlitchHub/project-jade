@@ -142,7 +142,9 @@
     "VerdanturfRustboroHollow",
     "VerdanturfMauvilleMeadow",
     "PetalburgRustboroClearing",
-    "VerdanturfRustboroHollowCave"
+    "VerdanturfRustboroHollowCave",
+    "LavaridgeVerdanturfTrail",
+    "LavaridgeVerdanturfTrailNorth"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

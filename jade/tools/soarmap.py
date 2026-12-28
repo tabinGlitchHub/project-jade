@@ -153,7 +153,8 @@ def unstretched(blocks: np.ndarray, rec: dict) -> np.ndarray:
 @lru_cache(maxsize=None)
 def hidden_places() -> list[dict]:
     """The maps in the gaps between the routes (G25-g): "map", "x"/"y" where its corner sits on this map (metatiles), "land"
-    the landing tile on it, "flag" set on the first visit. Their middle is drawn like a real map; their plain woods at the
+    the landing tile on it (left out for a second map joined to one), "flag" set on the first visit, "blend": the tiles in
+    soar_design/blend_mask.png are drawn (soar_kit.py blend). Of the others, their middle is drawn like a real map; their plain woods at the
     edge stay the gap's own, so no rectangle shows."""
     d = json.loads(PLACES.read_text(encoding="utf-8")) if PLACES.exists() else {}
     return d.get("places", [])
@@ -649,6 +650,13 @@ class Grid:
             lay = mv.Layout(p["map"])
             k = self._pair_index(lay)
             mid = np.array(lay.blocks, np.int32).reshape(lay.height, lay.width) & 0x3FF
+            if p.get("blend"):
+                mask = np.array(Image.open(DESIGN.parent / "blend_mask.png").convert("L")) > 0
+                ys, xs = np.nonzero(mask[p["y"]:p["y"] + lay.height, p["x"]:p["x"] + lay.width])
+                self.pair[ys + p["y"], xs + p["x"]] = k
+                self.mid[ys + p["y"], xs + p["x"]] = mid[ys, xs]
+                self.placed[ys + p["y"], xs + p["x"]] = True
+                continue
             wood = np.isin(mid, FOREST + JUNGLE)
             near = np.pad(~wood, 2)
             near = np.any([near[2 + dy:2 + dy + lay.height, 2 + dx:2 + dx + lay.width]
@@ -1239,6 +1247,8 @@ def spots(w: dict, g: Grid) -> list[dict]:
     secs = {s["id"]: s.get("name", "") for s in json.loads((ROOT / "src" / "data" / "region_map" / "region_map_sections.json")
                                                     .read_text(encoding="utf-8"))["map_sections"]}
     for p in hidden_places():                               # G25-g
+        if "land" not in p:
+            continue
         (x, y), m = p["land"], p["map"]
         out.append({"kind": "hidden", "name": secs[mv.map_json(m)["region_map_section"]], "map": m, "x": p["x"] + x + 0.5,
                     "y": p["y"] + y + 0.5, "land": {"map": m, "x": x, "y": y}, "flag": p["flag"]})

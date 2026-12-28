@@ -38,7 +38,7 @@ flowchart TD
   the end of their town's map group, and the page's doors lead to them.
 - **Route 118 (G25-e):** a wider bay to surf across, and a hidden channel to a hermit's house in Mauville. A door in a wall that has none
   needs its own metatile and opening picture (`src/field_door.c`), or the wrong wall flashes above it as it opens.
-- **Hidden places (G25-g):** new maps with no way in on foot, reached by soaring: a glade, a lake, a spring, a hollow with a cave room, a meadow and a clearing. They do show on the soaring map
+- **Hidden places (G25-g):** new maps with no way in on foot, reached by soaring: a glade, a lake, a spring, a hollow with a cave room, a meadow, a clearing and a mountain trail of two maps. They do show on the soaring map
   (flow 60, "Hidden places"); other new maps don't.
 - **Layout check:** `jade/tools/layout_check.py` compares a drawn map with the original game's maps and lists tiles that don't fit their
   neighbours. Run it on every map that is drawn and look at what it lists (KNOWLEDGE.md "Layout check").

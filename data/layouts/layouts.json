@@ -9444,6 +9444,28 @@
       "border_filepath": "data/layouts/VerdanturfRustboroHollowCave/border.bin",
       "blockdata_filepath": "data/layouts/VerdanturfRustboroHollowCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAVARIDGE_VERDANTURF_TRAIL",
+      "name": "LavaridgeVerdanturfTrail_Layout",
+      "width": 96,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/LavaridgeVerdanturfTrail/border.bin",
+      "blockdata_filepath": "data/layouts/LavaridgeVerdanturfTrail/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAVARIDGE_VERDANTURF_TRAIL_NORTH",
+      "name": "LavaridgeVerdanturfTrailNorth_Layout",
+      "width": 96,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/LavaridgeVerdanturfTrailNorth/border.bin",
+      "blockdata_filepath": "data/layouts/LavaridgeVerdanturfTrailNorth/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

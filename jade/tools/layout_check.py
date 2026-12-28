@@ -38,11 +38,24 @@ for _a, _b in ((176, 178), (184, 186), (192, 194), (211, 212), (462, 463), (488,
     TWIN[_a], TWIN[_b] = _b, _a
 
 
-def collapse(a):
+def same(se):
+    """SAME for a secondary tileset. A number from 512 on is another tile in each of them: 625 is a path under a treetop in Petalburg's,
+    bare red rock in Lavaridge's."""
+    own = {"gTileset_Petalburg": range(512, 1024), "gTileset_Mauville": (594, 595)}.get(se, ())
+    return {k: v for k, v in SAME.items() if k < 512 or k in own}
+
+
+# Lavaridge's red rock: what stands on bare rock (625: grass, ash, trees) or reaches into a cliff face from below.
+ON = {"gTileset_Lavaridge": {**{i: 625 for i in (518, 519, 694, 695, 702, 704, 705, 706, 707, 712, 713, 714, 715, 720, 721, 726, 727, 728, 729,
+                                             734, 735, 738, 739)}, 687: 628, 722: 628, 723: 628, 794: 628, 795: 628, 732: 633, 733: 633}}
+GROUND = {"gTileset_Lavaridge": (1, 625)}
+
+
+def collapse(a, se):
     """For the 2x2 check: plain ground and trees are 1, other things keep their id."""
     b = a.copy()
     b[np.isin(b, list(PLAIN | TREES))] = 1
-    for k, v in SAME.items():
+    for k, v in {**same(se), **ON.get(se, {})}.items():
         b[b == k] = v
     return b
 
@@ -58,9 +71,9 @@ def twin(ids, how):
 GRASS_OF = {13: 1, 21: 1, 454: 462, 455: 463}  # tall grass stands on plain grass: its neighbours see the same ground
 
 
-def pairs(a):
+def pairs(a, se):
     a = a.copy()
-    for k, v in GRASS_OF.items():
+    for k, v in {**GRASS_OF, **ON.get(se, {})}.items():
         a[a == k] = v
     H, W = a.shape
     for y in range(H):
@@ -71,8 +84,8 @@ def pairs(a):
                 yield "v", int(a[y, x]), int(a[y + 1, x]), x, y
 
 
-def blocks2(a):
-    b = collapse(a)
+def blocks2(a, se):
+    b = collapse(a, se)
     H, W = b.shape
     for y in range(H - 1):
         for x in range(W - 1):
@@ -97,20 +110,20 @@ class Learnt:
             a = (v[:W * H].reshape(H, W) & 1023).astype(int)
             self.maps[l["id"]] = a
             pr, se = l["primary_tileset"], l["secondary_tileset"]
-            for d, p, q, _, _ in pairs(a):
+            for d, p, q, _, _ in pairs(a, se):
                 self.pair[self.key(pr, se, (p, q))][(d, p, q)] += 1
-            for k, _, _ in blocks2(a):
+            for k, _, _ in blocks2(a, se):
                 self.block[self.key(pr, se, k)][k] += 1
 
     def plain_sides(self, pr, se):
-        """For each metatile, which of its four sides show nothing but grass."""
+        """For each metatile, which of its four sides show nothing but grass (g) or bare rock (r)."""
         if (pr, se) not in self.sides:
             import mapedit as me
             from PIL import Image
             at = np.array(Image.open(io.BytesIO(me.pair_data(pr, se)[0])).convert("RGB")).astype(int)
             t = lambda i: at[i // 16 * 16:i // 16 * 16 + 16, i % 16 * 16:i % 16 * 16 + 16] if i // 16 * 16 < at.shape[0] else None
-            ok = {tuple(c) for c in t(1).reshape(-1, 3)}
-            f = lambda line: sum(tuple(c) in ok for c in line) >= 14
+            ok = [{tuple(c) for c in t(i).reshape(-1, 3)} for i in GROUND.get(se, (1,))]
+            f = lambda line: next((n for n, k in enumerate(ok, 1) if sum(tuple(c) in k for c in line) >= 14), 0)
             self.sides[(pr, se)] = {i: dict(l=f(b[:, 0]), r=f(b[:, 15]), t=f(b[0]), b=f(b[15])) for i in range(1024) if (b := t(i)) is not None}
         return self.sides[(pr, se)]
 
@@ -136,13 +149,13 @@ class Learnt:
     def check(self, a, pr, se):
         out, seen = [], set()
         side = self.plain_sides(pr, se)
-        for d, p, q, x, y in pairs(a):
-            if side[p]["r" if d == "h" else "b"] and side[q]["l" if d == "h" else "t"]:
+        for d, p, q, x, y in pairs(a, se):
+            if 0 != side[p]["r" if d == "h" else "b"] == side[q]["l" if d == "h" else "t"]:
                 continue
             if not self.seen_pair(pr, se, d, p, q):
                 out.append(("pair", x, y, (p, q), d))
                 seen |= {(x, y), (x + 1, y) if d == "h" else (x, y + 1)}
-        for k, x, y in blocks2(a):
+        for k, x, y in blocks2(a, se):
             if not self.seen_block(pr, se, k):
                 if not {(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)} & seen:
                     out.append(("corner", x, y, k, ""))
@@ -164,7 +177,7 @@ class Learnt:
             if s:
                 b = a.copy()
                 b[y, x] = c
-                odd = sum(1 for k, X, Y in blocks2(b[max(0, y - 1):y + 2, max(0, x - 1):x + 2])
+                odd = sum(1 for k, X, Y in blocks2(b[max(0, y - 1):y + 2, max(0, x - 1):x + 2], se)
                           if set(k) - {1} and not self.block[self.key(pr, se, k)][k])
                 n[c] = s if not odd else 0
         return [c for c, v in n.most_common(4) if v]

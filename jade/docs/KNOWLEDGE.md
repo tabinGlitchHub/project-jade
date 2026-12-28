@@ -313,10 +313,24 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB52 are used, 0xB51 is next).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB51 are used, 0xB50 is next).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
+  - **A place too big for one map** (at most (w+15) x (h+14) = 10240 tiles): two maps joined by a connection, with the same MAPSEC and
+    flag; only the one with the landing has `"land"`. `OW_HIDE_REPEAT_MAP_POPUP` is TRUE for this: no name sign between two maps of
+    the same place (also inside the Safari Zone, and between Littleroot and its park entrance).
+  - **A place on red rock** gets `"blend": true`: run `soar_kit.py blend` before the export. It grows the red mountain round the paths
+    with a wandering, scorched edge (`jade/tools/soarkit/blend.py`), always starting from `terrain_before.png`/`height_before.png`.
+  - Draw 7 tiles beyond the outermost path at the sides and 5 above and below, or the player sees cliffs stop at the map's edge.
+- **Red rock (General + Lavaridge), how cliffs join (user, 2026-12-28: tiles were wrong "where 2 elevations meet"):**
+  - Three heights never meet in one point. Beside a terrace the rock is one step higher, and its own cliff runs one row further up,
+    so joints are inside corners (634 over 635, 632 over 636). A cliff face never stands next to a face of another height.
+  - The rim of a hollow and the floor beside it must be the same step; put a two-tile ridge between two floors that differ.
+  - Rims and cliffs step by 2 tiles or more.
+  - Ground 625. Faces 632 628 634 (over grass 627 633 629), sides 624 626 (grass 611 796), rims 616 617 618 (grass 619 620 621),
+    inside corners 636 SW, 635 SE, 639 NE, 638 NW, planks 687, ledge 748 746 747, tall grass 518, ash grass 519.
+  - A hot spring's top row *is* the cliff face, as in Lavaridge: the pool goes into the cliff's row, not below it.
 - **Layout check, for every map that is drawn (user, 2026-12-28):** `jade/tools/layout_check.py MAP_X` (or `--drafts FILE.json`,
   `--changed`, `--png DIR`, `--suggest`). It learns from the original game's maps which tiles touch, and lists pairs and 2x2 corners they
   never use. Some hits are fine (a combination that just never came up), so look at each one. What the original maps do:

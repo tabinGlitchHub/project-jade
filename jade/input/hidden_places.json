@@ -59,6 +59,24 @@
         10
       ],
       "flag": "FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING"
+    },
+    {
+      "map": "MAP_LAVARIDGE_VERDANTURF_TRAIL",
+      "x": 144,
+      "y": 140,
+      "land": [
+        71,
+        34
+      ],
+      "flag": "FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL",
+      "blend": true
+    },
+    {
+      "map": "MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH",
+      "x": 144,
+      "y": 80,
+      "flag": "FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL",
+      "blend": true
     }
   ]
 }

@@ -8,6 +8,7 @@ checks a delivery with that same script, and hands the picture to soarmap.py.
     py -X utf8 jade/tools/soar_kit.py touchup            # our own finished map: out/soar_maps/ (pictures, touchup_design.zip)
     py -X utf8 jade/tools/soar_kit.py check FILE.zip     # audit a delivery, render it to out/soar_kit_check/
     py -X utf8 jade/tools/soar_kit.py apply FILE.zip     # the same, then save it as jade/input/soar_design/
+    py -X utf8 jade/tools/soar_kit.py blend              # fit the big hidden places in (soarkit/blend.py)
     py -X utf8 jade/tools/soar_kit.py remove             # go back to the painted map
 
 After `apply`: `py -X utf8 jade/tools/soarmap.py --export`, then a build. While jade/input/soar_design/ exists soarmap.py
@@ -455,6 +456,8 @@ def main() -> None:
     p.add_argument("file")
     p.add_argument("--force", action="store_true", help="save it even if a MUST check fails")
     p.set_defaults(fn=lambda a: cmd_check(a, True))
+    import blend
+    sub.add_parser("blend", help="grow the ground round the big hidden places (hidden_places.json, \"blend\": true)").set_defaults(fn=blend.cmd_blend)
     sub.add_parser("remove").set_defaults(fn=lambda a: [(DESIGN / n).unlink(missing_ok=True) for n in
                                                         ("terrain.png", "height.png", "design.json", "atlas.png", "cells.npz")])
     a = ap.parse_args()
