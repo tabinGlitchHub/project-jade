@@ -25,7 +25,7 @@ renders Mermaid in Markdown.
 | [45-seasons.md](45-seasons.md) | Goal 27: seasons: when they change, colours, tiles, frozen ponds, weather, wild Pokémon (built); Berries (todo) |
 | [96-map-editor.md](96-map-editor.md) | Goal 25: the map editor page: redraw, lengthen and add overworld maps, what moves along, what to check by hand |
 | [98-mail-delivery.md](98-mail-delivery.md) | Goal 22: the Mail Box, Delibird's deliveries and the gift page (built), holiday gifts from the nurse (built) |
-| [99-pokemon-sizes.md](99-pokemon-sizes.md) | Goal 23: Pokémon sizes S/M/L/XL, drawn by scaling the normal sprite in battle and on the map; the L lock for big legendaries; the Options switch |
+| [99-pokemon-sizes.md](99-pokemon-sizes.md) | Goal 23: Pokémon sizes S/M/L/XL, drawn by scaling the normal sprite in battle and on the map; the L lock for big legendaries; the Options switch; battle pictures baked clean at their size (G23-f) |
 | [97-theta-chapter.md](97-theta-chapter.md) | G10-k (planned): the post-game Theta chapter: Cozmo, the Space Center, Zinnia, Rayquaza and Theta-Deoxys in space |
 | [80-inherent-hms.md](80-inherent-hms.md) | Goal 15 (planned): inherent HMs, move relearner, move tutor, newer TMs |
 

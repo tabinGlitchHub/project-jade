@@ -896,6 +896,11 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   tile (0,0) still 32 px left of and above the sprite's centre so every animation's BG offsets stay right; a grown
   picture spills over the tilemap's wrapped edges (columns 62-63, rows 30-31), cleared again in `ClearBattleAnimBg`.
   Transform and form changes reload the picture's tiles in vanilla order, so they call `JadeSize_RedrawBattlerOnBg`.
+- **Baked pictures** (G23-f, flow 99): in battle a scaled Pokémon's picture is redrawn into its buffer by a
+  Scale2x-based filter (in the frame's spare time, `JadeSize_BakeStep` from `AgbMainLoop`) and its sprite drawn with no
+  matrix. New code that writes into `gMonSpritesGfxPtr->spritesGfx[position]` in battle must call
+  `JadeSize_OnBattlerPicLoaded` (a Pokémon's picture) or `JadeSize_OnBattlerPicOther` (anything else), or a stale bake
+  can land on it.
 - Pitfall: `GetIllusionMonPtr` sets the illusion up on first call; per-frame code reads `gBattleStruct->illusion` instead.
 - A grown follower one tile below the player sorts in front of them (lower on screen) and would hide them, so the field
   sync gives it a subpriority one past the player's.

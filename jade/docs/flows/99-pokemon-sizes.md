@@ -24,12 +24,24 @@ flowchart TD
     FIELD --> SHADOWF["the object's shadow copies its scale<br/>(UpdateShadowFieldEffect)"]
     BATTLE & FIELD & SHADOWB & SHADOWF --> DRAW["BuildOamBuffer: a spare OAM matrix per scaled sprite<br/>(its own matrix / the scale, or the scale with its flips),<br/>double-size when it grows; the sprite itself untouched,<br/>so every animation still runs, scaled"]
     DRAW --> EDGE["a big sprite past the screen's top is cut by the edge (G23-c)"]
+    BATTLE --> BAKE{"its picture baked at the size? (G23-f)"}
+    BAKE -->|"it shrinks, or grows and still fits 64x64"| BAKED["Scale2x (twice if it grows) sampled at the size,<br/>a row at a time in the frame's spare time (main.c);<br/>then the buffer holds it and the sprite has no matrix"]
+    BAKE -->|"grows past the box, or not done yet"| DRAW
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class NEW,ROLL,OWE,HASH,SETW,SHOWN,M,L,OWN,BATTLE,FIELD,SHADOWB,SHADOWF,DRAW,EDGE done
+    class NEW,ROLL,OWE,HASH,SETW,SHOWN,M,L,OWN,BATTLE,FIELD,SHADOWB,SHADOWF,DRAW,EDGE,BAKE,BAKED done
 ```
 
+- **Baked pictures** (G23-f): `JadeSize_OnBattlerPicLoaded` (battle_gfx_sfx_util.c, after each load into
+  `gMonSpritesGfxPtr->spritesGfx[position]`) records the picture; the sync starts a bake job, `JadeSize_BakeStep` runs it
+  from `AgbMainLoop` while scanlines are left (an unpack about 40 lines, a row about 12), into `sBakeOut`; the next sync
+  copies it into the buffer, asks for the sprite's tiles again and stops scaling the sprite, all in one frame. A
+  trainer's picture, the Substitute doll and the ghost call `JadeSize_OnBattlerPicOther` and are left alone. A size
+  change without a reload (a Substitute) reloads the picture as it was (`HandleLoadSpecialPokePic`). Measured: a bake
+  is done 10 frames after a load; done all at once it would freeze the game for about 4 frames (shrink) to 8 (grow).
+  The filter runs from ROM: IWRAM has about 1.9 KB to spare over the deepest stack measured in a battle, too little
+  to give it. EWRAM: about 9 KB of buffers.
 - **Not scaled:** party and PC icons, the Pokédex, the summary screen, contests, the evolution and hatching
   scenes, reflections in water, the Surf mount.
   Any of them can get a scale later with `SetSpriteJadeScale`.

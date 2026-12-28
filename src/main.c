@@ -26,6 +26,7 @@
 #include "intro.h"
 #include "main.h"
 #include "trainer_hill.h"
+#include "jade_size.h"
 #include "test_runner.h"
 #include "constants/rgb.h"
 
@@ -227,6 +228,10 @@ void AgbMainLoop(void)
             else
             {
                 RunExtraBattleAnimFrames(frameVBlankCount, linesAtFrameStart);
+                // Project Jade (goal 23): battle pictures baked at their size with the frame's spare time
+                while (JadeSize_IsBaking()
+                    && ScanlinesLeftInFrame(frameVBlankCount) > FRAME_TIME_MARGIN + JadeSize_BakeStepLines())
+                    JadeSize_BakeStep();
             }
         }
 

@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "bg.h"
+#include "decompress.h"
 #include "battle_util.h"
 #include "event_object_movement.h"
 #include "jade_size.h"
@@ -21,7 +22,8 @@
 // - Drawn size: Options > POKéMON SIZES OFF draws everything M; a legendary or mythical with a base stat total of 600
 //   or more is always L; Theta Deoxys and its formes are always M (G23-c); otherwise the stored size.
 // - Battle: S 0.8x, M 1x, L 1.1x, XL 1.15x (G23-a). Each frame (BattleMainCB2) the battlers' Pokémon sprites get
-//   their scale, the feet staying where they were; the Gen 4 shadow under a foe is scaled with it
+//   their scale, the feet staying where they were; where it fits, a clean filter draws the picture (baked
+//   pictures, below); the Gen 4 shadow under a foe is scaled with it
 //   (battle_gfx_sfx_util.c: SpriteCB_EnemyShadow). The doll of a Substitute stays M; Illusion shows the disguise's
 //   size, Transform the user's own size on the new species. A big sprite can run off the top of the screen: the
 //   edge cuts it (G23-c). A move animation that moves a battler onto a background (monbg) gets the picture drawn
@@ -155,8 +157,9 @@ u32 JadeSize_GetBattlerScale(enum BattlerId battler)
     if (JadeSize_AreOn() && !gBattleSpritesDataPtr->battlerData[battler].behindSubstitute) // a substitute shows the doll
         scale = JadeSize_BattleScale(JadeSize_Shown(GetBattlerVisualSpecies(battler),
                                                     GetMonData(GetBattlerShownMon(battler), MON_DATA_JADE_SIZE)));
-    if (IsTripleBattle()) // Project Jade (goal 28, user 2026-12-28): six Pokémon are drawn 7% smaller, so the field breathes
-        scale = (scale * 93) / 100;
+    // Project Jade (goal 28, user 2026-12-28): in triples the three foes are drawn 4% smaller, so their side breathes
+    if (IsTripleBattle() && !IsOnPlayerSide(battler))
+        scale = (scale * 96) / 100;
     return scale;
 }
 
@@ -169,6 +172,514 @@ static u32 GetBattlerScaleAndShift(enum BattlerId battler, s32 *yShift)
     u32 yOffset = IsOnPlayerSide(battler) ? gSpeciesInfo[species].backPicYOffset : gSpeciesInfo[species].frontPicYOffset;
 
     *yShift = ((s32)(MON_PIC_HEIGHT / 2 - yOffset) * (Q_8_8(1) - (s32)scale)) / 256;
+    return scale;
+}
+
+// Baked pictures (user, 2026-12-28: the OAM matrix's nearest-pixel scaling breaks outlines and doubles lines). A
+// battler's picture at another size is drawn into its picture buffer by a pixel-art scaler, Scale2x (smooth
+// diagonals, no new colours), sampled once per pixel at the new size (RotSprite's idea): two rounds (4x) when it
+// grows, one (2x) when it shrinks, where a second looked the same. The sprite is then drawn as it is, with no matrix,
+// so move animations that rotate or squash it work on the clean picture and monbg's BG copy is the buffer as it is.
+// A shrunk picture always fits its 64x64 box; a grown one only when nothing drawn would leave it, else the matrix
+// draws it as before (a sprite can't be bigger than 64x64). The logical scale (shadows, the clones some animations
+// make from a fresh picture) stays JadeSize_GetBattlerScale.
+//
+// Baking takes a few frames of CPU, so it runs a row at a time in what is left of each frame (main.c, after the
+// callbacks: no hitch) into its own buffer; until it is done the matrix draws the picture. The finished picture
+// replaces the buffer in JadeSize_SyncBattleSprites, in the same frame the sprite stops being scaled.
+struct JadeBakedPic
+{
+    u32 personality;
+    u16 species;
+    u16 bakedScale;   // what the buffer holds: Q_8_8(1) as loaded
+    u16 noFitScale;   // a grown size that didn't fit (0: none)
+    s8 bakedShift;
+    s8 noFitShift;
+    u8 gen;           // bumped by every load into the buffer: a bake of an older picture is dropped
+    bool8 isFront;
+    bool8 isMonPic;   // FALSE: a trainer, the Substitute doll, the ghost: left alone
+};
+
+enum
+{
+    BAKE_IDLE,
+    BAKE_UNPACK, // unpack the next frame (and check the first one fits)
+    BAKE_ROWS,   // one output row a step
+    BAKE_READY,  // done: waits for JadeSize_SyncBattleSprites
+};
+
+struct JadeBakeJob
+{
+    u16 scale;
+    s8 yShift;
+    u8 position;
+    u8 battler;
+    u8 gen;
+    u8 state;
+    u8 frame;
+    u8 frames;
+    u8 row;
+    bool8 twice;     // two rounds of Scale2x (it grows)
+    u8 xFirst, xLast;
+    u8 col[MON_PIC_WIDTH], colL[MON_PIC_WIDTH], colR[MON_PIC_WIDTH], colRight[MON_PIC_WIDTH];
+};
+
+EWRAM_DATA static struct JadeBakedPic sBakedPics[MAX_BATTLERS_COUNT] = {0};
+EWRAM_DATA static struct JadeBakeJob sBakeJob = {0};
+EWRAM_DATA ALIGNED(4) static u8 sBakeOut[MAX_MON_PIC_FRAMES][MON_PIC_SIZE] = {0}; // the picture being baked
+EWRAM_DATA static u8 sBakeSrc[MON_PIC_WIDTH * MON_PIC_HEIGHT] = {0};         // one frame, a byte a pixel
+EWRAM_DATA static u8 sBakeRows[4][MON_PIC_WIDTH * 2] = {0};                  // Scale2x rows, by row index & 3
+EWRAM_DATA static s16 sBakeRowIds[4] = {0};
+EWRAM_DATA static u8 sBakeColLo = 0, sBakeColHi = 0;                         // the frame's drawn columns
+EWRAM_DATA static u8 sBakeRowLo = 0, sBakeRowHi = 0;                         // and rows
+EWRAM_DATA static u8 sBakeRowFirst[MON_PIC_HEIGHT] = {0};                    // each row's first and last drawn
+EWRAM_DATA static u8 sBakeRowLast[MON_PIC_HEIGHT] = {0};                     // column (first > last: empty)
+static const u8 sBakeEmptyRow[MON_PIC_WIDTH * 2] = {0};
+
+// One frame, a byte a pixel; also finds what is drawn. FALSE: nothing is.
+static bool32 UnpackPicFrame(const u8 *frame)
+{
+    u32 x, y, colLo = MON_PIC_WIDTH, colHi = 0, rowLo = MON_PIC_HEIGHT, rowHi = 0;
+
+    for (y = 0; y < MON_PIC_HEIGHT; y++)
+    {
+        u8 *dst = &sBakeSrc[y * MON_PIC_WIDTH];
+        const u8 *src = &frame[(y / 8) * 8 * TILE_SIZE_4BPP + (y % 8) * 4];
+
+        sBakeRowFirst[y] = MON_PIC_WIDTH;
+        sBakeRowLast[y] = 0;
+        for (x = 0; x < MON_PIC_WIDTH / 8; x++, src += TILE_SIZE_4BPP)
+        {
+            u32 word = *(const u32 *)src, i;
+
+            if (word == 0)
+            {
+                for (i = 0; i < 8; i++)
+                    *dst++ = 0;
+                continue;
+            }
+            if (x * 8 < sBakeRowFirst[y])
+                sBakeRowFirst[y] = x * 8;
+            sBakeRowLast[y] = x * 8 + 7;
+            for (i = 0; i < 8; i++, word >>= 4)
+                *dst++ = word & 0xF;
+        }
+        if (sBakeRowFirst[y] <= sBakeRowLast[y])
+        {
+            if (sBakeRowFirst[y] < colLo)
+                colLo = sBakeRowFirst[y];
+            if (sBakeRowLast[y] > colHi)
+                colHi = sBakeRowLast[y];
+            if (y < rowLo)
+                rowLo = y;
+            rowHi = y;
+        }
+    }
+    sBakeColLo = colLo;
+    sBakeColHi = colHi;
+    sBakeRowLo = rowLo;
+    sBakeRowHi = rowHi;
+    return rowLo <= rowHi;
+}
+
+// Row y of the picture itself, NULL when empty (the edges repeat their pixels).
+static const u8 *GetSourceRow(s32 y)
+{
+    if (y < 0)
+        y = 0;
+    else if (y >= MON_PIC_HEIGHT)
+        y = MON_PIC_HEIGHT - 1;
+    if (sBakeRowFirst[y] > sBakeRowLast[y])
+        return NULL;
+    return &sBakeSrc[y * MON_PIC_WIDTH];
+}
+
+// Row r of the picture at 2x (Scale2x), across the drawn columns and two more each side (what a bake reads). NULL:
+// the row is empty (Scale2x reads only a row and its neighbours).
+static const u8 *GetScale2xRow(s32 r)
+{
+    u8 *dst;
+    const u8 *rowB, *rowE, *rowH;
+    s32 y, x, lo, hi;
+    bool32 lower;
+
+    if (r < 0)
+        r = 0;
+    else if (r >= MON_PIC_HEIGHT * 2)
+        r = MON_PIC_HEIGHT * 2 - 1;
+    y = r >> 1;
+    if (y + 1 < sBakeRowLo || y - 1 > sBakeRowHi)
+        return NULL;
+    dst = sBakeRows[r & 3];
+    if (sBakeRowIds[r & 3] != r)
+    {
+        sBakeRowIds[r & 3] = r;
+        lower = r & 1;
+        rowE = &sBakeSrc[y * MON_PIC_WIDTH];
+        rowB = (y > 0) ? rowE - MON_PIC_WIDTH : rowE;
+        rowH = (y < MON_PIC_HEIGHT - 1) ? rowE + MON_PIC_WIDTH : rowE;
+        lo = (s32)sBakeColLo - 2 > 0 ? (s32)sBakeColLo - 2 : 0;
+        hi = sBakeColHi + 2 < MON_PIC_WIDTH - 1 ? sBakeColHi + 2 : MON_PIC_WIDTH - 1;
+        for (x = lo; x <= hi; x++)
+        {
+            u32 e = rowE[x], b = rowB[x], h = rowH[x];
+            u32 d = rowE[x > 0 ? x - 1 : 0], f = rowE[x < MON_PIC_WIDTH - 1 ? x + 1 : x];
+
+            if (b != h && d != f)
+            {
+                u32 v = lower ? h : b;
+                dst[x * 2] = (d == v) ? d : e;
+                dst[x * 2 + 1] = (v == f) ? f : e;
+            }
+            else
+            {
+                dst[x * 2] = dst[x * 2 + 1] = e;
+            }
+        }
+    }
+    return dst;
+}
+
+static s32 FloorDiv(s32 n, s32 d)
+{
+    s32 q = n / d;
+    return (n % d != 0 && n < 0) ? q - 1 : q;
+}
+
+// Where output pixel o (0-63) samples the picture at 4x (twice) or 2x: its centre, scaled about the box's centre.
+static s32 BakeSample(s32 o, s32 shift, u32 scale, bool32 twice)
+{
+    s32 n = (2 * (o - shift) + 1 - MON_PIC_WIDTH) * (twice ? 512 : 256);
+    return FloorDiv(n, scale) + (twice ? MON_PIC_WIDTH * 2 : MON_PIC_WIDTH);
+}
+
+// FALSE: something drawn in the unpacked frame would land outside the box.
+static bool32 BakeFits(u32 scale, s32 yShift)
+{
+    s32 xLo, xHi, yLo, yHi, y;
+
+    if (scale <= Q_8_8(1))
+        return TRUE;
+    xLo = BakeSample(0, 0, scale, TRUE) >> 2;
+    xHi = BakeSample(MON_PIC_WIDTH - 1, 0, scale, TRUE) >> 2;
+    yLo = BakeSample(0, yShift, scale, TRUE) >> 2;
+    yHi = BakeSample(MON_PIC_HEIGHT - 1, yShift, scale, TRUE) >> 2;
+    if (sBakeRowLo < yLo || sBakeRowHi > yHi)
+        return FALSE;
+    for (y = sBakeRowLo; y <= sBakeRowHi; y++)
+    {
+        const u8 *row = &sBakeSrc[y * MON_PIC_WIDTH];
+        s32 x;
+
+        if (sBakeRowFirst[y] > sBakeRowLast[y])
+            continue;
+        for (x = sBakeRowFirst[y]; x <= sBakeRowLast[y]; x++)
+        {
+            if (row[x] != 0 && (x < xLo || x > xHi))
+                return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// The columns each output pixel samples, for the unpacked frame.
+static void SetUpBakeColumns(struct JadeBakeJob *job)
+{
+    s32 width = job->twice ? MON_PIC_WIDTH * 2 : MON_PIC_WIDTH; // the rows Scale2x reads
+    s32 lo = job->twice ? sBakeColLo * 2 - 2 : sBakeColLo - 1;
+    s32 hi = job->twice ? sBakeColHi * 2 + 3 : sBakeColHi + 1;
+    s32 x, i, first = MON_PIC_WIDTH, last = -1;
+
+    for (i = 0; i < 4; i++)
+        sBakeRowIds[i] = -1;
+    for (x = 0; x < MON_PIC_WIDTH; x++)
+    {
+        s32 X = BakeSample(x, 0, job->scale, job->twice), P = X >> 1;
+
+        if (X < 0 || X >= width * 2 || P < lo || P > hi)
+        {
+            job->col[x] = 0xFF; // nothing drawn reaches here
+            continue;
+        }
+        if (first == MON_PIC_WIDTH)
+            first = x;
+        last = x;
+        job->col[x] = P;
+        job->colL[x] = P > 0 ? P - 1 : 0;
+        job->colR[x] = P < width - 1 ? P + 1 : P;
+        job->colRight[x] = X & 1;
+    }
+    job->xFirst = (last < 0) ? 1 : (first & ~1); // whole bytes; first > last: nothing to draw
+    job->xLast = (last < 0) ? 0 : (last | 1);
+}
+
+// Output row y of the frame being baked.
+static void BakeRow(struct JadeBakeJob *job, u8 *frame, s32 y)
+{
+    bool32 twice = job->twice;
+    s32 width = twice ? MON_PIC_WIDTH * 2 : MON_PIC_WIDTH;
+    s32 sy = BakeSample(y, job->yShift, job->scale, twice), P, r, k, x, spanLo = MON_PIC_WIDTH, spanHi = -1;
+    const u8 *rowB, *rowE, *rowH, *rowV;
+    u8 *out;
+
+    if (job->xFirst > job->xLast || sy < 0 || sy >= width * 2)
+        return;
+    P = sy >> 1;
+    rowE = twice ? GetScale2xRow(P) : GetSourceRow(P);
+    if (rowE == NULL)
+        return; // Scale2x keeps an empty row empty
+    rowB = twice ? GetScale2xRow(P - 1) : GetSourceRow(P - 1);
+    rowH = twice ? GetScale2xRow(P + 1) : GetSourceRow(P + 1);
+    if (rowB == NULL)
+        rowB = sBakeEmptyRow;
+    if (rowH == NULL)
+        rowH = sBakeEmptyRow;
+    rowV = (sy & 1) ? rowH : rowB;
+    // the columns this row can draw: the source rows' drawn spans, one pixel wider
+    r = twice ? P >> 1 : P;
+    for (k = r - 2; k <= r + 2; k++)
+    {
+        if (k >= 0 && k < MON_PIC_HEIGHT && sBakeRowFirst[k] <= sBakeRowLast[k])
+        {
+            if (sBakeRowFirst[k] < spanLo)
+                spanLo = sBakeRowFirst[k];
+            if (sBakeRowLast[k] > spanHi)
+                spanHi = sBakeRowLast[k];
+        }
+    }
+    spanLo--;
+    spanHi++;
+    out = &frame[(y / 8) * 8 * TILE_SIZE_4BPP + (y % 8) * 4];
+    for (x = job->xFirst; x <= job->xLast; x += 2)
+    {
+        u32 pair = 0, half;
+
+        if (job->col[x] != 0xFF && job->col[x + 1] != 0xFF
+         && ((twice ? job->col[x + 1] >> 1 : job->col[x + 1]) < spanLo || (twice ? job->col[x] >> 1 : job->col[x]) > spanHi))
+            continue; // both pixels sample empty columns
+        for (half = 0; half < 2; half++)
+        {
+            u32 c = job->col[x + half], e, b, h, d, f, v, px;
+
+            if (c == 0xFF)
+                continue;
+            b = rowB[c];
+            h = rowH[c];
+            e = rowE[c];
+            if (b == h)
+            {
+                px = e;
+            }
+            else
+            {
+                d = rowE[job->colL[x + half]];
+                f = rowE[job->colR[x + half]];
+                if (d == f)
+                {
+                    px = e;
+                }
+                else
+                {
+                    v = rowV[c];
+                    if (job->colRight[x + half])
+                        px = (v == f) ? f : e;
+                    else
+                        px = (d == v) ? d : e;
+                }
+            }
+            pair |= px << (half * 4);
+        }
+        if (pair != 0)
+            out[(x / 8) * TILE_SIZE_4BPP + (x % 8) / 2] = pair;
+    }
+}
+
+static bool32 IsBakeJobCurrent(void)
+{
+    struct JadeBakeJob *job = &sBakeJob;
+
+    return gMain.inBattle && gBattleSpritesDataPtr != NULL && gMonSpritesGfxPtr != NULL
+        && job->position < MAX_BATTLERS_COUNT && gMonSpritesGfxPtr->spritesGfx[job->position] != NULL
+        && sBakedPics[job->position].isMonPic && sBakedPics[job->position].gen == job->gen;
+}
+
+bool32 JadeSize_IsBaking(void)
+{
+    return sBakeJob.state == BAKE_UNPACK || sBakeJob.state == BAKE_ROWS;
+}
+
+// Scanlines the next step may take (measured in mGBA, with room to spare): an unpack, or an output row.
+u32 JadeSize_BakeStepLines(void)
+{
+    return sBakeJob.state == BAKE_UNPACK ? 48 : 20;
+}
+
+// main.c, in what is left of a frame: one step of the bake (an unpack, or an output row).
+void JadeSize_BakeStep(void)
+{
+    struct JadeBakeJob *job = &sBakeJob;
+    struct JadeBakedPic *pic;
+
+    if (!JadeSize_IsBaking())
+        return;
+    if (!IsBakeJobCurrent())
+    {
+        job->state = BAKE_IDLE;
+        return;
+    }
+    pic = &sBakedPics[job->position];
+    if (job->state == BAKE_UNPACK)
+    {
+        const u8 *frame = gMonSpritesGfxPtr->spritesGfx[job->position] + job->frame * MON_PIC_SIZE;
+        bool32 drawn = UnpackPicFrame(frame);
+
+        if (job->frame == 0 && drawn && !BakeFits(job->scale, job->yShift))
+        {
+            pic->noFitScale = job->scale; // the matrix draws it
+            pic->noFitShift = job->yShift;
+            job->state = BAKE_IDLE;
+            return;
+        }
+        CpuFill32(0, (u32 *)sBakeOut[job->frame], MON_PIC_SIZE);
+        SetUpBakeColumns(job);
+        job->row = 0;
+        job->state = drawn ? BAKE_ROWS : BAKE_UNPACK;
+        if (!drawn) // stays empty
+            job->frame++;
+    }
+    else
+    {
+        BakeRow(job, sBakeOut[job->frame], job->row);
+        if (++job->row >= MON_PIC_HEIGHT)
+        {
+            job->frame++;
+            job->state = BAKE_UNPACK;
+        }
+    }
+    if (job->state == BAKE_UNPACK && job->frame >= job->frames)
+        job->state = BAKE_READY;
+}
+
+// The sprite's tiles in VRAM again from the buffer: its frame now.
+static void RefreshBattlerSpriteTiles(enum BattlerId battler, u32 position)
+{
+    u32 spriteId = gBattlerSpriteIds[battler], frame = 0;
+    struct Sprite *sprite;
+
+    if (spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse || GetSpriteJadeMark(spriteId) != battler + 1)
+        return;
+    sprite = &gSprites[spriteId];
+    if (sprite->images != gMonSpritesGfxPtr->frameImages[position] || sprite->usingSheet)
+        return;
+    if (sprite->anims != NULL && sprite->anims[sprite->animNum][sprite->animCmdIndex].type >= 0)
+        frame = sprite->anims[sprite->animNum][sprite->animCmdIndex].frame.imageValue;
+    if (frame >= MAX_MON_PIC_FRAMES)
+        frame = 0;
+    RequestSpriteFrameImageCopy(frame, sprite->oam.tileNum, sprite->images, sprite->compressedFast);
+}
+
+// Brings the buffer toward the scale asked for. TRUE: it holds the picture baked at that scale (draw it unscaled).
+static bool32 UpdateBakedPic(enum BattlerId battler, u32 scale, s32 yShift)
+{
+    u32 position = GetBattlerPosition(battler);
+    struct JadeBakedPic *pic;
+    struct JadeBakeJob *job = &sBakeJob;
+    u8 *buffer;
+
+    if (IsContest() || position >= MAX_BATTLERS_COUNT || gMonSpritesGfxPtr == NULL)
+        return FALSE;
+    pic = &sBakedPics[position];
+    buffer = gMonSpritesGfxPtr->spritesGfx[position];
+    if (!pic->isMonPic || buffer == NULL)
+        return FALSE;
+    if (pic->bakedScale == scale && pic->bakedShift == yShift)
+        return scale != Q_8_8(1);
+
+    // a bake of this picture at this scale that is done: it goes in now, with the sprite unscaled this frame
+    if (job->state == BAKE_READY && job->position == position)
+    {
+        if (job->gen == pic->gen && job->scale == scale && job->yShift == yShift)
+        {
+            CpuCopy32((const u32 *)sBakeOut, (u32 *)buffer, MON_PIC_SIZE * job->frames);
+            pic->bakedScale = scale;
+            pic->bakedShift = yShift;
+            job->state = BAKE_IDLE;
+            RefreshBattlerSpriteTiles(battler, position);
+            return TRUE;
+        }
+        job->state = BAKE_IDLE; // an old one
+    }
+    if (pic->bakedScale != Q_8_8(1)) // baked at another size: back to the picture as it was loaded
+    {
+        HandleLoadSpecialPokePic(pic->isFront, buffer, pic->species, pic->personality);
+        pic->bakedScale = Q_8_8(1);
+        pic->bakedShift = 0;
+        RefreshBattlerSpriteTiles(battler, position);
+    }
+    if (scale == Q_8_8(1) && yShift == 0)
+    {
+        pic->bakedShift = 0;
+        return FALSE;
+    }
+    if (scale == Q_8_8(1) || (pic->noFitScale == scale && pic->noFitShift == yShift))
+        return FALSE;
+    if (job->state != BAKE_IDLE
+     && !(job->position == position && (job->gen != pic->gen || job->scale != scale || job->yShift != yShift)))
+        return FALSE; // another battler's bake goes first (or this one runs)
+    job->position = position;
+    job->battler = battler;
+    job->gen = pic->gen;
+    job->scale = scale;
+    job->yShift = yShift;
+    job->twice = (scale > Q_8_8(1));
+    job->frame = 0;
+    job->frames = pic->isFront ? MAX_MON_PIC_FRAMES : 1; // a back picture has one frame; the rest is stale
+    job->state = BAKE_UNPACK;
+    return FALSE;
+}
+
+// battle_gfx_sfx_util.c, right after a battler's Pokémon picture is loaded into its buffer (sent out, Transform,
+// Illusion's end, a form change). The bake starts with the next frame's sync.
+void JadeSize_OnBattlerPicLoaded(enum BattlerId battler, bool32 isFront, enum Species species, u32 personality)
+{
+    u32 position = GetBattlerPosition(battler);
+    struct JadeBakedPic *pic;
+
+    if (IsContest() || position >= MAX_BATTLERS_COUNT)
+        return;
+    pic = &sBakedPics[position];
+    pic->isMonPic = TRUE;
+    pic->isFront = isFront;
+    pic->species = species;
+    pic->personality = personality;
+    pic->bakedScale = Q_8_8(1);
+    pic->bakedShift = 0;
+    pic->noFitScale = 0;
+    pic->gen++;
+}
+
+// Something else went into the buffer (a trainer's picture, the Substitute doll, the ghost).
+void JadeSize_OnBattlerPicOther(enum BattlerId battler)
+{
+    u32 position = GetBattlerPosition(battler);
+
+    if (position < MAX_BATTLERS_COUNT)
+    {
+        sBakedPics[position].isMonPic = FALSE;
+        sBakedPics[position].gen++;
+    }
+}
+
+// The scale and shift the sprite is drawn with: none when its picture is baked.
+static u32 GetBattlerDrawnScaleAndShift(enum BattlerId battler, s32 *yShift)
+{
+    u32 scale = GetBattlerScaleAndShift(battler, yShift);
+
+    if (UpdateBakedPic(battler, scale, *yShift))
+    {
+        *yShift = 0;
+        return Q_8_8(1);
+    }
     return scale;
 }
 
@@ -187,9 +698,11 @@ void JadeSize_SyncBattleSprites(void)
 
         if (spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse || GetSpriteJadeMark(spriteId) != battler + 1)
             continue;
-        scale = GetBattlerScaleAndShift(battler, &yShift);
+        scale = GetBattlerDrawnScaleAndShift(battler, &yShift);
         SetSpriteJadeScale(spriteId, scale, yShift);
     }
+    if (sBakeJob.state == BAKE_READY) // its battler has no sprite now
+        sBakeJob.state = BAKE_IDLE;
 }
 
 // A visible wild Pokémon has no Pokémon until its battle starts, and an object event has no room to keep a size, so
@@ -322,7 +835,7 @@ bool32 JadeSize_DrawBattlerOnBg(u32 bgId, enum BattlerId battler, u32 battlerPos
     spriteId = gBattlerSpriteIds[battler];
     if (spriteId >= MAX_SPRITES || GetSpriteJadeMark(spriteId) != battler + 1)
         return FALSE;
-    scale = GetBattlerScaleAndShift(battler, &yShift);
+    scale = GetBattlerDrawnScaleAndShift(battler, &yShift); // a baked picture is copied as it is
     if (scale == Q_8_8(1))
         return FALSE;
     inv = 0x10000 / scale;

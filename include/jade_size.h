@@ -20,6 +20,11 @@ u32 JadeSize_FieldScale(u32 size);
 void JadeSize_MarkBattlerSprite(u32 spriteId, enum BattlerId battler);
 u32 JadeSize_GetBattlerScale(enum BattlerId battler);
 void JadeSize_SyncBattleSprites(void);
+void JadeSize_OnBattlerPicLoaded(enum BattlerId battler, bool32 isFront, enum Species species, u32 personality);
+void JadeSize_OnBattlerPicOther(enum BattlerId battler);
+bool32 JadeSize_IsBaking(void);
+u32 JadeSize_BakeStepLines(void);
+void JadeSize_BakeStep(void);
 bool32 JadeSize_DrawBattlerOnBg(u32 bgId, enum BattlerId battler, u32 battlerPosition, u32 paletteId, u8 *tiles,
                                 u16 *tilemap, u32 tilesOffset);
 void JadeSize_ClearBattlerBg(u32 bgId);

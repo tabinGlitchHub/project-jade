@@ -662,6 +662,7 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     HandleLoadSpecialPokePic(!IsOnPlayerSide(battler),
                              gMonSpritesGfxPtr->spritesGfx[position],
                              species, personalityValue);
+    JadeSize_OnBattlerPicLoaded(battler, !IsOnPlayerSide(battler), species, personalityValue); // Project Jade: baked at its size
 
     paletteOffset = OBJ_PLTT_ID(battler);
 
@@ -707,6 +708,7 @@ void DecompressTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId ba
 {
     enum BattlerPosition position = GetBattlerPosition(battler);
     DecompressDataWithHeaderWram(GetTrainerFrontPicData(trainerPicId), gMonSpritesGfxPtr->spritesGfx[position]);
+    JadeSize_OnBattlerPicOther(battler); // Project Jade: not a Pokémon to bake
     LoadSpritePaletteWithTag(GetTrainerFrontPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, TRUE));
 }
 
@@ -970,6 +972,7 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
                                  gMonSpritesGfxPtr->spritesGfx[position],
                                  targetSpecies,
                                  personalityValue);
+        JadeSize_OnBattlerPicLoaded(battlerAtk, !IsOnPlayerSide(battlerAtk), targetSpecies, personalityValue); // Project Jade
     }
     src = gMonSpritesGfxPtr->spritesGfx[position];
     dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
@@ -1035,6 +1038,7 @@ void BattleLoadSubstituteOrMonSpriteGfx(enum BattlerId battler, bool8 loadMonSpr
         {
             Dma3CopyLarge32_(gMonSpritesGfxPtr->spritesGfx[position], &gMonSpritesGfxPtr->spritesGfx[position][MON_PIC_SIZE * i], MON_PIC_SIZE);
         }
+        JadeSize_OnBattlerPicOther(battler); // Project Jade: the doll isn't baked
 
         palOffset = OBJ_PLTT_ID(battler);
         LoadPalette(gBattleAnimSpritePal_Substitute, palOffset, PLTT_SIZE_4BPP);
@@ -1478,6 +1482,7 @@ void DecompressGhostFrontPic(enum BattlerId battler)
     enum BattlerPosition position = GetBattlerPosition(battler);
 
     DecompressDataWithHeaderWram(gGhostFrontPic, gMonSpritesGfxPtr->spritesGfx[position]);
+    JadeSize_OnBattlerPicOther(battler); // Project Jade
     palOffset = OBJ_PLTT_ID(battler);
     LoadPalette(gGhostPalette, palOffset, PLTT_SIZE_4BPP);
     LoadPalette(gGhostPalette, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
