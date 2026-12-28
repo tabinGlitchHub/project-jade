@@ -15,7 +15,7 @@ Tests `test/jade_quests.c`, `test/jade_quest_npcs.c`. Try it: `play --quests` (p
 flowchart TD
     JSON["jade/input/quests.json<br/>(the quest page)"] --> APPLY["jade.py quests apply<br/>src/data/jade_quests.h"]
     APPLY --> EVAL
-    HOOKS["every 16 frames on the map, or at once after<br/>a script ends, a step, a talk (DoCB1_Overworld)"] --> EVAL{"each quest"}
+    HOOKS["4 quests per frame on the map (all of them in about 18 frames),<br/>or all at once after a script ends or a quest changes (DoCB1_Overworld)"] --> EVAL{"each quest"}
     EVAL -->|"not taken, unlocked"| GIVER{"giver?"}
     GIVER -->|"none (Main chapters)"| TAKE["taken: NEW QUEST pop-up"]
     GIVER -->|"an NPC"| TALK{"a talk with it ended?"}
@@ -108,3 +108,43 @@ flowchart TD
   open ground off chokepoints and 2+ tiles from objects; Birch, Cozmo and Mr. Stone take the talk only when they have
   something to say about the stones; Steven talks after his battle line.
 - Save: six hand-given extra flags (0xB58–0xB5D), nothing else.
+
+## Legendary quests (G19-k): drafted, waiting on two mechanics
+
+Not built. The drafts are in [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §7.
+
+```mermaid
+flowchart TD
+    B2["B2: area F's hidden island (G25-h)"] --> R0["third of Regirock, Regice, Registeel caught"]
+    R0 --> RA["7a Atlas' Lair: land on the island,<br/>the rock opens, braille wall"]
+    RA --> RP{"party: 3 Regis + 3 fainted<br/>(Nuzlocke: 3 Regis, 3 empty slots)"}
+    RP -->|"yes"| RG["Regigigas appears, Lv70"]
+    RA --> RB["7b The Forgotten Regis (side braille wall):<br/>Route 134 cave, open only in a thunderstorm"]
+    RB --> RE["Regieleki and Regidrago, Lv70"]
+    B1["B1: soaring encounters"] --> C0["first Hall of Fame"]
+    C0 --> BC["7c Wings of the Seasons (visible):<br/>Articuno winter, Moltres summer, Zapdos autumn,<br/>each circles its landmark on the soaring map"]
+    BC --> L0["all three Kanto birds caught"]
+    L0 --> LU["7d The Guardian of the Seas:<br/>a shadow under Sootopolis, Lugia in a trench, Lv70"]
+
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC,L0,LU todo
+```
+
+## Rogue reports that repeat (G19-l): built 2026-12-28, not playtested
+
+Drafts: [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §8. Engine: `src/jade_rogue_reports.c` (KNOWLEDGE "Rogue reports
+that repeat"), boot `play --rogues`. The Thousand-Year Tree isn't built, so the reports start as soon as the title is held.
+
+```mermaid
+flowchart TD
+    T["champion title held"] --> SL{"fewer than 2 reports open?"}
+    SL -->|"yes, 500-1,000 steps later"| PICK["Birch calls: a spot of 9 (not one already open),<br/>then 1 of its 10 rogues (tier I 1 in 10)"]
+    PICK --> MAP["rogue stands on one of the spot's spawn tiles"]
+    MAP --> BAT{"battle: totem aura and boosts by tier"}
+    BAT -->|"defeated or caught"| REW["drops: Exp. Candies, an item, mints (tier III up);<br/>Birch's call: money; x difficulty"]
+    BAT -->|"ran or whited out"| MAP
+    REW --> SL
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class T,SL,PICK,MAP,BAT,REW done
+```

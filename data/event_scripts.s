@@ -79,6 +79,7 @@
 #include "constants/jade_theta.h"
 #include "constants/jade_quests.h"
 #include "constants/jade_quest_npcs.h"
+#include "constants/jade_rogue_reports.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
 #include "constants/bxpy.h" 
@@ -196,6 +197,17 @@ gStdScripts_End::
 	.include "data/maps/Underwater_Route125/scripts.inc"
 	.include "data/maps/LittlerootPark/scripts.inc"
 	.include "data/maps/LittlerootParkEntrance/scripts.inc"
+	.include "data/maps/MauvilleFortreeGorge/scripts.inc"
+	.include "data/maps/MauvilleFortreeGorgeHouse/scripts.inc"
+	.include "data/maps/LavaridgeVerdanturfTrailNorth/scripts.inc"
+	.include "data/maps/LavaridgeVerdanturfTrail/scripts.inc"
+	.include "data/maps/VerdanturfRustboroHollowCave/scripts.inc"
+	.include "data/maps/PetalburgRustboroClearing/scripts.inc"
+	.include "data/maps/VerdanturfMauvilleMeadow/scripts.inc"
+	.include "data/maps/VerdanturfRustboroHollow/scripts.inc"
+	.include "data/maps/OldaleVerdanturfSpring/scripts.inc"
+	.include "data/maps/RustboroPetalburgLake/scripts.inc"
+	.include "data/maps/VerdanturfPetalburgGlade/scripts.inc"
 	.include "data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc"
 	.include "data/maps/LittlerootTown_BrendansHouse_2F/scripts.inc"
 	.include "data/maps/LittlerootTown_MaysHouse_1F/scripts.inc"
@@ -1770,6 +1782,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_holiday.inc" @ Project Jade (G22-e): the nurse's holiday gifts
 	.include "data/scripts/jade_theta.inc" @ Project Jade (G10-k): the post-game Theta chapter
 	.include "data/scripts/jade_mega.inc" @ Project Jade (G19-j): the Mega Stone givers
+	.include "data/scripts/jade_rogue_reports.inc" @ Project Jade (G19-l): rogue reports that repeat
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute
 	.include "data/scripts/jade_lisia.inc" @ Project Jade (goal 7): Lisia's introduction in Slateport

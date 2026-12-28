@@ -187,10 +187,10 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .name = COMPOUND_STRING("ROUTE 110"),
     },
     {
-        .x = 1082, .y = 478,
+        .x = 1082, .y = 474,
         .kind = JADE_SOAR_SPOT_ROUTE,
         .flag = FLAG_JADE_VISITED_ROUTE111,
-        .landMap = MAP_ROUTE111, .landX = 22, .landY = 69,
+        .landMap = MAP_ROUTE111, .landX = 22, .landY = 68,
         .name = COMPOUND_STRING("ROUTE 111"),
     },
     {
@@ -382,6 +382,62 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_ROUTE121, .landX = 30, .landY = 6,
         .name = COMPOUND_STRING("SAFARI ZONE"),
     },
+    {
+        .x = 526, .y = 882,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_VERDANTURF_PETALBURG_GLADE,
+        .landMap = MAP_VERDANTURF_PETALBURG_GLADE, .landX = 11, .landY = 9,
+        .name = COMPOUND_STRING("VERDANTURF-PETALBURG GLADE"),
+    },
+    {
+        .x = 382, .y = 1002,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_RUSTBORO_PETALBURG_LAKE,
+        .landMap = MAP_RUSTBORO_PETALBURG_LAKE, .landX = 9, .landY = 24,
+        .name = COMPOUND_STRING("RUSTBORO-PETALBURG LAKE"),
+    },
+    {
+        .x = 654, .y = 1058,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_OLDALE_VERDANTURF_SPRING,
+        .landMap = MAP_OLDALE_VERDANTURF_SPRING, .landX = 17, .landY = 22,
+        .name = COMPOUND_STRING("OLDALE-VERDANTURF SPRING"),
+    },
+    {
+        .x = 630, .y = 866,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW,
+        .landMap = MAP_VERDANTURF_RUSTBORO_HOLLOW, .landX = 15, .landY = 15,
+        .name = COMPOUND_STRING("VERDANTURF-RUSTBORO HOLLOW"),
+    },
+    {
+        .x = 762, .y = 858,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW,
+        .landMap = MAP_VERDANTURF_MAUVILLE_MEADOW, .landX = 20, .landY = 6,
+        .name = COMPOUND_STRING("VERDANTURF-MAUVILLE MEADOW"),
+    },
+    {
+        .x = 510, .y = 1002,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING,
+        .landMap = MAP_PETALBURG_RUSTBORO_CLEARING, .landX = 15, .landY = 10,
+        .name = COMPOUND_STRING("PETALBURG-RUSTBORO CLEARING"),
+    },
+    {
+        .x = 862, .y = 698,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL,
+        .landMap = MAP_LAVARIDGE_VERDANTURF_TRAIL, .landX = 71, .landY = 34,
+        .name = COMPOUND_STRING("LAVARIDGE-VERDANTURF TRAIL"),
+    },
+    {
+        .x = 1266, .y = 278,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE,
+        .landMap = MAP_MAUVILLE_FORTREE_GORGE, .landX = 28, .landY = 15,
+        .name = COMPOUND_STRING("MAUVILLE-FORTREE GORGE"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -440,6 +496,15 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 578, 357},
     {MAP_BATTLE_FRONTIER_OUTSIDE_EAST, 634, 357},
     {MAP_SOUTHERN_ISLAND_EXTERIOR, 372, 411},
+    {MAP_VERDANTURF_PETALBURG_GLADE, 120, 211}, // hidden
+    {MAP_RUSTBORO_PETALBURG_LAKE, 86, 226}, // hidden
+    {MAP_OLDALE_VERDANTURF_SPRING, 146, 242}, // hidden
+    {MAP_VERDANTURF_RUSTBORO_HOLLOW, 142, 201}, // hidden
+    {MAP_VERDANTURF_MAUVILLE_MEADOW, 170, 208}, // hidden
+    {MAP_PETALBURG_RUSTBORO_CLEARING, 112, 240}, // hidden
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL, 144, 140}, // hidden
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, 144, 80}, // hidden
+    {MAP_MAUVILLE_FORTREE_GORGE, 288, 54}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -463,7 +528,7 @@ static const struct JadeSoarMapPos sJadeSoarHiddenPos[] =
     {MAP_UNDEFINED},
 };
 
-// Routes whose first visit sets a flag (FLAG_JADE_VISITED_*), for landing there later.
+// Routes and hidden places whose first visit sets a flag, for landing there later.
 static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
 {
     {MAP_ROUTE101, FLAG_JADE_VISITED_ROUTE101},
@@ -500,4 +565,13 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_ROUTE132, FLAG_JADE_VISITED_ROUTE132},
     {MAP_ROUTE133, FLAG_JADE_VISITED_ROUTE133},
     {MAP_ROUTE134, FLAG_JADE_VISITED_ROUTE134},
+    {MAP_VERDANTURF_PETALBURG_GLADE, FLAG_JADE_FOUND_VERDANTURF_PETALBURG_GLADE},
+    {MAP_RUSTBORO_PETALBURG_LAKE, FLAG_JADE_FOUND_RUSTBORO_PETALBURG_LAKE},
+    {MAP_OLDALE_VERDANTURF_SPRING, FLAG_JADE_FOUND_OLDALE_VERDANTURF_SPRING},
+    {MAP_VERDANTURF_RUSTBORO_HOLLOW, FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW},
+    {MAP_VERDANTURF_MAUVILLE_MEADOW, FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW},
+    {MAP_PETALBURG_RUSTBORO_CLEARING, FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING},
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
+    {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
+    {MAP_MAUVILLE_FORTREE_GORGE, FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE},
 };

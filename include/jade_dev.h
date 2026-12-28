@@ -40,6 +40,7 @@
 #define JADE_DEV_BOOT_QUESTS 34 // `jade.py play --quests`: Route 101 with the PokéNav, some quests in the log and three pop-ups on the way (G19-a)
 #define JADE_DEV_BOOT_KARP 35 // `jade.py play --karp`: Dewford below the Magikarp fisherman, Magikarp M, XL and shiny XL in the party (G19-i)
 #define JADE_DEV_BOOT_TRIPLE 39 // `jade.py play --triple`: Route 121 beside the dark triple grass, four Pokemon at 32 (goal 28, G28-i)
+#define JADE_DEV_BOOT_ROGUES 38 // `jade.py play --rogues`: Route 119 below a rogue Scizor (tier II), champion, its report open, Birch's next report 3 steps away (G19-l)
 #define JADE_DEV_BOOT_MEGASTONES 37 // `jade.py play --megastones`: Route 120 below the Absolite, champion, the Mega Ring, every Mega Stone out and its quests in the log (G19-j)
 #define JADE_DEV_BOOT_DAYCARE 36 // `jade.py play --daycare`: Route 117 below the Day-Care man, out with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)
 #define JADE_DEV_BOOT_LATI   6 // `jade.py play --lati`: Route 118 below Steven's ledge, game cleared, the Lati scene ahead (G13)

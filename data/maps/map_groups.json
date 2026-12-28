@@ -135,7 +135,18 @@
     "Underwater_Route105",
     "Underwater_Route125",
     "LittlerootPark",
-    "LittlerootParkEntrance"
+    "LittlerootParkEntrance",
+    "VerdanturfPetalburgGlade",
+    "RustboroPetalburgLake",
+    "OldaleVerdanturfSpring",
+    "VerdanturfRustboroHollow",
+    "VerdanturfMauvilleMeadow",
+    "PetalburgRustboroClearing",
+    "VerdanturfRustboroHollowCave",
+    "LavaridgeVerdanturfTrail",
+    "LavaridgeVerdanturfTrailNorth",
+    "MauvilleFortreeGorge",
+    "MauvilleFortreeGorgeHouse"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

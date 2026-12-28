@@ -174,10 +174,12 @@ void JadeQuests_ForceStageDone(u32 quest, u32 stage); // advances only if the qu
 u32 JadeQuests_GetTracked(void);
 void JadeQuests_SetTracked(u32 quest);
 const u8 *JadeQuests_GetObjective(u32 quest);
+const u8 *JadeQuests_GetStageObjective(u32 quest, u32 stage);
 
 // Hooks
 void JadeQuests_OnNewGame(void);
 bool32 JadeQuests_PlayerOwnsItem(u32 item);
+void JadeQuests_ForgetBoxes(void); // the party's or the PC's Pokémon may have changed: SetMainCallback2 (every new screen), the end of a script
 void JadeQuests_OnTalk(u32 localId);   // a talk with an object starts (src/field_control_avatar.c)
 void JadeQuests_OnScriptEnd(void);     // the global script ended (src/script.c)
 void JadeQuests_OnStep(void);

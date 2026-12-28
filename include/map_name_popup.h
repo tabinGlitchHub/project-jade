@@ -12,8 +12,10 @@ void ShowMapNamePopup(void);
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader);
 void MapNamePopUp_DrawThemedPlate(u8 windowId, mapsec_u16_t mapsec, u16 frameTile);
 void MapNamePopUp_ClearThemedPlate(u8 windowId);
+bool32 MapNamePopUp_SplitName(const u8 *name, u8 *first, u8 *second); // Project Jade (G25-g)
+void MapNamePopUp_PrintSplitName(u32 windowId, const u8 *first, const u8 *second, u32 width, const u8 *colors);
 
-#define MAP_POPUP_STRING_BUFFER_LENGTH 27
+#define MAP_POPUP_STRING_BUFFER_LENGTH 48
 #define MAP_POPUP_PREFIX_BUFFER_LENGTH 6
 
 #endif //GUARD_MAP_NAME_POPUP_H

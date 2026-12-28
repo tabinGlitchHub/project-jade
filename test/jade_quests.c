@@ -5,6 +5,7 @@
 #include "item.h"
 #include "pokemon.h"
 #include "jade_quests.h"
+#include "pokemon_storage_system.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
@@ -206,6 +207,80 @@ TEST("Quests: a Mega Stone survey is taken with the Mega Ring; a stone held by a
     JadeQuests_Update(FALSE);
     EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_STORM_CHASER), 2);
     EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_STORM_CHASER), JQS_ACTIVE);
+}
+
+// The field checks the quests at every step and every 16 frames. With the Mega Stone quests open it once read the whole PC
+// for every stone each time, which took many frames (user, 2026-12-28: severe lag on the megastones boot).
+#define FRAMES_FOR_ALL_QUESTS (JADE_QUEST_COUNT / 4 + 3) // 4 quests a frame, and a few frames to spare
+
+static u32 WorstQuestFrame(void) // cycles
+{
+    u32 i, cycles, worst = 0;
+
+    for (i = 0; i < FRAMES_FOR_ALL_QUESTS; i++)
+    {
+        CycleCountStart();
+        JadeQuests_FieldUpdate();
+        cycles = CycleCountEnd();
+        worst = max(worst, cycles);
+    }
+    return worst;
+}
+
+TEST("Quests: with a full PC and every Mega Stone quest open, a step's check takes a small part of a frame (G19-j)")
+{
+    u32 box, pos, first, step, item = ITEM_ORAN_BERRY;
+
+    ResetQuests(TRUE);
+    ClearBag();
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM, &item);
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            gPokemonStoragePtr->boxes[box][pos] = gParties[B_TRAINER_PLAYER][0].box;
+    }
+    AddBagItem(ITEM_MEGA_RING, 1);
+    JadeQuest_UpdateSilently();
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_MEGA_STORM_CHASER), JQS_ACTIVE);
+
+    JadeQuests_ForgetBoxes();
+    JadeQuests_OnStep();
+    first = WorstQuestFrame(); // reads the PC, once
+    JadeQuests_OnStep();
+    step = WorstQuestFrame();
+    DebugPrintf("quest check: worst frame %d cycles with the PC read, %d after", first, step);
+    EXPECT_LT(first, 280896); // this happens after every talk and menu
+    EXPECT_LT(step, 280896 / 8);
+
+    // A stone put on a Pokemon in the PC is found as soon as a script ends or another screen has been open.
+    item = ITEM_ABSOLITE;
+    SetBoxMonDataAt(13, 29, MON_DATA_HELD_ITEM, &item);
+    JadeQuests_ForgetBoxes();
+    JadeQuests_OnStep();
+    WorstQuestFrame();
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_MEGA_STORM_CHASER), 1);
+    ZeroPlayerPartyMons();
+    ResetPokemonStorageSystem();
+}
+
+TEST("Pokemon: the fast reader of a boxed Pokemon's species and item agrees with GetBoxMonData (G19-j)")
+{
+    u32 personality, species, item, egg = TRUE, held = ITEM_ABSOLITE;
+    struct Pokemon mon;
+
+    for (personality = 0x12345678; personality < 0x12345678 + 24; personality++) // every order of the encrypted parts
+    {
+        CreateMon(&mon, SPECIES_ABSOL, 50, personality, OTID_STRUCT_PLAYER_ID);
+        SetMonData(&mon, MON_DATA_HELD_ITEM, &held);
+        if (personality % 5 == 0)
+            SetMonData(&mon, MON_DATA_IS_EGG, &egg);
+        GetBoxMonSpeciesAndItem(&mon.box, &species, &item);
+        EXPECT_EQ(species, GetBoxMonData(&mon.box, MON_DATA_SPECIES_OR_EGG));
+        EXPECT_EQ(item, GetBoxMonData(&mon.box, MON_DATA_HELD_ITEM));
+        EXPECT_EQ(item, ITEM_ABSOLITE);
+    }
 }
 
 // G19-j: a Mega Stone giver explains once, then hands over a stone for each Pokemon of his in the party; his quest

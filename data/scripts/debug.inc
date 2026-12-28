@@ -1343,6 +1343,19 @@ Debug_EventScript_JadeMegaStonesTest::
 	waitstate
 	end
 
+@ Project Jade (G19-l): `jade.py play --rogues`. The champion boot's save; a report is open on Route 119 (slot 1:
+@ spot JUNGLE + 1, rogue 2 = Scizor, tier II, spawn 2 = 33,8) and Birch's next report rings after 3 steps. The warp
+@ reloads the map so the rogue stands on its tile.
+Debug_EventScript_JadeRoguesTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	setvar VAR_JADE_ROGUE_SLOT_0, 0x223
+	setvar VAR_JADE_ROGUE_SLOT_1, 0
+	setvar VAR_JADE_ROGUE_STEPS, 4
+	quest_start QUEST_ROGUE_JUNGLE
+	warpsilent MAP_ROUTE119, 33, 10
+	waitstate
+	end
+
 @ Project Jade (G22-e): `jade.py play --holiday`.
 Debug_EventScript_JadeHolidayTest::
 	call Debug_EventScript_JadeBagTest_Setup

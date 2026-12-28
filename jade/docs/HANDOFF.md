@@ -19,6 +19,40 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-28: rogue reports that repeat (G19-l, flow 85); built, not committed, not playtested by the user
+
+- **What:** while the champion title is held, PROF. BIRCH calls (PokéNav, anywhere) about a rogue at one of 9 spots, 500 to
+  1,000 steps after a report slot frees (2 at most, never 2 at one spot). Each spot has 10 rogues (1 tier I, 3 each of II, III,
+  IV). The rogue stands on a spawn tile with its follower sprite. Its wild battle has the totem aura (+1 to 1, 2, 3 or all 5 stats)
+  and MUS_C_VS_LEGEND_BEAST. Beaten or caught, it drops Exp. Candies, an item and mints, and Birch's call pays money. Levels and
+  rewards scale with tier and difficulty. One repeatable Main quest per spot (`QUEST_ROGUE_*`, quest ids 62-70); the log's
+  objective names the rogue.
+- **Files:**
+  - `src/jade_rogue_reports.c`, `src/data/jade_rogue_spots.h`, `include/jade_rogue_reports.h`,
+    `include/constants/jade_rogue_reports.h`, `data/scripts/jade_rogue_reports.inc`
+  - hooks in `overworld.c` (map load), `field_control_avatar.c` (steps), `battle_setup.c` (`BattleSetup_StartJadeRogueBattle`),
+    `jade_quests.c` / `jade_quest_log.c` (`JadeQuests_GetStageObjective`)
+  - one rogue object in each of 20 maps (flag `FLAG_TEMP_1D`)
+  - 9 quests appended to `jade/input/quests.json` (reload the quests page)
+  - vars 0x40FB-0x40FD, no save-layout change
+  - boot `play --rogues` (38), steps `jade/tools/shot/rogues.txt` and `rogues_call.txt`
+  - test `test/jade_rogue_reports.c` (5 passed)
+- **Seen in captures:** the rogue on its tile; "aura flared to life" with the tier II boosts; the drops (2 Exp. Candy L,
+  Bottle Cap, a mint); Birch's ₽10,000 call; QUEST COMPLETE; then Birch's next report (a tier I Gengar at Mt. Pyre).
+- **Claude's choices (ROADMAP G19-l):**
+  - the reports start once the title is held, because The Thousand-Year Tree isn't built (it should come first once it is);
+  - open reports don't pause without the title;
+  - an item that doesn't fit in the bag is lost.
+- **Not done:** the Sleepless Woods and Thousand-Year Tree quests (they can use this engine), the playtest.
+
+## Waiting to build: legendary quests (G19-k), drafted 2026-12-27
+
+The user asked for four quests to be drafted now and built once the mechanics exist: Regigigas on an island in area F (Atlas' Lair), the forgotten Regis (Regieleki, Regidrago) in a storm-only cave on Route 134, the Kanto birds circling the soaring map in their seasons, then Lugia under Sootopolis. Drafts: [design/QUEST_DRAFTS.md](design/QUEST_DRAFTS.md) §7; decision ROADMAP G19-k.
+
+- **Trigger 1:** when area F's hidden island is in the game (G25-h), build §7a and §7b.
+- **Trigger 2:** when soaring encounters work (a Pokémon flying a loop on the soaring map, contact starts a wild battle), build §7c and then §7d.
+- Any session that finishes one of those two mechanics: tell the user these quests can be built now.
+
 ## Session 2026-12-27 (later): the Mega Stone quests (G19-j, flow 85); committed and pushed 2026-12-27, not playtested by the user
 
 - **What:** 14 Side quests, unlocked by the Mega Ring and taken silently in Zinnia's win scene
@@ -96,6 +130,24 @@ flight. Replace it at the end of each session.
   (4 MB together) through `jade/tools/soar_seasons.py`, which reads the ground's colours from `src/jade_season.c`: export again after
   changing a season colour or roof snow. Route 122 is drawn as it was (`as_before` in `map_stretch.json`). Tested in the game
   (`jade.py shot holiday jade/tools/shot/soar_seasons.txt`: take-off, a former wall, landing, the outer wall) and full suite 6,025 passed.
+- **Six hidden places for area B (G25-g), committed and pushed 2026-12-28, not playtested by the user:** glade, lake, spring (4 working berry plots, tree ids 90-93),
+  hollow with a small cave room, meadow, clearing (names and free spots: ROADMAP G25-g). Tried in the game: landings from "???", the cave
+  in and out, the winter ice, planting a berry. Full suite 6,034 passed, 0 failed. No wild Pokémon, people or items in them yet: ask the user first. Next free flag
+  going down: 0xB51. Next areas, one by one: A, D, E, C, F (G25-h).
+- **Overworld lag fixed (user's report on `--megastones`), committed and pushed 2026-12-28, not playtested by the user:** the quest checks read the whole
+  PC for each Mega Stone (KNOWLEDGE.md "Quest checks must stay cheap"). Measured on Route 120 and in every weather on Route 102: from about 88 of
+  120 frames lost to none on Route 120, at most single dropped frames elsewhere (rain, snow, a wild Pokémon appearing). Also faster: season trees
+  (same picture on every square of 4 maps in 4 seasons) and the rustling grass's colours. Full suite, together with the hidden places and the
+  rogue reports: 6,041 passed, 0 failed (2026-12-28).
+- **Area A is in the game (G25-h), 2026-12-28, full suite 6,041 passed, 0 failed:** the Lavaridge-Verdanturf Trail, `LavaridgeVerdanturfTrail` (landing) and
+  `LavaridgeVerdanturfTrailNorth`, joined at row 140 of the soaring map. The user approved the trail and asked for the cliff joints to be
+  fixed first (rules in KNOWLEDGE.md "Red rock"). New: `soar_kit.py blend` fits it into the soaring map; captures with
+  `jade.py shot holiday jade/tools/shot/trail.txt`. The drawing scripts are in `out/drafts/area_a/` (only on this PC): change `plan.py`
+  there, not the map by hand. Empty so far: no wild Pokémon, people or items (free spots in ROADMAP G25-h).
+  `layout_check.py` now knows the red rock: numbers from 512 on differ per tileset.
+- **Layout check (user's rule, 2026-12-28):** run `jade/tools/layout_check.py` on every map that is drawn, and look at what it lists. The hits
+  still listed on Routes 107, 117 and 122 (sandbars, houses, fences) were looked at and are fine.
+- **Soaring colours:** `gba_quantize` changed (common colours the same everywhere, KNOWLEDGE.md); all four seasons are exported with it.
 - **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
   `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots
@@ -133,6 +185,10 @@ flight. Replace it at the end of each session.
 - **What changed from the first attempt:** Claude Design no longer picks metatile ids. It paints two pictures, 1 px per cell:
   terrain (29 kinds) and height (0-3). `jade/tools/soarkit/soarkit.js` picks the tiles; the importer runs the same file.
 - **Made because Emerald has none:** 11 in-between terrains (scorched ground, three screes, ash grass, dry grass, tufted sand,
+- **Area D is in the game (G25-i), 2026-12-28, full suite 6,041 passed, 0 failed:** the Mauville-Fortree Gorge, `MauvilleFortreeGorge` (40x134, one map, at 288,54 on the
+  soaring map) and `MauvilleFortreeGorgeHouse`, the empty cottage by the spring lake for the user's quest person. `soar_kit.py blend` learned its ground
+  (`gorge` in `blend.py`). Captures: `jade.py shot holiday jade/tools/shot/gorge.txt`. Scripts in `out/drafts/area_d/` (only on this PC; change `plan.py`, not
+  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i). Next areas: E, C, F. Next free flag going down: 0xB4F.
   three rock blends, dusty and singed trees) and ragged edges for every terrain, so any two can meet.
 - **Seams are checked:** the audit refuses straight runs of 10 cells, slanted runs of 16 steps, terrains that need a step
   between them, and open ground behind walkable ground.
@@ -174,8 +230,8 @@ flight. Replace it at the end of each session.
 - **How:** `src/sprite.c` applies a per-sprite scale at OAM-build time with a spare matrix (sprite state untouched, so
   animations keep working); `src/jade_size.c` sets the scales each frame (`BattleMainCB2`, `OverworldBasic`). Battler
   sprites are marked when made (battle_controllers.c, reshow_battle_screen.c). Visible wild Pokémon hash their size from
-  species/level/spawn and pass it to the battle (wild_encounter_ow.c, jade_park.c). An XL follower walking below the
-  player is drawn behind them, else it hides the player.
+  species/level/spawn and pass it to the battle (wild_encounter_ow.c, jade_park.c). The rule that drew an L or XL
+  follower behind the player when it stood below them is gone (user, 2026-12-28: it looked wrong): any size is drawn as M is.
 - **Playtest fix (2026-12-27):** move animations' copies of a Pokémon (stat-change shine, Iron Defense, Double Team)
   were drawn at M, so the Pokémon seemed to shrink and grow; they now copy its scale (`CopySpriteJadeScale`).
 - **Playtest round 2 (2026-12-27):** scales changed to 0.8/1/1.1/1.15; move animations that put a battler on a

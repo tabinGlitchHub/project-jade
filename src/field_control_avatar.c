@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -854,6 +855,14 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             if (jadeThetaScript != NULL)
             {
                 ScriptContext_SetupScript(jadeThetaScript);
+                return TRUE;
+            }
+        }
+        {
+            const u8 *jadeRogueScript = JadeRogueReports_GetStepScript(); // Project Jade (G19-l): Birch's rogue reports
+            if (jadeRogueScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeRogueScript);
                 return TRUE;
             }
         }

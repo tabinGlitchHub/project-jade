@@ -1863,6 +1863,29 @@ void TrySetPlayerIconBlink(void)
 #undef sVisible
 #undef sTimer
 
+// Project Jade (G25-g): a place's name in the 12 tiles wide name box of a region map screen, in the widest font that fits.
+// A name still too long loses its last word: "VERDANTURF-PETALBURG GLADE" becomes "VERDANTURF-PETALBURG".
+#define NAME_BOX_WIDTH 96
+void RegionMap_PrintName(u32 windowId, u32 fontId, const u8 *name, u32 speed)
+{
+    u8 text[MAP_NAME_BUFFER_LENGTH];
+    u32 font = GetFontIdToFit(name, fontId, 0, NAME_BOX_WIDTH);
+
+    StringCopyN(text, name, MAP_NAME_BUFFER_LENGTH - 1);
+    text[MAP_NAME_BUFFER_LENGTH - 1] = EOS;
+    if (GetStringWidth(font, text, 0) > NAME_BOX_WIDTH)
+    {
+        u32 end = StringLength(text);
+
+        while (end > 0 && text[end] != CHAR_SPACE)
+            end--;
+        if (end > 0)
+            text[end] = EOS;
+        font = GetFontIdToFit(text, fontId, 0, NAME_BOX_WIDTH);
+    }
+    AddTextPrinterParameterized(windowId, font, text, 0, 1, speed, NULL);
+}
+
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
     u8 *str;
@@ -2095,7 +2118,7 @@ static void DrawFlyDestTextWindow(void)
                 // Window is already drawn, just empty it
                 FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
             }
-            AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
+            RegionMap_PrintName(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0);
             ScheduleBgCopyTilemapToVram(0);
             sDrawFlyDestTextWindow = FALSE;
         }

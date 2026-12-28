@@ -592,7 +592,18 @@ TEST("Map names fit in popup")
                 PARAMETRIZE_LABEL("%S", GetPopUpMapName(mapName, mapHeader)) { mapGroup = i; mapNum = j;}
         }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetPopUpMapName(mapName, Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)), 0), widthPx);
+    GetPopUpMapName(mapName, Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum));
+    // Project Jade (G25-g): a long name with a hyphen is drawn on two lines, and each must fit
+    u8 first[ARRAY_COUNT(mapName)], second[ARRAY_COUNT(mapName)];
+    if (MapNamePopUp_SplitName(mapName, first, second))
+    {
+        EXPECT_LE(GetStringWidth(fontId, first, 0), widthPx);
+        EXPECT_LE(GetStringWidth(fontId, second, 0), widthPx);
+    }
+    else
+    {
+        EXPECT_LE(GetStringWidth(fontId, mapName, 0), widthPx);
+    }
 }
 
 extern u16 sBattlerAbilities[MAX_BATTLERS_COUNT];

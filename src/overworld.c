@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "overworld.h"
 #include "jade_season.h"
 #include "battle_pyramid.h"
@@ -902,6 +903,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
+    JadeRogueReports_OnMapLoad(); // Project Jade (G19-l): the rogue of an open report, where it stands
     ResetDexNavSearch();
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
@@ -967,6 +969,7 @@ static void LoadMapFromWarp(bool32 a1)
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
+    JadeRogueReports_OnMapLoad(); // Project Jade (G19-l): the rogue of an open report, where it stands
     ResetDexNavSearch();
     // reset hours override on every warp
     sHoursOverride = 0;

@@ -12,5 +12,6 @@
 #define JADE_SOAR_SPOT_TOWN    0
 #define JADE_SOAR_SPOT_ROUTE   1
 #define JADE_SOAR_SPOT_SPECIAL 2
+#define JADE_SOAR_SPOT_HIDDEN  3   // no marker and "???" until the first visit
 
 #endif // GUARD_CONSTANTS_JADE_SOAR_H

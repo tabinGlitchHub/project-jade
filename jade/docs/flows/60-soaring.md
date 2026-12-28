@@ -40,7 +40,7 @@ flowchart TD
     PAINT --> R["render(): each metatile shrunk to 4 px (1/4 zoom),<br/>average colour (G13-a)"]
     B --> FOG["White haze outside the bounds (default; --no-haze):<br/>16% at the wall, 45% from 14 metatiles out (G13-i).<br/>The old fog texture: --fog"]
     FOG --> Q
-    R --> Q["gba_quantize(): RGB555, 8x8 4bpp tiles,<br/>15 palettes x 15 colours (palette 15 for text), hue before brightness<br/>about 17,800 tiles a season"]
+    R --> Q["gba_quantize(): RGB555, 8x8 4bpp tiles,<br/>15 palettes x 15 colours (palette 15 for text), hue before brightness,<br/>common colours the same in every tile<br/>about 17,800 tiles a season"]
     W --> B["Flight bounds: 12 metatiles round every map<br/>and Mirage spot; every pocket joined to the mainland<br/>by a corridor (one piece, checked);<br/>no walls inside the region (open_gaps, G13-i)"]
     W --> SP["Spots: towns (Fly points), routes (a clear tile),<br/>Sootopolis, Battle Frontier, Southern Island,<br/>Sky Pillar, Mt. Pyre, Safari Zone"]
     Q --> EX["--export: graphics/jade_soar/*.bin, one picture per season<br/>(soar_seasons.py: the ground's own season colours, G27-e),<br/>constants + spots header"]
@@ -71,7 +71,32 @@ The partner on the soaring screen is the Lati the player chose (`FLAG_JADE_PARTN
 or the PC.
 
 Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
-marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots.
+marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots, plus the hidden places.
+
+### Hidden places (G25-g, G25-h, G25-i)
+
+Places inside the region that no road leads to. They are listed in `jade/input/hidden_places.json`: the map, its top-left cell on
+the soaring map, the landing tile and the "visited" flag. Eight are in the game. Six lie between Verdanturf and Petalburg (area B):
+Verdanturf-Petalburg Glade, Rustboro-Petalburg Lake, Oldale-Verdanturf Spring (4 berry plots), Verdanturf-Rustboro Hollow (a cave with
+one small room), Verdanturf-Mauville Meadow and Petalburg-Rustboro Clearing. The seventh is a longer route (area A), the **Lavaridge-Verdanturf Trail**:
+two joined maps climbing from a meadow over nine terraces to a lake at the top, with a hot spring hollow and four side nooks.
+The eighth (area D) is the **Mauville-Fortree Gorge**: a river from a spring lake over three falls, a rocky left bank and a wooded right one,
+and a house by the lake for a quest person.
+
+```mermaid
+flowchart TD
+    HP["jade/input/hidden_places.json"] --> DRAW["soarmap.py --export draws the real map into the gap<br/>(its plain forest border stays the soaring map's own woods),<br/>in all four seasons"]
+    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, with uneven edges"] --> DRAW
+    HP --> SPOT["A landing spot of kind HIDDEN"]
+    SPOT --> OVER{"Lati above it:<br/>visited before?"}
+    OVER -->|"no"| SEC["No marker; the sign says ???"]
+    OVER -->|"yes"| NAME["Marker and the place's name"]
+    SEC -->|"A"| LAND["Land on the place's landing tile;<br/>its flag is set on arrival"]
+    NAME -->|"A"| LAND
+    LAND --> OUT["The way out: soar again, or Fly"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class HP,DRAW,BL,SPOT,OVER,SEC,NAME,LAND,OUT done
+```
 
 ## B. Soaring in game
 

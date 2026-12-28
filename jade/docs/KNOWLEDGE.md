@@ -310,6 +310,49 @@ ROM, never as a ROM.
   `gSkipShowMonAnim` is set when no Lati is in the party.
 - **Landing:** `SetWarpDestination`, `WarpIntoMap`, `CB2_LoadMap`, then `SetFieldCallbackFlyIntoMap` (new in
   `field_effect.c`) plays Fly's landing.
+- **Adding a hidden place (G25-g):**
+  1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
+     Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB50 are used, 0xB4F is next).
+  3. Add the map to both theme tables in `src/map_name_popup.c`.
+  4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
+  5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
+  - **A place too big for one map** (at most (w+15) x (h+14) = 10240 tiles): two maps joined by a connection, with the same MAPSEC and
+    flag; only the one with the landing has `"land"`. `OW_HIDE_REPEAT_MAP_POPUP` is TRUE for this: no name sign between two maps of
+    the same place (also inside the Safari Zone, and between Littleroot and its park entrance).
+  - **A place on red rock** gets `"blend": true`: run `soar_kit.py blend` before the export. It grows the red mountain round the paths
+    with a wandering, scorched edge (`jade/tools/soarkit/blend.py`), always starting from `terrain_before.png`/`height_before.png`.
+  - **A place with a ground of its own** (the gorge) gets `"blend": "<name>"` and its own function in `blend.py`: it says which ground lies round the
+    map, and which of the map's tiles are drawn. Every place starts from the same "before" pictures, so the others don't change.
+    Draw the map whole up to its edge and grow only the ground outside it: leaving out tiles far from a path cut a roof in half (user, 2026-12-28:
+    "a tree tile bleeding into the house"). Look at the whole place enlarged from the air, and at the haze: `open_gaps` in `soarmap.py` must
+    cover the place, or the haze lies on it with straight edges.
+  - Draw 7 tiles beyond the outermost path at the sides and 5 above and below, or the player sees cliffs stop at the map's edge.
+- **Brown rock beside water (General + Fortree, the gorge):** banks 379 N, 121 S, 378 W, 380 E, corners 372 370 388 386, inside 180 116 137. Rock that
+  looks down on rock uses the inner tiles (124, 117, 125), rock over grass the outer ones (145, 114, 122). Stairs need plain cliff on both sides, never
+  a corner (user, 2026-12-28). A house, door and water are Route 119's own tiles; a house stands with its door row on plain ground.
+- **Red rock (General + Lavaridge), how cliffs join (user, 2026-12-28: tiles were wrong "where 2 elevations meet"):**
+  - Three heights never meet in one point. Beside a terrace the rock is one step higher, and its own cliff runs one row further up,
+    so joints are inside corners (634 over 635, 632 over 636). A cliff face never stands next to a face of another height.
+  - The rim of a hollow and the floor beside it must be the same step; put a two-tile ridge between two floors that differ.
+  - Rims and cliffs step by 2 tiles or more.
+  - Ground 625. Faces 632 628 634 (over grass 627 633 629), sides 624 626 (grass 611 796), rims 616 617 618 (grass 619 620 621),
+    inside corners 636 SW, 635 SE, 639 NE, 638 NW, planks 687, ledge 748 746 747, tall grass 518, ash grass 519.
+  - A hot spring's top row *is* the cliff face, as in Lavaridge: the pool goes into the cliff's row, not below it.
+- **Layout check, for every map that is drawn (user, 2026-12-28):** `jade/tools/layout_check.py MAP_X` (or `--drafts FILE.json`,
+  `--changed`, `--png DIR`, `--suggest`). It learns from the original game's maps which tiles touch, and lists pairs and 2x2 corners they
+  never use. Some hits are fine (a combination that just never came up), so look at each one. What the original maps do:
+  - Water: a pond's inside corners are 192 (NW) and 194 (NE), never a straight shore piece. The ground right under water carries the rim: 2,
+    or 211/212 at the ends, 488/489 with a treetop, 29 with a jungle crown. No tall grass or path there. A shore steps by 2 tiles or more.
+  - The ground under the end of a cliff has the rim too (2).
+  - Light paths right above big trees: 624-626 on even columns, 632-634 on odd ones; 480-482 cut the treetops flat.
+  - No flowers or tall grass right above a tree: that tile holds the treetop (462/463).
+  - Sand and paths stay one tile away from trees and cliffs.
+- **Colours of the soaring map:** `gba_quantize` has 15 palettes for the whole region. Common colours count more (`MAJOR`), reds more still
+  (`RED`, for the roofs), and near-equal shades of one common colour are drawn the same (`same_shades`), so forests show no squares.
+
+  `test/jade_soar.c` checks that every place name fits the sign (two lines, broken after the hyphen), the save menu and the
+  buffers. The region map shortens a name that is too long for its box.
 - **Visited places:** `JadeSoar_OnMapLoaded` (called at the end of `LoadCurrentMapData`) sets
   `FLAG_JADE_VISITED_ROUTE*` on entering a route. Towns use the vanilla `FLAG_VISITED_*`.
 - **Pokémon overworld pictures** (`gObjectEventPic_<Species>`) are `INCGFX_COMP`. With
@@ -857,6 +900,13 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   the end). After editing quests.json by hand, the user reloads the page if it is open. Condition kinds the engine
   knows are in `compile_cond` (`quest_apply.py`); free-text ("other") conditions it knows are the `CUSTOM` list;
   anything else becomes "a script finishes it" and `quests check` says so.
+- **Quest checks must stay cheap (user, 2026-12-28: severe overworld lag):** the field looks at the quests all the time. Each "owns this
+  Mega Stone" check read all 420 PC places, for every stone, at every step and every 16 frames: 12 to 13 frozen frames each time, standing still
+  too. Now what the PC and party hold is read once (`ReadBoxes`) and kept until a script ends or a new screen opens (`JadeQuests_ForgetBoxes`,
+  called by `SetMainCallback2`), and 4 quests are checked per frame. Never read the PC boxes from code that runs per frame or per step.
+  `test/jade_quests.c` fails if, with a full PC, a step's check takes more than 1/8 of a frame or the one-time read more than one.
+  To go through whole boxes use `GetBoxMonSpeciesAndItem` (`src/pokemon.c`): `GetBoxMonData` decrypts and encrypts the whole Pokémon
+  for each question, about 1,100 cycles.
 - **Engine** (`src/jade_quests.c`): state in SaveBlock1's `jadeQuests` (appended, 252 B). Hooks:
   `JadeQuests_OnTalk` (field_control_avatar.c, both places that set `gSpecialVar_LastTalked`), `JadeQuests_OnStep`,
   `JadeQuests_OnScriptEnd` (script.c), `JadeQuests_FieldUpdate` and `JadeQuests_HidePopup` (overworld.c,
@@ -874,6 +924,18 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   Day-Care man's A Hot Delivery and incubator (`data/scripts/day_care.inc`; `struct JadeIncubator` at the end of
   PokemonStorage; `Daycare_MakeEgg` builds the Day-Care's egg without giving it). Hand-given extra flags sit at the
   top of the G3-l range, below `// placements apply: extra flags end`; `placements apply` never gives those out.
+- **Rogue reports that repeat** (G19-l, flow 85): `src/jade_rogue_reports.c`, tables in `src/data/jade_rogue_spots.h` In its battle `gJadeRogueBattle` (set by BattleSetup_StartJadeRogueBattle, cleared in CB2_EndScriptedWildBattle) makes `src/battle_message.c` say "The Rogue X" instead of "The wild X".
+  (9 spots: name, quest, up to 3 spawn tiles, 10 rogues with tiers), scripts `data/scripts/jade_rogue_reports.inc`, constants
+  `include/constants/jade_rogue_reports.h`. Two open reports in `VAR_JADE_ROGUE_SLOT_0/1` (0x40FB/0x40FC: spot+1 | rogue << 4 |
+  spawn << 8) and the countdown in `VAR_JADE_ROGUE_STEPS` (0x40FD), no save-layout change. The step hook
+  (`JadeRogueReports_GetStepScript`, `field_control_avatar.c`) counts only while the title is held and a slot is free, then opens
+  a report and runs Birch's call, which takes the spot's repeatable Main quest (`QUEST_ROGUE_*`, giver script-only, repeat
+  after done). Each spawn map has one object with script `JadeRogueReport_EventScript_Rogue` and flag `FLAG_TEMP_1D`
+  (`FLAG_JADE_ROGUE_HIDE`); `JadeRogueReports_OnMapLoad` (`overworld.c`, after the templates load) moves that template to the
+  spawn tile, gives it the species' follower sprite, or hides it. Battle: `JadeRogueReports_SetupBattle` (level by tier + difficulty,
+  totem boosts queued in `gQueuedStatBoosts`), `BattleSetup_StartJadeRogueBattle` (MUS_C_VS_LEGEND_BEAST). The quest log's
+  objective comes from `JadeQuests_GetStageObjective`, which asks `JadeRogueReports_GetObjective` first. To move a spawn tile, edit
+  the table and move the object in that map's map.json (or add one to a new map). Test `test/jade_rogue_reports.c`; boot `play --rogues`.
 - **Mega Stone quests** (G19-j, flow 85): 14 Side quests unlocked by `hasItem ITEM_MEGA_RING`, taken silently in
   Zinnia's win scene (`special JadeQuest_UpdateSilently`, then one PokéNav line). A `hasItem` condition with
   `"where": "anywhere"` (op 1) counts the bag, the PC and held items (`JadeQuests_PlayerOwnsItem`). Survey stages

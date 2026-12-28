@@ -274,9 +274,9 @@
 #define VAR_JADE_MAIL_PENDING                               0x40F8 // Project Jade (G22): the gift on its way: its slot + 1, 0 = none
 #define VAR_JADE_CHAMPIONS_MET                           0x40F9 // Project Jade (G22): bit n = champion candidate n (JADE_CHAMP_*) was faced in the champion room
 #define VAR_JADE_HOT_DELIVERY_STEPS                      0x40FA // Project Jade (G19-i): steps walked (up to 200) since the 4th badge with a Pokémon left at the Day-Care once; then the Day-Care man asks for a warm Pokémon
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
+#define VAR_JADE_ROGUE_SLOT_0                            0x40FB // Project Jade (G19-l): open rogue report 1: spot+1 | rogue << 4 | spawn << 8 (0 = none)
+#define VAR_JADE_ROGUE_SLOT_1                            0x40FC // Project Jade (G19-l): open rogue report 2, as slot 1
+#define VAR_JADE_ROGUE_STEPS                             0x40FD // Project Jade (G19-l): steps left until the next rogue report (0 = not drawn yet)
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_JADE_DEXNAV_SPECIES                          0x40FF // Project Jade (G14): DN_VAR_SPECIES, the species registered for R (environment in the top 2 bits)
 

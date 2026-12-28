@@ -7985,6 +7985,537 @@
     "note": "The stones, handed over one per Pokémon shown"
    },
    "notes": "Giver quest (G19-j, user 2026-12-27): visible with the Mega Ring; the description sends the player to the giver, who explains and hands each stone over when the Pokémon it is for is in the party."
+  },
+  {
+   "id": "QUEST_ROGUE_DESERT",
+   "category": "main",
+   "title": "Rogue report: Desert",
+   "summary": "A rogue POKéMON at ROUTE 111's desert.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in the sands of ROUTE 111's desert. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_FIERY",
+   "category": "main",
+   "title": "Rogue report: Fiery Path",
+   "summary": "A rogue POKéMON at FIERY PATH.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in FIERY PATH and JAGGED PASS. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_JUNGLE",
+   "category": "main",
+   "title": "Rogue report: Route 119",
+   "summary": "A rogue POKéMON at ROUTE 119.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in the jungle and river of ROUTE 119. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_PYRE",
+   "category": "main",
+   "title": "Rogue report: Mt. Pyre",
+   "summary": "A rogue POKéMON at MT. PYRE.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in MT. PYRE, inside or on its summit. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_SHOAL",
+   "category": "main",
+   "title": "Rogue report: Shoal Cave",
+   "summary": "A rogue POKéMON at SHOAL CAVE.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in SHOAL CAVE or the waters of ROUTE 125. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_VICTORY",
+   "category": "main",
+   "title": "Rogue report: Victory Road",
+   "summary": "A rogue POKéMON at VICTORY ROAD.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in VICTORY ROAD. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_SEA",
+   "category": "main",
+   "title": "Rogue report: Open Sea",
+   "summary": "A rogue POKéMON at the open sea.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in the open sea of ROUTES 129 to 131. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_GRANITE",
+   "category": "main",
+   "title": "Rogue report: Granite Cave",
+   "summary": "A rogue POKéMON at GRANITE CAVE.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in GRANITE CAVE or ROUTE 106. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
+  },
+  {
+   "id": "QUEST_ROGUE_MAUVILLE",
+   "category": "main",
+   "title": "Rogue report: New Mauville",
+   "summary": "A rogue POKéMON at NEW MAUVILLE.",
+   "description": "PROF. BIRCH reported a rogue POKéMON in NEW MAUVILLE or ROUTE 110. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav report"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "taken by Birch's report call (data/scripts/jade_rogue_reports.inc, G19-l)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "after_done",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stop the rogue POKéMON",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the objective names the rogue (JadeRogueReports_GetObjective); the rogue's script completes the quest"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
+   }
   }
  ],
  "encounters": []

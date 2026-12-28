@@ -1944,6 +1944,30 @@ static union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 perso
     return &boxMon->secure.substructs[sSubstructOffsets[substructType][ConstantMod24(personality)]];
 }
 
+// Project Jade (G19-j): MON_DATA_SPECIES_OR_EGG and MON_DATA_HELD_ITEM for code that goes through all the PC's Pokémon.
+// Both lie in one encrypted word; GetBoxMonData decrypts and encrypts the whole Pokémon for each.
+void GetBoxMonSpeciesAndItem(const struct BoxPokemon *boxMon, u32 *species, u32 *item)
+{
+    union
+    {
+        u32 raw;
+        struct
+        {
+            u32 species:11;
+            u32 teraType:5;
+            u32 heldItem:10;
+            u32 unused:6;
+        } bits;
+    } first;
+    const union PokemonSubstruct *substruct = &boxMon->secure.substructs[sSubstructOffsets[SUBSTRUCT_TYPE_0][ConstantMod24(boxMon->personality)]];
+
+    first.raw = *(const u32 *)substruct ^ boxMon->otId ^ boxMon->personality;
+    *species = first.bits.species;
+    if (*species != SPECIES_NONE && (boxMon->isBadEgg || boxMon->isEgg))
+        *species = SPECIES_EGG;
+    *item = first.bits.heldItem;
+}
+
 /* GameFreak called GetMonData with either 2 or 3 arguments, for type
  * safety we have a GetMonData macro (in include/pokemon.h) which
  * dispatches to either GetMonData2 or GetMonData3 based on the number

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "jade_quests.h"
 #include "bg.h"
 #include "difficulty.h"
@@ -35,7 +36,7 @@ STATIC_ASSERT(JADE_QUEST_COUNT <= JADE_QUEST_CAPACITY, JadeQuestsFitTheSave);
 
 #define STATUS_MASK  0x07
 #define STAGE_SHIFT  3
-#define UPDATE_EVERY 16 // frames between checks when nothing happened
+#define CHECKS_PER_FRAME 4 // quests looked at per frame when nothing happened: all of them take about a third of a second
 #define MAX_PASSES   8  // one quest finishing can unlock the next: checks again, up to this many times
 #define SIZE_RECORD_DEFAULT 0x8000 // src/pokemon_size_record.c DEFAULT_MAX_SIZE: no record shown yet
 
@@ -59,7 +60,7 @@ struct Popup
 
 static EWRAM_DATA bool8 sDirty = FALSE;
 static EWRAM_DATA bool8 sSilent = FALSE;
-static EWRAM_DATA u8 sFrames = 0;
+static EWRAM_DATA u8 sNextCheck = 0;
 static EWRAM_DATA u16 sTalkMap = 0;    // the map and object of the talk in progress; sTalkLocalId 0 = none
 static EWRAM_DATA u8 sTalkLocalId = 0;
 static EWRAM_DATA u16 sEndedTalkMap = 0;
@@ -70,6 +71,14 @@ static EWRAM_DATA bool8 sPopupShown = FALSE; // sPopupTaskId and sPopupWindowId 
 static EWRAM_DATA u8 sPopupTaskId = 0;
 static EWRAM_DATA u8 sPopupWindowId = 0;
 
+// What the PC's Pokémon are and what they and the party hold, one bit each. The field checks the quests all the time, and
+// reading 420 encrypted Pokémon for each item of each quest took many frames. The lists are made once and kept until a script ends or another
+// screen opens (JadeQuests_ForgetBoxes): nothing else changes them.
+static EWRAM_DATA bool8 sBoxesKnown = FALSE;
+static EWRAM_DATA u32 sHeldItems[(ITEMS_COUNT + 31) / 32] = {0};
+static EWRAM_DATA u32 sBoxSpecies[(NUM_SPECIES + 1 + 31) / 32] = {0}; // SPECIES_EGG is NUM_SPECIES
+
+static bool32 OwnsItem(u32 item);
 static void QueuePopup(u32 kind, u32 quest);
 static void AdvanceStages(u32 quest, bool32 announce);
 
@@ -225,9 +234,48 @@ static u32 CountBadges(void)
     return count;
 }
 
+void JadeQuests_ForgetBoxes(void)
+{
+    sBoxesKnown = FALSE;
+}
+
+static void SetHeld(u32 item)
+{
+    if (item < ITEMS_COUNT)
+        sHeldItems[item / 32] |= 1u << (item % 32);
+}
+
+static void ReadBoxes(void)
+{
+    u32 box, pos;
+
+    if (sBoxesKnown)
+        return;
+    memset(sHeldItems, 0, sizeof(sHeldItems));
+    memset(sBoxSpecies, 0, sizeof(sBoxSpecies));
+    for (pos = 0; pos < PARTY_SIZE; pos++)
+        SetHeld(GetMonData(&gParties[B_TRAINER_PLAYER][pos], MON_DATA_HELD_ITEM));
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            const struct BoxPokemon *mon = &gPokemonStoragePtr->boxes[box][pos];
+            u32 species, item;
+
+            if (!mon->hasSpecies)
+                continue;
+            GetBoxMonSpeciesAndItem(mon, &species, &item);
+            if (species <= NUM_SPECIES)
+                sBoxSpecies[species / 32] |= 1u << (species % 32);
+            SetHeld(item);
+        }
+    }
+    sBoxesKnown = TRUE;
+}
+
 static bool32 HasMon(u32 species, u32 where)
 {
-    u32 i, box;
+    u32 i;
 
     if (where == 2)
         return GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES_OR_EGG) == species;
@@ -238,15 +286,8 @@ static bool32 HasMon(u32 species, u32 where)
     }
     if (where == 0)
         return FALSE;
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
-    {
-        for (i = 0; i < IN_BOX_COUNT; i++)
-        {
-            if (GetBoxMonDataAt(box, i, MON_DATA_SPECIES_OR_EGG) == species)
-                return TRUE;
-        }
-    }
-    return FALSE;
+    ReadBoxes();
+    return species <= NUM_SPECIES && (sBoxSpecies[species / 32] & (1u << (species % 32))) != 0;
 }
 
 static bool32 RunCheck(u32 check)
@@ -301,7 +342,7 @@ static bool32 EvalCond(u32 quest, const struct JadeQuestCond *cond)
     }
     case JQC_HAS_ITEM:
         if (cond->op == 1)
-            return JadeQuests_PlayerOwnsItem(cond->a);
+            return OwnsItem(cond->a);
         return CheckBagHasItem(cond->a, cond->b);
     case JQC_HAS_MON:
         return HasMon(cond->a, cond->op);
@@ -586,36 +627,39 @@ const u8 *JadeQuests_GetObjective(u32 quest)
     stage = JadeQuests_GetStage(quest);
     if (stage >= info->numStages)
         return info->summary;
-    return info->stages[stage].objective;
+    return JadeQuests_GetStageObjective(quest, stage);
+}
+
+// A stage's objective; an open rogue report names its rogue (G19-l).
+const u8 *JadeQuests_GetStageObjective(u32 quest, u32 stage)
+{
+    const u8 *rogue;
+
+    if (quest >= JADE_QUEST_COUNT || stage >= sJadeQuests[quest].numStages)
+        return NULL;
+    rogue = JadeRogueReports_GetObjective(quest);
+    return rogue != NULL ? rogue : sJadeQuests[quest].stages[stage].objective;
 }
 
 // --- items -------------------------------------------------------------------------------------------------
 
 static bool32 AnyMonHolds(enum Item item)
 {
-    u32 i, box, pos;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM) == item)
-            return TRUE;
-    }
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
-    {
-        for (pos = 0; pos < IN_BOX_COUNT; pos++)
-        {
-            if (GetBoxMonDataAt(box, pos, MON_DATA_HELD_ITEM) == item)
-                return TRUE;
-        }
-    }
-    return FALSE;
+    ReadBoxes();
+    return item < ITEMS_COUNT && (sHeldItems[item / 32] & (1u << (item % 32))) != 0;
 }
 
 // The player has one somewhere: in the bag, the PC or held by a Pokémon (G19-j: a Mega Stone given to its Pokémon
 // still counts as found).
-bool32 JadeQuests_PlayerOwnsItem(u32 item)
+static bool32 OwnsItem(u32 item)
 {
     return CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1) || AnyMonHolds(item);
+}
+
+bool32 JadeQuests_PlayerOwnsItem(u32 item) // for scripts, which may just have changed the boxes
+{
+    JadeQuests_ForgetBoxes();
+    return OwnsItem(item);
 }
 
 // --- checking every quest ----------------------------------------------------------------------------------
@@ -696,7 +740,7 @@ static void CheckQuest(u32 quest, u16 talkMap, u8 talkLocalId)
     }
 }
 
-void JadeQuests_Update(bool32 silent)
+static void UpdateAll(bool32 silent)
 {
     u32 pass, quest;
     u16 talkMap = sEndedTalkMap;
@@ -723,6 +767,12 @@ void JadeQuests_Update(bool32 silent)
     sDirty = FALSE;
 }
 
+void JadeQuests_Update(bool32 silent)
+{
+    JadeQuests_ForgetBoxes();
+    UpdateAll(silent);
+}
+
 // --- hooks -------------------------------------------------------------------------------------------------
 
 void JadeQuests_OnNewGame(void)
@@ -744,24 +794,34 @@ void JadeQuests_OnScriptEnd(void)
         sEndedTalkLocalId = sTalkLocalId;
         sTalkLocalId = 0;
     }
+    JadeQuests_ForgetBoxes();
     sDirty = TRUE;
 }
 
 void JadeQuests_OnStep(void)
 {
-    Q->stepCounter++;
-    sDirty = TRUE;
+    Q->stepCounter++; // the quests that count steps are looked at within a third of a second
+}
+
+// Finding one changed makes the next frame check them all, as before.
+static void CheckNextQuests(void)
+{
+    sSilent = FALSE;
+    for (u32 i = 0; i < CHECKS_PER_FRAME; i++)
+    {
+        CheckQuest(sNextCheck, 0, 0);
+        sNextCheck = (sNextCheck + 1) % JADE_QUEST_COUNT;
+    }
 }
 
 static void TryShowPopup(void);
 
 void JadeQuests_FieldUpdate(void)
 {
-    if (sDirty || sEndedTalkLocalId != 0 || ++sFrames >= UPDATE_EVERY)
-    {
-        sFrames = 0;
-        JadeQuests_Update(FALSE);
-    }
+    if (sDirty || sEndedTalkLocalId != 0 || Q->version != JADE_QUEST_SAVE_VERSION)
+        UpdateAll(FALSE);
+    else
+        CheckNextQuests();
     TryShowPopup();
 }
 

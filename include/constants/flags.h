@@ -1691,6 +1691,14 @@
 #define FLAG_JADE_MEGA_MET_ELDER                   0xB5A // Project Jade (G19-j): the dragon elder in Meteor Falls has told the player about the Mega Stones they give
 #define FLAG_JADE_MEGA_MET_COZMO                   0xB59 // Project Jade (G19-j): Prof. Cozmo has told the player about the Mega Stones they give
 #define FLAG_JADE_MEGA_MET_MR_STONE                0xB58 // Project Jade (G19-j): Mr. Stone has told the player about the Mega Stones they give
+#define FLAG_JADE_FOUND_VERDANTURF_PETALBURG_GLADE 0xB57 // Project Jade (G25-g): the player has landed in the hidden glade between Verdanturf and Petalburg
+#define FLAG_JADE_FOUND_RUSTBORO_PETALBURG_LAKE     0xB56 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_OLDALE_VERDANTURF_SPRING    0xB55 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW  0xB54 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW  0xB53 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING 0xB52 // Project Jade (G25-g): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL  0xB51 // Project Jade (G25-h): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE      0xB50 // Project Jade (G25-i): the player has landed in this hidden place
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

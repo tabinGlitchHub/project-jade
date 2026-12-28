@@ -264,15 +264,6 @@ void JadeSize_SyncFieldSprites(void)
         // An overworld Pokémon stands on the bottom of its frame: the bottom stays on the tile.
         height = gOamDimensions[gSprites[spriteId].oam.shape][gSprites[spriteId].oam.size].height;
         SetSpriteJadeScale(spriteId, scale, ((s32)(height / 2) * (Q_8_8(1) - (s32)scale)) / 256);
-        // A big follower walking behind the player (below on the screen, so drawn in front) would hide them: it is
-        // drawn behind the player instead. The object code sets its subpriority each frame, before this.
-        if (obj == follower && scale > Q_8_8(1))
-        {
-            struct Sprite *player = &gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId];
-            if (player->inUse && player->oam.priority == gSprites[spriteId].oam.priority
-             && player->subpriority < 0xFF && gSprites[spriteId].subpriority <= player->subpriority)
-                gSprites[spriteId].subpriority = player->subpriority + 1;
-        }
     }
 }
 

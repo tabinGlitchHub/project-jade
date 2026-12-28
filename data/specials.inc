@@ -720,3 +720,11 @@ gSpecials::
 	def_special JadeDaycare_TakeUnhatched
 	def_special JadeMega_GiverState
 	def_special JadeMega_NextGift
+	def_special JadeRogueReports_StartQuest
+	def_special JadeRogueReports_FindHere
+	def_special JadeRogueReports_SetupBattle
+	def_special BattleSetup_StartJadeRogueBattle
+	def_special JadeRogueReports_RollRewards
+	def_special JadeRogueReports_NextReward
+	def_special JadeRogueReports_BufferMoney
+	def_special JadeRogueReports_PayAndClose

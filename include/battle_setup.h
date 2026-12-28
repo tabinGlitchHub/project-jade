@@ -87,6 +87,7 @@ void BattleSetup_StartBattlePikeWildBattle(void);
 void BattleSetup_StartRoamerBattle(void);
 void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
+void BattleSetup_StartJadeRogueBattle(void); // Project Jade (G19-l)
 void BattleSetup_StartJadeParkBattle(void);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
 void BattleSetup_StartScriptedTripleWildBattle(void);

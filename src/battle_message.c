@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_record.h"
@@ -134,9 +135,15 @@ static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} w
 static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
-static const u8 sText_WildPkmnPrefix[] = _("The wild ");
+static const u8 sText_WildPkmnPrefixPlain[] = _("The wild ");
 static const u8 sText_FoePkmnPrefix[] = _("The opposing ");
-static const u8 sText_WildPkmnPrefixLower[] = _("the wild ");
+static const u8 sText_WildPkmnPrefixLowerPlain[] = _("the wild ");
+// Project Jade (G19-l): in a rogue report's battle the foe is "the Rogue Scizor", not "the wild Scizor".
+static const u8 sText_RoguePkmnPrefix[] = _("The Rogue ");
+static const u8 sText_RoguePkmnPrefixLower[] = _("the Rogue ");
+static const u8 sText_RoguePkmnAppeared[] = _("The Rogue {B_OPPONENT_MON1_NAME} appeared!\p");
+#define sText_WildPkmnPrefix      (gJadeRogueBattle ? sText_RoguePkmnPrefix : sText_WildPkmnPrefixPlain)
+#define sText_WildPkmnPrefixLower (gJadeRogueBattle ? sText_RoguePkmnPrefixLower : sText_WildPkmnPrefixLowerPlain)
 static const u8 sText_FoePkmnPrefixLower[] = _("the opposing ");
 static const u8 sText_EmptyString8[] = _("");
 static const u8 sText_FoePkmnPrefix2[] = _("Opposing");
@@ -2543,6 +2550,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                 stringPtr = sText_TwoWildPkmnAppeared;
             else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
                 stringPtr = sText_WildPkmnAppearedPause;
+            else if (gJadeRogueBattle)
+                stringPtr = sText_RoguePkmnAppeared;
             else
                 stringPtr = sText_WildPkmnAppeared;
         }

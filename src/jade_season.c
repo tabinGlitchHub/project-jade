@@ -409,32 +409,26 @@ enum TreePart
     TIP_RIGHT,
 };
 
+// By tile number. A table, because every tile of every metatile that scrolls into view is looked up.
+static const u8 sTreeParts[] =
+{
+    [8] = CROWN_LEFT, [9] = CROWN_LEFT, [24] = CROWN_LEFT, [25] = CROWN_LEFT, [384] = CROWN_LEFT, [400] = CROWN_LEFT,
+    [10] = CROWN_RIGHT, [11] = CROWN_RIGHT, [27] = CROWN_RIGHT, [385] = CROWN_RIGHT, [401] = CROWN_RIGHT,
+    [40] = FOOT_LEFT, [41] = FOOT_LEFT, [56] = FOOT_LEFT, [57] = FOOT_LEFT, [416] = FOOT_LEFT, [418] = FOOT_LEFT, [419] = FOOT_LEFT,
+    [43] = FOOT_RIGHT, [59] = FOOT_RIGHT, [417] = FOOT_RIGHT, [420] = FOOT_RIGHT, [421] = FOOT_RIGHT,
+    [204] = TIP_LEFT,
+    [205] = TIP_RIGHT,
+};
+
 static u32 GetTreePart(u32 tile)
 {
-    bool32 flipped = (tile & 0x400) != 0;
+    u32 number = tile & 0x3FF;
 
-    if (tile >> 12 != TREE_PALETTE)
+    if (tile >> 12 != TREE_PALETTE || number >= ARRAY_COUNT(sTreeParts))
         return NOT_TREE;
-    switch (tile & 0x3FF)
-    {
-    case 8: case 9: case 24: case 384: case 400:
-        return CROWN_LEFT;
-    case 10: case 11: case 27: case 385: case 401:
-        return CROWN_RIGHT;
-    case 25:
-        return flipped ? CROWN_RIGHT : CROWN_LEFT;
-    case 40: case 56: case 416: case 418: case 419:
-        return FOOT_LEFT;
-    case 43: case 59: case 417: case 420: case 421:
-        return FOOT_RIGHT;
-    case 41: case 57:
-        return flipped ? FOOT_RIGHT : FOOT_LEFT;
-    case 204:
-        return TIP_LEFT;
-    case 205:
-        return TIP_RIGHT;
-    }
-    return NOT_TREE;
+    if ((tile & 0x400) && (number == 25 || number == 41 || number == 57)) // these are the right half when flipped
+        return sTreeParts[number] + 1;
+    return sTreeParts[number];
 }
 
 // A number for a place that is the same seen from its own map and from the maps next to it.
@@ -523,17 +517,30 @@ bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId,
 {
     bool32 isChanged = FALSE;
 
+    s32 treeX = 0, treeY = 0;
+    u32 treePalette = NO_PALETTE; // of the tree at treeX, treeY: a metatile's tiles mostly show the same one
+
     if (!HasSeason() || gMapHeader.mapLayout->primaryTileset != &gTileset_General)
         return FALSE;
-    CpuCopy16(tiles, changed, NUM_TILES_PER_METATILE * sizeof(u16));
+    for (u32 i = 0; i < NUM_TILES_PER_METATILE; i++)
+        changed[i] = tiles[i];
     if (metatileId == GROUND_METATILE)
     {
-        u32 hash, chance;
+        u32 hash, chance = 1;
 
         if (sShownSeason == JADE_WINTER)
             return FALSE;
         hash = HashPlace(x, y);
-        chance = IsTreeAt(x, y - 1) || IsTreeAt(x - 1, y) || IsTreeAt(x + 1, y) ? 3 : 1; // of 8, for each quarter
+        for (u32 i = 0; i < 4; i++) // the chance is 1 of 8 for each quarter, 3 of 8 beside a tree; trees are looked for only if it matters
+        {
+            u32 roll = (hash >> (i * 5)) & 7;
+
+            if (roll != 1 && roll != 2)
+                continue;
+            if (IsTreeAt(x, y - 1) || IsTreeAt(x - 1, y) || IsTreeAt(x + 1, y))
+                chance = 3;
+            break;
+        }
         for (u32 i = 0; i < 4; i++, hash >>= 5)
         {
             if ((hash & 7) >= chance)
@@ -561,15 +568,21 @@ bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId,
     for (u32 i = 0; i < NUM_TILES_PER_METATILE; i++)
     {
         u32 part = GetTreePart(tiles[i]);
-        u32 palette;
+        s32 atX, atY;
 
         if (part == NOT_TREE)
             continue;
-        palette = GetTreePalette(x - (part == CROWN_RIGHT || part == FOOT_RIGHT || part == TIP_RIGHT),
-                                 y - (part == FOOT_LEFT || part == FOOT_RIGHT) + (part == TIP_LEFT || part == TIP_RIGHT));
-        if (palette != TREE_PALETTE)
+        atX = x - (part == CROWN_RIGHT || part == FOOT_RIGHT || part == TIP_RIGHT);
+        atY = y - (part == FOOT_LEFT || part == FOOT_RIGHT) + (part == TIP_LEFT || part == TIP_RIGHT);
+        if (treePalette == NO_PALETTE || atX != treeX || atY != treeY)
         {
-            changed[i] = (tiles[i] & 0xFFF) | palette << 12;
+            treeX = atX;
+            treeY = atY;
+            treePalette = GetTreePalette(atX, atY);
+        }
+        if (treePalette != TREE_PALETTE)
+        {
+            changed[i] = (tiles[i] & 0xFFF) | treePalette << 12;
             isChanged = TRUE;
         }
     }

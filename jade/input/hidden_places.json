@@ -1,0 +1,93 @@
+{
+  "places": [
+    {
+      "map": "MAP_VERDANTURF_PETALBURG_GLADE",
+      "x": 120,
+      "y": 211,
+      "land": [
+        11,
+        9
+      ],
+      "flag": "FLAG_JADE_FOUND_VERDANTURF_PETALBURG_GLADE"
+    },
+    {
+      "map": "MAP_RUSTBORO_PETALBURG_LAKE",
+      "x": 86,
+      "y": 226,
+      "land": [
+        9,
+        24
+      ],
+      "flag": "FLAG_JADE_FOUND_RUSTBORO_PETALBURG_LAKE"
+    },
+    {
+      "map": "MAP_OLDALE_VERDANTURF_SPRING",
+      "x": 146,
+      "y": 242,
+      "land": [
+        17,
+        22
+      ],
+      "flag": "FLAG_JADE_FOUND_OLDALE_VERDANTURF_SPRING"
+    },
+    {
+      "map": "MAP_VERDANTURF_RUSTBORO_HOLLOW",
+      "x": 142,
+      "y": 201,
+      "land": [
+        15,
+        15
+      ],
+      "flag": "FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW"
+    },
+    {
+      "map": "MAP_VERDANTURF_MAUVILLE_MEADOW",
+      "x": 170,
+      "y": 208,
+      "land": [
+        20,
+        6
+      ],
+      "flag": "FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW"
+    },
+    {
+      "map": "MAP_PETALBURG_RUSTBORO_CLEARING",
+      "x": 112,
+      "y": 240,
+      "land": [
+        15,
+        10
+      ],
+      "flag": "FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING"
+    },
+    {
+      "map": "MAP_LAVARIDGE_VERDANTURF_TRAIL",
+      "x": 144,
+      "y": 140,
+      "land": [
+        71,
+        34
+      ],
+      "flag": "FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL",
+      "blend": true
+    },
+    {
+      "map": "MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH",
+      "x": 144,
+      "y": 80,
+      "flag": "FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL",
+      "blend": true
+    },
+    {
+      "map": "MAP_MAUVILLE_FORTREE_GORGE",
+      "x": 288,
+      "y": 54,
+      "land": [
+        28,
+        15
+      ],
+      "flag": "FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE",
+      "blend": "gorge"
+    }
+  ]
+}

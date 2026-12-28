@@ -19,7 +19,7 @@ renders Mermaid in Markdown.
 | [50-riki-training.md](50-riki-training.md) | Black Belt Riki on Route 106: the 1v1 trial, IV and EV services, sparring Pokémon |
 | [60-soaring.md](60-soaring.md) | Goal 13: ORAS-style soaring: making the 1/4 map, the soar kit for Claude Design, the soaring screen and landing, the story still to build |
 | [70-dexnav.md](70-dexnav.md) | Goal 14: DexNav with the overworld encounters: the search, fleeing, the battle, saved search levels, the Nuzlocke switch |
-| [85-quests.md](85-quests.md) | G19: the quest engine, pop-ups and the PokéNav quest log; the user's first quests (the Dewford Magikarp fisherman, A Hot Delivery's Incubator and egg service); the 14 Mega Stone quests (G19-j) |
+| [85-quests.md](85-quests.md) | G19: the quest engine, pop-ups and the PokéNav quest log; the user's first quests (the Dewford Magikarp fisherman, A Hot Delivery's Incubator and egg service); the 14 Mega Stone quests (G19-j); the legendary quests drafted, waiting on soaring encounters and area F (G19-k); rogue reports that repeat, 9 spots (G19-l) |
 | [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
 | [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons, the battle info menu, the move info panel; the Options menu (goal 24); the HP boxes (goal 26); weather on screen in battle |
 | [45-seasons.md](45-seasons.md) | Goal 27: seasons: when they change, colours, tiles, frozen ponds, weather, wild Pokémon (built); Berries (todo) |

@@ -6,10 +6,16 @@
 #include "item_use.h"
 #include "decompress.h"
 #include "jade_soar.h"
+#include "map_name_popup.h"
 #include "overworld.h"
+#include "region_map.h"
+#include "string_util.h"
+#include "text.h"
+#include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/jade_soar.h"
 #include "constants/maps.h"
+#include "constants/region_map_sections.h"
 
 // Project Jade, goal 13 (G13): soaring (flows/60-soaring.md). The soaring screen itself is checked in game;
 // these check its data (jade/tools/soarmap.py --export) and the rules around it.
@@ -38,7 +44,8 @@ TEST("Soaring: the far corners of the picture are outside the flight bounds (G13
 TEST("Soaring: no walls inside the region (G13-i)")
 {
     EXPECT(JadeSoar_IsInsideBounds(300 * JADE_SOAR_PX_PER_METATILE, 100 * JADE_SOAR_PX_PER_METATILE)); // east of Route 111
-    EXPECT(JadeSoar_IsInsideBounds(547 * JADE_SOAR_PX_PER_METATILE, 234 * JADE_SOAR_PX_PER_METATILE)); // the sea west of Route 126
+    EXPECT(JadeSoar_IsInsideBounds(547 * JADE_SOAR_PX_PER_METATILE, 234
+ * JADE_SOAR_PX_PER_METATILE)); // the sea west of Route 126
 }
 
 TEST("Soaring: each season's picture has all its tiles and palettes (G27-e)")
@@ -81,6 +88,95 @@ TEST("Soaring: a place can be landed on once it has been visited (G13)")
     FlagSet(FLAG_VISITED_LITTLEROOT_TOWN);
     EXPECT(JadeSoar_IsSpotLandable(spot));
     EXPECT(!JadeSoar_IsSpotLandable(-1));
+}
+
+TEST("Soaring: a hidden place shows ??? and can be landed on before the first visit, and only then gets its name (G25-g)")
+{
+    s32 spot = -1, px, py, startX, startY;
+    u32 i, count = 0, map = MAP_UNDEFINED, flag = 0;
+    s32 x = 0, y = 0;
+
+    PARAMETRIZE { map = MAP_VERDANTURF_PETALBURG_GLADE; flag = FLAG_JADE_FOUND_VERDANTURF_PETALBURG_GLADE; x = 11; y = 9; }
+    PARAMETRIZE { map = MAP_RUSTBORO_PETALBURG_LAKE; flag = FLAG_JADE_FOUND_RUSTBORO_PETALBURG_LAKE; x = 9; y = 24; }
+    PARAMETRIZE { map = MAP_OLDALE_VERDANTURF_SPRING; flag = FLAG_JADE_FOUND_OLDALE_VERDANTURF_SPRING; x = 17; y = 22; }
+    PARAMETRIZE { map = MAP_VERDANTURF_RUSTBORO_HOLLOW; flag = FLAG_JADE_FOUND_VERDANTURF_RUSTBORO_HOLLOW; x = 15; y = 15; }
+    PARAMETRIZE { map = MAP_VERDANTURF_MAUVILLE_MEADOW; flag = FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW; x = 20; y = 6; }
+    PARAMETRIZE { map = MAP_PETALBURG_RUSTBORO_CLEARING; flag = FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING; x = 15; y = 10; }
+    PARAMETRIZE { map = MAP_LAVARIDGE_VERDANTURF_TRAIL; flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL; x = 71; y = 34; }
+    PARAMETRIZE { map = MAP_MAUVILLE_FORTREE_GORGE; flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE; x = 28; y = 15; }
+
+    for (i = 0; i < JadeSoar_NumSpots(); i++)
+    {
+        u16 spotMap;
+        s32 landX, landY;
+
+        JadeSoar_GetSpotLand(i, &spotMap, &landX, &landY);
+        if (spotMap == map)
+        {
+            EXPECT_EQ(landX, x);
+            EXPECT_EQ(landY, y);
+            spot = i;
+            count++;
+        }
+    }
+    EXPECT_EQ(count, 1);
+    FlagClear(flag);
+    EXPECT(JadeSoar_IsSpotSecret(spot));
+    EXPECT(JadeSoar_IsSpotLandable(spot));
+    JadeSoar_GetSpotPos(spot, &px, &py);
+    EXPECT_EQ(JadeSoar_SpotAt(px, py), spot);
+    if (map == MAP_VERDANTURF_PETALBURG_GLADE)
+    {
+        EXPECT_EQ(JadeSoar_SpotAt(px + 40, py + 20), spot);  // it has no marker to aim at, so it is found from further off
+        EXPECT_NE(JadeSoar_SpotAt(px + 60, py + 20), spot);
+    }
+
+    // standing in it finds it, and soaring starts right above the player
+    gSaveBlock1Ptr->location.mapGroup = map >> 8;
+    gSaveBlock1Ptr->location.mapNum = map & 0xFF;
+    gSaveBlock1Ptr->pos.x = x;
+    gSaveBlock1Ptr->pos.y = y;
+    JadeSoar_OnMapLoaded();
+    EXPECT(FlagGet(flag));
+    EXPECT(!JadeSoar_IsSpotSecret(spot));
+    EXPECT(JadeSoar_IsSpotLandable(spot));
+    JadeSoar_GetStartPos(&startX, &startY);
+    EXPECT_LE(abs(startX - px), 4);
+    EXPECT_LE(abs(startY - py), 4);
+
+    JadeSoar_GetSpotPos(0, &px, &py); // an ordinary place is never a secret
+    FlagClear(FLAG_VISITED_LITTLEROOT_TOWN);
+    EXPECT(!JadeSoar_IsSpotSecret(0));
+    EXPECT(!JadeSoar_IsSpotLandable(0));
+}
+
+TEST("Place names: every one fits its buffers and a sign, broken after the hyphen if it is long (G25-g)")
+{
+    u8 name[MAP_NAME_BUFFER_LENGTH * 2], first[MAP_NAME_BUFFER_LENGTH], second[MAP_NAME_BUFFER_LENGTH];
+    u32 i, splits = 0;
+
+    for (i = 0; i < MAPSEC_NONE; i++)
+    {
+        if (i == MAPSEC_SECRET_BASE || i == MAPSEC_DYNAMIC || gRegionMapEntries[i].name == NULL)
+            continue;
+        GetMapName(name, i, 0);
+        EXPECT_LT(StringLength(name), MAP_NAME_BUFFER_LENGTH);
+        EXPECT_LE(GetStringWidth(GetFontIdToFit(name, FONT_NORMAL, 0, 112), name, 0), 112); // the save menu's line
+        if (MapNamePopUp_SplitName(name, first, second))
+        {
+            splits++;
+            EXPECT_LE(GetStringWidth(GetFontIdToFit(first, FONT_SMALL, 0, 80), first, 0), 80);
+            EXPECT_LE(GetStringWidth(GetFontIdToFit(second, FONT_SMALL, 0, 80), second, 0), 80);
+        }
+        else
+        {
+            EXPECT_LE(GetStringWidth(GetFontIdToFit(name, FONT_NORMAL, 0, 80), name, 0), 80);
+        }
+    }
+    EXPECT_GE(splits, 1);
+    MapNamePopUp_SplitName(COMPOUND_STRING("VERDANTURF-PETALBURG GLADE"), first, second);
+    EXPECT_EQ(StringCompare(first, COMPOUND_STRING("VERDANTURF-")), 0);
+    EXPECT_EQ(StringCompare(second, COMPOUND_STRING("PETALBURG GLADE")), 0);
 }
 
 TEST("Soaring: entering a route marks it visited, and soaring starts above the player (G13)")

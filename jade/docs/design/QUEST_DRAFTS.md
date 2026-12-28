@@ -1073,3 +1073,342 @@ game with an opening line and no quest behind it. Write the quest on the quest p
 | Hiding boy, Route 101, west clearing (2,24) | He has been hiding since morning and thinks he is winning | **Still Hiding** [Side, early]: his friends in Oldale forgot the game; bring them back, or be the one who finds him |
 | Sketching girl, Route 102, by the pond (39,5) | Every Pokémon dives before she can draw it | **The Pond Sketchbook** [Request, repeats]: show her a Pokémon that lives in or by water, a new one each time |
 | Hermit, Mauville, `MAP_MAUVILLE_CITY_HOUSE3`, reached only by Route 118's hidden channel | He can't believe anyone found him. He counts the waves; last night one went by the wrong way | **The Wave That Went Back** [Side, hidden]: something large crosses the bay at night against the tide; watch from the islet with him and find out what it is looking for |
+
+---
+
+## 7. Legendary quests: the Regis, the birds and Lugia (G19-k)
+
+Drafted 2026-12-27 from the user's request, **no code yet**. Build them when the mechanics in **"Build when ready"** below are in
+the game. The user's words are in ROADMAP G19-k. Lines marked *Claude* are suggestions and can be changed.
+
+### Build when ready
+
+| Needs | For | State 2026-12-27 |
+|---|---|---|
+| **B1. Soaring encounters:** a Pokémon that flies a loop on the soaring map in its season; flying into it starts a wild battle, and after the battle the player is back in the air | 7c, then 7d | not built (soaring session) |
+| **B2. Area F of the hidden map:** a small island there, made with `mapedit`, with a landing spot (G25-g, G25-h) | 7a, then 7b | not built (the map session does B first, then A, D, E, C, F) |
+| Regigigas, Regieleki and Regidrago families switched on (`P_FAMILY_*` in `include/config/species_enabled.h`; Gen 4 and Gen 8 are off) | 7a, 7b | small, done when building |
+| A special that checks the party for the puzzle (7a, stage 3) | 7a | small, done when building |
+| A cave on Route 134 whose door opens only in a thunderstorm, plus the cave map (`mapedit`) | 7b | small, needs nothing new: the seasons' storms are built (G27-f) |
+| Lugia's large sprite swimming underwater (taken from its Surf mount or follower art) | 7d | small |
+
+**Build order:**
+- When B2 is done, build 7a and 7b.
+- When B1 is done, build 7c and then 7d.
+
+The quest engine already has the conditions needed: "Pokédex caught", flags, "on map" and pop-ups (flow 85).
+
+### 7a. Atlas' Lair (Regigigas)
+
+```
+QUEST: Atlas' Lair   [Side]   id: QUEST_REGIGIGAS
+Log line: Something old sleeps on a lone island.
+Description: REGIROCK, REGICE and REGISTEEL were made by a giant older than HOENN. With all three
+  found, an island far out at sea, where no road goes, has opened up.
+In the log: hidden until it starts
+Giver: none (starts on its own, with the NEW QUEST pop-up)
+Unlocks when: all of: Pokédex caught REGIROCK, REGICE and REGISTEEL
+  note: the moment the third one is caught. Emerald's Regi caves and the Sealed Chamber stay as they are.
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Find the island no road reaches
+  Where: area F of the hidden map (the sea south of Routes 118 and 121), a small island with a cave
+    mouth. It's reached only by soaring (a "???" landing, G25-g).
+  Succeeds when: player lands on the island
+  Before the quest: the island can be visited, but the cave mouth is solid rock with braille on it:
+    "THREE CHILDREN SLEEP IN SAND, ICE AND STONE. FIND THEM."
+  Cutscene "The rock gives way" (first landing while stage 1 runs):
+    1. screen shakes, sound effect SE_M_STRENGTH
+    2. screen says: "The rock face crumbled away...
+
+                     A cave entrance appeared!"
+    3. the cave mouth opens (metatiles change, a flag keeps it open)
+  Then: moves the quest to stage 2
+
+Stage 2: Read the wall in the first room
+  Where: the island cave, first room (built like Emerald's Regi caves)
+  Succeeds when: player reads the braille wall at the back of the room
+  Braille (the same words in every run, Nuzlocke included):
+    "BRING HIS THREE CHILDREN AND THREE WHO HAVE FALLEN. THEN THE FATHER WILL APPEAR."
+    note: in a Nuzlocke run the fallen are gone, so their slots are empty (stage 3)
+  Then: moves the quest to stage 3
+
+Stage 3: Bring the three Regis, and three who have fallen
+  Where: same wall
+  Succeeds when: player reads the wall with this party:
+    normal run: 6 Pokémon. REGIROCK, REGICE and REGISTEEL, not fainted, plus 3 fainted Pokémon (no Eggs)
+    Nuzlocke run: exactly 3 Pokémon, REGIROCK, REGICE and REGISTEEL, and the other 3 slots empty (user, 2026-12-27)
+  Wrong party: the wall's braille is shown again, nothing else happens
+  Cutscene "The father appears":
+    1. REGIROCK, REGICE and REGISTEEL cries, one after another
+    2. screen shakes (long), sound effect SE_M_EARTHQUAKE
+    3. the wall slides open into a second room
+    4. REGIGIGAS appears in the middle of the second room, its cry
+  Then: moves the quest to stage 4
+
+Stage 4: Face REGIGIGAS
+  Where: the island cave, second room
+  Succeeds when: catch (or defeat) ENC_REGIGIGAS
+Rewards: Regigigas (if caught)
+
+ENCOUNTER: Regigigas   [static]   id: ENC_REGIGIGAS
+Regigigas Lv70 *Claude*, in the second room, facing down
+Appears when: QUEST_REGIGIGAS stage 4; after: until caught (a defeat: back after 500 steps, like Rayquaza)
+Set: its own level-up moves at Lv70 (Crush Grip included), unless the user sets one in the placer
+  note: Slow Start makes it slow for its first five turns, as in the games
+Battle: catchable y, can run y; a normal static under N-11 (the island is its own area *Claude*)
+Text: (its cry)
+```
+
+A second, smaller braille wall in the first room starts 7b (the "forgotten" Regis are an optional part of
+Regigigas's story).
+
+### 7b. The Forgotten Regis (Regieleki and Regidrago)
+
+```
+QUEST: The Forgotten Regis   [Side]   id: QUEST_REGI_FORGOTTEN
+Log line: Two lost Regis wake in the storm.
+Description: The giant made two more children, then lost them: one of lightning and one of dragons.
+  They wait where the sea runs fast, and wake only in a thunderstorm.
+In the log: hidden until it starts
+Giver: none: reading the small braille wall in the first room of the island cave (7a) starts it
+  Braille: "TWO MORE WERE LOST. ONE OF LIGHTNING, ONE OF DRAGONS. THEY WAIT WHERE THE SEA RUNS FAST,
+    AND WAKE IN THE STORM."
+Unlocks when: QUEST_REGIGIGAS reached stage 2 (the cave is open); Regigigas doesn't have to be caught
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Find the cave in the fast water by SLATEPORT
+  Where: Route 134 (the currents east of Slateport), a new rock with a cave mouth, away from the
+    strongest current so the player can stop beside it
+  Succeeds when: player enters the cave
+  Clear weather: the mouth is a cracked rock. Text: "A crack runs through the rock. It's sealed tight."
+  Thunderstorm on Route 134: the mouth is open
+  Cutscene "Lightning shows the way" (the first time the player is on Route 134 in a storm while stage 1 runs):
+    1. screen white flash, sound effect SE_THUNDER
+    2. camera moves to the rock, the crack lights up and opens, camera moves back
+    3. screen says: "The lightning lit up a passage
+                     in the rock!"
+  Then: moves the quest to stage 2
+
+Stage 2: Wake the forgotten Regis
+  Where: the new cave, two chambers (REGIELEKI east, REGIDRAGO west *Claude*)
+  Succeeds when: catch (or defeat) both ENC_REGIELEKI and ENC_REGIDRAGO, in any order
+Rewards: Regieleki and Regidrago (if caught)
+
+ENCOUNTER: Regieleki   [static]   id: ENC_REGIELEKI
+Regieleki Lv70 *Claude*, east chamber, facing down
+Appears when: QUEST_REGI_FORGOTTEN stage 1 or 2; after: until caught (a defeat: back after 500 steps)
+Set: its own level-up moves at Lv70 unless the user sets one
+Battle: catchable y, can run y; normal static under N-11 (the cave is one area *Claude*: only the first of the two is catchable in a Nuzlocke run)
+
+ENCOUNTER: Regidrago   [static]   id: ENC_REGIDRAGO
+Regidrago Lv70 *Claude*, west chamber; the same rules as Regieleki
+```
+
+### 7c. Wings of the Seasons (the Kanto birds)
+
+```
+QUEST: Wings of the Seasons   [Side]   id: QUEST_LEGEND_BIRDS
+Log line: Three legendary birds circle the skies.
+Description: Sailors and pilots speak of three great birds that fly over HOENN, each in its own
+  season: ARTICUNO in winter, MOLTRES in summer and ZAPDOS in autumn.
+In the log: visible from the start (user, 2026-12-27)
+Giver: none (starts on its own when the player first becomes Champion, with the NEW QUEST pop-up)
+Unlocks when: first Hall of Fame entry
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Catch ARTICUNO, ZAPDOS and MOLTRES
+  Where: the soaring map (Eon Flute)
+  Objectives in the log:
+    ARTICUNO: winter skies over SHOAL CAVE *Claude*
+    MOLTRES: summer skies over MT. CHIMNEY *Claude*
+    ZAPDOS: autumn skies over NEW MAUVILLE *Claude*
+  Succeeds when: Pokédex caught ARTICUNO, ZAPDOS and MOLTRES
+  In the air: during its season, after the first championship (all three, user 2026-12-27), the bird flies
+    a loop around its landmark with its shadow on the ground. Flying into it starts the battle (B1).
+    Out of season, the sky is empty there.
+  Cutscene "A cry in the sky" (first flight in a bird's season while it isn't caught):
+    1. the bird's cry, the camera stays on the player
+    2. screen says: "A cry rang out across the sky..."
+Rewards: the three birds (if caught)
+
+ENCOUNTERS: Articuno, Zapdos, Moltres   [soaring]   ids: ENC_SKY_ARTICUNO, ENC_SKY_ZAPDOS, ENC_SKY_MOLTRES
+Levels and moves: Lv60 (user, 2026-12-27; it was Lv50 in the placer); the user's moves: Articuno with Calm Mind, Zapdos with Hurricane, Moltres with Eruption
+Appear when: its season, after the first championship; after: until caught (a defeat: back after 500 steps *Claude*, still only in its season)
+Battle: catchable y, can run y; the sky over each landmark is its own area under N-11 *Claude*
+Moved from: Articuno's static in Shoal Cave's ice room, Zapdos's on Route 133, Moltres's on Mt. Chimney (removed from placements.json)
+```
+
+The Galarian birds stay in Artisan Cave, as they are now. They are not part of this quest and don't count for 7d
+(user, 2026-12-27).
+
+### 7d. The Guardian of the Seas (Lugia)
+
+```
+QUEST: The Guardian of the Seas   [Side]   id: QUEST_LUGIA
+Log line: Something answers the birds from the deep.
+Description: When the three birds fight, the guardian of the seas rises to calm them. Divers near
+  SOOTOPOLIS say a huge silver shadow has been seen under the waves.
+In the log: hidden until it starts
+Giver: none (starts on its own, with the NEW QUEST pop-up)
+Unlocks when: Pokédex caught ARTICUNO, ZAPDOS and MOLTRES (the Kanto trio only, user 2026-12-27)
+  note: just after the third catch: "Far below the waves, something / answered the birds' cries..."
+Pausable: no   Can fail: no   Repeat: once
+Fetch form: none
+
+Stage 1: Dive near SOOTOPOLIS and look for the guardian
+  Where: Underwater Route 126, around Sootopolis's walls
+  Succeeds when: player dives on Route 126
+  Cutscene "A shadow in the deep" (first dive while stage 1 runs):
+    1. the screen trembles a little, a low sound
+    2. a huge dark shape (Lugia's sprite, darkened) glides over the player and away to a trench *Claude*
+    3. screen says: "Something enormous swam past...!"
+  Then: moves the quest to stage 2
+
+Stage 2: Follow the shadow
+  Where: a dead-end trench on Underwater Route 126, between seaweed *Claude*
+  Succeeds when: catch (or defeat) ENC_LUGIA
+  Cutscene "The guardian" (stepping into the trench):
+    1. LUGIA rests in the trench and turns to face the player, its cry
+    2. battle: ENC_LUGIA
+Rewards: Lugia (if caught)
+
+ENCOUNTER: Lugia   [static]   id: ENC_LUGIA
+Lugia Lv70 *Claude*, in the trench
+Appears when: QUEST_LUGIA stage 2; after: until caught (a defeat: back after 500 steps)
+Set: its own level-up moves at Lv70 unless the user sets one
+Battle: catchable y, can run y; normal static under N-11 (Underwater Route 126's area)
+```
+
+### Settled (user, 2026-12-27: "go with your suggestions, birds Lv60")
+
+- **Names:** the island's "???" name follows G25-g (the two nearest towns plus what it is), and so does the Route 134 cave.
+  The Regigigas quest is called **Atlas' Lair** (user).
+- **Thunderstorms:** while 7b is active, Route 134's 1-in-3 autumn weather is always a thunderstorm (outside autumn, no storm).
+- **Levels:** Lv70 for Regigigas, Regieleki, Regidrago and Lugia; **the birds Lv60**.
+- **A defeat** brings the legendary back after 500 steps (the birds only in their season).
+- **Places that lose a bird:** Shoal Cave's ice room, Route 133 and Mt. Chimney's summit are left empty.
+- **Pokédex caught:** a Regi or bird that was traded in counts toward unlocking.
+- Claude's other picks stand: the bird landmarks (Shoal Cave, Mt. Chimney, New Mauville), each place its own Nuzlocke area,
+  Regieleki east and Regidrago west.
+
+---
+
+## 8. Rogue reports that repeat (G19-l)
+
+Drafted 2026-12-28 from the user's request; the user took all of Claude's suggestions ("go with your suggestions") and
+asked for the engine. **Built 2026-12-28** (KNOWLEDGE "Rogue reports that repeat", `play --rogues`), not playtested. The
+user's words and answers are in ROADMAP G19-l.
+
+What the build does differently from the draft below (Claude's choices, open to change):
+- The Thousand-Year Tree isn't built yet, so the reports start as soon as the player holds the title. When the Tree is
+  built, it comes first.
+- The sea spot is Routes 129 to 131.
+- The spawn tiles are in `src/data/jade_rogue_spots.h`, each with an object in its map, not on the placer.
+- Open reports don't pause when the title is lost: the rogue stays and can still be stopped. Only new reports wait for the title.
+- An item that doesn't fit in the bag is lost, with the bag's usual message.
+
+### How it works
+
+- **Who reports:** every rogue quest is reported by **Prof. Birch, through a PokéNav call**, only while the player holds the
+  champion title. This includes The Thousand-Year Tree (§2), whose report becomes a Birch call (user). The Sleepless Woods (§3)
+  was already Birch's.
+- **Order:** The Thousand-Year Tree is the first report after the title. After that, the reports come from the 9 spots below,
+  forever *Claude*.
+- **Open reports:** at most 2 at once (G19-c), never 2 at the same spot. A new report arrives 500 to 1,000 steps after a slot
+  frees *Claude*. While the player doesn't hold the title, no new reports arrive; open ones stay in the log (paused).
+- **Picking a report:** first a spot, then one of its 10 rogues at random. Each spot has 1 tier I, 3 tier II, 3 tier III and
+  3 tier IV, so tier I comes 1 time in 10 and each other tier 3 in 10.
+- **Tiers:** **I is the strongest** and IV the weakest (user, 2026-12-28). They are the rogue's own difficulty, the same in every
+  game mode; the game difficulty is added on top.
+- **In the log:** one repeatable quest per spot, "Rogue report: <spot>", under Main (champion duties, G19-c). The objective
+  names the species and its tier: "Stop the rogue TYRANITAR (I)".
+- **On the map:** the rogue stands on one of its spot's 2 or 3 spawn tiles (Claude picks them; the user can move them in the
+  placer). It uses its follower sprite with a pulsing aura *Claude*. Talking to it or touching it starts the battle.
+- **Battle:** a wild battle with the totem aura and boosts (never called "totem", G19-c), music MUS_C_VS_LEGEND_BEAST (G19-d).
+  **It can be caught** (user, 2026-12-28): catching it ends the report with the same rewards as a defeat. Running or whiting out
+  leaves the report open and the rogue in place. Nuzlocke: N-11, so the rogue is the spot's area encounter and can only be
+  caught while that area is still open.
+
+### Levels, boosts and rewards *Claude*
+
+| Tier | Level (Normal) | Boost | Dropped on the spot | Birch sends |
+|---|---|---|---|---|
+| IV | 55 | +1 to one stat | 3 Exp. Candy S, 1 common item | ₽3,000 |
+| III | 60 | +1 to two stats | 3 Exp. Candy M, 1 mid item, a mint 1 time in 4 | ₽6,000 |
+| II | 65 | +1 to three stats | 2 Exp. Candy L, 1 high item, 1 mint | ₽10,000 |
+| I | 70 | +1 to all five stats | 2 Exp. Candy XL, 1 top item, 2 mints | ₽20,000 |
+
+- **Game difficulty:** levels are Easy -5, Hard +5 and Radical +10. Candies and money are Easy x0.5, Hard x1.5 and Radical x2, rounded
+  up. Items and mints stay the same.
+- **Item pools:**
+  - common: Hyper Potion x3, Full Restore, Max Repel x3, Ultra Ball x5 or Stardust x3
+  - mid: PP Up, Rare Candy, Max Revive, Star Piece or Big Pearl
+  - high: PP Max, Ability Capsule, Bottle Cap or Big Nugget
+  - top: Gold Bottle Cap, Ability Patch or Comet Shard
+- **Mints:** a random one of the 21.
+- **Birch's money call:** comes right after the battle: "Thanks, CHAMPION! The League sent a reward: ₽X."
+
+### The 9 spots and their rogues
+
+1. **Route 111's desert** (sandstorm)
+   - I: Tyranitar
+   - II: Flygon, Rhyperior, Gliscor
+   - III: Cacturne, Claydol, Sandslash
+   - IV: Dugtrio, Marowak, Golem
+2. **Fiery Path and Jagged Pass**
+   - I: Arcanine
+   - II: Magmortar, Camerupt, Houndoom
+   - III: Torkoal, Magcargo, Ninetales
+   - IV: Rapidash, Weezing, Flareon
+3. **Route 119's jungle and river**
+   - I: Kleavor
+   - II: Heracross, Scizor, Tangrowth
+   - III: Yanmega, Breloom, Tropius
+   - IV: Ludicolo, Venomoth, Ninjask
+4. **Mt. Pyre** (inside and on the summit)
+   - I: Gengar
+   - II: Dusknoir, Mismagius, Banette
+   - III: Honchkrow, Alolan Marowak, Cursola
+   - IV: Dusclops, Chimecho, Hypno
+5. **Shoal Cave and Route 125**
+   - I: Mamoswine
+   - II: Weavile, Froslass, Lapras
+   - III: Walrein, Glalie, Cloyster
+   - IV: Dewgong, Jynx, Delibird
+6. **Victory Road**
+   - I: Metagross
+   - II: Machamp, Annihilape, Ursaluna
+   - III: Gallade, Medicham, Sneasler
+   - IV: Hariyama, Exploud, Crobat
+7. **The open sea, Routes 128 to 131** (the rogue swims; it is met while surfing)
+   - I: Milotic
+   - II: Kingdra, Sharpedo, Starmie
+   - III: Wailord, Lanturn, Tentacruel
+   - IV: Pelipper, Mantine, Overqwil
+8. **Granite Cave and Route 106** (the fossil beds)
+   - I: Aggron
+   - II: Steelix, Kabutops, Aerodactyl
+   - III: Omastar, Armaldo, Cradily
+   - IV: Sableye, Mawile, Probopass
+9. **New Mauville and Route 110** (the power plant)
+   - I: Electivire
+   - II: Magnezone, Ampharos, Porygon-Z
+   - III: Manectric, Jolteon, Alolan Raichu
+   - IV: Electrode, Magneton, Minun
+
+Notes on the lists:
+- No Pokémon appears twice.
+- No legendaries, and none of the story's own rogues and quest Pokémon: Shiftry, Vigoroth, Absol, Zorua.
+- Every species is in Jade's pool. Moves: each rogue's own level-up moves at its level, unless the user sets one *Claude*.
+
+### What has to be built
+
+- **The rogue engine:** the totem aura and boosts, the battle rules, and a rogue standing on the map. The Sleepless Woods and The
+  Thousand-Year Tree need the same thing.
+- **Birch's report calls** (G19-h: they ring anywhere) and the reward call.
+- **A random rogue report:** a spot and a rogue picked at random, the quest's text filled in from them, and a repeatable Main quest.
+- **Save:** a few bytes for the 2 open reports: spot, rogue and spawn tile each. Much less than a full quest slot.

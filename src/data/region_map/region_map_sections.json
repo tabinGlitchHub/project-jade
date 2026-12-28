@@ -1630,6 +1630,70 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_VERDANTURF_PETALBURG_GLADE",
+      "name": "VERDANTURF-PETALBURG GLADE",
+      "x": 2,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_RUSTBORO_PETALBURG_LAKE",
+      "name": "RUSTBORO-PETALBURG LAKE",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_OLDALE_VERDANTURF_SPRING",
+      "name": "OLDALE-VERDANTURF SPRING",
+      "x": 3,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_VERDANTURF_RUSTBORO_HOLLOW",
+      "name": "VERDANTURF-RUSTBORO HOLLOW",
+      "x": 3,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_VERDANTURF_MAUVILLE_MEADOW",
+      "name": "VERDANTURF-MAUVILLE MEADOW",
+      "x": 5,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_PETALBURG_RUSTBORO_CLEARING",
+      "name": "PETALBURG-RUSTBORO CLEARING",
+      "x": 1,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LAVARIDGE_VERDANTURF_TRAIL",
+      "name": "LAVARIDGE-VERDANTURF TRAIL",
+      "x": 4,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MAUVILLE_FORTREE_GORGE",
+      "name": "MAUVILLE-FORTREE GORGE",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "height": 1
     }
   ]
 }
