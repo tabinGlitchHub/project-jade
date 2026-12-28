@@ -988,6 +988,29 @@ const u16 gTilesetPalettes_TreeckoHut[][16] =
     INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/15.pal", ".gbapal"),
 };
 
+// Project Jade (G25-k): the floating island over the bay west of Slateport, made by jade/art/drafts/sky_isle/make_isle.py
+const u32 gTilesetTiles_SkyIsle[] = INCGFX_U32("data/tilesets/secondary/sky_isle/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SkyIsle[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sky_isle/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_GenericBuilding[] = INCGFX_U32("data/tilesets/secondary/generic_building/tiles.png", ".4bpp.fastSmol", "-num_tiles 509 -Wnum_tiles");
 
 const u16 gTilesetPalettes_GenericBuilding[][16] =

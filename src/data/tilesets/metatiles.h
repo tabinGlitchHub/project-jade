@@ -122,6 +122,8 @@ const u16 gMetatileAttributes_Underwater[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_TreeckoHut[] = INCBIN_U16("data/tilesets/secondary/treecko_hut/metatiles.bin");
 const u16 gMetatileAttributes_TreeckoHut[] = INCBIN_U16("data/tilesets/secondary/treecko_hut/metatile_attributes.bin");
+const u16 gMetatiles_SkyIsle[] = INCBIN_U16("data/tilesets/secondary/sky_isle/metatiles.bin");
+const u16 gMetatileAttributes_SkyIsle[] = INCBIN_U16("data/tilesets/secondary/sky_isle/metatile_attributes.bin");
 
 const u16 gMetatiles_GenericBuilding[] = INCBIN_U16("data/tilesets/secondary/generic_building/metatiles.bin");
 const u16 gMetatileAttributes_GenericBuilding[] = INCBIN_U16("data/tilesets/secondary/generic_building/metatile_attributes.bin");

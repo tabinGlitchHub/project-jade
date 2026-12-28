@@ -90,6 +90,9 @@ static const u16 sSoarPalettes_Autumn[] = INCBIN_U16("graphics/jade_soar/palette
 static const u32 sSoarTiles_Winter[] = INCBIN_U32("graphics/jade_soar/tiles_winter.bin");
 static const u32 sSoarMap_Winter[] = INCBIN_U32("graphics/jade_soar/map_winter.bin");
 static const u16 sSoarPalettes_Winter[] = INCBIN_U16("graphics/jade_soar/palettes_winter.bin");
+// The floating island over the hidden coast (G25-k), once its shadow was found: four 64x64 sprites and a palette per season
+static const u32 sSkyIsleGfx[] = INCBIN_U32("graphics/jade_soar/sky_isle.bin");
+static const u16 sSkyIslePalettes[] = INCBIN_U16("graphics/jade_soar/sky_isle_palettes.bin");
 static const u8 sSoarBounds[] = INCBIN_U8("graphics/jade_soar/bounds.bin");
 
 struct SoarPicture
@@ -137,6 +140,8 @@ extern const u16 gObjectEventPal_May[];
 #define TAG_MOUNT  0x7A10
 #define TAG_RIDER  0x7A11
 #define TAG_MARKER 0x7A12
+#define TAG_SKY_ISLE 0x7A13
+#define SKY_ISLE_SIZE (128 * 128 / 2) // bytes of one season's picture
 
 enum {
     WIN_NAME,
@@ -162,6 +167,7 @@ struct SoarState
     bool8 nameShown, landShown;
     s16 landSpot;
     u8 mountSpriteId, riderSpriteId;
+    u8 skyIsleSpriteIds[4];
     u8 markerSpriteIds[NUM_MARKERS];
     u32 mountGfx[6 * 32 * 32 / 8];  // 6 frames of 32x32 4bpp
     u32 markerGfx[4 * 8];
@@ -229,6 +235,13 @@ static const struct OamData sOam32x32 =
     .priority = 1,
 };
 
+static const struct OamData sOam64x64 =
+{
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1,
+};
+
 static const struct OamData sOam8x8 =
 {
     .shape = SPRITE_SHAPE(8x8),
@@ -263,6 +276,17 @@ static const struct SpriteTemplate sMarkerTemplate =
     .tileTag = TAG_MARKER,
     .paletteTag = TAG_MARKER,
     .oam = &sOam8x8,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sSkyIsleTemplate =
+{
+    .tileTag = TAG_SKY_ISLE,
+    .paletteTag = TAG_SKY_ISLE,
+    .oam = &sOam64x64,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -310,6 +334,17 @@ u32 JadeSoar_NumSpots(void)
 static bool32 IsSpotKnown(s32 spot)
 {
     return sJadeSoarSpots[spot].needs == 0 || FlagGet(sJadeSoarSpots[spot].needs) || FlagGet(sJadeSoarSpots[spot].flag);
+}
+
+// The floating island's landing, or -1 while nobody has found its shadow: then there is no island in the sky either.
+s32 JadeSoar_GetSkyIsleSpot(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSoarSpots); i++)
+    {
+        if (sJadeSoarSpots[i].landMap == MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND)
+            return IsSpotKnown(i) ? (s32)i : -1;
+    }
+    return -1;
 }
 
 s32 JadeSoar_SpotAt(s32 px, s32 py)
@@ -681,6 +716,41 @@ static void CreateSprites(void)
         sSoar->markerSpriteIds[i] = CreateSprite(&sMarkerTemplate, 0, 0, 3);
         gSprites[sSoar->markerSpriteIds[i]].invisible = TRUE;
     }
+
+    sSoar->skyIsleSpriteIds[0] = MAX_SPRITES;
+    if (JadeSoar_GetSkyIsleSpot() >= 0)
+    {
+        enum JadeSeason season = JadeSeason_GetShown();
+
+        sheet = (struct SpriteSheet){&sSkyIsleGfx[season * SKY_ISLE_SIZE / sizeof(u32)], SKY_ISLE_SIZE, TAG_SKY_ISLE};
+        LoadSpriteSheet(&sheet);
+        pal = (struct SpritePalette){&sSkyIslePalettes[season * 16], TAG_SKY_ISLE};
+        LoadSpritePalette(&pal);
+        for (i = 0; i < ARRAY_COUNT(sSoar->skyIsleSpriteIds); i++)
+        {
+            sSoar->skyIsleSpriteIds[i] = CreateSprite(&sSkyIsleTemplate, 0, 0, 4);
+            gSprites[sSoar->skyIsleSpriteIds[i]].oam.tileNum += i * 64;
+        }
+    }
+}
+
+// It floats: a pixel up and down, slower than the wings beat.
+static void UpdateSkyIsle(void)
+{
+    static const s8 sBob[] = {0, 1, 1, 1, 0, -1, -1, -1};
+    const struct JadeSoarSpot *spot;
+
+    if (sSoar->skyIsleSpriteIds[0] == MAX_SPRITES)
+        return;
+    spot = &sJadeSoarSpots[JadeSoar_GetSkyIsleSpot()];
+    for (u32 i = 0; i < ARRAY_COUNT(sSoar->skyIsleSpriteIds); i++)
+    {
+        struct Sprite *part = &gSprites[sSoar->skyIsleSpriteIds[i]];
+
+        part->x = spot->x - sSoar->camX + ((i & 1) ? 32 : -32);
+        part->y = spot->y - sSoar->camY + ((i & 2) ? 32 : -32) + sBob[(sSoar->timer >> 4) & 7];
+        part->invisible = part->x < -32 || part->y < -32 || part->x > DISPLAY_WIDTH + 32 || part->y > DISPLAY_HEIGHT + 32;
+    }
 }
 
 static void UpdateSprites(void)
@@ -694,6 +764,7 @@ static void UpdateSprites(void)
     struct Sprite *rider = &gSprites[sSoar->riderSpriteId];
     u32 i, used = 0;
 
+    UpdateSkyIsle();
     mount->oam.tileNum = GetSpriteTileStartByTag(TAG_MOUNT) + (frame + flap) * 16;
     rider->oam.tileNum = GetSpriteTileStartByTag(TAG_RIDER) + frame * 16;
     mount->oam.matrixNum = rider->oam.matrixNum = (sSoar->dir == 3) ? ST_OAM_HFLIP : 0;

@@ -198,6 +198,10 @@ gStdScripts_End::
 	.include "data/maps/Underwater_Route125/scripts.inc"
 	.include "data/maps/LittlerootPark/scripts.inc"
 	.include "data/maps/LittlerootParkEntrance/scripts.inc"
+	.include "data/maps/LittlerootSlateportSkyIslandCave/scripts.inc"
+	.include "data/maps/LittlerootSlateportSkyIsland/scripts.inc"
+	.include "data/maps/LittlerootSlateportCoastNorth/scripts.inc"
+	.include "data/maps/LittlerootSlateportCoast/scripts.inc"
 	.include "data/maps/TreeckoVillage/scripts.inc"
 	.include "data/maps/TreeckoVillage_EldersHouse/scripts.inc"
 	.include "data/maps/TreeckoVillage_House1/scripts.inc"
@@ -1798,6 +1802,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_rogue_story.inc" @ Project Jade (G19-f): the story's Rogue reports
 	.include "data/scripts/jade_absol_omen.inc" @ Project Jade (G19-e): The Bad Omen
 	.include "data/scripts/jade_weather_tail.inc" @ Project Jade (G25-j): Treecko Village's story
+	.include "data/scripts/jade_sky_isle.inc" @ Project Jade (G25-k): the shadow of the floating island
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute
 	.include "data/scripts/jade_lisia.inc" @ Project Jade (goal 7): Lisia's introduction in Slateport

@@ -1710,6 +1710,22 @@
       "y": 1,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_LITTLEROOT_SLATEPORT_COAST",
+      "name": "LITTLEROOT-SLATEPORT COAST",
+      "x": 6,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+      "name": "SKY ISLAND",
+      "x": 7,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }

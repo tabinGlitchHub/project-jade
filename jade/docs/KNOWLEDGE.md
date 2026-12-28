@@ -312,12 +312,15 @@ ROM, never as a ROM.
   `field_effect.c`) plays Fly's landing.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
-     Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D is next).
+     Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 is next).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
   - **A landing that must be told of first** gets `"needs": "FLAG_..."`: no sign and no landing until that flag is set (Treecko Village, G25-j).
+  - **A place above the map** (the Sky Island, G25-k) gets `"sky": true`: nothing is drawn into the picture. `soarmap.py --export` makes a picture of it per season (four 64x64 sprites)
+    (`soar_seasons.sky_isle`), and `src/jade_soar.c` shows it once its `needs` flag is set.
+    Its weather is plain sun: `WEATHER_SUNNY_CLOUDS` draws cloud reflections on every tile whose ground is on the bottom layer (grass under a tree, sky).
   - **A place the air must not give away** gets `"blend": "jungle"` with `"canopy": true`: only wood is drawn over it.
   - **A place too big for one map** (at most (w+15) x (h+14) = 10240 tiles): two maps joined by a connection, with the same MAPSEC and
     flag; only the one with the landing has `"land"`. `OW_HIDE_REPEAT_MAP_POPUP` is TRUE for this: no name sign between two maps of
@@ -343,13 +346,17 @@ ROM, never as a ROM.
   - A hot spring's top row *is* the cliff face, as in Lavaridge: the pool goes into the cliff's row, not below it.
 - **Layout check, for every map that is drawn (user, 2026-12-28):** `jade/tools/layout_check.py MAP_X` (or `--drafts FILE.json`,
   `--changed`, `--png DIR`, `--suggest`). It learns from the original game's maps which tiles touch, and lists pairs and 2x2 corners they
-  never use. Some hits are fine (a combination that just never came up), so look at each one. What the original maps do:
+  never use. Water in a picture made from `tiles.png` looks broken where it isn't: tiles 0x1C6 to 0x1CD hold a resting picture that is no frame of the
+  animation. Draw with a real frame before judging water. Some hits are fine (a combination that just never came up), so look at each one. What the original maps do:
   - Water: a pond's inside corners are 192 (NW) and 194 (NE), never a straight shore piece. The ground right under water carries the rim: 2,
     or 211/212 at the ends, 488/489 with a treetop, 29 with a jungle crown. No tall grass or path there. A shore steps by 2 tiles or more.
   - The ground under the end of a cliff has the rim too (2).
   - Light paths right above big trees: 624-626 on even columns, 632-634 on odd ones; 480-482 cut the treetops flat.
   - No flowers or tall grass right above a tree: that tile holds the treetop (462/463).
   - Sand and paths stay one tile away from trees and cliffs.
+  - Mossdeep's round trees, where two overlap on a slant: in shallows 805 (lower right of the upper + upper left of the lower) and 804 (the other slant), on grass 854
+    and 853, on sand 854. A rock on grass takes 104 105 106 (top), 112 114 (sides), 120 122 (lower corners);
+    128 to 130, 136, 138, 144 and 146 are the same on sand. Shallows stay 2 tiles off white rock ridges, or the sea's hard corners show (G25-k).
 - **Colours of the soaring map:** `gba_quantize` has 15 palettes for the whole region. Common colours count more (`MAJOR`), reds more still
   (`RED`, for the roofs), and near-equal shades of one common colour are drawn the same (`same_shades`), so forests show no squares.
 

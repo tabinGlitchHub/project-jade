@@ -154,7 +154,8 @@ def unstretched(blocks: np.ndarray, rec: dict) -> np.ndarray:
 def hidden_places() -> list[dict]:
     """The maps in the gaps between the routes (G25-g): "map", "x"/"y" where its corner sits on this map (metatiles), "land"
     the landing tile on it (left out for a second map joined to one), "flag" set on the first visit, "needs" a flag without which its landing isn't there at all, "blend": the tiles in
-    soar_design/blend_mask.png are drawn (soar_kit.py blend). Of the others, their middle is drawn like a real map; their plain woods at the
+    soar_design/blend_mask.png are drawn (soar_kit.py blend), "sky": it floats above the map and isn't drawn on it; the game shows a small picture of it at its
+    landing once "needs" is set (export_sky_isle). Of the others, their middle is drawn like a real map; their plain woods at the
     edge stay the gap's own, so no rectangle shows."""
     d = json.loads(PLACES.read_text(encoding="utf-8")) if PLACES.exists() else {}
     return d.get("places", [])
@@ -647,6 +648,8 @@ class Grid:
     def place_hidden(self):
         """The hidden places (G25-g) into the gaps: every tile but the plain woods more than 2 from anything else."""
         for p in hidden_places():
+            if p.get("sky"):
+                continue
             lay = mv.Layout(p["map"])
             k = self._pair_index(lay)
             mid = np.array(lay.blocks, np.int32).reshape(lay.height, lay.width) & 0x3FF
@@ -1578,11 +1581,30 @@ def export_picture(stats: dict, season: str) -> int:
     return len(tiles)
 
 
+def export_sky_isle() -> None:
+    """The floating island's picture on the soaring screen (G25-k): four 64x64 sprites (top left, top right,
+    bottom left, bottom right) and 16 colours, spring to winter."""
+    from soar_seasons import SEASONS, sky_isle
+    tiles, pals = bytearray(), bytearray()
+    for s in SEASONS:
+        a, pal = sky_isle(s)
+        for part in range(4):
+            for tile in range(64):
+                y, x = (part >> 1) * 64 + (tile >> 3) * 8, (part & 1) * 64 + (tile & 7) * 8
+                t = a[y:y + 8, x:x + 8]
+                tiles += bytes((t[:, 0::2] | (t[:, 1::2] << 4)).reshape(-1))
+        for r, g, b in pal:
+            pals += (r >> 3 | (g >> 3) << 5 | (b >> 3) << 10).to_bytes(2, "little")
+    _write(GFX_DIR / "sky_isle.bin", bytes(tiles))
+    _write(GFX_DIR / "sky_isle_palettes.bin", bytes(pals))
+
+
 def export(seasons: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) -> None:
     """The game's copy of the soaring map (G13): graphics/jade_soar/*.bin, the spot table and the sizes."""
     W8, H8 = seasons["summer"]["width_px"] // 8, seasons["summer"]["height_px"] // 8
     for s, stats in seasons.items():
         export_picture(stats, s)
+    export_sky_isle()
     bits = np.packbits(inside.reshape(-1).astype(np.uint8), bitorder="little")
     _write(GFX_DIR / "bounds.bin", bits.tobytes())
 

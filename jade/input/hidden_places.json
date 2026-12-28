@@ -115,6 +115,36 @@
       "flag": "FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE",
       "blend": "jungle",
       "canopy": true
+    },
+    {
+      "map": "MAP_LITTLEROOT_SLATEPORT_COAST",
+      "x": 142,
+      "y": 350,
+      "land": [
+        28,
+        19
+      ],
+      "flag": "FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST",
+      "blend": "coast"
+    },
+    {
+      "map": "MAP_LITTLEROOT_SLATEPORT_COAST_NORTH",
+      "x": 188,
+      "y": 290,
+      "flag": "FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST",
+      "blend": "coast"
+    },
+    {
+      "map": "MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+      "x": 185,
+      "y": 354,
+      "land": [
+        39,
+        27
+      ],
+      "needs": "FLAG_JADE_SEEN_SKY_ISLAND_SHADOW",
+      "flag": "FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+      "sky": true
     }
   ]
 }

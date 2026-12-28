@@ -154,7 +154,11 @@
     "TreeckoVillage_House1",
     "TreeckoVillage_House2",
     "TreeckoVillage_House3",
-    "TreeckoVillage_House4"
+    "TreeckoVillage_House4",
+    "LittlerootSlateportCoast",
+    "LittlerootSlateportCoastNorth",
+    "LittlerootSlateportSkyIsland",
+    "LittlerootSlateportSkyIslandCave"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

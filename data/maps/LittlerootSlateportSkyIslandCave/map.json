@@ -1,0 +1,29 @@
+{
+  "id": "MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND_CAVE",
+  "name": "LittlerootSlateportSkyIslandCave",
+  "layout": "LAYOUT_LITTLEROOT_SLATEPORT_SKY_ISLAND_CAVE",
+  "music": "MUS_RG_SEVII_67",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}
