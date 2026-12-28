@@ -1260,7 +1260,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1546,6 +1546,8 @@ def main():
                    help="new game on Route 121 one step right of the dark triple grass, four Pokémon at 32 (goal 28)")
     p.add_argument("--woods", action="store_true",
                    help="new game on Route 104 by Petalburg Woods with 4 badges: Birch's Sleepless Woods call 3 steps away, then the Rogue Vigoroth (G19-f)")
+    p.add_argument("--weathertail", action="store_true",
+                   help="new game in Treecko Village below its square, 5 badges, the Weather Institute freed: The Weather Tail (G25-j)")
     p.add_argument("--omen", action="store_true",
                    help="new game in Fortree below the treehouse couple, 5 badges: The Bad Omen, the storm on Route 120 and the Absol (G19-e)")
     p.add_argument("--tree", action="store_true",

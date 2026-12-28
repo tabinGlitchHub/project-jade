@@ -14,6 +14,8 @@ EventScript_Follower::
 	lock
 	bufferlivemonnickname STR_VAR_1
 	playfirstmoncry
+	specialvar VAR_RESULT, JadeWeatherTail_FollowerSign @ Project Jade (G25-j)
+	goto_if_ne VAR_RESULT, JADE_SKY_NONE, JadeTail_EventScript_FollowerSign
 	getfolloweraction
 EventScript_FollowerEnd::
 	waitfieldeffect FLDEFF_EMOTE

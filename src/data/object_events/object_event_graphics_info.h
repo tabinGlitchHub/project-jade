@@ -4604,6 +4604,43 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeNurseLying = {
     .images = sPicTable_JadeNurseLying,
 };
 
+// Project Jade (G25-j): Treecko Village's elder and his grandchild, from Treecko's own sheet.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeTreeckoElder = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_TREECKO_ELDER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Following,
+    .images = sPicTable_JadeTreeckoElder,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeTreeckoTwig = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JADE_TREECKO_TWIG,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Following,
+    .images = sPicTable_JadeTreeckoTwig,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,

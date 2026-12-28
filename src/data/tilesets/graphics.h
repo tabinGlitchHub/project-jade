@@ -965,6 +965,29 @@ const u16 gTilesetPalettes_Underwater[][16] =
     INCGFX_U16("data/tilesets/secondary/underwater/palettes/15.pal", ".gbapal"),
 };
 
+// Project Jade (G25-j): Treecko Village's rooms, made by jade/art/drafts/treecko_hut/make_hut.py
+const u32 gTilesetTiles_TreeckoHut[] = INCGFX_U32("data/tilesets/secondary/treecko_hut/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_TreeckoHut[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_GenericBuilding[] = INCGFX_U32("data/tilesets/secondary/generic_building/tiles.png", ".4bpp.fastSmol", "-num_tiles 509 -Wnum_tiles");
 
 const u16 gTilesetPalettes_GenericBuilding[][16] =

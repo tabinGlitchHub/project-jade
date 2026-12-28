@@ -739,3 +739,10 @@ gSpecials::
 	def_special JadeAbsolStorm_CoupleOutside
 	def_special JadeAbsolStorm_CoupleAway
 	def_special JadeAbsolStorm_IsStormHere
+	def_special JadeWeatherTail_SetSpecies
+	def_special JadeWeatherTail_LeadsTreecko
+	def_special JadeWeatherTail_FollowerSign
+	def_special JadeForecast_Tell
+	def_special JadeForecast_GetState
+	def_special JadeForecast_Change
+	def_special IsWeatherChangeComplete

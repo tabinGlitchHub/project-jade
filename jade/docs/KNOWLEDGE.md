@@ -938,6 +938,13 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   totem boosts queued in `gQueuedStatBoosts`), `BattleSetup_StartJadeRogueBattle` (MUS_C_VS_LEGEND_BEAST). The quest log's
   objective comes from `JadeQuests_GetStageObjective`, which asks `JadeRogueReports_GetObjective` first. To move a spawn tile, edit
   the table and move the object in that map's map.json (or add one to a new map). Test `test/jade_rogue_reports.c`; boot `play --rogues`.
+- **The Weather Tail and forecasts** (G19-n, flow 85): `src/jade_weather_tail.c`. `JadeWeatherTail_OnStep` (from `field_control_avatar.c`) sets the weather by
+  place while the Castform is loose and starts the jungle's scenes. `ObjectEventSetSpecies` (`event_object_movement.c`) changes an object's Pokémon on the spot, as
+  for the Castform's forms. A forecast is one var a day: area + 1 (6 bits), sky (3 bits), changed (1 bit); areas and skies are tables there, and a test checks
+  that each area can have seasonal weather. **Before `gText_NicknameThisPokemon`, buffer the species in STR_VAR_1**: with nothing in it, all text after it breaks,
+  the naming screen's letters included.
+- **A drawn room as its own tileset**: `jade/art/drafts/treecko_hut/make_hut.py` paints a room as a picture and `export` cuts it into tiles, metatiles, palettes
+  (secondary slots 6-8) and the layouts' map.bin; walkability and the exit's behaviour come from Fortree's room. Copy it for other small rooms.
 - **Rogue story quests** (G19-f/b/e, flow 85): one-off rogues with scenes, in the same step hook. `GetStepScript` asks, in
   order: The Sleepless Woods (`GetWoodsScript`, Petalburg Woods), The Thousand-Year Tree (`GetTreeScript`, Route 120 by
   position and stage), The Bad Omen (`JadeAbsolStorm_GetStepScript`, `src/jade_absol_storm.c`), then the calls. A story

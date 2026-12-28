@@ -361,6 +361,8 @@ const u16 gObjectEventPal_JadeShadowOrb[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPal_JadeRayquazaWill[] = INCGFX_U16("graphics/object_events/palettes/jade_rayquaza_will.pal", ".gbapal");
 const u16 gObjectEventPal_JadeRayquazaRide[] = INCGFX_U16("graphics/object_events/palettes/jade_rayquaza_ride.pal", ".gbapal");
 const u16 gObjectEventPal_JadeMegaTwinkle[] = INCGFX_U16("graphics/object_events/palettes/jade_mega_twinkle.pal", ".gbapal");
+const u16 gObjectEventPal_JadeTreeckoElder[] = INCGFX_U16("graphics/object_events/palettes/jade_treecko_elder.pal", ".gbapal"); // Project Jade (G25-j)
+const u16 gObjectEventPal_JadeTreeckoTwig[] = INCGFX_U16("graphics/object_events/palettes/jade_treecko_twig.pal", ".gbapal");
 const u16 gObjectEventPal_BirthIslandStone[] = INCGFX_U16("graphics/object_events/palettes/birth_island_stone.pal", ".gbapal");
 const u32 gObjectEventPic_BirthIslandStone[] = INCGFX_U32("graphics/object_events/pics/misc/birth_island_stone.png", ".4bpp");
 const u16 gObjectEventPal_Deoxys[] = INCGFX_U16("graphics/object_events/palettes/deoxys.pal", ".gbapal");
@@ -400,6 +402,8 @@ const u32 gObjectEventPic_JadeRayquazaRide[] = INCGFX_U32("graphics/object_event
 // Project Jade (G19-j): a Mega Stone in the field, the item ball's outline, 4 frames of its twinkle.
 const u32 gObjectEventPic_JadeMegaTwinkle[] = INCGFX_U32("graphics/object_events/pics/misc/jade_mega_twinkle.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_JadeNurseLying[] = INCGFX_U32("graphics/object_events/pics/people/jade_nurse_lying.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Jade (G19-b)
+const u32 gObjectEventPic_JadeTreeckoElder[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_treecko_elder.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Jade (G25-j)
+const u32 gObjectEventPic_JadeTreeckoTwig[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_treecko_twig.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");
 const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/lugia.pal", ".gbapal");

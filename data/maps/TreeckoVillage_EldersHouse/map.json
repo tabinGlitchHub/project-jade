@@ -1,7 +1,7 @@
 {
   "id": "MAP_TREECKO_VILLAGE_ELDERS_HOUSE",
   "name": "TreeckoVillage_EldersHouse",
-  "layout": "LAYOUT_FORTREE_CITY_HOUSE1",
+  "layout": "LAYOUT_TREECKO_VILLAGE_ELDERS_HOUSE",
   "music": "MUS_FORTREE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_TREECKO_VILLAGE",
@@ -14,7 +14,36 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_TREECKO_ELDERS_HOUSE_ELDER",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_TREECKO_ELDER",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeTail_EventScript_ElderInHouse",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_TREECKO_ELDERS_HOUSE_GRANDCHILD",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_TREECKO_TWIG",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_12"
+    }
+  ],
   "warp_events": [
     {
       "x": 3,

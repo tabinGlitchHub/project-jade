@@ -80,6 +80,7 @@
 #include "constants/jade_quests.h"
 #include "constants/jade_quest_npcs.h"
 #include "constants/jade_rogue_reports.h"
+#include "constants/jade_weather_tail.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
 #include "constants/bxpy.h" 
@@ -1796,6 +1797,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_rogue_reports.inc" @ Project Jade (G19-l): rogue reports that repeat
 	.include "data/scripts/jade_rogue_story.inc" @ Project Jade (G19-f): the story's Rogue reports
 	.include "data/scripts/jade_absol_omen.inc" @ Project Jade (G19-e): The Bad Omen
+	.include "data/scripts/jade_weather_tail.inc" @ Project Jade (G25-j): Treecko Village's story
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute
 	.include "data/scripts/jade_lisia.inc" @ Project Jade (goal 7): Lisia's introduction in Slateport

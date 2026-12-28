@@ -40,6 +40,7 @@
 #define JADE_DEV_BOOT_QUESTS 34 // `jade.py play --quests`: Route 101 with the PokéNav, some quests in the log and three pop-ups on the way (G19-a)
 #define JADE_DEV_BOOT_KARP 35 // `jade.py play --karp`: Dewford below the Magikarp fisherman, Magikarp M, XL and shiny XL in the party (G19-i)
 #define JADE_DEV_BOOT_TRIPLE 42 // `jade.py play --triple`: Route 121 beside the dark triple grass, four Pokemon at 32 (goal 28, G28-i)
+#define JADE_DEV_BOOT_WEATHERTAIL 43 // `jade.py play --weathertail`: below Treecko Village's square, 5 badges, the Weather Institute freed: The Weather Tail (G25-j)
 #define JADE_DEV_BOOT_OMEN   41 // `jade.py play --omen`: Fortree below the treehouse couple, 5 badges, The Bad Omen (G19-e)
 #define JADE_DEV_BOOT_TREE   40 // `jade.py play --tree`: Fortree below the Pokémon Center, champion with a Zorua, Birch's Thousand-Year Tree call 3 steps away (G19-b)
 #define JADE_DEV_BOOT_WOODS  39 // `jade.py play --woods`: Route 104 by Petalburg Woods, 4 badges, Birch's Sleepless Woods call 3 steps away (G19-f)

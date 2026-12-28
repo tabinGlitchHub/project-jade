@@ -1390,6 +1390,35 @@ Debug_EventScript_JadeTreeTest::
 	release
 	end
 
+@ Project Jade (G25-j): `jade.py play --weathertail`. Treecko Village, 6 steps below its square; walk up.
+Debug_EventScript_JadeWeatherTailTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	setflag FLAG_VISITED_FORTREE_CITY
+	setflag FLAG_RECEIVED_CASTFORM
+	givemon SPECIES_CASTFORM_NORMAL, 25, ITEM_MYSTIC_WATER
+	givemon SPECIES_MARSHTOMP, 36, move1=MOVE_MUDDY_WATER, move2=MOVE_TAKE_DOWN, move3=MOVE_PROTECT, move4=MOVE_MUD_SHOT
+	givemon SPECIES_SWELLOW, 34, move1=MOVE_AERIAL_ACE, move2=MOVE_QUICK_ATTACK, move3=MOVE_ENDEAVOR, move4=MOVE_DOUBLE_TEAM
+	givemon SPECIES_KIRLIA, 33, move1=MOVE_PSYCHIC, move2=MOVE_CALM_MIND, move3=MOVE_DRAINING_KISS, move4=MOVE_TELEPORT
+	additem ITEM_ULTRA_BALL, 10
+	additem ITEM_SUPER_POTION, 5
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G19-e): `jade.py play --omen`. 5 badges, in Fortree below the treehouse's ladder, beside the couple at
 @ its foot (10,17 and 11,17): left once, then face up and talk to the man.
 Debug_EventScript_JadeOmenTest::

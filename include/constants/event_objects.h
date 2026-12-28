@@ -421,6 +421,8 @@ enum
     OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE, // Project Jade (G10-k, T5): the player on Rayquaza's back, seen from behind (A7, 64 tall)
     OBJ_EVENT_GFX_JADE_MEGA_TWINKLE, // Project Jade (G19-j): a Mega Stone lying in the field, twinkling (placements apply)
     OBJ_EVENT_GFX_JADE_NURSE_LYING, // Project Jade (G19-b): Fortree's Nurse Joy asleep on the floor of the great tree's hollow
+    OBJ_EVENT_GFX_JADE_TREECKO_ELDER, // Project Jade (G25-j): Treecko Village's very old Treecko
+    OBJ_EVENT_GFX_JADE_TREECKO_TWIG, // Project Jade (G25-j): his grandchild, a twig in its mouth
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -568,6 +570,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_WILL      0x1174 // Project Jade (G10-i)
 #define OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_RIDE      0x1175 // Project Jade (G10-k, T5)
 #define OBJ_EVENT_PAL_TAG_JADE_MEGA_TWINKLE       0x1176 // Project Jade (G19-j)
+#define OBJ_EVENT_PAL_TAG_JADE_TREECKO_ELDER      0x1177 // Project Jade (G25-j)
+#define OBJ_EVENT_PAL_TAG_JADE_TREECKO_TWIG       0x1178 // Project Jade (G25-j)
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED              0x1125
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION   0x1126
