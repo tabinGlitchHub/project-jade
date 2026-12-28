@@ -420,6 +420,7 @@ enum
     OBJ_EVENT_GFX_JADE_RAYQUAZA_WILL, // Project Jade (G10-i): Zorua as Rayquaza, with the real one's power (green outline)
     OBJ_EVENT_GFX_JADE_RAYQUAZA_RIDE, // Project Jade (G10-k, T5): the player on Rayquaza's back, seen from behind (A7, 64 tall)
     OBJ_EVENT_GFX_JADE_MEGA_TWINKLE, // Project Jade (G19-j): a Mega Stone lying in the field, twinkling (placements apply)
+    OBJ_EVENT_GFX_JADE_NURSE_LYING, // Project Jade (G19-b): Fortree's Nurse Joy asleep on the floor of the great tree's hollow
     NUM_OBJ_EVENT_GFX,
 };
 

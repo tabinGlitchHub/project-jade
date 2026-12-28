@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "heal_location.h"
+#include "jade_rogue_reports.h"
 #include "constants/event_objects.h"
 #include "constants/heal_locations.h"
 #include "constants/maps.h"
@@ -88,7 +89,7 @@ u32 GetHealNpcLocalId(u32 healLocationId)
 void SetWhiteoutRespawnWarpAndHealerNPC(struct WarpData *warp)
 {
     u32 healLocationId = GetHealLocationIndexByWarpData(&gSaveBlock1Ptr->lastHealLocation);
-    u32 healNpcLocalId = GetHealNpcLocalId(healLocationId);
+    u32 healNpcLocalId = JadeRogueReports_WhiteoutHealer(healLocationId, GetHealNpcLocalId(healLocationId)); // Project Jade (G19-b)
 
     if (!healNpcLocalId)
     {

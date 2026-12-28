@@ -883,6 +883,9 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     if (JadeTheta_IsDeoxysBattle())
         return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE120_GREAT_TREE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE120_GREAT_TREE))
+        return BATTLE_ENVIRONMENT_LONG_GRASS; // Project Jade (G19-b): inside the great tree, not a building
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 

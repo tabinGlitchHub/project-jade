@@ -5,6 +5,7 @@ FortreeCity_MapScripts::
 
 FortreeCity_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
+	call JadeOmen_EventScript_FortreeSetup @ Project Jade (G19-e)
 	end
 
 FortreeCity_OnResume:

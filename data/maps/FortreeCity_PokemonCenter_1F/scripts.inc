@@ -1,11 +1,18 @@
 FortreeCity_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_PokemonCenter_1F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FortreeCity_PokemonCenter_1F_OnFrame @ Project Jade (G19-b)
 	.byte 0
 
 FortreeCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_FORTREE_CITY
+	call JadeRogueStory_EventScript_FortreePCSetup @ Project Jade (G19-b)
 	end
+
+@ Project Jade (G19-b): Nurse Joy's thanks after The Thousand-Year Tree.
+FortreeCity_PokemonCenter_1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, JadeRogueStory_EventScript_FortreeThanks
+	.2byte 0
 
 FortreeCity_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_FORTREE_NURSE
@@ -16,6 +23,7 @@ FortreeCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Gentleman::
+	call JadeRogueStory_EventScript_FortreeGentleman @ Project Jade (G19-b)
 	msgbox FortreeCity_PokemonCenter_1F_Text_GoToSafariZone, MSGBOX_NPC
 	end
 

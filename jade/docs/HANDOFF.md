@@ -1,4 +1,4 @@
-# Session handoff (2026-12-27)
+# Session handoff (2026-12-28)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -19,7 +19,58 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-28: rogue reports that repeat (G19-l, flow 85); built, not committed, not playtested by the user
+## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); built, not committed, not playtested by the user
+
+The user picked these three from QUEST_DRAFTS.md (§3, §2, §1). All three are uncommitted, and other sessions share the tree.
+Commit only these hunks, and message the "Soaring map redesign handoff" session before committing to main.
+
+- **The Sleepless Woods** (`QUEST_ROGUE_VIGOROTH`, id 71):
+  - after badge 4 + 500 steps (before badge 5), Birch calls about Petalburg Woods;
+  - the keeper and her Slakoth wait on Route 104;
+  - the Vigoroth's uproar crashes every 64 steps in the woods, and the Lv30 rogue stands at (42,18);
+  - rewards: Leftovers, then Birch's thanks call 50 steps later.
+- **The Thousand-Year Tree** (`QUEST_ROGUE_SHIFTRY`, id 72):
+  - the champion's first rogue report: Birch calls 300 steps after the title, never inside Fortree's PC;
+  - in Fortree's PC, Chansey heals at the counter (white-outs too) and the Gentleman points the way;
+  - on Route 120, two Nuzleaf sentries guard the forest edge; a Zorua in the party turns into a Nuzleaf, otherwise the younger sentry runs off;
+  - either way a Nuzleaf slips into the bush at the great tree's foot (8,76), which opens as a door (stages 2-4);
+  - reworked after the user's first look (ROADMAP G19-m): the great tree is new Fortree metatiles (0x318-0x32C) from
+    `jade/art/drafts/great_tree/`, and the fight is in a den inside it (`MAP_ROUTE120_GREAT_TREE`, secret-base shrub tiles):
+    Joy asleep in the middle (a lying sprite), Nuzleaf and Seedot on the walls, a wild double against 2 Lv54 Nuzleaf
+    (a triple later, goal 28), then the Lv60 Rogue Shiftry leaps down from its perch;
+  - rewards: Leaf Stone from the Zorua or a Seedot, then a warp to the PC for 3 Lum Berries.
+- **The Bad Omen** (`QUEST_ABSOL_OMEN`, id 73):
+  - the treehouse couple wait on Fortree's walkway;
+  - on Route 120 it storms at stages 1-2, and the Absol crosses the path at row 19;
+  - in the meadow the player is walked beside the couple, the roar pushes all three back, and lightning plus a scorch (sprites) hit the tile they left;
+  - in the treehouse: Scope Lens;
+  - the Lv30 messenger Absol then waits at (2,28) until caught (flag 0xB40).
+- **Files:**
+  - `data/scripts/jade_rogue_story.inc`, `data/scripts/jade_absol_omen.inc`
+  - `src/jade_absol_storm.c` + `include/jade_absol_storm.h`
+  - `graphics/jade/absol_storm/` (from `jade/art/drafts/absol_storm/export_storm_gfx.py`)
+  - additions in `src/jade_rogue_reports.c` and `src/heal_location.c`, plus `EventScript_AfterWhiteOutHeal` in `data/event_scripts.s`
+  - `src/coord_event_weather.c` (no weather tiles during the storm)
+  - map objects and scripts: Route 104, Petalburg Woods, Route 120 (+ `map.bin`), Fortree, Fortree PC, FortreeCity_House5
+  - quests 71-73 in `jade/input/quests.json` (reload the quests page)
+  - boots `play --woods` (39), `--tree` (40), `--omen` (41)
+  - steps `jade/tools/shot/woods.txt`, `woods_end.txt`, `tree.txt`, `tree_nozorua.txt`, `omen.txt`
+  - the den: `data/maps/Route120_GreatTree/`, `data/layouts/Route120_GreatTree/`, `OBJ_EVENT_GFX_JADE_NURSE_LYING`
+  - tests in `test/jade_rogue_reports.c` (10 pass)
+- **Seen in captures:** all three quests run start to finish (tree with and without a Zorua; omen up to the catchable Absol's battle).
+  - Fixed along the way: in-place white flashes tinted the screen twice at dusk/night, so they now use `fadescreenswapbuffers` (also in `jade_rogue.inc`);
+  - the scorch was hidden under the grass layer (priority 3 → 2);
+  - the couple would walk through a player standing east of them on the 1-wide walkway (now a short fade).
+- **Claude's choices:** ROADMAP G19-b, G19-e, G19-f.
+- **Fixed after the user's first look (2026-12-28):** the lightning bolt now draws in front of the player (OAM priority 1,
+  on the tile south of them); the treehouse couple stand at the foot of the ladder (10,17)/(11,17), off the walkway.
+- **Full check 2026-12-28 after the rework:** 6048 passed, 0 failed (6472 total). Later the same day the bush cell lost its
+  square of ground (only its leaves, in the trunk's hollow), rebuilt and captured.
+- **To do:** the user's playtest (sound, timing, the great tree, the den and the bolt in motion).
+- **After committing Route 120's map.bin and the Fortree tiles:** the soaring map was exported without the great tree
+  (soaring session, 2026-12-28): run `soar_kit.py blend`, then `soarmap.py --export`, so the tree shows from the air.
+
+## Session 2026-12-28: rogue reports that repeat (G19-l, flow 85); committed and pushed 2026-12-28 (f9b68e8c6f), not playtested by the user
 
 - **What:** while the champion title is held, PROF. BIRCH calls (PokéNav, anywhere) about a rogue at one of 9 spots, 500 to
   1,000 steps after a report slot frees (2 at most, never 2 at one spot). Each spot has 10 rogues (1 tier I, 3 each of II, III,
@@ -43,7 +94,7 @@ flight. Replace it at the end of each session.
   - the reports start once the title is held, because The Thousand-Year Tree isn't built (it should come first once it is);
   - open reports don't pause without the title;
   - an item that doesn't fit in the bag is lost.
-- **Not done:** the Sleepless Woods and Thousand-Year Tree quests (they can use this engine), the playtest.
+- **Not done:** the playtest. (The story rogues were built in the later session above.)
 
 ## Waiting to build: legendary quests (G19-k), drafted 2026-12-27
 

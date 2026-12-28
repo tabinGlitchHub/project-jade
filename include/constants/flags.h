@@ -1701,6 +1701,7 @@
 #define FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE      0xB50 // Project Jade (G25-i): the player has landed in this hidden place
 #define FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE     0xB4F // Project Jade (G25-j): the player has landed in this hidden place
 #define FLAG_JADE_HEARD_OF_TREECKO_VILLAGE          0xB4E // Project Jade (G25-j): the explorer in the gorge told of Treecko Village; before that its landing has no "???"
+#define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120 (0xB4F-0xB41 left for the other hidden places)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

@@ -133,7 +133,8 @@ flowchart TD
 ## Rogue reports that repeat (G19-l): built 2026-12-28, not playtested
 
 Drafts: [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §8. Engine: `src/jade_rogue_reports.c` (KNOWLEDGE "Rogue reports
-that repeat"), boot `play --rogues`. The Thousand-Year Tree isn't built, so the reports start as soon as the title is held.
+that repeat"), boot `play --rogues`. The champion's first report is always The Thousand-Year Tree (below); while it runs, at
+most one random report is open beside it.
 
 ```mermaid
 flowchart TD
@@ -147,4 +148,44 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class T,SL,PICK,MAP,BAT,REW done
+```
+
+## The rogue story trio (G19-f, G19-b, G19-e): built 2026-12-28, not playtested
+
+Drafts: [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §3, §2, §1. Scripts `data/scripts/jade_rogue_story.inc` (Woods, Tree)
+and `data/scripts/jade_absol_omen.inc` (Omen); the step triggers are in `JadeRogueReports_GetStepScript`. Boots `play --woods`,
+`--tree`, `--omen`; captures `jade.py shot woods|tree|omen jade/tools/shot/<name>.txt`.
+
+```mermaid
+flowchart TD
+    B4["badge 4, before badge 5"] -->|"500 steps"| VC["Birch's call: The Sleepless Woods"]
+    VC --> V1["Route 104: the keeper and her sleepless Slakoth"]
+    V1 --> V2["Petalburg Woods: the Vigoroth's uproar, crashes every 64 steps"]
+    V2 --> V3["Rogue Vigoroth Lv30 at (42,18)"]
+    V3 -->|"beaten or caught"| V4["Leftovers; Birch's thanks call 50 steps on"]
+
+    CH["champion title"] -->|"300 steps, never inside Fortree's PC"| TC["Birch's call: The Thousand-Year Tree"]
+    TC --> T1["Fortree PC: Chansey heals at the counter, Joy gone;<br/>the Gentleman points to Route 120"]
+    T1 --> T2{"Route 120's forest edge: 2 Nuzleaf sentries.<br/>a Zorua in the party?"}
+    T2 -->|"yes"| T3["Zorua turns into a Nuzleaf, the sentries hop off,<br/>it slips into the bush at the great tree's foot"]
+    T2 -->|"no"| T3b["one sentry hops off, the younger runs into the bush"]
+    T3 --> TB["the bush opens (stages 2-4): a door into the great tree"]
+    T3b --> TB
+    TB --> TR["inside (secret base tiles): the guide drops its illusion or hides;<br/>camera up the room: Joy asleep, Nuzleaf and Seedot on the walls,<br/>3 Nuzleaf before the Shiftry"]
+    TR -->|"2 tiles from the gang"| TN["wild double battle: 2 Nuzleaf Lv54<br/>(triple with all 3 once goal 28 exists)"]
+    TN -->|"won"| T4["two flee up the trunk, the third steps aside;<br/>Rogue Shiftry Lv60 leaps down (+SpA +SpD)"]
+    T4 -->|"beaten or caught"| T5["Joy gets up; Leaf Stone from the Zorua or a Seedot;<br/>warp to Fortree PC: 3 Lum Berries, Chansey stays beside Joy"]
+    TN -->|"whited out"| T6["Chansey heals; the bush stays open, the gang or the Shiftry waits"]
+    T4 -->|"whited out"| T6
+    T6 --> TR
+
+    FV["Fortree, any time (not while the Tree runs)"] --> O1["the treehouse couple on the walkway:<br/>an Absol was seen, they go to drive it off"]
+    O1 --> O2["Route 120: thunderstorm (weather tiles off);<br/>row 19: the Absol crosses the path"]
+    O2 --> O3["meadow (rows 24-27): the player is walked beside the couple,<br/>the Absol roars, all three pushed back"]
+    O3 --> O4["lightning on the tile the player left, a scorch (sprites)"]
+    O4 --> O5["warp to the treehouse: Scope Lens"]
+    O5 --> O6["the Absol waits at (2,28): Lv30, catchable,<br/>back each visit until caught (flag 0xB40)"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class B4,VC,V1,V2,V3,V4,CH,TC,T1,T2,T3,T3b,TB,TR,TN,T4,T5,T6,FV,O1,O2,O3,O4,O5,O6 done
 ```

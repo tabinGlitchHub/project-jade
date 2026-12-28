@@ -728,3 +728,14 @@ gSpecials::
 	def_special JadeRogueReports_NextReward
 	def_special JadeRogueReports_BufferMoney
 	def_special JadeRogueReports_PayAndClose
+	def_special JadeRogueReports_SetupStoryRogue
+	def_special JadeRogueReports_QueueThanksCall
+	def_special JadeRogueReports_BuildApproach
+	def_special JadeRogueReports_BuildPlayerPath
+	def_special JadeRogueReports_FindZorua
+	def_special JadeRogueReports_IsChanseyNurse
+	def_special JadeAbsolStorm_Strike
+	def_special JadeAbsolStorm_ClearScorch
+	def_special JadeAbsolStorm_CoupleOutside
+	def_special JadeAbsolStorm_CoupleAway
+	def_special JadeAbsolStorm_IsStormHere

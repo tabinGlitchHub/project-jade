@@ -399,6 +399,7 @@ const u32 gObjectEventPic_JadeRayquazaWill[] = INCGFX_U32("graphics/object_event
 const u32 gObjectEventPic_JadeRayquazaRide[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_rayquaza_ride.png", ".4bpp", "-mwidth 8 -mheight 8");
 // Project Jade (G19-j): a Mega Stone in the field, the item ball's outline, 4 frames of its twinkle.
 const u32 gObjectEventPic_JadeMegaTwinkle[] = INCGFX_U32("graphics/object_events/pics/misc/jade_mega_twinkle.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_JadeNurseLying[] = INCGFX_U32("graphics/object_events/pics/people/jade_nurse_lying.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Jade (G19-b)
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");
 const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/lugia.pal", ".gbapal");

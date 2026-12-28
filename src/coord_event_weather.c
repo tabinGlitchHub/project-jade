@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_absol_storm.h"
 #include "constants/weather.h"
 #include "coord_event_weather.h"
 #include "field_weather.h"
@@ -108,6 +109,9 @@ static void CoordEventWeather_Route123Cycle(void)
 void DoCoordEventWeather(u8 coordEventWeather)
 {
     u8 i;
+
+    if (JadeAbsolStorm_IsStormHere()) // Project Jade (G19-e): The Bad Omen's storm covers all of Route 120
+        return;
     for (i = 0; i < ARRAY_COUNT(sCoordEventWeatherFuncs); i++)
     {
         if (sCoordEventWeatherFuncs[i].coordEventWeather == coordEventWeather)

@@ -263,7 +263,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1"
     },
     {
-       "local_id": "LOCALID_ROUTE120_GABBY_2",
+      "local_id": "LOCALID_ROUTE120_GABBY_2",
       "graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
       "x": 36,
       "y": 5,
@@ -702,6 +702,104 @@
       "trainer_sight_or_berry_tree_id": "ITEM_ABSOLITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_114"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_TREE_SENTRY_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NUZLEAF)",
+      "x": 10,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SentryTalk",
+      "flag": "FLAG_TEMP_1C"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_TREE_SENTRY_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NUZLEAF)",
+      "x": 10,
+      "y": 76,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SentryTalk",
+      "flag": "FLAG_TEMP_1C"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_TREE_ZORUA",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 11,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1E"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_TREE_ZORUA_NUZLEAF",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NUZLEAF)",
+      "x": 11,
+      "y": 75,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_OMEN_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "x": 1,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeOmen_EventScript_CoupleWaiting",
+      "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_OMEN_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 2,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeOmen_EventScript_CoupleWaiting",
+      "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_ROUTE120_OMEN_ABSOL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ABSOL)",
+      "x": 2,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeOmen_EventScript_Absol",
+      "flag": "FLAG_TEMP_16"
     }
   ],
   "warp_events": [
@@ -717,6 +815,13 @@
       "y": 23,
       "elevation": 1,
       "dest_map": "MAP_SCORCHED_SLAB",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 76,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE120_GREAT_TREE",
       "dest_warp_id": "0"
     }
   ],
