@@ -1766,6 +1766,14 @@
       "y": 8,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SLATEPORT_PACIFIDLOG_CAVE",
+      "name": "SLATEPORT-PACIFIDLOG CAVE",
+      "x": 9,
+      "y": 10,
+      "width": 1,
+      "height": 1
     }
   ]
 }

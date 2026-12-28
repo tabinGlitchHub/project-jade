@@ -2,6 +2,7 @@
 @ in the first room that becomes the door to the second. Checks: src/jade_atlas_lair.c.
 @ Regigigas waits in the second room (G19-k). FLAG_JADE_DEFEATED_REGIGIGAS: caught, or defeated and not back yet (500 steps, never in a
 @ Nuzlocke run: src/jade_theta.c); FLAG_TEMP_11 only hides the object while the map is loaded.
+@ The small braille right of the door (11,20) tells of the Forgotten Regis (G19-k §7b): their cave on Route 134, data/maps/SlateportPacifidlogCave.
 
 AtlasLair_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, AtlasLair_OnResume
@@ -72,7 +73,6 @@ AtlasLair_EventScript_OpenWall::
 	delay 20
 	playse SE_TRUCK_MOVE
 	special DoSealedChamberShakingEffect_Long
-	waitstate
 	setmetatile 7, 19, METATILE_Cave_SealedChamberEntrance_TopLeft, TRUE
 	setmetatile 8, 19, METATILE_Cave_SealedChamberEntrance_TopMid, TRUE
 	setmetatile 9, 19, METATILE_Cave_SealedChamberEntrance_TopRight, TRUE
@@ -127,6 +127,14 @@ AtlasLair_EventScript_RanFromRegigigas::
 	goto Common_EventScript_LegendaryFlewAway
 	end
 
+AtlasLair_EventScript_SmallBraille::
+	lockall
+	braillemsgbox AtlasLair_Braille_TwoMoreWereLost
+	braillemsgbox AtlasLair_Braille_TheyWait
+	setflag FLAG_JADE_HEARD_FORGOTTEN_REGIS
+	releaseall
+	end
+
 @ A line holds 14 letters.
 AtlasLair_Braille_BringHisChildren:
 	brailleformat 3, 4, 27, 15, 5, 7
@@ -140,3 +148,17 @@ AtlasLair_Braille_FatherWillAppear:
 	.braille "THEN THE\n"
 	.braille "FATHER WILL\n"
 	.braille "APPEAR.$"
+
+AtlasLair_Braille_TwoMoreWereLost:
+	brailleformat 3, 4, 27, 15, 5, 7
+	.braille "TWO MORE WERE\n"
+	.braille "LOST. ONE OF\n"
+	.braille "LIGHTNING, ONE\n"
+	.braille "OF DRAGONS.$"
+
+AtlasLair_Braille_TheyWait:
+	brailleformat 3, 4, 27, 15, 5, 7
+	.braille "THEY WAIT\n"
+	.braille "WHERE THE SEA\n"
+	.braille "RUNS FAST, AND\n"
+	.braille "WAKE IN STORMS$"

@@ -109,6 +109,27 @@ flowchart TD
     class L,C,R,G,W,T,B,D,S,Q,QC,QD,QR done
 ```
 
+**The Forgotten Regis** (G19-k §7b, `src/jade_storm_cave.c`): the small braille beside that door sends the player to Route 134.
+
+```mermaid
+flowchart TD
+    BR["Atlas' Lair: the small braille plate.<br/>TWO MORE WERE LOST... WAKE IN STORMS"] --> H["Hunt on until Regieleki and Regidrago<br/>are both caught (Nuzlocke: or defeated)"]
+    H --> WX{"Route 134, autumn,<br/>the season brings weather?"}
+    WX -->|"yes"| ST["Always a thunderstorm"]
+    WX -->|"no"| CL["The rock is sealed: a crack"]
+    ST --> F{"Seen the lightning before?"}
+    F -->|"no"| SC["Thunder, flash, camera to the rock,<br/>second flash: the mouth opens"]
+    F -->|"yes"| OP["The mouth is open"]
+    SC --> OP
+    OP --> CV["Slateport-Pacifidlog Cave: two doors"]
+    CV --> RD["West: Regidrago Lv70"]
+    CV --> RE["East: Regieleki Lv70"]
+    RD --> OUT["Caught: gone. Ran: back next visit.<br/>Defeated: back after 500 steps (never in a Nuzlocke run)"]
+    RE --> OUT
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class BR,H,WX,ST,CL,F,SC,OP,CV,RD,RE,OUT done
+```
+
 ```mermaid
 flowchart TD
     HP["jade/input/hidden_places.json"] --> DRAW["soarmap.py --export draws the real map into the gap<br/>(its plain forest border stays the soaring map's own woods),<br/>in all four seasons"]

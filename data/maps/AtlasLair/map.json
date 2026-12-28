@@ -77,6 +77,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "AtlasLair_EventScript_Wall"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "AtlasLair_EventScript_SmallBraille"
     }
   ]
 }

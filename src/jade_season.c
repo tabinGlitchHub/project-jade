@@ -19,6 +19,7 @@
 #include "trig.h"
 #include "constants/weather.h"
 #include "jade_season.h"
+#include "jade_storm_cave.h"
 #include "jade_weather_tail.h"
 #include "bg.h"
 #include "tilesets.h"
@@ -912,6 +913,7 @@ static u32 GetHalfHour(void)
 u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp)
 {
     u32 foretold;
+    enum JadeSeason season;
 
     if (!CanHaveSeasonWeather())
         return weather;
@@ -920,7 +922,8 @@ u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp)
     if (foretold != WEATHER_NONE)
         return foretold;
     // after a warp the map is about to be drawn in the current season; over a map's edge the shown one stays
-    return JadeSeason_PickWeather(isWarp ? JadeSeason_GetCurrent() : sShownSeason, RollMapWeather(GetHalfHour()), GetTimeOfDay() == TIME_MORNING);
+    season = isWarp ? JadeSeason_GetCurrent() : sShownSeason;
+    return JadeStormCave_GetWeather(GetCurrentMapId(), JadeSeason_PickWeather(season, RollMapWeather(GetHalfHour()), GetTimeOfDay() == TIME_MORNING), season);
 }
 
 // What JadeSeason_GetMapWeather will say on this map when the next half hour of play starts. WEATHER_NONE if the place has
@@ -936,8 +939,8 @@ u32 JadeSeason_PeekWeather(void)
     foretold = JadeForecast_GetWeatherOn(GetCurrentMapId(), gLocalTime.days + minutes / (HOURS_PER_DAY * MINUTES_PER_HOUR));
     if (foretold != WEATHER_NONE)
         return foretold;
-    return JadeSeason_PickWeather(JadeSeason_GetCurrent(), RollMapWeather(GetHalfHour() + 1),
-                                  IsBetweenHours(minutes / MINUTES_PER_HOUR % HOURS_PER_DAY, MORNING_HOUR_BEGIN, MORNING_HOUR_END));
+    return JadeStormCave_GetWeather(GetCurrentMapId(), JadeSeason_PickWeather(JadeSeason_GetCurrent(), RollMapWeather(GetHalfHour() + 1),
+                                    IsBetweenHours(minutes / MINUTES_PER_HOUR % HOURS_PER_DAY, MORNING_HOUR_BEGIN, MORNING_HOUR_END)), JadeSeason_GetCurrent());
 }
 
 bool32 JadeSeason_IsWeatherSeasonal(void)

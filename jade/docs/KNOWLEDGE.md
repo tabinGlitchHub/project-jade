@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42 is next; 0xB40 to 0xB38 are taken).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42-0xB41 and 0xB37-0xB36 the Forgotten Regis', 0xB35 is next; 0xB40 to 0xB38 are taken).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -366,6 +366,11 @@ ROM, never as a ROM.
     give a rock of any colour. They stand on rock ground (the tile's lower layer becomes 113). `tint` rectangles in `plan.json`, colours in `TINTS`. Palette 12 (in some tilesets also 11 or 6) belongs to the seasons' trees.
   - **Braille walls belong in caves (user, 2026-12-28), never on a cliff outdoors:** carved dots in smooth stone, three tiles wide (Cave 565 under 553), each tile
     with the script. `AtlasLair` is the pattern for a wall that becomes a door. A line fits 14 letters, a window four lines; the rest is cut off without a warning.
+    A single Cave 565 on a bulge's face reads as a small plate (Atlas' Lair 11,20, G19-k).
+  - **A place that opens with the weather** (G19-k, `src/jade_storm_cave.c`): ON_LOAD asks `GetSavedWeather()` (set before ON_TRANSITION and ON_LOAD, after a warp
+    and over a map's edge) and swaps the metatile; the player standing on the mouth (just out of the cave) keeps it open. A scene at the map's start goes in
+    ON_TRANSITION (a VAR_TEMP) plus an ON_FRAME table. `JadeStormCave_CameraStep` walks the camera object (`SpawnCameraObject`) one step at a time to any
+    spot and back to the player, so a pan needs no fixed movement list.
 - **Colours of the soaring map:** `gba_quantize` has 15 palettes for the whole region. Common colours count more (`MAJOR`), reds more still
   (`RED`, for the roofs), and near-equal shades of one common colour are drawn the same (`same_shades`), so forests show no squares.
 
@@ -1125,6 +1130,9 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --bag` (mode 18, `out/project-jade-bag.gba`): Route 101 like `--battle`, no battle
   (`Debug_EventScript_JadeBagTest`): Pikachu, Geodude, Gyarados, Gengar (knows Shadow Ball), Blaziken and a Togepi egg; 8 TMs
   (Protect for all, Shadow Ball that Gengar knows), 13 berries, all badges, fast options. Open START > BAG (G21).
+- `jade play --storm` (mode 46, `out/project-jade-storm.gba`, G19-k): Route 134 three steps below the Forgotten Regis' rock, the champion boot's save outside
+  a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; that ROM always storms on Route 134, so the lightning scene plays at once
+  (`Debug_EventScript_JadeStormTest`). Captures: `jade/tools/shot/storm_cave.txt` (the scene from afar, the sealed rock, both Regis, the braille).
 - `jade play --lair` (mode 45, `out/project-jade-lair.gba`, G19-k): Atlas' Lair two steps below the braille wall, the champion boot's
   save outside a Nuzlocke run with Regirock, Regice and Registeel (Lv70) and three fainted Pokémon, 30 Ultra Balls and the Eon Flute
   (`Debug_EventScript_JadeLairTest`, `Debug_JadeLairSetParty`): read the wall, go through, Regigigas waits in the second room.

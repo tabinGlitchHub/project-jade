@@ -89,6 +89,9 @@
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
 // - JADE_DEV_BOOT_LAIR: in Atlas' Lair two steps below the braille wall (G19-k, Debug_EventScript_JadeLairTest): the
 //   champion boot's save outside a Nuzlocke run, the Eon Flute, the three Regis and three fainted Pokémon, Ultra Balls.
+// - JADE_DEV_BOOT_STORM: on Route 134 three steps below the storm cave's rock (G19-k, Debug_EventScript_JadeStormTest): the
+//   champion boot's save outside a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; Route 134 always
+//   storms in this ROM (src/jade_storm_cave.c), so the lightning scene plays at once, then the cave and its two Regis.
 // - JADE_DEV_BOOT_MEGASTONES: on Route 120 three steps below the Absolite's twinkle (G19-j,
 //   Debug_EventScript_JadeMegaStonesTest): the champion boot's save, FLY anywhere, the Mega Ring, the stones and quests.
 // - JADE_DEV_BOOT_TRIPLE: on Route 121 one step right of the dark triple grass (goal 28, G28-i,
@@ -159,6 +162,7 @@ extern const u8 Debug_EventScript_JadeQuestTest[];
 extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeLairTest[];
+extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -429,6 +433,13 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootStorm(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeStormTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootLair(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeLairTest);
@@ -582,6 +593,17 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_STORM)
+    {
+        // before the warp: Route 134's weather and map scripts look at them
+        FlagSet(FLAG_JADE_ATLAS_CAVE_OPEN);
+        FlagSet(FLAG_JADE_ATLAS_WALL_OPEN);
+        FlagSet(FLAG_JADE_HEARD_FORGOTTEN_REGIS);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE134), MAP_NUM(MAP_ROUTE134), WARP_ID_NONE, 26, 30);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootStorm;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_LAIR)

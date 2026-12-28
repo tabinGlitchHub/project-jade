@@ -95,7 +95,7 @@ void JadeTheta_GetShelgonLevel(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Quest 4 (T9): Kyogre, Groudon and the later Rayquaza; Regigigas in Atlas' Lair returns the same way (G19-k).
+// Quest 4 (T9): Kyogre, Groudon and the later Rayquaza; Regigigas, Regieleki and Regidrago return the same way (G19-k).
 
 static u32 LegendBit(u32 species)
 {
@@ -109,6 +109,10 @@ static u32 LegendBit(u32 species)
         return JADE_LEGEND_RAYQUAZA;
     case SPECIES_REGIGIGAS:
         return JADE_LEGEND_REGIGIGAS;
+    case SPECIES_REGIELEKI:
+        return JADE_LEGEND_REGIELEKI;
+    case SPECIES_REGIDRAGO:
+        return JADE_LEGEND_REGIDRAGO;
     default:
         return 0;
     }
@@ -124,6 +128,10 @@ static u32 LegendDefeatFlag(u32 species)
         return FLAG_DEFEATED_GROUDON;
     case SPECIES_REGIGIGAS:
         return FLAG_JADE_DEFEATED_REGIGIGAS;
+    case SPECIES_REGIELEKI:
+        return FLAG_JADE_DEFEATED_REGIELEKI;
+    case SPECIES_REGIDRAGO:
+        return FLAG_JADE_DEFEATED_REGIDRAGO;
     default:
         return FLAG_DEFEATED_RAYQUAZA;
     }
@@ -139,7 +147,7 @@ bool32 JadeTheta_IsLegendDone(u32 species)
 }
 
 // special, after a won battle with Kyogre (Marine Cave), Groudon (Terra Cave), quest 4's Rayquaza or
-// Regigigas (Atlas' Lair): VAR_0x8004 = the species. Outside a Nuzlocke run it waits to return; each new defeat starts the count again.
+// Regigigas, Regieleki or Regidrago: VAR_0x8004 = the species. Outside a Nuzlocke run it waits to return; each new defeat starts the count again.
 void JadeTheta_OnLegendDefeated(void)
 {
     u32 bit = LegendBit(gSpecialVar_0x8004);
@@ -151,7 +159,7 @@ void JadeTheta_OnLegendDefeated(void)
 
 // Every step: JADE_LEGEND_RETURN_STEPS after the last defeat, the waiting legends' FLAG_DEFEATED_* are cleared. Kyogre
 // and Groudon then come back the vanilla way (the Weather Institute's scientist starts the abnormal weather for the
-// one not defeated); Rayquaza is back on Sky Pillar's summit, Regigigas in its cave.
+// one not defeated); Rayquaza is back on Sky Pillar's summit, the Regis in their caves.
 void JadeTheta_StepLegendReturns(void)
 {
     u32 value = VarGet(VAR_JADE_LEGEND_RETURN);
@@ -173,6 +181,10 @@ void JadeTheta_StepLegendReturns(void)
         FlagClear(FLAG_DEFEATED_RAYQUAZA);
     if (pending & JADE_LEGEND_REGIGIGAS)
         FlagClear(FLAG_JADE_DEFEATED_REGIGIGAS);
+    if (pending & JADE_LEGEND_REGIELEKI)
+        FlagClear(FLAG_JADE_DEFEATED_REGIELEKI);
+    if (pending & JADE_LEGEND_REGIDRAGO)
+        FlagClear(FLAG_JADE_DEFEATED_REGIDRAGO);
     VarSet(VAR_JADE_LEGEND_RETURN, 0);
 }
 

@@ -199,6 +199,7 @@ gStdScripts_End::
 	.include "data/maps/LittlerootPark/scripts.inc"
 	.include "data/maps/LittlerootParkEntrance/scripts.inc"
 	.include "data/maps/AtlasLair/scripts.inc"
+	.include "data/maps/SlateportPacifidlogCave/scripts.inc"
 	.include "data/maps/PacifidlogLilycoveSandbanks/scripts.inc"
 	.include "data/maps/PacifidlogLilycoveRock/scripts.inc"
 	.include "data/maps/MauvilleSlateportLagoon/scripts.inc"

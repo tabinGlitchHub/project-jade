@@ -9642,6 +9642,17 @@
       "border_filepath": "data/layouts/AtlasLair/border.bin",
       "blockdata_filepath": "data/layouts/AtlasLair/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SLATEPORT_PACIFIDLOG_CAVE",
+      "name": "SlateportPacifidlogCave_Layout",
+      "width": 38,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SlateportPacifidlogCave/border.bin",
+      "blockdata_filepath": "data/layouts/SlateportPacifidlogCave/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

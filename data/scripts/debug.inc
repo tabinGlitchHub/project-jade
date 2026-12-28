@@ -1343,6 +1343,19 @@ Debug_EventScript_JadeMegaStonesTest::
 	waitstate
 	end
 
+@ Project Jade (G19-k): `jade.py play --storm`. Route 134 three steps below the storm cave's rock, its storm and the lightning
+@ scene at once; Swampert knows Surf, the Eon Flute for the way home.
+Debug_EventScript_JadeStormTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	setmonmove 2, 0, MOVE_SURF
+	additem ITEM_ULTRA_BALL, 30
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G19-k): `jade.py play --lair`. Atlas' Lair two steps below the braille wall, with the party it asks for
 @ outside a Nuzlocke run; the Eon Flute for the way home.
 Debug_EventScript_JadeLairTest::
