@@ -10,6 +10,9 @@
 #define JADE_BOX_TOP 1        // the card starts one line down in its sprites
 #define JADE_BOX_BAR_LEFT 6
 #define JADE_BOX_BAR_RIGHT 106
+#define JADE_TRIPLE_BOX_WIDTH 78 // goal 28 (G28-f): a triple battle's short card, 19 high
+#define JADE_TRIPLE_BOX_TILES (32 + 8) // in sprite memory: a 64x32 sprite and a 16x32 one
+#define JADE_TRIPLE_BAR_TILES 12       // three 32x8 sprites
 
 #define TAG_JADE_BOX_TYPES_TILE 0xD7B0 // + battler
 #define TAG_JADE_BOX_TYPES_PAL  0xD7B0

@@ -89,6 +89,11 @@ void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
 void BattleSetup_StartJadeParkBattle(void);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
+void BattleSetup_StartScriptedTripleWildBattle(void);
+void BattleSetup_StartTripleWildBattle(void); // Project Jade (goal 28, G28-i)
+u32 CountPlayerUsableMons(void); // Project Jade (goal 28)
+u32 GetTrainerBattleTypeFlags(u16 trainerId);
+u32 GetBattleTypeFlagsFor(enum TrainerBattleType type, u32 foeCount, u32 usable); // Project Jade (goal 28)
 void BattleSetup_StartLatiBattle(void);
 void BattleSetup_StartLegendaryBattle(void);
 void StartGroudonKyogreBattle(void);

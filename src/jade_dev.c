@@ -89,6 +89,8 @@
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
 // - JADE_DEV_BOOT_MEGASTONES: on Route 120 three steps below the Absolite's twinkle (G19-j,
 //   Debug_EventScript_JadeMegaStonesTest): the champion boot's save, FLY anywhere, the Mega Ring, the stones and quests.
+// - JADE_DEV_BOOT_TRIPLE: on Route 121 one step right of the dark triple grass (goal 28, G28-i,
+//   Debug_EventScript_JadeTripleTest): four Pokemon at 32, Poke Balls and Potions; the Aqua grunts and Jessica are out of the way.
 // - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
 //   stay and the 200 steps set before the warp; Debug_EventScript_JadeDaycareTest): a Flame Body Slugma holding
 //   Charcoal and an egg one cycle from hatching, to give the Slugma, then leave the egg in his incubator.
@@ -112,6 +114,7 @@
 #include "constants/jade_quest_npcs.h"
 #include "constants/jade_theta.h"
 #include "constants/maps.h"
+#include "constants/opponents.h"
 #include "constants/species.h"
 #include "constants/vars.h"
 
@@ -142,6 +145,7 @@ extern const u8 Debug_EventScript_JadeQuestTest[];
 extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
+extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -412,6 +416,13 @@ static void FieldCB_BootMegaStones(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootTriple(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeTripleTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootDaycare(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeDaycareTest);
@@ -480,6 +491,15 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 10, 1);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootKarp;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_TRIPLE)
+    {
+        FlagSet(FLAG_HIDE_ROUTE_121_TEAM_AQUA_GRUNTS);
+        FlagSet(TRAINER_FLAGS_START + TRAINER_JESSICA_1);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootTriple;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_MEGASTONES)

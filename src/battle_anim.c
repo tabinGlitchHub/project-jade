@@ -321,7 +321,7 @@ void DoMoveAnim(enum Move move)
     {
         while (IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
         {
-            if (++gBattleAnimTarget >= MAX_BATTLERS_COUNT)
+            if (++gBattleAnimTarget >= gBattlersCount) // Project Jade (goal 28)
                 gBattleAnimTarget = 0;
         }
     }
@@ -404,7 +404,7 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     {
         InitPrioritiesForVisibleBattlers();
         UpdateOamPriorityInAllHealthboxes(0, sAnimHideHpBoxes);
-        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        for (i = 0; i < BATTLER_SLOTS_COUNT; i++)
             gAnimBattlerSpecies[i] = GetMonData(GetBattlerMon(i), MON_DATA_SPECIES);
     }
     else
@@ -1222,7 +1222,7 @@ enum BattlerId GetAnimBattlerId(enum AnimBattler wantedBattler)
         return GetPartnerBattler(gBattleAnimAttacker);
     case ANIM_DEF_PARTNER:
         return GetPartnerBattler(gBattleAnimTarget);
-    case ANIM_PLAYER_LEFT ... ANIM_OPPONENT_RIGHT:
+    case ANIM_PLAYER_LEFT ... ANIM_OPPONENT_MIDDLE: // Project Jade (goal 28): and the middles
         return wantedBattler - MAX_BATTLERS_COUNT;
     }
 }

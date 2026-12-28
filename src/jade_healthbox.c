@@ -55,15 +55,39 @@ enum // the types' palette, filled in as Pokémon come and go
     TYPES_TINT, // + battler * 2 + slot
 };
 
-#define TYPES_SPRITE_X 80 // where the 32x16 sprite with the types starts on the card
-#define TYPE_WIDTH 12
-#define HEADER_BOTTOM 12
+// Project Jade (goal 28, G28-f): a triple battle's cards are shorter and narrower; these are the sizes that differ.
+struct BoxLayout
+{
+    u8 width;
+    u8 typesSpriteX;   // where the 32x16 sprite with the types starts on the card
+    u8 typeWidth;
+    u8 signY;          // the type signs' top row
+    u8 headerBottom;
+    u8 barRight;
+    u8 rowY;           // status (and caught ball) beside the bar
+    u8 numberY;
+    u8 rowHeight;      // cleared from numberY
+};
+
+static const struct BoxLayout sLayout = {JADE_BOX_WIDTH, JADE_BOX_WIDTH - 32, 12, 3, 12, JADE_BOX_BAR_RIGHT, 15, 13, 10};
+static const struct BoxLayout sTripleLayout = {JADE_TRIPLE_BOX_WIDTH, JADE_TRIPLE_BOX_WIDTH - 32, 10, 2, 10, JADE_TRIPLE_BOX_WIDTH - 6, 11, 11, 7};
+
+static const struct BoxLayout *Layout(void)
+{
+    return IsTripleBattle() ? &sTripleLayout : &sLayout;
+}
+
+#define BOX_W (Layout()->width)
+#define TYPES_SPRITE_X (Layout()->typesSpriteX)
+#define TYPE_WIDTH (Layout()->typeWidth)
+#define HEADER_BOTTOM (Layout()->headerBottom)
 #define BAR_SPRITE_Y 14
+#define TRIPLE_BAR_SPRITE_Y 10
 #define BAR_TILES 16
 #define ROW_Y 23          // single battles: the row below the bar
-#define ROW_Y_DOUBLES 15  // double battles: status and number share the bar's row
-#define NUMBER_Y_DOUBLES 13
-#define ROW_HEIGHT 10     // cleared from a line above ROW_Y, or from NUMBER_Y_DOUBLES
+#define ROW_Y_DOUBLES (Layout()->rowY)       // double battles: status and number share the bar's row
+#define NUMBER_Y_DOUBLES (Layout()->numberY)
+#define ROW_HEIGHT 10     // single battles: cleared from a line above ROW_Y
 #define CHIP_WIDTH 19
 #define STATUS_WIDTH 15
 #define BALL_WIDTH 7
@@ -127,6 +151,18 @@ static const struct SubspriteTable sBarSubspriteTable[] =
     {ARRAY_COUNT(sBarSubsprites), sBarSubsprites},
 };
 
+static const struct Subsprite sTripleBarSubsprites[] =
+{
+    {.x = -32, .y = JADE_BOX_TOP + TRIPLE_BAR_SPRITE_Y - 16, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 1},
+    {.x =   0, .y = JADE_BOX_TOP + TRIPLE_BAR_SPRITE_Y - 16, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 1},
+    {.x =  32, .y = JADE_BOX_TOP + TRIPLE_BAR_SPRITE_Y - 16, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 8, .priority = 1},
+};
+
+static const struct SubspriteTable sTripleBarSubspriteTable[] =
+{
+    {ARRAY_COUNT(sTripleBarSubsprites), sTripleBarSubsprites},
+};
+
 static const struct OamData sTypesOam =
 {
     .shape = SPRITE_SHAPE(32x16),
@@ -159,6 +195,7 @@ static void Fill(const struct JadeBox *box, u32 x, u32 y, u32 width, u32 height,
 {
     const struct Sprite *left = &gSprites[box->boxSpriteId];
     u32 tiles[2] = {left->oam.tileNum, gSprites[left->oam.affineParam].oam.tileNum};
+    u32 rowTiles[2] = {8, IsTripleBattle() ? 2 : 8}; // a triple battle's card ends in a 16x32 sprite
     u32 end = x + width;
 
     for (u32 row = y + JADE_BOX_TOP; row < y + JADE_BOX_TOP + height; row++)
@@ -168,7 +205,7 @@ static void Fill(const struct JadeBox *box, u32 x, u32 y, u32 width, u32 height,
             u32 first = column % 8;
             u32 count = min(8 - first, end - column);
             u32 mask = (count == 8 ? 0xFFFFFFFF : (1u << (count * 4)) - 1) << (first * 4);
-            u32 *dst = (u32 *)(OBJ_VRAM0 + (tiles[column / 64] + row / 8 * 8 + column % 64 / 8) * TILE_SIZE_4BPP) + row % 8;
+            u32 *dst = (u32 *)(OBJ_VRAM0 + (tiles[column / 64] + row / 8 * rowTiles[column / 64] + column % 64 / 8) * TILE_SIZE_4BPP) + row % 8;
 
             *dst = (*dst & ~mask) | ((0x11111111 * color) & mask);
             column += count;
@@ -233,7 +270,7 @@ static u32 GetTypes(enum BattlerId battler, u8 *types)
 
 static u32 GetTypesLeft(u32 count)
 {
-    return JADE_BOX_WIDTH - 2 - count * TYPE_WIDTH;
+    return BOX_W - 2 - count * TYPE_WIDTH;
 }
 
 static void PutTypePixel(u32 *tiles, u32 x, u32 y, u32 color)
@@ -259,13 +296,13 @@ static void DrawTypes(enum BattlerId battler)
         {
             u32 lean = (HEADER_BOTTOM - 1 - y) / 3; // the slope of a folder's tab
 
-            for (u32 x = left - lean; x < JADE_BOX_WIDTH - 1; x++)
+            for (u32 x = left - lean; x < BOX_W - 1; x++)
             {
                 u32 at = x + lean - left;
                 u32 slot = min(at / TYPE_WIDTH, box->typeCount - 1);
                 u32 color = TYPES_TINT + battler * 2 + slot;
 
-                if (y == 1 && x == JADE_BOX_WIDTH - 2) // the card's round corner
+                if (y == 1 && x == BOX_W - 2) // the card's round corner
                     continue;
                 if (at == 0)
                     color = TYPES_EDGE;
@@ -274,14 +311,14 @@ static void DrawTypes(enum BattlerId battler)
                 PutTypePixel(tiles, x - TYPES_SPRITE_X, y + JADE_BOX_TOP, color);
             }
         }
-        for (u32 x = left; x < JADE_BOX_WIDTH - 1; x++)
+        for (u32 x = left; x < BOX_W - 1; x++)
             PutTypePixel(tiles, x - TYPES_SPRITE_X, HEADER_BOTTOM + JADE_BOX_TOP, TYPES_EDGE);
         for (u32 slot = 0; slot < box->typeCount; slot++)
         {
             for (u32 i = 0; i < 7 * 7; i++)
             {
                 if (sTypeSigns[box->types[slot]][i / 7] & (1 << (i % 7)))
-                    PutTypePixel(tiles, left + slot * TYPE_WIDTH + 3 + i % 7 - TYPES_SPRITE_X, 3 + i / 7 + JADE_BOX_TOP, TYPES_WHITE);
+                    PutTypePixel(tiles, left + slot * TYPE_WIDTH + Layout()->signY + i % 7 - TYPES_SPRITE_X, Layout()->signY + i / 7 + JADE_BOX_TOP, TYPES_WHITE);
             }
             LoadPalette(&sTypeTints[box->types[slot]], OBJ_PLTT_ID(palette) + TYPES_TINT + battler * 2 + slot, PLTT_SIZEOF(1));
         }
@@ -345,24 +382,8 @@ void JadeBox_DrawHeader(enum BattlerId battler, struct Pokemon *mon)
     box->typeCount = GetTypes(battler, box->types);
     DrawTypes(battler);
 
-    Fill(box, 2, 1, JADE_BOX_WIDTH - 4, 1, BOX_PAPER);
-    Fill(box, 1, 2, JADE_BOX_WIDTH - 2, HEADER_BOTTOM - 2, BOX_PAPER);
-
-    if (!hasIndicator)
-    {
-        *end++ = CHAR_EXTRA_SYMBOL;
-        *end++ = CHAR_LV_2;
-    }
-    ConvertIntToDecimalStringN(end, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
-    right = (box->typeCount != 0 ? GetTypesLeft(box->typeCount) : JADE_BOX_WIDTH) - 4;
-    levelLeft = right - GetStringWidth(FONT_SMALL, level, 0);
-    Print(box, FONT_SMALL, levelLeft, 2, level);
-    if (hasIndicator) // the Mega sign and its like stand where "Lv" was
-    {
-        levelLeft -= 10;
-        SetIndicatorPosition(box->boxSpriteId, levelLeft + 5 - 32);
-    }
-    UpdateIndicatorVisibilityAndType(box->boxSpriteId, !hasIndicator || gSprites[box->boxSpriteId].invisible);
+    Fill(box, 2, 1, BOX_W - 4, 1, BOX_PAPER);
+    Fill(box, 1, 2, BOX_W - 2, HEADER_BOTTOM - 2, BOX_PAPER);
 
     GetMonData(shown, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);
@@ -382,6 +403,34 @@ void JadeBox_DrawHeader(enum BattlerId battler, struct Pokemon *mon)
                 StringCopy(end, gText_HealthboxGender_Female);
         }
     }
+
+    right = (box->typeCount != 0 ? GetTypesLeft(box->typeCount) : BOX_W) - 4;
+    end = level;
+    if (!hasIndicator)
+    {
+        *end++ = CHAR_EXTRA_SYMBOL;
+        *end++ = CHAR_LV_2;
+    }
+    ConvertIntToDecimalStringN(end, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
+    levelLeft = right - GetStringWidth(FONT_SMALL, level, 0);
+    // Project Jade (goal 28, G28-f): on a triple battle's short card a long name keeps its room and "Lv" goes
+    // (width 0 asks for the narrowest font)
+    if (IsTripleBattle() && !hasIndicator
+     && GetStringWidth(GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, 0), gDisplayedStringBattle, 0) > levelLeft - 7)
+    {
+        ConvertIntToDecimalStringN(level, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
+        levelLeft = right - GetStringWidth(FONT_SMALL, level, 0);
+        if (GetStringWidth(GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, 0), gDisplayedStringBattle, 0) > levelLeft - 7)
+            StringCopy(gDisplayedStringBattle, nickname); // and then the gender sign
+    }
+    Print(box, FONT_SMALL, levelLeft, 2, level);
+    if (hasIndicator) // the Mega sign and its like stand where "Lv" was
+    {
+        levelLeft -= 10;
+        SetIndicatorPosition(box->boxSpriteId, levelLeft + 5 - 32);
+    }
+    UpdateIndicatorVisibilityAndType(box->boxSpriteId, !hasIndicator || gSprites[box->boxSpriteId].invisible);
+
     Print(box, GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, levelLeft - 7), 5, 2, gDisplayedStringBattle);
 }
 
@@ -400,17 +449,18 @@ static void DrawBar(enum BattlerId battler)
     static const u8 sEmptyShades[4] = {BAR_EMPTY_LIGHT, BAR_EMPTY_LIGHT, BAR_EMPTY_DARK, BAR_EMPTY_DARK};
     struct JadeBox *box = &sBoxes[battler];
     u32 tiles[BAR_TILES * 8] = {0};
-    u32 left = box->barLeft, width = JADE_BOX_BAR_RIGHT - left;
+    u32 barRight = Layout()->barRight;
+    u32 left = box->barLeft, width = barRight - left;
     u32 fill = left + JadeBox_GetBarPixels(box->fill, width);
     u32 lost = left + JadeBox_GetBarPixels(box->lost, width);
 
     if (ShowsBar(battler))
     {
-        for (u32 x = left - 1; x <= JADE_BOX_BAR_RIGHT; x++)
+        for (u32 x = left - 1; x <= barRight; x++)
         {
             u32 *column = &tiles[x / 8 * 8];
             u32 shift = x % 8 * 4;
-            bool32 isEnd = (x == left - 1 || x == JADE_BOX_BAR_RIGHT);
+            bool32 isEnd = (x == left - 1 || x == barRight);
             bool32 isMark = (x == left + width / 4 || x == left + width / 2);
 
             if (!isEnd)
@@ -434,7 +484,9 @@ static void DrawBar(enum BattlerId battler)
             }
         }
     }
-    CpuCopy32(tiles, (void *)(OBJ_VRAM0 + gSprites[box->barSpriteId].oam.tileNum * TILE_SIZE_4BPP), sizeof(tiles));
+    // a triple battle's bar has 12 tiles in sprite memory (JADE_TRIPLE_BAR_TILES)
+    CpuCopy32(tiles, (void *)(OBJ_VRAM0 + gSprites[box->barSpriteId].oam.tileNum * TILE_SIZE_4BPP),
+              IsTripleBattle() ? JADE_TRIPLE_BAR_TILES * TILE_SIZE_4BPP : sizeof(tiles));
 }
 
 void JadeBox_SetBar(enum BattlerId battler, u32 units, u32 level, bool32 isDamage)
@@ -520,8 +572,8 @@ static void DrawNumber(enum BattlerId battler)
         *end++ = CHAR_SLASH;
         ConvertIntToDecimalStringN(end, max(box->maxHp, 0), STR_CONV_MODE_LEFT_ALIGN, 4);
     }
-    Fill(box, JADE_BOX_WIDTH - 4 - width, IsSingles(battler) ? y - 1 : y, width + 1, ROW_HEIGHT, BOX_PAPER);
-    Print(box, FONT_SMALL, JADE_BOX_WIDTH - 4 - GetStringWidth(FONT_SMALL, text, 0), y, text);
+    Fill(box, BOX_W - 4 - width, IsSingles(battler) ? y - 1 : y, width + 1, IsSingles(battler) ? ROW_HEIGHT : Layout()->rowHeight, BOX_PAPER);
+    Print(box, FONT_SMALL, BOX_W - 4 - GetStringWidth(FONT_SMALL, text, 0), y, text);
 }
 
 u32 JadeBox_GetChipCount(u32 changes, u32 room)
@@ -569,7 +621,7 @@ void JadeBox_DrawLowerRow(enum BattlerId battler)
     u32 x = 5;
 
     box->status = GetStatusWord(battler);
-    Fill(box, 2, isSingles ? y - 1 : NUMBER_Y_DOUBLES, JADE_BOX_WIDTH - 4, ROW_HEIGHT, BOX_PAPER);
+    Fill(box, 2, isSingles ? y - 1 : NUMBER_Y_DOUBLES, BOX_W - 4, isSingles ? ROW_HEIGHT : Layout()->rowHeight, BOX_PAPER);
 
     if (ShowsCaughtBall(battler))
     {
@@ -580,10 +632,14 @@ void JadeBox_DrawLowerRow(enum BattlerId battler)
     }
     if (box->status != 0)
     {
-        u32 color = OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEALTHBOX_PAL)) + BOX_STATUS + battler;
+        // The palette has one status colour per battler, for four. Project Jade (goal 28): in a triple battle the four
+        // hold one status each (freezing and frostbite share one) and a burn uses the red.
+        static const u8 sTripleStatusColor[ARRAY_COUNT(sStatusWords)] = {BOX_STATUS, BOX_STATUS + 1, BOX_STATUS + 2, BOX_STATUS + 3, BOX_RED, BOX_STATUS + 3};
+        u32 index = IsTripleBattle() ? sTripleStatusColor[box->status - 1] : BOX_STATUS + battler;
 
-        LoadPalette(&sStatusColors[box->status - 1], color, PLTT_SIZEOF(1));
-        DrawPlate(box, x, y, STATUS_WIDTH, BOX_STATUS + battler);
+        if (index != BOX_RED)
+            LoadPalette(&sStatusColors[box->status - 1], OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEALTHBOX_PAL)) + index, PLTT_SIZEOF(1));
+        DrawPlate(box, x, y, STATUS_WIDTH, index);
         DrawWord(box, x + 2, y + 1, sStatusWords[box->status - 1]);
         x += STATUS_WIDTH + 1;
     }
@@ -685,7 +741,7 @@ void JadeBox_Create(enum BattlerId battler, u32 boxSpriteId, u32 barSpriteId)
     // screens that write to the upper half themselves).
     if (gOamLimit < MAX_SPRITES)
         gOamLimit = MAX_SPRITES;
-    SetSubspriteTables(&gSprites[barSpriteId], sBarSubspriteTable);
+    SetSubspriteTables(&gSprites[barSpriteId], IsTripleBattle() ? sTripleBarSubspriteTable : sBarSubspriteTable);
     gSprites[barSpriteId].subspriteMode = SUBSPRITES_IGNORE_PRIORITY; // animations move the whole box to the front
     CreateTypesSprite(battler);
 }

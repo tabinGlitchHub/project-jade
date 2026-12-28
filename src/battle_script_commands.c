@@ -2882,7 +2882,8 @@ bool32 HasBattlerViablePartyMonsForSwitch(enum BattlerId battler)
     {
         if (!IsMonValidAndAliveForBattle(&party[mon])
          || (mon == gBattlerPartyIndexes[battlerIn1] && BattlersShareParty(battler, battlerIn1))
-         || (mon == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battler, battlerIn2)))
+         || (mon == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battler, battlerIn2))
+         || (IsTripleBattle() && GetAllyWithPartySlot(battler, mon) != MAX_BATTLERS_COUNT)) // Project Jade (goal 28)
             continue;
 
         return TRUE;
@@ -2922,6 +2923,50 @@ static void ChooseMonToSendOut(enum BattlerId battler, enum PartySlot slotId)
     MarkBattlerForControllerExec(battler);
 }
 
+// Project Jade (goal 28): the Pokémon an ally that fainted alongside battler has already chosen to send out.
+static enum PartySlot GetTriplePendingAllyPick(enum BattlerId battler)
+{
+    FOR_EACH_ALLY(battler, ally)
+    {
+        if (gSpecialStatuses[ally].faintedHasReplacement)
+            return gBattleStruct->monToSwitchIntoId[ally];
+    }
+    return PARTY_SLOT_NONE;
+}
+
+// Project Jade (goal 28): one pass of choosing replacements for fainted Pokémon in a triple battle. On each side, the
+// first fainted battler (left, middle, right) still without one chooses; those with none left to send out are marked
+// absent on the way. Three passes cover a side that lost all three at once.
+static void OpenTriplePartyScreenPass(void)
+{
+    static const u8 sOrder[] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_MIDDLE, B_POSITION_PLAYER_RIGHT};
+
+    for (u32 side = 0; side < NUM_BATTLE_SIDES; side++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sOrder); i++)
+        {
+            enum BattlerId battler = GetBattlerAtPosition(sOrder[i] | side);
+
+            if (battler >= gBattlersCount
+             || !(gHitMarker & HITMARKER_FAINTED(battler))
+             || gSpecialStatuses[battler].faintedHasReplacement)
+                continue;
+
+            if (HasNoMonsToSwitch(battler, PARTY_SLOT_NONE, PARTY_SLOT_NONE))
+            {
+                gAbsentBattlerFlags |= 1u << battler;
+                gHitMarker &= ~HITMARKER_FAINTED(battler);
+                BtlController_EmitCantSwitch(battler, B_COMM_TO_CONTROLLER);
+                MarkBattlerForControllerExec(battler);
+                continue;
+            }
+            ChooseMonToSendOut(battler, GetTriplePendingAllyPick(battler));
+            gSpecialStatuses[battler].faintedHasReplacement = TRUE;
+            break;
+        }
+    }
+}
+
 static void Cmd_openpartyscreen(void)
 {
     CMD_ARGS(u8 battler:7, u8 partyScreenOptional:1, const u8 *failInstr);
@@ -2930,6 +2975,32 @@ static void Cmd_openpartyscreen(void)
     u8 hitmarkerFaintBits = 0;
     enum BattlerId battler = 0;
     const u8 *failInstr = cmd->failInstr;
+
+    if (cmd->battler == BS_FAINTED_MULTIPLE_1 || cmd->battler == BS_FAINTED_MULTIPLE_2 || cmd->battler == BS_FAINTED_MULTIPLE_3)
+    {
+        if (IsTripleBattle() && !HasAnyBattleFlags(BATTLE_TYPE_MULTI)) // Project Jade (goal 28)
+        {
+            OpenTriplePartyScreenPass();
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            if (cmd->battler != BS_FAINTED_MULTIPLE_1)
+            {
+                u32 fainted = 0;
+                hitmarkerFaintBits = GetFaintedHitMarkerBits();
+                while (fainted < gBattlersCount && !((1u << fainted) & hitmarkerFaintBits))
+                    fainted++;
+                if (fainted == gBattlersCount)
+                    gBattlescriptCurrInstr = failInstr;
+                else
+                    gBattlerFainted = fainted;
+            }
+            return;
+        }
+        if (cmd->battler == BS_FAINTED_MULTIPLE_3) // the third pass is only for triple battles
+        {
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            return;
+        }
+    }
 
     if (cmd->battler == BS_FAINTED_MULTIPLE_1)
     {
@@ -2963,7 +3034,7 @@ static void Cmd_openpartyscreen(void)
         {
             bool32 hasReplacement;
 
-            hitmarkerFaintBits = gHitMarker >> 28;
+            hitmarkerFaintBits = GetFaintedHitMarkerBits(); // Project Jade (goal 28): six battlers
             for (enum BattlerId i = 0; i < gBattlersCount; i++)
             {
                 if (((1u << i) & hitmarkerFaintBits))
@@ -3002,7 +3073,7 @@ static void Cmd_openpartyscreen(void)
                 }
             }
 
-            for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT / 2; i++)
+            for (enum BattlerId i = 0; i < DOUBLE_BATTLERS_COUNT / 2; i++) // Project Jade (goal 28): one per side
             {
                 if (!(gSpecialStatuses[i].faintedHasReplacement))
                 {
@@ -3028,8 +3099,8 @@ static void Cmd_openpartyscreen(void)
         {
             if (IsDoubleBattle())
             {
-                hitmarkerFaintBits = gHitMarker >> 28;
-                for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT / 2; i++)
+                hitmarkerFaintBits = GetFaintedHitMarkerBits(); // Project Jade (goal 28): six battlers
+                for (enum BattlerId i = 0; i < DOUBLE_BATTLERS_COUNT / 2; i++) // Project Jade (goal 28): one per side
                 {
                     if ((1 << GetPartnerBattler(i)) & hitmarkerFaintBits && (1 << i) & hitmarkerFaintBits)
                     {
@@ -3062,7 +3133,7 @@ static void Cmd_openpartyscreen(void)
             gBattlescriptCurrInstr = cmd->nextInstr;
         }
 
-        hitmarkerFaintBits = gHitMarker >> 28;
+        hitmarkerFaintBits = GetFaintedHitMarkerBits(); // Project Jade (goal 28): six battlers
 
         u32 fainted = 0;
         while (fainted < gBattlersCount && !((1u << fainted) & hitmarkerFaintBits))
@@ -4751,7 +4822,8 @@ static void Cmd_forcerandomswitch(void)
         {
             if (!IsMonValidAndAliveForBattle(&party[slot])
              || (slot == gBattlerPartyIndexes[battlerIn1])
-             || (slot == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battlerIn1, battlerIn2)))
+             || (slot == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battlerIn1, battlerIn2))
+             || (IsTripleBattle() && GetAllyWithPartySlot(battlerIn1, slot) != MAX_BATTLERS_COUNT)) // Project Jade (goal 28)
             {
                 continue;
             }
@@ -4895,11 +4967,13 @@ static void Cmd_updatestatusicon(void)
         }
         if ((IsDoubleBattle()))
         {
-            battler = GetBattlerAtPosition(GetPartnerPosition(GetBattlerPosition(gBattlerAttacker)));
-            if (!(gAbsentBattlerFlags & (1u << battler)))
+            FOR_EACH_ALLY(gBattlerAttacker, ally) // Project Jade (goal 28): each ally
             {
-                BtlController_EmitStatusIconUpdate(battler, B_COMM_TO_CONTROLLER, gBattleMons[battler].status1);
-                MarkBattlerForControllerExec(battler);
+                if (!(gAbsentBattlerFlags & (1u << ally)))
+                {
+                    BtlController_EmitStatusIconUpdate(ally, B_COMM_TO_CONTROLLER, gBattleMons[ally].status1);
+                    MarkBattlerForControllerExec(ally);
+                }
             }
         }
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -5021,6 +5095,27 @@ static void Cmd_healpartystatus(void)
         }
     }
 
+    // Project Jade (goal 28): the other ally of a triple battle too
+    if (IsTripleBattle())
+    {
+        FOR_EACH_ALLY(gBattlerAttacker, ally)
+        {
+            if (ally == partner || !IsBattlerAlive(ally))
+                continue;
+            if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
+             || !(isSoundMove && GetBattlerAbility(ally) == ABILITY_SOUNDPROOF))
+            {
+                gBattleMons[ally].status1 = 0;
+                gBattleMons[ally].volatiles.nightmare = FALSE;
+            }
+            else
+            {
+                RecordAbilityBattle(ally, gBattleMons[ally].ability);
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_BELL_SOUNDPROOF_PARTNER;
+            }
+        }
+    }
+
     // Because the above MULTISTRING_CHOOSER are ORd, if both are set then it will be B_MSG_BELL_BOTH_SOUNDPROOF
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -5032,7 +5127,14 @@ static void Cmd_healpartystatus(void)
         {
             enum Ability ability;
             bool32 isAttacker = gBattlerPartyIndexes[gBattlerAttacker] == i;
-            bool32 isDoublesPartner = gBattlerPartyIndexes[partner] == i && IsBattlerAlive(partner);
+            enum BattlerId onField = partner;
+            if (IsTripleBattle()) // Project Jade (goal 28): either ally
+            {
+                onField = GetAllyWithPartySlot(gBattlerAttacker, i);
+                if (onField == MAX_BATTLERS_COUNT)
+                    onField = partner;
+            }
+            bool32 isDoublesPartner = gBattlerPartyIndexes[onField] == i && IsBattlerAlive(onField);
 
             if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
              || (GetConfig(B_HEAL_BELL_SOUNDPROOF) >= GEN_8 && isAttacker))
@@ -5042,7 +5144,7 @@ static void Cmd_healpartystatus(void)
             else if (isAttacker)
                 ability = GetBattlerAbility(gBattlerAttacker);
             else if (isDoublesPartner)
-                ability = GetBattlerAbility(partner);
+                ability = GetBattlerAbility(onField);
             else
             {
                 ability = GetAbilityBySpecies(species, abilityNum);
@@ -5476,6 +5578,8 @@ u8 GetCatchingBattler(void)
 {
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    else if (IsTripleBattle() && !IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))) // Project Jade (goal 28)
+        return GetBattlerAtPosition(B_POSITION_OPPONENT_MIDDLE);
     else
         return GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
 }
@@ -6630,11 +6734,13 @@ static bool32 DoFaintedEffectsBlock(void)
             return TRUE;
         case FAINTED_EFFECTS_BLOCK_RECEIVER:
         {
-            enum BattlerId faintedPartner = GetPartnerBattler(gBattlerFainted);
             gBattleStruct->eventState.faintedEffects++;
 
-            if (AbilityBattleEffects(ABILITYEFFECT_RECEIVER, faintedPartner, GetBattlerAbility(faintedPartner), MOVE_NONE, TRUE))
-                return TRUE;
+            FOR_EACH_ALLY(gBattlerFainted, faintedPartner) // Project Jade (goal 28): the first ally that can, in a triple battle
+            {
+                if (AbilityBattleEffects(ABILITYEFFECT_RECEIVER, faintedPartner, GetBattlerAbility(faintedPartner), MOVE_NONE, TRUE))
+                    return TRUE;
+            }
             break;
         }
         case FAINTED_EFFECTS_BLOCK_SAVE_ORDER_INDEX:
@@ -7100,7 +7206,7 @@ void BS_TrySymbiosis(void)
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     //called by Bestow, Fling, and Bug Bite, which don't work with Cmd_removeitem.
-    enum BattlerId partner = GetPartnerBattler(battler);
+    enum BattlerId partner = GetSymbiosisAlly(battler); // Project Jade (goal 28)
     if (TryTriggerSymbiosis(battler, partner))
     {
         BestowItem(partner, battler);
@@ -7198,10 +7304,10 @@ void BS_ItemRestoreHP(void)
             battler = gBattlerAttacker;
         }
         else if (IsDoubleBattle()
-             && gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)]
+             && GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]) != MAX_BATTLERS_COUNT // Project Jade (goal 28)
              && !HasPartnerTrainer(gBattlerAttacker))
         {
-            battler = GetPartnerBattler(gBattlerAttacker);
+            battler = GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]);
         }
 
         // Get amount to heal.
@@ -7238,6 +7344,14 @@ void BS_ItemRestoreHP(void)
             SetMonData(&party[gBattleStruct->itemPartyIndex[gBattlerAttacker]], MON_DATA_HP, &hp);
 
             enum BattlerId partner = GetPartnerBattler(gBattlerAttacker);
+            FOR_EACH_ALLY(gBattlerAttacker, ally) // Project Jade (goal 28): the first absent ally in a triple battle
+            {
+                if (gAbsentBattlerFlags & (1u << ally))
+                {
+                    partner = ally;
+                    break;
+                }
+            }
             // Absent battlers on the field need to be replaced
             if (IsDoubleBattle() && (gAbsentBattlerFlags & (1u << partner)))
             {
@@ -7265,11 +7379,11 @@ void BS_ItemCureStatus(void)
         targetBattler = gBattlerAttacker;
     }
     else if (IsDoubleBattle()
-        && gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)]
+        && GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]) != MAX_BATTLERS_COUNT // Project Jade (goal 28)
         && !HasPartnerTrainer(gBattlerAttacker))
     {
-        statusChanged = ItemHealMonVolatile(GetPartnerBattler(gBattlerAttacker), gLastUsedItem);
-        targetBattler = GetPartnerBattler(gBattlerAttacker);
+        targetBattler = GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]);
+        statusChanged = ItemHealMonVolatile(targetBattler, gLastUsedItem);
     }
 
     // Heal Status1 conditions.
@@ -7303,7 +7417,10 @@ void BS_ItemIncreaseStat(void)
     NATIVE_ARGS();
 
     if (gBattlerPartyIndexes[gBattlerAttacker] != gBattleStruct->itemPartyIndex[gBattlerAttacker])
-        gBattlerAttacker = GetPartnerBattler(gBattlerAttacker);
+    {
+        enum BattlerId ally = GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]); // Project Jade (goal 28)
+        gBattlerAttacker = ally != MAX_BATTLERS_COUNT ? ally : GetPartnerBattler(gBattlerAttacker);
+    }
 
     if (GetItemBattleUsage(gLastUsedItem) == EFFECT_ITEM_INCREASE_STAT)
     {
@@ -7349,10 +7466,10 @@ void BS_ItemRestorePP(void)
         battler = gBattlerAttacker;
     }
     else if (IsDoubleBattle()
-        && gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)]
+        && GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]) != MAX_BATTLERS_COUNT // Project Jade (goal 28)
         && !HasPartnerTrainer(gBattlerAttacker))
     {
-        battler = GetPartnerBattler(gBattlerAttacker);
+        battler = GetAllyWithPartySlot(gBattlerAttacker, gBattleStruct->itemPartyIndex[gBattlerAttacker]);
     }
 
     // Heal PP!
@@ -7603,9 +7720,9 @@ void BS_TryRevivalBlessing(void)
 
         // If an on-field battler is revived, it needs to be sent out again.
         if (IsDoubleBattle() &&
-            gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)] == gSelectedMonPartyId)
+            GetAllyWithPartySlot(gBattlerAttacker, gSelectedMonPartyId) != MAX_BATTLERS_COUNT) // Project Jade (goal 28)
         {
-            enum BattlerId i = GetPartnerBattler(gBattlerAttacker);
+            enum BattlerId i = GetAllyWithPartySlot(gBattlerAttacker, gSelectedMonPartyId);
             gAbsentBattlerFlags &= ~(1u << i);
             gBattleStruct->monToSwitchIntoId[i] = gSelectedMonPartyId;
             gBattleScripting.battler = i;
@@ -7680,7 +7797,7 @@ void BS_CheckPokeFlute(void)
         }
     }
 
-    for (enum BattlerPosition position = B_POSITION_PLAYER_LEFT; position < MAX_POSITION_COUNT; position++)
+    for (enum BattlerPosition position = B_POSITION_PLAYER_LEFT; position < BATTLER_SLOTS_COUNT; position++) // Project Jade (goal 28): no middles outside triples
     {
         enum BattleTrainer trainer = GetBattlerTrainer(GetBattlerAtPosition(position));
         UpdatePokeFlutePartyStatus(gParties[trainer], position);
@@ -7854,8 +7971,14 @@ void BS_JumpIfHoldEffect(void)
 void BS_JumpIfNoAlly(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);
-    enum BattlerId partner = GetPartnerBattler(GetBattlerForBattleScript(cmd->battler));
-    if (!IsBattlerAlive(partner))
+    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+    bool32 hasAlly = FALSE;
+    FOR_EACH_ALLY(battler, ally) // Project Jade (goal 28): either ally in a triple battle
+    {
+        if (IsBattlerAlive(ally))
+            hasAlly = TRUE;
+    }
+    if (!hasAlly)
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -8167,7 +8290,13 @@ void BS_SetTeleportOutcome(void)
 
     // Don't end the battle if one of the wild mons teleported from the wild double battle
     // and its partner is still alive.
-    if (!IsOnPlayerSide(battler) && IsBattlerAlive(GetPartnerBattler(battler)))
+    bool32 allyAlive = FALSE;
+    FOR_EACH_ALLY(battler, ally) // Project Jade (goal 28)
+    {
+        if (IsBattlerAlive(ally))
+            allyAlive = TRUE;
+    }
+    if (!IsOnPlayerSide(battler) && allyAlive)
     {
         gAbsentBattlerFlags |= 1u << battler;
         gHitMarker |= HITMARKER_FAINTED(battler);
@@ -8510,11 +8639,13 @@ void BS_HandleTrainerSlideMsg(void)
             SetBattlerShadowSpriteCallback(battler, gBattleMons[battler].species);
             BattleLoadMonSpriteGfx(GetBattlerMon(battler), battler);
         }
-        enum BattlerId partner = GetPartnerBattler(battler);
-        if (IsBattlerAlive(partner))
+        FOR_EACH_ALLY(battler, partner) // Project Jade (goal 28)
         {
-            SetBattlerShadowSpriteCallback(partner, gBattleMons[partner].species);
-            BattleLoadMonSpriteGfx(GetBattlerMon(partner), partner);
+            if (IsBattlerAlive(partner))
+            {
+                SetBattlerShadowSpriteCallback(partner, gBattleMons[partner].species);
+                BattleLoadMonSpriteGfx(GetBattlerMon(partner), partner);
+            }
         }
     }
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -8640,7 +8771,8 @@ void BS_TryTrainerSlideMsgLastOn(void)
             }
         }
         break;
-    default:
+    default: // Project Jade (goal 28): a triple battle's middles, which never moved on before
+        gBattlescriptCurrInstr = cmd->nextInstr;
         break;
     }
 }
@@ -8701,7 +8833,17 @@ void BS_JumpIfTeamHealthy(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
     enum BattlerId battler = gBattlerAttacker;
-    if ((IsDoubleBattle()) && IsBattlerAlive(GetPartnerBattler(battler)))
+    if (IsTripleBattle()) // Project Jade (goal 28): the user and each living ally
+    {
+        bool32 healthy = gBattleMons[battler].hp == gBattleMons[battler].maxHP && !(gBattleMons[battler].status1 & STATUS1_ANY);
+        FOR_EACH_ALLY(battler, ally)
+        {
+            if (IsBattlerAlive(ally) && (gBattleMons[ally].hp != gBattleMons[ally].maxHP || (gBattleMons[ally].status1 & STATUS1_ANY)))
+                healthy = FALSE;
+        }
+        gBattlescriptCurrInstr = healthy ? cmd->jumpInstr : cmd->nextInstr;
+    }
+    else if ((IsDoubleBattle()) && IsBattlerAlive(GetPartnerBattler(battler)))
     {
         enum BattlerId partner = GetPartnerBattler(battler);
         if ((gBattleMons[battler].hp == gBattleMons[battler].maxHP && !(gBattleMons[battler].status1 & STATUS1_ANY))

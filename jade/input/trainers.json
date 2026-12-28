@@ -1193,7 +1193,8 @@
           {"species": "SPECIES_WAILMER", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_ROLLOUT", "MOVE_WHIRLPOOL", "MOVE_ASTONISH", "MOVE_WATER_PULSE"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MAGNETON", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_THUNDERBOLT", "MOVE_SUPERSONIC", "MOVE_THUNDER_WAVE", "MOVE_SONIC_BOOM"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SHIFTRY", "level": 28, "item": "ITEM_SITRUS_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_GIGA_DRAIN", "MOVE_FEINT_ATTACK", "MOVE_DOUBLE_TEAM", "MOVE_SWAGGER"], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       },
       "Hard": {
         "items": [
@@ -1207,7 +1208,8 @@
           {"species": "SPECIES_WAILMER", "level": 30, "item": "ITEM_MYSTIC_WATER", "ability": "ABILITY_WATER_VEIL", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 0, 252, 4, 0], "moves": ["MOVE_SURF", "MOVE_ICE_BEAM", "MOVE_REST", "MOVE_AMNESIA"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MAGNEZONE", "level": 30, "item": "ITEM_ASSAULT_VEST", "ability": "ABILITY_ANALYTIC", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 0, 252, 4, 0], "moves": ["MOVE_THUNDERBOLT", "MOVE_FLASH_CANNON", "MOVE_VOLT_SWITCH", "MOVE_TRI_ATTACK"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SHIFTRY", "level": 31, "item": "ITEM_MIRACLE_SEED", "ability": "ABILITY_PICKPOCKET", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_LEAF_BLADE", "MOVE_SUCKER_PUNCH", "MOVE_FAKE_OUT", "MOVE_SWORDS_DANCE"], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       },
       "Radical": {
         "items": [
@@ -1221,7 +1223,8 @@
           {"species": "SPECIES_WAILMER", "level": 30, "item": "ITEM_CHOICE_SPECS", "ability": "ABILITY_PRESSURE", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 0, 252, 4, 0], "moves": ["MOVE_WATER_SPOUT", "MOVE_SURF", "MOVE_ICE_BEAM", "MOVE_HYPER_VOICE"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MAGNEZONE", "level": 30, "item": "ITEM_CHOICE_SPECS", "ability": "ABILITY_MAGNET_PULL", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 0, 252, 4, 0], "moves": ["MOVE_THUNDERBOLT", "MOVE_FLASH_CANNON", "MOVE_VOLT_SWITCH", "MOVE_TRI_ATTACK"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_SHIFTRY", "level": 31, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_WIND_RIDER", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TAILWIND", "MOVE_LEAF_BLADE", "MOVE_KNOCK_OFF", "MOVE_SUCKER_PUNCH"], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_BRENDA": {
@@ -6791,7 +6794,8 @@
           {"species": "SPECIES_MAREEP", "level": 6, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_ELECTRIKE", "level": 6, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MINUN", "level": 14, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_JADE_CHAMP_BLUE": {
@@ -8008,7 +8012,8 @@
           {"species": "SPECIES_FEEBAS", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_EXEGGCUTE", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_VOLTORB_HISUI", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_JENNIFER": {
@@ -9368,7 +9373,8 @@
           {"species": "SPECIES_MACHOP", "level": 43, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": ["MOVE_VITAL_THROW", "MOVE_SUBMISSION", "MOVE_CROSS_CHOP", "MOVE_SCARY_FACE"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_PELIPPER", "level": 43, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": ["MOVE_MIST", "MOVE_PROTECT", "MOVE_STOCKPILE", "MOVE_SWALLOW"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_MACHOKE", "level": 43, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": ["MOVE_FORESIGHT", "MOVE_REVENGE", "MOVE_VITAL_THROW", "MOVE_SUBMISSION"], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_LEONARDO": {
@@ -9584,7 +9590,8 @@
           {"species": "SPECIES_BAYLEEF", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_ABSOL", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_FEEBAS", "level": 28, "item": "", "ability": "", "nature": "", "ivs": [0, 0, 0, 0, 0, 0], "evs": null, "moves": [], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_LUCAS_1": {
@@ -15082,7 +15089,8 @@
           {"species": "SPECIES_MASQUERAIN", "level": 34, "item": "ITEM_FOCUS_SASH", "ability": "ABILITY_WATER_BUBBLE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_QUIVER_DANCE", "MOVE_HURRICANE", "MOVE_BUG_BUZZ", "MOVE_HYDRO_PUMP"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_NOCTOWL", "level": 34, "item": "ITEM_WIDE_LENS", "ability": "ABILITY_TINTED_LENS", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_HYPNOSIS", "MOVE_AIR_SLASH", "MOVE_EXTRASENSORY", "MOVE_NASTY_PLOT"], "gender": "", "nickname": "", "shiny": false},
           {"species": "SPECIES_ALTARIA", "level": 36, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_NATURAL_CURE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DRAGON_CLAW", "MOVE_BRAVE_BIRD", "MOVE_EARTHQUAKE"], "gender": "", "nickname": "", "shiny": false}
-        ]
+        ],
+        "triple": true
       }
     },
     "TRAINER_WINONA_2": {

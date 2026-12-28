@@ -358,6 +358,15 @@ void BattleSetup_StartDoubleWildBattle(void)
     DoStandardWildBattle(TRUE);
 }
 
+// Project Jade (goal 28, G28-i): the triple grass's battle, against gParties[B_TRAINER_OPPONENT_A][0] to [2].
+// The battle starts from a task a few frames later, so the flag can be added after the setup.
+void BattleSetup_StartTripleWildBattle(void)
+{
+    DoStandardWildBattle(TRUE);
+    if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        gBattleTypeFlags |= BATTLE_TYPE_TRIPLE;
+}
+
 void BattleSetup_StartMultiBattle(void)
 {
     gBattleScripting.specialTrainerBattleType = SPECIAL_BATTLE_MULTI;
@@ -572,6 +581,57 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_DOUBLE;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
+// Project Jade (goal 28): the player's Pokemon that can battle (not eggs, not fainted)
+u32 CountPlayerUsableMons(void)
+{
+    u32 count = 0;
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_EGG && species != SPECIES_NONE && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP) != 0)
+            count++;
+    }
+    return count;
+}
+
+// Project Jade (goal 28): a trainer's battle type as battle flags. A triple battle needs three Pokemon on each side:
+// with two usable it is a double battle, with one a single battle, so a triple trainer never blocks the way.
+u32 GetBattleTypeFlagsFor(enum TrainerBattleType type, u32 foeCount, u32 usable)
+{
+    switch (type)
+    {
+    case TRAINER_BATTLE_TYPE_DOUBLES:
+        return BATTLE_TYPE_DOUBLE;
+    case TRAINER_BATTLE_TYPE_TRIPLES:
+        if (usable >= 3 && foeCount >= 3)
+            return BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TRIPLE;
+        if (usable >= 2)
+            return BATTLE_TYPE_DOUBLE;
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+u32 GetTrainerBattleTypeFlags(u16 trainerId)
+{
+    return GetBattleTypeFlagsFor(GetTrainerBattleType(trainerId), GetTrainerPartySizeFromId(trainerId), CountPlayerUsableMons());
+}
+
+// Project Jade (goal 28): a wild triple battle against gParties[B_TRAINER_OPPONENT_A][0] to [2]
+void BattleSetup_StartScriptedTripleWildBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndScriptedWildBattle;
+    gBattleTypeFlags = BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TRIPLE;
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -971,6 +1031,9 @@ enum BattleTransition GetTrainerBattleTransition(void)
         break;
     case TRAINER_BATTLE_TYPE_DOUBLES:
         minPartyCount = 2; // double battles always at least have 2 Pokémon.
+        break;
+    case TRAINER_BATTLE_TYPE_TRIPLES: // Project Jade (goal 28)
+        minPartyCount = 3;
         break;
     }
 
@@ -1564,9 +1627,9 @@ void BattleSetup_StartTrainerBattle(void)
 
         SetHillTrainerFlag();
     }
-    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    else
     {
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+        gBattleTypeFlags |= GetTrainerBattleTypeFlags(TRAINER_BATTLE_PARAM.opponentA);
     }
 
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
@@ -1752,9 +1815,7 @@ static void CB2_EndSafariBattle(void)
 
 void BattleSetup_StartRematchBattle(void)
 {
-    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
-    if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | GetTrainerBattleTypeFlags(TRAINER_BATTLE_PARAM.opponentA);
 
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();

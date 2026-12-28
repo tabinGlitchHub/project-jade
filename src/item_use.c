@@ -1132,10 +1132,20 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Project Jade (goal 28, G28-b): how many wild Pokemon are out (a triple battle's middle too)
+static u32 CountLivingFoes(void)
+{
+    u32 count = IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
+              + IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT));
+
+    if (IsTripleBattle())
+        count += IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_MIDDLE));
+    return count;
+}
+
 static u32 GetBallThrowableState(void)
 {
-    if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
-     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+    if (CountLivingFoes() > 1)
         return BALL_THROW_UNABLE_TWO_MONS;
     else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
         return BALL_THROW_UNABLE_NO_ROOM;
@@ -1157,6 +1167,7 @@ bool32 CanThrowBall(void)
 }
 
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
+static const u8 sText_CantThrowPokeBall_ManyMons[] = _("Cannot throw a ball!\nThere are several Pokémon out there!\p"); // Project Jade (goal 28)
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
 // Project Jade, goal 5b (Nuzlocke)
@@ -1262,7 +1273,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
         switch (GetBallThrowableState())
         {
         case BALL_THROW_UNABLE_TWO_MONS:
-            failStr = sText_CantThrowPokeBall_TwoMons;
+            failStr = CountLivingFoes() > 2 ? sText_CantThrowPokeBall_ManyMons : sText_CantThrowPokeBall_TwoMons;
             cannotUse = TRUE;
             break;
         case BALL_THROW_UNABLE_NO_ROOM:

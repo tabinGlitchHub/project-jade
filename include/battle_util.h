@@ -222,6 +222,8 @@ bool32 IsMoveEffectRemoveSpeciesType(enum Move move, enum MoveEffect moveEffect,
 bool32 MoveHasChargeTurnAdditionalEffect(enum Move move);
 bool32 CanTargetPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 bool32 IsBattlerUnaffectedByMove(enum BattlerId battler);
+enum BattlerId GetSymbiosisAlly(enum BattlerId battler); // Project Jade (goal 28)
+enum BattlerId GetAllyWithPartySlot(enum BattlerId battler, u32 slot); // Project Jade (goal 28)
 bool32 IsBattlerMoveResultSet(enum BattlerId battler, enum MoveResultFlags flag);
 void AddBattlerMoveResultFlag(enum BattlerId battler, enum MoveResultFlags flag);
 bool32 MoodyCantRaiseStat(u32 stat);

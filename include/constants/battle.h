@@ -62,6 +62,9 @@ enum BattlerPosition
     B_POSITION_OPPONENT_LEFT,
     B_POSITION_PLAYER_RIGHT,
     B_POSITION_OPPONENT_RIGHT,
+    // Project Jade (goal 28): the middle of a triple battle. position & BIT_SIDE still gives the side.
+    B_POSITION_PLAYER_MIDDLE,
+    B_POSITION_OPPONENT_MIDDLE,
     MAX_POSITION_COUNT,
     B_POSITION_ABSENT = 0xFF,
 };
@@ -72,6 +75,8 @@ enum __attribute__((packed)) BattlerId
     B_BATTLER_1,
     B_BATTLER_2,
     B_BATTLER_3,
+    B_BATTLER_4, // Project Jade (goal 28): only in triple battles
+    B_BATTLER_5,
     MAX_BATTLERS_COUNT,
 };
 
@@ -93,6 +98,9 @@ enum BattleSide
 
 #define B_FLANK_LEFT  0
 #define B_FLANK_RIGHT 1
+#define B_FLANK_MIDDLE 2 // Project Jade (goal 28): triple battles
+
+#define DOUBLE_BATTLERS_COUNT 4 // Project Jade (goal 28): battlers in a double battle; MAX_BATTLERS_COUNT is a triple's 6
 
 #define BIT_SIDE        1
 #define BIT_FLANK       2
@@ -112,7 +120,7 @@ enum BattleSide
 #define BATTLE_TYPE_EREADER_TRAINER    (1 << 11)
 #define BATTLE_TYPE_RAID               (1 << 12)
 #define BATTLE_TYPE_LEGENDARY          (1 << 13)
-#define BATTLE_TYPE_14                 (1 << 14)
+#define BATTLE_TYPE_TRIPLE             (1 << 14) // Project Jade (goal 28); always with BATTLE_TYPE_DOUBLE
 #define BATTLE_TYPE_TWO_OPPONENTS      (1 << 15)
 #define BATTLE_TYPE_DOME               (1 << 16)
 #define BATTLE_TYPE_PALACE             (1 << 17)
@@ -381,9 +389,8 @@ enum QueuedSwitch
 #define HITMARKER_UNUSED_23             (1 << 23)
 #define HITMARKER_UNUSED_24             (1 << 24)
 #define HITMARKER_UNUSED_25             (1 << 25)
-#define HITMARKER_UNUSED_26             (1 << 26)
-#define HITMARKER_UNUSED_27             (1 << 27)
-#define HITMARKER_FAINTED(battler)      (1u << (battler + 28)) // Also uses bits 29, 30 and 31
+// Bits 26 and 27: HITMARKER_FAINTED for battlers 4 and 5 (Project Jade, goal 28: triple battles)
+#define HITMARKER_FAINTED(battler)      ((battler) < 4 ? (1u << ((battler) + 28)) : (1u << ((battler) + 22))) // Also uses bits 29, 30 and 31
 
 // Per-side statuses that affect an entire party.
 // These select from gSideStatuses[n], which is a u32.

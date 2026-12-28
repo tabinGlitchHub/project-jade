@@ -6,6 +6,13 @@
 #include "random.h"
 
 #define BATTLER_RECORD_SIZE 388
+// Project Jade (goal 28): recorded battles in the save keep their four battlers (triple battles are never recorded),
+// so the save format does not change; the test runner plays triple battles through this struct too, so tests get six.
+#if TESTING
+#define RECORDED_BATTLERS_COUNT MAX_BATTLERS_COUNT
+#else
+#define RECORDED_BATTLERS_COUNT DOUBLE_BATTLERS_COUNT
+#endif
 
 struct RecordedBattleSave
 {
@@ -25,7 +32,7 @@ struct RecordedBattleSave
     u16 textSpeed:3;
     u16 playersGender:4; // 1 bit per player; please don't hate me
     u16 padding:1;
-    u64 AI_scripts[MAX_BATTLERS_COUNT];
+    u64 AI_scripts[RECORDED_BATTLERS_COUNT];
     u8 recordMixFriendName[PLAYER_NAME_LENGTH + 1];
     u8 recordMixFriendClass;
     u8 apprenticeId;
@@ -34,7 +41,7 @@ struct RecordedBattleSave
     u8 multiplayerId:2;
     u8 playersBattlers; // Setup so player 2/3 battler and player 0/1 second battler occupy same bits
     u16 easyChatSpeech[EASY_CHAT_BATTLE_WORDS_COUNT];
-    u8 battleRecord[MAX_BATTLERS_COUNT][BATTLER_RECORD_SIZE];
+    u8 battleRecord[RECORDED_BATTLERS_COUNT][BATTLER_RECORD_SIZE];
     u32 checksum;
 };
 

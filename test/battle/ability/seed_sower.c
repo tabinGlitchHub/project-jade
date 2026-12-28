@@ -51,9 +51,9 @@ DOUBLE_BATTLE_TEST("Multi-target moves hit correct battlers after Seed Sower is 
 
     for (j = 0; j < ARRAY_COUNT(moves); j++)
     {
-        for (k = 0; k < MAX_BATTLERS_COUNT; k++)
+        for (k = 0; k < DOUBLE_BATTLERS_COUNT; k++) // Project Jade (goal 28): a double battle
         {
-            for (l = 0; l < MAX_BATTLERS_COUNT; l++)
+            for (l = 0; l < DOUBLE_BATTLERS_COUNT; l++)
             {
                 if (k == l)
                     continue; // No tests needed when attacker has Seed Sower

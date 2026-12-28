@@ -102,6 +102,10 @@ enum BattlerId GetBattlerAtPosition(enum BattlerPosition position)
 
 enum BattlerPosition GetPartnerPosition(enum BattlerPosition position)
 {
+    // Project Jade (goal 28): a triple battle's middle has two allies; until each use is looked at (step 2) its
+    // partner is its side's left. The flanks stay each other's.
+    if (position >= DOUBLE_BATTLERS_COUNT)
+        return position & BIT_SIDE;
     return (position ^ BIT_FLANK);
 }
 
@@ -132,6 +136,143 @@ enum BattlerId GetBattlerRightFoe(enum BattlerId battler)
     return GetPartnerBattler(GetBattlerLeftFoe(battler));
 }
 
+// Project Jade (goal 28): Black & White neighbours. Outside triple battles every pair is.
+// In one, the middles are neighbours of all five; a side's left and right are not neighbours of each other;
+// across, left faces right, so the far corners (player left and foe left, player right and foe right) are not.
+bool32 AreBattlersAdjacent(enum BattlerId battler1, enum BattlerId battler2)
+{
+    enum BattlerPosition pos1, pos2;
+
+    if (battler1 == battler2)
+        return FALSE;
+    if (!IsTripleBattle())
+        return TRUE;
+    pos1 = GetBattlerPosition(battler1);
+    pos2 = GetBattlerPosition(battler2);
+    if (pos1 >= B_POSITION_PLAYER_MIDDLE || pos2 >= B_POSITION_PLAYER_MIDDLE)
+        return TRUE;
+    if ((pos1 & BIT_SIDE) == (pos2 & BIT_SIDE))
+        return FALSE;
+    return (pos1 & BIT_FLANK) != (pos2 & BIT_FLANK);
+}
+
+// Project Jade (goal 28): moves that reach a Pokémon that isn't a neighbour in a triple battle (Showdown's "any" target).
+bool32 IsLongRangeMove(enum Move move)
+{
+    switch (move)
+    {
+    case MOVE_ACROBATICS:
+    case MOVE_AERIAL_ACE:
+    case MOVE_AEROBLAST:
+    case MOVE_AIR_SLASH:
+    case MOVE_AURA_SPHERE:
+    case MOVE_BOUNCE:
+    case MOVE_BRAVE_BIRD:
+    case MOVE_CHATTER:
+    case MOVE_DARK_PULSE:
+    case MOVE_DRAGON_ASCENT:
+    case MOVE_DRAGON_PULSE:
+    case MOVE_DRILL_PECK:
+    case MOVE_FLY:
+    case MOVE_FLYING_PRESS:
+    case MOVE_GUST:
+    case MOVE_HEAL_PULSE:
+    case MOVE_HURRICANE:
+    case MOVE_OBLIVION_WING:
+    case MOVE_PECK:
+    case MOVE_PLUCK:
+    case MOVE_SKY_ATTACK:
+    case MOVE_SKY_DROP:
+    case MOVE_WATER_PULSE:
+    case MOVE_WING_ATTACK:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+// Project Jade (goal 28): whether battlerAtk's move can reach battlerDef. Outside triple battles always. In one, as in
+// Black and White: neighbours only, except long-range moves aimed at one Pokémon, moves that hit back (Counter) and
+// moves on a side or the whole field.
+bool32 CanMoveReachBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    if (!IsTripleBattle() || battlerAtk == battlerDef || AreBattlersAdjacent(battlerAtk, battlerDef))
+        return TRUE;
+    return CanMoveTargetReachBattler(battlerAtk, battlerDef, move, GetBattlerMoveTargetType(battlerAtk, move));
+}
+
+// The same, with the move's target type given (a move can be used as another type, e.g. Bide hitting back).
+bool32 CanMoveTargetReachBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum MoveTarget moveTarget)
+{
+    if (!IsTripleBattle() || battlerAtk == battlerDef || AreBattlersAdjacent(battlerAtk, battlerDef))
+        return TRUE;
+
+    switch (moveTarget)
+    {
+    case TARGET_SELECTED:
+    case TARGET_OPPONENT:
+        return IsLongRangeMove(move);
+    case TARGET_DEPENDS:
+    case TARGET_USER:
+    case TARGET_USER_AND_ALLY:
+    case TARGET_FIELD:
+    case TARGET_OPPONENTS_FIELD:
+    case TARGET_ALL_BATTLERS:
+        return TRUE;
+    default: // spread moves, random targets, Dragon Darts, moves on an ally
+        return FALSE;
+    }
+}
+
+// Project Jade (goal 28): in a triple battle, a living foe battlerAtk's move can reach: the one in front first, then the
+// middle, then the others; at random among them when random is TRUE. MAX_BATTLERS_COUNT if none.
+enum BattlerId GetTripleReachableFoe(enum BattlerId battlerAtk, enum Move move, bool32 random)
+{
+    enum BattlerPosition position = GetBattlerPosition(battlerAtk);
+    u32 foeSide = (position & BIT_SIDE) ^ BIT_SIDE;
+    u8 order[3];
+    enum BattlerId foes[3];
+    u32 i, count = 0;
+
+    if (position >= B_POSITION_PLAYER_MIDDLE)
+    {
+        order[0] = B_POSITION_PLAYER_MIDDLE | foeSide;
+        order[1] = B_POSITION_PLAYER_LEFT | foeSide;
+        order[2] = B_POSITION_PLAYER_RIGHT | foeSide;
+    }
+    else
+    {
+        order[0] = (position ^ BIT_SIDE ^ BIT_FLANK);
+        order[1] = B_POSITION_PLAYER_MIDDLE | foeSide;
+        order[2] = (position ^ BIT_SIDE);
+    }
+    for (i = 0; i < ARRAY_COUNT(order); i++)
+    {
+        enum BattlerId foe = GetBattlerAtPosition(order[i]);
+        if (foe < gBattlersCount && IsBattlerAlive(foe) && CanMoveReachBattler(battlerAtk, foe, move))
+            foes[count++] = foe;
+    }
+    if (count == 0)
+        return MAX_BATTLERS_COUNT;
+    if (random && count > 1)
+        return foes[RandomUniform(RNG_RANDOM_TARGET, 0, count - 1)];
+    return foes[0];
+}
+
+// Project Jade (goal 28): in a triple battle, a living neighbouring ally; the chosen one if it is one.
+enum BattlerId GetTripleAdjacentAlly(enum BattlerId battlerAtk, enum BattlerId chosen)
+{
+    if (chosen < gBattlersCount && chosen != battlerAtk && IsBattlerAlly(battlerAtk, chosen)
+     && AreBattlersAdjacent(battlerAtk, chosen) && IsBattlerAlive(chosen))
+        return chosen;
+    for (enum BattlerId ally = 0; ally < gBattlersCount; ally++)
+    {
+        if (ally != battlerAtk && IsBattlerAlly(battlerAtk, ally) && AreBattlersAdjacent(battlerAtk, ally) && IsBattlerAlive(ally))
+            return ally;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
 enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget moveTarget)
 {
     switch (moveTarget)
@@ -141,8 +282,19 @@ enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget
     case TARGET_USER_AND_ALLY:
         return battler;
     case TARGET_ALLY:
+        if (IsTripleBattle()) // Project Jade (goal 28)
+        {
+            enum BattlerId ally = GetTripleAdjacentAlly(battler, MAX_BATTLERS_COUNT);
+            return ally < MAX_BATTLERS_COUNT ? ally : battler;
+        }
         return GetPartnerBattler(battler);
     default:
+        if (IsTripleBattle()) // Project Jade (goal 28): a foe it can reach, the one in front first
+        {
+            enum BattlerId foe = GetTripleReachableFoe(battler, MOVE_NONE, FALSE);
+            if (foe < MAX_BATTLERS_COUNT)
+                return foe;
+        }
         return GetBattlerLeftFoe(battler);
     }
 }
@@ -617,15 +769,17 @@ void HandleAction_Switch(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
 
-    enum BattlerId partnerAtk = GetPartnerBattler(gBattlerAttacker);
     // if switching to a mon that is already on field, cancel switch
-    if (!(gAbsentBattlerFlags & (1u << partnerAtk))
-     && IsBattlerAlive(partnerAtk)
-     && gBattlerPartyIndexes[partnerAtk] == gBattleStruct->monToSwitchIntoId[gBattlerAttacker]
-     && BattlersShareParty(gBattlerAttacker, partnerAtk))
+    FOR_EACH_ALLY(gBattlerAttacker, partnerAtk) // Project Jade (goal 28): either ally in a triple battle
     {
-        gCurrentActionFuncId = B_ACTION_FINISHED;
-        return;
+        if (!(gAbsentBattlerFlags & (1u << partnerAtk))
+         && IsBattlerAlive(partnerAtk)
+         && gBattlerPartyIndexes[partnerAtk] == gBattleStruct->monToSwitchIntoId[gBattlerAttacker]
+         && BattlersShareParty(gBattlerAttacker, partnerAtk))
+        {
+            gCurrentActionFuncId = B_ACTION_FINISHED;
+            return;
+        }
     }
 
     gBattle_BG0_X = 0;
@@ -872,8 +1026,8 @@ void HandleAction_ActionFinished(void)
     gBattleStruct->bouncedMoveIsUsed = FALSE;
     gBattleStruct->snatchedMoveIsUsed = FALSE;
     gBattleScripting.moveendState = 0;
-    gBattleCommunication[3] = 0;
-    gBattleCommunication[4] = 0;
+    gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
+    gBattleCommunication[ACTIONS_CONFIRMED_COUNT] = 0; // Project Jade (goal 28): named, as the entry moved
     gBattleResources->battleScriptsStack->size = 0;
 
     if (GetConfig(B_RECALC_TURN_AFTER_ACTIONS) >= GEN_8
@@ -970,6 +1124,9 @@ enum BattlerId GetBattlerForBattleScript(u8 caseId)
         break;
     case BS_FAINTED_MULTIPLE_2:
         ret = GetPartnerBattler(gBattlerFainted);
+        break;
+    case BS_FAINTED_MULTIPLE_3: // Project Jade (goal 28)
+        ret = gBattlerFainted;
         break;
     case BS_ATTACKER_WITH_PARTNER:
     case BS_ATTACKER_SIDE:
@@ -1877,11 +2034,21 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
         if (partyIdBattlerOn2 == PARTY_SLOT_NONE)
             partyIdBattlerOn2 = gBattlerPartyIndexes[playerId];
 
+        // Project Jade (goal 28): in a triple battle the middle's Pokémon and the one it is sending out are taken too
+        enum PartySlot middleOn = PARTY_SLOT_NONE, middleIn = PARTY_SLOT_NONE;
+        if (IsTripleBattle())
+        {
+            enum BattlerId middleId = GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE | (isPlayerSide ? B_SIDE_PLAYER : B_SIDE_OPPONENT));
+            middleOn = gBattlerPartyIndexes[middleId];
+            middleIn = gBattleStruct->monToSwitchIntoId[middleId];
+        }
+
         for (i = 0; i < lastId; i++)
         {
             if (IsMonValidAndAliveForBattle(&party[i])
              && i != partyIdBattlerOn1 && i != partyIdBattlerOn2
-             && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId])
+             && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId]
+             && i != middleOn && i != middleIn)
                 break;
         }
         return (i == lastId);
@@ -2035,7 +2202,7 @@ static void ForewarnChooseMove(enum BattlerId battler)
     struct Forewarn *data = Alloc(sizeof(struct Forewarn) * MAX_BATTLERS_COUNT * MAX_MON_MOVES);
 
     // Put all moves
-    for (count = 0, i = 0; i < MAX_BATTLERS_COUNT; i++)
+    for (count = 0, i = 0; i < BATTLER_SLOTS_COUNT; i++)
     {
         if (IsBattlerAlive(i) && !IsBattlerAlly(i, battler))
         {
@@ -3039,7 +3206,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (gBattleStruct->battlerState[battler].switchIn)
             {
                 enum BattlerId diagonalBattler = GetOppositeBattler(battler);
-                if (IsDoubleBattle())
+                if (IsDoubleBattle() && GetBattlerPosition(battler) < B_POSITION_PLAYER_MIDDLE) // Project Jade (goal 28): a middle faces the middle
                     diagonalBattler = GetPartnerBattler(diagonalBattler);
 
                 // Imposter only activates when the battler first switches in
@@ -3092,17 +3259,26 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_CURIOUS_MEDICINE:
-            if (shouldAbilityTrigger
-             && IsDoubleBattle()
-             && IsBattlerAlive(GetPartnerBattler(battler))
-             && TryResetBattlerStatChanges(GetPartnerBattler(battler)))
+        {
+            // Project Jade (goal 28): every neighbouring ally; the message names the first
+            enum BattlerId medicated = MAX_BATTLERS_COUNT;
+            if (shouldAbilityTrigger && IsDoubleBattle())
             {
-                gEffectBattler = GetPartnerBattler(battler);
+                FOR_EACH_ADJACENT_ALLY(battler, ally)
+                {
+                    if (IsBattlerAlive(ally) && TryResetBattlerStatChanges(ally) && medicated == MAX_BATTLERS_COUNT)
+                        medicated = ally;
+                }
+            }
+            if (medicated != MAX_BATTLERS_COUNT)
+            {
+                gEffectBattler = medicated;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_CURIOUS_MEDICINE;
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);
                 effect++;
             }
             break;
+        }
         case ABILITY_PASTEL_VEIL:
             if (shouldAbilityTrigger)
             {
@@ -3117,7 +3293,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             {
                 struct DamageContext ctx = {0};
                 uq4_12_t modifier = UQ_4_12(1.0);
-                for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+                for (i = 0; i < BATTLER_SLOTS_COUNT; i++)
                 {
                     if (IsBattlerAlive(i) && !IsBattlerAlly(i, battler))
                     {
@@ -3656,13 +3832,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 break;
             case ABILITY_HEALER:
-                gBattleScripting.battler = GetPartnerBattler(battler);
-                if (IsBattlerAlive(gBattleScripting.battler)
-                 && gBattleMons[gBattleScripting.battler].status1 & STATUS1_ANY
-                 && RandomPercentage(RNG_HEALER, 30))
+                FOR_EACH_ADJACENT_ALLY(battler, ally) // Project Jade (goal 28): either neighbouring ally in a triple battle
                 {
-                    BattleScriptCall(BattleScript_HealerActivates);
-                    effect++;
+                    gBattleScripting.battler = ally;
+                    if (IsBattlerAlive(gBattleScripting.battler)
+                     && gBattleMons[gBattleScripting.battler].status1 & STATUS1_ANY
+                     && RandomPercentage(RNG_HEALER, 30))
+                    {
+                        BattleScriptCall(BattleScript_HealerActivates);
+                        effect++;
+                        break;
+                    }
                 }
                 break;
             case ABILITY_BALL_FETCH:
@@ -4475,7 +4655,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 // For spread moves, Magician prioritizes opponents over allies.
                 u32 magicianTargets = (numFoeMagicianTargets != 0) ? foeMagicianTargets : allyMagicianTargets;
                 u32 numMagicianTargets = (numFoeMagicianTargets != 0) ? numFoeMagicianTargets : numAllyMagicianTargets;
-                enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3};
+                enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3, 4, 5}; // Project Jade (goal 28)
 
                 if (numMagicianTargets > 1)
                     SortBattlersBySpeed(battlers, (gFieldStatuses & STATUS_FIELD_TRICK_ROOM) != 0);
@@ -4707,6 +4887,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         {
         case ABILITY_COMMANDER:
             if (IsBattlerAlive(partner)
+             && !IsTripleBattle() // Project Jade (goal 28): doubles only, as in Scarlet and Violet's rules
              && !HasPartnerTrainer(battler)
              && gBattleStruct->battlerState[partner].commanderSpecies == SPECIES_NONE
              && gBattleMons[partner].species == SPECIES_DONDOZO
@@ -4738,6 +4919,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_HOSPITALITY:
+            if (IsTripleBattle()) // Project Jade (goal 28): a neighbouring ally that can be healed
+            {
+                FOR_EACH_ADJACENT_ALLY(battler, ally)
+                {
+                    partner = ally;
+                    if (IsBattlerAlive(ally) && !gBattleMons[ally].volatiles.healBlockTimer && gBattleMons[ally].hp < gBattleMons[ally].maxHP)
+                        break;
+                }
+            }
             if (shouldAbilityTrigger
              && IsDoubleBattle()
              && !gBattleMons[partner].volatiles.healBlockTimer
@@ -4752,6 +4942,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_COSTAR:
+            if (IsTripleBattle()) // Project Jade (goal 28): a neighbouring ally with changes to copy
+            {
+                FOR_EACH_ADJACENT_ALLY(battler, ally)
+                {
+                    partner = ally;
+                    if (IsBattlerAlive(ally) && BattlerHasCopyableChanges(ally))
+                        break;
+                }
+            }
             if (shouldAbilityTrigger
              && IsDoubleBattle()
              && IsBattlerAlive(partner)
@@ -5101,10 +5300,12 @@ u32 IsAbilityOnSide(enum BattlerId battler, enum Ability ability)
 {
     if (IsBattlerAlive(battler) && GetBattlerAbility(battler) == ability)
         return battler + 1;
-    else if (IsBattlerAlive(GetPartnerBattler(battler)) && GetBattlerAbility(GetPartnerBattler(battler)) == ability)
-        return GetPartnerBattler(battler) + 1;
-    else
-        return 0;
+    FOR_EACH_ALLY(battler, ally) // Project Jade (goal 28): either ally in a triple battle
+    {
+        if (IsBattlerAlive(ally) && GetBattlerAbility(ally) == ability)
+            return ally + 1;
+    }
+    return 0;
 }
 
 u32 IsAbilityOnField(enum Ability ability)
@@ -5689,7 +5890,13 @@ u32 SetRandomTarget(enum BattlerId battlerAtk)
         [B_SIDE_OPPONENT] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT},
     };
 
-    if (IsDoubleBattle())
+    if (IsTripleBattle()) // Project Jade (goal 28): a random living neighbouring foe
+    {
+        target = GetTripleReachableFoe(battlerAtk, MOVE_NONE, TRUE);
+        if (target == MAX_BATTLERS_COUNT)
+            target = GetBattlerAtPosition(targets[GetBattlerSide(battlerAtk)][0]);
+    }
+    else if (IsDoubleBattle())
     {
         target = GetBattlerAtPosition(targets[GetBattlerSide(battlerAtk)][RandomUniform(RNG_RANDOM_TARGET, 0, 1)]);
         if (!IsBattlerAlive(target))
@@ -5718,7 +5925,8 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
     case TARGET_OPPONENT:
     case TARGET_RANDOM:
         side = (GetBattlerSide(gBattlerAttacker) ^ BIT_SIDE);
-        if (IsAffectedByFollowMe(gBattlerAttacker, side, move))
+        if (IsAffectedByFollowMe(gBattlerAttacker, side, move)
+         && CanMoveReachBattler(gBattlerAttacker, gSideTimers[side].followmeTarget, move)) // Project Jade (goal 28)
             targetBattler = gSideTimers[side].followmeTarget;
         else
             targetBattler = SetRandomTarget(gBattlerAttacker);
@@ -5727,14 +5935,20 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
     case TARGET_BOTH:
     case TARGET_FOES_AND_ALLY:
         targetBattler = GetBattlerLeftFoe(gBattlerAttacker);
-        if (IsDoubleBattle() && !IsBattlerAlive(targetBattler))
+        if (IsTripleBattle()) // Project Jade (goal 28)
+        {
+            enum BattlerId foe = GetTripleReachableFoe(gBattlerAttacker, move, FALSE);
+            if (foe < MAX_BATTLERS_COUNT)
+                targetBattler = foe;
+        }
+        else if (IsDoubleBattle() && !IsBattlerAlive(targetBattler))
             targetBattler ^= BIT_FLANK;
         break;
     case TARGET_OPPONENTS_FIELD:
         targetBattler = GetBattlerLeftFoe(gBattlerAttacker);
         break;
     case TARGET_USER_OR_ALLY:
-        if (!IsBattlerAlive(GetPartnerBattler(gBattlerAttacker)))
+        if (IsTripleBattle() || !IsBattlerAlive(GetPartnerBattler(gBattlerAttacker))) // Project Jade (goal 28): the user in a triple
             targetBattler = gBattlerAttacker;
         break;
     case TARGET_USER:
@@ -5742,7 +5956,13 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
         targetBattler = gBattlerAttacker;
         break;
     case TARGET_ALLY:
-        if (IsBattlerAlive(GetPartnerBattler(gBattlerAttacker)))
+        if (IsTripleBattle()) // Project Jade (goal 28)
+        {
+            targetBattler = GetTripleAdjacentAlly(gBattlerAttacker, MAX_BATTLERS_COUNT);
+            if (targetBattler == MAX_BATTLERS_COUNT)
+                targetBattler = gBattlerAttacker;
+        }
+        else if (IsBattlerAlive(GetPartnerBattler(gBattlerAttacker)))
             targetBattler = GetPartnerBattler(gBattlerAttacker);
         else
             targetBattler = gBattlerAttacker;
@@ -5955,8 +6175,14 @@ bool32 IsMoveMakingContact(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
 static inline bool32 IsSideProtected(enum BattlerId battler, enum ProtectMethod method)
 {
-    return gProtectStructs[battler].protected == method
-        || gProtectStructs[GetPartnerBattler(battler)].protected == method;
+    if (gProtectStructs[battler].protected == method)
+        return TRUE;
+    FOR_EACH_ALLY(battler, ally) // Project Jade (goal 28)
+    {
+        if (gProtectStructs[ally].protected == method)
+            return TRUE;
+    }
+    return FALSE;
 }
 
 static bool32 IsCraftyShieldProtected(u32 battlerAtk, u32 battlerDef, u32 move)
@@ -5981,8 +6207,13 @@ static bool32 IsCraftyShieldProtected(u32 battlerAtk, u32 battlerDef, u32 move)
 
 bool32 IsBattlerProtected(struct BattleCalcValues *cv)
 {
-    if (gProtectStructs[cv->battlerDef].protected == PROTECT_NONE
-     && gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected == PROTECT_NONE)
+    bool32 anyProtected = gProtectStructs[cv->battlerDef].protected != PROTECT_NONE;
+    FOR_EACH_ALLY(cv->battlerDef, ally) // Project Jade (goal 28)
+    {
+        if (gProtectStructs[ally].protected != PROTECT_NONE)
+            anyProtected = TRUE;
+    }
+    if (!anyProtected)
         return FALSE;
 
     if (GetMoveEffect(cv->move) == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
@@ -6201,7 +6432,24 @@ bool32 BattlerHasCopyableChanges(enum BattlerId battler)
 
 u32 GetMoveTargetCount(struct DamageContext *ctx)
 {
-    switch (GetBattlerMoveTargetType(ctx->battlerAtk, ctx->move))
+    enum MoveTarget moveTarget = GetBattlerMoveTargetType(ctx->battlerAtk, ctx->move);
+
+    // Project Jade (goal 28): in a triple battle a spread move hits the living neighbours only.
+    if (IsTripleBattle() && (moveTarget == TARGET_BOTH || moveTarget == TARGET_FOES_AND_ALLY))
+    {
+        u32 count = 0;
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            if (battler == ctx->battlerAtk || !IsBattlerAlive(battler) || !AreBattlersAdjacent(ctx->battlerAtk, battler))
+                continue;
+            if (moveTarget == TARGET_BOTH && IsBattlerAlly(ctx->battlerAtk, battler))
+                continue;
+            count++;
+        }
+        return count;
+    }
+
+    switch (moveTarget)
     {
     case TARGET_BOTH:
         return CountTrue(
@@ -6817,22 +7065,25 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
 
     }
 
-    // attacker partner's abilities
-    switch (ctx->abilities[GetPartnerBattler(battlerAtk)])
+    // attacker partner's abilities (Project Jade, goal 28: each ally's, in a triple battle two)
+    FOR_EACH_ALLY(battlerAtk, ally)
     {
-    case ABILITY_BATTERY:
-        if (IsBattleMoveSpecial(move))
+        switch (ctx->abilities[ally])
+        {
+        case ABILITY_BATTERY:
+            if (IsBattleMoveSpecial(move))
+                modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+            break;
+        case ABILITY_POWER_SPOT:
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
-        break;
-    case ABILITY_POWER_SPOT:
-        modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
-        break;
-    case ABILITY_STEELY_SPIRIT:
-        if (moveType == TYPE_STEEL)
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-        break;
-    default:
-        break;
+            break;
+        case ABILITY_STEELY_SPIRIT:
+            if (moveType == TYPE_STEEL)
+                modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+            break;
+        default:
+            break;
+        }
     }
 
     // target's abilities
@@ -7086,19 +7337,31 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case ABILITY_PLUS:
         if (IsBattleMoveSpecial(move))
         {
-            enum Ability partnerAbility = ctx->abilities[GetPartnerBattler(battlerAtk)];
-            if (partnerAbility == ABILITY_MINUS
-            || (B_PLUS_MINUS_INTERACTION >= GEN_5 && partnerAbility == ABILITY_PLUS))
-                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+            FOR_EACH_ALLY(battlerAtk, ally) // Project Jade (goal 28): any ally
+            {
+                enum Ability partnerAbility = ctx->abilities[ally];
+                if (partnerAbility == ABILITY_MINUS
+                || (B_PLUS_MINUS_INTERACTION >= GEN_5 && partnerAbility == ABILITY_PLUS))
+                {
+                    modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+                    break;
+                }
+            }
         }
         break;
     case ABILITY_MINUS:
         if (IsBattleMoveSpecial(move))
         {
-            enum Ability partnerAbility = ctx->abilities[GetPartnerBattler(battlerAtk)];
-            if (partnerAbility == ABILITY_PLUS
-            || (B_PLUS_MINUS_INTERACTION >= GEN_5 && partnerAbility == ABILITY_MINUS))
-                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+            FOR_EACH_ALLY(battlerAtk, ally) // Project Jade (goal 28): any ally
+            {
+                enum Ability partnerAbility = ctx->abilities[ally];
+                if (partnerAbility == ABILITY_PLUS
+                || (B_PLUS_MINUS_INTERACTION >= GEN_5 && partnerAbility == ABILITY_MINUS))
+                {
+                    modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+                    break;
+                }
+            }
         }
         break;
     case ABILITY_FLOWER_GIFT:
@@ -7189,15 +7452,18 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         break;
     }
 
-    // ally's abilities
-    switch (ctx->abilities[GetPartnerBattler(battlerAtk)])
+    // ally's abilities (Project Jade, goal 28: each ally's)
+    FOR_EACH_ALLY(battlerAtk, ally)
     {
-    case ABILITY_FLOWER_GIFT:
-        if (gBattleMons[GetPartnerBattler(battlerAtk)].species == SPECIES_CHERRIM_SUNSHINE && IsBattlerWeatherAffected(ctx->holdEffects[GetPartnerBattler(battlerAtk)], ctx->weather, B_WEATHER_SUN) && IsBattleMovePhysical(move))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-        break;
-    default:
-        break;
+        switch (ctx->abilities[ally])
+        {
+        case ABILITY_FLOWER_GIFT:
+            if (gBattleMons[ally].species == SPECIES_CHERRIM_SUNSHINE && IsBattlerWeatherAffected(ctx->holdEffects[ally], ctx->weather, B_WEATHER_SUN) && IsBattleMovePhysical(move))
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+            break;
+        default:
+            break;
+        }
     }
 
     // Ruin field effects
@@ -7372,16 +7638,19 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         break;
     }
 
-    // ally's abilities
-    switch (ctx->abilities[GetPartnerBattler(battlerDef)])
+    // ally's abilities (Project Jade, goal 28: each ally's)
+    FOR_EACH_ALLY(battlerDef, ally)
     {
-    case ABILITY_FLOWER_GIFT:
-        if (gBattleMons[GetPartnerBattler(battlerDef)].species == SPECIES_CHERRIM_SUNSHINE
-         && IsBattlerWeatherAffected(ctx->holdEffects[GetPartnerBattler(battlerDef)], ctx->weather, B_WEATHER_SUN) && !usesDefStat)
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-        break;
-    default:
-        break;
+        switch (ctx->abilities[ally])
+        {
+        case ABILITY_FLOWER_GIFT:
+            if (gBattleMons[ally].species == SPECIES_CHERRIM_SUNSHINE
+             && IsBattlerWeatherAffected(ctx->holdEffects[ally], ctx->weather, B_WEATHER_SUN) && !usesDefStat)
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+            break;
+        default:
+            break;
+        }
     }
 
     // Ruin field effects
@@ -7723,22 +7992,24 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
 
 static inline uq4_12_t GetDefenderPartnerAbilitiesModifier(struct DamageContext *ctx)
 {
-    enum BattlerId battlerDefPartner = GetPartnerBattler(ctx->battlerDef);
-    if (!IsBattlerAlive(battlerDefPartner))
-        return UQ_4_12(1.0);
+    uq4_12_t modifier = UQ_4_12(1.0);
 
-    switch (ctx->abilities[battlerDefPartner])
+    FOR_EACH_ALLY(ctx->battlerDef, battlerDefPartner) // Project Jade (goal 28): each ally's Friend Guard
     {
-    case ABILITY_FRIEND_GUARD:
-    {
-        if (ctx->battlerAtk != ctx->battlerDef) // Friend Guard doesn't reduce Confusion damage
-            return UQ_4_12(0.75);
-        break;
+        if (!IsBattlerAlive(battlerDefPartner))
+            continue;
+
+        switch (ctx->abilities[battlerDefPartner])
+        {
+        case ABILITY_FRIEND_GUARD:
+            if (ctx->battlerAtk != ctx->battlerDef) // Friend Guard doesn't reduce Confusion damage
+                modifier = uq4_12_multiply(modifier, UQ_4_12(0.75));
+            break;
+        default:
+            break;
+        }
     }
-    default:
-        break;
-    }
-    return UQ_4_12(1.0);
+    return modifier;
 }
 
 static inline uq4_12_t GetAttackerItemsModifier(enum BattlerId battlerAtk, uq4_12_t typeEffectivenessModifier, enum HoldEffect holdEffectAtk)
@@ -8494,7 +8765,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
     }
 
     if (((ctx->abilities[ctx->battlerDef] == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && !isPresentHealing)
-        || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
+        || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef != ctx->battlerAtk && IsBattlerAlly(ctx->battlerDef, ctx->battlerAtk))) // Project Jade (goal 28): any ally
         && GetMovePower(ctx->move) != 0)
     {
         modifier = UQ_4_12(0.0);
@@ -9135,7 +9406,16 @@ enum PartySlot GetIllusionMonPartyId(struct Pokemon *party, struct Pokemon *mon,
             enum Species species = GetMonData(&party[id], MON_DATA_SPECIES);
             if (species == SPECIES_TERAPAGOS_STELLAR || (species >= SPECIES_OGERPON_TEAL_TERA && species <= SPECIES_OGERPON_CORNERSTONE_TERA))
                 continue;
-            if (&party[id] != mon && &party[id] != partnerMon)
+            bool32 isAllyOut = FALSE; // Project Jade (goal 28): in a triple battle, either ally
+            if (IsTripleBattle())
+            {
+                FOR_EACH_ALLY(battler, ally)
+                {
+                    if (IsBattlerAlive(ally) && &party[id] == GetBattlerMon(ally))
+                        isAllyOut = TRUE;
+                }
+            }
+            if (&party[id] != mon && &party[id] != partnerMon && !isAllyOut)
                 return (enum PartySlot)id;
             else // If this Pokémon or its partner is last in the party, ignore Illusion.
                 return PARTY_SLOT_NONE;
@@ -10107,6 +10387,7 @@ void SetShellSideArmCategory(void)
 bool32 CanTargetPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     return (IsDoubleBattle()
+         && !IsTripleBattle() // Project Jade (goal 28): Dragon Darts hits its one target twice in a triple battle
          && IsBattlerAlive(GetPartnerBattler(battlerDef))
          && battlerDef != GetPartnerBattler(battlerAtk));
 }
@@ -10418,7 +10699,7 @@ bool32 TrySwitchInEjectPack(enum EjectPackTiming timing)
     if (numEjectPackBattlers == 0)
         return FALSE;
 
-    enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3};
+    enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3, 4, 5}; // Project Jade (goal 28)
     if (numEjectPackBattlers > 1)
         SortBattlersBySpeed(battlers, FALSE);
 
@@ -10477,19 +10758,44 @@ bool32 TryTriggerSymbiosis(enum BattlerId battler, u32 ally)
         && IsBattlerAlive(ally);
 }
 
+// Project Jade (goal 28): the ally of battler out with that slot of the party (alive or not), or MAX_BATTLERS_COUNT.
+enum BattlerId GetAllyWithPartySlot(enum BattlerId battler, u32 slot)
+{
+    FOR_EACH_ALLY(battler, ally)
+    {
+        if (gBattlerPartyIndexes[ally] == slot && BattlersShareParty(battler, ally))
+            return ally;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
+// Project Jade (goal 28): the ally whose Symbiosis would give battler an item; in a triple battle either. If none, the
+// partner (so TryTriggerSymbiosis is FALSE for it, as before).
+enum BattlerId GetSymbiosisAlly(enum BattlerId battler)
+{
+    FOR_EACH_ALLY(battler, ally)
+    {
+        if (TryTriggerSymbiosis(battler, ally))
+            return ally;
+    }
+    return GetPartnerBattler(battler);
+}
+
 // itemId represents the item that was removed, not the item being given.
 bool32 TrySymbiosis(enum BattlerId battler, enum Item itemId, const u8 *nextInstr)
 {
+    enum BattlerId symbiosisAlly = GetSymbiosisAlly(battler); // Project Jade (goal 28)
+
     if (GetItemHoldEffect(itemId) != HOLD_EFFECT_EJECT_BUTTON
      && GetItemHoldEffect(itemId) != HOLD_EFFECT_EJECT_PACK
      && (GetConfig(B_SYMBIOSIS_GEMS) < GEN_7 || !(gSpecialStatuses[battler].gemBoost))
      && !gSpecialStatuses[battler].berryReduced //Fling and damage-reducing berries are handled separately.
-     && TryTriggerSymbiosis(battler, GetPartnerBattler(battler)))
+     && TryTriggerSymbiosis(battler, symbiosisAlly))
     {
-        BestowItem(GetPartnerBattler(battler), battler);
-        gLastUsedAbility = gBattleMons[GetPartnerBattler(battler)].ability;
+        BestowItem(symbiosisAlly, battler);
+        gLastUsedAbility = gBattleMons[symbiosisAlly].ability;
         gEffectBattler = battler;
-        gBattleScripting.battler = gBattlerAbility = GetPartnerBattler(battler);
+        gBattleScripting.battler = gBattlerAbility = symbiosisAlly;
         if (nextInstr == NULL)
             BattleScriptPushCursor();
         else
@@ -10866,16 +11172,18 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         break;
     }
 
-    // Attacker's ally's ability
-    enum BattlerId atkAlly = GetPartnerBattler(battlerAtk);
-    switch (cv->abilities[atkAlly])
+    // Attacker's ally's ability (Project Jade, goal 28: each ally's)
+    FOR_EACH_ALLY(battlerAtk, atkAlly)
     {
-    case ABILITY_VICTORY_STAR:
-        if (IsBattlerAlive(atkAlly))
-            calc = (calc * 110) / 100; // 1.1 ally's victory star boost
-        break;
-    default:
-        break;
+        switch (cv->abilities[atkAlly])
+        {
+        case ABILITY_VICTORY_STAR:
+            if (IsBattlerAlive(atkAlly))
+                calc = (calc * 110) / 100; // 1.1 ally's victory star boost
+            break;
+        default:
+            break;
+        }
     }
 
     if (MoveDecreasesAccIfUserNotSameType(cv->move) && !IS_BATTLER_OF_TYPE(battlerAtk, GetBattleMoveType(cv->move)))
@@ -11077,8 +11385,11 @@ static bool32 IsOpposingSideEmpty(enum BattlerId battler)
     if (!IsDoubleBattle())
         return TRUE;
 
-    if (IsBattlerAlive(GetPartnerBattler(oppositeBattler)))
-        return FALSE;
+    FOR_EACH_ALLY(oppositeBattler, foe) // Project Jade (goal 28)
+    {
+        if (IsBattlerAlive(foe))
+            return FALSE;
+    }
     return TRUE;
 }
 
@@ -11416,6 +11727,37 @@ void SetOrClearRageVolatile(void)
 
 enum BattlerId GetTargetBySlot(enum BattlerId battlerAtk, u32 slot)
 {
+    // Project Jade (goal 28): in a triple battle, the user, its allies, then the foes (left, right, middle).
+    if (IsTripleBattle())
+    {
+        enum BattlerPosition position = GetBattlerPosition(battlerAtk);
+        u32 side = position & BIT_SIDE;
+        enum BattlerId partner = GetPartnerBattler(battlerAtk);
+
+        switch (slot)
+        {
+        case 0:
+            return battlerAtk;
+        case 1:
+            return partner;
+        case 2:
+            for (enum BattlerPosition ally = side; ally < MAX_POSITION_COUNT; ally += 2)
+            {
+                enum BattlerId battler = GetBattlerAtPosition(ally);
+                if (battler != battlerAtk && battler != partner)
+                    return battler;
+            }
+            break;
+        case 3:
+            return GetBattlerLeftFoe(battlerAtk);
+        case 4:
+            return GetBattlerRightFoe(battlerAtk);
+        case 5:
+            return GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE | (side ^ BIT_SIDE));
+        }
+        errorf("Illegal slot");
+        return B_BATTLER_0;
+    }
     if (IsDoubleBattle())
     {
         switch (slot)

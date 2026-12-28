@@ -7706,8 +7706,18 @@ static bool8 TrySwitchInPokemon(void)
     }
 
     // Check menu slot is not already being sent out
-    if (BattlersShareParty(battler, GetPartnerBattler(battler))
-     && battlePartyId == gBattleStruct->prevSelectedPartySlot)
+    bool32 isChosenByAlly = FALSE;
+    if (IsTripleBattle()) // Project Jade (goal 28): by either ally that fainted alongside
+    {
+        FOR_EACH_ALLY(battler, ally)
+        {
+            if (gSpecialStatuses[ally].faintedHasReplacement && gBattleStruct->monToSwitchIntoId[ally] == battlePartyId)
+                isChosenByAlly = TRUE;
+        }
+    }
+    if (isChosenByAlly
+     || (BattlersShareParty(battler, GetPartnerBattler(battler))
+      && battlePartyId == gBattleStruct->prevSelectedPartySlot))
     {
         GetMonNickname(mon, gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_PkmnAlreadySelected);

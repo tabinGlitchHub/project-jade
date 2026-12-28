@@ -93,8 +93,8 @@ struct ProtectStruct
     u32 padding1:4;
     // End of 32-bit bitfield
     u16 helpingHand:3;
-    u16 revengeDoubled:4;
-    u16 padding2:9;
+    u16 revengeDoubled:6; // Project Jade (goal 28): a battler mask, six for triple battles
+    u16 padding2:7;
     // End of 16-bit bitfield
     u16 physicalDmg;
     u16 specialDmg;
@@ -270,9 +270,9 @@ struct AiLogicData
     u32 switchInCalc:1; // Indicates if we're doing switch in calcs, this is purely for Retaliate damage calcs
     u32 partnerMoveSimulation:1;
     u32 reverseBattlerLogicOrder:1;
-    u32 dragonDartsHitsBothTarget:4;
-    u32 battlerMovesScored:4; // Bitmask of battlers that have completed move scoring this turn, so a battler can check whether its ally has already committed to a chosen move regardless of AI processing order
-    u32 padding2:9;
+    u32 dragonDartsHitsBothTarget:6; // Project Jade (goal 28): battler masks, six for triple battles
+    u32 battlerMovesScored:6; // Bitmask of battlers that have completed move scoring this turn, so a battler can check whether its ally has already committed to a chosen move regardless of AI processing order
+    u32 padding2:5;
 };
 
 struct AiThinkingStruct
@@ -641,7 +641,7 @@ struct BattleStruct
     u8 stateIdAfterSelScript[MAX_BATTLERS_COUNT];
     enum PartySlot prevSelectedPartySlot;
     u8 stringMoveType;
-    u8 palaceFlags; // First 4 bits are "is <= 50% HP and not asleep" for each battler, last 4 bits are selected moves to pass to AI
+    u16 palaceFlags; // Project Jade (goal 28): u16 for six battlers. First 4 bits are "is <= 50% HP and not asleep" for each battler, last 4 bits are selected moves to pass to AI
     u8 recordedActionSet; // related to choosing Pokémon?
     u8 wallyBattleState;
     u8 wallyMovesState;
@@ -724,7 +724,7 @@ struct BattleStruct
     s32 aiDelayFrames; // Number of frames it took to choose an action.
     s32 aiDelayCycles; // Number of cycles it took to choose an action.
     u8 shellSideArmCategory[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT];
-    u8 speedTieBreaks; // MAX_BATTLERS_COUNT! values.
+    u16 speedTieBreaks; // MAX_BATTLERS_COUNT! values (Project Jade, goal 28: 720 in a triple battle, so u16)
     u32 stellarBoostFlags[MAX_BATTLE_TRAINERS]; // bitfield
     struct SleepClause monCausingSleepClause[NUM_BATTLE_SIDES]; // Stores which Pokémon on a given side is causing Sleep Clause to be active as the mon's index in the party
     u8 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Move Resolution
@@ -1137,11 +1137,18 @@ struct Pokemon* GetBattlerMon(enum BattlerId battler);
 
 enum BattlerId GetBattlerAtPosition(enum BattlerPosition position);
 enum BattlerId GetPartnerBattler(enum BattlerId battler);
+enum BattlerId GetChooserNextTo(enum BattlerId battler, bool32 after); // Project Jade (goal 28)
 enum BattlerId GetOppositeBattler(enum BattlerId battler);
 enum BattlerPosition GetPartnerPosition(enum BattlerPosition position);
 enum BattlerPosition GetOppositePosition(enum BattlerPosition position);
 enum BattlerId GetBattlerLeftFoe(enum BattlerId battler);
 enum BattlerId GetBattlerRightFoe(enum BattlerId battler);
+bool32 AreBattlersAdjacent(enum BattlerId battler1, enum BattlerId battler2); // Project Jade (goal 28)
+bool32 IsLongRangeMove(enum Move move); // Project Jade (goal 28)
+bool32 CanMoveReachBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move); // Project Jade (goal 28)
+enum BattlerId GetTripleReachableFoe(enum BattlerId battlerAtk, enum Move move, bool32 random); // Project Jade (goal 28)
+bool32 CanMoveTargetReachBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum MoveTarget moveTarget);
+enum BattlerId GetTripleAdjacentAlly(enum BattlerId battlerAtk, enum BattlerId chosen);
 enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget moveTarget);
 bool32 IsHalfTeamMultiBattle(void);
 bool32 IsFullTeamMultiBattle(void);
@@ -1253,6 +1260,61 @@ static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId bat
 static inline bool32 IsDoubleBattle(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_TWO_OPPONENTS) != 0;
+}
+
+// Project Jade (goal 28): three a side. IsDoubleBattle() is TRUE in one too.
+static inline bool32 IsTripleBattle(void)
+{
+    return HasAnyBattleFlags(BATTLE_TYPE_TRIPLE) != 0;
+}
+
+// Project Jade (goal 28): the allies of battler, for FOR_EACH_ALLY. Outside a triple battle there is only the partner.
+// The AI runs these in every damage guess, and ai_thinking_time.c counts its frames: keep them cheap.
+static inline enum BattlerId GetFirstAlly(enum BattlerId battler)
+{
+    if (!IsTripleBattle())
+    {
+        // Battler ids keep the flank of their positions (link battles only swap the sides), so outside link battles
+        // the partner is the id with the other flank: cheaper than GetPartnerBattler's search.
+        enum BattlerId partner = HasAnyBattleFlags(BATTLE_TYPE_LINK) ? GetPartnerBattler(battler) : (battler ^ BIT_FLANK);
+        return partner < gBattlersCount ? partner : MAX_BATTLERS_COUNT;
+    }
+    for (enum BattlerId ally = 0; ally < gBattlersCount; ally++)
+    {
+        if (ally != battler && IsBattlerAlly(battler, ally))
+            return ally;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
+static inline enum BattlerId GetNextAlly(enum BattlerId battler, enum BattlerId after)
+{
+    if (!IsTripleBattle())
+        return MAX_BATTLERS_COUNT;
+    for (enum BattlerId ally = after + 1; ally < gBattlersCount; ally++)
+    {
+        if (ally != battler && IsBattlerAlly(battler, ally))
+            return ally;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
+// Each ally of battler, never battler itself: the partner in a double battle, the other two in a triple battle, none in
+// a single. A loop head: FOR_EACH_ALLY(battler, ally) { ... } (break and continue work).
+#define FOR_EACH_ALLY(battler, ally) \
+    for (enum BattlerId ally = GetFirstAlly(battler); ally < MAX_BATTLERS_COUNT; ally = GetNextAlly((battler), ally))
+// The same, only neighbours (in a triple battle the two edges of a side aren't).
+#define FOR_EACH_ADJACENT_ALLY(battler, ally) \
+    FOR_EACH_ALLY(battler, ally) \
+        if (IsTripleBattle() && !AreBattlersAdjacent((battler), ally)) {} else
+
+// The battler slots a battle can use: 6 in a triple battle, else 4 (as before goal 28; singles leave 2 and 3 absent).
+#define BATTLER_SLOTS_COUNT (IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT)
+
+// HITMARKER_FAINTED bits as one mask, bit n for battler n.
+static inline u32 GetFaintedHitMarkerBits(void)
+{
+    return ((gHitMarker >> 28) & 0xF) | ((gHitMarker >> 22) & 0x30);
 }
 
 static inline bool32 IsMoveValid(enum Move move)

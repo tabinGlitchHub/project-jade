@@ -396,13 +396,13 @@ static enum FieldEffectOutcome BenefitsFromMistyTerrain(enum BattlerId battler)
         return FIELD_EFFECT_POSITIVE;
 
     if (HasBattlerTerrainBoostMove(battler, B_TERRAIN_MISTY)
-     || HasBattlerTerrainBoostMove(GetPartnerBattler(battler), B_TERRAIN_MISTY))
+     || HasBattlerTerrainBoostMove(GetAIPartnerBattler(battler), B_TERRAIN_MISTY))
         return FIELD_EFFECT_POSITIVE;
 
     bool32 grounded = AI_IsBattlerGrounded(battler);
     bool32 allyGrounded = FALSE;
     if (HasPartner(battler))
-        allyGrounded = AI_IsBattlerGrounded(GetPartnerBattler(battler));
+        allyGrounded = AI_IsBattlerGrounded(GetAIPartnerBattler(battler));
 
     if ((HasMoveWithEffect(GetBattlerLeftFoe(battler), EFFECT_REST) && AI_IsBattlerGrounded(GetBattlerLeftFoe(battler)))
      || (HasMoveWithEffect(GetBattlerRightFoe(battler), EFFECT_REST) && AI_IsBattlerGrounded(GetBattlerRightFoe(battler))))
@@ -430,13 +430,13 @@ static enum FieldEffectOutcome BenefitsFromPsychicTerrain(enum BattlerId battler
         return FIELD_EFFECT_POSITIVE;
 
     if (HasBattlerTerrainBoostMove(battler, B_TERRAIN_PSYCHIC)
-     || HasBattlerTerrainBoostMove(GetPartnerBattler(battler), B_TERRAIN_PSYCHIC))
+     || HasBattlerTerrainBoostMove(GetAIPartnerBattler(battler), B_TERRAIN_PSYCHIC))
         return FIELD_EFFECT_POSITIVE;
 
     bool32 grounded = AI_IsBattlerGrounded(battler);
     bool32 allyGrounded = FALSE;
     if (HasPartner(battler))
-        allyGrounded = AI_IsBattlerGrounded(GetPartnerBattler(battler));
+        allyGrounded = AI_IsBattlerGrounded(GetAIPartnerBattler(battler));
 
     // don't bother if we're not grounded
     if (grounded || allyGrounded)
@@ -546,7 +546,7 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
              || HasBattlerSideMoveWithEffect(battlerDef, EFFECT_SOLAR_BEAM)
              || HasBattlerSideMoveWithEffect(battlerDef, EFFECT_MOONLIGHT))
                 score += WEAK_EFFECT;
-            if (HasDamagingMoveOfType(battlerDef, TYPE_FIRE) || HasDamagingMoveOfType(GetPartnerBattler(battlerDef), TYPE_FIRE))
+            if (HasDamagingMoveOfType(battlerDef, TYPE_FIRE) || HasDamagingMoveOfType(GetAIPartnerBattler(battlerDef), TYPE_FIRE))
                 score += WEAK_EFFECT;
         }
         break;
@@ -559,9 +559,9 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
                 score += WEAK_EFFECT;
             if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_HEAT_ROCK)
                 score += WEAK_EFFECT;
-            if (HasDamagingMoveOfType(battlerDef, TYPE_WATER) || HasDamagingMoveOfType(GetPartnerBattler(battlerDef), TYPE_WATER))
+            if (HasDamagingMoveOfType(battlerDef, TYPE_WATER) || HasDamagingMoveOfType(GetAIPartnerBattler(battlerDef), TYPE_WATER))
                 score += WEAK_EFFECT;
-            if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
+            if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetAIPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
                 score += WEAK_EFFECT;
         }
         break;

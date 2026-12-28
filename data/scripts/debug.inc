@@ -1284,6 +1284,32 @@ Debug_EventScript_JadeKarpTest_Done::
 	release
 	end
 
+@ Project Jade (goal 28, G28-i): `jade.py play --triple`, one step right of Route 121's dark triple grass.
+Debug_EventScript_JadeTripleTest::
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_JadeTripleTest_Done
+	givemon SPECIES_COMBUSKEN, 32
+	givemon SPECIES_KIRLIA, 32
+	givemon SPECIES_MARSHTOMP, 32
+	givemon SPECIES_SWELLOW, 32
+	additem ITEM_POKE_BALL, 10
+	additem ITEM_POTION, 5
+	setvar VAR_ROUTE121_STATE, 1
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+Debug_EventScript_JadeTripleTest_Done::
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G19-i): `jade.py play --daycare`, below the Day-Care man on Route 117.
 Debug_EventScript_JadeDaycareTest::
 	getpartysize

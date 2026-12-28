@@ -50,8 +50,10 @@ void BXPY_SetupBattlers()
 
     if (!isDouble)
         gBattlersCount = 2;
+    else if (IsTripleBattle())
+        gBattlersCount = MAX_BATTLERS_COUNT; // Project Jade (goal 28)
     else
-        gBattlersCount = MAX_BATTLERS_COUNT;
+        gBattlersCount = DOUBLE_BATTLERS_COUNT;
 
     if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)
         || !isMulti

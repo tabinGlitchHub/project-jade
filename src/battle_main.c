@@ -590,7 +590,7 @@ static void CB2_InitBattleInternal(void)
     if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
         DrawBattleEntryBackground();
     FreeAllSpritePalettes();
-    gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
+    gReservedSpritePaletteCount = IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT; // Project Jade (goal 28)
     SetVBlankCallback(VBlankCB_Battle);
     SetUpBattleVarsAndBirchZigzagoon();
 
@@ -1389,7 +1389,7 @@ static void CB2_PreInitMultiBattle(void)
 {
     s32 i;
     u8 playerMultiplierId;
-    s32 numPlayers = MAX_BATTLERS_COUNT;
+    s32 numPlayers = MAX_LINK_PLAYERS; // Project Jade (goal 28): was MAX_BATTLERS_COUNT, the same 4
     u8 blockMask = 0xF;
     u32 *savedBattleTypeFlags;
     void (**savedCallback)(void);
@@ -1969,7 +1969,7 @@ void CB2_InitEndLinkBattle(void)
         DrawBattleEntryBackground();
         SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         FreeAllSpritePalettes();
-        gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
+        gReservedSpritePaletteCount = IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT; // Project Jade (goal 28)
         SetVBlankCallback(VBlankCB_Battle);
 
         // Show end Vs screen with battle results
@@ -2173,7 +2173,7 @@ static void CB2_InitAskRecordBattle(void)
     ResetSpriteData();
     ResetTasks();
     FreeAllSpritePalettes();
-    gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
+    gReservedSpritePaletteCount = IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT; // Project Jade (goal 28)
     SetVBlankCallback(VBlankCB_Battle);
     SetMainCallback2(CB2_AskRecordBattle);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
@@ -3246,6 +3246,14 @@ static void DoBattleIntro(void)
                     gBattleResults.lastOpponentSpecies = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
                 }
                 break;
+            case B_POSITION_OPPONENT_MIDDLE: // Project Jade (goal 28): wild mon 3 if alive; a trainer's is sent out later
+                if (!IsTrainerBattle() && IsBattlerAlive(battler))
+                {
+                    BtlController_EmitLoadMonSprite(battler, B_COMM_TO_CONTROLLER);
+                    MarkBattlerForControllerExec(battler);
+                    gBattleResults.lastOpponentSpecies = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
+                }
+                break;
             default:
                 break;
             }
@@ -3287,7 +3295,7 @@ static void DoBattleIntro(void)
                 }
             }
 
-            for (enum BattlerPosition position = B_POSITION_PLAYER_LEFT; position < MAX_POSITION_COUNT; position++)
+            for (enum BattlerPosition position = B_POSITION_PLAYER_LEFT; position < BATTLER_SLOTS_COUNT; position++) // Project Jade (goal 28): no middles outside triples
             {
                 if (position > B_POSITION_OPPONENT_LEFT && !BattleSideHasTwoTrainers(position & BIT_SIDE))
                     continue;
@@ -3435,6 +3443,25 @@ static void DoBattleIntro(void)
         }
         gBattleStruct->eventState.battleIntro++;
         break;
+    case BATTLE_INTRO_STATE_TRIPLE_SEND_OUT_MIDDLES:
+        // Project Jade (goal 28): the intro sends out the two edges of each side together; the middles come after, each
+        // like a Pokémon switching in (a wild one is already on the field).
+        if (!gBattleControllerExecFlags)
+        {
+            if (IsTripleBattle())
+            {
+                for (u32 side = 0; side < NUM_BATTLE_SIDES; side++)
+                {
+                    battler = GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE | side);
+                    if (battler >= gBattlersCount || !IsBattlerAlive(battler) || (side == B_SIDE_OPPONENT && !IsTrainerBattle()))
+                        continue;
+                    BtlController_EmitSwitchInAnim(battler, B_COMM_TO_CONTROLLER, gBattlerPartyIndexes[battler], FALSE, FALSE);
+                    MarkBattlerForControllerExec(battler);
+                }
+            }
+            gBattleStruct->eventState.battleIntro++;
+        }
+        break;
     case BATTLE_INTRO_STATE_SET_DEX_AND_BATTLE_VARS:
         if (!gBattleControllerExecFlags)
         {
@@ -3509,7 +3536,7 @@ static void TryDoEventsBeforeFirstTurn(void)
         }
         #endif // TESTING
 
-        gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
+        gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT) - 1); // Project Jade (goal 28)
         gBattleTurnCounter = 0;
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
@@ -3659,7 +3686,7 @@ void BattleTurnPassed(void)
 
 bool32 EndTurnEvents(void) // Called from Battle Script
 {
-    gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
+    gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(IsTripleBattle() ? MAX_BATTLERS_COUNT : DOUBLE_BATTLERS_COUNT) - 1); // Project Jade (goal 28)
 
     TurnValuesCleanUp(TRUE);
 
@@ -3844,6 +3871,35 @@ enum
     STATE_SELECTION_SCRIPT_MAY_RUN
 };
 
+// Project Jade (goal 28): who chooses an action before or after this battler on its side. In a triple battle the
+// order is left, middle, right, as on screen; in a double, left then right. Absent battlers are skipped.
+// MAX_BATTLERS_COUNT means none.
+enum BattlerId GetChooserNextTo(enum BattlerId battler, bool32 after)
+{
+    static const u8 sTripleOrder[] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_MIDDLE, B_POSITION_PLAYER_RIGHT};
+    static const u8 sDoubleOrder[] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT};
+    const u8 *order = IsTripleBattle() ? sTripleOrder : sDoubleOrder;
+    s32 count = IsTripleBattle() ? ARRAY_COUNT(sTripleOrder) : ARRAY_COUNT(sDoubleOrder);
+    enum BattlerPosition position = GetBattlerPosition(battler);
+    u32 side = position & BIT_SIDE;
+    s32 i, index = -1;
+
+    for (i = 0; i < count; i++)
+    {
+        if ((order[i] | side) == position)
+            index = i;
+    }
+    if (index < 0)
+        return MAX_BATTLERS_COUNT;
+    for (i = after ? index + 1 : index - 1; i >= 0 && i < count; i += after ? 1 : -1)
+    {
+        enum BattlerId other = GetBattlerAtPosition(order[i] | side);
+        if (other < gBattlersCount && !(gAbsentBattlerFlags & (1u << other)))
+            return other;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
 static void HandleTurnActionSelectionState(void)
 {
     s32 i;
@@ -3851,7 +3907,7 @@ static void HandleTurnActionSelectionState(void)
     gBattleCommunication[ACTIONS_CONFIRMED_COUNT] = 0;
     for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
     {
-        enum BattlerId battler = gAiLogicData->reverseBattlerLogicOrder ? GetPartnerBattler(battlerIndex) : battlerIndex;
+        enum BattlerId battler = (gAiLogicData->reverseBattlerLogicOrder && !IsTripleBattle()) ? GetPartnerBattler(battlerIndex) : battlerIndex;
         enum BattlerPosition position = GetBattlerPosition(battler);
         switch (gBattleCommunication[battler])
         {
@@ -3868,9 +3924,8 @@ static void HandleTurnActionSelectionState(void)
             ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
             if (HasAnyBattleFlags(BATTLE_TYPE_MULTI)
-                || (position & BIT_FLANK) == B_FLANK_LEFT
-                || gAbsentBattlerFlags & 1u << GetBattlerAtPosition(GetPartnerPosition(position))
-                || gBattleCommunication[GetBattlerAtPosition(GetPartnerPosition(position))] == STATE_WAIT_ACTION_CONFIRMED)
+                || GetChooserNextTo(battler, FALSE) == MAX_BATTLERS_COUNT
+                || gBattleCommunication[GetChooserNextTo(battler, FALSE)] == STATE_WAIT_ACTION_CONFIRMED)
             {
                 if (gAbsentBattlerFlags & 1u << battler || gBattleStruct->battlerState[battler].commandingDondozo)
                 {
@@ -4043,41 +4098,41 @@ static void HandleTurnActionSelectionState(void)
                     break;
                 case B_ACTION_CANCEL_PARTNER:
                     gBattleCommunication[battler] = STATE_WAIT_SET_BEFORE_ACTION;
-                    gBattleCommunication[GetPartnerBattler(battler)] = STATE_BEFORE_ACTION_CHOSEN;
+                    gBattleCommunication[GetChooserNextTo(battler, FALSE)] = STATE_BEFORE_ACTION_CHOSEN;
                     RecordedBattle_ClearBattlerAction(battler, 1);
-                    if (gBattleMons[GetPartnerBattler(battler)].volatiles.multipleTurns
-                        || gBattleMons[GetPartnerBattler(battler)].volatiles.rechargeTimer > 0)
+                    if (gBattleMons[GetChooserNextTo(battler, FALSE)].volatiles.multipleTurns
+                        || gBattleMons[GetChooserNextTo(battler, FALSE)].volatiles.rechargeTimer > 0)
                     {
                         BtlController_EmitEndBounceEffect(battler, B_COMM_TO_CONTROLLER);
                         MarkBattlerForControllerExec(battler);
                         return;
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_SWITCH)
+                    else if (gChosenActionByBattler[GetChooserNextTo(battler, FALSE)] == B_ACTION_SWITCH)
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 2);
+                        RecordedBattle_ClearBattlerAction(GetChooserNextTo(battler, FALSE), 2);
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_RUN)
+                    else if (gChosenActionByBattler[GetChooserNextTo(battler, FALSE)] == B_ACTION_RUN)
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(GetChooserNextTo(battler, FALSE), 1);
                     }
-                    else if (gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_USE_MOVE
-                             && (gProtectStructs[GetPartnerBattler(battler)].noValidMoves
-                                || gBattleMons[GetPartnerBattler(battler)].volatiles.encoredMove))
+                    else if (gChosenActionByBattler[GetChooserNextTo(battler, FALSE)] == B_ACTION_USE_MOVE
+                             && (gProtectStructs[GetChooserNextTo(battler, FALSE)].noValidMoves
+                                || gBattleMons[GetChooserNextTo(battler, FALSE)].volatiles.encoredMove))
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(GetChooserNextTo(battler, FALSE), 1);
                     }
                     else if (HasAnyBattleFlags(BATTLE_TYPE_PALACE)
-                             && gChosenActionByBattler[GetPartnerBattler(battler)] == B_ACTION_USE_MOVE)
+                             && gChosenActionByBattler[GetChooserNextTo(battler, FALSE)] == B_ACTION_USE_MOVE)
                     {
                         gRngValue = gBattlePalaceMoveSelectionRngValue;
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 1);
+                        RecordedBattle_ClearBattlerAction(GetChooserNextTo(battler, FALSE), 1);
                     }
                     else
                     {
-                        RecordedBattle_ClearBattlerAction(GetPartnerBattler(battler), 3);
+                        RecordedBattle_ClearBattlerAction(GetChooserNextTo(battler, FALSE), 3);
                     }
 
-                    gBattleStruct->gimmick.toActivate &= ~((1u << GetPartnerPosition(GetBattlerPosition(battler))));
+                    gBattleStruct->gimmick.toActivate &= ~(1u << GetChooserNextTo(battler, FALSE));
                     BtlController_EmitEndBounceEffect(battler, B_COMM_TO_CONTROLLER);
                     MarkBattlerForControllerExec(battler);
                     return;
@@ -4267,8 +4322,7 @@ static void HandleTurnActionSelectionState(void)
                     i = FALSE;
 
                 if (HasAnyBattleFlags(BATTLE_TYPE_MULTI) || !IsDoubleBattle()
-                    || (position & BIT_FLANK) != B_FLANK_LEFT
-                    || gAbsentBattlerFlags & 1u << GetBattlerAtPosition(GetPartnerPosition(position)))
+                    || GetChooserNextTo(battler, TRUE) == MAX_BATTLERS_COUNT)
                 {
                     BtlController_EmitLinkStandbyMsg(battler, B_COMM_TO_CONTROLLER, LINK_STANDBY_MSG_STOP_BOUNCE, i);
                 }
@@ -4654,13 +4708,39 @@ static const u8 sBattlerOrders[24][4] =
     { 3, 2, 1, 0 },
 };
 
+// Project Jade (goal 28): a triple battle's 720 orders are not a table: the index is decoded as the
+// permutation's place in lexicographic order, which is the order of the table above for four.
+static s32 GetSpeedTieOrder(u32 index, enum BattlerId battler)
+{
+    u8 left[MAX_BATTLERS_COUNT];
+    u32 count, i, place;
+
+    if (!IsTripleBattle())
+        return sBattlerOrders[index][battler];
+    count = MAX_BATTLERS_COUNT;
+    for (i = 0; i < count; i++)
+        left[i] = i;
+    for (place = 0; place < MAX_BATTLERS_COUNT; place++)
+    {
+        u32 block = Factorial(count - 1);
+        u32 pick = index / block;
+        index %= block;
+        if (left[pick] == battler)
+            return place;
+        for (i = pick; i + 1 < count; i++)
+            left[i] = left[i + 1];
+        count--;
+    }
+    return 0;
+}
+
 s32 GetWhichBattlerFaster(struct BattleCalcValues *calcValues, bool32 ignoreChosenMoves)
 {
     s32 strikesFirst = GetWhichBattlerFasterOrTies(calcValues, ignoreChosenMoves);
     if (strikesFirst == 0)
     {
-        s32 order1 = sBattlerOrders[gBattleStruct->speedTieBreaks][calcValues->battlerAtk];
-        s32 order2 = sBattlerOrders[gBattleStruct->speedTieBreaks][calcValues->battlerDef];
+        s32 order1 = GetSpeedTieOrder(gBattleStruct->speedTieBreaks, calcValues->battlerAtk);
+        s32 order2 = GetSpeedTieOrder(gBattleStruct->speedTieBreaks, calcValues->battlerDef);
         if (order1 < order2)
             strikesFirst = 1;
         else
@@ -5062,8 +5142,8 @@ static void CheckChangingTurnOrderEffects(void)
     }
 
     gBattleMainFunc = RunTurnActionsFunctions;
-    gBattleCommunication[3] = 0;
-    gBattleCommunication[4] = 0;
+    gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
+    gBattleCommunication[ACTIONS_CONFIRMED_COUNT] = 0; // Project Jade (goal 28): named, as the entry moved
     gBattleResources->battleScriptsStack->size = 0;
 }
 

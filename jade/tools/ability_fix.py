@@ -436,7 +436,7 @@ def fix_edits(gd: J.GameData, edits: dict) -> list[dict]:
             for i, m in enumerate(mons):
                 if not _bad(gd, m):
                     continue
-                p = pick(gd, m, mons, bool(team.get("double")), i)
+                p = pick(gd, m, mons, bool(team.get("double") or team.get("triple")), i)
                 changes.append(_change(gd, f"{tid} [{tier}] #{i + 1}", m, p, "trainers.json"))
                 m["ability"] = p["new"]
                 if p["item"]:
@@ -455,7 +455,8 @@ def fix_party_text(gd: J.GameData, text: str) -> tuple[str, list[dict]]:
         if (t.tid, tier) in marked:
             continue
         team = [_mon_from_party(gd, m) for m in t.mons]
-        double = t.header.get("Double Battle", "No").strip().lower() == "yes"
+        double = t.header.get("Double Battle", "No").strip().lower() == "yes" or \
+            t.header.get("Battle Type", "").strip().lower() in ("double", "doubles", "triple", "triples")
         valid = [x for x in team if x]
         for i, (pm, m) in enumerate(zip(t.mons, team)):
             if not m or not _bad(gd, m):

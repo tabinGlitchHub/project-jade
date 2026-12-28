@@ -946,12 +946,12 @@ static void HandleBallAnimEnd(struct Sprite *sprite)
         FreeSpriteOamMatrix(sprite);
         DestroySprite(sprite);
 
-        for (doneBattlers = 0, i = 0; i < MAX_BATTLERS_COUNT; i++)
+        for (doneBattlers = 0, i = 0; i < BATTLER_SLOTS_COUNT; i++)
         {
             if (gBattleSpritesDataPtr->healthBoxesData[i].ballAnimActive == FALSE)
                 doneBattlers++;
         }
-        if (doneBattlers == MAX_BATTLERS_COUNT)
+        if (doneBattlers == BATTLER_SLOTS_COUNT) // Project Jade (goal 28)
         {
             for (i = 0; i < POKEBALL_COUNT; i++)
                 FreeBallGfx(i);

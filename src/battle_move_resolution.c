@@ -713,6 +713,8 @@ enum FailureCheck IsSingleTarget(enum BattlerId battlerAtk, enum BattlerId battl
 
 enum FailureCheck IsSmartTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
+    if (IsTripleBattle()) // Project Jade (goal 28): Dragon Darts hits its target twice in a triple battle
+        return IsSingleTarget(battlerAtk, battlerDef);
     if (!IsBattlerAlly(gBattlerTarget, battlerDef) || battlerAtk == battlerDef)
         return SKIP_MOVE_FAILURE_CHECK;
     return CHECK_MOVE_FAILURE;
@@ -720,7 +722,7 @@ enum FailureCheck IsSmartTarget(enum BattlerId battlerAtk, enum BattlerId battle
 
 enum FailureCheck IsTargetingBothFoes(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (battlerDef == GetPartnerBattler(battlerAtk) || battlerAtk == battlerDef)
+    if (IsBattlerAlly(battlerAtk, battlerDef)) // Project Jade (goal 28): each ally (in a double, the partner and the user)
         return SKIP_MOVE_FAILURE_CHECK;
     return CHECK_MOVE_FAILURE;
 }
@@ -734,6 +736,8 @@ enum FailureCheck IsTargetingSelf(enum BattlerId battlerAtk, enum BattlerId batt
 
 enum FailureCheck IsTargetingAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
+    if (IsTripleBattle()) // Project Jade (goal 28): the chosen ally
+        return (battlerDef == gBattlerTarget && battlerDef != battlerAtk && IsBattlerAlly(battlerAtk, battlerDef)) ? CHECK_MOVE_FAILURE : SKIP_MOVE_FAILURE_CHECK;
     if (battlerDef == GetPartnerBattler(battlerAtk))
         return CHECK_MOVE_FAILURE;
     return SKIP_MOVE_FAILURE_CHECK;
@@ -741,7 +745,7 @@ enum FailureCheck IsTargetingAlly(enum BattlerId battlerAtk, enum BattlerId batt
 
 enum FailureCheck IsTargetingSelfAndAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (battlerDef == GetPartnerBattler(battlerAtk))
+    if (battlerDef != battlerAtk && IsBattlerAlly(battlerAtk, battlerDef)) // Project Jade (goal 28): each ally
         return CHECK_MOVE_FAILURE;
 
     if (battlerAtk == battlerDef && GetConfig(B_CHECK_USER_FAILURE) <= GEN_4)
@@ -758,7 +762,7 @@ enum FailureCheck IsTargetingSelfOrAlly(enum BattlerId battlerAtk, enum BattlerI
     if (battlerAtk == battlerDef && battlerAtk == gBattlerTarget)
         return IGNORE_USER_MOVE_FAILURE;
 
-    if (battlerDef == gBattlerTarget && battlerDef == GetPartnerBattler(battlerAtk))
+    if (battlerDef == gBattlerTarget && battlerDef != battlerAtk && IsBattlerAlly(battlerAtk, battlerDef)) // Project Jade (goal 28)
         return CHECK_MOVE_FAILURE;
 
     return SKIP_MOVE_FAILURE_CHECK;
@@ -826,7 +830,8 @@ void SetTargetMoveFailureFlags(enum BattlerId battlerAtk, enum MoveTarget moveTa
         {
             AddBattlerMoveResultFlag(battlerDef, MOVE_RESULT_IGNORE_SELF);
         }
-        else if (check == SKIP_MOVE_FAILURE_CHECK || targetNotPresent)
+        else if (check == SKIP_MOVE_FAILURE_CHECK || targetNotPresent
+              || !CanMoveTargetReachBattler(battlerAtk, battlerDef, gCurrentMove, moveTarget)) // Project Jade (goal 28)
         {
             AddBattlerMoveResultFlag(battlerDef, MOVE_RESULT_NOT_TARGETED);
         }
@@ -884,7 +889,8 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
 
     if (IsAffectedByFollowMe(cv->battlerAtk, side, cv->move)
      && (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || cv->moveEffect == EFFECT_REFLECT_DAMAGE)
-     && !IsBattlerAlly(cv->battlerAtk, gSideTimers[side].followmeTarget))
+     && !IsBattlerAlly(cv->battlerAtk, gSideTimers[side].followmeTarget)
+     && CanMoveReachBattler(cv->battlerAtk, gSideTimers[side].followmeTarget, cv->move)) // Project Jade (goal 28)
     {
         gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = gSideTimers[side].followmeTarget; // follow me moxie fix
         return TRUE;
@@ -914,6 +920,7 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
             if ((B_REDIRECT_ABILITY_ALLIES >= GEN_4 || !IsBattlerAlly(cv->battlerAtk, battler))
                 && battler != cv->battlerAtk
                 && battler != cv->battlerDef
+                && CanMoveReachBattler(cv->battlerAtk, battler, cv->move) // Project Jade (goal 28)
                 && ((ability == ABILITY_LIGHTNING_ROD && moveType == TYPE_ELECTRIC)
                  || (ability == ABILITY_STORM_DRAIN && moveType == TYPE_WATER))
                 && GetBattlerTurnOrderNum(battler) < redirectorOrderNum
@@ -946,6 +953,71 @@ static bool32 WasOriginalTargetAlly(enum BattlerId battlerAtk, enum BattlerId ba
     return FALSE;
 }
 
+// Project Jade (goal 28): the target in a triple battle, as in Black and White. FALSE leaves it to the doubles rules.
+static bool32 SetTripleBattleTarget(struct BattleCalcValues *cv, enum MoveTarget moveTarget)
+{
+    enum BattlerId battlerAtk = cv->battlerAtk;
+    enum BattlerId target;
+
+    switch (moveTarget)
+    {
+    case TARGET_RANDOM:
+        target = GetTripleReachableFoe(battlerAtk, cv->move, TRUE);
+        if (target < MAX_BATTLERS_COUNT)
+            cv->battlerDef = target;
+        return TRUE;
+    case TARGET_SELECTED:
+    case TARGET_SMART:
+    case TARGET_OPPONENT:
+        if (cv->battlerDef == battlerAtk
+         || (!IsBattlerAlly(battlerAtk, cv->battlerDef)
+          && (!IsBattlerAlive(cv->battlerDef) || !CanMoveReachBattler(battlerAtk, cv->battlerDef, cv->move))))
+        {
+            target = GetTripleReachableFoe(battlerAtk, cv->move, TRUE);
+            if (target < MAX_BATTLERS_COUNT)
+                cv->battlerDef = target;
+        }
+        return TRUE;
+    case TARGET_BOTH:
+        target = GetTripleReachableFoe(battlerAtk, cv->move, FALSE);
+        if (target < MAX_BATTLERS_COUNT)
+            cv->battlerDef = target;
+        return TRUE;
+    case TARGET_FOES_AND_ALLY:
+        for (enum BattlerId battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
+        {
+            if (battlerDef != battlerAtk && IsBattlerAlive(battlerDef) && AreBattlersAdjacent(battlerAtk, battlerDef))
+            {
+                cv->battlerDef = battlerDef;
+                break;
+            }
+        }
+        return TRUE;
+    case TARGET_ALLY:
+        target = GetTripleAdjacentAlly(battlerAtk, cv->battlerDef);
+        if (target == MAX_BATTLERS_COUNT) // none alive: a fainted neighbour, so the move fails
+        {
+            for (enum BattlerId ally = 0; ally < gBattlersCount; ally++)
+            {
+                if (ally != battlerAtk && IsBattlerAlly(battlerAtk, ally) && AreBattlersAdjacent(battlerAtk, ally))
+                {
+                    target = ally;
+                    break;
+                }
+            }
+        }
+        if (target < MAX_BATTLERS_COUNT)
+            cv->battlerDef = target;
+        return TRUE;
+    case TARGET_USER_OR_ALLY:
+        if (cv->battlerDef != battlerAtk && GetTripleAdjacentAlly(battlerAtk, cv->battlerDef) != cv->battlerDef)
+            cv->battlerDef = battlerAtk;
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 static enum CancelerResult CancelerSetTargets(struct BattleCalcValues *cv)
 {
     enum MoveTarget moveTarget = GetBattlerMoveTargetType(cv->battlerAtk, cv->move);
@@ -953,7 +1025,11 @@ static enum CancelerResult CancelerSetTargets(struct BattleCalcValues *cv)
 
     if (!HandleMoveTargetRedirection(cv, moveTarget))
     {
-        if (isDoubleBattle && moveTarget == TARGET_RANDOM)
+        if (IsTripleBattle() && SetTripleBattleTarget(cv, moveTarget))
+        {
+            // Project Jade (goal 28): set
+        }
+        else if (isDoubleBattle && moveTarget == TARGET_RANDOM)
         {
             cv->battlerDef = SetRandomTarget(cv->battlerAtk);
             if (!IsBattlerAlive(cv->battlerAtk) && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
@@ -1411,6 +1487,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
     {
         enum BattlerId partner = GetPartnerBattler(cv->battlerAtk);
         if (!IsBattlerAlive(partner)
+         || GetBattlerPosition(cv->battlerAtk) >= B_POSITION_PLAYER_MIDDLE // Project Jade (goal 28): from an edge only, swapping the edges
          || HasPartnerTrainer(cv->battlerAtk)
          || IsCommanderActive(cv->battlerAtk)
          || IsCommanderActive(partner))
@@ -1640,8 +1717,16 @@ static enum CancelerResult CancelerPriorityBlock(struct BattleCalcValues *cv)
     {
         if (!IsBattlerAlive(battler) || IsBattlerAlly(cv->battlerAtk, battler))
             continue;
-        if (ShouldSkipFailureCheckOnBattler(battler)
-         && (!IsDoubleBattle() || ShouldSkipFailureCheckOnBattler(GetPartnerBattler(battler)))) // either battler or partner is affected
+        bool32 sideAffected = !ShouldSkipFailureCheckOnBattler(battler);
+        if (IsDoubleBattle())
+        {
+            FOR_EACH_ALLY(battler, ally) // Project Jade (goal 28): either ally in a triple battle
+            {
+                if (!ShouldSkipFailureCheckOnBattler(ally))
+                    sideAffected = TRUE;
+            }
+        }
+        if (!sideAffected) // either battler or partner is affected
             continue;
 
         ability = cv->abilities[battler];
@@ -2012,6 +2097,20 @@ static enum CancelerResult CancelerMoveSpecificMessage(struct BattleCalcValues *
 
 static bool32 NoTargetPresent(enum BattlerId battler, enum Move move, enum MoveTarget moveTarget)
 {
+    // Project Jade (goal 28): a spread move in a triple battle needs a living neighbour.
+    if (IsTripleBattle() && (moveTarget == TARGET_BOTH || moveTarget == TARGET_SMART || moveTarget == TARGET_FOES_AND_ALLY))
+    {
+        for (enum BattlerId battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
+        {
+            if (battlerDef == battler || !IsBattlerAlive(battlerDef) || !CanMoveTargetReachBattler(battler, battlerDef, move, moveTarget))
+                continue;
+            if (moveTarget != TARGET_FOES_AND_ALLY && IsBattlerAlly(battler, battlerDef))
+                continue;
+            return FALSE;
+        }
+        return TRUE;
+    }
+
     switch (moveTarget)
     {
     case TARGET_USER_AND_ALLY:
@@ -2532,7 +2631,7 @@ static bool32 CanRedirectToPartner(enum BattlerId battlerAtk, enum BattlerId bat
 {
     enum BattlerId partner = GetPartnerBattler(battlerDef);
 
-    if (GetBattlerMoveTargetType(battlerAtk, move) != TARGET_SMART)
+    if (GetBattlerMoveTargetType(battlerAtk, move) != TARGET_SMART || IsTripleBattle()) // Project Jade (goal 28)
         return FALSE;
 
     if (!IsAffectedByFollowMe(battlerAtk, GetBattlerSide(battlerDef), move)
@@ -2865,7 +2964,7 @@ static enum CancelerResult CancelerPreAnimActivations(struct BattleCalcValues *c
         gBattleStruct->eventState.moveEndBlock++;
         [[fallthrough]];
     case PRE_ANIM_TERA_SHELL:
-        for (u32 slot = 0; slot < MAX_BATTLERS_COUNT; slot++)
+        for (u32 slot = 0; slot < BATTLER_SLOTS_COUNT; slot++)
         {
             enum BattlerId battlerDef = GetTargetBySlot(cv->battlerAtk, slot);
 
@@ -4439,7 +4538,7 @@ static enum MoveEndResult MoveEndSymbiosis(struct BattleCalcValues *cv)
          && ShouldSkipBattlerForMoveEnd(battlerDef, cv))
             continue;
 
-        enum BattlerId partnerDef = GetPartnerBattler(battlerDef);
+        enum BattlerId partnerDef = GetSymbiosisAlly(battlerDef); // Project Jade (goal 28)
 
         if ((gSpecialStatuses[battlerDef].berryReduced
           || (GetConfig(B_SYMBIOSIS_GEMS) >= GEN_7 && gSpecialStatuses[battlerDef].gemBoost))
@@ -5569,7 +5668,7 @@ static enum MoveEndResult MoveEndEmergencyExit(struct BattleCalcValues *cv)
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
         gBattleMons[i].volatiles.tryEjectPack = FALSE;
 
-    enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3};
+    enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3, 4, 5}; // Project Jade (goal 28)
     if (numEmergencyExitBattlers > 1)
         SortBattlersBySpeed(battlers, FALSE);
 
@@ -5734,7 +5833,7 @@ static enum MoveEndResult MoveEndPickpocket(struct BattleCalcValues *cv)
 
     if (itemToSteal != ITEM_NONE) // valid item to steal
     {
-        enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3};
+        enum BattlerId battlers[MAX_BATTLERS_COUNT] = {0, 1, 2, 3, 4, 5}; // Project Jade (goal 28)
         SortBattlersBySpeed(battlers, FALSE); // Pickpocket activates for fastest mon without item
         for (u32 i = 0; i < gBattlersCount; i++)
         {

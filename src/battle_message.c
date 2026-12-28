@@ -109,6 +109,10 @@ static const u8 sText_LinkTrainerSentOutPkmn2[] = _("{B_LINK_OPPONENT1_NAME} sen
 static const u8 sText_LinkTrainerMultiSentOutPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} sent out {B_BUFF1}!");
 static const u8 sText_GoPkmn[] = _("Go! {B_PLAYER_MON1_NAME}!");
 static const u8 sText_GoTwoPkmn[] = _("Go! {B_PLAYER_MON1_NAME} and {B_PLAYER_MON2_NAME}!");
+// Project Jade (goal 28): triple battles. The player's in screen order (left, middle, right), the foes' in party order.
+static const u8 sText_GoThreePkmn[] = _("Go! {B_PLAYER_MON1_NAME}, {B_PLAYER_MON3_NAME} and {B_PLAYER_MON2_NAME}!");
+static const u8 sText_ThreeWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME}, {B_OPPONENT_MON2_NAME} and {B_OPPONENT_MON3_NAME} appeared!\p");
+static const u8 sText_Trainer1SentOutThreePkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}, {B_OPPONENT_MON2_NAME} and {B_OPPONENT_MON3_NAME}!");
 static const u8 sText_GoPkmn2[] = _("Go! {B_BUFF1}!");
 static const u8 sText_DoItPkmn[] = _("You're in charge, {B_BUFF1}!");
 static const u8 sText_GoForItPkmn[] = _("Go for it, {B_BUFF1}!");
@@ -2532,6 +2536,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                 stringPtr = sText_TheGhostAppeared;
             else if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
                 stringPtr = sText_LegendaryPkmnAppeared;
+            else if (IsTripleBattle() && IsMonValidAndAliveForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+                  && IsMonValidAndAliveForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_MIDDLE))))
+                stringPtr = sText_ThreeWildPkmnAppeared;
             else if (IsDoubleBattle() && IsMonValidAndAliveForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))
                 stringPtr = sText_TwoWildPkmnAppeared;
             else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
@@ -2563,6 +2570,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                 {
                     stringPtr = sText_BeCarefulPkmn;
                 }
+                else if (IsTripleBattle() && IsMonValidAndAliveForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE))))
+                {
+                    stringPtr = sText_GoThreePkmn;
+                }
                 else
                 {
                     stringPtr = sText_GoTwoPkmn;
@@ -2587,6 +2598,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                     stringPtr = sText_TwoTrainersSentPkmn;
                 else if (BattlerIsLink(battler) || (BattlerIsRecorded(battler) && BattlerIsOpponent(battler))) // Link Opponent doubles and test opponent
                     stringPtr = sText_LinkTrainerSentOutTwoPkmn;
+                else if (IsTripleBattle() && IsMonValidAndAliveForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_MIDDLE))))
+                    stringPtr = sText_Trainer1SentOutThreePkmn;
                 else
                     stringPtr = sText_Trainer1SentOutTwoPkmn;
             }
@@ -3184,6 +3197,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_OPPONENT_MON2_NAME: // second enemy poke name
                 GetBattlerNick(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT), text);
+                toCpy = text;
+                break;
+            case B_TXT_PLAYER_MON3_NAME: // Project Jade (goal 28): a triple battle's middles
+                GetBattlerNick(GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE), text);
+                toCpy = text;
+                break;
+            case B_TXT_OPPONENT_MON3_NAME:
+                GetBattlerNick(GetBattlerAtPosition(B_POSITION_OPPONENT_MIDDLE), text);
                 toCpy = text;
                 break;
             case B_TXT_LINK_PLAYER_MON1_NAME: // link first player poke name

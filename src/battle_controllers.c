@@ -223,8 +223,10 @@ static void InitBtlControllersInternal(void)
 
     if (!isDouble)
         gBattlersCount = 2;
+    else if (IsTripleBattle())
+        gBattlersCount = MAX_BATTLERS_COUNT; // Project Jade (goal 28)
     else
-        gBattlersCount = MAX_BATTLERS_COUNT;
+        gBattlersCount = DOUBLE_BATTLERS_COUNT;
 
     if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)
         || !isMulti
@@ -248,6 +250,11 @@ static void InitBtlControllersInternal(void)
         {
             gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
             gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
+        }
+        if (IsTripleBattle()) // Project Jade (goal 28): never over link
+        {
+            gBattlerPositions[B_BATTLER_4] = B_POSITION_PLAYER_MIDDLE;
+            gBattlerPositions[B_BATTLER_5] = B_POSITION_OPPONENT_MIDDLE;
         }
 
         if (isLink)
@@ -355,6 +362,19 @@ static void InitBtlControllersInternal(void)
                     SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToOpponent);
                 else
                     SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToRecordedOpponent);
+            }
+
+            // Project Jade (goal 28): a triple battle's middles, like the player's and the opponent's second Pokemon
+            if (IsTripleBattle())
+            {
+                if (isRecorded)
+                    SetBattlerControllerFunc(B_POSITION_PLAYER_MIDDLE, SetControllerToRecordedPlayer);
+                else
+                    SetBattlerControllerFunc(B_POSITION_PLAYER_MIDDLE, SetControllerToPlayer);
+                if (isRecorded && isRecordedLink)
+                    SetBattlerControllerFunc(B_POSITION_OPPONENT_MIDDLE, SetControllerToRecordedOpponent);
+                else
+                    SetBattlerControllerFunc(B_POSITION_OPPONENT_MIDDLE, SetControllerToOpponent);
             }
         }
 
@@ -476,6 +496,34 @@ bool32 ShouldUpdateTvData(enum BattlerId battler)
     return (IsControllerPlayer(battler) || BattlerIsLink(battler));
 }
 
+// Project Jade (goal 28): in a triple battle battler 4 must skip both 0's and 2's Pokemon (5: 1's and 3's).
+// For battlers 2 and 3 this is the old check of battler - 2 alone.
+static bool32 IsPartySlotTakenByEarlierAlly(enum BattlerId battler, enum PartySlot slot)
+{
+    for (s32 ally = battler & BIT_SIDE; ally < battler; ally += 2)
+    {
+        if (gBattlerPartyIndexes[ally] == slot && BattlersShareParty(ally, battler))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static enum PartySlot GetFirstSlotNotTakenByEarlierAlly(enum BattlerId battler)
+{
+    for (s32 slot = PARTY_SLOT_0; slot < PARTY_SIZE; slot++)
+    {
+        bool32 taken = FALSE;
+        for (s32 ally = battler & BIT_SIDE; ally < battler; ally += 2)
+        {
+            if (gBattlerPartyIndexes[ally] == slot)
+                taken = TRUE;
+        }
+        if (!taken)
+            return slot;
+    }
+    return PARTY_SLOT_0;
+}
+
 static void SetBattlePartyIds(void)
 {
     if (!HasAnyBattleFlags(BATTLE_TYPE_MULTI))
@@ -498,7 +546,7 @@ static void SetBattlePartyIds(void)
                 }
                 else
                 {
-                    if (gBattlerPartyIndexes[i - 2] == j && BattlersShareParty(i - 2, i))
+                    if (IsPartySlotTakenByEarlierAlly(i, j))
                     {
                         // Exclude already assigned Pokémon;
                     }
@@ -517,10 +565,7 @@ static void SetBattlePartyIds(void)
                     if (faintedMon != PARTY_SLOT_NONE)
                         continue;
                     // No valid mons were found. Add the empty slot.
-                    if (gBattlerPartyIndexes[i - 2] == PARTY_SLOT_0)
-                        gBattlerPartyIndexes[i] = PARTY_SLOT_1;
-                    else
-                        gBattlerPartyIndexes[i] = PARTY_SLOT_0;
+                    gBattlerPartyIndexes[i] = GetFirstSlotNotTakenByEarlierAlly(i);
                 }
             }
             if (!foundValidMon && faintedMon != PARTY_SLOT_NONE)
@@ -3373,11 +3418,27 @@ void SetFinalChosenTarget(enum BattlerId battler, bool32 checkPartner)
     switch (targetType)
     {
     case TARGET_ALLY:
-        chosenTarget = GetPartnerBattler(battler);
+        if (IsTripleBattle()) // Project Jade (goal 28): the ally it chose if that one is next to it, else the one that is
+        {
+            chosenTarget = GetTripleAdjacentAlly(battler, chosenTarget);
+            if (chosenTarget >= gBattlersCount)
+                chosenTarget = GetPartnerBattler(battler);
+        }
+        else
+        {
+            chosenTarget = GetPartnerBattler(battler);
+        }
         break;
     case TARGET_USER_OR_ALLY: // AI could have chosen opponent as the target because of the way the score system works
-        if (!IsBattlerAlly(battler, chosenTarget) || !IsBattlerAlive(GetPartnerBattler(battler)))
+        if (IsTripleBattle()) // Project Jade (goal 28)
+        {
+            if (chosenTarget != battler && GetTripleAdjacentAlly(battler, chosenTarget) != chosenTarget)
+                chosenTarget = battler;
+        }
+        else if (!IsBattlerAlly(battler, chosenTarget) || !IsBattlerAlive(GetPartnerBattler(battler)))
+        {
             chosenTarget = battler;
+        }
         break;
     case TARGET_USER:
     case TARGET_ALL_BATTLERS:

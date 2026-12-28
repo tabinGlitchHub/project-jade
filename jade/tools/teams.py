@@ -88,9 +88,12 @@ def team_from_block(gd: J.GameData, text: str) -> dict:
     """A block's header items/double battle and its Pokémon as the page's dicts."""
     t = J.parse_party(text)[0]
     items = [i for i in (gd.item(x.strip()) for x in t.header.get("Items", "").split("/") if x.strip()) if i]
-    double = t.header.get("Double Battle", "No").strip().lower() == "yes" or \
-        t.header.get("Battle Type", "").strip().lower() == "doubles"
-    return {"items": [i["const"] for i in items], "double": double, "mons": [mon_dict(gd, m) for m in t.mons]}
+    kind = t.header.get("Battle Type", "").strip().lower()
+    double = t.header.get("Double Battle", "No").strip().lower() == "yes" or kind in ("double", "doubles")
+    team = {"items": [i["const"] for i in items], "double": double, "mons": [mon_dict(gd, m) for m in t.mons]}
+    if kind in ("triple", "triples"): # goal 28 (G28-d)
+        team["triple"] = True
+    return team
 
 
 def mon_dict(gd: J.GameData, m: J.Mon) -> dict:
@@ -164,7 +167,11 @@ def render_block(gd: J.GameData, tid: str, tier: str, team: dict, normal_header:
     else:
         header.pop("Items", None)
     header.pop("Battle Type", None)
-    header["Double Battle"] = "Yes" if team.get("double") else "No"
+    header.pop("Double Battle", None)
+    if team.get("triple"): # goal 28 (G28-d): a triple battle
+        header["Battle Type"] = "Triples"
+    else:
+        header["Double Battle"] = "Yes" if team.get("double") else "No"
     if tier != "Normal":
         header["Difficulty"] = tier
     head = J.render_trainer(tid, header, "x").rsplit("\n\nx", 1)[0]
@@ -221,6 +228,10 @@ def check(gd: J.GameData, edits: dict, normal_tids: set[str]) -> list[str]:
                 problems.append(f"{where}: {len(mons)} Pokémon (1 to 6)")
             if team.get("double") and len(mons) < 2:
                 problems.append(f"{where}: a double battle needs 2 Pokémon")
+            if team.get("triple") and len(mons) < 3:
+                problems.append(f"{where}: a triple battle needs 3 Pokémon")
+            if team.get("triple") and team.get("double"):
+                problems.append(f"{where}: both double and triple")
             for i in team.get("items", []):
                 if i not in gd.items:
                     problems.append(f"{where}: unknown item {i}")

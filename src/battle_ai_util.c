@@ -48,12 +48,14 @@ static bool32 AI_IsDoubleSpreadMove(enum BattlerId battlerAtk, enum Move move)
     if (!IsDoubleBattle() || !IsSpreadMove(moveTargetType))
         return FALSE;
 
-    for (enum BattlerId battlerDef = 0; battlerDef < MAX_BATTLERS_COUNT; battlerDef++)
+    for (enum BattlerId battlerDef = 0; battlerDef < BATTLER_SLOTS_COUNT; battlerDef++)
     {
         if (battlerAtk == battlerDef || !IsBattlerAlive(battlerDef))
             continue;
 
-        if (moveTargetType == TARGET_BOTH && battlerAtk == GetPartnerBattler(battlerDef))
+        if (moveTargetType == TARGET_BOTH && IsBattlerAlly(battlerAtk, battlerDef))
+            continue;
+        if (IsTripleBattle() && !CanMoveTargetReachBattler(battlerAtk, battlerDef, move, moveTargetType)) // Project Jade (goal 28): neighbours only
             continue;
 
         if (!IsSemiInvulnerable(battlerDef, CHECK_ALL)
@@ -189,7 +191,7 @@ bool32 AI_RandLessThan(u32 val)
 
 bool32 IsAiFlagPresent(u64 flag)
 {
-    for (enum BattlerId battlerIndex = 0; battlerIndex < MAX_BATTLERS_COUNT; battlerIndex++)
+    for (enum BattlerId battlerIndex = 0; battlerIndex < BATTLER_SLOTS_COUNT; battlerIndex++)
     {
         if (gAiThinkingStruct->aiFlags[battlerIndex] & flag)
             return TRUE;
@@ -520,7 +522,7 @@ bool32 Ai_IsPriorityBlocked(enum BattlerId battlerAtk, enum BattlerId battlerDef
     if (IsDazzlingAbility(aiData->abilities[battlerDef]))
         return TRUE;
 
-    if (IsDoubleBattle() && IsDazzlingAbility(aiData->abilities[GetPartnerBattler(battlerDef)]))
+    if (IsDoubleBattle() && IsDazzlingAbility(aiData->abilities[GetAIPartnerBattler(battlerDef)]))
         return TRUE;
 
     return FALSE;
@@ -586,7 +588,7 @@ static __attribute__((noinline)) ARM_FUNC s32 RandomRollDmg(s32 dmg)
 bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
 {
     enum Ability battlerDefAbility = ctx->abilities[ctx->battlerDef];
-    enum Ability partnerDefAbility = ctx->abilities[GetPartnerBattler(ctx->battlerDef)];
+    enum Ability partnerDefAbility = ctx->abilities[GetAIPartnerBattler(ctx->battlerDef)];
     struct AiLogicData *aiData = gAiLogicData;
 
     if (ctx->typeEffectivenessModifier == UQ_4_12(0.0))
@@ -604,7 +606,7 @@ bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
     if (partnerDefAbility == ABILITY_LIGHTNING_ROD || partnerDefAbility == ABILITY_STORM_DRAIN)
     {
         u32 originalTarget = ctx->battlerDef; // Need to preserve origin target;
-        ctx->battlerDef = GetPartnerBattler(ctx->battlerDef);
+        ctx->battlerDef = GetAIPartnerBattler(ctx->battlerDef);
         bool32 canAbilityAbsorbMove = CanAbilityAbsorbMove(ctx);
         ctx->battlerDef = originalTarget;
         if (canAbilityAbsorbMove)
@@ -741,7 +743,7 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
         {
             struct DamageContext partnerCtx = {0};
             partnerCtx = *ctx;
-            partnerCtx.battlerDef = GetPartnerBattler(ctx->battlerDef);
+            partnerCtx.battlerDef = GetAIPartnerBattler(ctx->battlerDef);
             partnerCtx.typeEffectivenessModifier = CalcTypeEffectivenessMultiplier(&partnerCtx);
 
             if (IsBattlerAlive(partnerCtx.battlerDef) && !IsDamageMoveUnusable(&partnerCtx) && CalculateMoveDamageVars(&partnerCtx) > 0) // Checks if any damage can be done
@@ -919,7 +921,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     enum Move baseMove = move;
 
     if (moveEffect == EFFECT_HIT_ENEMY_HEAL_ALLY
-     && battlerDef == GetPartnerBattler(battlerAtk))
+     && battlerDef == GetAIPartnerBattler(battlerAtk))
     {
         gAiLogicData->aiCalcInProgress = FALSE;
         return simDamage;
@@ -1137,7 +1139,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                     return TRUE;
                 break;
             case MOVE_EFFECT_BURN:
-                if (AI_CanBurn(battlerAtk, battlerDef, abilityDef, GetPartnerBattler(battlerAtk), move, MOVE_NONE))
+                if (AI_CanBurn(battlerAtk, battlerDef, abilityDef, GetAIPartnerBattler(battlerAtk), move, MOVE_NONE))
                     return TRUE;
                 break;
             case MOVE_EFFECT_FREEZE_OR_FROSTBITE:
@@ -1149,7 +1151,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                     return TRUE;
                 break;
             case MOVE_EFFECT_CONFUSION:
-                if (AI_CanConfuse(battlerAtk, battlerDef, abilityDef, GetPartnerBattler(battlerAtk), move, MOVE_NONE))
+                if (AI_CanConfuse(battlerAtk, battlerDef, abilityDef, GetAIPartnerBattler(battlerAtk), move, MOVE_NONE))
                     return TRUE;
                 break;
             case MOVE_EFFECT_FLINCH:
@@ -1781,7 +1783,7 @@ bool32 AI_IsAbilityOnSide(enum BattlerId battlerId, enum Ability ability)
 {
     if (IsBattlerAlive(battlerId) && gAiLogicData->abilities[battlerId] == ability)
         return TRUE;
-    else if (IsBattlerAlive(GetPartnerBattler(battlerId)) && gAiLogicData->abilities[GetPartnerBattler(battlerId)] == ability)
+    else if (IsBattlerAlive(GetAIPartnerBattler(battlerId)) && gAiLogicData->abilities[GetAIPartnerBattler(battlerId)] == ability)
         return TRUE;
     else
         return FALSE;
@@ -2109,7 +2111,7 @@ bool32 IsAllyProtectingFromMove(enum BattlerId battlerAtk, enum Move attackerMov
         else
         {
             u32 moveTarget = GetBattlerMoveTargetType(battlerAtk, attackerMove);
-            return (GetBattlerSide(battlerAtk) != GetBattlerSide(GetPartnerBattler(battlerAtk))
+            return (GetBattlerSide(battlerAtk) != GetBattlerSide(GetAIPartnerBattler(battlerAtk))
                 && moveTarget != TARGET_OPPONENTS_FIELD
                 && moveTarget != TARGET_ALL_BATTLERS);
         }
@@ -2268,7 +2270,7 @@ bool32 IsBattlerDamagedByStatus(enum BattlerId battler)
 
 static bool32 ShouldAvoidProtectingAgainstPartnerMove(enum BattlerId battler, enum Move protectMove)
 {
-    enum BattlerId partner = GetPartnerBattler(battler);
+    enum BattlerId partner = GetAIPartnerBattler(battler);
     enum Move partnerMove;
 
     if (!IsDoubleBattle()
@@ -2448,7 +2450,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
 enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat)
 {
     enum AIScore tempScore = NO_INCREASE;
-    enum BattlerId partnerAtk = GetPartnerBattler(battlerAtk);
+    enum BattlerId partnerAtk = GetAIPartnerBattler(battlerAtk);
 
     // Don't increase score if target is already -3 stat stage
     if (stat != STAT_SPEED && gBattleMons[battlerDef].statStages[stat] <= DEFAULT_STAT_STAGE - 3)
@@ -2578,7 +2580,7 @@ bool32 CanIndexMoveFaintTarget(enum BattlerId battlerAtk, enum BattlerId battler
     s32 dmg;
     enum Move *moves = gBattleMons[battlerAtk].moves;
 
-    if (IsDoubleBattle() && battlerDef == GetPartnerBattler(battlerAtk))
+    if (IsDoubleBattle() && battlerDef == GetAIPartnerBattler(battlerAtk))
         dmg = AI_GetDamage(battlerAtk, battlerDef, moveIndex, AI_ATTACKING_PARTNER, gAiLogicData); // Attacking partner, be careful
     else
         dmg = AI_GetDamage(battlerAtk, battlerDef, moveIndex, calcContext, gAiLogicData);
@@ -2590,7 +2592,7 @@ bool32 CanIndexMoveFaintTarget(enum BattlerId battlerAtk, enum BattlerId battler
 
 enum Move *GetMovesArray(enum BattlerId battler)
 {
-    if (IsAiBattlerAware(battler) || IsAiBattlerAware(GetPartnerBattler(battler)) || IsAiFlagPresent(AI_FLAG_MOVE_OMNISCIENCE))
+    if (IsAiBattlerAware(battler) || IsAiBattlerAware(GetAIPartnerBattler(battler)) || IsAiFlagPresent(AI_FLAG_MOVE_OMNISCIENCE))
         return gBattleMons[battler].moves;
     else
         return gBattleHistory->usedMoves[battler];
@@ -2684,7 +2686,7 @@ static bool32 ShouldSelfInflictBurnForBenefit(enum BattlerId battler, enum Abili
 
 bool32 ShouldTriggerSpicySprayForBurn(enum BattlerId battlerAtk, enum Move move, u32 noOfHitsToKOPartner, struct AiLogicData *aiData)
 {
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    enum BattlerId partner = GetAIPartnerBattler(battlerAtk);
 
     if (!HasPartner(battlerAtk)
      || gBattleStruct->monToSwitchIntoId[partner] != PARTY_SLOT_NONE
@@ -2819,7 +2821,7 @@ bool32 HasBattlerSideMoveWithEffect(enum BattlerId battler, enum BattleMoveEffec
 {
     if (HasMoveWithEffect(battler, effect))
         return TRUE;
-    if (HasPartnerIgnoreFlags(battler) && HasMoveWithEffect(GetPartnerBattler(battler), effect))
+    if (HasPartnerIgnoreFlags(battler) && HasMoveWithEffect(GetAIPartnerBattler(battler), effect))
         return TRUE;
     return FALSE;
 }
@@ -2858,7 +2860,7 @@ static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk
 // Checks if the user or its partner has a damaging super-effective move against the given type
 bool32 HasBattlerSideMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Type newType)
 {
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    enum BattlerId partner = GetAIPartnerBattler(battlerAtk);
 
     if (HasDamagingMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, newType))
         return TRUE;
@@ -2871,7 +2873,7 @@ bool32 HasBattlerSideMoveWithAIEffect(enum BattlerId battler, u32 aiEffect)
 {
     if (HasMoveWithAIEffect(battler, aiEffect))
         return TRUE;
-    if (HasPartnerIgnoreFlags(battler) && HasMoveWithAIEffect(GetPartnerBattler(battler), aiEffect))
+    if (HasPartnerIgnoreFlags(battler) && HasMoveWithAIEffect(GetAIPartnerBattler(battler), aiEffect))
         return TRUE;
     return FALSE;
 }
@@ -2895,12 +2897,12 @@ bool32 HasBattlerSideUsedMoveWithEffect(enum BattlerId battler, enum BattleMoveE
 
         if (HasPartnerIgnoreFlags(battler))
         {
-            if (GetMoveEffect(gBattleHistory->usedMoves[GetPartnerBattler(battler)][moveIndex]) == effect)
+            if (GetMoveEffect(gBattleHistory->usedMoves[GetAIPartnerBattler(battler)][moveIndex]) == effect)
                 return TRUE;
 
             if (aiEffect != AI_EFFECT_NONE)
             {
-                if (GetAIEffectGroupFromMove(battler, gBattleHistory->usedMoves[GetPartnerBattler(battler)][moveIndex]) & aiEffect)
+                if (GetAIEffectGroupFromMove(battler, gBattleHistory->usedMoves[GetAIPartnerBattler(battler)][moveIndex]) & aiEffect)
                     return TRUE;
             }
         }
@@ -2954,7 +2956,7 @@ bool32 HasBattlerSideMoveWithAdditionalEffect(enum BattlerId battler, enum MoveE
 {
     if (HasMoveWithAdditionalEffect(battler, moveEffect))
         return TRUE;
-    if (HasPartnerIgnoreFlags(battler) && HasMoveWithAdditionalEffect(GetPartnerBattler(battler), moveEffect))
+    if (HasPartnerIgnoreFlags(battler) && HasMoveWithAdditionalEffect(GetAIPartnerBattler(battler), moveEffect))
         return TRUE;
     return FALSE;
 }
@@ -3663,7 +3665,7 @@ bool32 AI_CanPutToSleep(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
 {
     if (!CanBeSlept(battlerAtk, battlerDef, defAbility, BLOCKED_BY_SLEEP_CLAUSE)
       || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
-      || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, partnerMove))   // shouldn't try to sleep mon that partner is trying to make sleep
+      || PartnerMoveEffectIsStatusSameTarget(GetAIPartnerBattler(battlerAtk), battlerDef, partnerMove))   // shouldn't try to sleep mon that partner is trying to make sleep
         return FALSE;
     return TRUE;
 }
@@ -3774,7 +3776,7 @@ bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum A
     if (!CanBePoisoned(battlerAtk, battlerDef, gAiLogicData->abilities[battlerAtk], defAbility)
       || gAiLogicData->effectiveness[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] == UQ_4_12(0.0)
       || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
-      || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, partnerMove))
+      || PartnerMoveEffectIsStatusSameTarget(GetAIPartnerBattler(battlerAtk), battlerDef, partnerMove))
         return FALSE;
 
     return TRUE;
@@ -3785,7 +3787,7 @@ bool32 AI_CanParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     if (!CanBeParalyzed(battlerAtk, battlerDef, defAbility)
       || gAiLogicData->effectiveness[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] == UQ_4_12(0.0)
       || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
-      || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, partnerMove))
+      || PartnerMoveEffectIsStatusSameTarget(GetAIPartnerBattler(battlerAtk), battlerDef, partnerMove))
         return FALSE;
     return TRUE;
 }
@@ -3805,7 +3807,7 @@ bool32 AI_CanConfuse(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 {
     if (AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_FOES_AND_ALLY
      && AI_CanBeConfused(battlerAtk, battlerDef, move, defAbility)
-     && !AI_CanBeConfused(battlerAtk, GetPartnerBattler(battlerDef), move, gAiLogicData->abilities[GetPartnerBattler(battlerDef)]))
+     && !AI_CanBeConfused(battlerAtk, GetAIPartnerBattler(battlerDef), move, gAiLogicData->abilities[GetAIPartnerBattler(battlerDef)]))
         return FALSE;
 
     if (!AI_CanBeConfused(battlerAtk, battlerDef, move, defAbility)
@@ -3985,13 +3987,13 @@ bool32 AnyPartyMemberStatused(enum BattlerId battlerId, bool32 checkSoundproof)
     if (HasPartner(battlerId))
     {
         battlerOnField1 = gBattlerPartyIndexes[battlerId];
-        battlerOnField2 = gBattlerPartyIndexes[GetPartnerBattler(battlerId)];
+        battlerOnField2 = gBattlerPartyIndexes[GetAIPartnerBattler(battlerId)];
         // Check partner's status
         if ((GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
-            || gAiLogicData->abilities[GetPartnerBattler(battlerId)] != ABILITY_SOUNDPROOF
+            || gAiLogicData->abilities[GetAIPartnerBattler(battlerId)] != ABILITY_SOUNDPROOF
             || !checkSoundproof)
          && GetMonData(&party[battlerOnField2], MON_DATA_STATUS) != STATUS1_NONE
-         && ShouldCureStatus(battlerId, GetPartnerBattler(battlerId), gAiLogicData))
+         && ShouldCureStatus(battlerId, GetAIPartnerBattler(battlerId), gAiLogicData))
             hasStatusToCure = TRUE;
     }
     else // In singles there's only one battlerId by side.
@@ -4257,7 +4259,7 @@ bool32 HasTwoOpponents(enum BattlerId battler)
 
 bool32 HasPartner(enum BattlerId battler)
 {
-    if (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(battler)))
+    if (IsDoubleBattle() && IsBattlerAlive(GetAIPartnerBattler(battler)))
     {
         if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_ATTACKS_PARTNER)
             return FALSE;
@@ -4269,7 +4271,7 @@ bool32 HasPartner(enum BattlerId battler)
 
 bool32 HasPartnerIgnoreFlags(enum BattlerId battler)
 {
-    if (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(battler)))
+    if (IsDoubleBattle() && IsBattlerAlive(GetAIPartnerBattler(battler)))
     {
         return TRUE;
     }
@@ -4280,6 +4282,8 @@ bool32 IsTargetingPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_ATTACKS_PARTNER)
         return FALSE;
+    if (IsTripleBattle()) // Project Jade (goal 28): a middle's allies aren't its flank's other battler
+        return battlerAtk != battlerDef && IsBattlerAlly(battlerAtk, battlerDef);
     return ((battlerAtk) == (battlerDef ^ BIT_FLANK));
 }
 
@@ -4431,7 +4435,7 @@ static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
 static bool32 ShouldConsiderSpecificPartnerMove(enum BattlerId battlerAtkPartner)
 {
     return ((gAiThinkingStruct->aiFlags[battlerAtkPartner] & AI_FLAG_DEEP_PARTNER_THINKING)
-         || !IsThinkingBeforePartner(GetPartnerBattler(battlerAtkPartner), battlerAtkPartner));
+         || !IsThinkingBeforePartner(GetAIPartnerBattler(battlerAtkPartner), battlerAtkPartner));
 }
 
 bool32 DoesPartnerHaveSameMoveEffect(enum BattlerId battlerAtkPartner, enum BattlerId battlerDef, enum Move move, enum Move partnerMove)
@@ -4649,7 +4653,7 @@ s32 CountUsablePartyMons(enum BattlerId battlerId)
     if (IsDoubleBattle())
     {
         battlerOnField1 = gBattlerPartyIndexes[battlerId];
-        battlerOnField2 = gBattlerPartyIndexes[GetPartnerBattler(battlerId)];
+        battlerOnField2 = gBattlerPartyIndexes[GetAIPartnerBattler(battlerId)];
     }
     else // In singles there's only one battlerId by side.
     {
@@ -4675,7 +4679,7 @@ s32 CountUsablePartyMons(enum BattlerId battlerId)
 s32 CountUsableSideMons(enum BattlerId battlerId)
 {
     if (BattleSideHasTwoTrainers(GetBattlerSide(battlerId)))
-        return (CountUsablePartyMons(battlerId) + CountUsablePartyMons(GetPartnerBattler(battlerId)));
+        return (CountUsablePartyMons(battlerId) + CountUsablePartyMons(GetAIPartnerBattler(battlerId)));
     else
         return CountUsablePartyMons(battlerId);
 }
@@ -5005,7 +5009,7 @@ void IncreaseBurnScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
             || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_BRN || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
-    if (AI_CanBurn(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
+    if (AI_CanBurn(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetAIPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
     {
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL)
             || (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_OMNISCIENT) // Not Omniscient but expects physical attacker
@@ -5035,7 +5039,7 @@ void IncreaseBurnScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
         }
 
         if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_BURN)
-          || IsPowerBasedOnStatus(GetPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_BURN))
+          || IsPowerBasedOnStatus(GetAIPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_BURN))
             ADJUST_SCORE_PTR(WEAK_EFFECT);
     }
 }
@@ -5090,7 +5094,7 @@ void IncreaseSleepScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
         ADJUST_SCORE_PTR(WEAK_EFFECT);
 
     if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_SLEEP)
-      || IsPowerBasedOnStatus(GetPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_SLEEP))
+      || IsPowerBasedOnStatus(GetAIPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_SLEEP))
         ADJUST_SCORE_PTR(WEAK_EFFECT);
 }
 
@@ -5100,7 +5104,7 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
             || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_CONFUSION || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
-    if (AI_CanConfuse(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove)
+    if (AI_CanConfuse(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetAIPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove)
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_CONFUSION
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS)
     {
@@ -5118,7 +5122,7 @@ void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
     if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
         return;
 
-    if (AI_CanGiveFrostbite(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
+    if (AI_CanGiveFrostbite(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetAIPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
     {
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)
             || (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_OMNISCIENT) // Not Omniscient but expects special attacker
@@ -5148,7 +5152,7 @@ void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
         }
 
         if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE)
-          || IsPowerBasedOnStatus(GetPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE))
+          || IsPowerBasedOnStatus(GetAIPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE))
             ADJUST_SCORE_PTR(WEAK_EFFECT);
     }
 }
@@ -5210,7 +5214,7 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
 {
     // simple logic. just upgrades chosen move to z move if possible, unless regular move would kill opponent
     enum MoveTarget target = AI_GetBattlerMoveTargetType(battlerAtk, chosenMove);
-    if ((IsDoubleBattle()) && battlerDef == GetPartnerBattler(battlerAtk) && target != TARGET_ALLY && target != TARGET_USER_OR_ALLY)
+    if ((IsDoubleBattle()) && battlerDef == GetAIPartnerBattler(battlerAtk) && target != TARGET_ALLY && target != TARGET_USER_OR_ALLY)
         return FALSE;   // don't use z move on partner
     if (HasTrainerUsedGimmick(battlerAtk, GIMMICK_Z_MOVE))
         return FALSE;   // can't use z move twice
@@ -5665,7 +5669,7 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
 s32 AI_TryToClearStats(enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 isDoubleBattle)
 {
     if (isDoubleBattle)
-        return min(CountPositiveStatStages(battlerDef) + CountPositiveStatStages(GetPartnerBattler(battlerDef)), 7);
+        return min(CountPositiveStatStages(battlerDef) + CountPositiveStatStages(GetAIPartnerBattler(battlerDef)), 7);
     else
         return min(CountPositiveStatStages(battlerDef), 4);
 }
@@ -5962,7 +5966,7 @@ bool32 CanEffectChangeAbility(enum BattlerId battlerAtk, enum BattlerId battlerD
 
         if (HasPartnerIgnoreFlags(battlerAtk))
         {
-            enum Ability partnerAbility = aiData->abilities[GetPartnerBattler(battlerAtk)];
+            enum Ability partnerAbility = aiData->abilities[GetAIPartnerBattler(battlerAtk)];
             if (gAbilitiesInfo[partnerAbility].cantBeSuppressed)
                 return FALSE;
             if (partnerAbility == defAbility)
@@ -6057,7 +6061,7 @@ void AbilityChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
 
     if (HasPartner(battlerAtk))
     {
-        partnerAbility = aiData->abilities[GetPartnerBattler(battlerAtk)];
+        partnerAbility = aiData->abilities[GetAIPartnerBattler(battlerAtk)];
         if (!(gAbilitiesInfo[partnerAbility].cantBeSuppressed) && (gAbilitiesInfo[partnerAbility].aiRating < 0))
             partnerHasBadAbility = TRUE;
     }
@@ -6148,7 +6152,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     case ABILITY_FRIEND_GUARD:
     case ABILITY_POWER_SPOT:
     case ABILITY_VICTORY_STAR:
-        if (HasPartner(battler) && aiData->abilities[GetPartnerBattler(battler)] != ability)
+        if (HasPartner(battler) && aiData->abilities[GetAIPartnerBattler(battler)] != ability)
             return BEST_EFFECT;
         break;
     case ABILITY_GUTS:
@@ -6221,7 +6225,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     case ABILITY_VESSEL_OF_RUIN:
         if (HasPartner(battler))
         {
-            if (aiData->abilities[GetPartnerBattler(battler)] != ability)
+            if (aiData->abilities[GetAIPartnerBattler(battler)] != ability)
                 return GOOD_EFFECT;
             else
                 return NO_INCREASE;
@@ -6363,13 +6367,15 @@ u32 GetActiveBattlerIds(enum BattlerId battler, enum BattlerId *battlerIn1, enum
     if (IsDoubleBattle())
     {
         *battlerIn1 = battler;
-        if (gAbsentBattlerFlags & (1u << GetPartnerBattler(battler)))
+        if (gAbsentBattlerFlags & (1u << GetAIPartnerBattler(battler)))
             *battlerIn2 = battler;
         else
             *battlerIn2 = GetBattlerAtPosition(GetPartnerPosition(battlerPosition));
 
         opposingBattler = GetOppositeBattler(*battlerIn1);
-        if (gAbsentBattlerFlags & (1u << opposingBattler))
+        if (IsTripleBattle()) // Project Jade (goal 28): the nearest living foe; a middle has no flank to turn to
+            opposingBattler = GetAITripleFoe(battler);
+        else if (gAbsentBattlerFlags & (1u << opposingBattler))
             opposingBattler ^= BIT_FLANK;
     }
     else
@@ -6382,8 +6388,36 @@ u32 GetActiveBattlerIds(enum BattlerId battler, enum BattlerId *battlerIn1, enum
     return opposingBattler;
 }
 
+// Project Jade (goal 28): in a triple battle, the foe battler would aim at: the nearest living one in reach, or any.
+enum BattlerId GetAITripleFoe(enum BattlerId battler)
+{
+    enum BattlerId foe = GetTripleReachableFoe(battler, MOVE_NONE, FALSE);
+
+    if (foe < gBattlersCount)
+        return foe;
+    for (foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (!IsBattlerAlly(battler, foe) && IsBattlerAlive(foe))
+            return foe;
+    }
+    return GetOppositeBattler(battler);
+}
+
 bool32 IsPartyMonOnFieldOrChosenToSwitch(enum BattlerId battler, enum PartySlot slot, enum BattlerId battlerIn1, enum BattlerId battlerIn2)
 {
+    if (IsTripleBattle()) // Project Jade (goal 28): three on a side
+    {
+        if (slot == gBattlerPartyIndexes[battler] || slot == gBattleStruct->monToSwitchIntoId[battler])
+            return TRUE;
+        FOR_EACH_ALLY(battler, ally)
+        {
+            if (BattlersShareParty(battler, ally) && !(gAbsentBattlerFlags & (1u << ally))
+             && (slot == gBattlerPartyIndexes[ally] || slot == gBattleStruct->monToSwitchIntoId[ally]))
+                return TRUE;
+        }
+        return FALSE;
+    }
+
     if ((slot == gBattlerPartyIndexes[battlerIn1] && BattlersShareParty(battler, battlerIn1))
      || (slot == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battler, battlerIn2)))
         return TRUE;
@@ -6397,7 +6431,16 @@ bool32 IsPartyMonOnFieldOrChosenToSwitch(enum BattlerId battler, enum PartySlot 
 
 bool32 IsPartyMonPlannedToBeSwitchedInByPartner(enum PartySlot partyIndex, enum BattlerId battler)
 {
-    enum BattlerId battlerPartner = GetPartnerBattler(battler);
+    if (IsTripleBattle()) // Project Jade (goal 28): either ally
+    {
+        FOR_EACH_ALLY(battler, ally)
+        {
+            if (partyIndex == gAiLogicData->mostSuitableMonId[ally] && (gAiLogicData->shouldSwitch & (1u << ally)) && BattlersShareParty(battler, ally))
+                return TRUE;
+        }
+        return FALSE;
+    }
+    enum BattlerId battlerPartner = GetAIPartnerBattler(battler);
     if (partyIndex == gAiLogicData->mostSuitableMonId[battlerPartner] && (gAiLogicData->shouldSwitch & (1u << battlerPartner)) && BattlersShareParty(battler, battlerPartner))
         return TRUE;
     return FALSE;
@@ -6438,14 +6481,14 @@ s32 GetStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
         break;
     case TARGET_USER_AND_ALLY:
     case TARGET_USER_OR_ALLY:
-        if (battlerAtk == GetPartnerBattler(battlerDef))
+        if (battlerAtk == GetAIPartnerBattler(battlerDef))
             break; // Handled in AI_DoubleBattler
         tempScore = GetSelfStatChangeScore(battlerAtk, battlerDef, move);
         break;
     case TARGET_ALLY:
         break; // Handled in AI_DoubleBattle
     default:
-        if (battlerAtk == GetPartnerBattler(battlerDef))
+        if (battlerAtk == GetAIPartnerBattler(battlerDef))
             break; // Handled in AI_DoubleBattle
         tempScore = GetFoeStatChangeScore(battlerAtk, battlerDef, move);
         break;
@@ -6572,7 +6615,7 @@ s32 GetAllyStatChangeScore(enum BattlerId battlerAtk, enum BattlerId partner, en
         return tempScore;
 
     if (CanBattlerKOTargetIgnoringSturdy(partner, foe)
-     || CanBattlerKOTargetIgnoringSturdy(partner, GetPartnerBattler(foe)))
+     || CanBattlerKOTargetIgnoringSturdy(partner, GetAIPartnerBattler(foe)))
         return tempScore;
 
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
@@ -6771,7 +6814,7 @@ static bool32 WillPartnerActBeforeOrAfter(enum BattlerId battler, enum BattlerId
 
 bool32 ShouldUseFusionMove(enum BattlerId battler)
 {
-    enum BattlerId partner = GetPartnerBattler(battler);
+    enum BattlerId partner = GetAIPartnerBattler(battler);
 
     if (!IsBattlerAlive(partner))
         return FALSE;
@@ -6784,7 +6827,7 @@ bool32 ShouldUseFusionMove(enum BattlerId battler)
 
 bool32 ShouldUseRound(enum BattlerId battler, enum BattleMoveEffects moveEffect)
 {
-    enum BattlerId partner = GetPartnerBattler(battler);
+    enum BattlerId partner = GetAIPartnerBattler(battler);
 
     if (!IsBattlerAlive(partner))
         return FALSE;
@@ -6794,7 +6837,7 @@ bool32 ShouldUseRound(enum BattlerId battler, enum BattleMoveEffects moveEffect)
 
 bool32 ShouldUsePledgeMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    enum BattlerId partner = GetAIPartnerBattler(battlerAtk);
     enum BattleSide atkSide = GetBattlerSide(battlerAtk);
     enum BattleSide defSide = GetBattlerSide(battlerDef);
 

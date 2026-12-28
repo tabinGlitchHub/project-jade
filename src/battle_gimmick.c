@@ -89,10 +89,15 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
     {
-        enum BattlerId partner = GetPartnerBattler(battler);
-        if (gBattleStruct->gimmick.activated[partner][gimmick]
-         || ((gBattleStruct->gimmick.toActivate & (1u << partner)) && gBattleStruct->gimmick.usableGimmick[partner] == gimmick))
-            return TRUE;
+        // Project Jade (goal 28): in a triple battle, either ally
+        for (enum BattlerId partner = 0; partner < gBattlersCount; partner++)
+        {
+            if (partner == battler || !IsBattlerAlly(partner, battler))
+                continue;
+            if (gBattleStruct->gimmick.activated[partner][gimmick]
+             || ((gBattleStruct->gimmick.toActivate & (1u << partner)) && gBattleStruct->gimmick.usableGimmick[partner] == gimmick))
+                return TRUE;
+        }
     }
 
     return gBattleStruct->gimmick.activated[battler][gimmick];
@@ -386,12 +391,14 @@ void SetIndicatorPosition(u32 healthboxId, s32 x)
     gSprites[GetIndicatorSpriteId(healthboxId)].tLevelXDelta = 0;
 }
 
-static const s8 sIndicatorPositions[][2] =
+static const s8 sIndicatorPositions[MAX_POSITION_COUNT][2] =
 {
     [B_POSITION_PLAYER_LEFT] = {49, -12},
     [B_POSITION_OPPONENT_LEFT] = {40, -12},
     [B_POSITION_PLAYER_RIGHT] = {48, -12},
     [B_POSITION_OPPONENT_RIGHT] = {40, -12},
+    [B_POSITION_PLAYER_MIDDLE] = {48, -12}, // Project Jade (goal 28)
+    [B_POSITION_OPPONENT_MIDDLE] = {40, -12},
 };
 
 void CreateIndicatorSprite(enum BattlerId battler)

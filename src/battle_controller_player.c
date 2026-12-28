@@ -389,8 +389,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
     else if (JOY_NEW(B_BUTTON) || gPlayerDpadHoldFrames > 59)
     {
         if (IsDoubleBattle()
-         && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT
-         && !(gAbsentBattlerFlags & (1u << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
+         && GetChooserNextTo(battler, FALSE) != MAX_BATTLERS_COUNT // Project Jade (goal 28): back to the one who chose before
          && !HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         {
             // Return item to bag if partner had selected one (if consumable).
@@ -451,10 +450,80 @@ static void WaitForBattleStatusMenu(enum BattlerId battler)
         PlayerHandleChooseAction(battler);
 }
 
+// Project Jade (goal 28, G28-g): choosing a target in a triple battle. The cursor goes along the bottom row, then the top,
+// as the Pokémon stand on screen, and only stops on ones the move can reach; the others are dimmed meanwhile.
+static EWRAM_DATA u8 sTripleDimmedBattlers = 0;
+
+static bool32 IsTripleTargetChoice(enum BattlerId battler, enum BattlerId target, enum Move move, enum MoveTarget moveTarget)
+{
+    if (target >= gBattlersCount || !IsBattlerAlive(target))
+        return FALSE;
+    switch (moveTarget)
+    {
+    case TARGET_USER_OR_ALLY:
+        return target == battler || (IsBattlerAlly(battler, target) && AreBattlersAdjacent(battler, target));
+    case TARGET_ALLY:
+        return target != battler && IsBattlerAlly(battler, target) && AreBattlersAdjacent(battler, target);
+    case TARGET_OPPONENT:
+        if (IsBattlerAlly(battler, target))
+            return FALSE;
+        break;
+    default:
+        break;
+    }
+    return target != battler && CanTargetBattler(battler, target, move) && CanMoveTargetReachBattler(battler, target, move, moveTarget);
+}
+
+static enum BattlerId GetTripleTargetNextTo(enum BattlerId battler, enum Move move, enum MoveTarget moveTarget, bool32 forward)
+{
+    static const enum BattlerPosition sOrder[MAX_BATTLERS_COUNT] =
+    {
+        B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_MIDDLE, B_POSITION_PLAYER_RIGHT,
+        B_POSITION_OPPONENT_RIGHT, B_POSITION_OPPONENT_MIDDLE, B_POSITION_OPPONENT_LEFT,
+    };
+    u32 at = 0;
+
+    while (at < MAX_BATTLERS_COUNT && sOrder[at] != GetBattlerPosition(gMultiUsePlayerCursor))
+        at++;
+    for (u32 step = 1; step < MAX_BATTLERS_COUNT; step++)
+    {
+        enum BattlerId target = GetBattlerAtPosition(sOrder[(at + (forward ? step : MAX_BATTLERS_COUNT - step)) % MAX_BATTLERS_COUNT]);
+
+        if (IsTripleTargetChoice(battler, target, move, moveTarget))
+            return target;
+    }
+    return gMultiUsePlayerCursor;
+}
+
+static void DimTripleOutOfReach(enum BattlerId battler, enum Move move, enum MoveTarget moveTarget)
+{
+    sTripleDimmedBattlers = 0;
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (i == battler || !IsBattlerAlive(i) || gBattlerSpriteIds[i] >= MAX_SPRITES || IsTripleTargetChoice(battler, i, move, moveTarget))
+            continue;
+        BlendPalette(OBJ_PLTT_ID(gSprites[gBattlerSpriteIds[i]].oam.paletteNum), 16, 10, RGB(6, 7, 7));
+        sTripleDimmedBattlers |= 1u << i;
+    }
+}
+
+static void UndimTriple(void)
+{
+    for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT; i++)
+    {
+        if (sTripleDimmedBattlers & (1u << i))
+        {
+            u32 palette = OBJ_PLTT_ID(gSprites[gBattlerSpriteIds[i]].oam.paletteNum);
+            CpuCopy16(&gPlttBufferUnfaded[palette], &gPlttBufferFaded[palette], PLTT_SIZE_4BPP);
+        }
+    }
+    sTripleDimmedBattlers = 0;
+}
+
 void HandleInputChooseTarget(enum BattlerId battler)
 {
     enum BattlerId i;
-    static const enum BattlerPosition identities[MAX_BATTLERS_COUNT] =
+    static const enum BattlerPosition identities[DOUBLE_BATTLERS_COUNT] =
     {
         B_POSITION_PLAYER_LEFT,
         B_POSITION_PLAYER_RIGHT,
@@ -480,6 +549,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        UndimTriple();
         if (gBattleStruct->gimmick.playerSelect)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, gMoveSelectionCursor[battler] | RET_GIMMICK | (gMultiUsePlayerCursor << 8));
         else
@@ -498,6 +568,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        UndimTriple();
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         if (gBattleStruct->gimmick.playerSelect == 1 && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE)
         {
@@ -517,7 +588,13 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
 
-        if (moveTarget == TARGET_USER_OR_ALLY)
+        if (IsTripleBattle())
+        {
+            gMultiUsePlayerCursor = GetTripleTargetNextTo(battler, move, moveTarget, FALSE);
+            if (B_SHOW_EFFECTIVENESS)
+                MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+        }
+        else if (moveTarget == TARGET_USER_OR_ALLY)
         {
             gMultiUsePlayerCursor ^= BIT_FLANK;
         }
@@ -528,7 +605,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
             {
                 enum BattlerPosition currSelIdentity = GetBattlerPosition(gMultiUsePlayerCursor);
 
-                for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+                for (i = 0; i < DOUBLE_BATTLERS_COUNT; i++)
                 {
                     if (currSelIdentity == identities[i])
                         break;
@@ -536,7 +613,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
                 do
                 {
                     if (i == 0)
-                        i = MAX_BATTLERS_COUNT - 1;
+                        i = DOUBLE_BATTLERS_COUNT - 1;
                     else
                         i--;
                     gMultiUsePlayerCursor = GetBattlerAtPosition(identities[i]);
@@ -575,7 +652,13 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
 
-        if (moveTarget == TARGET_USER_OR_ALLY)
+        if (IsTripleBattle())
+        {
+            gMultiUsePlayerCursor = GetTripleTargetNextTo(battler, move, moveTarget, TRUE);
+            if (B_SHOW_EFFECTIVENESS)
+                MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+        }
+        else if (moveTarget == TARGET_USER_OR_ALLY)
         {
             gMultiUsePlayerCursor ^= BIT_FLANK;
         }
@@ -585,7 +668,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
             {
                 enum BattlerPosition currSelIdentity = GetBattlerPosition(gMultiUsePlayerCursor);
 
-                for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+                for (i = 0; i < DOUBLE_BATTLERS_COUNT; i++)
                 {
                     if (currSelIdentity == identities[i])
                         break;
@@ -629,7 +712,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
 
 static void HideAllTargets(void)
 {
-    for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT; i++)
+    for (enum BattlerId i = 0; i < BATTLER_SLOTS_COUNT; i++)
     {
         if (ShouldHideBattler(i))
         {
@@ -758,19 +841,21 @@ void HandleInputChooseMove(enum BattlerId battler)
         gMultiUsePlayerCursor = GetDefaultSelectionTarget(battler, moveTarget);
 
         enum BattlerId partner = GetPartnerBattler(battler);
+        // Project Jade (goal 28): in a triple battle, a neighbour on the same side
+        bool32 hasPartner = IsTripleBattle() ? GetTripleAdjacentAlly(battler, MAX_BATTLERS_COUNT) < MAX_BATTLERS_COUNT : IsBattlerAlive(partner);
 
         if (gBattleResources->bufferA[battler][1]) // a double battle
         {
             if (!CanSelectBattler(moveTarget))
                 canSelectTarget = 1; // either selected or user
-            if (moveTarget == TARGET_USER_OR_ALLY && IsBattlerAlive(partner))
+            if (moveTarget == TARGET_USER_OR_ALLY && hasPartner)
                 canSelectTarget = 1;
 
             if (moveInfo->currentPP[gMoveSelectionCursor[battler]] == 0)
             {
                 canSelectTarget = 0;
             }
-            else if (isUserOrAlly && !IsBattlerAlive(partner))
+            else if (isUserOrAlly && !hasPartner)
             {
                 gMultiUsePlayerCursor = battler;
                 canSelectTarget = 0;
@@ -785,6 +870,26 @@ void HandleInputChooseMove(enum BattlerId battler)
                         TryShowAsTarget(i);
 
                     canSelectTarget = 3;
+                }
+                else if (IsTripleBattle() && (IsSpreadMove(moveTarget) || moveTarget == TARGET_OPPONENTS_FIELD || moveTarget == TARGET_USER_AND_ALLY))
+                {
+                    // Project Jade (goal 28): each Pokémon the move will hit
+                    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+                    {
+                        bool32 isHit;
+
+                        if (moveTarget == TARGET_USER_AND_ALLY)
+                            isHit = IsBattlerAlly(battler, i);
+                        else if (moveTarget == TARGET_OPPONENTS_FIELD)
+                            isHit = !IsBattlerAlly(battler, i);
+                        else if (moveTarget == TARGET_BOTH)
+                            isHit = !IsBattlerAlly(battler, i) && AreBattlersAdjacent(battler, i);
+                        else // all others in reach
+                            isHit = AreBattlersAdjacent(battler, i);
+                        if (isHit)
+                            TryShowAsTarget(i);
+                    }
+                    canSelectTarget = 2;
                 }
                 else if (IsSpreadMove(moveTarget) || moveTarget == TARGET_OPPONENTS_FIELD || moveTarget == TARGET_USER_AND_ALLY)
                 {
@@ -821,6 +926,8 @@ void HandleInputChooseMove(enum BattlerId battler)
 
             if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
                 gMultiUsePlayerCursor = battler;
+            else if (IsTripleBattle()) // Project Jade (goal 28): the foe in front, from GetDefaultSelectionTarget
+                ;
             else if (!IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
             else
@@ -831,6 +938,8 @@ void HandleInputChooseMove(enum BattlerId battler)
             gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
             if (gBattleStruct->descriptionSubmenu)
                 JadeMoveInfo_ShowTarget(battler, gMultiUsePlayerCursor);
+            if (IsTripleBattle())
+                DimTripleOutOfReach(battler, moveInfo->moves[gMoveSelectionCursor[battler]], moveTarget);
             break;
         case 2:
             gBattlerControllerFuncs[battler] = HandleInputShowTargets;

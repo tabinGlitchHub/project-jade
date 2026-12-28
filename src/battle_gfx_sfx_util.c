@@ -66,6 +66,18 @@ static const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox
     {gHealthboxDoublesOpponentGfx, 0x800, TAG_HEALTHBOX_OPPONENT2_TILE}
 };
 
+// Project Jade (goal 28, G28-f): a triple battle's short cards, by position. Smaller than the double battle's in
+// sprite memory (a 64x32 sprite and a 16x32 one), so that six cards, six bars and six Pokemon leave room (flow 25 §7).
+static const struct CompressedSpriteSheet sSpriteSheets_TripleHealthbox[MAX_BATTLERS_COUNT] =
+{
+    [B_POSITION_PLAYER_LEFT]     = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_PLAYER1_TILE},
+    [B_POSITION_OPPONENT_LEFT]   = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_OPPONENT1_TILE},
+    [B_POSITION_PLAYER_RIGHT]    = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_PLAYER2_TILE},
+    [B_POSITION_OPPONENT_RIGHT]  = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_OPPONENT2_TILE},
+    [B_POSITION_PLAYER_MIDDLE]   = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_PLAYER3_TILE},
+    [B_POSITION_OPPONENT_MIDDLE] = {gHealthboxTripleGfx, JADE_TRIPLE_BOX_TILES * TILE_SIZE_4BPP, TAG_HEALTHBOX_OPPONENT3_TILE},
+};
+
 static const struct CompressedSpriteSheet sSpriteSheet_SafariHealthbox =
 {
     gHealthboxSafariGfx, 0x1000, TAG_HEALTHBOX_SAFARI_TILE
@@ -76,7 +88,9 @@ static const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_C
     {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_PLAYER1_TILE},
     {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT1_TILE},
     {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_PLAYER2_TILE},
-    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT2_TILE}
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT2_TILE},
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_PLAYER3_TILE}, // Project Jade (goal 28)
+    {gBlankGfxCompressed, 0x0200, TAG_HEALTHBAR_OPPONENT3_TILE},
 };
 
 const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
@@ -190,8 +204,8 @@ u16 ChooseMoveAndTargetInBattlePalace(enum BattlerId battler)
     {
         // Lower 4 bits of palaceFlags are flags for each battler.
         // Clear the rest of palaceFlags, then set the selected moves in the upper 4 bits.
-        gBattleStruct->palaceFlags &= (1 << MAX_BATTLERS_COUNT) - 1;
-        gBattleStruct->palaceFlags |= (selectedMoves << MAX_BATTLERS_COUNT);
+        gBattleStruct->palaceFlags &= (1 << DOUBLE_BATTLERS_COUNT) - 1; // Project Jade (goal 28): the AI reads >> 4
+        gBattleStruct->palaceFlags |= (selectedMoves << DOUBLE_BATTLERS_COUNT);
         BattleAI_SetupAIData(selectedMoves, battler);
         chosenMoveIndex = BattleAI_ChooseMoveIndex(battler);
     }
@@ -716,7 +730,24 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
 
     const struct CompressedSpriteSheet *spriteSheet = NULL;
 
-    if (IsDoubleBattle())
+    if (IsTripleBattle()) // Project Jade (goal 28): six cards, then six bars
+    {
+        if (state < 2 + MAX_BATTLERS_COUNT)
+            spriteSheet = &sSpriteSheets_TripleHealthbox[state - 2];
+        else if (state < 2 + MAX_BATTLERS_COUNT + gBattlersCount)
+        {
+            struct CompressedSpriteSheet bar = sSpriteSheets_HealthBar[GetBattlerPosition((enum BattlerId)(state - 2 - MAX_BATTLERS_COUNT))];
+
+            bar.size = JADE_TRIPLE_BAR_TILES * TILE_SIZE_4BPP; // three 32x8 sprites
+            LoadCompressedSpriteSheet(&bar);
+            return FALSE;
+        }
+        else
+        {
+            return TRUE;
+        }
+    }
+    else if (IsDoubleBattle())
     {
         switch (state)
         {
@@ -1385,9 +1416,10 @@ void AllocateMonSpritesGfx(void)
 {
     gMonSpritesGfxPtr = NULL;
     gMonSpritesGfxPtr = AllocZeroed(sizeof(*gMonSpritesGfxPtr));
-    gMonSpritesGfxPtr->firstDecompressed = AllocZeroed(MON_PIC_SIZE * MAX_MON_PIC_FRAMES * MAX_BATTLERS_COUNT);
+    // Project Jade (goal 28): six battlers' pictures only in a triple battle
+    gMonSpritesGfxPtr->firstDecompressed = AllocZeroed(MON_PIC_SIZE * MAX_MON_PIC_FRAMES * BATTLER_SLOTS_COUNT);
 
-    for (u32 i = 0; i < MAX_BATTLERS_COUNT; i++)
+    for (u32 i = 0; i < BATTLER_SLOTS_COUNT; i++)
     {
         gMonSpritesGfxPtr->spritesGfx[i] = gMonSpritesGfxPtr->firstDecompressed + (i * MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
         gMonSpritesGfxPtr->templates[i] = gBattlerSpriteTemplates[i];

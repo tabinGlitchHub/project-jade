@@ -91,28 +91,35 @@ enum BattleController
 // (e.g. MarkBattlerForControllerExec) instead of using these macros
 // directly.
 
+// Project Jade (goal 28): battlers 4 and 5 (triple battles, never over link) use bits 20 and 21,
+// which the link layout below (bits 0-15 by player, 28-31 for sync) leaves free.
+static inline u32 GetLocalControllerBit(enum BattlerId battler)
+{
+    return battler < 4 ? (1u << battler) : (1u << (battler + 16));
+}
+
 static inline void MarkBattleControllerActiveOnLocal(enum BattlerId battler)
 {
     assertf(battler < MAX_BATTLERS_COUNT, "illegal battle controller: %d", battler);
-    gBattleControllerExecFlags |= (1u << battler);
+    gBattleControllerExecFlags |= GetLocalControllerBit(battler);
 }
 
 static inline void MarkBattleControllerIdleOnLocal(enum BattlerId battler)
 {
     assertf(battler < MAX_BATTLERS_COUNT, "illegal battle controller: %d", battler);
-    gBattleControllerExecFlags &= ~(1u << battler);
+    gBattleControllerExecFlags &= ~GetLocalControllerBit(battler);
 }
 
 static inline bool32 IsBattleControllerActiveOnLocal(enum BattlerId battler)
 {
     assertf(battler < MAX_BATTLERS_COUNT, "illegal battle controller: %d", battler);
-    return gBattleControllerExecFlags & (1u << battler);
+    return gBattleControllerExecFlags & GetLocalControllerBit(battler);
 }
 
 static inline void MarkBattleControllerMessageOutboundOverLink(enum BattlerId battler)
 {
     assertf(battler < MAX_BATTLERS_COUNT, "illegal battle controller: %d", battler);
-    gBattleControllerExecFlags |= ((1u << battler) << (32 - MAX_BATTLERS_COUNT));
+    gBattleControllerExecFlags |= ((1u << battler) << (32 - DOUBLE_BATTLERS_COUNT)); // link: four battlers at most
 }
 
 static inline void MarkBattleControllerMessageSynchronizedOverLink(enum BattlerId battler)
@@ -151,6 +158,8 @@ static inline bool32 IsBattleControllerActiveForPlayer(enum BattlerId battler, u
 static inline bool32 IsBattleControllerActiveOrPendingSyncAnywhere(enum BattlerId battler)
 {
     assertf(battler < MAX_BATTLERS_COUNT, "illegal battle controller: %d", battler);
+   if (battler >= DOUBLE_BATTLERS_COUNT) // Project Jade (goal 28): never over link
+       return gBattleControllerExecFlags & (GetLocalControllerBit(battler) | (0xF << 28));
    return gBattleControllerExecFlags & (
                   (1u << battler)
                 | (0xF << 28)

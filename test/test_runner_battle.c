@@ -119,6 +119,35 @@ NAKED static void InvokeDoubleTestFunctionWithStack(void *results, u32 i, struct
         .pool");
 }
 
+// Project Jade (goal 28): six battlers; the last four and the function and stack come on the caller's stack.
+NAKED static void InvokeTripleTestFunctionWithStack(void *results, u32 i, struct BattlePokemon *playerLeft, struct BattlePokemon *opponentLeft, struct BattlePokemon *playerRight, struct BattlePokemon *opponentRight, struct BattlePokemon *playerMiddle, struct BattlePokemon *opponentMiddle, TripleBattleTestFunction function, void *stack)
+{
+    asm("push {r4-r7,lr}\n\
+         ldr r4, [sp, #36] @ function\n\
+         ldr r5, [sp, #40] @ stack\n\
+         mov r6, sp\n\
+         mov sp, r5\n\
+         push {r6}\n\
+         add r5, r6, #0\n\
+         add r5, #28\n\
+         ldmia r5!, {r6, r7} @ playerMiddle, opponentMiddle\n\
+         push {r6, r7}\n\
+         sub r5, #16\n\
+         ldmia r5!, {r6, r7} @ playerRight, opponentRight\n\
+         push {r6, r7}\n\
+         ldr r6, =TripleRestoreSP + 1\n\
+         mov lr, r6\n\
+         bx r4\n\
+    TripleRestoreSP:\n\
+         add sp, #16\n\
+         pop {r0}\n\
+         mov sp, r0\n\
+         pop {r4-r7}\n\
+         pop {r0}\n\
+         bx r0\n\
+        .pool");
+}
+
 NAKED static void InvokeMultiTestFunctionWithStack(void *results, u32 i, struct BattlePokemon *playerLeft, struct BattlePokemon *opponentLeft, struct BattlePokemon *playerRight, struct BattlePokemon *opponentRight, MultiBattleTestFunction function, void *stack)
 {
     asm("push {r4-r7,lr}\n\
@@ -215,6 +244,11 @@ static void InvokeTestFunction(const struct BattleTest *test)
         DATA.battlerTrainers |= B_TRAINER_OPPONENT_A << 6;
         InvokeDoubleTestFunctionWithStack(STATE->results, STATE->runParameter, &gBattleMons[B_POSITION_PLAYER_LEFT], &gBattleMons[B_POSITION_OPPONENT_LEFT], &gBattleMons[B_POSITION_PLAYER_RIGHT], &gBattleMons[B_POSITION_OPPONENT_RIGHT], test->function.doubles, &DATA.stack[BATTLE_TEST_STACK_SIZE]);
         break;
+    case BATTLE_TEST_TRIPLES: // Project Jade (goal 28): one trainer a side; the player's battlers are B_TRAINER_PLAYER (0)
+    case BATTLE_TEST_AI_TRIPLES:
+        DATA.battlerTrainers |= (B_TRAINER_OPPONENT_A << 6) | (B_TRAINER_OPPONENT_A << 10);
+        InvokeTripleTestFunctionWithStack(STATE->results, STATE->runParameter, &gBattleMons[B_POSITION_PLAYER_LEFT], &gBattleMons[B_POSITION_OPPONENT_LEFT], &gBattleMons[B_POSITION_PLAYER_RIGHT], &gBattleMons[B_POSITION_OPPONENT_RIGHT], &gBattleMons[B_POSITION_PLAYER_MIDDLE], &gBattleMons[B_POSITION_OPPONENT_MIDDLE], test->function.triples, &DATA.stack[BATTLE_TEST_STACK_SIZE]);
+        break;
     case BATTLE_TEST_MULTI:
     case BATTLE_TEST_AI_MULTI:
         DATA.battlerTrainers |= (B_TRAINER_PARTNER << 4 | B_TRAINER_OPPONENT_B << 6);
@@ -248,6 +282,7 @@ bool32 IsAITest(void)
     case BATTLE_TEST_AI_MULTI:
     case BATTLE_TEST_AI_TWO_VS_ONE:
     case BATTLE_TEST_AI_ONE_VS_TWO:
+    case BATTLE_TEST_AI_TRIPLES: // Project Jade (goal 28)
         return TRUE;
     }
     return FALSE;
@@ -286,6 +321,10 @@ static void InitTestBattlers(const struct BattleTest *test)
     case BATTLE_TEST_AI_TWO_VS_ONE:
     case BATTLE_TEST_ONE_VS_TWO:
     case BATTLE_TEST_AI_ONE_VS_TWO:
+        STATE->battlersCount = DOUBLE_BATTLERS_COUNT; // Project Jade (goal 28): was MAX_BATTLERS_COUNT, then 4
+        break;
+    case BATTLE_TEST_TRIPLES:
+    case BATTLE_TEST_AI_TRIPLES:
         STATE->battlersCount = MAX_BATTLERS_COUNT;
         break;
     }
@@ -496,6 +535,21 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_DOUBLES:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_RECORDED_IS_MASTER | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE;
+        DATA.recordedBattle.opponentA = TRAINER_LINK_OPPONENT;
+        DATA.recordedBattle.opponentB = TRAINER_NONE;
+        for (i = 0; i < STATE->battlersCount; i++)
+            DATA.currentMonIndexes[i] = i / 2;
+        break;
+    case BATTLE_TEST_AI_TRIPLES: // Project Jade (goal 28): the opponent's three are the AI's
+        DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TRIPLE;
+        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
+        DATA.recordedBattle.opponentB = TRAINER_NONE;
+        DATA.hasAI = TRUE;
+        for (i = 0; i < STATE->battlersCount; i++)
+            DATA.currentMonIndexes[i] = i / 2;
+        break;
+    case BATTLE_TEST_TRIPLES: // Project Jade (goal 28): battlers 0, 2, 4 are each side's first, second and third Pokemon
+        DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_RECORDED_IS_MASTER | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TRIPLE;
         DATA.recordedBattle.opponentA = TRAINER_LINK_OPPONENT;
         DATA.recordedBattle.opponentB = TRAINER_NONE;
         for (i = 0; i < STATE->battlersCount; i++)
@@ -2782,6 +2836,16 @@ static const char *const sBattlerIdentifiersDoubles[] =
     "opponentRight",
 };
 
+static const char *const sBattlerIdentifiersTriples[] =
+{
+    "playerLeft",
+    "opponentLeft",
+    "playerRight",
+    "opponentRight",
+    "playerMiddle",
+    "opponentMiddle",
+};
+
 static const char *BattlerIdentifier(enum BattlerId battlerId)
 {
     const struct BattleTest *test = GetBattleTest();
@@ -2801,6 +2865,9 @@ static const char *BattlerIdentifier(enum BattlerId battlerId)
     case BATTLE_TEST_ONE_VS_TWO:
     case BATTLE_TEST_AI_ONE_VS_TWO:
         return sBattlerIdentifiersDoubles[battlerId];
+    case BATTLE_TEST_TRIPLES:
+    case BATTLE_TEST_AI_TRIPLES:
+        return sBattlerIdentifiersTriples[battlerId];
     }
     return "<unknown>";
 }

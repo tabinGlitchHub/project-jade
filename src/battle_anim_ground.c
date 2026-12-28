@@ -585,7 +585,7 @@ void AnimTask_HorizontalShake(u8 taskId)
         break;
     case ANIM_PLAYER_LEFT: // Shake all battlers
         task->tNumBattlers = 0;
-        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        for (i = 0; i < BATTLER_SLOTS_COUNT; i++)
         {
             if (IsBattlerSpriteVisible(i))
             {

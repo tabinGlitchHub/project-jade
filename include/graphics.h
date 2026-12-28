@@ -2086,6 +2086,7 @@ extern const u32 gHealthboxSinglesOpponentGfx[];
 extern const u32 gHealthboxSinglesOpponentLargeGfx[];
 extern const u32 gHealthboxDoublesPlayerGfx[];
 extern const u32 gHealthboxDoublesOpponentGfx[];
+extern const u32 gHealthboxTripleGfx[]; // Project Jade (goal 28)
 extern const u32 gHealthboxSafariGfx[];
 extern const u32 gBlankGfxCompressed[];
 extern const u16 gBattleInterface_BallStatusBarPal[];

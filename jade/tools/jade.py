@@ -1260,7 +1260,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "triple": 39}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1311,7 +1311,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     return out
 
 
-SHOT_TREE = "/root/jade-shot"
+SHOT_TREE = os.environ.get("JADE_SHOT_TREE", "/root/jade-shot")  # another session shooting at once needs its own
 
 
 def cmd_shot(a):
@@ -1329,11 +1329,11 @@ def cmd_shot(a):
     tools = win_to_wsl(ROOT / "jade" / "tools" / "shot")
     log = win_to_wsl(outdir) + "/shot.log"
     sync()
-    rc = wsl(f"rm -rf {SHOT_TREE} && cp -a {WSL_SRC} {SHOT_TREE} && cd {SHOT_TREE} && "
+    rc = wsl(f"rm -f {SHOT_TREE}.log; rm -rf {SHOT_TREE} && cp -a {WSL_SRC} {SHOT_TREE} && cd {SHOT_TREE} && "
              f"python3 {tools}/patch_shot.py {SHOT_TREE} {BOOT_MODES[a.boot]} {win_to_wsl(steps)} && "
              f"make -j{os.cpu_count() or 4} DINFO=1 > /dev/null && "
-             f"timeout 600 script -q -c './tools/mgba/mgba-rom-test -S 3 -R r0 -l 127 pokeemerald.gba' /root/shot.log "
-             f"> /dev/null 2>&1; cp /root/shot.log {log}; grep -a JSHOT /root/shot.log | tail -1", check=False)
+             f"timeout 600 script -q -c './tools/mgba/mgba-rom-test -S 3 -R r0 -l 127 pokeemerald.gba' {SHOT_TREE}.log "
+             f"> /dev/null 2>&1; cp {SHOT_TREE}.log {log}; grep -a JSHOT {SHOT_TREE}.log | tail -1", check=False)
     subprocess.call([sys.executable, str(ROOT / "jade" / "tools" / "shot" / "render_shot.py"),
                      str(outdir / "shot.log"), str(outdir), str(a.scale)])
 
@@ -1542,6 +1542,8 @@ def main():
                    help="new game in Dewford below the Magikarp fisherman, with Magikarp M, XL and shiny XL (G19-i)")
     p.add_argument("--megastones", action="store_true",
                    help="new game on Route 120 below a Mega Stone's twinkle: champion, Mega Ring, the stones and their quests (G19-j)")
+    p.add_argument("--triple", action="store_true",
+                   help="new game on Route 121 one step right of the dark triple grass, four Pokémon at 32 (goal 28)")
     p.add_argument("--daycare", action="store_true",
                    help="new game on Route 117 below the Day-Care man with A Hot Delivery's request, a Flame Body Slugma and an egg (G19-i)")
     p.add_argument("--holiday", action="store_true",

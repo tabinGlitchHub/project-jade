@@ -4,6 +4,32 @@
 #include "battle_ai_main.h"
 #include "battle_ai_field_statuses.h"
 
+// Project Jade (goal 28, flow 25 §8): the ally the AI plans with. Outside triple battles the partner. In one, the ally
+// next to it, the one its spread moves hit and its Helping Hand reaches: an edge's is the middle, a middle's its side's
+// left, or the right when the left is gone.
+static inline enum BattlerId GetAIPartnerBattler(enum BattlerId battler)
+{
+    enum BattlerPosition position;
+    enum BattlerId ally;
+
+    if (!IsTripleBattle())
+    {
+        // Outside link battles battler ids keep their positions' flank, so the partner is the id with the other flank
+        // (or gBattlersCount, as GetPartnerBattler gives, in a single battle): cheaper, and the AI is timed.
+        if (HasAnyBattleFlags(BATTLE_TYPE_LINK))
+            return GetPartnerBattler(battler);
+        ally = battler ^ BIT_FLANK;
+        return ally < gBattlersCount ? ally : gBattlersCount;
+    }
+    position = GetBattlerPosition(battler);
+    if (position < B_POSITION_PLAYER_MIDDLE)
+        return GetBattlerAtPosition(B_POSITION_PLAYER_MIDDLE | (position & BIT_SIDE));
+    ally = GetBattlerAtPosition(position & BIT_SIDE);
+    if (IsBattlerAlive(ally))
+        return ally;
+    return GetBattlerAtPosition((position & BIT_SIDE) | BIT_FLANK);
+}
+
 // Roll boundaries used by AI when scoring. Doesn't affect actual damage dealt.
 #define MAX_ROLL_PERCENTAGE DMG_ROLL_PERCENT_HI
 #define MIN_ROLL_PERCENTAGE DMG_ROLL_PERCENT_LO
@@ -311,6 +337,7 @@ s32 CountUsableSideMons(enum BattlerId battlerId);
 bool32 IsPartyFullyHealedExceptBattler(enum BattlerId battler);
 s32 GetAILastPartyIndex(enum BattlerId battler);
 u32 GetActiveBattlerIds(enum BattlerId battler, enum BattlerId *battlerIn1, enum BattlerId *battlerIn2);
+enum BattlerId GetAITripleFoe(enum BattlerId battler); // Project Jade (goal 28)
 bool32 IsPartyMonOnFieldOrChosenToSwitch(enum BattlerId battler, enum PartySlot partyIndex, enum BattlerId battlerIn1, enum BattlerId battlerIn2);
 bool32 IsPartyMonPlannedToBeSwitchedInByPartner(enum PartySlot partyIndex, enum BattlerId battler);
 s32 AI_GetAdjustedStatStage(enum BattlerId battler, enum Move move, s32 stage);

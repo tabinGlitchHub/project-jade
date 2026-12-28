@@ -222,7 +222,7 @@ static const struct OamData sOamData_64x32 =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] =
+static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[3] = // Project Jade (goal 28): [2] is a triple's middle
 {
     {
         .tileTag = TAG_HEALTHBOX_PLAYER1_TILE,
@@ -233,10 +233,15 @@ static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] =
         .tileTag = TAG_HEALTHBOX_PLAYER2_TILE,
         .paletteTag = TAG_HEALTHBOX_PAL,
         .oam = &sOamData_64x32,
-    }
+    },
+    {
+        .tileTag = TAG_HEALTHBOX_PLAYER3_TILE,
+        .paletteTag = TAG_HEALTHBOX_PAL,
+        .oam = &sOamData_64x32,
+    },
 };
 
-static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] =
+static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[3] =
 {
     {
         .tileTag = TAG_HEALTHBOX_OPPONENT1_TILE,
@@ -247,7 +252,12 @@ static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] =
         .tileTag = TAG_HEALTHBOX_OPPONENT2_TILE,
         .paletteTag = TAG_HEALTHBOX_PAL,
         .oam = &sOamData_64x32,
-    }
+    },
+    {
+        .tileTag = TAG_HEALTHBOX_OPPONENT3_TILE,
+        .paletteTag = TAG_HEALTHBOX_PAL,
+        .oam = &sOamData_64x32,
+    },
 };
 
 static const struct SpriteTemplate sHealthboxSafariSpriteTemplate =
@@ -299,7 +309,19 @@ static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT]
         .paletteTag = TAG_HEALTHBAR_PAL,
         .oam = &sOamData_Healthbar,
         .callback = JadeBox_BarCallback
-    }
+    },
+    { // Project Jade (goal 28): a triple battle's middles
+        .tileTag = TAG_HEALTHBAR_PLAYER3_TILE,
+        .paletteTag = TAG_HEALTHBAR_PAL,
+        .oam = &sOamData_Healthbar,
+        .callback = JadeBox_BarCallback
+    },
+    {
+        .tileTag = TAG_HEALTHBAR_OPPONENT3_TILE,
+        .paletteTag = TAG_HEALTHBAR_PAL,
+        .oam = &sOamData_Healthbar,
+        .callback = JadeBox_BarCallback
+    },
 };
 
 /*                      v-- Origin
@@ -517,6 +539,8 @@ static const union TextColor sHealthBoxTextColor =
 // The same goes for a 2 vs 1 where opponent has only one Pokémon.
 enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler)
 {
+    if (IsTripleBattle()) // Project Jade (goal 28): always the double battle layout, its own coordinates (flow 25 §7)
+        return BATTLE_COORDS_DOUBLES;
     if (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT && gPartiesCount[B_TRAINER_PLAYER] == 1 && !HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         return BATTLE_COORDS_SINGLES;
     else if (GetBattlerPosition(battler) == B_POSITION_OPPONENT_LEFT && gPartiesCount[B_TRAINER_OPPONENT_A] == 1 && !HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
@@ -584,6 +608,11 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
         gSprites[healthboxRightSpriteId].hOther_HealthBoxSpriteId = healthboxLeftSpriteId;
         gSprites[healthboxRightSpriteId].oam.tileNum += 32;
         gSprites[healthboxRightSpriteId].callback = SpriteCB_HealthBoxOther;
+        if (IsTripleBattle()) // Project Jade (G28-f): the short card's right end is 16 wide (JADE_TRIPLE_BOX_TILES)
+        {
+            gSprites[healthboxRightSpriteId].oam.shape = SPRITE_SHAPE(16x32);
+            gSprites[healthboxRightSpriteId].oam.size = SPRITE_SIZE(16x32);
+        }
         break;
     }
     }
@@ -734,11 +763,29 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
     },
 };
 
+// Project Jade (goal 28, G28-f): the short cards in rails, each in its Pokémon's third of the screen; the foes' along the
+// top, the player's above the text box (card top left + (32, 15)).
+static const s16 sTripleHealthboxCoords[MAX_BATTLERS_COUNT][2] =
+{
+    [B_POSITION_OPPONENT_RIGHT]  = { 0 + 32,   0 + 15 },
+    [B_POSITION_OPPONENT_MIDDLE] = { 80 + 32,  0 + 15 },
+    [B_POSITION_OPPONENT_LEFT]   = { 160 + 32, 0 + 15 },
+    [B_POSITION_PLAYER_LEFT]     = { 0 + 32,   91 + 15 },
+    [B_POSITION_PLAYER_MIDDLE]   = { 80 + 32,  91 + 15 },
+    [B_POSITION_PLAYER_RIGHT]    = { 160 + 32, 91 + 15 },
+};
+
 void GetBattlerHealthboxCoords(enum BattlerId battler, s16 *x, s16 *y)
 {
     enum BattlerPosition position = GetBattlerPosition(battler);
     enum BattleCoordTypes index = GetBattlerCoordsIndex(battler);
 
+    if (IsTripleBattle())
+    {
+        *x = sTripleHealthboxCoords[position][0];
+        *y = sTripleHealthboxCoords[position][1];
+        return;
+    }
     *x = sBattlerHealthboxCoords[index][position][0];
     *y = sBattlerHealthboxCoords[index][position][1];
 }
@@ -1683,6 +1730,17 @@ static const s16 sAbilityPopUpCoordsDoubles[MAX_BATTLERS_COUNT][2] =
     {178, 36}, // Opponent right
 };
 
+// Project Jade (goal 28, flow 25 §7): between the two rails of cards, the player's from the left, the foes' from the right
+static const s16 sAbilityPopUpCoordsTriples[MAX_BATTLERS_COUNT][2] =
+{
+    [B_POSITION_PLAYER_LEFT]     = { 24, 44},
+    [B_POSITION_PLAYER_MIDDLE]   = { 24, 61},
+    [B_POSITION_PLAYER_RIGHT]    = { 24, 78},
+    [B_POSITION_OPPONENT_RIGHT]  = {178, 37},
+    [B_POSITION_OPPONENT_MIDDLE] = {178, 54},
+    [B_POSITION_OPPONENT_LEFT]   = {178, 71},
+};
+
 static const s16 sAbilityPopUpCoordsSingles[MAX_BATTLERS_COUNT][2] =
 {
     { 24, 97}, // Player
@@ -1814,8 +1872,12 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
         sheet.tag = tileTag;
         LoadSpriteSheet(&sheet);
     }
+    // Project Jade (goal 28): with no room left in sprite memory (a triple battle's six Pokemon and cards, an
+    // animation), no pop-up, rather than one drawn over another sprite's tiles.
+    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+        return;
 
-    coords = isDoubleBattle ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
+    coords = IsTripleBattle() ? sAbilityPopUpCoordsTriples : isDoubleBattle ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
     xSlide = IsOnPlayerSide(battler) ? -ABILITY_POP_UP_POS_X_SLIDE : ABILITY_POP_UP_POS_X_SLIDE;
 
     template = sSpriteTemplate_AbilityPopUp;
@@ -1868,7 +1930,7 @@ static void SpriteCb_AbilityPopUp(struct Sprite *sprite)
     {
     case APU_STATE_SLIDE_IN:
     {
-        const s16 (*coords)[2] = IsDoubleBattle() ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
+        const s16 (*coords)[2] = IsTripleBattle() ? sAbilityPopUpCoordsTriples : IsDoubleBattle() ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
         u32 xCoord = coords[battlerPosition][0];
 
         if (sIsMain && ++sTimer == 4)
@@ -1972,8 +2034,12 @@ void CreateItemPopUp(enum BattlerId battler)
         sheet.tag = tileTag;
         LoadSpriteSheet(&sheet);
     }
+    // Project Jade (goal 28): with no room left in sprite memory (a triple battle's six Pokemon and cards, an
+    // animation), no pop-up, rather than one drawn over another sprite's tiles.
+    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+        return;
 
-    coords = IsDoubleBattle() ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
+    coords = IsTripleBattle() ? sAbilityPopUpCoordsTriples : IsDoubleBattle() ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
     xSlide = IsOnPlayerSide(battler) ? -ABILITY_POP_UP_POS_X_SLIDE : ABILITY_POP_UP_POS_X_SLIDE;
 
     template = sSpriteTemplate_AbilityPopUp;
@@ -2127,8 +2193,9 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 
 #define LAST_USED_BALL_X_F    14
 #define LAST_USED_BALL_X_0    -14
-#define LAST_USED_BALL_Y      (IsDoubleBattle() ? 78 : 68)
-#define LAST_USED_BALL_Y_BNC  (IsDoubleBattle() ? 76 : 66)
+// Project Jade (goal 28): in a triple battle both stay above the player's rail of cards
+#define LAST_USED_BALL_Y      (IsTripleBattle() ? 54 : IsDoubleBattle() ? 78 : 68)
+#define LAST_USED_BALL_Y_BNC  (IsTripleBattle() ? 52 : IsDoubleBattle() ? 76 : 66)
 
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
@@ -2137,6 +2204,7 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 #define BATTLE_SPRITE_HINT_X_0  LAST_BALL_WIN_X_0
 #define BATTLE_SPRITE_HINT_Y_SINGLE 92
 #define BATTLE_SPRITE_HINT_Y_DOUBLE 102
+#define BATTLE_SPRITE_HINT_Y_TRIPLE 78
 
 #define sHide  data[0]
 #define sTimer  data[1]
@@ -2283,7 +2351,8 @@ void TryToAddBattleStatusHint(void)
 
     if (gBattleStruct->battleStatusHintSpriteId == MAX_SPRITES)
     {
-        s16 y = ShouldUseDoublesBattleStatusHintPosition() ? BATTLE_SPRITE_HINT_Y_DOUBLE : BATTLE_SPRITE_HINT_Y_SINGLE;
+        s16 y = IsTripleBattle() ? BATTLE_SPRITE_HINT_Y_TRIPLE
+              : ShouldUseDoublesBattleStatusHintPosition() ? BATTLE_SPRITE_HINT_Y_DOUBLE : BATTLE_SPRITE_HINT_Y_SINGLE;
         gBattleStruct->battleStatusHintSpriteId = CreateSprite(&sSpriteTemplate_BattleStatusHint,
                                                                BATTLE_SPRITE_HINT_X_0,
                                                                y,

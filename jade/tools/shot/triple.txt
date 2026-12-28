@@ -1,0 +1,17 @@
+# A wild triple battle (goal 28 step 3, G28-f/g): the rails of short cards, then Combusken (the player's left) choosing a
+# target for Double Kick: Breloom in the far corner is dimmed and the cursor skips it. Boot: holiday (as hpbox_doubles.txt; the dexnav boot never gives control here).
+150 c extern void BattleSetup_StartScriptedTripleWildBattle(void); extern void ZeroEnemyPartyMons(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; { static const u16 mine[3] = {SPECIES_COMBUSKEN, SPECIES_MARSHTOMP, SPECIES_KIRLIA}; static const u16 foes[3] = {SPECIES_BRELOOM, SPECIES_MIGHTYENA, SPECIES_SKARMORY}; ZeroEnemyPartyMons(); for (u32 k = 0; k < 3; k++) { CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][k], mine[k], 33 - (k == 2), 0, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS); CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][k], foes[k], 34 + (k == 2), 0, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS); GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][k]); } SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_DOUBLE_KICK, 0); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_FLAME_WHEEL, 1); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_BULK_UP, 2); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_PECK, 3); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][2], MOVE_CONFUSION, 0); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][1], MOVE_MUD_SHOT, 0); { u32 psn = STATUS1_POISON, par = STATUS1_PARALYSIS, hp = 12; SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_STATUS, &psn); SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP, &hp); SetMonData(&gParties[B_TRAINER_OPPONENT_A][2], MON_DATA_STATUS, &par); } CalculatePlayerPartyCount(); } BattleSetup_StartScriptedTripleWildBattle();
+700 dump t0_intro
+720 key A
+1000 dump t1_menu
+1010 key A
+1060 dump t2_moves
+1070 key A
+1110 dump t3_target
+1120 key DPAD_RIGHT
+1150 dump t4_right
+1160 key DPAD_RIGHT
+1190 dump t5_right2
+1200 key B
+1230 dump t6_back
+1240 exit

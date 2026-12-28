@@ -295,6 +295,8 @@
 #define METATILE_General_TallGrass_TreeLeft    0x1C6
 #define METATILE_General_TallGrass_TreeRight   0x1C7
 #define METATILE_General_TallGrass_TreeUp      0x025
+#define METATILE_General_TripleGrass           0x1B6 // Project Jade (goal 28, G28-i): a wild triple battle
+#define METATILE_General_TripleLongGrass       0x1E3
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
 

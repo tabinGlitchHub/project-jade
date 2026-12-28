@@ -1,0 +1,10 @@
+# A wild triple from Route 121's dark grass (goal 28 step 5, G28-i): the boot stands one step right of the patch; step in,
+# then roll the land encounter until it fires (as many steps would). Boot: triple.
+20 dump w0_field
+30 key DPAD_LEFT
+90 dump w1_patch
+100 c extern bool8 StandardWildEncounter(u16, u16); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; for (u32 t = 0; t < 400 && !StandardWildEncounter(2, 2); t++) ;
+700 dump w2_intro
+720 key A
+1000 dump w3_menu
+1010 exit

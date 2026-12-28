@@ -367,7 +367,7 @@ function radicalEVs(spc) {   // src/jade_difficulty.c: game stat order HP Atk De
 }
 function boost(team, tier) {
   if (tier === "Normal") return team;
-  return { items: [...team.items], double: team.double, mons: team.mons.map(m => ({ ...clone(m), level: adjLevel(m.level, tier),
+  return { items: [...team.items], double: team.double, triple: !!team.triple, mons: team.mons.map(m => ({ ...clone(m), level: adjLevel(m.level, tier),
     ivs: Array(6).fill(tier === "Easy" ? 0 : 31), evs: tier === "Radical" ? radicalEVs(m.species) : (m.evs ? [...m.evs] : null) })) };
 }
 const baseTeam = (tid, tier) => TR[tid]?.orig[tier] || null;
@@ -661,11 +661,13 @@ function colTeam() {
       <div class="mvg">${mvs}</div>
       ${iss.length ? `<div class="issues">${iss.map(x => `<div class="${x.e ? "e" : ""}">◆ ${esc(x.t)}</div>`).join("")}</div>` : ""}</div>`;
   }).join("");
-  const teamIss = t.double && t.mons.length < 2 ? `<div class="issues"><div class="e">◆ A double battle needs 2 Pokémon.</div></div>` : "";
+  const teamIss = t.double && t.mons.length < 2 ? `<div class="issues"><div class="e">◆ A double battle needs 2 Pokémon.</div></div>`
+    : t.triple && t.mons.length < 3 ? `<div class="issues"><div class="e">◆ A triple battle needs 3 Pokémon.</div></div>` : "";
   const others = TIERS.filter(x => x !== S.tier);
   const bag = `<div class="sect"><div class="st">Trainer's items <span class="muted">used in battle, up to 4</span></div><div class="bag">${t.items.map((it, i) => `<span class="bagi">${esc(itName(it))}<button class="x" data-act="bagdel" data-i="${i}">×</button></span>`).join("")}
       <button class="sm" data-ed="bag" ${t.items.length >= 4 ? "disabled" : ""}>+ Item</button>
-      <label class="tog" style="margin-left:auto"><input type="checkbox" id="dbl" ${t.double ? "checked" : ""}> Double battle</label></div></div>`;
+      <label class="tog" style="margin-left:auto"><input type="checkbox" id="dbl" ${t.double ? "checked" : ""}> Double battle</label>
+      <label class="tog" title="Three Pokémon a side (goal 28). With fewer usable Pokémon the player gets a double or single battle."><input type="checkbox" id="tpl" ${t.triple ? "checked" : ""}> Triple battle</label></div></div>`;
   const tools = `<div class="sect"><div class="st">Team</div><div class="tools">
       <select id="copyfrom" title="Replace this team with another tier's"><option value="">Copy team from…</option>${others.map(x => `<option value="${x}">${x} (${team(tid, x).kind === "auto" ? "automatic" : team(tid, x).kind})</option>`).join("")}${S.tier !== "Normal" ? `<option value="@auto">Automatic ${S.tier} (boosted Normal)</option>` : ""}</select>
       <button class="sm" data-act="import">Import paste</button><button class="sm" data-act="export">Export</button></div></div>`;
@@ -1022,13 +1024,14 @@ cols.addEventListener("change", e => {
   if (el.id === "lv") return mutMon(m => { m.level = Math.max(1, Math.min(100, parseInt(el.value) || m.level)); });
   if (el.id === "shiny") return mutMon(m => { m.shiny = el.checked; });
   if (el.id === "nick") return mutMon(m => { m.nickname = el.value.trim().slice(0, 10); });
-  if (el.id === "dbl") return mutate(t => { t.double = el.checked; });
+  if (el.id === "dbl") return mutate(t => { t.double = el.checked; if (el.checked) delete t.triple; });
+  if (el.id === "tpl") return mutate(t => { if (el.checked) { t.triple = true; t.double = false; } else delete t.triple; });
   if (el.id === "natsel") return mutMon(m => { m.nature = el.value; });
   if (el.id === "copyfrom") {
     const v = el.value, tid = curTid();
     if (!v) return;
     const src = v === "@auto" ? boost(team(tid, "Normal").t, S.tier) : team(tid, v).t;
-    return mutate(t => { t.items = [...src.items]; t.double = src.double; t.mons = clone(src.mons); }, `Copied the ${v === "@auto" ? "automatic" : v} team (Ctrl+Z to undo)`);
+    return mutate(t => { t.items = [...src.items]; t.double = src.double; if (src.triple) t.triple = true; else delete t.triple; t.mons = clone(src.mons); }, `Copied the ${v === "@auto" ? "automatic" : v} team (Ctrl+Z to undo)`);
   }
   const iv = el.dataset.iv ?? el.dataset.ivn, ev = el.dataset.ev ?? el.dataset.evn;
   if (iv != null) return mutMon(m => { m.ivs[+iv] = Math.max(0, Math.min(31, parseInt(el.value) || 0)); });

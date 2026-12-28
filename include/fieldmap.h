@@ -13,6 +13,12 @@
 #define NUM_TILES_TOTAL 1024
 #define NUM_PALS_TOTAL 13
 #define MAX_MAP_DATA_SIZE 10240
+// Project Jade (goal 28): the battle test runner keeps its state in sBackupMapData; with six battlers it needs more room.
+#if TESTING
+#define BACKUP_MAP_DATA_SIZE (MAX_MAP_DATA_SIZE + 2048)
+#else
+#define BACKUP_MAP_DATA_SIZE MAX_MAP_DATA_SIZE
+#endif
 
 #define NUM_TILES_PER_METATILE 8
 
@@ -27,7 +33,7 @@
 #include "main.h"
 
 extern struct BackupMapLayout gBackupMapLayout;
-extern u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE];
+extern u16 ALIGNED(4) sBackupMapData[BACKUP_MAP_DATA_SIZE];
 
 u32 GetNumTilesInPrimary(struct MapLayout const *mapLayout);
 u32 GetNumMetatilesInPrimary(struct MapLayout const *mapLayout);

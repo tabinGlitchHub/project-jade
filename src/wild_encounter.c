@@ -33,6 +33,7 @@
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
+#include "constants/metatile_labels.h"
 #include "constants/weather.h"
 
 extern const u8 EventScript_SprayWoreOff[];
@@ -733,7 +734,17 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 // try a regular wild land encounter
                 if (TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
-                    if (TryDoDoubleWildBattle())
+                    if (IsPlayerOnTripleGrass()) // Project Jade (goal 28, G28-i): three from the same list
+                    {
+                        struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0], mon2;
+                        TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
+                        mon2 = gParties[B_TRAINER_OPPONENT_A][0];
+                        TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
+                        gParties[B_TRAINER_OPPONENT_A][1] = mon1;
+                        gParties[B_TRAINER_OPPONENT_A][2] = mon2;
+                        BattleSetup_StartTripleWildBattle();
+                    }
+                    else if (TryDoDoubleWildBattle())
                     {
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                         TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
@@ -1231,6 +1242,19 @@ static void ApplyCleanseTagEncounterRateMod(u32 *encRate)
     enum Item heldItem = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM);
     if (gItemsInfo[heldItem].holdEffect == HOLD_EFFECT_REPEL)
         *encRate = *encRate * 2 / 3;
+}
+
+// Project Jade (goal 28, G28-i): the player stands in a triple grass patch with three Pokemon that can battle
+bool32 IsPlayerOnTripleGrass(void)
+{
+    s16 x, y;
+    u32 metatile;
+
+    if (GetSafariZoneFlag() || CountPlayerUsableMons() < 3)
+        return FALSE;
+    PlayerGetDestCoords(&x, &y);
+    metatile = MapGridGetMetatileIdAt(x, y);
+    return metatile == METATILE_General_TripleGrass || metatile == METATILE_General_TripleLongGrass;
 }
 
 bool8 TryDoDoubleWildBattle(void)

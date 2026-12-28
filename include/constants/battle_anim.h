@@ -438,6 +438,8 @@ enum AnimBattler
     ANIM_OPPONENT_LEFT,
     ANIM_PLAYER_RIGHT,
     ANIM_OPPONENT_RIGHT,
+    ANIM_PLAYER_MIDDLE, // Project Jade (goal 28): triple battles
+    ANIM_OPPONENT_MIDDLE,
     ANIM_ATTACKER_FORCE,
 };
 

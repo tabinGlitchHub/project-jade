@@ -304,11 +304,13 @@ enum BattleScriptOpcode
 #define SPRITES_INIT_STATE1     1 // shares the Id as well
 #define SPRITES_INIT_STATE2     2
 #define MOVE_EFFECT_BYTE        3
-#define ACTIONS_CONFIRMED_COUNT 4
-#define MULTISTRING_CHOOSER     5
-#define MISS_TYPE               6
-#define MSG_DISPLAY             7
-#define BATTLE_COMMUNICATION_ENTRIES_COUNT  8
+// Project Jade (goal 28): while actions are chosen, entries 0 to 5 hold each battler's state (six in a triple
+// battle), so the entries used then start after them. They were 4 to 7.
+#define ACTIONS_CONFIRMED_COUNT 6
+#define MULTISTRING_CHOOSER     7
+#define MISS_TYPE               8
+#define MSG_DISPLAY             9
+#define BATTLE_COMMUNICATION_ENTRIES_COUNT  10
 
 #define cMULTISTRING_CHOOSER (gBattleCommunication + MULTISTRING_CHOOSER)
 
@@ -334,6 +336,7 @@ enum BattleScriptOpcode
 #define BS_OPPONENT2                14
 #define BS_ABILITY_BATTLER          15
 #define BS_ATTACKER_PARTNER         16
+#define BS_FAINTED_MULTIPLE_3       17 // for openpartyscreen: Project Jade (goal 28), the third pass in a triple battle
 
 // compare operands
 #define CMP_EQUAL               0

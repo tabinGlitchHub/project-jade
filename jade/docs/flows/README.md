@@ -13,6 +13,7 @@ renders Mermaid in Markdown.
 | [10-dev-pipeline.md](10-dev-pipeline.md) | Edit → build → data dump → tools → test; how user data goes in |
 | [20-run-lifecycle.md](20-run-lifecycle.md) | New game, settings, losing a Nuzlocke run, run reset, the Littleroot park |
 | [21-nuzlocke-battle.md](21-nuzlocke-battle.md) | Encounter, catch and faint rules during a Nuzlocke run |
+| [25-triple-battles.md](25-triple-battles.md) | Goal 28: Black & White triple battles: positions, neighbours, reach, spread moves, allies, fainting, catching; no Shift (G28-e); the build steps ; the screen: rails of short cards (G28-f), out-of-reach targets dimmed (G28-g) ; the AI aims only within reach and plans with the ally next to it; five trainers plus Winona on Radical (G28-h), dark grass patches on Routes 110, 121, 119 (G28-i) (steps 1 to 5 built on branch `triple-battles`) |
 | [30-frame-loop-speed.md](30-frame-loop-speed.md) | One frame of the main loop; where the battle animation speed adds passes |
 | [40-difficulty-tiers.md](40-difficulty-tiers.md) | What each difficulty tier changes: trainer teams, AI, battle rules, level cap |
 | [50-riki-training.md](50-riki-training.md) | Black Belt Riki on Route 106: the 1v1 trial, IV and EV services, sparring Pokémon |

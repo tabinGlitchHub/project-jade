@@ -94,7 +94,7 @@ void AnimTask_BlendBattleAnimPalExclude(u8 taskId)
         break;
     }
 
-    for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+    for (battler = 0; battler < BATTLER_SLOTS_COUNT; battler++)
     {
         if (battler != animBattlers[0] && battler != animBattlers[1] && IsBattlerSpriteVisible(battler))
             selectedPalettes |= 0x10000 << battler;
@@ -685,7 +685,7 @@ void AnimTask_BlendNonAttackerPalettes(u8 taskId)
     int j;
     u32 selectedPalettes = 0;
 
-    for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+    for (battler = 0; battler < BATTLER_SLOTS_COUNT; battler++)
     {
         if (gBattleAnimAttacker != battler)
             selectedPalettes |= 1 << (battler + 16);
@@ -753,7 +753,7 @@ void AnimTask_GetTargetIsAttackerPartner(u8 taskId)
 // For hiding or subsequently revealing all other battlers
 void AnimTask_SetAllNonAttackersInvisiblity(u8 taskId)
 {
-    for (enum BattlerId battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+    for (enum BattlerId battler = 0; battler < BATTLER_SLOTS_COUNT; battler++)
     {
         if (battler != gBattleAnimAttacker && IsBattlerSpriteVisible(battler))
             gSprites[gBattlerSpriteIds[battler]].invisible = gBattleAnimArgs[0];

@@ -494,7 +494,7 @@ static bool32 ShouldSwitchIfAllMovesBad(struct SwitchAiContext *switchContext)
     // Switch if no moves affect opponents
     if (IsDoubleBattle())
     {
-        enum BattlerId opposingPartner = GetPartnerBattler(switchContext->opposingBattler);
+        enum BattlerId opposingPartner = GetAIPartnerBattler(switchContext->opposingBattler);
         for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
         {
             ctx.move = ctx.chosenMove = ctx.baseMove = gBattleMons[switchContext->battler].moves[moveIndex];
@@ -970,7 +970,7 @@ static bool32 ShouldSwitchIfIntimidateBenefit(struct SwitchAiContext *switchCont
     if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
-    enum BattlerId opposingPartner = GetPartnerBattler(switchContext->opposingBattler);
+    enum BattlerId opposingPartner = GetAIPartnerBattler(switchContext->opposingBattler);
     bool32 hasValidTarget = FALSE;
 
     if (IsBattlerAlive(switchContext->opposingBattler))
@@ -1123,7 +1123,7 @@ static bool32 CanUseSuperEffectiveMoveAgainstOpponents(enum BattlerId battler, e
     if (CanUseSuperEffectiveMoveAgainstOpponent(battler, opposingBattler))
         return TRUE;
 
-    if (IsDoubleBattle() && CanUseSuperEffectiveMoveAgainstOpponent(battler, GetPartnerBattler(opposingBattler)))
+    if (IsDoubleBattle() && CanUseSuperEffectiveMoveAgainstOpponent(battler, GetAIPartnerBattler(opposingBattler)))
         return TRUE;
 
     return FALSE;
@@ -1210,7 +1210,7 @@ static bool32 ShouldSwitchIfBadChoiceLock(struct SwitchAiContext *switchContext)
 
     if (IsDoubleBattle())
     {
-        enum BattlerId opposingPartner = GetPartnerBattler(switchContext->opposingBattler);
+        enum BattlerId opposingPartner = GetAIPartnerBattler(switchContext->opposingBattler);
         if (IsHoldEffectChoice(ctx.holdEffects[ctx.battlerAtk]) && IsBattlerItemEnabled(switchContext->battler))
         {
             if (GetMoveCategory(choicedMove) == DAMAGE_CATEGORY_STATUS || !CanMoveAffectTarget(&ctx, moveIndex))
@@ -1499,7 +1499,7 @@ bool32 ShouldSwitchIfAllScoresBad(struct SwitchAiContext *switchContext)
         if (IsDoubleBattle())
         {
             u32 score1 = gAiBattleData->finalScore[switchContext->battler][switchContext->opposingBattler][moveIndex];
-            u32 score2 = gAiBattleData->finalScore[switchContext->battler][GetPartnerBattler(switchContext->opposingBattler)][moveIndex];
+            u32 score2 = gAiBattleData->finalScore[switchContext->battler][GetAIPartnerBattler(switchContext->opposingBattler)][moveIndex];
             if (score1 > AI_BAD_SCORE_THRESHOLD || score2 > AI_BAD_SCORE_THRESHOLD)
                 return FALSE;
         }
@@ -1534,7 +1534,7 @@ bool32 ShouldStayInToUseMove(struct SwitchAiContext *switchContext)
             continue;
 
         if (gAiBattleData->finalScore[switchContext->battler][switchContext->opposingBattler][moveIndex] > AI_GOOD_SCORE_THRESHOLD
-         || (IsDoubleBattle() && gAiBattleData->finalScore[switchContext->battler][GetPartnerBattler(switchContext->opposingBattler)][moveIndex] > AI_GOOD_SCORE_THRESHOLD))
+         || (IsDoubleBattle() && gAiBattleData->finalScore[switchContext->battler][GetAIPartnerBattler(switchContext->opposingBattler)][moveIndex] > AI_GOOD_SCORE_THRESHOLD))
             return TRUE;
     }
 
@@ -1570,9 +1570,19 @@ void ModifySwitchAfterMoveScoring(enum BattlerId battler)
 bool32 IsSwitchinValid(enum BattlerId battler)
 {
     // Edge case: See if partner already chose to switch into the same mon
-    if (IsDoubleBattle())
+    if (IsTripleBattle()) // Project Jade (goal 28): either ally
     {
-        enum BattlerId partner = GetPartnerBattler(battler);
+        FOR_EACH_ALLY(battler, ally)
+        {
+            if ((gAiLogicData->shouldSwitch & (1u << ally))
+             && gAiLogicData->monToSwitchInId[ally] == gAiLogicData->mostSuitableMonId[battler]
+             && BattlersShareParty(battler, ally))
+                return FALSE;
+        }
+    }
+    else if (IsDoubleBattle())
+    {
+        enum BattlerId partner = GetAIPartnerBattler(battler);
         if (gBattleStruct->AI_monToSwitchIntoId[battler] == PARTY_SLOT_NONE) // Generic switch
         {
             if ((gAiLogicData->shouldSwitch & (1u << partner))
@@ -2693,7 +2703,11 @@ enum PartySlot AI_SelectRevivalBlessingMon(enum BattlerId battler)
     enum PartySlot bestMonId = PARTY_SLOT_NONE;
     s32 bestScore = -1;
 
-    if (IsDoubleBattle())
+    if (IsTripleBattle()) // Project Jade (goal 28)
+    {
+        opposingBattler = GetAITripleFoe(battler);
+    }
+    else if (IsDoubleBattle())
     {
         opposingBattler = GetOppositeBattler(battler);
         if (gAbsentBattlerFlags & (1u << opposingBattler))

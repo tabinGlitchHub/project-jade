@@ -583,7 +583,13 @@ static enum ScriptType GetActiveObjectScriptType(struct ApproachingTrainer *appr
     }
 
     TrainerBattleParameter *temp = (TrainerBattleParameter *)(approachingObject->trainerScriptPtr + 1);
-    if (GetTrainerBattleType(temp->params.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    if (GetTrainerBattleType(temp->params.opponentA) == TRAINER_BATTLE_TYPE_TRIPLES) // Project Jade (goal 28)
+    {
+        // a triple battle shrinks to the player's usable Pokemon (GetTrainerBattleTypeFlags) and never refuses
+        if (GetMonsStateToDoubles_2() == PLAYER_HAS_TWO_USABLE_MONS)
+            return DOUBLES_BATTLE_SCRIPT;
+    }
+    else if (GetTrainerBattleType(temp->params.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
     {
         // player can't start double battle
         if (GetMonsStateToDoubles_2() != PLAYER_HAS_TWO_USABLE_MONS)

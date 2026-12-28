@@ -92,6 +92,7 @@ enum TrainerBattleType
 {
     TRAINER_BATTLE_TYPE_SINGLES,
     TRAINER_BATTLE_TYPE_DOUBLES,
+    TRAINER_BATTLE_TYPE_TRIPLES, // Project Jade (goal 28): `Battle Type: Triples` in trainers.party
 };
 
 enum MultiTeamSize
