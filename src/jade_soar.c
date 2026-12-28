@@ -51,6 +51,7 @@ struct JadeSoarSpot
     s16 x, y;               // soaring-map pixels
     u8 kind;                // JADE_SOAR_SPOT_*
     u16 flag;               // visited
+    u16 needs;              // a hidden place nobody has told of yet: not there at all until this flag is set (0: none)
     u16 landMap;            // MAP_* constant
     s16 landX, landY;
     const u8 *name;
@@ -306,6 +307,11 @@ u32 JadeSoar_NumSpots(void)
     return ARRAY_COUNT(sJadeSoarSpots);
 }
 
+static bool32 IsSpotKnown(s32 spot)
+{
+    return sJadeSoarSpots[spot].needs == 0 || FlagGet(sJadeSoarSpots[spot].needs) || FlagGet(sJadeSoarSpots[spot].flag);
+}
+
 s32 JadeSoar_SpotAt(s32 px, s32 py)
 {
     s32 best = -1, bestDist = HIDDEN_RADIUS * HIDDEN_RADIUS + 1;
@@ -315,7 +321,7 @@ s32 JadeSoar_SpotAt(s32 px, s32 py)
     {
         s32 dx = sJadeSoarSpots[i].x - px, dy = sJadeSoarSpots[i].y - py;
         s32 d = dx * dx + dy * dy;
-        if (d < bestDist && (d <= SPOT_RADIUS * SPOT_RADIUS || sJadeSoarSpots[i].kind == JADE_SOAR_SPOT_HIDDEN))
+        if (d < bestDist && IsSpotKnown(i) && (d <= SPOT_RADIUS * SPOT_RADIUS || sJadeSoarSpots[i].kind == JADE_SOAR_SPOT_HIDDEN))
         {
             best = i;
             bestDist = d;
@@ -326,7 +332,7 @@ s32 JadeSoar_SpotAt(s32 px, s32 py)
 
 bool32 JadeSoar_IsSpotLandable(s32 spot)
 {
-    if (spot < 0 || spot >= (s32)ARRAY_COUNT(sJadeSoarSpots))
+    if (spot < 0 || spot >= (s32)ARRAY_COUNT(sJadeSoarSpots) || !IsSpotKnown(spot))
         return FALSE;
     return FlagGet(sJadeSoarSpots[spot].flag) || sJadeSoarSpots[spot].kind == JADE_SOAR_SPOT_HIDDEN;
 }

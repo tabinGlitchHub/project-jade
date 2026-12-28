@@ -4,6 +4,7 @@ For the places with "blend": true in hidden_places.json: the red mountain spread
 scorched stones along it, the woods round their meadow likewise, and heights there go flat (the maps bring their own cliffs). It
 starts from terrain_before.png and height_before.png each time (kept on the first run), so it can run again after a map changes.
 "blend": "gorge" is the river gorge between Mauville and Fortree (G25-i): brown rock left of its river, dense wood right of it.
+"blend": "jungle" is the jungle south of Fortree with Treecko Village hidden in it (G25-j).
 Writes terrain.png, height.png, cells.npz and blend_mask.png (which tiles of those maps soarmap.py draws). Outside the places' boxes nothing changes.
 """
 import json
@@ -25,6 +26,7 @@ CLIFF = [611, 796, *range(616, 622), 624, 626, 627, 628, 629, 632, 633, 634, 635
 DECOR = []                                                     # single things the places put on the ground round them
 PALE = 113                                                     # plain brown rock
 PALE_CLIFF = [*range(104, 111), 112, *range(114, 126), 137, 145, 175, 190, 191, 206, 207]
+GIANT = [577, 580, 584, 585, 586, 592, 593, 594, 604, 627]      # Fortree's giant trees
 CROWNS = {728: (734, 735), 704: (720, 721)}                    # a lone tree's top left -> its tips one row up
 # Lay the steps between terrains and loosen straight borders with the kit, on the cells that aren't held.
 JS = """const fs=require('fs'),j=JSON.parse(fs.readFileSync(process.argv[2])),kit=require(j.kit)(JSON.parse(fs.readFileSync(j.index)));
@@ -215,6 +217,70 @@ def gorge(places, T, Z, real, wall, sk, ix):
     return N, Z1, on, box
 
 
+def jungle(places, T, Z, real, wall, sk, ix):
+    """The Fortree-Lilycove Jungle: dense wood up to the real maps round it, with the maps' clearings, lake, cove and cliffs in it. A place
+    with "canopy" (Treecko Village) isn't drawn at all: from the air there is only wood, and the path to it ends under the trees."""
+    I = at.ID
+    H, W = T.shape
+    mid, solid, _ = footprint(places, H, W)
+    here = (mid >= 0) & ~real
+    cover = np.zeros((H, W), bool)
+    for p in places:
+        if p.get("canopy"):
+            lay = mv.Layout(p["map"])
+            cover[p["y"]:p["y"] + lay.height + 6, p["x"]:p["x"] + lay.width] = True
+    y1 = int(np.nonzero(here)[0].max()) + 1
+    rng = np.random.default_rng(45)
+    n1, n2, n3 = (sm._value_noise(H, W, c, rng) for c in (9, 5, 7))
+    plain = np.isin(mid, (198, 199))
+    on = here & ~plain & ~cover
+    X, Y = np.meshgrid(np.arange(W), np.arange(H))
+    rim = int(np.nonzero(cover)[0].max()) + 1                   # the first row below the hidden part: no half trees, and the path ends in grass
+    on &= ~((Y < rim + 3) & np.isin(mid, GIANT))
+    path_end = on & ~solid & (Y < rim + 2)
+    on &= ~path_end
+    cliff = on & np.isin(mid, PALE_CLIFF)
+    top = int(min(p["y"] for p in places if "land" in p))
+    under = cliff & (Y >= top) & (Y < top + 2)                  # cliffs run out under the trees, not in a flat cut at the map's edge
+    x1 = int(max(p["x"] + mv.Layout(p["map"]).width for p in places if p.get("canopy")))
+    under |= on & (Y < top) & (X >= x1 - 5) & (distance(cliff & (X >= x1 - 5) & (Y < top), 3) <= 1)
+    on &= ~under
+    N, Z1 = T.copy(), Z.copy()
+    rock0 = T == I["rock"]
+    N[here] = I["jungle"]
+    N[path_end] = I["grass"]
+    Z1[here] = 0
+    # the brown mountains that reached into the gap keep an uneven foot in the wood, away from what the map draws
+    far = distance(on, 8)
+    foot = distance(rock0 & ~here, 12)
+    rock = here & plain & rock0 & (far > 2.5) & (foot <= 2 + 7 * n1 + 2 * (n2 - .5))
+    for _ in range(2):
+        rock = here & plain & (far > 2) & (sm._box((rock | rock0 & ~here).astype(int), 1) > 4)
+    N[rock] = I["rock"]
+    N[here & plain & ~rock & (distance(rock, 6) <= 1 + 2.5 * n3) & (far > 1)] = I["grass"]
+    Z1[rock & (foot <= 3 + 3 * n3)] = np.minimum(Z[rock & (foot <= 3 + 3 * n3)], 1)
+    # the wooded spit between the cove and the sea gets a shore of its own
+    sea = ~real & (T == I["sea"]) & ~here
+    N[here & plain & (distance(sea, 6) <= .8 + 2.6 * n2) & (far > 2)] = I["scrubsand"]
+    box = np.zeros((H, W), bool)
+    ys, xs = np.nonzero(here)
+    box[max(ys.min() - 8, 0):y1 + 4, max(xs.min() - 4, 0):xs.max() + 10] = True
+    lab, _ = sm._label(~real & (N == I["rock"]))                # slivers beside a real map's rocks
+    small = (lab > 0) & (np.bincount(lab.ravel())[lab] < 12) & box
+    N[small] = np.where(here, I["jungle"], T)[small]
+    wet = small & ~here & (sm._box((T == I["sea"]).astype(int), 2) > 6)
+    N[wet] = I["sea"]
+    Z1[small] = 0
+    lab, _ = sm._label(real & (N == I["rock"]))                 # Route 122's lone rocks stand in the sea: no shore for them on this side
+    lone = (lab > 0) & (np.bincount(lab.ravel())[lab] < 60) & box
+    N[lone & (sm._box((T == I["sea"]).astype(int), 2) > 6)] = I["sea"]
+    held = real | on | path_end | (distance(under, 3) <= 1.5) | ~(box & (distance((N != T) | here, 4) < 3))
+    N2, Z2 = steps(sk, ix, N, Z1, held, wall)
+    N, Z1 = np.where(held, N, N2), np.where(held, Z1, Z2)
+    Z1[here & (N != I["rock"])] = 0
+    return N, Z1, on, box
+
+
 def cmd_blend(a) -> None:
     import soar_kit as sk
     places = [p for p in sm.hidden_places() if p.get("blend")]
@@ -234,7 +300,7 @@ def cmd_blend(a) -> None:
     Z = np.where(real, 0, np.clip(np.round(pic("height_before.png")[..., 0] / 60), 0, 3)).astype(np.uint8)
 
     N, Z1, on, box = T, Z, np.zeros((H, W), bool), np.zeros((H, W), bool)
-    for style, grow in ((True, red_rock), ("gorge", gorge)):
+    for style, grow in ((True, red_rock), ("gorge", gorge), ("jungle", jungle)):
         some = [p for p in places if p["blend"] == style]
         if some:
             N, Z1, o, b = grow(some, N, Z1, real, f["wall"], sk, ix)

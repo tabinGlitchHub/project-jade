@@ -141,6 +141,9 @@ def render(g, season: str) -> np.ndarray:
         first = soar_kit.tiles_and_index(g)[1]["big"]["forest"]
         own = tiles.copy()
         own[..., :3] = t.ground(tiles[..., :3], season, True)
+        if season == "winter":                                  # its ponds freeze like the maps' own, or a pond on the border is half ice
+            pond = np.unique(sm.Pair(mv.Layout("MAP_ROUTE119")).metatile(0xA1)[..., :3].reshape(-1, 3), axis=0)
+            own[..., :3][(tiles[..., None, :3] == pond).all(-1).any(-1)] = ICE
         big = tiles[first:first + 4]
         own = np.concatenate([own, t.tree(big, season, 1), t.tree(big, season, 2)])
 

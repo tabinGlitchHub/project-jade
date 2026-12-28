@@ -146,7 +146,15 @@
     "LavaridgeVerdanturfTrail",
     "LavaridgeVerdanturfTrailNorth",
     "MauvilleFortreeGorge",
-    "MauvilleFortreeGorgeHouse"
+    "MauvilleFortreeGorgeHouse",
+    "FortreeLilycoveJungle",
+    "FortreeLilycoveJungleNorth",
+    "TreeckoVillage",
+    "TreeckoVillage_EldersHouse",
+    "TreeckoVillage_House1",
+    "TreeckoVillage_House2",
+    "TreeckoVillage_House3",
+    "TreeckoVillage_House4"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

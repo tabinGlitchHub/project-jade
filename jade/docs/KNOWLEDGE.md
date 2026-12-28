@@ -313,10 +313,12 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB50 are used, 0xB4F is next).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D is next).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
+  - **A landing that must be told of first** gets `"needs": "FLAG_..."`: no sign and no landing until that flag is set (Treecko Village, G25-j).
+  - **A place the air must not give away** gets `"blend": "jungle"` with `"canopy": true`: only wood is drawn over it.
   - **A place too big for one map** (at most (w+15) x (h+14) = 10240 tiles): two maps joined by a connection, with the same MAPSEC and
     flag; only the one with the landing has `"land"`. `OW_HIDE_REPEAT_MAP_POPUP` is TRUE for this: no name sign between two maps of
     the same place (also inside the Safari Zone, and between Littleroot and its park entrance).

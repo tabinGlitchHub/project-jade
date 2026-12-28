@@ -9477,6 +9477,39 @@
       "border_filepath": "data/layouts/MauvilleFortreeGorge/border.bin",
       "blockdata_filepath": "data/layouts/MauvilleFortreeGorge/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FORTREE_LILYCOVE_JUNGLE",
+      "name": "FortreeLilycoveJungle_Layout",
+      "width": 96,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/FortreeLilycoveJungle/border.bin",
+      "blockdata_filepath": "data/layouts/FortreeLilycoveJungle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FORTREE_LILYCOVE_JUNGLE_NORTH",
+      "name": "FortreeLilycoveJungleNorth_Layout",
+      "width": 40,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/FortreeLilycoveJungleNorth/border.bin",
+      "blockdata_filepath": "data/layouts/FortreeLilycoveJungleNorth/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TREECKO_VILLAGE",
+      "name": "TreeckoVillage_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/TreeckoVillage/border.bin",
+      "blockdata_filepath": "data/layouts/TreeckoVillage/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
