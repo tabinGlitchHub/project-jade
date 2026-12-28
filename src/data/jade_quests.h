@@ -621,6 +621,51 @@ static const struct JadeQuestStage sQ61_Stages[] =
     {COMPOUND_STRING("Show MR. STONE what he asks for"), {sQ61_S1_Ok, 4, FALSE}, {NULL, 0, FALSE}},
 };
 
+static const struct JadeQuestStage sQ62_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ63_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ64_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ65_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ66_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ67_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ68_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ69_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
+static const struct JadeQuestStage sQ70_Stages[] =
+{
+    {COMPOUND_STRING("Stop the rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -1817,6 +1862,168 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_DESERT] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Desert"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at ROUTE 111's desert."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in the sands of ROUTE 111's desert. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ62_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_FIERY] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Fiery Path"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at FIERY PATH."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in FIERY PATH and JAGGED PASS. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ63_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_JUNGLE] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Route 119"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at ROUTE 119."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in the jungle and river of ROUTE 119. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ64_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_PYRE] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Mt. Pyre"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at MT. PYRE."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in MT. PYRE, inside or on its summit. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ65_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_SHOAL] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Shoal Cave"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at SHOAL CAVE."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in SHOAL CAVE or the waters of ROUTE 125. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ66_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_VICTORY] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Victory Road"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at VICTORY ROAD."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in VICTORY ROAD. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ67_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_SEA] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Open Sea"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at the open sea."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in the open sea of ROUTES 129 to 131. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ68_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_GRANITE] =
+    {
+        .title = COMPOUND_STRING("Rogue report: Granite Cave"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at GRANITE CAVE."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in GRANITE CAVE or ROUTE 106. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ69_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ROGUE_MAUVILLE] =
+    {
+        .title = COMPOUND_STRING("Rogue report: New Mauville"),
+        .summary = COMPOUND_STRING("A rogue POKéMON at NEW MAUVILLE."),
+        .description = COMPOUND_STRING("PROF. BIRCH reported a rogue POKéMON in NEW MAUVILLE or ROUTE 110. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it."),
+        .rewardNote = COMPOUND_STRING("Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."),
+        .stages = sQ70_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_AFTER_DONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,
         .redo = TRUE,

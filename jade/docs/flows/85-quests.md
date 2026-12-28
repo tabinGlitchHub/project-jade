@@ -129,3 +129,22 @@ flowchart TD
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC,L0,LU todo
 ```
+
+## Rogue reports that repeat (G19-l): built 2026-12-28, not playtested
+
+Drafts: [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §8. Engine: `src/jade_rogue_reports.c` (KNOWLEDGE "Rogue reports
+that repeat"), boot `play --rogues`. The Thousand-Year Tree isn't built, so the reports start as soon as the title is held.
+
+```mermaid
+flowchart TD
+    T["champion title held"] --> SL{"fewer than 2 reports open?"}
+    SL -->|"yes, 500-1,000 steps later"| PICK["Birch calls: a spot of 9 (not one already open),<br/>then 1 of its 10 rogues (tier I 1 in 10)"]
+    PICK --> MAP["rogue stands on one of the spot's spawn tiles"]
+    MAP --> BAT{"battle: totem aura and boosts by tier"}
+    BAT -->|"defeated or caught"| REW["drops: Exp. Candies, an item, mints (tier III up);<br/>Birch's call: money; x difficulty"]
+    BAT -->|"ran or whited out"| MAP
+    REW --> SL
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class T,SL,PICK,MAP,BAT,REW done
+```

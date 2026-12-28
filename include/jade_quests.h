@@ -174,6 +174,7 @@ void JadeQuests_ForceStageDone(u32 quest, u32 stage); // advances only if the qu
 u32 JadeQuests_GetTracked(void);
 void JadeQuests_SetTracked(u32 quest);
 const u8 *JadeQuests_GetObjective(u32 quest);
+const u8 *JadeQuests_GetStageObjective(u32 quest, u32 stage);
 
 // Hooks
 void JadeQuests_OnNewGame(void);

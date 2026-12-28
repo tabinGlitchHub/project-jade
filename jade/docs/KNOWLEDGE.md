@@ -874,6 +874,18 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   Day-Care man's A Hot Delivery and incubator (`data/scripts/day_care.inc`; `struct JadeIncubator` at the end of
   PokemonStorage; `Daycare_MakeEgg` builds the Day-Care's egg without giving it). Hand-given extra flags sit at the
   top of the G3-l range, below `// placements apply: extra flags end`; `placements apply` never gives those out.
+- **Rogue reports that repeat** (G19-l, flow 85): `src/jade_rogue_reports.c`, tables in `src/data/jade_rogue_spots.h` In its battle `gJadeRogueBattle` (set by BattleSetup_StartJadeRogueBattle, cleared in CB2_EndScriptedWildBattle) makes `src/battle_message.c` say "The Rogue X" instead of "The wild X".
+  (9 spots: name, quest, up to 3 spawn tiles, 10 rogues with tiers), scripts `data/scripts/jade_rogue_reports.inc`, constants
+  `include/constants/jade_rogue_reports.h`. Two open reports in `VAR_JADE_ROGUE_SLOT_0/1` (0x40FB/0x40FC: spot+1 | rogue << 4 |
+  spawn << 8) and the countdown in `VAR_JADE_ROGUE_STEPS` (0x40FD), no save-layout change. The step hook
+  (`JadeRogueReports_GetStepScript`, `field_control_avatar.c`) counts only while the title is held and a slot is free, then opens
+  a report and runs Birch's call, which takes the spot's repeatable Main quest (`QUEST_ROGUE_*`, giver script-only, repeat
+  after done). Each spawn map has one object with script `JadeRogueReport_EventScript_Rogue` and flag `FLAG_TEMP_1D`
+  (`FLAG_JADE_ROGUE_HIDE`); `JadeRogueReports_OnMapLoad` (`overworld.c`, after the templates load) moves that template to the
+  spawn tile, gives it the species' follower sprite, or hides it. Battle: `JadeRogueReports_SetupBattle` (level by tier + difficulty,
+  totem boosts queued in `gQueuedStatBoosts`), `BattleSetup_StartJadeRogueBattle` (MUS_C_VS_LEGEND_BEAST). The quest log's
+  objective comes from `JadeQuests_GetStageObjective`, which asks `JadeRogueReports_GetObjective` first. To move a spawn tile, edit
+  the table and move the object in that map's map.json (or add one to a new map). Test `test/jade_rogue_reports.c`; boot `play --rogues`.
 - **Mega Stone quests** (G19-j, flow 85): 14 Side quests unlocked by `hasItem ITEM_MEGA_RING`, taken silently in
   Zinnia's win scene (`special JadeQuest_UpdateSilently`, then one PokéNav line). A `hasItem` condition with
   `"where": "anywhere"` (op 1) counts the bag, the PC and held items (`JadeQuests_PlayerOwnsItem`). Survey stages

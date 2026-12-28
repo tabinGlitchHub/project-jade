@@ -1,0 +1,24 @@
+# Rogue reports (G19-l) on the `play --rogues` boot: Birch's next report after a few steps (a Repel keeps wild Pokemon away).
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250); VarSet(VAR_JADE_ROGUE_STEPS, 3);
+40 key DPAD_LEFT
+70 key DPAD_LEFT
+100 key DPAD_LEFT
+130 key DPAD_LEFT
+160 key DPAD_LEFT
+200 dump c00
+240 dump c01
+280 dump c02
+290 key A
+330 dump c03
+340 key A
+380 dump c04
+390 key A
+430 dump c05
+440 key A
+480 dump c06
+490 key A
+530 dump c07
+540 key A
+580 dump c08
+700 dump c09
+710 exit

@@ -1294,3 +1294,121 @@ Battle: catchable y, can run y; normal static under N-11 (Underwater Route 126's
 - **Pokédex caught:** a Regi or bird that was traded in counts toward unlocking.
 - Claude's other picks stand: the bird landmarks (Shoal Cave, Mt. Chimney, New Mauville), each place its own Nuzlocke area,
   Regieleki east and Regidrago west.
+
+---
+
+## 8. Rogue reports that repeat (G19-l)
+
+Drafted 2026-12-28 from the user's request; the user took all of Claude's suggestions ("go with your suggestions") and
+asked for the engine. **Built 2026-12-28** (KNOWLEDGE "Rogue reports that repeat", `play --rogues`), not playtested. The
+user's words and answers are in ROADMAP G19-l.
+
+What the build does differently from the draft below (Claude's choices, open to change):
+- The Thousand-Year Tree isn't built yet, so the reports start as soon as the player holds the title. When the Tree is
+  built, it comes first.
+- The sea spot is Routes 129 to 131.
+- The spawn tiles are in `src/data/jade_rogue_spots.h`, each with an object in its map, not on the placer.
+- Open reports don't pause when the title is lost: the rogue stays and can still be stopped. Only new reports wait for the title.
+- An item that doesn't fit in the bag is lost, with the bag's usual message.
+
+### How it works
+
+- **Who reports:** every rogue quest is reported by **Prof. Birch, through a PokéNav call**, only while the player holds the
+  champion title. This includes The Thousand-Year Tree (§2), whose report becomes a Birch call (user). The Sleepless Woods (§3)
+  was already Birch's.
+- **Order:** The Thousand-Year Tree is the first report after the title. After that, the reports come from the 9 spots below,
+  forever *Claude*.
+- **Open reports:** at most 2 at once (G19-c), never 2 at the same spot. A new report arrives 500 to 1,000 steps after a slot
+  frees *Claude*. While the player doesn't hold the title, no new reports arrive; open ones stay in the log (paused).
+- **Picking a report:** first a spot, then one of its 10 rogues at random. Each spot has 1 tier I, 3 tier II, 3 tier III and
+  3 tier IV, so tier I comes 1 time in 10 and each other tier 3 in 10.
+- **Tiers:** **I is the strongest** and IV the weakest (user, 2026-12-28). They are the rogue's own difficulty, the same in every
+  game mode; the game difficulty is added on top.
+- **In the log:** one repeatable quest per spot, "Rogue report: <spot>", under Main (champion duties, G19-c). The objective
+  names the species and its tier: "Stop the rogue TYRANITAR (I)".
+- **On the map:** the rogue stands on one of its spot's 2 or 3 spawn tiles (Claude picks them; the user can move them in the
+  placer). It uses its follower sprite with a pulsing aura *Claude*. Talking to it or touching it starts the battle.
+- **Battle:** a wild battle with the totem aura and boosts (never called "totem", G19-c), music MUS_C_VS_LEGEND_BEAST (G19-d).
+  **It can be caught** (user, 2026-12-28): catching it ends the report with the same rewards as a defeat. Running or whiting out
+  leaves the report open and the rogue in place. Nuzlocke: N-11, so the rogue is the spot's area encounter and can only be
+  caught while that area is still open.
+
+### Levels, boosts and rewards *Claude*
+
+| Tier | Level (Normal) | Boost | Dropped on the spot | Birch sends |
+|---|---|---|---|---|
+| IV | 55 | +1 to one stat | 3 Exp. Candy S, 1 common item | ₽3,000 |
+| III | 60 | +1 to two stats | 3 Exp. Candy M, 1 mid item, a mint 1 time in 4 | ₽6,000 |
+| II | 65 | +1 to three stats | 2 Exp. Candy L, 1 high item, 1 mint | ₽10,000 |
+| I | 70 | +1 to all five stats | 2 Exp. Candy XL, 1 top item, 2 mints | ₽20,000 |
+
+- **Game difficulty:** levels are Easy -5, Hard +5 and Radical +10. Candies and money are Easy x0.5, Hard x1.5 and Radical x2, rounded
+  up. Items and mints stay the same.
+- **Item pools:**
+  - common: Hyper Potion x3, Full Restore, Max Repel x3, Ultra Ball x5 or Stardust x3
+  - mid: PP Up, Rare Candy, Max Revive, Star Piece or Big Pearl
+  - high: PP Max, Ability Capsule, Bottle Cap or Big Nugget
+  - top: Gold Bottle Cap, Ability Patch or Comet Shard
+- **Mints:** a random one of the 21.
+- **Birch's money call:** comes right after the battle: "Thanks, CHAMPION! The League sent a reward: ₽X."
+
+### The 9 spots and their rogues
+
+1. **Route 111's desert** (sandstorm)
+   - I: Tyranitar
+   - II: Flygon, Rhyperior, Gliscor
+   - III: Cacturne, Claydol, Sandslash
+   - IV: Dugtrio, Marowak, Golem
+2. **Fiery Path and Jagged Pass**
+   - I: Arcanine
+   - II: Magmortar, Camerupt, Houndoom
+   - III: Torkoal, Magcargo, Ninetales
+   - IV: Rapidash, Weezing, Flareon
+3. **Route 119's jungle and river**
+   - I: Kleavor
+   - II: Heracross, Scizor, Tangrowth
+   - III: Yanmega, Breloom, Tropius
+   - IV: Ludicolo, Venomoth, Ninjask
+4. **Mt. Pyre** (inside and on the summit)
+   - I: Gengar
+   - II: Dusknoir, Mismagius, Banette
+   - III: Honchkrow, Alolan Marowak, Cursola
+   - IV: Dusclops, Chimecho, Hypno
+5. **Shoal Cave and Route 125**
+   - I: Mamoswine
+   - II: Weavile, Froslass, Lapras
+   - III: Walrein, Glalie, Cloyster
+   - IV: Dewgong, Jynx, Delibird
+6. **Victory Road**
+   - I: Metagross
+   - II: Machamp, Annihilape, Ursaluna
+   - III: Gallade, Medicham, Sneasler
+   - IV: Hariyama, Exploud, Crobat
+7. **The open sea, Routes 128 to 131** (the rogue swims; it is met while surfing)
+   - I: Milotic
+   - II: Kingdra, Sharpedo, Starmie
+   - III: Wailord, Lanturn, Tentacruel
+   - IV: Pelipper, Mantine, Overqwil
+8. **Granite Cave and Route 106** (the fossil beds)
+   - I: Aggron
+   - II: Steelix, Kabutops, Aerodactyl
+   - III: Omastar, Armaldo, Cradily
+   - IV: Sableye, Mawile, Probopass
+9. **New Mauville and Route 110** (the power plant)
+   - I: Electivire
+   - II: Magnezone, Ampharos, Porygon-Z
+   - III: Manectric, Jolteon, Alolan Raichu
+   - IV: Electrode, Magneton, Minun
+
+Notes on the lists:
+- No Pokémon appears twice.
+- No legendaries, and none of the story's own rogues and quest Pokémon: Shiftry, Vigoroth, Absol, Zorua.
+- Every species is in Jade's pool. Moves: each rogue's own level-up moves at its level, unless the user sets one *Claude*.
+
+### What has to be built
+
+- **The rogue engine:** the totem aura and boosts, the battle rules, and a rogue standing on the map. The Sleepless Woods and The
+  Thousand-Year Tree need the same thing.
+- **Birch's report calls** (G19-h: they ring anywhere) and the reward call.
+- **A random rogue report:** a spot and a rogue picked at random, the quest's text filled in from them, and a repeatable Main quest.
+- **Save:** a few bytes for the 2 open reports: spot, rogue and spawn tile each. Much less than a full quest slot.

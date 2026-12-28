@@ -65,8 +65,17 @@
 #define QUEST_MEGA_ELDER                      59
 #define QUEST_MEGA_COZMO                      60
 #define QUEST_MEGA_MR_STONE                   61
+#define QUEST_ROGUE_DESERT                    62
+#define QUEST_ROGUE_FIERY                     63
+#define QUEST_ROGUE_JUNGLE                    64
+#define QUEST_ROGUE_PYRE                      65
+#define QUEST_ROGUE_SHOAL                     66
+#define QUEST_ROGUE_VICTORY                   67
+#define QUEST_ROGUE_SEA                       68
+#define QUEST_ROGUE_GRANITE                   69
+#define QUEST_ROGUE_MAUVILLE                  70
 
-#define JADE_QUEST_COUNT 62
+#define JADE_QUEST_COUNT 71
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

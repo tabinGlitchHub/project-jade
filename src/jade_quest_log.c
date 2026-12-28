@@ -529,9 +529,9 @@ static void BuildDetails(u32 quest)
     for (i = 0; i < info->numStages; i++)
     {
         if (done || i < stage || (i > stage && JadeQuests_IsStageDone(quest, i)))
-            AddWrapped(LINE_STAGE_DONE, info->stages[i].objective, 12);
+            AddWrapped(LINE_STAGE_DONE, JadeQuests_GetStageObjective(quest, i), 12);
         else if (i == stage)
-            AddWrapped(LINE_STAGE_NOW, info->stages[i].objective, 12);
+            AddWrapped(LINE_STAGE_NOW, JadeQuests_GetStageObjective(quest, i), 12);
     }
 
     if (info->numRewardItems || info->numRewardMons || info->rewardMoney || info->rewardNote)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "jade_quests.h"
 #include "bg.h"
 #include "difficulty.h"
@@ -586,7 +587,18 @@ const u8 *JadeQuests_GetObjective(u32 quest)
     stage = JadeQuests_GetStage(quest);
     if (stage >= info->numStages)
         return info->summary;
-    return info->stages[stage].objective;
+    return JadeQuests_GetStageObjective(quest, stage);
+}
+
+// A stage's objective; an open rogue report names its rogue (G19-l).
+const u8 *JadeQuests_GetStageObjective(u32 quest, u32 stage)
+{
+    const u8 *rogue;
+
+    if (quest >= JADE_QUEST_COUNT || stage >= sJadeQuests[quest].numStages)
+        return NULL;
+    rogue = JadeRogueReports_GetObjective(quest);
+    return rogue != NULL ? rogue : sJadeQuests[quest].stages[stage].objective;
 }
 
 // --- items -------------------------------------------------------------------------------------------------

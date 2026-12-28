@@ -19,6 +19,32 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
+## Session 2026-12-28: rogue reports that repeat (G19-l, flow 85); built, not committed, not playtested by the user
+
+- **What:** while the champion title is held, PROF. BIRCH calls (PokéNav, anywhere) about a rogue at one of 9 spots, 500 to
+  1,000 steps after a report slot frees (2 at most, never 2 at one spot). Each spot has 10 rogues (1 tier I, 3 each of II, III,
+  IV). The rogue stands on a spawn tile with its follower sprite. Its wild battle has the totem aura (+1 to 1, 2, 3 or all 5 stats)
+  and MUS_C_VS_LEGEND_BEAST. Beaten or caught, it drops Exp. Candies, an item and mints, and Birch's call pays money. Levels and
+  rewards scale with tier and difficulty. One repeatable Main quest per spot (`QUEST_ROGUE_*`, quest ids 62-70); the log's
+  objective names the rogue.
+- **Files:**
+  - `src/jade_rogue_reports.c`, `src/data/jade_rogue_spots.h`, `include/jade_rogue_reports.h`,
+    `include/constants/jade_rogue_reports.h`, `data/scripts/jade_rogue_reports.inc`
+  - hooks in `overworld.c` (map load), `field_control_avatar.c` (steps), `battle_setup.c` (`BattleSetup_StartJadeRogueBattle`),
+    `jade_quests.c` / `jade_quest_log.c` (`JadeQuests_GetStageObjective`)
+  - one rogue object in each of 20 maps (flag `FLAG_TEMP_1D`)
+  - 9 quests appended to `jade/input/quests.json` (reload the quests page)
+  - vars 0x40FB-0x40FD, no save-layout change
+  - boot `play --rogues` (38), steps `jade/tools/shot/rogues.txt` and `rogues_call.txt`
+  - test `test/jade_rogue_reports.c` (5 passed)
+- **Seen in captures:** the rogue on its tile; "aura flared to life" with the tier II boosts; the drops (2 Exp. Candy L,
+  Bottle Cap, a mint); Birch's ₽10,000 call; QUEST COMPLETE; then Birch's next report (a tier I Gengar at Mt. Pyre).
+- **Claude's choices (ROADMAP G19-l):**
+  - the reports start once the title is held, because The Thousand-Year Tree isn't built (it should come first once it is);
+  - open reports don't pause without the title;
+  - an item that doesn't fit in the bag is lost.
+- **Not done:** the Sleepless Woods and Thousand-Year Tree quests (they can use this engine), the playtest.
+
 ## Waiting to build: legendary quests (G19-k), drafted 2026-12-27
 
 The user asked for four quests to be drafted now and built once the mechanics exist: Regigigas on an island in area F (Atlas' Lair), the forgotten Regis (Regieleki, Regidrago) in a storm-only cave on Route 134, the Kanto birds circling the soaring map in their seasons, then Lugia under Sootopolis. Drafts: [design/QUEST_DRAFTS.md](design/QUEST_DRAFTS.md) §7; decision ROADMAP G19-k.

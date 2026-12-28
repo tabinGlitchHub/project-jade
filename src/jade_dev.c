@@ -142,6 +142,7 @@ extern const u8 Debug_EventScript_JadeQuestTest[];
 extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
+extern const u8 Debug_EventScript_JadeRoguesTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -412,6 +413,13 @@ static void FieldCB_BootMegaStones(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootRogues(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeRoguesTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootDaycare(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeDaycareTest);
@@ -487,6 +495,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 38, 65);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootMegaStones;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_ROGUES)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), WARP_ID_NONE, 33, 10);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootRogues;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_DAYCARE)

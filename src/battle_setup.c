@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_rogue_reports.h"
 #include "data.h"
 #include "main.h"
 #include "battle.h"
@@ -555,6 +556,21 @@ void BattleSetup_StartScriptedWildBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Project Jade (G19-l): a rogue report's battle. A scripted wild battle with the rogue music (G19-d); the rogue's
+// boosts were queued by JadeRogueReports_SetupBattle.
+void BattleSetup_StartJadeRogueBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndScriptedWildBattle;
+    gBattleTypeFlags = 0;
+    gJadeRogueBattle = TRUE;
+    CreateBattleStartTask(GetWildBattleTransition(), MUS_C_VS_LEGEND_BEAST);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
 // Project Jade, goal 5b: the Littleroot park's battle (jade_park.c). A Safari battle, so the player's Pokémon
 // stay out of it, the menu is Ball / Run and the Park Ball always catches. The map script waits for it.
 void BattleSetup_StartJadeParkBattle(void)
@@ -747,6 +763,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    gJadeRogueBattle = FALSE; // Project Jade (G19-l)
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
