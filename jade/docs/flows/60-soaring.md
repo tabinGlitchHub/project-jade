@@ -99,12 +99,14 @@ flowchart TD
     W --> T{"Read with the right party?<br/>the three Regis able to battle and three fainted;<br/>Nuzlocke run: the three alone"}
     T -->|"no"| B["Only the braille"]
     T -->|"yes"| D["Three cries, a long shake,<br/>the wall becomes a door"]
-    D --> S["Second room, empty for now"]
-    S -.-> Q["Regigigas (G19-k, not built)"]
+    D --> S["Second room: Regigigas Lv70 (G19-k)"]
+    S --> Q{"Battle"}
+    Q -->|"caught"| QC["Gone for good"]
+    Q -->|"defeated"| QD["Back after 500 steps;<br/>in a Nuzlocke run gone for good"]
+    Q -->|"ran"| QR["Back on the next visit"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#ffe8cc,stroke:#d9480f,color:#000
-    class L,C,R,G,W,T,B,D,S done
-    class Q todo
+    class L,C,R,G,W,T,B,D,S,Q,QC,QD,QR done
 ```
 
 ```mermaid

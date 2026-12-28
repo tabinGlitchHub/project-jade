@@ -1,10 +1,31 @@
 @ Project Jade (G25-l): the cave on the Pacifidlog-Lilycove Rock, built like the caves of Regirock, Regice and Registeel: a braille wall
-@ in the first room that becomes the door to the second. Checks: src/jade_atlas_lair.c. The second room is empty until Atlas' Lair
-@ (G19-k) brings Regigigas, at 8,7.
+@ in the first room that becomes the door to the second. Checks: src/jade_atlas_lair.c.
+@ Regigigas waits in the second room (G19-k). FLAG_JADE_DEFEATED_REGIGIGAS: caught, or defeated and not back yet (500 steps, never in a
+@ Nuzlocke run: src/jade_theta.c); FLAG_TEMP_11 only hides the object while the map is loaded.
 
 AtlasLair_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, AtlasLair_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, AtlasLair_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, AtlasLair_OnTransition
 	.byte 0
+
+AtlasLair_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, AtlasLair_EventScript_TryRemoveRegigigas
+	end
+
+AtlasLair_EventScript_TryRemoveRegigigas::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject VAR_LAST_TALKED
+	return
+
+AtlasLair_OnTransition::
+	call_if_set FLAG_JADE_DEFEATED_REGIGIGAS, AtlasLair_EventScript_HideRegigigas
+	end
+
+AtlasLair_EventScript_HideRegigigas::
+	setflag FLAG_TEMP_11
+	return
 
 AtlasLair_OnLoad:
 	call_if_unset FLAG_JADE_ATLAS_WALL_OPEN, AtlasLair_EventScript_HideDoor
@@ -62,7 +83,48 @@ AtlasLair_EventScript_OpenWall::
 	playse SE_BANG
 	setflag FLAG_JADE_ATLAS_WALL_OPEN
 	delay 40
+	goto_if_set FLAG_JADE_DEFEATED_REGIGIGAS, AtlasLair_EventScript_WallOpened
+	playmoncry SPECIES_REGIGIGAS, CRY_MODE_ENCOUNTER @ from behind the door
+	waitmoncry
+AtlasLair_EventScript_WallOpened::
 	releaseall
+	end
+
+AtlasLair_EventScript_Regigigas::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_REGIGIGAS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	call AtlasLair_EventScript_SetUpRegigigas
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, AtlasLair_EventScript_DefeatedRegigigas
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, AtlasLair_EventScript_RanFromRegigigas
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, AtlasLair_EventScript_RanFromRegigigas
+	setflag FLAG_JADE_DEFEATED_REGIGIGAS
+	release
+	end
+
+@ Its level-up set at 70 with Crush Grip, which the last four moves by level leave out.
+AtlasLair_EventScript_SetUpRegigigas::
+	setwildbattle SPECIES_REGIGIGAS, 70
+	createmon 1, 0, SPECIES_REGIGIGAS, 70, move1=MOVE_CRUSH_GRIP, move2=MOVE_ZEN_HEADBUTT, move3=MOVE_PAYBACK, move4=MOVE_REVENGE
+	return
+
+AtlasLair_EventScript_DefeatedRegigigas::
+	setflag FLAG_JADE_DEFEATED_REGIGIGAS
+	setvar VAR_0x8004, SPECIES_REGIGIGAS
+	special JadeTheta_OnLegendDefeated
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+AtlasLair_EventScript_RanFromRegigigas::
+	setvar VAR_0x8004, SPECIES_REGIGIGAS
+	goto Common_EventScript_LegendaryFlewAway
 	end
 
 @ A line holds 14 letters.

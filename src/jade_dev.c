@@ -87,6 +87,8 @@
 //   on black and the home scene (G10-k, Theta chapter T8).
 // - JADE_DEV_BOOT_KARP: in Dewford below the Magikarp fisherman (G19-i, Debug_EventScript_JadeKarpTest): Magikarp M,
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
+// - JADE_DEV_BOOT_LAIR: in Atlas' Lair two steps below the braille wall (G19-k, Debug_EventScript_JadeLairTest): the
+//   champion boot's save outside a Nuzlocke run, the Eon Flute, the three Regis and three fainted Pokémon, Ultra Balls.
 // - JADE_DEV_BOOT_MEGASTONES: on Route 120 three steps below the Absolite's twinkle (G19-j,
 //   Debug_EventScript_JadeMegaStonesTest): the champion boot's save, FLY anywhere, the Mega Ring, the stones and quests.
 // - JADE_DEV_BOOT_TRIPLE: on Route 121 one step right of the dark triple grass (goal 28, G28-i,
@@ -115,7 +117,10 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokedex.h"
+#include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "random.h"
 #include "script.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -153,6 +158,7 @@ extern const u8 Debug_EventScript_JadeHolidayTest[];
 extern const u8 Debug_EventScript_JadeQuestTest[];
 extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
+extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -423,6 +429,33 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootLair(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeLairTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+// callnative in Debug_EventScript_JadeLairTest: the party the wall asks for.
+void Debug_JadeLairSetParty(void)
+{
+    static const u16 sRegis[] = {SPECIES_REGIROCK, SPECIES_REGICE, SPECIES_REGISTEEL};
+    u32 i, hp = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sRegis); i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        CreateMon(mon, sRegis[i], 70, Random32(), OTID_STRUCT_PLAYER_ID);
+        GiveMonInitialMoveset(mon);
+        CalculateMonStats(mon);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(sRegis[i]), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(sRegis[i]), FLAG_SET_CAUGHT);
+        SetMonData(&gParties[B_TRAINER_PLAYER][3 + i], MON_DATA_HP, &hp);
+    }
+    CalculatePlayerPartyCount();
+}
+
 static void FieldCB_BootMegaStones(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeMegaStonesTest);
@@ -549,6 +582,15 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_LAIR)
+    {
+        FlagSet(FLAG_JADE_ATLAS_CAVE_OPEN);
+        FlagSet(FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_ROCK);
+        SetWarpDestination(MAP_GROUP(MAP_ATLAS_LAIR), MAP_NUM(MAP_ATLAS_LAIR), WARP_ID_NONE, 8, 23);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootLair;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_MEGASTONES)

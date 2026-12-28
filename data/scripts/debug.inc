@@ -1343,6 +1343,19 @@ Debug_EventScript_JadeMegaStonesTest::
 	waitstate
 	end
 
+@ Project Jade (G19-k): `jade.py play --lair`. Atlas' Lair two steps below the braille wall, with the party it asks for
+@ outside a Nuzlocke run; the Eon Flute for the way home.
+Debug_EventScript_JadeLairTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	callnative Debug_JadeLairSetParty
+	additem ITEM_ULTRA_BALL, 30
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G19-f): `jade.py play --woods`. Four badges (set before the warp), the PokéNav, the Zorua chase and the
 @ woods' Devon scene done, Cindy beaten (she stands in the way to the woods), a party in its 30s. Birch's Sleepless Woods
 @ call rings after 3 steps; the keeper and her Slakoth appear with it.

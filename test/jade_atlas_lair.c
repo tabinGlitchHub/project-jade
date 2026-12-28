@@ -2,12 +2,19 @@
 #include "test/test.h"
 #include "event_data.h"
 #include "jade_atlas_lair.h"
+#include "jade_theta.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "script.h"
+#include "constants/jade_theta.h"
+#include "constants/moves.h"
 #include "constants/pokedex.h"
 #include "constants/species.h"
 
-// Project Jade (G25-l): the cave on the Pacifidlog-Lilycove Rock: when it opens, and which party the braille wall wants.
+// Project Jade (G25-l): the cave on the Pacifidlog-Lilycove Rock: when it opens, and which party the braille wall wants; Regigigas.
+
+extern const u8 AtlasLair_EventScript_SetUpRegigigas[];
+extern const u8 AtlasLair_OnTransition[];
 
 static void SetParty(const u16 *species, u32 faintedSlots)
 {
@@ -63,4 +70,66 @@ TEST("Atlas' Lair: the rock gives way once all three Regis are caught")
     EXPECT(!JadeAtlasLair_HasCaughtRegis());
     GetSetPokedexFlag(NATIONAL_DEX_REGISTEEL, FLAG_SET_CAUGHT);
     EXPECT(JadeAtlasLair_HasCaughtRegis());
+}
+
+// G19-k: Regigigas in the second room.
+
+static void DefeatRegigigas(bool32 nuzlocke)
+{
+    VarSet(VAR_JADE_LEGEND_RETURN, 0);
+    if (nuzlocke)
+        FlagSet(FLAG_JADE_NUZLOCKE);
+    else
+        FlagClear(FLAG_JADE_NUZLOCKE);
+    FlagSet(FLAG_JADE_DEFEATED_REGIGIGAS);
+    gSpecialVar_0x8004 = SPECIES_REGIGIGAS;
+    JadeTheta_OnLegendDefeated();
+}
+
+TEST("Atlas' Lair: Regigigas is at level 70 and knows Crush Grip")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 i, perfect = 0;
+
+    ZeroEnemyPartyMons();
+    RunScriptImmediately(AtlasLair_EventScript_SetUpRegigigas);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_REGIGIGAS);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), 70);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_CRUSH_GRIP);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE2), MOVE_ZEN_HEADBUTT);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE3), MOVE_PAYBACK);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE4), MOVE_REVENGE);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP));
+    EXPECT_GT(GetMonData(mon, MON_DATA_HP), 0);
+    for (i = 0; i < NUM_STATS; i++)
+        perfect += GetMonData(mon, MON_DATA_HP_IV + i) == MAX_PER_STAT_IVS;
+    EXPECT_GE(perfect, gSpeciesInfo[SPECIES_REGIGIGAS].perfectIVCount);
+    ZeroEnemyPartyMons();
+}
+
+TEST("Atlas' Lair: a defeated Regigigas is back 500 steps later, never in a Nuzlocke run")
+{
+    bool32 nuzlocke;
+
+    PARAMETRIZE { nuzlocke = FALSE; }
+    PARAMETRIZE { nuzlocke = TRUE; }
+
+    DefeatRegigigas(nuzlocke);
+    for (u32 i = 0; i < JADE_LEGEND_RETURN_STEPS - 1; i++)
+        JadeTheta_StepLegendReturns();
+    EXPECT(FlagGet(FLAG_JADE_DEFEATED_REGIGIGAS));
+    FlagClear(FLAG_TEMP_11);
+    RunScriptImmediately(AtlasLair_OnTransition);
+    EXPECT(FlagGet(FLAG_TEMP_11)); // hidden
+
+    JadeTheta_StepLegendReturns();
+    EXPECT_EQ(FlagGet(FLAG_JADE_DEFEATED_REGIGIGAS), nuzlocke);
+    FlagClear(FLAG_TEMP_11);
+    RunScriptImmediately(AtlasLair_OnTransition);
+    EXPECT_EQ(FlagGet(FLAG_TEMP_11), nuzlocke);
+
+    FlagClear(FLAG_TEMP_11);
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    FlagClear(FLAG_JADE_DEFEATED_REGIGIGAS);
+    VarSet(VAR_JADE_LEGEND_RETURN, 0);
 }

@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 is next; 0xB40 to 0xB38 are taken).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42 is next; 0xB40 to 0xB38 are taken).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -1120,6 +1120,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --bag` (mode 18, `out/project-jade-bag.gba`): Route 101 like `--battle`, no battle
   (`Debug_EventScript_JadeBagTest`): Pikachu, Geodude, Gyarados, Gengar (knows Shadow Ball), Blaziken and a Togepi egg; 8 TMs
   (Protect for all, Shadow Ball that Gengar knows), 13 berries, all badges, fast options. Open START > BAG (G21).
+- `jade play --lair` (mode 45, `out/project-jade-lair.gba`, G19-k): Atlas' Lair two steps below the braille wall, the champion boot's
+  save outside a Nuzlocke run with Regirock, Regice and Registeel (Lv70) and three fainted Pokémon, 30 Ultra Balls and the Eon Flute
+  (`Debug_EventScript_JadeLairTest`, `Debug_JadeLairSetParty`): read the wall, go through, Regigigas waits in the second room.
+  Captures: `jade/tools/shot/lair_gigas.txt`.
 - `jade play --holiday` (mode 31, `out/project-jade-holiday.gba`): Oldale's Pokémon Center below the nurse, the bag boot's
   party (`Debug_EventScript_JadeHolidayTest`): each talk gives the next holiday's gift, whatever the date (G22-e).
 - `jade play --sizes` (mode 32, `out/project-jade-sizes.gba`, goal 23): Route 101 like `--battle`, a Lv50 party of fixed sizes
