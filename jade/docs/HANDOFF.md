@@ -220,8 +220,8 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **How:** `src/sprite.c` applies a per-sprite scale at OAM-build time with a spare matrix (sprite state untouched, so
   animations keep working); `src/jade_size.c` sets the scales each frame (`BattleMainCB2`, `OverworldBasic`). Battler
   sprites are marked when made (battle_controllers.c, reshow_battle_screen.c). Visible wild Pokémon hash their size from
-  species/level/spawn and pass it to the battle (wild_encounter_ow.c, jade_park.c). An XL follower walking below the
-  player is drawn behind them, else it hides the player.
+  species/level/spawn and pass it to the battle (wild_encounter_ow.c, jade_park.c). The rule that drew an L or XL
+  follower behind the player when it stood below them is gone (user, 2026-12-28: it looked wrong): any size is drawn as M is.
 - **Playtest fix (2026-12-27):** move animations' copies of a Pokémon (stat-change shine, Iron Defense, Double Team)
   were drawn at M, so the Pokémon seemed to shrink and grow; they now copy its scale (`CopySpriteJadeScale`).
 - **Playtest round 2 (2026-12-27):** scales changed to 0.8/1/1.1/1.15; move animations that put a battler on a

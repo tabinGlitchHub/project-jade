@@ -19,7 +19,7 @@ flowchart TD
     SHOWN -->|"legendary or mythical, BST 600+ (G23-c)"| L["L"]
     SHOWN -->|"otherwise"| OWN["its own size"]
     M & L & OWN --> BATTLE["battle, each frame (BattleMainCB2):<br/>the battlers' marked sprites at S 0.8, L 1.1, XL 1.15;<br/>feet kept in place; Substitute's doll M;<br/>Illusion: the disguise's size;<br/>a move animation's copies of a Pokémon (stat-change shine,<br/>Double Team, Iron Defense) at its size;<br/>monbg (the Pokémon drawn on BG1/BG2, Dragon Pulse and hundreds more):<br/>the picture drawn there scaled, Transform/form changes redrawn"]
-    M & L & OWN --> FIELD["field, each frame (OverworldBasic):<br/>follower, visible wild Pokémon, other Pokémon objects (M or L)<br/>at S 0.8, L 1.1, XL 1.15; feet on the tile;<br/>a grown follower below the player is drawn behind them"]
+    M & L & OWN --> FIELD["field, each frame (OverworldBasic):<br/>follower, visible wild Pokémon, other Pokémon objects (M or L)<br/>at S 0.8, L 1.1, XL 1.15; feet on the tile;<br/>drawn in front of or behind the player as any size is"]
     BATTLE --> SHADOWB["the foe's Gen 4 shadow scaled with it,<br/>its two halves kept joined (SpriteCB_EnemyShadow)"]
     FIELD --> SHADOWF["the object's shadow copies its scale<br/>(UpdateShadowFieldEffect)"]
     BATTLE & FIELD & SHADOWB & SHADOWF --> DRAW["BuildOamBuffer: a spare OAM matrix per scaled sprite<br/>(its own matrix / the scale, or the scale with its flips),<br/>double-size when it grows; the sprite itself untouched,<br/>so every animation still runs, scaled"]
