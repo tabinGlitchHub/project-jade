@@ -192,6 +192,12 @@ static const u8 sMapSectionToThemeId[MAPSEC_COUNT - KANTO_MAPSEC_COUNT - 1] =
     [MAPSEC_ALTERING_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
     [MAPSEC_NAVEL_ROCK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
     [MAPSEC_TRAINER_HILL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE,
+    [MAPSEC_VERDANTURF_PETALBURG_GLADE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Jade (G25-g)
+    [MAPSEC_PETALBURG_RUSTBORO_CLEARING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
+    [MAPSEC_VERDANTURF_MAUVILLE_MEADOW - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
+    [MAPSEC_VERDANTURF_RUSTBORO_HOLLOW - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
+    [MAPSEC_OLDALE_VERDANTURF_SPRING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
+    [MAPSEC_RUSTBORO_PETALBURG_LAKE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
 };
 
 #if OW_POPUP_GENERATION == GEN_5
@@ -313,6 +319,12 @@ static const u8 sRegionMapSectionId_To_PopUpThemeIdMapping_BW[] =
     [MAPSEC_ALTERING_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
     [MAPSEC_NAVEL_ROCK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
     [MAPSEC_TRAINER_HILL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_VERDANTURF_PETALBURG_GLADE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_PETALBURG_RUSTBORO_CLEARING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_VERDANTURF_MAUVILLE_MEADOW - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_VERDANTURF_RUSTBORO_HOLLOW - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_OLDALE_VERDANTURF_SPRING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
+    [MAPSEC_RUSTBORO_PETALBURG_LAKE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
 };
 
 static const u8 sText_PyramidFloor1[] = _("PYRAMID FLOOR 1");
@@ -578,9 +590,41 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
     return dest;
 }
 
+// Project Jade (G25-g): the hidden places are named after the two nearest towns, too long for one line of a sign. The name
+// breaks after its hyphen: "VERDANTURF-" and "PETALBURG GLADE". FALSE: it fits on one line, or has no hyphen.
+bool32 MapNamePopUp_SplitName(const u8 *name, u8 *first, u8 *second)
+{
+    u32 i;
+
+    if (GetStringWidth(GetFontIdToFit(name, FONT_NORMAL, 0, 80), name, 0) <= 80)
+        return FALSE;
+    for (i = 0; name[i] != EOS; i++)
+    {
+        first[i] = name[i];
+        if (name[i] == CHAR_HYPHEN)
+        {
+            first[i + 1] = EOS;
+            StringCopy(second, &name[i + 1]);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void MapNamePopUp_PrintSplitName(u32 windowId, const u8 *first, const u8 *second, u32 width, const u8 *colors)
+{
+    u32 font = GetFontIdToFit(first, FONT_SMALL, 0, width);
+
+    AddTextPrinterParameterized3(windowId, font, GetStringCenterAlignXOffset(font, first, width), 0, colors, TEXT_SKIP_DRAW, first);
+    font = GetFontIdToFit(second, FONT_SMALL, 0, width);
+    AddTextPrinterParameterized3(windowId, font, GetStringCenterAlignXOffset(font, second, width), 11, colors, TEXT_SKIP_DRAW, second);
+}
+
 static void ShowMapNamePopUpWindow(void)
 {
+    static const u8 sSplitNameColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
     u8 mapDisplayHeader[MAP_POPUP_STRING_BUFFER_LENGTH];
+    u8 firstLine[MAP_NAME_BUFFER_LENGTH], secondLine[MAP_NAME_BUFFER_LENGTH];
     u8 *withoutPrefixPtr;
     u8 x;
     const u8 *mapDisplayHeaderSource;
@@ -633,6 +677,11 @@ static void ShowMapNamePopUpWindow(void)
         AddTextPrinterParameterized(mapNamePopUpWindowId, FONT_SHORT, mapDisplayHeader, 8, 2, TEXT_SKIP_DRAW, NULL);
         CopyWindowToVram(mapNamePopUpWindowId, COPYWIN_FULL);
         UpdateSecondaryPopUpWindow(secondaryPopUpWindowId);
+    }
+    else if (MapNamePopUp_SplitName(withoutPrefixPtr, firstLine, secondLine))
+    {
+        MapNamePopUp_PrintSplitName(GetMapNamePopUpWindowId(), firstLine, secondLine, 80, sSplitNameColors);
+        CopyWindowToVram(GetMapNamePopUpWindowId(), COPYWIN_FULL);
     }
     else
     {

@@ -130,6 +130,13 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   (4 MB together) through `jade/tools/soar_seasons.py`, which reads the ground's colours from `src/jade_season.c`: export again after
   changing a season colour or roof snow. Route 122 is drawn as it was (`as_before` in `map_stretch.json`). Tested in the game
   (`jade.py shot holiday jade/tools/shot/soar_seasons.txt`: take-off, a former wall, landing, the outer wall) and full suite 6,025 passed.
+- **Six hidden places for area B (G25-g), committed and pushed 2026-12-28, not playtested by the user:** glade, lake, spring (4 working berry plots, tree ids 90-93),
+  hollow with a small cave room, meadow, clearing (names and free spots: ROADMAP G25-g). Tried in the game: landings from "???", the cave
+  in and out, the winter ice, planting a berry. Full suite 6,034 passed, 0 failed. No wild Pokémon, people or items in them yet: ask the user first. Next free flag
+  going down: 0xB51. Next areas, one by one: A, D, E, C, F (G25-h).
+- **Layout check (user's rule, 2026-12-28):** run `jade/tools/layout_check.py` on every map that is drawn, and look at what it lists. The hits
+  still listed on Routes 107, 117 and 122 (sandbars, houses, fences) were looked at and are fine.
+- **Soaring colours:** `gba_quantize` changed (common colours the same everywhere, KNOWLEDGE.md); all four seasons are exported with it.
 - **Building from an empty clone** stops at `mining_minigame/enums.h` (upstream's make order). Make `enums.h`, `objects.h` and `tile_data.h` in
   `src/data/mining_minigame/` first, delete `mining_minigame.d` under `build/`, then build. The normal build clone isn't affected.
 - **Next:** the user's playtest; people for Route 117's room; landing spots

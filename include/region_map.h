@@ -5,6 +5,7 @@
 
 // Exported type declarations
 #define MAP_NAME_LENGTH 16
+#define MAP_NAME_BUFFER_LENGTH 40 // Project Jade (G25-g): hidden places are named after two towns ("VERDANTURF-PETALBURG GLADE")
 
 enum RegionMapType
 {
@@ -50,7 +51,7 @@ struct RegionMap {
     /*0x000*/ mapsec_u16_t mapSecId;
     /*0x002*/ u8 mapSecType;
     /*0x003*/ u8 posWithinMapSec;
-    /*0x004*/ u8 mapSecName[20];
+    /*0x004*/ u8 mapSecName[MAP_NAME_BUFFER_LENGTH];
     /*0x018*/ u8 (*inputCallback)(void);
     /*0x01c*/ struct Sprite *cursorSprite;
     /*0x020*/ struct Sprite *playerIconSprite;
@@ -126,6 +127,7 @@ void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 bool32 IsEventIslandMapSecId(mapsec_u8_t mapSecId);
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
 u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
+void RegionMap_PrintName(u32 windowId, u32 fontId, const u8 *name, u32 speed); // Project Jade (G25-g)
 u8 *GetMapNameHandleAquaHideout(u8 *dest, mapsec_u16_t mapSecId);
 mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
 void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap);

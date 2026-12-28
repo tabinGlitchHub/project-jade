@@ -24,6 +24,7 @@
 #include "map_name_popup.h"
 #include "menu.h"
 #include "overworld.h"
+#include "region_map.h"
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
@@ -119,6 +120,7 @@ extern const u16 gObjectEventPal_May[];
 #define MAP_PX_H (JADE_SOAR_MAP_HEIGHT * 8)
 #define RING 32                                  // BG1 is a 32x32 tile ring
 #define SPOT_RADIUS 14                           // pixels: "over" a marked place
+#define HIDDEN_RADIUS 48                         // the same for a hidden place (G25-g): it has no marker to aim at
 #define NUM_MARKERS 24
 #define SPEED_NORMAL 32                          // 1/16 pixel per frame: 2 px
 #define SPEED_FAST 64                            // R held (ORAS: shoulder buttons speed up / slow down)
@@ -217,6 +219,7 @@ static const struct WindowTemplate sSoarWindowTemplates[] =
 // as the field pop-up prints: the font's own colours on the theme palette, no background
 static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 static const u8 sText_Land[] = _("{A_BUTTON} Land");
+static const u8 sText_Secret[] = _("???");
 
 static const struct OamData sOam32x32 =
 {
@@ -305,14 +308,14 @@ u32 JadeSoar_NumSpots(void)
 
 s32 JadeSoar_SpotAt(s32 px, s32 py)
 {
-    s32 best = -1, bestDist = SPOT_RADIUS * SPOT_RADIUS + 1;
+    s32 best = -1, bestDist = HIDDEN_RADIUS * HIDDEN_RADIUS + 1;
     u32 i;
 
     for (i = 0; i < ARRAY_COUNT(sJadeSoarSpots); i++)
     {
         s32 dx = sJadeSoarSpots[i].x - px, dy = sJadeSoarSpots[i].y - py;
         s32 d = dx * dx + dy * dy;
-        if (d < bestDist)
+        if (d < bestDist && (d <= SPOT_RADIUS * SPOT_RADIUS || sJadeSoarSpots[i].kind == JADE_SOAR_SPOT_HIDDEN))
         {
             best = i;
             bestDist = d;
@@ -325,7 +328,13 @@ bool32 JadeSoar_IsSpotLandable(s32 spot)
 {
     if (spot < 0 || spot >= (s32)ARRAY_COUNT(sJadeSoarSpots))
         return FALSE;
-    return FlagGet(sJadeSoarSpots[spot].flag);
+    return FlagGet(sJadeSoarSpots[spot].flag) || sJadeSoarSpots[spot].kind == JADE_SOAR_SPOT_HIDDEN;
+}
+
+// A hidden place (G25-g) has no marker and only "???" on its sign until the player has been there.
+bool32 JadeSoar_IsSpotSecret(s32 spot)
+{
+    return sJadeSoarSpots[spot].kind == JADE_SOAR_SPOT_HIDDEN && !FlagGet(sJadeSoarSpots[spot].flag);
 }
 
 void JadeSoar_GetSpotPos(s32 spot, s32 *px, s32 *py)
@@ -691,10 +700,12 @@ static void UpdateSprites(void)
         s32 mx = sJadeSoarSpots[i].x - sSoar->camX, my = sJadeSoarSpots[i].y - sSoar->camY;
         struct Sprite *marker;
         u32 look;
-        if (mx < -8 || my < -8 || mx > DISPLAY_WIDTH + 8 || my > DISPLAY_HEIGHT + 8)
+        if (mx < -8 || my < -8 || mx > DISPLAY_WIDTH + 8 || my > DISPLAY_HEIGHT + 8 || JadeSoar_IsSpotSecret(i))
             continue;
         marker = &gSprites[sSoar->markerSpriteIds[used++]];
-        look = !FlagGet(sJadeSoarSpots[i].flag) ? 3 : sJadeSoarSpots[i].kind;   // grey until visited
+        look = sJadeSoarSpots[i].kind == JADE_SOAR_SPOT_HIDDEN ? JADE_SOAR_SPOT_SPECIAL : sJadeSoarSpots[i].kind;
+        if (!FlagGet(sJadeSoarSpots[i].flag))
+            look = 3;                                                          // grey until visited
         marker->oam.tileNum = GetSpriteTileStartByTag(TAG_MARKER) + look;
         marker->x = mx + 4;
         marker->y = my + 4;
@@ -710,9 +721,13 @@ static void ShowPlate(u32 win, s32 spot, const u8 *text)
     u32 width = sSoarWindowTemplates[win].width * 8;
     u32 font = GetFontIdToFit(text, FONT_NORMAL, 0, width);
     u16 map = sJadeSoarSpots[spot].landMap;
+    u8 first[MAP_NAME_BUFFER_LENGTH], second[MAP_NAME_BUFFER_LENGTH];
 
     MapNamePopUp_DrawThemedPlate(win, Overworld_GetMapHeaderByGroupAndId(map >> 8, map & 0xFF)->regionMapSectionId, FRAME_TILE);
-    AddTextPrinterParameterized3(win, font, GetStringCenterAlignXOffset(font, text, width), 3, sTextColors, TEXT_SKIP_DRAW, text);
+    if (MapNamePopUp_SplitName(text, first, second))
+        MapNamePopUp_PrintSplitName(win, first, second, width, sTextColors);
+    else
+        AddTextPrinterParameterized3(win, font, GetStringCenterAlignXOffset(font, text, width), 3, sTextColors, TEXT_SKIP_DRAW, text);
     CopyWindowToVram(win, COPYWIN_FULL);
 }
 
@@ -727,7 +742,7 @@ static void UpdateWindows(void)
     sSoar->spotUnder = spot;
     sSoar->landShown = JadeSoar_IsSpotLandable(spot);
     if (spot >= 0)
-        ShowPlate(WIN_NAME, spot, sJadeSoarSpots[spot].name);
+        ShowPlate(WIN_NAME, spot, JadeSoar_IsSpotSecret(spot) ? sText_Secret : sJadeSoarSpots[spot].name);
     else
         MapNamePopUp_ClearThemedPlate(WIN_NAME);
     if (sSoar->landShown)

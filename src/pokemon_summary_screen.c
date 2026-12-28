@@ -3618,12 +3618,13 @@ static void BufferMonTrainerMemo(void)
     else
     {
         u8 *metLevelString = Alloc(32);
-        u8 *metLocationString = Alloc(32);
+        u8 *metLocationString = Alloc(MAP_NAME_BUFFER_LENGTH + 6); // the name, and the font codes round a long one
         GetMetLevelString(metLevelString);
 
         if (sum->metLocation < MAPSEC_NONE)
         {
-            GetMapNameHandleAquaHideout(metLocationString, sum->metLocation);
+            u8 *end = GetMapNameHandleAquaHideout(metLocationString, sum->metLocation);
+            WrapFontIdToFit(metLocationString, end, FONT_NORMAL, 18 * 8 - 4); // Project Jade (G25-g): on one line, with its full stop
             DynamicPlaceholderTextUtil_SetPlaceholderPtr(4, metLocationString);
         }
 

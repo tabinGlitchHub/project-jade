@@ -21,7 +21,8 @@ void JadeSoar_OnMapLoaded(void);
 bool32 JadeSoar_IsPictureComplete(enum JadeSeason season); // every cell's tile and palette exist
 bool32 JadeSoar_IsInsideBounds(s32 px, s32 py);       // soaring-map pixel inside the flight bounds
 s32 JadeSoar_SpotAt(s32 px, s32 py);                  // the marked place under a pixel, or -1
-bool32 JadeSoar_IsSpotLandable(s32 spot);             // visited
+bool32 JadeSoar_IsSpotLandable(s32 spot);             // visited, or a hidden place
+bool32 JadeSoar_IsSpotSecret(s32 spot);               // a hidden place the player hasn't been to: "???", no marker (G25-g)
 u32 JadeSoar_NumSpots(void);
 void JadeSoar_GetDrawnPos(u16 map, s32 *x, s32 *y);  // map coordinates -> the tile the soaring map draws (added rows and columns left out)
 void JadeSoar_GetStartPos(s32 *px, s32 *py);          // above the player's current place

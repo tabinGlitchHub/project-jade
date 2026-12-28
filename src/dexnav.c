@@ -2278,8 +2278,10 @@ static void PrintCurrentSpeciesInfo(void)
 static void PrintMapName(void)
 {
     GetMapName(gStringVar3, GetCurrentRegionMapSectionId(), 0);
-    AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_NORMAL, 108 +
-                                 GetStringRightAlignXOffset(1, gStringVar3, MAP_NAME_LENGTH * GetFontAttribute(1, FONTATTR_MAX_LETTER_WIDTH)),
+    // Project Jade (G25-g): the long names of the hidden places in a narrower font
+    u32 width = MAP_NAME_LENGTH * GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_WIDTH);
+    u32 font = GetFontIdToFit(gStringVar3, FONT_NORMAL, 0, width);
+    AddTextPrinterParameterized3(WINDOW_REGISTERED, font, 108 + GetStringRightAlignXOffset(font, gStringVar3, width),
                                  0, sFontColor_White, 0, gStringVar3);
     CopyWindowToVram(WINDOW_REGISTERED, 3);
 }

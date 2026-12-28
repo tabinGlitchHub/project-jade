@@ -9367,6 +9367,83 @@
       "border_filepath": "data/layouts/Route117_House/border.bin",
       "blockdata_filepath": "data/layouts/Route117_House/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANTURF_PETALBURG_GLADE",
+      "name": "VerdanturfPetalburgGlade_Layout",
+      "width": 44,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/VerdanturfPetalburgGlade/border.bin",
+      "blockdata_filepath": "data/layouts/VerdanturfPetalburgGlade/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTBORO_PETALBURG_LAKE",
+      "name": "RustboroPetalburgLake_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/RustboroPetalburgLake/border.bin",
+      "blockdata_filepath": "data/layouts/RustboroPetalburgLake/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLDALE_VERDANTURF_SPRING",
+      "name": "OldaleVerdanturfSpring_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/OldaleVerdanturfSpring/border.bin",
+      "blockdata_filepath": "data/layouts/OldaleVerdanturfSpring/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANTURF_RUSTBORO_HOLLOW",
+      "name": "VerdanturfRustboroHollow_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/VerdanturfRustboroHollow/border.bin",
+      "blockdata_filepath": "data/layouts/VerdanturfRustboroHollow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANTURF_MAUVILLE_MEADOW",
+      "name": "VerdanturfMauvilleMeadow_Layout",
+      "width": 32,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/VerdanturfMauvilleMeadow/border.bin",
+      "blockdata_filepath": "data/layouts/VerdanturfMauvilleMeadow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PETALBURG_RUSTBORO_CLEARING",
+      "name": "PetalburgRustboroClearing_Layout",
+      "width": 26,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/PetalburgRustboroClearing/border.bin",
+      "blockdata_filepath": "data/layouts/PetalburgRustboroClearing/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANTURF_RUSTBORO_HOLLOW_CAVE",
+      "name": "VerdanturfRustboroHollowCave_Layout",
+      "width": 15,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/VerdanturfRustboroHollowCave/border.bin",
+      "blockdata_filepath": "data/layouts/VerdanturfRustboroHollowCave/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

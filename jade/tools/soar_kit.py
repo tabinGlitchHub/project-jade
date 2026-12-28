@@ -433,6 +433,8 @@ def saved(g, folder: Path | None = None) -> tuple[np.ndarray, list[tuple]]:
     st = cells(z["tiles"], g.W * g.H)
     if any(bool(s) == bool(m) for s, m in zip(st, g.is_map.ravel().tolist())):
         raise SystemExit("soarmap: a real map moved since this soaring design was applied; run soar_kit.py apply again")
+    if g.placed.any():                                      # a hidden place draws its own tiles there (G25-g)
+        st = [() if p else s for s, p in zip(st, g.placed.ravel().tolist())]
     return T, st
 
 

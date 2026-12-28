@@ -310,6 +310,27 @@ ROM, never as a ROM.
   `gSkipShowMonAnim` is set when no Lati is in the party.
 - **Landing:** `SetWarpDestination`, `WarpIntoMap`, `CB2_LoadMap`, then `SetFieldCallbackFlyIntoMap` (new in
   `field_effect.c`) plays Fly's landing.
+- **Adding a hidden place (G25-g):**
+  1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
+     Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB52 are used, 0xB51 is next).
+  3. Add the map to both theme tables in `src/map_name_popup.c`.
+  4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
+  5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
+- **Layout check, for every map that is drawn (user, 2026-12-28):** `jade/tools/layout_check.py MAP_X` (or `--drafts FILE.json`,
+  `--changed`, `--png DIR`, `--suggest`). It learns from the original game's maps which tiles touch, and lists pairs and 2x2 corners they
+  never use. Some hits are fine (a combination that just never came up), so look at each one. What the original maps do:
+  - Water: a pond's inside corners are 192 (NW) and 194 (NE), never a straight shore piece. The ground right under water carries the rim: 2,
+    or 211/212 at the ends, 488/489 with a treetop, 29 with a jungle crown. No tall grass or path there. A shore steps by 2 tiles or more.
+  - The ground under the end of a cliff has the rim too (2).
+  - Light paths right above big trees: 624-626 on even columns, 632-634 on odd ones; 480-482 cut the treetops flat.
+  - No flowers or tall grass right above a tree: that tile holds the treetop (462/463).
+  - Sand and paths stay one tile away from trees and cliffs.
+- **Colours of the soaring map:** `gba_quantize` has 15 palettes for the whole region. Common colours count more (`MAJOR`), reds more still
+  (`RED`, for the roofs), and near-equal shades of one common colour are drawn the same (`same_shades`), so forests show no squares.
+
+  `test/jade_soar.c` checks that every place name fits the sign (two lines, broken after the hyphen), the save menu and the
+  buffers. The region map shortens a name that is too long for its box.
 - **Visited places:** `JadeSoar_OnMapLoaded` (called at the end of `LoadCurrentMapData`) sets
   `FLAG_JADE_VISITED_ROUTE*` on entering a route. Towns use the vanilla `FLAG_VISITED_*`.
 - **Pokémon overworld pictures** (`gObjectEventPic_<Species>`) are `INCGFX_COMP`. With

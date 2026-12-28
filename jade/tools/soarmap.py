@@ -72,6 +72,7 @@ BOUND = 12            # the rider may fly at most this many metatiles from a map
 PAINT = ROOT / "jade" / "input" / "soar_paint.json"
 STRETCH = ROOT / "jade" / "input" / "map_stretch.json"   # written by the map editor (mapedit.py)
 # A soaring design brought back with soar_kit.py apply: when it's there, the gaps are drawn from it, not from PAINT's cells.
+PLACES = ROOT / "jade" / "input" / "hidden_places.json"   # hidden maps in the gaps, reached only by soaring (G25-g)
 DESIGN = ROOT / "jade" / "input" / "soar_design" / "cells.npz"
 # How the gaps between maps are drawn. "border" (user, 2026-12-14, after the learned fill drew pond water, sand
 # specks and broken trees): every gap cell repeats the nearest map's border pattern, as the first prototype did
@@ -94,6 +95,8 @@ HAZE_FULL = 0.45      # the most it gets
 HAZE_RAMP = 14        # metatiles from the wall to the most
 
 
+JUNGLE = [14, 15, 22, 23, 29, 37, 198, 199, 206]                                      # and its small, dense ones
+FOREST = list(range(468, 472)) + list(range(476, 480)) + list(range(484, 488))    # General's big trees
 WATER_BEHAVIOURS = {"MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", "MB_WATERFALL",
                     "MB_SOOTOPOLIS_DEEP_WATER", "MB_OCEAN_WATER", "MB_SHALLOW_WATER", "MB_NO_SURFACING",
                     "MB_SEAWEED_NO_SURFACING", "MB_FAST_WATER", "MB_EASTWARD_CURRENT", "MB_WESTWARD_CURRENT",
@@ -147,6 +150,15 @@ def unstretched(blocks: np.ndarray, rec: dict) -> np.ndarray:
     return out
 
 
+@lru_cache(maxsize=None)
+def hidden_places() -> list[dict]:
+    """The maps in the gaps between the routes (G25-g): "map", "x"/"y" where its corner sits on this map (metatiles), "land"
+    the landing tile on it, "flag" set on the first visit. Their middle is drawn like a real map; their plain woods at the
+    edge stay the gap's own, so no rectangle shows."""
+    d = json.loads(PLACES.read_text(encoding="utf-8")) if PLACES.exists() else {}
+    return d.get("places", [])
+
+
 def soar_layout(m: str) -> mv.Layout:
     """The map as the soaring map draws it."""
     lay = mv.Layout(m)
@@ -169,7 +181,8 @@ def soar_connections(m: str) -> list[dict]:
 
 def near_visible(w: dict) -> dict[str, tuple[int, int]]:
     """Each map made in the editor -> the spot on the soaring map to take off from: where it is entered."""
-    hidden = [m for m in stretch()["hidden"] if m in mv.map_folders()]
+    out_of_gap = {p["map"] for p in hidden_places()}         # those are drawn: take-off is right above the player
+    hidden = [m for m in stretch()["hidden"] if m in mv.map_folders() and m not in out_of_gap]
     out: dict[str, tuple[int, int]] = {}
 
     def spot(m, x, y):
@@ -573,6 +586,7 @@ class Grid:
         self.pairs: list[Pair] = []
         self.pair_of: dict[tuple, int] = {}
         self.names = list(w["maps"])
+        self.placed = np.zeros((H, W), bool)            # gap cells a hidden place draws (place_hidden)
         self.design = False                             # draw the gaps from DESIGN (terrain() sets it)
         self.borders = {}
         self.rng = np.random.default_rng(seed)
@@ -628,6 +642,26 @@ class Grid:
                     b = int(blocks[y, x])
                     cls[y, x] = self.classify(p, b & 0x3FF, b >> 10 & 3)
             self.cls[ys, xs] = cls
+
+    def place_hidden(self):
+        """The hidden places (G25-g) into the gaps: every tile but the plain woods more than 2 from anything else."""
+        for p in hidden_places():
+            lay = mv.Layout(p["map"])
+            k = self._pair_index(lay)
+            mid = np.array(lay.blocks, np.int32).reshape(lay.height, lay.width) & 0x3FF
+            wood = np.isin(mid, FOREST + JUNGLE)
+            near = np.pad(~wood, 2)
+            near = np.any([near[2 + dy:2 + dy + lay.height, 2 + dx:2 + dx + lay.width]
+                           for dy in range(-2, 3) for dx in range(-2, 3)], axis=0)
+            for y, x in zip(*np.nonzero(near & np.isin(mid, FOREST))):      # whole 2x2 trees
+                y0, x0 = y - (int(mid[y, x]) >> 3 & 1), x - (int(mid[y, x]) & 1)
+                near[max(y0, 0):y0 + 2, max(x0, 0):x0 + 2] = True
+            ys, xs = np.nonzero(near)
+            if self.is_map[ys + p["y"], xs + p["x"]].any():
+                raise SystemExit(f"{PLACES.name}: {p['map']} lies over a real map")
+            self.pair[ys + p["y"], xs + p["x"]] = k
+            self.mid[ys + p["y"], xs + p["x"]] = mid[ys, xs]
+            self.placed[ys + p["y"], xs + p["x"]] = True
 
     # -- learning: which metatile the real maps put in each neighbourhood
     def learn(self):
@@ -1202,6 +1236,13 @@ def spots(w: dict, g: Grid) -> list[dict]:
     out = [s for s in out if s["kind"] != "route" or
            all((s["x"] - p["x"]) ** 2 + (s["y"] - p["y"]) ** 2 >= 7 ** 2 for p in specials)]
 
+    secs = {s["id"]: s.get("name", "") for s in json.loads((ROOT / "src" / "data" / "region_map" / "region_map_sections.json")
+                                                    .read_text(encoding="utf-8"))["map_sections"]}
+    for p in hidden_places():                               # G25-g
+        (x, y), m = p["land"], p["map"]
+        out.append({"kind": "hidden", "name": secs[mv.map_json(m)["region_map_section"]], "map": m, "x": p["x"] + x + 0.5,
+                    "y": p["y"] + y + 0.5, "land": {"map": m, "x": x, "y": y}, "flag": p["flag"]})
+
     # Mirage spots: just outside the anchor map on the named side, nudged clear of every map.
     rects = [(v["x"], v["y"], v["w"], v["h"]) for v in maps.values()]
     placed = []
@@ -1237,6 +1278,9 @@ def spots(w: dict, g: Grid) -> list[dict]:
 
 
 # ------------------------------------------------------------------ GBA constraints
+RED = 15                         # and a red one this many times as much
+MAJOR, MAJOR_SHARE = 8, .002     # a colour on this share of the picture weighs 1 + MAJOR times as much
+SHADES, SHADE_NEAR = 100, 20     # how many of the commonest colours are kept exact, and from how near a palette colour
 HUE = 2.2               # how much more a wrong hue counts than a wrong brightness
 
 
@@ -1275,7 +1319,13 @@ def gba_quantize(img: np.ndarray, rounds: int = 16) -> tuple[np.ndarray, dict]:
     space = (np.full((3, 3), 1 / 3) + HUE * (np.eye(3) - 1 / 3)).astype(np.float32)     # brightness kept, hue stretched
     back, lev = np.linalg.inv(space), rgb.astype(np.int32) // 8
     rgb = rgb @ space                                                   # distances from here on are measured in it
-    k, rng = min(NUM_BG_PALS, n), np.random.default_rng(0)
+    k = min(NUM_BG_PALS, n)
+    every5 = np.stack([every >> 10, every >> 5 & 31, every & 31], -1)
+    # The colours that cover much of the picture (grass, sea, woods) count more: where two palettes draw the same grass in
+    # two greens, the border between their tiles shows as a square.
+    area = np.bincount(code.reshape(-1), minlength=1 << 15)
+    major = 1 + MAJOR * np.minimum(1, area / (area.sum() * MAJOR_SHARE)).astype(np.float32)
+    major[every5[:, 0] - every5[:, 1:].max(1) >= 12] *= RED             # red roofs (Poke Centers): few, but looked for
 
     def miss(pal):                                                      # squared error of all 32768 colours with this palette
         return ((rgb ** 2).sum(1)[:, None] - 2 * rgb @ pal.T + (pal ** 2).sum(1)).min(1)
@@ -1284,7 +1334,7 @@ def gba_quantize(img: np.ndarray, rounds: int = 16) -> tuple[np.ndarray, dict]:
         """The best 15 colours for these tiles, from the last round's."""
         use = np.bincount(ut[sel].reshape(-1), np.repeat(weight[sel], 64), 1 << 15)
         ids = np.nonzero(use)[0]
-        pts, w = rgb[ids], use[ids].astype(np.float32)
+        pts, w = rgb[ids], use[ids].astype(np.float32) * major[ids]
         c = start
         if c is None:                                                   # start: colours far from those already taken
             c = pts[[w.argmax()]]
@@ -1299,6 +1349,19 @@ def gba_quantize(img: np.ndarray, rounds: int = 16) -> tuple[np.ndarray, dict]:
                 c[j] = pts[(miss(c)[ids] * w).argmax()]
         return c.astype(np.float32)
 
+    common = np.argsort(-area)[:SHADES]
+
+    def same_shades(pal):
+        """A palette colour that nearly is one of the picture's most common colours becomes exactly it, so that every palette
+        draws it alike."""
+        pal, free = pal.copy(), np.ones(len(pal), bool)
+        for c in common:
+            d = ((pal @ space - rgb[c]) ** 2).sum(1)
+            j = int(d.argmin())
+            if free[j] and d[j] <= SHADE_NEAR:
+                pal[j], free[j] = (c >> 10, c >> 5 & 31, c & 31), False
+        return pal
+
     # Start: group tiles by a coarse colour histogram (4 levels a channel).
     hist = np.zeros((n, 64), np.float32)
     np.add.at(hist, (np.repeat(np.arange(n), 64), (lev[:, 0] * 16 + lev[:, 1] * 4 + lev[:, 2])[ut].reshape(-1)), 1 / 64)
@@ -1312,8 +1375,8 @@ def gba_quantize(img: np.ndarray, rounds: int = 16) -> tuple[np.ndarray, dict]:
             if len(sel) == 0:                                           # an empty palette takes the worst-drawn tiles
                 sel, pals[p] = np.argsort(-(err.min(1) * weight))[:60], None
             pals[p] = fit(sel, pals[p])
-        whole = [np.clip(np.round(p @ back), 0, 31).astype(np.float32) for p in pals]
-        err = np.stack([miss(p @ space)[ut].sum(1) for p in whole], 1)
+        whole = [same_shades(np.clip(np.round(p @ back), 0, 31).astype(np.float32)) for p in pals]
+        err = np.stack([(miss(p @ space) * major)[ut].sum(1) for p in whole], 1)
         assign = err.argmin(1)                                          # each tile to the palette that draws it best
         total = float((err.min(1) * weight).sum())
         if best is None or total < best[0]:
@@ -1441,7 +1504,8 @@ def build(px: int, method: str, g: Grid, inside: np.ndarray | None = None, overl
 GFX_DIR = ROOT / "graphics" / "jade_soar"
 SPOTS_H = ROOT / "src" / "data" / "jade_soar_spots.h"
 CONST_H = ROOT / "include" / "constants" / "jade_soar.h"
-KIND_CONST = {"town": "JADE_SOAR_SPOT_TOWN", "route": "JADE_SOAR_SPOT_ROUTE", "special": "JADE_SOAR_SPOT_SPECIAL"}
+KIND_CONST = {"town": "JADE_SOAR_SPOT_TOWN", "route": "JADE_SOAR_SPOT_ROUTE", "special": "JADE_SOAR_SPOT_SPECIAL",
+              "hidden": "JADE_SOAR_SPOT_HIDDEN"}
 # Route visited flags (goal 13): FLAG_JADE_VISITED_ROUTE101..134 take unused flags 0x284-0x29F and 0x2B4-0x2B9.
 
 
@@ -1452,7 +1516,14 @@ def _write(path: Path, data) -> None:
         tmp.write_bytes(data)
     else:
         tmp.write_text(data, encoding="utf-8", newline="\n")
-    tmp.replace(path)
+    for i in range(20):                                     # Windows: a build's sync may be reading the old file just now
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if i == 19:
+                raise
+            time.sleep(.5)
 
 
 def build_seasons(g: Grid, inside: np.ndarray, overlay: str) -> dict:
@@ -1519,6 +1590,7 @@ def export(seasons: dict, w: dict, g: Grid, inside: np.ndarray, sp: list[dict]) 
 #define JADE_SOAR_SPOT_TOWN    0
 #define JADE_SOAR_SPOT_ROUTE   1
 #define JADE_SOAR_SPOT_SPECIAL 2
+#define JADE_SOAR_SPOT_HIDDEN  3   // no marker and "???" until the first visit
 
 #endif // GUARD_CONSTANTS_JADE_SOAR_H
 """)
@@ -1556,6 +1628,7 @@ def export_spots(w: dict, sp: list[dict]) -> None:
               "static const struct JadeSoarMapPos sJadeSoarMapPos[] =", "{"]
     for m, v in w["maps"].items():
         lines.append(f"    {{{m}, {v['x']}, {v['y']}}},")
+    lines += [f"    {{{p['map']}, {p['x']}, {p['y']}}}, // hidden" for p in hidden_places()]
     lines += ["};", "", "// Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves",
               "// them out, so take-off counts back to the tile it does draw (jade/input/map_stretch.json).",
               "static const struct JadeSoarStretch sJadeSoarStretches[] =", "{"]
@@ -1567,10 +1640,11 @@ def export_spots(w: dict, sp: list[dict]) -> None:
               "static const struct JadeSoarMapPos sJadeSoarHiddenPos[] =", "{"]
     lines += [f"    {{{m}, {x}, {y}}}," for m, (x, y) in sorted(near_visible(w).items())]
     lines += ["    {MAP_UNDEFINED},"]
-    lines += ["};", "", "// Routes whose first visit sets a flag (FLAG_JADE_VISITED_*), for landing there later.",
+    lines += ["};", "", "// Routes and hidden places whose first visit sets a flag, for landing there later.",
               "static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =", "{"]
     for m in sorted(x for x in w["maps"] if x.startswith("MAP_ROUTE")):
         lines.append(f"    {{{m}, FLAG_JADE_VISITED_{m.removeprefix('MAP_')}}},")
+    lines += [f"    {{{p['map']}, {p['flag']}}}," for p in hidden_places()]
     lines += ["};", ""]
     _write(SPOTS_H, "\n".join(lines))
 
@@ -1671,6 +1745,7 @@ def terrain(w: dict, paint: bool = True) -> tuple[Grid, dict]:
         g.design = True                                 # replaces the painted cells; their file is left alone
     elif paint:
         info["painted"] = g.apply_paint(load_paint())
+    g.place_hidden()
     return g, info
 
 

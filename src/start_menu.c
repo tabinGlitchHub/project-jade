@@ -1338,7 +1338,7 @@ static void ShowSaveInfoWindow(void)
     // Print region name
     yOffset = 1;
     BufferSaveMenuText(SAVE_MENU_LOCATION, gStringVar4, TEXT_COLOR_GREEN);
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gStringVar4, 0, yOffset, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(sSaveInfoWindowId, GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, sSaveInfoWindowTemplate.width * 8), gStringVar4, 0, yOffset, TEXT_SKIP_DRAW, NULL); // Project Jade (G25-g)
 
     // Print player name
     yOffset += 16;
