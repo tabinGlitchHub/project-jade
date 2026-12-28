@@ -461,6 +461,34 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, .landX = 39, .landY = 27,
         .name = COMPOUND_STRING("SKY ISLAND"),
     },
+    {
+        .x = 1294, .y = 994,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_DUNES,
+        .landMap = MAP_MAUVILLE_SLATEPORT_DUNES, .landX = 33, .landY = 35,
+        .name = COMPOUND_STRING("MAUVILLE-SLATEPORT DUNES"),
+    },
+    {
+        .x = 1558, .y = 1030,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_LAGOON,
+        .landMap = MAP_MAUVILLE_SLATEPORT_LAGOON, .landX = 29, .landY = 17,
+        .name = COMPOUND_STRING("MAUVILLE-SLATEPORT LAGOON"),
+    },
+    {
+        .x = 1842, .y = 1102,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_ROCK,
+        .landMap = MAP_PACIFIDLOG_LILYCOVE_ROCK, .landX = 28, .landY = 29,
+        .name = COMPOUND_STRING("PACIFIDLOG-LILYCOVE ROCK"),
+    },
+    {
+        .x = 2050, .y = 1094,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_SANDBANKS,
+        .landMap = MAP_PACIFIDLOG_LILYCOVE_SANDBANKS, .landX = 18, .landY = 28,
+        .name = COMPOUND_STRING("PACIFIDLOG-LILYCOVE SANDBAR"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -534,6 +562,10 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_LITTLEROOT_SLATEPORT_COAST, 142, 350}, // hidden
     {MAP_LITTLEROOT_SLATEPORT_COAST_NORTH, 188, 290}, // hidden
     {MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, 185, 354}, // hidden
+    {MAP_MAUVILLE_SLATEPORT_DUNES, 290, 213}, // hidden
+    {MAP_MAUVILLE_SLATEPORT_LAGOON, 360, 240}, // hidden
+    {MAP_PACIFIDLOG_LILYCOVE_ROCK, 432, 246}, // hidden
+    {MAP_PACIFIDLOG_LILYCOVE_SANDBANKS, 494, 245}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -609,4 +641,8 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_LITTLEROOT_SLATEPORT_COAST, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST},
     {MAP_LITTLEROOT_SLATEPORT_COAST_NORTH, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST},
     {MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND},
+    {MAP_MAUVILLE_SLATEPORT_DUNES, FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_DUNES},
+    {MAP_MAUVILLE_SLATEPORT_LAGOON, FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_LAGOON},
+    {MAP_PACIFIDLOG_LILYCOVE_ROCK, FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_ROCK},
+    {MAP_PACIFIDLOG_LILYCOVE_SANDBANKS, FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_SANDBANKS},
 };

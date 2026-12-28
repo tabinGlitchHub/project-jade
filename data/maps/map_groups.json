@@ -158,7 +158,12 @@
     "LittlerootSlateportCoast",
     "LittlerootSlateportCoastNorth",
     "LittlerootSlateportSkyIsland",
-    "LittlerootSlateportSkyIslandCave"
+    "LittlerootSlateportSkyIslandCave",
+    "MauvilleSlateportDunes",
+    "MauvilleSlateportLagoon",
+    "PacifidlogLilycoveRock",
+    "PacifidlogLilycoveSandbanks",
+    "AtlasLair"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

@@ -73,10 +73,10 @@ or the PC.
 Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
 marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots, plus the hidden places.
 
-### Hidden places (G25-g to G25-k)
+### Hidden places (G25-g to G25-l)
 
 Places inside the region that no road leads to. They are listed in `jade/input/hidden_places.json`: the map, its top-left cell on
-the soaring map, the landing tile and the "visited" flag. Eleven are in the game. Six lie between Verdanturf and Petalburg (area B):
+the soaring map, the landing tile and the "visited" flag. Fifteen are in the game. Six lie between Verdanturf and Petalburg (area B):
 Verdanturf-Petalburg Glade, Rustboro-Petalburg Lake, Oldale-Verdanturf Spring (4 berry plots), Verdanturf-Rustboro Hollow (a cave with
 one small room), Verdanturf-Mauville Meadow and Petalburg-Rustboro Clearing. The seventh is a longer route (area A), the **Lavaridge-Verdanturf Trail**:
 two joined maps climbing from a meadow over nine terraces to a lake at the top, with a hot spring hollow and four side nooks.
@@ -85,11 +85,34 @@ and a house by the lake with an explorer in it. The ninth (area E) is the **Fort
 and a jungle path up to **Treecko Village**, which the air doesn't show. Its landing doesn't exist, not even as "???", until the explorer has told of it.
 The tenth (area C) is the **Littleroot-Slateport Coast**: high woods, beaches, a tree maze and a rock island inside a ring of white rocks. Dark water lies off it,
 the shadow of the eleventh: the **Sky Island**, with a pond, a waterfall off its edge and a small cave on its hill.
+The last four are small and lie in the sea south of Routes 118 and 123 (area F): the **Mauville-Slateport Dunes** in a ring of reefs, the **Mauville-Slateport Lagoon** inside a
+wooded ring of cliffs, the **Pacifidlog-Lilycove Rock** with six tinted rocks spread over it in the colours and places of the dots on Regigigas's face, and the **Pacifidlog-Lilycove Sandbar**.
+
+**The cave on the Rock** (`AtlasLair`, checks in `src/jade_atlas_lair.c`), two rooms like the caves of the three Regis:
+
+```mermaid
+flowchart TD
+    L["Land on the Pacifidlog-Lilycove Rock"] --> C{"Regirock, Regice and Registeel<br/>all caught?"}
+    C -->|"no"| R["Plain rock, no sign of a cave"]
+    C -->|"yes, first time"| G["The rock face crumbles:<br/>the entrance is open for good"]
+    G --> W["First room: braille wall. BRING HIS THREE CHILDREN AND THREE WHO HAVE FALLEN.<br/>THEN THE FATHER WILL APPEAR."]
+    W --> T{"Read with the right party?<br/>the three Regis able to battle and three fainted;<br/>Nuzlocke run: the three alone"}
+    T -->|"no"| B["Only the braille"]
+    T -->|"yes"| D["Three cries, a long shake,<br/>the wall becomes a door"]
+    D --> S["Second room: Regigigas Lv70 (G19-k)"]
+    S --> Q{"Battle"}
+    Q -->|"caught"| QC["Gone for good"]
+    Q -->|"defeated"| QD["Back after 500 steps;<br/>in a Nuzlocke run gone for good"]
+    Q -->|"ran"| QR["Back on the next visit"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    classDef todo fill:#ffe8cc,stroke:#d9480f,color:#000
+    class L,C,R,G,W,T,B,D,S,Q,QC,QD,QR done
+```
 
 ```mermaid
 flowchart TD
     HP["jade/input/hidden_places.json"] --> DRAW["soarmap.py --export draws the real map into the gap<br/>(its plain forest border stays the soaring map's own woods),<br/>in all four seasons"]
-    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, jungle round Treecko Village, wood and sea round the coast, with uneven edges"] --> DRAW
+    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, jungle round Treecko Village, wood and sea round the coast, open sea round the four islands, with uneven edges"] --> DRAW
     HP --> SPOT["A landing spot of kind HIDDEN"]
     SPOT --> KNOWN{"Does it need a hint<br/>(needs flag) not heard yet?"}
     KNOWN -->|"yes"| NONE["Nothing there: no sign, no landing"]

@@ -1705,7 +1705,14 @@
 #define FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST  0xB4C // Project Jade (G25-k): the player has landed in this hidden place
 #define FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND 0xB4B // Project Jade (G25-k): the player has landed in this hidden place
 #define FLAG_JADE_SEEN_SKY_ISLAND_SHADOW            0xB4A // Project Jade (G25-k): the player surfed into the island's shadow off the hidden coast; before that the island isn't in the sky
-#define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120 (0xB4F-0xB41 left for the other hidden places)
+#define FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_DUNES    0xB49 // Project Jade (G25-l): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_LAGOON   0xB48 // Project Jade (G25-l): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_ROCK    0xB47 // Project Jade (G25-l): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_SANDBANKS 0xB46 // Project Jade (G25-l): the player has landed in this hidden place
+#define FLAG_JADE_ATLAS_CAVE_OPEN                   0xB45 // Project Jade (G25-l): the Pacifidlog-Lilycove Rock gave way, its cave is open (all three Regis caught)
+#define FLAG_JADE_ATLAS_WALL_OPEN                   0xB44 // Project Jade (G25-l): the braille wall in that cave became a door
+#define FLAG_JADE_DEFEATED_REGIGIGAS                0xB43 // Project Jade (G19-k): Regigigas in Atlas' Lair was defeated or caught (0xB42-0xB41 are free)
+#define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

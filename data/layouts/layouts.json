@@ -9587,6 +9587,61 @@
       "border_filepath": "data/layouts/LittlerootSlateportSkyIslandCave/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootSlateportSkyIslandCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_SLATEPORT_DUNES",
+      "name": "MauvilleSlateportDunes_Layout",
+      "width": 66,
+      "height": 58,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dunes",
+      "border_filepath": "data/layouts/MauvilleSlateportDunes/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleSlateportDunes/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_SLATEPORT_LAGOON",
+      "name": "MauvilleSlateportLagoon_Layout",
+      "width": 56,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/MauvilleSlateportLagoon/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleSlateportLagoon/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PACIFIDLOG_LILYCOVE_ROCK",
+      "name": "PacifidlogLilycoveRock_Layout",
+      "width": 52,
+      "height": 48,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dunes",
+      "border_filepath": "data/layouts/PacifidlogLilycoveRock/border.bin",
+      "blockdata_filepath": "data/layouts/PacifidlogLilycoveRock/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PACIFIDLOG_LILYCOVE_SANDBANKS",
+      "name": "PacifidlogLilycoveSandbanks_Layout",
+      "width": 84,
+      "height": 54,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dunes",
+      "border_filepath": "data/layouts/PacifidlogLilycoveSandbanks/border.bin",
+      "blockdata_filepath": "data/layouts/PacifidlogLilycoveSandbanks/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ATLAS_LAIR",
+      "name": "AtlasLair_Layout",
+      "width": 17,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/AtlasLair/border.bin",
+      "blockdata_filepath": "data/layouts/AtlasLair/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

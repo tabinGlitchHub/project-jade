@@ -15,6 +15,7 @@
 #define JADE_DEV_BOOT_GRANITE 11 // `jade.py play --granite`: Route 106 below Granite Cave's door, rogue Zorua meeting 2 ahead (G10-d)
 #define JADE_DEV_BOOT_METEOR 13 // `jade.py play --meteor`: Meteor Falls 1F two steps east of the Magma scene, rogue Zorua meeting 4 after it (G10-f)
 #define JADE_DEV_BOOT_HIDEOUT 15 // `jade.py play --hideout`: the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)
+#define JADE_DEV_BOOT_LAIR 45 // `jade.py play --lair`: Atlas' Lair below the braille wall, the three Regis and three fainted Pokémon (G19-k)
 #define JADE_DEV_BOOT_PILLAR 16 // `jade.py play --pillar`: Sky Pillar's summit below Rayquaza, rogue Zorua meeting 7 ahead (G10-i)
 #define JADE_DEV_BOOT_SOOTO   8 // `jade.py play --sooto`: Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j)
 #define JADE_DEV_BOOT_SHELLY 14 // `jade.py play --shelly`: the Weather Institute 1F below the stairs, Team Aqua inside, rogue Zorua meeting 5 upstairs (G10-g)

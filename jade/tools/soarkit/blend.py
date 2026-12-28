@@ -6,6 +6,7 @@ starts from terrain_before.png and height_before.png each time (kept on the firs
 "blend": "gorge" is the river gorge between Mauville and Fortree (G25-i): brown rock left of its river, dense wood right of it.
 "blend": "jungle" is the jungle south of Fortree with Treecko Village hidden in it (G25-j).
 "blend": "coast" is the land and sea west of Slateport (G25-k).
+"blend": "isles" are small islands in open water, all drawn from their maps (G25-l).
 Writes terrain.png, height.png, cells.npz and blend_mask.png (which tiles of those maps soarmap.py draws). Outside the places' boxes nothing changes.
 """
 import json
@@ -311,6 +312,33 @@ def coast(places, T, Z, real, wall, sk, ix):
     return np.where(held, N, N2), np.where(held, Z1, Z2), on, box
 
 
+def isles(places, T, Z, real, wall, sk, ix):
+    """Islands in open water (G25-l): everything but the open sea is drawn from their maps, and the islets the kit had there go."""
+    I = at.ID
+    H, W = T.shape
+    mid, _, _ = footprint(places, H, W)
+    here = (mid >= 0) & ~real
+    N, Z1 = T.copy(), Z.copy()
+    water = np.isin(T, (I["sea"], I["deep"]))
+    on = here & (mid != 368)
+    on |= here & (mid == 368) & (distance(on, 3) < 1.5)          # and the row of sea beside it: no kit edge along a shore
+    lab, _ = sm._label(~water & ~real)
+    size = np.bincount(lab.ravel())
+    gone = np.setdiff1d(np.unique(lab[here]), [0])
+    old = np.isin(lab, gone[size[gone] < 2500])                  # an islet, not the mainland's shore
+    n = sm._value_noise(H, W, 6, np.random.default_rng(61))
+    near = distance(on, 8) < 1.5 + 6 * n                         # dark water keeps an uneven distance
+    N[here & ~water | old | near & ~real & (N == I["deep"])] = I["sea"]
+    Z1[here | old] = 0
+    box = np.zeros((H, W), bool)
+    for m in (here, old):
+        ys, xs = np.nonzero(m)
+        box[ys.min() - 8:ys.max() + 9, xs.min() - 8:xs.max() + 9] = True
+    held = real | on | ~(box & (distance((N != T) | here, 4) < 3))
+    N2, Z2 = steps(sk, ix, N, Z1, held, wall)
+    return np.where(held, N, N2), np.where(held, Z1, Z2), on, box
+
+
 def cmd_blend(a) -> None:
     import soar_kit as sk
     places = [p for p in sm.hidden_places() if p.get("blend")]
@@ -330,7 +358,7 @@ def cmd_blend(a) -> None:
     Z = np.where(real, 0, np.clip(np.round(pic("height_before.png")[..., 0] / 60), 0, 3)).astype(np.uint8)
 
     N, Z1, on, box = T, Z, np.zeros((H, W), bool), np.zeros((H, W), bool)
-    for style, grow in ((True, red_rock), ("gorge", gorge), ("jungle", jungle), ("coast", coast)):
+    for style, grow in ((True, red_rock), ("gorge", gorge), ("jungle", jungle), ("coast", coast), ("isles", isles)):
         some = [p for p in places if p["blend"] == style]
         if some:
             N, Z1, o, b = grow(some, N, Z1, real, f["wall"], sk, ix)

@@ -145,6 +145,50 @@
       "needs": "FLAG_JADE_SEEN_SKY_ISLAND_SHADOW",
       "flag": "FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND",
       "sky": true
+    },
+    {
+      "map": "MAP_MAUVILLE_SLATEPORT_DUNES",
+      "x": 290,
+      "y": 213,
+      "land": [
+        33,
+        35
+      ],
+      "flag": "FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_DUNES",
+      "blend": "isles"
+    },
+    {
+      "map": "MAP_MAUVILLE_SLATEPORT_LAGOON",
+      "x": 360,
+      "y": 240,
+      "land": [
+        29,
+        17
+      ],
+      "flag": "FLAG_JADE_FOUND_MAUVILLE_SLATEPORT_LAGOON",
+      "blend": "isles"
+    },
+    {
+      "map": "MAP_PACIFIDLOG_LILYCOVE_ROCK",
+      "x": 432,
+      "y": 246,
+      "land": [
+        28,
+        29
+      ],
+      "flag": "FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_ROCK",
+      "blend": "isles"
+    },
+    {
+      "map": "MAP_PACIFIDLOG_LILYCOVE_SANDBANKS",
+      "x": 494,
+      "y": 245,
+      "land": [
+        18,
+        28
+      ],
+      "flag": "FLAG_JADE_FOUND_PACIFIDLOG_LILYCOVE_SANDBANKS",
+      "blend": "isles"
     }
   ]
 }
