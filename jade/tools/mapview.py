@@ -101,10 +101,12 @@ class Tileset:
             p = folder / "palettes" / f"{i:02}.pal"
             lines = _read(p).split("\n")[3:19] if p.exists() else []
             self.palettes.append([tuple(int(v) for v in l.split()[:3]) for l in lines if l.strip()] or [(0, 0, 0)] * 16)
-        mt = (folder / "metatiles.bin").read_bytes()
+        # The secret base secondaries (secret_base/shrub, /tree, ...) share their parent folder's metatiles.
+        data = folder if (folder / "metatiles.bin").exists() else folder.parent
+        mt = (data / "metatiles.bin").read_bytes()
         self.metatiles = [tuple(int.from_bytes(mt[i + 2 * k:i + 2 * k + 2], "little") for k in range(8))
                           for i in range(0, len(mt) - 15, 16)]
-        attrs = (folder / "metatile_attributes.bin").read_bytes()
+        attrs = (data / "metatile_attributes.bin").read_bytes()
         self.attrs = [int.from_bytes(attrs[i:i + 2], "little") for i in range(0, len(attrs) - 1, 2)]
 
     def tile_indices(self, n: int) -> list[int]:

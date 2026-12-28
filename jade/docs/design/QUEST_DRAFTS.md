@@ -20,6 +20,8 @@ Source episodes: AG107 "Absol-ute Disaster"; AG037 "Jump for Joy!" and AG007 "Tr
 
 ## 1. The Bad Omen
 
+**Built 2026-12-28** (`play --omen`; what changed from this draft: ROADMAP G19-e, flow 85).
+
 ```
 QUEST: The Bad Omen   [Side]   id: QUEST_ABSOL_OMEN
 Log line: A couple in Fortree want to drive off an Absol.
@@ -204,6 +206,8 @@ Text: "The ABSOL looks at you calmly.
 ---
 
 ## 2. The Thousand-Year Tree (rogue report)
+
+**Built 2026-12-28** (`play --tree`). It differs from this draft: the Shiftry is Lv60 because it is the champion's first report, and the scene has a single lead. After the user's first look the fight moved into a den inside the great tree, entered through a bush the Nuzleaf slips into, with a Nuzleaf double battle first (ROADMAP G19-m). Details in ROADMAP G19-b, G19-m and flow 85.
 
 The first rogue report the champion gets. In the game's words the Shiftry is a **rogue Pokémon**: it has the totem
 aura and boosts, but the word "totem" never appears (G19-c). Zorua, now the player's own (ZORUA_ARC.md, meeting 8),
@@ -390,6 +394,8 @@ Text: "The SHIFTRY guarding the tree
 ---
 
 ## 3. The Sleepless Woods (the first rogue, before the title)
+
+**Built 2026-12-28** (`play --woods`; ROADMAP G19-f, flow 85).
 
 The precedent the user asked for (G19-f): one rogue report before the League, in the quiet stretch between the 4th
 badge (Lavaridge) and the 5th (Petalburg), when the player has a long walk back west and no story event on the way.

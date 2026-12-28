@@ -89,6 +89,13 @@
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
 // - JADE_DEV_BOOT_MEGASTONES: on Route 120 three steps below the Absolite's twinkle (G19-j,
 //   Debug_EventScript_JadeMegaStonesTest): the champion boot's save, FLY anywhere, the Mega Ring, the stones and quests.
+// - JADE_DEV_BOOT_WOODS: on Route 104 below the spot where the Slakoth keeper will stand, 4 badges (G19-f,
+//   Debug_EventScript_JadeWoodsTest): Birch's Sleepless Woods call comes after 3 steps, then the keeper and her Slakoth
+//   appear; the Zorua chase and the Devon scene in the woods are done. Debug_EventScript_JadeWoodsEnter (for captures)
+//   warps into the woods' north part, west of the north-east strip.
+// - JADE_DEV_BOOT_TREE: in Fortree two steps below the Pokémon Center's door (G19-b, Debug_EventScript_JadeTreeTest):
+//   the champion boot's save with a Zorua in the last party slot; Birch's Thousand-Year Tree call comes after 3 steps,
+//   then Chansey is at the counter. Debug_EventScript_JadeTreeEdge (for captures) warps onto Route 120 two steps above the forest's edge.
 // - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
 //   stay and the 200 steps set before the warp; Debug_EventScript_JadeDaycareTest): a Flame Body Slugma holding
 //   Charcoal and an egg one cycle from hatching, to give the Slugma, then leave the egg in his incubator.
@@ -143,6 +150,9 @@ extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
+extern const u8 Debug_EventScript_JadeWoodsTest[];
+extern const u8 Debug_EventScript_JadeTreeTest[];
+extern const u8 Debug_EventScript_JadeOmenTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -420,6 +430,27 @@ static void FieldCB_BootRogues(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootTree(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeTreeTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootOmen(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeOmenTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootWoods(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeWoodsTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootDaycare(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeDaycareTest);
@@ -502,6 +533,34 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), WARP_ID_NONE, 33, 10);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootRogues;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_TREE)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 5, 8);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootTree;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_OMEN)
+    {
+        u32 i;
+        for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE05_GET; i++)
+            FlagSet(i);
+        FlagSet(FLAG_VISITED_FORTREE_CITY); // before the warp: Fortree's map script puts the couple out on first visit
+        SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 12, 18);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootOmen;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_WOODS)
+    {
+        u32 i;
+        for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE04_GET; i++)
+            FlagSet(i);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 20, 43);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootWoods;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_DAYCARE)

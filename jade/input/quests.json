@@ -7990,8 +7990,8 @@
    "id": "QUEST_ROGUE_DESERT",
    "category": "main",
    "title": "Rogue report: Desert",
-   "summary": "A rogue POKéMON at ROUTE 111's desert.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in the sands of ROUTE 111's desert. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at ROUTE 111's desert.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in the sands of ROUTE 111's desert. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8020,7 +8020,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8049,8 +8049,8 @@
    "id": "QUEST_ROGUE_FIERY",
    "category": "main",
    "title": "Rogue report: Fiery Path",
-   "summary": "A rogue POKéMON at FIERY PATH.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in FIERY PATH and JAGGED PASS. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at FIERY PATH.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in FIERY PATH and JAGGED PASS. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8079,7 +8079,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8108,8 +8108,8 @@
    "id": "QUEST_ROGUE_JUNGLE",
    "category": "main",
    "title": "Rogue report: Route 119",
-   "summary": "A rogue POKéMON at ROUTE 119.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in the jungle and river of ROUTE 119. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at ROUTE 119.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in the jungle and river of ROUTE 119. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8138,7 +8138,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8167,8 +8167,8 @@
    "id": "QUEST_ROGUE_PYRE",
    "category": "main",
    "title": "Rogue report: Mt. Pyre",
-   "summary": "A rogue POKéMON at MT. PYRE.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in MT. PYRE, inside or on its summit. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at MT. PYRE.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in MT. PYRE, inside or on its summit. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8197,7 +8197,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8226,8 +8226,8 @@
    "id": "QUEST_ROGUE_SHOAL",
    "category": "main",
    "title": "Rogue report: Shoal Cave",
-   "summary": "A rogue POKéMON at SHOAL CAVE.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in SHOAL CAVE or the waters of ROUTE 125. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at SHOAL CAVE.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in SHOAL CAVE or the waters of ROUTE 125. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8256,7 +8256,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8285,8 +8285,8 @@
    "id": "QUEST_ROGUE_VICTORY",
    "category": "main",
    "title": "Rogue report: Victory Road",
-   "summary": "A rogue POKéMON at VICTORY ROAD.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in VICTORY ROAD. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at VICTORY ROAD.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in VICTORY ROAD. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8315,7 +8315,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8344,8 +8344,8 @@
    "id": "QUEST_ROGUE_SEA",
    "category": "main",
    "title": "Rogue report: Open Sea",
-   "summary": "A rogue POKéMON at the open sea.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in the open sea of ROUTES 129 to 131. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at the open sea.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in the open sea of ROUTES 129 to 131. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8374,7 +8374,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8403,8 +8403,8 @@
    "id": "QUEST_ROGUE_GRANITE",
    "category": "main",
    "title": "Rogue report: Granite Cave",
-   "summary": "A rogue POKéMON at GRANITE CAVE.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in GRANITE CAVE or ROUTE 106. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at GRANITE CAVE.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in GRANITE CAVE or ROUTE 106. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8433,7 +8433,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8462,8 +8462,8 @@
    "id": "QUEST_ROGUE_MAUVILLE",
    "category": "main",
    "title": "Rogue report: New Mauville",
-   "summary": "A rogue POKéMON at NEW MAUVILLE.",
-   "description": "PROF. BIRCH reported a rogue POKéMON in NEW MAUVILLE or ROUTE 110. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
+   "summary": "A Rogue POKéMON at NEW MAUVILLE.",
+   "description": "PROF. BIRCH reported a Rogue POKéMON in NEW MAUVILLE or ROUTE 110. Rogues glow with a strange aura and are far stronger than wild POKéMON. Defeat it or catch it.",
    "visibility": "hidden",
    "giver": {
     "kind": "existing",
@@ -8492,7 +8492,7 @@
    "fetch": null,
    "stages": [
     {
-     "objective": "Stop the rogue POKéMON",
+     "objective": "Stop the Rogue POKéMON",
      "pointers": [],
      "success": {
       "mode": "all",
@@ -8516,6 +8516,558 @@
     "unlockQuests": [],
     "note": "Exp. Candies, an item and money from PROF. BIRCH; mints from tier III up. Stronger tiers give more."
    }
+  },
+  {
+   "id": "QUEST_ROGUE_VIGOROTH",
+   "category": "main",
+   "title": "The Sleepless Woods",
+   "summary": "Something is keeping PETALBURG WOODS awake.",
+   "description": "PROF. BIRCH passed on a Rogue report: the SLAKOTH of PETALBURG WOODS are fleeing onto ROUTE 104, and hikers have seen a huge, glowing VIGOROTH rampaging in the woods day and night.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav call"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "Birch's call, 500 steps after the 4th badge and before the 5th (data/scripts/jade_rogue_story.inc, G19-f)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Go to PETALBURG WOODS",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         20,
+         42
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SLAKOTH keeper"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "talking to the Slakoth keeper or entering the woods finishes it"
+    },
+    {
+     "objective": "Follow the noise in PETALBURG WOODS",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "PETALBURG WOODS"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "crashes in the woods; the uproar on turning into the north-east part"
+    },
+    {
+     "objective": "Stop the Rogue VIGOROTH",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [
+        [
+         42,
+         18
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The Rogue VIGOROTH"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "defeat or catch it; a white-out restarts the stage"
+    },
+    {
+     "objective": "Tell the SLAKOTH keeper",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         20,
+         42
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SLAKOTH keeper"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "her talk gives the Leftovers"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_LEFTOVERS",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "From the SLAKOTH keeper."
+   },
+   "notes": "QUEST_DRAFTS.md §3 (G19-f). The only Rogue report before the title.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ROGUE_SHIFTRY",
+   "category": "main",
+   "title": "The Thousand-Year Tree",
+   "summary": "FORTREE's NURSE JOY never came back from the forest.",
+   "description": "A Rogue report from FORTREE: NURSE JOY went into ROUTE 120's old forest for herbs and hasn't returned. Hikers saw a huge, glowing SHIFTRY near the oldest trees.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's PokéNav call"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "Birch's call, the champion's first Rogue report: 300 steps after the title (src/jade_rogue_reports.c, G19-b)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find out where NURSE JOY went",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_POKEMON_CENTER_1F",
+       "tiles": [
+        [
+         4,
+         7
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The GENTLEMAN"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "talking to the Gentleman, or reaching the forest's edge on ROUTE 120"
+    },
+    {
+     "objective": "Get past the NUZLEAF",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [
+        [
+         11,
+         76
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The forest's edge"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the sentries; the player's Zorua or Zoroark fools them and slips into the great tree's bush, else the younger sentry flees into it"
+    },
+    {
+     "objective": "Follow the NUZLEAF into the great tree",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [
+        [
+         8,
+         76
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The bush at the great tree's foot"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the NUZLEAF (or ZORUA in disguise) slipped into the bush; the player walks in after it"
+    },
+    {
+     "objective": "Get through the NUZLEAF",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120_GREAT_TREE",
+       "tiles": [
+        [
+         5,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The NUZLEAF at the end of the room"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "inside the tree: a wild double battle against two of the three NUZLEAF (a triple once goal 28 exists); a white-out restarts the stage"
+    },
+    {
+     "objective": "Stop the Rogue SHIFTRY",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120_GREAT_TREE",
+       "tiles": [
+        [
+         5,
+         1
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SHIFTRY"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "defeat or catch it; a white-out restarts the stage"
+    },
+    {
+     "objective": "Back at the POKéMON CENTER",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_POKEMON_CENTER_1F",
+       "tiles": [
+        [
+         7,
+         2
+        ]
+       ],
+       "mode": "tiles",
+       "label": "NURSE JOY"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "plays on entering the Pokémon Center: Joy gives the Lum Berries"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_LEAF_STONE",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_LUM_BERRY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The Leaf Stone from the tree's hollow, the Lum Berries from NURSE JOY."
+   },
+   "notes": "QUEST_DRAFTS.md §2 (G19-b). The champion's first Rogue report.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ABSOL_OMEN",
+   "category": "side",
+   "title": "The Bad Omen",
+   "summary": "A couple in FORTREE want to drive off an ABSOL.",
+   "description": "The people of FORTREE say an ABSOL brings disaster wherever it goes. A couple from the treehouses set out onto ROUTE 120 to chase it away, just as a storm rolls in.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "The treehouse couple, FORTREE CITY"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "talking to the couple outside their treehouse (FortreeCity_House5), who wait there from the first visit while the Thousand-Year Tree isn't running (data/scripts/jade_absol_omen.inc)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Hear what the treehouse couple are worried about",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY",
+       "tiles": [
+        [
+         13,
+         14
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The treehouse couple"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "talking to either of them"
+    },
+    {
+     "objective": "Follow the couple onto ROUTE 120",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [
+        [
+         5,
+         19
+        ]
+       ],
+       "mode": "tiles",
+       "label": "South of the bridge"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the path south of the long bridge; the ABSOL crosses it"
+    },
+    {
+     "objective": "Catch up with the couple in the storm",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE120",
+       "tiles": [
+        [
+         2,
+         26
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The couple"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the couple shelter south of the bridge; the warning"
+    },
+    {
+     "objective": "Go to the couple's treehouse",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_HOUSE5",
+       "tiles": [
+        [
+         2,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The treehouse"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "plays on arriving: the Scope Lens"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SCOPE_LENS",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "From the man. Afterwards the ABSOL waits on ROUTE 120 to be caught."
+   },
+   "notes": "QUEST_DRAFTS.md §1 (G19-e).",
+   "origin": "jade"
   }
  ],
  "encounters": []

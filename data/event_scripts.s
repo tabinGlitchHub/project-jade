@@ -323,6 +323,7 @@ gStdScripts_End::
 	.include "data/maps/FortreeCity_House4/scripts.inc"
 	.include "data/maps/FortreeCity_House5/scripts.inc"
 	.include "data/maps/FortreeCity_DecorationShop/scripts.inc"
+	.include "data/maps/Route120_GreatTree/scripts.inc"
 	.include "data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc"
 	.include "data/maps/LilycoveCity_CoveLilyMotel_2F/scripts.inc"
 	.include "data/maps/LilycoveCity_LilycoveMuseum_1F/scripts.inc"
@@ -1100,6 +1101,8 @@ EventScript_WhiteOut::
 
 EventScript_AfterWhiteOutHeal::
 	lockall
+	specialvar VAR_RESULT, JadeRogueReports_IsChanseyNurse @ Project Jade (G19-b)
+	goto_if_eq VAR_RESULT, TRUE, JadeRogueStory_EventScript_ChanseyWhiteOutHeal
 	msgbox gText_FirstShouldRestoreMonsHealth
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn
 	call_if_unset FLAG_DEFEATED_RUSTBORO_GYM, EventScript_AfterWhiteOutHealMsgPreFirstBoss
@@ -1791,6 +1794,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_theta.inc" @ Project Jade (G10-k): the post-game Theta chapter
 	.include "data/scripts/jade_mega.inc" @ Project Jade (G19-j): the Mega Stone givers
 	.include "data/scripts/jade_rogue_reports.inc" @ Project Jade (G19-l): rogue reports that repeat
+	.include "data/scripts/jade_rogue_story.inc" @ Project Jade (G19-f): the story's Rogue reports
+	.include "data/scripts/jade_absol_omen.inc" @ Project Jade (G19-e): The Bad Omen
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106
 	.include "data/scripts/jade_soar.inc" @ Project Jade (G13): the Lati partner, Steven and the Eon Flute
 	.include "data/scripts/jade_lisia.inc" @ Project Jade (goal 7): Lisia's introduction in Slateport

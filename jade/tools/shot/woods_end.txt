@@ -1,0 +1,40 @@
+# The Sleepless Woods' end (G19-f), `play --woods` boot: the quest put at stage 3 and Route 104 reloaded; the keeper's
+# Leftovers, then Birch's thank-you call (its 50 steps shortened to 2).
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250); VarSet(VAR_JADE_ROGUE_STEPS, 0); { extern bool32 JadeQuests_Start(u32); extern void JadeQuests_SetStage(u32, u32); JadeQuests_Start(71); JadeQuests_SetStage(71, 3); }
+40 c { extern const u8 Debug_EventScript_JadeWoodsBack[]; extern void ScriptContext_SetupScript(const u8 *); ScriptContext_SetupScript(Debug_EventScript_JadeWoodsBack); }
+200 dump e00_back
+220 key DPAD_UP
+250 key A
+290 dump e01
+300 key A
+335 dump e02
+345 key A
+380 dump e03
+390 key A
+425 dump e04
+435 key A
+470 dump e05
+480 key A
+515 dump e06
+525 key A
+
+560 c VarSet(VAR_JADE_ROGUE_STEPS, 0x8000 | 2);
+585 key DPAD_DOWN
+610 key DPAD_DOWN
+635 key DPAD_DOWN
+685 dump c00
+695 key A
+725 dump c01
+735 key A
+765 dump c02
+775 key A
+805 dump c03
+815 key A
+845 dump c04
+855 key A
+885 dump c05
+895 key A
+925 dump c06
+935 key A
+975 dump c99
+995 exit

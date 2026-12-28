@@ -4,6 +4,7 @@ PetalburgWoods_MapScripts::
 
 PetalburgWoods_OnTransition:
 	call JadeRogue_EventScript_WoodsSetup @ Project Jade (G10-a)
+	call JadeRogueStory_EventScript_WoodsSetup @ Project Jade (G19-f): The Sleepless Woods
 	end
 
 PetalburgWoods_EventScript_DevonResearcherLeft::

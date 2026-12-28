@@ -938,6 +938,31 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   totem boosts queued in `gQueuedStatBoosts`), `BattleSetup_StartJadeRogueBattle` (MUS_C_VS_LEGEND_BEAST). The quest log's
   objective comes from `JadeQuests_GetStageObjective`, which asks `JadeRogueReports_GetObjective` first. To move a spawn tile, edit
   the table and move the object in that map's map.json (or add one to a new map). Test `test/jade_rogue_reports.c`; boot `play --rogues`.
+- **Rogue story quests** (G19-f/b/e, flow 85): one-off rogues with scenes, in the same step hook. `GetStepScript` asks, in
+  order: The Sleepless Woods (`GetWoodsScript`, Petalburg Woods), The Thousand-Year Tree (`GetTreeScript`, Route 120 by
+  position and stage), The Bad Omen (`JadeAbsolStorm_GetStepScript`, `src/jade_absol_storm.c`), then the calls. A story
+  rogue battle: `setwildbattle`/`createmon` side 1, `special JadeRogueReports_SetupStoryRogue` (`VAR_0x8004` = boost mask),
+  `special BattleSetup_StartJadeRogueBattle`, `waitstate`, with `FLAG_JADE_NO_RUNNING` set around it.
+  - Tree: Fortree PC's Joy is `FLAG_TEMP_1B`, its Chansey `LOCALID_FORTREE_CHANSEY` (`FLAG_TEMP_1A`). A white-out heals
+    through `JadeRogueReports_WhiteoutHealer` (`src/heal_location.c`) and `EventScript_AfterWhiteOutHeal` asks
+    `JadeRogueReports_IsChanseyNurse`. Zorua's Nuzleaf form uses `OBJ_EVENT_GFX_VAR_0`, set by `JadeRogueReports_FindZorua`
+    (any Zorua/Zoroark form in the party). The great tree is 21 Fortree metatiles (0x318-0x32C) in Route 120's map.bin
+    around (6-10, 72-76), made by `jade/art/drafts/great_tree/make_tree.py` (the picture) and `export_tree.py` (tiles,
+    metatiles, map; `alloc.json` keeps its tile slots so it can be re-run). Crown cells keep the forest's bottom layer and
+    put the picture in the top layer (drawn over sprites); trunk cells are flattened into the bottom layer. The bush at
+    (8,76) is `METATILE_JADE_GREAT_TREE_BUSH` with `MB_NON_ANIMATED_DOOR`, a warp into `MAP_ROUTE120_GREAT_TREE`;
+    `JadeRogueStory_EventScript_GreatTreeBush` (Route120_OnLoad) closes it with `setmetatile ... TRUE` outside stages
+    2-4. The den is an 11x14 room of secret-base shrub pieces (`gTileset_SecretBase` + `gTileset_SecretBaseShrub`).
+    Objects only spawn within about 7 tiles above the player, so the arrival pans the camera up the room
+    (`SpawnCameraObject`) before the gang reacts. Battles in the den use `BATTLE_ENVIRONMENT_LONG_GRASS`
+    (`BattleSetup_GetEnvironmentId`).
+  - Omen: the couple's objects are on Fortree (13,14)/(14,14), Route 120 (1,26)/(2,26) and FortreeCity_House5. While it
+    storms, `JadeAbsolStorm_IsStormHere` stops `DoCoordEventWeather` from changing the weather. The bolt, the ground
+    flash and the scorch are sprites (`graphics/jade/absol_storm/`, from `jade/art/drafts/absol_storm/export_storm_gfx.py`),
+    tinted with `UpdateSpritePaletteWithWeather`. Ground sprites use OAM priority 2 with subpriority 0xFF: priority 3 sits
+    under the map's middle layer and vanishes on grass. The messenger Absol's flag is `FLAG_JADE_ABSOL_MESSENGER_CAUGHT` (0xB40).
+  - White flashes in place use `fadescreenswapbuffers FADE_TO_WHITE`/`FADE_FROM_WHITE`. A `fadescreen` there tints the screen
+    twice by the time of day, so it turns reddish at dusk and dark at night.
 - **Mega Stone quests** (G19-j, flow 85): 14 Side quests unlocked by `hasItem ITEM_MEGA_RING`, taken silently in
   Zinnia's win scene (`special JadeQuest_UpdateSilently`, then one PokéNav line). A `hasItem` condition with
   `"where": "anywhere"` (op 1) counts the bag, the PC and held items (`JadeQuests_PlayerOwnsItem`). Survey stages

@@ -4585,6 +4585,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeMegaTwinkle = 
     .images = sPicTable_JadeMegaTwinkle,
 };
 
+// Project Jade (G19-b): Nurse Joy asleep on the floor of the great tree's hollow, in the nurse's own palette.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeNurseLying = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_JadeNurseLying,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,

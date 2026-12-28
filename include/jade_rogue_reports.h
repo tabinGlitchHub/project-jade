@@ -53,7 +53,16 @@ extern bool8 gJadeRogueBattle;
 
 // Hooks
 const u8 *JadeRogueReports_GetStepScript(void); // src/field_control_avatar.c
-void JadeRogueReports_OnMapLoad(void);          // src/overworld.c, after the map's object templates are loaded
+void JadeRogueReports_OnMapLoad(void);
+void JadeRogueReports_SetupStoryRogue(void);    // special: a story rogue made by setwildbattle + createmon
+void JadeRogueReports_QueueThanksCall(void);
+void JadeRogueReports_BuildApproach(void);      // special: gJadeRogueApproach runs object VAR_0x8004 up to the player
+extern u8 gJadeRogueApproach[40];
+void JadeRogueReports_BuildPlayerPath(void);
+bool8 JadeRogueReports_FindZorua(void);
+bool8 JadeRogueReports_ChanseyAtCounter(void);
+bool8 JadeRogueReports_IsChanseyNurse(void);
+u32 JadeRogueReports_WhiteoutHealer(u32 healLocationId, u32 healNpcLocalId);    // special: Birch's call 50 steps after the Sleepless Woods          // src/overworld.c, after the map's object templates are loaded
 const u8 *JadeRogueReports_GetObjective(u32 quest); // the quest log: "Stop the Rogue Tyranitar (tier I)"
 
 #endif // GUARD_JADE_ROGUE_REPORTS_H

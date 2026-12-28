@@ -1317,6 +1317,123 @@ Debug_EventScript_JadeMegaStonesTest::
 	waitstate
 	end
 
+@ Project Jade (G19-f): `jade.py play --woods`. Four badges (set before the warp), the PokéNav, the Zorua chase and the
+@ woods' Devon scene done, Cindy beaten (she stands in the way to the woods), a party in its 30s. Birch's Sleepless Woods
+@ call rings after 3 steps; the keeper and her Slakoth appear with it.
+Debug_EventScript_JadeWoodsTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	setflag FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	setvar VAR_PETALBURG_WOODS_STATE, 1
+	setvar VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR
+	settrainerflag TRAINER_CINDY_1
+	givemon SPECIES_COMBUSKEN, 34, move1=MOVE_DOUBLE_KICK, move2=MOVE_FLAME_CHARGE, move3=MOVE_PECK, move4=MOVE_BULK_UP
+	givemon SPECIES_BRELOOM, 32, move1=MOVE_MACH_PUNCH, move2=MOVE_MEGA_DRAIN, move3=MOVE_HEADBUTT, move4=MOVE_STUN_SPORE
+	givemon SPECIES_LOMBRE, 31, move1=MOVE_WATER_PULSE, move2=MOVE_FAKE_OUT, move3=MOVE_MEGA_DRAIN, move4=MOVE_BUBBLE
+	additem ITEM_ULTRA_BALL, 10
+	additem ITEM_SUPER_POTION, 5
+	setvar VAR_JADE_ROGUE_STEPS, 3
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
+@ Project Jade (G19-b): `jade.py play --tree`. The champion boot's save with a Zorua in the last slot, in Fortree two
+@ steps below the Pokémon Center's door; Birch's Thousand-Year Tree call rings after 3 steps.
+Debug_EventScript_JadeTreeTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	createmon 0, 5, SPECIES_ZORUA, 45, nature=NATURE_NAUGHTY, move1=MOVE_FOUL_PLAY, move2=MOVE_NASTY_PLOT, move3=MOVE_SHADOW_CLAW, move4=MOVE_U_TURN
+	setflag FLAG_VISITED_FORTREE_CITY
+	setvar VAR_JADE_ROGUE_STEPS, 3
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
+@ Project Jade (G19-e): `jade.py play --omen`. 5 badges, in Fortree below the treehouse's ladder, beside the couple at
+@ its foot (10,17 and 11,17): left once, then face up and talk to the man.
+Debug_EventScript_JadeOmenTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	settrainerflag TRAINER_COLIN
+	givemon SPECIES_MARSHTOMP, 36, move1=MOVE_MUDDY_WATER, move2=MOVE_TAKE_DOWN, move3=MOVE_PROTECT, move4=MOVE_MUD_SHOT
+	givemon SPECIES_SWELLOW, 34, move1=MOVE_AERIAL_ACE, move2=MOVE_QUICK_ATTACK, move3=MOVE_ENDEAVOR, move4=MOVE_DOUBLE_TEAM
+	givemon SPECIES_KIRLIA, 33, move1=MOVE_PSYCHIC, move2=MOVE_CALM_MIND, move3=MOVE_DRAINING_KISS, move4=MOVE_TELEPORT
+	additem ITEM_ULTRA_BALL, 10
+	additem ITEM_SUPER_POTION, 5
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
+@ For captures: onto Route 120, two steps above the path's row 19 where the Absol crosses.
+Debug_EventScript_JadeOmenRoute::
+	lockall
+	warpsilent MAP_ROUTE120, 4, 17
+	waitstate
+	end
+
+@ For captures: onto Route 120 at the Absol's ledge after the quest.
+Debug_EventScript_JadeOmenLedge::
+	lockall
+	warpsilent MAP_ROUTE120, 2, 27
+	waitstate
+	end
+
+@ For captures: onto Route 120, two steps above the forest's edge east of the great tree.
+Debug_EventScript_JadeTreeEdge::
+	lockall
+	warpsilent MAP_ROUTE120, 12, 73
+	waitstate
+	end
+
+@ For captures: back into Fortree's Pokémon Center.
+Debug_EventScript_JadeTreeBack::
+	lockall
+	warpsilent MAP_FORTREE_CITY_POKEMON_CENTER_1F, 7, 4
+	waitstate
+	end
+
+@ For captures (`c` line in a shot steps file): into Petalburg Woods' north part, west of the north-east strip.
+Debug_EventScript_JadeWoodsEnter::
+	lockall
+	warpsilent MAP_PETALBURG_WOODS, 34, 10
+	waitstate
+	end
+
+@ For captures: back onto Route 104 below the Slakoth keeper.
+Debug_EventScript_JadeWoodsBack::
+	lockall
+	warpsilent MAP_ROUTE104, 20, 43
+	waitstate
+	end
+
 @ Project Jade (G19-l): `jade.py play --rogues`. The champion boot's save; a report is open on Route 119 (slot 1:
 @ spot JUNGLE + 1, rogue 2 = Scizor, tier II, spawn 2 = 33,8) and Birch's next report rings after 3 steps. The warp
 @ reloads the map so the rogue stands on its tile.
@@ -1325,6 +1442,7 @@ Debug_EventScript_JadeRoguesTest::
 	setvar VAR_JADE_ROGUE_SLOT_0, 0x223
 	setvar VAR_JADE_ROGUE_SLOT_1, 0
 	setvar VAR_JADE_ROGUE_STEPS, 4
+	quest_complete QUEST_ROGUE_SHIFTRY @ G19-b: the champion's first report, long done here
 	quest_start QUEST_ROGUE_JUNGLE
 	warpsilent MAP_ROUTE119, 33, 10
 	waitstate

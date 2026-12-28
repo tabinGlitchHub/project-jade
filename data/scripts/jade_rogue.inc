@@ -127,12 +127,12 @@ JadeRogue_EventScript_WoodsMew::
 	msgbox JadeRogue_Text_Ellipsis, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 2
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_WOODS_ROGUE_MEW
 	addobject LOCALID_WOODS_ROGUE_ZORUA
 	applymovement LOCALID_WOODS_ROGUE_ZORUA, Common_Movement_FacePlayer
 	waitmovement 0
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 	playmoncry SPECIES_ZORUA, CRY_MODE_ENCOUNTER
 	msgbox JadeRogue_Text_ItWasZorua, MSGBOX_DEFAULT
@@ -336,11 +336,11 @@ JadeRogue_EventScript_GraniteKadabra::
 	lockall
 	goto_if_unset FLAG_TEMP_11, JadeRogue_EventScript_GraniteKadabraBattle
 	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 2
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject LOCALID_GRANITE_ROGUE_KADABRA
 	clearflag FLAG_TEMP_11
 	call JadeRogue_EventScript_GraniteKadabraFacePlayer
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 	msgbox JadeRogue_Text_KadabraAppeared, MSGBOX_DEFAULT
 	checkitem ITEM_TWISTED_SPOON
@@ -413,9 +413,9 @@ JadeRogue_EventScript_GraniteKadabraBeaten::
 	msgbox JadeRogue_Text_KadabraTeleportedAway, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 2
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_GRANITE_ROGUE_KADABRA
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 JadeRogue_EventScript_GraniteZoruaGiggles::
 	closemessage
@@ -919,8 +919,8 @@ JadeRogue_EventScript_SkyVision::
 
 JadeRogue_EventScript_SkyVisionImpact::
 	playse SE_M_EXPLOSION
-	fadescreenspeed FADE_TO_WHITE, 0
-	fadescreenspeed FADE_FROM_WHITE, 1
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	setvar VAR_0x8004, 2  @ vertical pan
 	setvar VAR_0x8005, 2  @ horizontal pan
 	setvar VAR_0x8006, 8  @ num shakes
@@ -1406,10 +1406,10 @@ JadeRogue_EventScript_MagmaFairFight::
 	applymovement LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT, JadeRogue_Movement_MagmaSpin
 	waitmovement 0
 	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 2
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_GRUNT
 	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 	playmoncry SPECIES_ZORUA, CRY_MODE_NORMAL
 	setvar VAR_0x8004, LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZORUA
@@ -1482,10 +1482,10 @@ JadeRogue_EventScript_MagmaPartyChosen::
 	turnobject LOCALID_PLAYER, DIR_SOUTH
 	delay 20
 	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 2
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_TRAVELLER
 	addobject LOCALID_MAGMA_HIDEOUT_4F_ROGUE_ZINNIA
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark

@@ -9479,6 +9479,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_ROUTE120_GREAT_TREE",
+      "name": "Route120_GreatTree_Layout",
+      "width": 11,
+      "height": 14,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route120_GreatTree/border.bin",
+      "blockdata_filepath": "data/layouts/Route120_GreatTree/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FORTREE_LILYCOVE_JUNGLE",
       "name": "FortreeLilycoveJungle_Layout",
       "width": 96,

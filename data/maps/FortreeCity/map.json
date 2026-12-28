@@ -144,6 +144,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_PIDGEOTITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_132"
+    },
+    {
+      "local_id": "LOCALID_FORTREE_OMEN_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeOmen_EventScript_Couple",
+      "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_FORTREE_OMEN_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 11,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeOmen_EventScript_Couple",
+      "flag": "FLAG_TEMP_1A"
     }
   ],
   "warp_events": [

@@ -4,7 +4,9 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "field_player_avatar.h"
 #include "item.h"
+#include "jade_absol_storm.h"
 #include "jade_champion.h"
 #include "jade_quests.h"
 #include "jade_rogue_reports.h"
@@ -13,16 +15,29 @@
 #include "random.h"
 #include "script_pokemon_util.h"
 #include "string_util.h"
+#include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
 #include "constants/jade_quests.h"
 #include "constants/maps.h"
+#include "constants/map_event_ids.h"
+#include "constants/vars.h"
+#include "constants/heal_locations.h"
 #include "constants/species.h"
 
 // Project Jade (G19-l, flow 85): rogue reports that repeat. See include/jade_rogue_reports.h.
 
 extern const u8 JadeRogueReport_EventScript_ReportCall[];
 extern const u8 JadeRogueReport_EventScript_Rogue[];
+extern const u8 JadeRogueStory_EventScript_VigorothCall[];
+extern const u8 JadeRogueStory_EventScript_VigorothThanksCall[];
+extern const u8 JadeRogueStory_EventScript_WoodsCrash[];
+extern const u8 JadeRogueStory_EventScript_Uproar[];
+extern const u8 JadeRogueStory_EventScript_Rampage[];
+extern const u8 JadeRogueStory_EventScript_ShiftryCall[];
+extern const u8 JadeRogueStory_EventScript_Sentries[];
+extern const u8 JadeRogueStory_EventScript_NuzleafAmbush[];
+extern const u8 JadeRogueStory_EventScript_ShiftryApproach[];
 
 #include "data/jade_rogue_spots.h"
 
@@ -58,6 +73,10 @@ static const struct JadeRogueReward sPoolTop[] =
 
 EWRAM_DATA bool8 gJadeRogueBattle = FALSE;
 static EWRAM_DATA u8 sActiveSlot = 0;
+static EWRAM_DATA u8 sWoodsSteps = 0;
+EWRAM_DATA u8 gJadeRogueApproach[40] = {0};
+
+static u32 CurrentMap(void);
 static EWRAM_DATA struct JadeRogueReward sRewards[MAX_REWARDS] = {0};
 static EWRAM_DATA u8 sNumRewards = 0;
 static EWRAM_DATA u8 sNextReward = 0;
@@ -246,13 +265,246 @@ static void BufferSlot(u32 slot)
     StringCopy(gStringVar3, sTierNames[sJadeRogueSpots[spot].rogues[rogue].tier]);
 }
 
+// Before the title (QUEST_DRAFTS.md §3, G19-f): Birch's one Rogue report, The Sleepless Woods, 500 steps after the 4th
+// badge if the 5th isn't won yet; the crashes heard in Petalburg Woods while it runs; and Birch's call 50 steps after
+// it. VAR_JADE_ROGUE_STEPS counts these steps too: the champion's reports don't use it before the title.
+static const u8 *GetStoryStepScript(void)
+{
+    u32 steps = VarGet(VAR_JADE_ROGUE_STEPS);
+
+    if (steps & JADE_ROGUE_STEPS_THANKS)
+    {
+        steps &= ~JADE_ROGUE_STEPS_THANKS;
+        if (steps > 1)
+        {
+            VarSet(VAR_JADE_ROGUE_STEPS, JADE_ROGUE_STEPS_THANKS | (steps - 1));
+            return NULL;
+        }
+        VarSet(VAR_JADE_ROGUE_STEPS, 0);
+        return JadeRogueStory_EventScript_VigorothThanksCall;
+    }
+    if (!FlagGet(FLAG_BADGE04_GET) || FlagGet(FLAG_BADGE05_GET) || JadeQuests_GetStatus(QUEST_ROGUE_VIGOROTH) != JQS_NONE)
+        return NULL;
+    if (steps == 0)
+    {
+        VarSet(VAR_JADE_ROGUE_STEPS, JADE_ROGUE_VIGOROTH_CALL_STEPS);
+        return NULL;
+    }
+    VarSet(VAR_JADE_ROGUE_STEPS, --steps);
+    if (steps != 0)
+        return NULL;
+    // On Route 104 already: the call script brings the keeper and her Slakoth out at once.
+    gSpecialVar_0x8006 = CurrentMap() == ((MAP_GROUP(MAP_ROUTE104) << 8) | MAP_NUM(MAP_ROUTE104));
+    return JadeRogueStory_EventScript_VigorothCall;
+}
+
+// Petalburg Woods while the Sleepless Woods runs (any time, also after the title if the player put it off): the
+// crashes, "Uproar" on turning into the north-east (rows 9-13 from x 37), and "Rampage" on the lower half of the
+// north-east strip, a dead end above a one-way ledge, off every path between the doors. Positions are map tiles
+// (data/maps/PetalburgWoods); the strip is only entered from the north.
+static const u8 *GetWoodsScript(void)
+{
+    s32 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+    u32 stage;
+
+    if (CurrentMap() != ((MAP_GROUP(MAP_PETALBURG_WOODS) << 8) | MAP_NUM(MAP_PETALBURG_WOODS))
+     || JadeQuests_GetStatus(QUEST_ROGUE_VIGOROTH) != JQS_ACTIVE)
+        return NULL;
+    stage = JadeQuests_GetStage(QUEST_ROGUE_VIGOROTH);
+    if (stage >= JADE_ROGUE_VIGOROTH_STAGE_TELL)
+        return NULL;
+    if (stage >= 1 && x >= 41 && y >= 14 && y <= 19)
+        return JadeRogueStory_EventScript_Rampage;
+    if (stage == 1 && x >= 37 && y >= 9 && y <= 13)
+        return JadeRogueStory_EventScript_Uproar;
+    if (++sWoodsSteps >= JADE_ROGUE_WOODS_CRASH_STEPS)
+    {
+        sWoodsSteps = 0;
+        return JadeRogueStory_EventScript_WoodsCrash;
+    }
+    return NULL;
+}
+
+// The Thousand-Year Tree (QUEST_DRAFTS.md §2, G19-b). On Route 120 the forest's edge east of the south-west meadow
+// (x 9-13, y 75-80, the path past the pond) starts the sentries at stage 0 or 1. Inside the great tree
+// (MAP_ROUTE120_GREAT_TREE, the gang at y 3, the Shiftry's perch at 5,1) two tiles from the gang starts the Nuzleaf
+// fight at stage 3, and a step from the Shiftry's row the Shiftry at stage 4.
+static const u8 *GetTreeScript(void)
+{
+    s32 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+    u32 stage, map = CurrentMap();
+
+    if (JadeQuests_GetStatus(QUEST_ROGUE_SHIFTRY) != JQS_ACTIVE)
+        return NULL;
+    stage = JadeQuests_GetStage(QUEST_ROGUE_SHIFTRY);
+    if (map == ((MAP_GROUP(MAP_ROUTE120) << 8) | MAP_NUM(MAP_ROUTE120)))
+    {
+        if (stage <= 1 && x >= 9 && x <= 13 && y >= 75 && y <= 80)
+            return JadeRogueStory_EventScript_Sentries;
+    }
+    else if (map == ((MAP_GROUP(MAP_ROUTE120_GREAT_TREE) << 8) | MAP_NUM(MAP_ROUTE120_GREAT_TREE)))
+    {
+        if (stage == JADE_ROGUE_SHIFTRY_STAGE_NUZLEAF && y <= 5)
+            return JadeRogueStory_EventScript_NuzleafAmbush;
+        if (stage == JADE_ROGUE_SHIFTRY_STAGE_SHIFTRY && y <= 4)
+            return JadeRogueStory_EventScript_ShiftryApproach;
+    }
+    return NULL;
+}
+
+// special: VAR_0x8004 an object's local id. gJadeRogueApproach becomes the movement that runs it to the tile beside
+// the player: along the column first, then the row, then it faces the player (a rogue charging; the clearing is open).
+void JadeRogueReports_BuildApproach(void)
+{
+    u32 objId = GetObjectEventIdByLocalId(gSpecialVar_0x8004), n = 0, i;
+    s32 dx, dy, steps;
+
+    if (objId >= OBJECT_EVENTS_COUNT)
+    {
+        gJadeRogueApproach[0] = MOVEMENT_ACTION_STEP_END;
+        return;
+    }
+    dx = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - gObjectEvents[objId].currentCoords.x;
+    dy = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - gObjectEvents[objId].currentCoords.y;
+    steps = dy < 0 ? -dy : dy;
+    if (dx == 0 && steps > 0)
+        steps--;
+    for (i = 0; i < (u32)steps && n < ARRAY_COUNT(gJadeRogueApproach) - 2; i++)
+        gJadeRogueApproach[n++] = dy < 0 ? MOVEMENT_ACTION_WALK_FAST_UP : MOVEMENT_ACTION_WALK_FAST_DOWN;
+    steps = dx < 0 ? -dx : dx;
+    if (steps > 0)
+        steps--;
+    for (i = 0; i < (u32)steps && n < ARRAY_COUNT(gJadeRogueApproach) - 2; i++)
+        gJadeRogueApproach[n++] = dx < 0 ? MOVEMENT_ACTION_WALK_FAST_LEFT : MOVEMENT_ACTION_WALK_FAST_RIGHT;
+    if (dx != 0)
+        gJadeRogueApproach[n++] = dx < 0 ? MOVEMENT_ACTION_FACE_LEFT : MOVEMENT_ACTION_FACE_RIGHT;
+    else
+        gJadeRogueApproach[n++] = dy < 0 ? MOVEMENT_ACTION_FACE_UP : MOVEMENT_ACTION_FACE_DOWN;
+    gJadeRogueApproach[n] = MOVEMENT_ACTION_STEP_END;
+}
+
+// special: gJadeRogueApproach walks the player to (VAR_0x8004, VAR_0x8005): along the row first, then the column.
+void JadeRogueReports_BuildPlayerPath(void)
+{
+    s32 dx = (s32)gSpecialVar_0x8004 - gSaveBlock1Ptr->pos.x, dy = (s32)gSpecialVar_0x8005 - gSaveBlock1Ptr->pos.y;
+    u32 n = 0;
+
+    for (; dx != 0 && n < ARRAY_COUNT(gJadeRogueApproach) - 1; dx += dx < 0 ? 1 : -1)
+        gJadeRogueApproach[n++] = dx < 0 ? MOVEMENT_ACTION_WALK_NORMAL_LEFT : MOVEMENT_ACTION_WALK_NORMAL_RIGHT;
+    for (; dy != 0 && n < ARRAY_COUNT(gJadeRogueApproach) - 1; dy += dy < 0 ? 1 : -1)
+        gJadeRogueApproach[n++] = dy < 0 ? MOVEMENT_ACTION_WALK_NORMAL_UP : MOVEMENT_ACTION_WALK_NORMAL_DOWN;
+    gJadeRogueApproach[n] = MOVEMENT_ACTION_STEP_END;
+}
+
+// The player's Zorua or Zoroark (any form) in the party, or PARTY_SIZE.
+static u32 FindZoruaSlot(void)
+{
+    u32 i, species;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species == SPECIES_ZORUA || species == SPECIES_ZOROARK
+         || species == SPECIES_ZORUA_HISUI || species == SPECIES_ZOROARK_HISUI)
+            return i;
+    }
+    return PARTY_SIZE;
+}
+
+// specialvar: TRUE if a Zorua or Zoroark is in the party; then its sprite goes in VAR_OBJ_GFX_ID_0 (for the Route 120
+// objects LOCALID_ROUTE120_TREE_ZORUA and LOCALID_GREAT_TREE_ZORUA), its species in VAR_0x8005 and its nickname in STR_VAR_1.
+bool8 JadeRogueReports_FindZorua(void)
+{
+    u32 slot = FindZoruaSlot(), species;
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;
+    species = GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES);
+    VarSet(VAR_OBJ_GFX_ID_0, species + OBJ_EVENT_MON);
+    gSpecialVar_0x8005 = species;
+    GetMonData(&gPlayerParty[slot], MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    return TRUE;
+}
+
+// While Joy is away (before the last stage), Fortree's Chansey heals at the counter.
+bool8 JadeRogueReports_ChanseyAtCounter(void)
+{
+    return JadeQuests_GetStatus(QUEST_ROGUE_SHIFTRY) == JQS_ACTIVE
+        && JadeQuests_GetStage(QUEST_ROGUE_SHIFTRY) < JADE_ROGUE_SHIFTRY_STAGE_BACK;
+}
+
+// specialvar: in Fortree's Pokémon Center with the Chansey at the counter (its talk and the white-out heal).
+bool8 JadeRogueReports_IsChanseyNurse(void)
+{
+    return CurrentMap() == ((MAP_GROUP(MAP_FORTREE_CITY_POKEMON_CENTER_1F) << 8) | MAP_NUM(MAP_FORTREE_CITY_POKEMON_CENTER_1F))
+        && JadeRogueReports_ChanseyAtCounter();
+}
+
+// src/heal_location.c: who heals the party after a white-out at this Pokémon Center.
+u32 JadeRogueReports_WhiteoutHealer(u32 healLocationId, u32 healNpcLocalId)
+{
+    if (healLocationId == HEAL_LOCATION_FORTREE_CITY && healNpcLocalId != LOCALID_NONE && JadeRogueReports_ChanseyAtCounter())
+        return LOCALID_FORTREE_CHANSEY;
+    return healNpcLocalId;
+}
+
+static u32 OpenReports(void)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < JADE_ROGUE_SLOTS; i++)
+    {
+        if (JadeRogueReports_GetSlot(i, NULL, NULL, NULL))
+            count++;
+    }
+    return count;
+}
+
+// After the Sleepless Woods: Birch calls once the player has walked 50 more steps.
+void JadeRogueReports_QueueThanksCall(void)
+{
+    VarSet(VAR_JADE_ROGUE_STEPS, JADE_ROGUE_STEPS_THANKS | JADE_ROGUE_THANKS_STEPS);
+}
+
 const u8 *JadeRogueReports_GetStepScript(void)
 {
     u32 steps, slot;
+    u32 tree, limit = JADE_ROGUE_SLOTS;
+    const u8 *script = GetWoodsScript();
 
-    if (!JadeChampion_IsChampion() || FreeSlot() >= JADE_ROGUE_SLOTS)
+    if (script == NULL)
+        script = GetTreeScript();
+    if (script == NULL)
+        script = JadeAbsolStorm_GetStepScript(); // The Bad Omen (G19-e), any time
+    if (script != NULL)
+        return script;
+    if (!JadeChampion_IsChampion())
+        return GetStoryStepScript();
+    if (VarGet(VAR_JADE_ROGUE_STEPS) & JADE_ROGUE_STEPS_THANKS)
+        VarSet(VAR_JADE_ROGUE_STEPS, 0); // a thank-you call the player outran: the champion's count starts afresh
+    tree = JadeQuests_GetStatus(QUEST_ROGUE_SHIFTRY);
+    if (tree == JQS_ACTIVE)
+        limit--; // the Thousand-Year Tree takes one of the two report places
+    if (OpenReports() >= limit)
         return NULL;
     steps = VarGet(VAR_JADE_ROGUE_STEPS);
+    if (tree == JQS_NONE)
+    {
+        // The champion's first report is always the Thousand-Year Tree. Not inside Fortree's Pokémon Center, where
+        // Joy would vanish from the counter in front of the player.
+        if (CurrentMap() == ((MAP_GROUP(MAP_FORTREE_CITY_POKEMON_CENTER_1F) << 8) | MAP_NUM(MAP_FORTREE_CITY_POKEMON_CENTER_1F)))
+            return NULL;
+        if (steps == 0)
+        {
+            VarSet(VAR_JADE_ROGUE_STEPS, JADE_ROGUE_SHIFTRY_CALL_STEPS);
+            return NULL;
+        }
+        VarSet(VAR_JADE_ROGUE_STEPS, --steps);
+        return steps == 0 ? JadeRogueStory_EventScript_ShiftryCall : NULL;
+    }
     if (steps == 0)
     {
         VarSet(VAR_JADE_ROGUE_STEPS, JADE_ROGUE_STEPS_MIN + Random() % (JADE_ROGUE_STEPS_MAX - JADE_ROGUE_STEPS_MIN + 1));
@@ -343,16 +595,13 @@ void JadeRogueReports_FindHere(void)
     gSpecialVar_Result = TRUE;
 }
 
-void JadeRogueReports_SetupBattle(void)
-{
-    u32 spot, rogue, stats, stat, species, tier;
+STATIC_ASSERT(JADE_ROGUE_BOOST_ATK == (1 << STAT_ATK) && JADE_ROGUE_BOOST_SPEED == (1 << STAT_SPEED)
+           && JADE_ROGUE_BOOST_SPDEF == (1 << STAT_SPDEF), JadeRogueBoostBitsAreStats);
 
-    if (!JadeRogueReports_GetSlot(sActiveSlot, &spot, &rogue, NULL))
-        return;
-    species = sJadeRogueSpots[spot].rogues[rogue].species;
-    tier = sJadeRogueSpots[spot].rogues[rogue].tier;
-    CreateScriptedWildMon(species, JadeRogueReports_GetLevel(tier, GetCurrentDifficultyLevel()), ITEM_NONE);
-    stats = JadeRogueReports_GetBoostStats(species, tier);
+static void QueueBoosts(u32 stats)
+{
+    u32 stat;
+
     gQueuedStatBoosts[B_POSITION_OPPONENT_LEFT].stats = 0;
     for (stat = STAT_ATK; stat <= STAT_SPDEF; stat++)
     {
@@ -362,6 +611,36 @@ void JadeRogueReports_SetupBattle(void)
             gQueuedStatBoosts[B_POSITION_OPPONENT_LEFT].statChanges[stat] = 1;
         }
     }
+}
+
+void JadeRogueReports_SetupBattle(void)
+{
+    u32 spot, rogue, species, tier;
+
+    if (!JadeRogueReports_GetSlot(sActiveSlot, &spot, &rogue, NULL))
+        return;
+    species = sJadeRogueSpots[spot].rogues[rogue].species;
+    tier = sJadeRogueSpots[spot].rogues[rogue].tier;
+    CreateScriptedWildMon(species, JadeRogueReports_GetLevel(tier, GetCurrentDifficultyLevel()), ITEM_NONE);
+    QueueBoosts(JadeRogueReports_GetBoostStats(species, tier));
+}
+
+// A story rogue (QUEST_DRAFTS.md §2, §3): the script made it with setwildbattle and createmon at its level on Normal.
+// Here its level moves with the game difficulty (G19-d) and VAR_0x8004 (1 << STAT_x each) says which stats its aura
+// raises by one. Then special BattleSetup_StartJadeRogueBattle.
+void JadeRogueReports_SetupStoryRogue(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    s32 level = (s32)GetMonData(mon, MON_DATA_LEVEL) + DifficultyLevelShift(GetCurrentDifficultyLevel());
+
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    SetMonData(mon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][level]);
+    CalculateMonStats(mon);
+    QueueBoosts(gSpecialVar_0x8004);
 }
 
 // --- rewards -----------------------------------------------------------------------------------------------

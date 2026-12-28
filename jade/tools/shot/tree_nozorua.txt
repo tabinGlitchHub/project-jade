@@ -1,0 +1,810 @@
+# The Thousand-Year Tree (G19-b) on the `play --tree` boot: Birch's call after 3 steps, Chansey at Fortree's counter,
+# the Gentleman, then (warped onto Route 120 above the forest's edge) the sentries, the younger sentry running into
+# the great tree's bush, the room inside, the Nuzleaf double battle, the Rogue Shiftry, Joy waking, the Leaf Stone
+# and Joy's thanks back in Fortree. JPOS lines log the objects' tiles. Made by a generator: re-time it as a whole.
+# No Zorua in the party.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250);
+12 c ZeroMonData(&gPlayerParty[5]); CalculatePlayerPartyCount();
+20 dump t00_start
+30 key DPAD_DOWN
+50 key DPAD_DOWN
+75 key DPAD_UP
+95 key DPAD_UP
+120 key DPAD_UP
+170 dump t01
+178 key A
+210 dump t02
+218 key A
+250 dump t03
+258 key A
+290 dump t04
+298 key A
+330 dump t05
+338 key A
+370 dump t06
+378 key A
+410 dump t07
+418 key A
+450 dump t08
+458 key A
+490 dump t09
+498 key A
+530 dump t10
+538 key A
+570 dump t11
+578 key A
+610 dump t12
+618 key A
+650 key DPAD_UP
+770 dump t13_pc
+771 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+780 key DPAD_UP
+805 key DPAD_LEFT
+830 key DPAD_LEFT
+850 key DPAD_LEFT
+855 dump t14
+863 key A
+895 dump t15
+903 key A
+935 dump t16
+943 key A
+975 dump t17
+983 key A
+1015 dump t18
+1023 key A
+1055 dump t19
+1063 key A
+1095 dump t20
+1103 key A
+1135 dump t21
+1143 key A
+1175 dump t22
+1183 key A
+1215 dump t23
+1223 key A
+1255 dump t24
+1263 key A
+1295 dump t25
+1335 c { extern const u8 Debug_EventScript_JadeTreeEdge[]; extern void ScriptContext_SetupScript(const u8 *); ScriptContext_SetupScript(Debug_EventScript_JadeTreeEdge); }
+1485 dump t27_edge
+1495 key DPAD_DOWN
+1520 key DPAD_DOWN
+1578 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1580 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1580 dump t28
+1588 key A
+1620 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1620 dump t29
+1628 key A
+1660 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1660 dump t30
+1668 key A
+1700 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1700 dump t31
+1708 key A
+1740 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1740 dump t32
+1748 key A
+1778 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1780 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1780 dump t33
+1788 key A
+1820 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1820 dump t34
+1828 key A
+1860 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1860 dump t35
+1868 key A
+1900 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1900 dump t36
+1908 key A
+1940 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1940 dump t37
+1948 key A
+1978 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1980 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+1980 dump t38
+1988 key A
+2020 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2020 dump t39
+2028 key A
+2060 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2060 dump t40
+2068 key A
+2100 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2100 dump t41
+2108 key A
+2140 key DPAD_DOWN
+2162 key DPAD_DOWN
+2184 key DPAD_LEFT
+2206 key DPAD_LEFT
+2228 key DPAD_LEFT
+2250 key DPAD_LEFT
+2272 key DPAD_UP
+2294 key DPAD_UP
+2320 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2322 dump t42_walk
+2516 dump t43
+2517 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2514 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2516 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2516 dump t44
+2524 key A
+2556 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2556 dump t45
+2564 key A
+2596 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2596 dump t46
+2604 key A
+2636 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2636 dump t47
+2644 key A
+2676 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2676 dump t48
+2684 key A
+2714 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2716 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2716 dump t49
+2724 key A
+2756 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2756 dump t50
+2764 key A
+2796 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2796 dump t51
+2804 key A
+2836 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2836 dump t52
+2844 key A
+2876 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2876 dump t53
+2884 key A
+2914 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2916 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2916 dump t54
+2924 key A
+2956 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+2956 dump t55
+2964 key A
+2996 key DPAD_LEFT
+3018 key DPAD_LEFT
+3040 key DPAD_UP
+3062 key DPAD_UP
+3084 key DPAD_UP
+3106 key DPAD_UP
+3128 key DPAD_UP
+3150 key DPAD_UP
+3172 key DPAD_UP
+3194 key DPAD_UP
+3220 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3222 dump t56_walk
+3244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3246 dump t57
+3254 key A
+3270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3286 dump t58
+3294 key A
+3310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3326 dump t59
+3334 key A
+3350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3366 dump t60
+3374 key A
+3390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3406 dump t61
+3414 key A
+3430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3446 dump t62
+3454 key A
+3470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3486 dump t63
+3494 key A
+3510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3526 dump t64
+3534 key A
+3550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3566 dump t65
+3574 key A
+3590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3606 dump t66
+3614 key A
+3630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3646 dump t67
+3654 key A
+3670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3686 dump t68
+3694 key A
+3710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3726 dump t69
+3734 key A
+3750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3766 dump t70
+3774 key A
+3790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3806 dump t71
+3814 key A
+3830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3846 dump t72
+3854 key A
+3870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3886 dump t73
+3894 key A
+3910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3926 dump t74
+3934 key A
+3950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+3966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+3966 dump t75
+3974 key A
+3990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4006 dump t76
+4014 key A
+4030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4046 dump t77
+4054 key A
+4070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4086 dump t78
+4094 key A
+4110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4126 dump t79
+4134 key A
+4150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4166 dump t80
+4174 key A
+4190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4206 dump t81
+4214 key A
+4230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4246 dump t82
+4254 key A
+4270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4286 dump t83
+4294 key A
+4310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4326 dump t84
+4334 key A
+4350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4366 dump t85
+4374 key A
+4390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4406 dump t86
+4414 key A
+4430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4446 dump t87
+4454 key A
+4470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4486 dump t88
+4494 key A
+4510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4526 dump t89
+4534 key A
+4550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4566 dump t90
+4574 key A
+4590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4606 dump t91
+4614 key A
+4630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4646 dump t92
+4654 key A
+4670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4686 dump t93
+4694 key A
+4710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4726 dump t94
+4734 key A
+4750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4766 dump t95
+4774 key A
+4790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4806 dump t96
+4814 key A
+4830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4846 dump t97
+4854 key A
+4870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4886 dump t98
+4894 key A
+4910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4926 dump t99
+4934 key A
+4950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+4966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+4966 dump t100
+4974 key A
+4990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5006 dump t101
+5014 key A
+5030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5046 dump t102
+5054 key A
+5070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5086 dump t103
+5094 key A
+5110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5126 dump t104
+5134 key A
+5150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5166 dump t105
+5174 key A
+5190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5206 dump t106
+5214 key A
+5230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5246 dump t107
+5254 key A
+5270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5286 dump t108
+5294 key A
+5310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5326 dump t109
+5334 key A
+5350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5366 dump t110
+5374 key A
+5390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5406 dump t111
+5414 key A
+5430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5446 dump t112
+5454 key A
+5470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5486 dump t113
+5494 key A
+5510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5526 dump t114
+5534 key A
+5550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5566 dump t115
+5574 key A
+5590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5606 dump t116
+5614 key A
+5630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5646 dump t117
+5654 key A
+5670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5686 dump t118
+5694 key A
+5710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5726 dump t119
+5734 key A
+5750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5766 dump t120
+5774 key A
+5790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5806 dump t121
+5814 key A
+5830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5846 dump t122
+5854 key A
+5870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5886 dump t123
+5894 key A
+5910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5926 dump t124
+5934 key A
+5950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+5966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+5966 dump t125
+5974 key A
+5990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6006 dump t126
+6014 key A
+6030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6046 dump t127
+6054 key A
+6070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6086 dump t128
+6094 key A
+6110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6126 dump t129
+6134 key A
+6150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6166 dump t130
+6174 key A
+6190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6206 dump t131
+6214 key A
+6230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6246 dump t132
+6254 key A
+6270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6286 dump t133
+6294 key A
+6310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6326 dump t134
+6334 key A
+6350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6366 dump t135
+6374 key A
+6390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6406 dump t136
+6414 key A
+6430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6446 dump t137
+6454 key A
+6470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6486 dump t138
+6494 key A
+6510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6526 dump t139
+6534 key A
+6550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6566 dump t140
+6574 key A
+6590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6606 dump t141
+6614 key A
+6630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6646 dump t142
+6654 key A
+6670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6686 dump t143
+6694 key A
+6710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6726 dump t144
+6734 key A
+6750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6766 dump t145
+6774 key A
+6790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6806 dump t146
+6814 key A
+6830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6846 dump t147
+6854 key A
+6870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6886 dump t148
+6894 key A
+6910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6926 dump t149
+6934 key A
+6950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+6966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+6966 dump t150
+6974 key A
+6990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7006 dump t151
+7014 key A
+7030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7046 dump t152
+7054 key A
+7070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7086 dump t153
+7094 key A
+7110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7126 dump t154
+7134 key A
+7150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7166 dump t155
+7174 key A
+7190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7206 dump t156
+7214 key A
+7230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7246 dump t157
+7254 key A
+7270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7286 dump t158
+7294 key A
+7310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7326 dump t159
+7334 key A
+7350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7366 dump t160
+7374 key A
+7390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7406 dump t161
+7414 key A
+7430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7446 dump t162
+7454 key A
+7470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7486 dump t163
+7494 key A
+7510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7526 dump t164
+7534 key A
+7550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7566 dump t165
+7574 key A
+7590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7606 dump t166
+7614 key A
+7630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7646 dump t167
+7654 key A
+7670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7686 dump t168
+7694 key A
+7710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7726 dump t169
+7734 key A
+7750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7766 dump t170
+7774 key A
+7790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7806 dump t171
+7814 key A
+7830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7846 dump t172
+7854 key A
+7870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7886 dump t173
+7894 key A
+7910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7926 dump t174
+7934 key A
+7950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+7966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+7966 dump t175
+7974 key A
+7990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8006 dump t176
+8014 key A
+8030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8046 dump t177
+8054 key A
+8070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8086 dump t178
+8094 key A
+8110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8126 dump t179
+8134 key A
+8150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8166 dump t180
+8174 key A
+8190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8206 dump t181
+8214 key A
+8230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8244 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8246 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8246 dump t182
+8254 key A
+8270 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8286 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8286 dump t183
+8294 key A
+8310 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8326 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8326 dump t184
+8334 key A
+8350 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8366 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8366 dump t185
+8374 key A
+8390 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8406 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8406 dump t186
+8414 key A
+8430 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8444 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8446 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8446 dump t187
+8454 key A
+8470 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8486 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8486 dump t188
+8494 key A
+8510 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8526 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8526 dump t189
+8534 key A
+8550 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8566 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8566 dump t190
+8574 key A
+8590 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8606 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8606 dump t191
+8614 key A
+8630 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8644 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8646 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8646 dump t192
+8654 key A
+8670 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8686 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8686 dump t193
+8694 key A
+8710 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8726 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8726 dump t194
+8734 key A
+8750 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8766 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8766 dump t195
+8774 key A
+8790 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8806 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8806 dump t196
+8814 key A
+8830 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8844 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8846 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8846 dump t197
+8854 key A
+8870 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8886 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8886 dump t198
+8894 key A
+8910 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8926 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8926 dump t199
+8934 key A
+8950 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+8966 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+8966 dump t200
+8974 key A
+8990 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9006 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9006 dump t201
+9014 key A
+9030 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9044 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+9046 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9046 dump t202
+9054 key A
+9070 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9086 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9086 dump t203
+9094 key A
+9110 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9126 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9126 dump t204
+9134 key A
+9150 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9166 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9166 dump t205
+9174 key A
+9190 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9206 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; if (gBattleMons[2].hp) gBattleMons[2].hp = gBattleMons[2].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp; gBattleMons[3].hp = gBattleMons[3].hp > 1 ? 1 : gBattleMons[3].hp;
+9206 dump t206
+9214 key A
+9230 c { extern void CB2_Overworld(void); extern bool8 ArePlayerFieldControlsLocked(void); extern void ScriptContext_SetupScript(const u8 *); extern u32 JadeQuests_GetStage(u32); extern const u8 JadeRogueStory_EventScript_ShiftryApproach[]; if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && JadeQuests_GetStage(72) == 4) ScriptContext_SetupScript(JadeRogueStory_EventScript_ShiftryApproach); }
+9256 exit

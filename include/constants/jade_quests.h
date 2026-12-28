@@ -74,8 +74,11 @@
 #define QUEST_ROGUE_SEA                       68
 #define QUEST_ROGUE_GRANITE                   69
 #define QUEST_ROGUE_MAUVILLE                  70
+#define QUEST_ROGUE_VIGOROTH                  71
+#define QUEST_ROGUE_SHIFTRY                   72
+#define QUEST_ABSOL_OMEN                      73
 
-#define JADE_QUEST_COUNT 71
+#define JADE_QUEST_COUNT 74
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

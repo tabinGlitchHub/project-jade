@@ -517,6 +517,62 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM_ICY_WIND",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_50"
+    },
+    {
+      "local_id": "LOCALID_ROUTE104_SLAKOTH_KEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 20,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SlakothKeeper",
+      "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_ROUTE104_SLAKOTH_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
+      "x": 17,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SleepingSlakoth",
+      "flag": "FLAG_TEMP_1B"
+    },
+    {
+      "local_id": "LOCALID_ROUTE104_SLAKOTH_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
+      "x": 18,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SleepingSlakoth",
+      "flag": "FLAG_TEMP_1B"
+    },
+    {
+      "local_id": "LOCALID_ROUTE104_SLAKOTH_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
+      "x": 19,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueStory_EventScript_SleepingSlakoth",
+      "flag": "FLAG_TEMP_1B"
     }
   ],
   "warp_events": [
