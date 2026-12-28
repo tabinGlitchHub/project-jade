@@ -1,0 +1,27 @@
+{
+  "id": "MAP_LITTLEROOT_SLATEPORT_COAST_NORTH",
+  "name": "LittlerootSlateportCoastNorth",
+  "layout": "LAYOUT_LITTLEROOT_SLATEPORT_COAST_NORTH",
+  "music": "MUS_ROUTE104",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LITTLEROOT_SLATEPORT_COAST",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LITTLEROOT_SLATEPORT_COAST",
+      "offset": -46,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

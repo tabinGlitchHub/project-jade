@@ -25,7 +25,78 @@
       "direction": "up"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_JUNGLE_SHROOMISH",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SHROOMISH)",
+      "x": 10,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeTail_EventScript_Shroomish",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_JUNGLE_LOTAD",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LOTAD)",
+      "x": 29,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeTail_EventScript_Lotad",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_JUNGLE_CASTFORM_WEST",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CASTFORM_SNOWY)",
+      "x": 9,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_JUNGLE_CASTFORM_POOL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CASTFORM_SUNNY)",
+      "x": 31,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_JUNGLE_GRANDCHILD",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_TREECKO_TWIG",
+      "x": 23,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_14"
+    }
+  ],
   "warp_events": [],
   "coord_events": [],
   "bg_events": []

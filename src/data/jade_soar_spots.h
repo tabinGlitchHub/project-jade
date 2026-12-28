@@ -446,6 +446,21 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_FORTREE_LILYCOVE_JUNGLE, .landX = 76, .landY = 19,
         .name = COMPOUND_STRING("FORTREE-LILYCOVE JUNGLE"),
     },
+    {
+        .x = 682, .y = 1478,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST,
+        .landMap = MAP_LITTLEROOT_SLATEPORT_COAST, .landX = 28, .landY = 19,
+        .name = COMPOUND_STRING("LITTLEROOT-SLATEPORT COAST"),
+    },
+    {
+        .x = 898, .y = 1526,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND,
+        .needs = FLAG_JADE_SEEN_SKY_ISLAND_SHADOW,
+        .landMap = MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, .landX = 39, .landY = 27,
+        .name = COMPOUND_STRING("SKY ISLAND"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -516,6 +531,9 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_FORTREE_LILYCOVE_JUNGLE, 368, 156}, // hidden
     {MAP_FORTREE_LILYCOVE_JUNGLE_NORTH, 368, 106}, // hidden
     {MAP_TREECKO_VILLAGE, 368, 70}, // hidden
+    {MAP_LITTLEROOT_SLATEPORT_COAST, 142, 350}, // hidden
+    {MAP_LITTLEROOT_SLATEPORT_COAST_NORTH, 188, 290}, // hidden
+    {MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, 185, 354}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -588,4 +606,7 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_FORTREE_LILYCOVE_JUNGLE, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
     {MAP_FORTREE_LILYCOVE_JUNGLE_NORTH, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
     {MAP_TREECKO_VILLAGE, FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE},
+    {MAP_LITTLEROOT_SLATEPORT_COAST, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST},
+    {MAP_LITTLEROOT_SLATEPORT_COAST_NORTH, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST},
+    {MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND, FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND},
 };

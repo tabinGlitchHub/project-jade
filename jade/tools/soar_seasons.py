@@ -89,6 +89,46 @@ class Tables:
         return out
 
 
+def season_pair(p, key, season: str, t: Tables):
+    """A tileset pair in a season's colours; key: its two tilesets' names."""
+    q = sm.Pair(p.lay)
+    if season == "summer":
+        return q
+    q.pals = t.ground(p.pals, season, False).copy()
+    if key[0].endswith("General"):
+        q.pals[2, 9:12] = t.flowers[OTHER[season] * 3:][:3]
+    if season == "winter":
+        for first, name in ((0, key[0][9:]), (512, key[1][9:])):
+            q.tiles.update({first + n: v for n, v in t.snow.get(name, {}).items()})
+    return q
+
+
+def sky_isle(season: str) -> tuple[np.ndarray, list]:
+    """The floating island (G25-k) over its shadow, half the size of the ground's maps: 128x128 colour numbers (0: see-through) and the 16 colours."""
+    from PIL import Image
+    lay = mv.Layout("MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND")
+    p = season_pair(sm.Pair(lay), ("gTileset_General", "gTileset_SkyIsle"), season, Tables())
+    x0, y0, n, size = 6, 0, 64, 128                              # the island without its small neighbours
+    big = np.concatenate([np.concatenate([p.metatile(lay.blocks[y * lay.width + x] & 0x3FF) for x in range(x0, x0 + n)], 1)
+                          for y in range(y0, y0 + n)])
+    sky = np.isin(big.astype(int) @ (65536, 256, 1), [int(np.dot(c, (65536, 256, 1))) for c in p.pals[6][1:5]])
+    parts, _ = sm._label(~sky)
+    body = (parts == np.bincount(parts[parts > 0]).argmax()).astype(float)
+    area = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((size, size), Image.BOX))
+    cover = area(body)
+    rgb = np.stack([area(big[..., c] * body) for c in range(3)], -1) / np.maximum(cover, .01)[..., None]
+    on = cover > .5
+    pad = np.pad(on, 1)
+    rim = on & ~(pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
+    im = Image.fromarray(np.clip((rgb - 128) * 1.12 + 128, 0, 255).astype(np.uint8)[on & ~rim][None])
+    q = im.quantize(14, Image.Quantize.MAXCOVERAGE, kmeans=4, dither=Image.Dither.NONE)
+    out = np.zeros((size, size), np.uint8)
+    out[on & ~rim], out[rim] = np.asarray(q)[0] + 2, 1
+    pal = q.getpalette()[:42]
+    pal += [0] * (42 - len(pal))
+    return out, [(0, 0, 0), (49, 41, 57)] + [tuple(pal[i:i + 3]) for i in range(0, 42, 3)]
+
+
 def render(g, season: str) -> np.ndarray:
     """Grid.render(4, "avg") in a season's colours."""
     if season == "summer":
@@ -96,16 +136,7 @@ def render(g, season: str) -> np.ndarray:
     t, keys = Tables(), g.pair_keys()
     general = [k[0].endswith("General") for k in keys]
     second = [k[1][9:] in SECOND for k in keys]
-    pairs = []
-    for p, key, gen in zip(g.pairs, keys, general):
-        q = sm.Pair(p.lay)
-        q.pals = t.ground(p.pals, season, False).copy()
-        if gen:
-            q.pals[2, 9:12] = t.flowers[OTHER[season] * 3:][:3]
-        if season == "winter":
-            for first, name in ((0, key[0][9:]), (512, key[1][9:])):
-                q.tiles.update({first + n: v for n, v in t.snow.get(name, {}).items()})
-        pairs.append(q)
+    pairs = [season_pair(p, key, season, t) for p, key in zip(g.pairs, keys)]
 
     # a colour per tree, in the ground's shares (GetTreePalette): 4, 3 and 3 of 10; 7 and 3 where there are only two
     pick = np.random.default_rng(27).integers(0, 10, (g.H + 2, g.W + 2))

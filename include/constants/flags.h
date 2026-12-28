@@ -1701,6 +1701,10 @@
 #define FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE      0xB50 // Project Jade (G25-i): the player has landed in this hidden place
 #define FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE     0xB4F // Project Jade (G25-j): the player has landed in this hidden place
 #define FLAG_JADE_HEARD_OF_TREECKO_VILLAGE          0xB4E // Project Jade (G25-j): the explorer in the gorge told of Treecko Village; before that its landing has no "???"
+#define FLAG_JADE_WEATHER_TAIL_TOLD                 0xB4D // Project Jade (G25-j): the Weather Institute's scientist knows where the lost Castform is
+#define FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST  0xB4C // Project Jade (G25-k): the player has landed in this hidden place
+#define FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND 0xB4B // Project Jade (G25-k): the player has landed in this hidden place
+#define FLAG_JADE_SEEN_SKY_ISLAND_SHADOW            0xB4A // Project Jade (G25-k): the player surfed into the island's shadow off the hidden coast; before that the island isn't in the sky
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120 (0xB4F-0xB41 left for the other hidden places)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)

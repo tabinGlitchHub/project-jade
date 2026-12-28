@@ -536,6 +536,28 @@ const struct Tileset gTileset_SootopolisGym =
     .callback = InitTilesetAnim_SootopolisGym,
 };
 
+const struct Tileset gTileset_TreeckoHut =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TreeckoHut,
+    .palettes = gTilesetPalettes_TreeckoHut,
+    .metatiles = gMetatiles_TreeckoHut,
+    .metatileAttributes = gMetatileAttributes_TreeckoHut,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SkyIsle =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SkyIsle,
+    .palettes = gTilesetPalettes_SkyIsle,
+    .metatiles = gMetatiles_SkyIsle,
+    .metatileAttributes = gMetatileAttributes_SkyIsle,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_GenericBuilding =
 {
     .isCompressed = TRUE,

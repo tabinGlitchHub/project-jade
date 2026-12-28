@@ -1,0 +1,60 @@
+# The Weather Tail (G25-j), the Castform changes a forecast to snow, and Route 117 in the rain that was foretold for today. Boot: weathertail.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4;
+60 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); VarSet(VAR_JADE_WEATHER_TAIL, 9); { extern bool8 JadeForecast_Tell(void); JadeForecast_Tell(); } SetWarpDestination(MAP_GROUP(MAP_TREECKO_VILLAGE), MAP_NUM(MAP_TREECKO_VILLAGE), WARP_ID_NONE, 18, 8); DoWarp(); }
+320 hold DPAD_UP
+321 hold DPAD_UP
+322 hold DPAD_UP
+323 hold DPAD_UP
+324 hold DPAD_UP
+325 hold DPAD_UP
+326 hold DPAD_UP
+327 hold DPAD_UP
+328 hold DPAD_UP
+329 hold DPAD_UP
+330 hold DPAD_UP
+331 hold DPAD_UP
+332 hold DPAD_UP
+333 hold DPAD_UP
+334 hold DPAD_UP
+335 hold DPAD_UP
+336 hold DPAD_UP
+337 hold DPAD_UP
+338 hold DPAD_UP
+339 hold DPAD_UP
+340 hold DPAD_UP
+341 hold DPAD_UP
+342 hold DPAD_UP
+343 hold DPAD_UP
+344 hold DPAD_UP
+345 hold DPAD_UP
+346 hold DPAD_UP
+347 hold DPAD_UP
+348 hold DPAD_UP
+349 hold DPAD_UP
+350 hold DPAD_UP
+351 hold DPAD_UP
+352 hold DPAD_UP
+353 hold DPAD_UP
+364 key DPAD_LEFT
+394 key A
+504 dump f000
+506 key A
+566 dump f001
+568 key DPAD_DOWN
+580 key DPAD_DOWN
+592 key DPAD_DOWN
+604 dump f002
+606 key A
+736 dump f003
+738 key A
+788 dump f004
+790 key A
+850 key A
+960 dump f005
+962 key A
+1002 c { extern struct Time gLocalTime; VarSet(VAR_JADE_FORECAST_DAY, gLocalTime.days); VarSet(VAR_JADE_FORECAST_TODAY, 28 | 3 << 6); }
+1007 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); VarSet(VAR_JADE_WEATHER_TAIL, 9);  SetWarpDestination(MAP_GROUP(MAP_ROUTE117), MAP_NUM(MAP_ROUTE117), WARP_ID_NONE, 30, 10); DoWarp(); }
+1327 dump f006
+1329 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); VarSet(VAR_JADE_WEATHER_TAIL, 9);  SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 30, 10); DoWarp(); }
+1589 dump f007
+1621 exit

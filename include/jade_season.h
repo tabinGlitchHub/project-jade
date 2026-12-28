@@ -33,6 +33,10 @@ bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId,
 bool32 JadeSeason_TreesNeedRedraw(void);
 u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp); // the map's own, or the season's
 u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning); // roll: any number
+struct MapHeader;
+bool32 JadeSeason_CanMapHaveWeather(const struct MapHeader *header, u32 mapId); // by its own header; mapId: group << 8 | num
+u32 JadeSeason_PickRealWeather(enum JadeSeason season, u32 roll); // never plain sunshine
+u32 JadeSeason_PeekWeather(void); // here, when the next half hour of play starts; WEATHER_NONE: the place's own
 bool32 JadeSeason_IsWeatherSeasonal(void); // the weather outside now
 u32 JadeSeason_GetBattleWeather(void); // the overworld weather a battle starts with
 bool32 JadeSeason_IsImportantTrainerClass(u32 trainerClass);

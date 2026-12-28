@@ -9068,6 +9068,195 @@
    },
    "notes": "QUEST_DRAFTS.md §1 (G19-e).",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_WEATHER_TAIL",
+   "category": "side",
+   "title": "The Weather Tail",
+   "summary": "The old TREECKO's weather tail is always wrong.",
+   "description": "Every TREECKO feels the coming weather in its tail, and the oldest one in the hidden village was never wrong. Now nobody listens to him anymore, except his grandchild.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "The small TREECKO, TREECKO VILLAGE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": "walking up to the village's square once the Weather Institute is free (VAR_WEATHER_INSTITUTE_STATE)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Visit the old TREECKO in its house",
+     "pointers": [
+      {
+       "map": "MAP_TREECKO_VILLAGE",
+       "tiles": [
+        [
+         18,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The old TREECKO's house"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the three signs"
+    },
+    {
+     "objective": "Read the small TREECKO's tail in the jungle",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_LILYCOVE_JUNGLE_NORTH",
+       "tiles": [
+        [
+         12,
+         13
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The fork south of the village"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the snowy clearing in the west and the sunny pool in the east, in either order"
+    },
+    {
+     "objective": "Follow the small TREECKO into the fog",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_LILYCOVE_JUNGLE_NORTH",
+       "tiles": [
+        [
+         23,
+         41
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The lower clearing"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "all weathers at once"
+    },
+    {
+     "objective": "Find the CASTFORM at the forest lake",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_LILYCOVE_JUNGLE",
+       "tiles": [
+        [
+         36,
+         10
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The lake's north shore"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the grandchild calms it; no battle (user, 2026-12-28)"
+    },
+    {
+     "objective": "Return to TREECKO VILLAGE",
+     "pointers": [
+      {
+       "map": "MAP_TREECKO_VILLAGE",
+       "tiles": [
+        [
+         16,
+         20
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The square"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the first drop; the Castform stays, the grandchild offers to come along"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "The small TREECKO (Lv30, Unburden, Miracle Seed). Afterwards the old TREECKO foretells tomorrow's weather for a town or route, and the CASTFORM can change it once."
+   },
+   "notes": "jade/docs/design/TREECKO_VILLAGE.md (G25-j). Script-driven: data/scripts/jade_weather_tail.inc.",
+   "origin": "jade"
   }
  ],
  "encounters": []

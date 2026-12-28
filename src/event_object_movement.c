@@ -536,6 +536,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_JadeRayquazaWill,      OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_WILL}, // Project Jade (G10-i)
     {gObjectEventPal_JadeRayquazaRide,      OBJ_EVENT_PAL_TAG_JADE_RAYQUAZA_RIDE}, // Project Jade (G10-k, T5)
     {gObjectEventPal_JadeMegaTwinkle,       OBJ_EVENT_PAL_TAG_JADE_MEGA_TWINKLE}, // Project Jade (G19-j)
+    {gObjectEventPal_JadeTreeckoElder,      OBJ_EVENT_PAL_TAG_JADE_TREECKO_ELDER}, // Project Jade (G25-j)
+    {gObjectEventPal_JadeTreeckoTwig,       OBJ_EVENT_PAL_TAG_JADE_TREECKO_TWIG}, // Project Jade (G25-j)
     {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
     {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
@@ -2269,6 +2271,15 @@ static void FollowerSetGraphics(struct ObjectEvent *objEvent, enum Species speci
         sprite->inUse = TRUE;
         sprite->oam.paletteNum = LoadDynamicFollowerPalette(species, shiny, female);
     }
+}
+
+// Project Jade (G25-j): a standing Pokémon in a scene changes its form.
+void ObjectEventSetSpecies(struct ObjectEvent *objectEvent, enum Species species)
+{
+    enum Direction direction = objectEvent->facingDirection;
+
+    FollowerSetGraphics(objectEvent, species, FALSE, FALSE);
+    ObjectEventTurn(objectEvent, direction);
 }
 
 // Like FollowerSetGraphics, but does not recenter sprite on a metatile

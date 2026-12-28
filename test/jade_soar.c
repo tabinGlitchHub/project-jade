@@ -5,6 +5,7 @@
 #include "item.h"
 #include "item_use.h"
 #include "decompress.h"
+#include "jade_sky_isle.h"
 #include "jade_soar.h"
 #include "map_name_popup.h"
 #include "overworld.h"
@@ -15,6 +16,7 @@
 #include "constants/items.h"
 #include "constants/jade_soar.h"
 #include "constants/maps.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/region_map_sections.h"
 
 // Project Jade, goal 13 (G13): soaring (flows/60-soaring.md). The soaring screen itself is checked in game;
@@ -26,6 +28,7 @@ TEST("Soaring: every marked place lies inside the flight bounds (G13)")
     s32 px, py;
 
     FlagSet(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE); // G25-j: that landing isn't there before
+    FlagSet(FLAG_JADE_SEEN_SKY_ISLAND_SHADOW); // G25-k: nor is this one
     for (i = 0; i < JadeSoar_NumSpots(); i++)
     {
         JadeSoar_GetSpotPos(i, &px, &py);
@@ -106,6 +109,8 @@ TEST("Soaring: a hidden place shows ??? and can be landed on before the first vi
     PARAMETRIZE { map = MAP_LAVARIDGE_VERDANTURF_TRAIL; flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL; x = 71; y = 34; }
     PARAMETRIZE { map = MAP_MAUVILLE_FORTREE_GORGE; flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE; x = 28; y = 15; }
     PARAMETRIZE { map = MAP_FORTREE_LILYCOVE_JUNGLE; flag = FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE; x = 76; y = 19; }
+    PARAMETRIZE { map = MAP_LITTLEROOT_SLATEPORT_COAST; flag = FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_COAST; x = 28; y = 19; }
+    PARAMETRIZE { map = MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND; flag = FLAG_JADE_FOUND_LITTLEROOT_SLATEPORT_SKY_ISLAND; x = 39; y = 27; }
 
     for (i = 0; i < JadeSoar_NumSpots(); i++)
     {
@@ -123,6 +128,16 @@ TEST("Soaring: a hidden place shows ??? and can be landed on before the first vi
     }
     EXPECT_EQ(count, 1);
     FlagClear(flag);
+    if (map == MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND)   // its shadow wasn't found yet: no island in the sky (G25-k)
+    {
+        FlagClear(FLAG_JADE_SEEN_SKY_ISLAND_SHADOW);
+        JadeSoar_GetSpotPos(spot, &px, &py);
+        EXPECT_NE(JadeSoar_SpotAt(px, py), spot);
+        EXPECT(!JadeSoar_IsSpotLandable(spot));
+        EXPECT_EQ(JadeSoar_GetSkyIsleSpot(), -1);
+        FlagSet(FLAG_JADE_SEEN_SKY_ISLAND_SHADOW);
+        EXPECT_EQ(JadeSoar_GetSkyIsleSpot(), spot);
+    }
     if (map == MAP_FORTREE_LILYCOVE_JUNGLE)   // nobody has told of it yet: no sign and no landing (G25-j)
     {
         FlagClear(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE);
@@ -296,4 +311,28 @@ TEST("Southern Island: no Fly, Teleport or soaring out before a Lati is chosen (
     EXPECT(!JadeSoar_LatiChoicePending());
     EXPECT(Overworld_MapTypeAllowsTeleportAndFly(MAP_TYPE_ROUTE));
     FlagClear(FLAG_JADE_LATI_SCENE);
+}
+
+TEST("Soaring: only the dark water off the hidden coast is the floating island's shadow (G25-k)")
+{
+    EXPECT(JadeSkyIsle_IsShadow(MAP_LITTLEROOT_SLATEPORT_COAST, MB_DEEP_WATER));
+    EXPECT(!JadeSkyIsle_IsShadow(MAP_LITTLEROOT_SLATEPORT_COAST, MB_OCEAN_WATER));
+    EXPECT(!JadeSkyIsle_IsShadow(MAP_LITTLEROOT_SLATEPORT_COAST_NORTH, MB_DEEP_WATER));
+    EXPECT(!JadeSkyIsle_IsShadow(MAP_ROUTE127, MB_DEEP_WATER));
+}
+
+TEST("Soaring: the floating island lies over its shadow (G25-k)")
+{
+    s32 spot, px, py, x = 0, y = 0;
+
+    FlagSet(FLAG_JADE_SEEN_SKY_ISLAND_SHADOW);
+    spot = JadeSoar_GetSkyIsleSpot();
+    ASSUME(spot >= 0);
+    JadeSoar_GetSpotPos(spot, &px, &py);
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_LITTLEROOT_SLATEPORT_COAST);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_LITTLEROOT_SLATEPORT_COAST);
+    gSaveBlock1Ptr->pos.x = 82;   // the middle of the dark water
+    gSaveBlock1Ptr->pos.y = 33;
+    JadeSoar_GetStartPos(&x, &y);
+    EXPECT(abs(x - px) < 32 && abs(y - py) < 32);
 }

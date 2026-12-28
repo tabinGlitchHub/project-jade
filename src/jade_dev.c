@@ -98,6 +98,8 @@
 // - JADE_DEV_BOOT_TREE: in Fortree two steps below the Pokémon Center's door (G19-b, Debug_EventScript_JadeTreeTest):
 //   the champion boot's save with a Zorua in the last party slot; Birch's Thousand-Year Tree call comes after 3 steps,
 //   then Chansey is at the counter. Debug_EventScript_JadeTreeEdge (for captures) warps onto Route 120 two steps above the forest's edge.
+// - JADE_DEV_BOOT_WEATHERTAIL: in Treecko Village, 6 steps below the square (G25-j, Debug_EventScript_JadeWeatherTailTest):
+//   5 badges, the Weather Institute freed, 4 Pokémon; walking up starts The Weather Tail.
 // - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
 //   stay and the 200 steps set before the warp; Debug_EventScript_JadeDaycareTest): a Flame Body Slugma holding
 //   Charcoal and an egg one cycle from hatching, to give the Slugma, then leave the egg in his incubator.
@@ -157,6 +159,7 @@ extern const u8 Debug_EventScript_JadeRoguesTest[];
 extern const u8 Debug_EventScript_JadeWoodsTest[];
 extern const u8 Debug_EventScript_JadeTreeTest[];
 extern const u8 Debug_EventScript_JadeOmenTest[];
+extern const u8 Debug_EventScript_JadeWeatherTailTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -455,6 +458,13 @@ static void FieldCB_BootOmen(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootWeatherTail(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeWeatherTailTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootWoods(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeWoodsTest);
@@ -571,6 +581,19 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 12, 18);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootOmen;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_WEATHERTAIL)
+    {
+        u32 i;
+        for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE05_GET; i++)
+            FlagSet(i);
+        VarSet(VAR_WEATHER_INSTITUTE_STATE, 1); // before the warp: the village's map script looks at it
+        FlagSet(FLAG_JADE_HEARD_OF_TREECKO_VILLAGE);
+        FlagSet(FLAG_JADE_FOUND_FORTREE_LILYCOVE_JUNGLE);
+        SetWarpDestination(MAP_GROUP(MAP_TREECKO_VILLAGE), MAP_NUM(MAP_TREECKO_VILLAGE), WARP_ID_NONE, 16, 26);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootWeatherTail;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_WOODS)

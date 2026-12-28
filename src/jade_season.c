@@ -19,6 +19,7 @@
 #include "trig.h"
 #include "constants/weather.h"
 #include "jade_season.h"
+#include "jade_weather_tail.h"
 #include "bg.h"
 #include "tilesets.h"
 #include "overworld.h"
@@ -836,13 +837,11 @@ void JadeSeason_CloseFishingHole(void)
 // anew for every half hour of play, and changes when the player enters a map.
 #define WEATHER_CHANCE 3 // one in
 
-static bool32 CanHaveSeasonWeather(void)
+bool32 JadeSeason_CanMapHaveWeather(const struct MapHeader *header, u32 mapId) // mapId: group << 8 | num
 {
-    if (gMapHeader.weather != WEATHER_SUNNY || !IsMapTypeOutdoors(gMapHeader.mapType) || gMapHeader.mapLayout == NULL || gMapHeader.mapLayout->isFrlg)
+    if (header->weather != WEATHER_SUNNY || !IsMapTypeOutdoors(header->mapType) || header->mapLayout == NULL || header->mapLayout->isFrlg)
         return FALSE;
-    if (VarGet(VAR_ABNORMAL_WEATHER_LOCATION) != ABNORMAL_WEATHER_NONE) // Terra Cave's drought or Marine Cave's downpour is somewhere
-        return FALSE;
-    switch (gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum)
+    switch (mapId)
     {
     case MAP_ROUTE111: // the desert
     case MAP_ROUTE113: // the ash
@@ -853,6 +852,18 @@ static bool32 CanHaveSeasonWeather(void)
         return FALSE;
     }
     return TRUE;
+}
+
+static u32 GetCurrentMapId(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum;
+}
+
+static bool32 CanHaveSeasonWeather(void)
+{
+    if (VarGet(VAR_ABNORMAL_WEATHER_LOCATION) != ABNORMAL_WEATHER_NONE) // Terra Cave's drought or Marine Cave's downpour is somewhere
+        return FALSE;
+    return JadeSeason_CanMapHaveWeather(&gMapHeader, GetCurrentMapId());
 }
 
 u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning)
@@ -875,20 +886,58 @@ u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning)
     }
 }
 
-u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp)
+// Never plain sunshine: for the old Treecko's forecasts (G25-j).
+u32 JadeSeason_PickRealWeather(enum JadeSeason season, u32 roll)
 {
-    u32 roll;
+    return JadeSeason_PickWeather(season, roll % 12 * WEATHER_CHANCE, roll % 12 >= 6);
+}
 
-    if (!CanHaveSeasonWeather())
-        return weather;
-    roll = (gSaveBlock2Ptr->playTimeHours * 2 + gSaveBlock2Ptr->playTimeMinutes / 30 + 1) * 0x9E3779B1;
-    roll ^= ((gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum) + 1) * 0x85EBCA77;
+static u32 RollMapWeather(u32 halfHour) // the current map's number for that half hour of play
+{
+    u32 roll = (halfHour + 1) * 0x9E3779B1;
+
+    roll ^= (GetCurrentMapId() + 1) * 0x85EBCA77;
     roll ^= (gSaveBlock2Ptr->playerTrainerId[0] | gSaveBlock2Ptr->playerTrainerId[1] << 8) * 0xC2B2AE3D;
     roll ^= roll >> 15;
     roll *= 0x2C1B3C6D;
     roll ^= roll >> 13;
+    return roll;
+}
+
+static u32 GetHalfHour(void)
+{
+    return gSaveBlock2Ptr->playTimeHours * 2 + gSaveBlock2Ptr->playTimeMinutes / 30;
+}
+
+u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp)
+{
+    u32 foretold;
+
+    if (!CanHaveSeasonWeather())
+        return weather;
+    RtcCalcLocalTime();
+    foretold = JadeForecast_GetWeatherOn(GetCurrentMapId(), gLocalTime.days); // the old Treecko's forecast holds all day
+    if (foretold != WEATHER_NONE)
+        return foretold;
     // after a warp the map is about to be drawn in the current season; over a map's edge the shown one stays
-    return JadeSeason_PickWeather(isWarp ? JadeSeason_GetCurrent() : sShownSeason, roll, GetTimeOfDay() == TIME_MORNING);
+    return JadeSeason_PickWeather(isWarp ? JadeSeason_GetCurrent() : sShownSeason, RollMapWeather(GetHalfHour()), GetTimeOfDay() == TIME_MORNING);
+}
+
+// What JadeSeason_GetMapWeather will say on this map when the next half hour of play starts. WEATHER_NONE if the place has
+// its own weather.
+u32 JadeSeason_PeekWeather(void)
+{
+    u32 minutes, foretold;
+
+    if (!CanHaveSeasonWeather())
+        return WEATHER_NONE;
+    RtcCalcLocalTime();
+    minutes = gLocalTime.hours * MINUTES_PER_HOUR + gLocalTime.minutes + 30 - gSaveBlock2Ptr->playTimeMinutes % 30;
+    foretold = JadeForecast_GetWeatherOn(GetCurrentMapId(), gLocalTime.days + minutes / (HOURS_PER_DAY * MINUTES_PER_HOUR));
+    if (foretold != WEATHER_NONE)
+        return foretold;
+    return JadeSeason_PickWeather(JadeSeason_GetCurrent(), RollMapWeather(GetHalfHour() + 1),
+                                  IsBetweenHours(minutes / MINUTES_PER_HOUR % HOURS_PER_DAY, MORNING_HOUR_BEGIN, MORNING_HOUR_END));
 }
 
 bool32 JadeSeason_IsWeatherSeasonal(void)

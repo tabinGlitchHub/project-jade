@@ -200,3 +200,35 @@ flowchart TD
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class B4,VC,V1,V2,V3,V4,CH,TC,T1,T2,T3,T3b,TB,TR,TN,T4,T5,T6,FV,O1,O2,O3,O4,O5,O6 done
 ```
+
+## The Weather Tail (G19-n): built 2026-12-28, not playtested
+
+Treecko Village's story. Text and design: [design/TREECKO_VILLAGE.md](../design/TREECKO_VILLAGE.md). Scripts
+`data/scripts/jade_weather_tail.inc`, code `src/jade_weather_tail.c`, stage `VAR_JADE_WEATHER_TAIL`. Boot `play --weathertail`;
+captures `jade.py shot weathertail jade/tools/shot/tail_a.txt` (to `tail_f.txt`).
+
+```mermaid
+flowchart TD
+    W0["Weather Institute freed, first walk up to the village square"] --> W1["the old Treecko's tail says rain, all run, the sun shines,<br/>then it pours; the grandchild takes you to its house"]
+    W1 --> W2["elder's house: three signs<br/>up = sun, around the feet = rain, wrapped tight = snow"]
+    W2 --> W3["jungle north, either order"]
+    W3 --> W3a["west clearing: it snows on a Shroomish. answer SUN"]
+    W3 --> W3b["pool: harsh sun on a Lotad. answer RAIN"]
+    W3a --> W4["both done: fog further south. answer ALL OF THEM"]
+    W3b --> W4
+    W4 --> W5["forest lake: weather changes every 5 steps;<br/>the grandchild calms the lost Castform (no battle)"]
+    W5 --> W6["village: the tail says rain, and it rains.<br/>The Castform stays, quest done"]
+    W6 --> W7{"take the grandchild along?"}
+    W7 -->|"yes"| W8["Treecko Lv30, Miracle Seed, Unburden"]
+    W7 -->|"no"| W9["it waits on the deck, ask any time"]
+    W6 --> F1["talk to the elder: tomorrow's weather for one random<br/>town or route (one forecast a clock day)"]
+    F1 --> F2["ask the Castform: change it once<br/>(clear, harsh sun, rain, snow)"]
+    F1 --> F3["the next clock day that place has this weather all day"]
+    F2 --> F3
+    W8 --> F4["a Treecko, Grovyle or Sceptile walking behind you<br/>shows the weather coming with the next half hour"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class W0,W1,W2,W3,W3a,W3b,W4,W5,W6,W7,W8,W9,F1,F2,F3,F4 done
+```
+
+A wrong answer costs nothing: the grandchild shakes its head and shows the sign again.

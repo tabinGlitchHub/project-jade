@@ -695,6 +695,15 @@ static const struct JadeQuestStage sQ73_Stages[] =
 };
 static const struct JadeQuestReward sQ73_Items[] = {{ITEM_SCOPE_LENS, 1}};
 
+static const struct JadeQuestStage sQ74_Stages[] =
+{
+    {COMPOUND_STRING("Visit the old TREECKO in its house"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_TREECKO_VILLAGE},
+    {COMPOUND_STRING("Read the small TREECKO's tail in the jungle"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_LILYCOVE_JUNGLE},
+    {COMPOUND_STRING("Follow the small TREECKO into the fog"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_LILYCOVE_JUNGLE},
+    {COMPOUND_STRING("Find the CASTFORM at the forest lake"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_LILYCOVE_JUNGLE},
+    {COMPOUND_STRING("Return to TREECKO VILLAGE"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_TREECKO_VILLAGE},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2110,6 +2119,24 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .rewardItems = sQ73_Items,
         .numRewardItems = 1,
         .numStages = 4,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_WEATHER_TAIL] =
+    {
+        .title = COMPOUND_STRING("The Weather Tail"),
+        .summary = COMPOUND_STRING("The old TREECKO's weather tail is always wrong."),
+        .description = COMPOUND_STRING("Every TREECKO feels the coming weather in its tail, and the oldest one in the hidden village was never wrong. Now nobody listens to him anymore, except his grandchild."),
+        .rewardNote = COMPOUND_STRING("The small TREECKO (Lv30, Unburden, Miracle Seed). Afterwards the old TREECKO foretells tomorrow's weather for a town or route, and the CASTFORM can change it once."),
+        .stages = sQ74_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 5,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_SCRIPT,
         .repeat = JADE_REPEAT_NONE,

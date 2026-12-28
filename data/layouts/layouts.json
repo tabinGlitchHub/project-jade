@@ -9521,6 +9521,72 @@
       "border_filepath": "data/layouts/TreeckoVillage/border.bin",
       "blockdata_filepath": "data/layouts/TreeckoVillage/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TREECKO_VILLAGE_ELDERS_HOUSE",
+      "name": "TreeckoVillage_EldersHouse_Layout",
+      "width": 8,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TreeckoHut",
+      "border_filepath": "data/layouts/TreeckoVillage_EldersHouse/border.bin",
+      "blockdata_filepath": "data/layouts/TreeckoVillage_EldersHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TREECKO_VILLAGE_HOUSE1",
+      "name": "TreeckoVillage_House1_Layout",
+      "width": 8,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TreeckoHut",
+      "border_filepath": "data/layouts/TreeckoVillage_House1/border.bin",
+      "blockdata_filepath": "data/layouts/TreeckoVillage_House1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_SLATEPORT_COAST",
+      "name": "LittlerootSlateportCoast_Layout",
+      "width": 106,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/LittlerootSlateportCoast/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootSlateportCoast/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_SLATEPORT_COAST_NORTH",
+      "name": "LittlerootSlateportCoastNorth_Layout",
+      "width": 60,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/LittlerootSlateportCoastNorth/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootSlateportCoastNorth/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_SLATEPORT_SKY_ISLAND",
+      "name": "LittlerootSlateportSkyIsland_Layout",
+      "width": 74,
+      "height": 66,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SkyIsle",
+      "border_filepath": "data/layouts/LittlerootSlateportSkyIsland/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootSlateportSkyIsland/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_SLATEPORT_SKY_ISLAND_CAVE",
+      "name": "LittlerootSlateportSkyIslandCave_Layout",
+      "width": 17,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/LittlerootSlateportSkyIslandCave/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootSlateportSkyIslandCave/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

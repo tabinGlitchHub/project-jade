@@ -5,6 +5,7 @@ scorched stones along it, the woods round their meadow likewise, and heights the
 starts from terrain_before.png and height_before.png each time (kept on the first run), so it can run again after a map changes.
 "blend": "gorge" is the river gorge between Mauville and Fortree (G25-i): brown rock left of its river, dense wood right of it.
 "blend": "jungle" is the jungle south of Fortree with Treecko Village hidden in it (G25-j).
+"blend": "coast" is the land and sea west of Slateport (G25-k).
 Writes terrain.png, height.png, cells.npz and blend_mask.png (which tiles of those maps soarmap.py draws). Outside the places' boxes nothing changes.
 """
 import json
@@ -281,6 +282,35 @@ def jungle(places, T, Z, real, wall, sk, ix):
     return N, Z1, on, box
 
 
+def coast(places, T, Z, real, wall, sk, ix):
+    """The Littleroot-Slateport Coast: all of it is drawn from its two maps. Only their plain wood and open sea are the kit's, so these
+    run on into the ground round the maps without an edge."""
+    I = at.ID
+    H, W = T.shape
+    mid, _, _ = footprint(places, H, W)
+    here = (mid >= 0) & ~real
+    N, Z1 = T.copy(), Z.copy()
+    wood, sea = here & np.isin(mid, (198, 199)), here & (mid == 368)
+    on = here & ~wood & ~sea
+    N[here], Z1[here] = I["jungle"], 0
+    N[here & ~wood & (distance(sea, 4) < 3)] = I["sea"]         # or the kit would draw a wooded shore into the open water
+    ys, xs = np.nonzero(here)
+    rng = np.random.default_rng(52)
+    n1, n2 = (sm._value_noise(H, W, c, rng) for c in (9, 5))
+    far = distance(on, 4)
+    round_ = real & (T == I["forest"])      # Littleroot's round trees reach a little way into the conifers
+    N[wood & (far > 1.5) & (distance(round_, 12) <= .5 + 8 * n1 + 3 * (n2 - .5))] = I["forest"]
+    bay = wood & (np.arange(H)[:, None] < ys.min() + 9) & (far > 2) & (distance(real & (T == I["sea"]), 8) < 7.5)
+    N[bay] = T[bay]                                              # Route 103's bay keeps its round end
+    box = np.zeros((H, W), bool)
+    box[ys.min() - 8:ys.max() + 9, xs.min() - 8:xs.max() + 9] = True
+    held = real | here & ~(wood & (far > 2) & (distance(wood & (N != I["jungle"]), 3) <= 2)) | ~(box & (distance(here, 10) < 9))
+    N2, Z2 = steps(sk, ix, N, Z1, held, wall)
+    on |= sea & (distance(real, 3) < 1.5)                        # the kit drew a dotted line of deep water along Slateport
+    on |= (wood | sea) & (distance(on, 3) < 1.5)                 # the row beside it too: no kit edge between a cliff and the wood on it
+    return np.where(held, N, N2), np.where(held, Z1, Z2), on, box
+
+
 def cmd_blend(a) -> None:
     import soar_kit as sk
     places = [p for p in sm.hidden_places() if p.get("blend")]
@@ -300,7 +330,7 @@ def cmd_blend(a) -> None:
     Z = np.where(real, 0, np.clip(np.round(pic("height_before.png")[..., 0] / 60), 0, 3)).astype(np.uint8)
 
     N, Z1, on, box = T, Z, np.zeros((H, W), bool), np.zeros((H, W), bool)
-    for style, grow in ((True, red_rock), ("gorge", gorge), ("jungle", jungle)):
+    for style, grow in ((True, red_rock), ("gorge", gorge), ("jungle", jungle), ("coast", coast)):
         some = [p for p in places if p["blend"] == style]
         if some:
             N, Z1, o, b = grow(some, N, Z1, real, f["wall"], sk, ix)

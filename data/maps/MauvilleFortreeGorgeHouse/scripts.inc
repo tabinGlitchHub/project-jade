@@ -19,6 +19,7 @@ MauvilleFortreeGorgeHouse_EventScript_ExplorerAgain::
 	end
 
 MauvilleFortreeGorgeHouse_EventScript_ExplorerFound::
+	goto_if_ge VAR_JADE_WEATHER_TAIL, JADE_TAIL_FIRST_DROP, JadeTail_EventScript_ExplorerSecret
 	msgbox MauvilleFortreeGorgeHouse_Text_YouLandedThere, MSGBOX_DEFAULT
 	release
 	end
@@ -31,6 +32,9 @@ MauvilleFortreeGorgeHouse_Text_TreeckoVillage:
 	.string "a village where wild TREECKO live.\p"
 	.string "My grandfather swore he saw it. Little\n"
 	.string "houses, high up among giant trees.\p"
+	.string "People built them. It's an old town,\n"
+	.string "abandoned long, long ago. The TREECKO\l"
+	.string "moved in and made it their own.\p"
 	.string "He came ashore in a small cove, just\n"
 	.string "west of MT. PYRE, and walked into the\l"
 	.string "jungle that runs up to FORTREE.\p"
@@ -41,11 +45,18 @@ MauvilleFortreeGorgeHouse_Text_SearchTheCove:
 	.string "A small sandy cove, west of MT. PYRE.\n"
 	.string "From there, into the jungle!\p"
 	.string "If TREECKO VILLAGE is real, that's\n"
-	.string "where the trail begins.$"
+	.string "where the trail begins.\p"
+	.string "Grandfather's notebook has one odd\n"
+	.string "line about the village.\p"
+	.string "“Never mind the sky.\n"
+	.string "Watch the old one's tail.”$"
 
 MauvilleFortreeGorgeHouse_Text_YouLandedThere:
 	.string "You found the cove?! Then grandfather\n"
 	.string "was telling the truth all along!\p"
+	.string "Those houses are what's left of an\n"
+	.string "old town. The people went away, and\l"
+	.string "the TREECKO turned it into dens.\p"
 	.string "Tread softly in that jungle. The\n"
 	.string "TREECKO have stayed hidden for a\l"
 	.string "reason, I'm sure of it.$"

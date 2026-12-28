@@ -167,6 +167,7 @@ void CameraObjectReset(void);
 u8 LoadObjectEventPalette(u16);
 u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *spriteTemplate, struct Sprite *sprite);
 void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId);
+void ObjectEventSetSpecies(struct ObjectEvent *objectEvent, enum Species species); // Project Jade (G25-j)
 void ObjectEventTurn(struct ObjectEvent *objectEvent, enum Direction direction);
 void ObjectEventTurnByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, enum Direction direction);
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId);

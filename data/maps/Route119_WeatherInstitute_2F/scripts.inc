@@ -123,11 +123,13 @@ Route119_WeatherInstitute_2F_EventScript_ExplainCastform::
 	msgbox Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_CASTFORM
 	call JadeGifts_EventScript_WeatherScientistIceStone @ Project Jade (G3-j)
+	call JadeTail_EventScript_Scientist @ Project Jade (G25-j)
 	release
 	end
 
 Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
 	call JadeGifts_EventScript_WeatherScientistIceStone @ Project Jade (G3-j)
+	call JadeTail_EventScript_Scientist @ Project Jade (G25-j)
 	goto_if_set FLAG_SYS_GAME_CLEAR, Route119_WeatherInstitute_2F_EventScript_TryStartAbnormalWeather
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
 	release

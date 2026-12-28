@@ -1,5 +1,7 @@
 #include "global.h"
 #include "jade_rogue_reports.h"
+#include "jade_sky_isle.h"
+#include "jade_weather_tail.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -855,6 +857,22 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             if (jadeThetaScript != NULL)
             {
                 ScriptContext_SetupScript(jadeThetaScript);
+                return TRUE;
+            }
+        }
+        {
+            const u8 *jadeTailScript = JadeWeatherTail_OnStep(); // Project Jade (G25-j): the lost Castform's weather and scenes
+            if (jadeTailScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeTailScript);
+                return TRUE;
+            }
+        }
+        {
+            const u8 *jadeSkyIsleScript = JadeSkyIsle_GetStepScript(); // Project Jade (G25-k): the floating island's shadow
+            if (jadeSkyIsleScript != NULL)
+            {
+                ScriptContext_SetupScript(jadeSkyIsleScript);
                 return TRUE;
             }
         }

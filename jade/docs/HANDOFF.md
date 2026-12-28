@@ -196,6 +196,26 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   `jade.py shot holiday jade/tools/shot/trail.txt`. The drawing scripts are in `out/drafts/area_a/` (only on this PC): change `plan.py`
   there, not the map by hand. Empty so far: no wild Pokémon, people or items (free spots in ROADMAP G25-h).
   `layout_check.py` now knows the red rock: numbers from 512 on differ per tileset.
+- **Area D is in the game (G25-i), 2026-12-28, full suite 6,041 passed, 0 failed:** the Mauville-Fortree Gorge, `MauvilleFortreeGorge` (40x134, one map, at 288,54 on the
+  soaring map) and `MauvilleFortreeGorgeHouse`, the empty cottage by the spring lake for the user's quest person. `soar_kit.py blend` learned its ground
+  (`gorge` in `blend.py`). Captures: `jade.py shot holiday jade/tools/shot/gorge.txt`. Scripts in `out/drafts/area_d/` (only on this PC; change `plan.py`, not
+  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i).
+- **Area E is in the game (G25-j), 2026-12-28, pushed, not playtested by the user:** the Fortree-Lilycove Jungle (two joined maps), Treecko Village with five empty rooms, and the explorer
+  in the gorge's house, whose talk makes the "???" landing exist (`"needs"` in `hidden_places.json`, `needs` in `sJadeSoarSpots`). Full suite 6,041 passed, 0 failed.
+  Captures: `jade.py shot holiday jade/tools/shot/treecko.txt`. Scripts in `out/drafts/area_e/` (only on this PC).
+- **Area C is in the game (G25-k), 2026-12-28, committed and pushed the same day, not playtested by the user:** the Littleroot-Slateport Coast (two joined maps) and the Sky Island with a small cave, whose
+  landing and picture on the soaring map appear once the player has surfed into its shadow (`src/jade_sky_isle.c`, `data/scripts/jade_sky_isle.inc`). Full suite: 6,075 passed, 0 failed.
+  Captures: `jade.py shot holiday jade/tools/shot/coast.txt`. The island's tileset is made by `jade/art/drafts/sky_isle/make_isle.py` from `plan.json` (`out/drafts/area_c/k/isle_plan.py` draws the plan, `out/drafts/area_c/isle2.py` puts it into the game); the maps' drawing scripts are in `out/drafts/area_c/`
+  (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-k). Next: area F, then the legendary quests G19-k can start.
+- **Area F is a draft (G25-l), 2026-12-28, waiting for the user's word:** four self-contained places in the sea south of Routes 118 and 123: a dune atoll (soaring corner 290,213), a
+  wooded ring with a landlocked lagoon (360,240), a rock island for the G19-k cave mouth (432,246) and sandbanks (494,245). Drawings and scripts in `out/drafts/area_f/` (git-ignored): `isles.py`
+  draws the maps, `dune.py` the new raised-sand tiles (palette 5; south faces are meant as ledges to jump down), which still need their own secondary tileset with Mossdeep's round trees.
+- **The Weather Tail (G19-n), 2026-12-28, built, committed and pushed the same day, not playtested by the user:** Treecko Village's story with the user's changes
+  (Castform stays, no battle, forecast for a random area that the Castform can change once). Flow 85, `design/TREECKO_VILLAGE.md`, `play --weathertail` (boot 43),
+  `test/jade_weather_tail.c`. The five rooms are dens of their own now (`gTileset_TreeckoHut`, drawn by `jade/art/drafts/treecko_hut/make_hut.py export`; captures
+  `jade/tools/shot/treecko_dens.txt`), Fortree's houses are untouched. No save layout change (vars 0x4064-0x4067 were unused). The uncommitted Berry-season work (G27-h) in the same tree is another
+  session's: `src/jade_season.c`, `include/jade_season.h` and the docs hold hunks of both. Next free flag going down: 0xB49.
+  The soaring map was exported without the Great Tree that the Rogue-story work adds to Route 120: run `soar_kit.py blend` and `soarmap.py --export` when that work is committed.
 - **Layout check (user's rule, 2026-12-28):** run `jade/tools/layout_check.py` on every map that is drawn, and look at what it lists. The hits
   still listed on Routes 107, 117 and 122 (sandbars, houses, fences) were looked at and are fine.
 - **Soaring colours:** `gba_quantize` changed (common colours the same everywhere, KNOWLEDGE.md); all four seasons are exported with it.
@@ -236,15 +256,6 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **What changed from the first attempt:** Claude Design no longer picks metatile ids. It paints two pictures, 1 px per cell:
   terrain (29 kinds) and height (0-3). `jade/tools/soarkit/soarkit.js` picks the tiles; the importer runs the same file.
 - **Made because Emerald has none:** 11 in-between terrains (scorched ground, three screes, ash grass, dry grass, tufted sand,
-- **Area D is in the game (G25-i), 2026-12-28, full suite 6,041 passed, 0 failed:** the Mauville-Fortree Gorge, `MauvilleFortreeGorge` (40x134, one map, at 288,54 on the
-  soaring map) and `MauvilleFortreeGorgeHouse`, the empty cottage by the spring lake for the user's quest person. `soar_kit.py blend` learned its ground
-  (`gorge` in `blend.py`). Captures: `jade.py shot holiday jade/tools/shot/gorge.txt`. Scripts in `out/drafts/area_d/` (only on this PC; change `plan.py`, not
-  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i). Next areas: C, F.
-- **Area E is in the game (G25-j), 2026-12-28, pushed, not playtested by the user:** the Fortree-Lilycove Jungle (two joined maps), Treecko Village with five empty rooms, and the explorer
-  in the gorge's house, whose talk makes the "???" landing exist (`"needs"` in `hidden_places.json`, `needs` in `sJadeSoarSpots`). Full suite 6,041 passed, 0 failed.
-  Captures: `jade.py shot holiday jade/tools/shot/treecko.txt`. Scripts in `out/drafts/area_e/` (only on this PC). **Next: the user picks the village's
-  trouble** (elder = a very old Treecko; no sick tree, that is the Shiftry story's), then the villagers and the story. Then areas C and F. Next free flag going down: 0xB4D.
-  The soaring map was exported without the Great Tree that the Rogue-story work adds to Route 120: run `soar_kit.py blend` and `soarmap.py --export` when that work is committed.
   three rock blends, dusty and singed trees) and ragged edges for every terrain, so any two can meet.
 - **Seams are checked:** the audit refuses straight runs of 10 cells, slanted runs of 16 steps, terrains that need a step
   between them, and open ground behind walkable ground.
