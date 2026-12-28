@@ -144,7 +144,9 @@
     "PetalburgRustboroClearing",
     "VerdanturfRustboroHollowCave",
     "LavaridgeVerdanturfTrail",
-    "LavaridgeVerdanturfTrailNorth"
+    "LavaridgeVerdanturfTrailNorth",
+    "MauvilleFortreeGorge",
+    "MauvilleFortreeGorgeHouse"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

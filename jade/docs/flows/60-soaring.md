@@ -73,18 +73,20 @@ or the PC.
 Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
 marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots, plus the hidden places.
 
-### Hidden places (G25-g, G25-h)
+### Hidden places (G25-g, G25-h, G25-i)
 
 Places inside the region that no road leads to. They are listed in `jade/input/hidden_places.json`: the map, its top-left cell on
-the soaring map, the landing tile and the "visited" flag. Seven are in the game. Six lie between Verdanturf and Petalburg (area B):
+the soaring map, the landing tile and the "visited" flag. Eight are in the game. Six lie between Verdanturf and Petalburg (area B):
 Verdanturf-Petalburg Glade, Rustboro-Petalburg Lake, Oldale-Verdanturf Spring (4 berry plots), Verdanturf-Rustboro Hollow (a cave with
 one small room), Verdanturf-Mauville Meadow and Petalburg-Rustboro Clearing. The seventh is a longer route (area A), the **Lavaridge-Verdanturf Trail**:
 two joined maps climbing from a meadow over nine terraces to a lake at the top, with a hot spring hollow and four side nooks.
+The eighth (area D) is the **Mauville-Fortree Gorge**: a river from a spring lake over three falls, a rocky left bank and a wooded right one,
+and a house by the lake for a quest person.
 
 ```mermaid
 flowchart TD
     HP["jade/input/hidden_places.json"] --> DRAW["soarmap.py --export draws the real map into the gap<br/>(its plain forest border stays the soaring map's own woods),<br/>in all four seasons"]
-    HP -->|"places on red rock"| BL["soar_kit.py blend: the red mountain grows<br/>round the trail with an uneven edge"] --> DRAW
+    HP -->|"the big ones"| BL["soar_kit.py blend: the red mountain grows round the trail,<br/>rock, wood and river round the gorge, with uneven edges"] --> DRAW
     HP --> SPOT["A landing spot of kind HIDDEN"]
     SPOT --> OVER{"Lati above it:<br/>visited before?"}
     OVER -->|"no"| SEC["No marker; the sign says ???"]

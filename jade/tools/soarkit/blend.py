@@ -3,7 +3,8 @@
 For the places with "blend": true in hidden_places.json: the red mountain spreads round their paths with a wandering edge and
 scorched stones along it, the woods round their meadow likewise, and heights there go flat (the maps bring their own cliffs). It
 starts from terrain_before.png and height_before.png each time (kept on the first run), so it can run again after a map changes.
-Writes terrain.png, height.png, cells.npz and blend_mask.png (which tiles of those maps soarmap.py draws). Outside BOX nothing changes.
+"blend": "gorge" is the river gorge between Mauville and Fortree (G25-i): brown rock left of its river, dense wood right of it.
+Writes terrain.png, height.png, cells.npz and blend_mask.png (which tiles of those maps soarmap.py draws). Outside the places' boxes nothing changes.
 """
 import json
 import shutil
@@ -21,6 +22,9 @@ import soarmap as sm
 MARGIN = 40
 ROCK = 625                                                     # bare red rock
 CLIFF = [611, 796, *range(616, 622), 624, 626, 627, 628, 629, 632, 633, 634, 635, 636, 638, 639]
+DECOR = []                                                     # single things the places put on the ground round them
+PALE = 113                                                     # plain brown rock
+PALE_CLIFF = [*range(104, 111), 112, *range(114, 126), 137, 145, 175, 190, 191, 206, 207]
 CROWNS = {728: (734, 735), 704: (720, 721)}                    # a lone tree's top left -> its tips one row up
 # Lay the steps between terrains and loosen straight borders with the kit, on the cells that aren't held.
 JS = """const fs=require('fs'),j=JSON.parse(fs.readFileSync(process.argv[2])),kit=require(j.kit)(JSON.parse(fs.readFileSync(j.index)));
@@ -72,24 +76,10 @@ def footprint(places, H, W):
     return mid, solid, meadow
 
 
-def cmd_blend(a) -> None:
-    import soar_kit as sk
-    places = [p for p in sm.hidden_places() if p.get("blend")]
-    f = sk.facts()
-    g, real, I = f["g"], f["real"], at.ID
-    H, W = real.shape
-    tiles, ix = sk.tiles_and_index(g)
-    old_tiles, old = sk.saved(g)
-    if len(tiles) != len(old_tiles) or (tiles != old_tiles).any():
-        raise SystemExit("soar_kit: the kit's tiles changed since this design was applied; run apply again first")
-    for n in ("terrain", "height"):
-        if not (sk.DESIGN / f"{n}_before.png").exists():
-            shutil.copy(sk.DESIGN / f"{n}.png", sk.DESIGN / f"{n}_before.png")
-    pic = lambda n: np.array(Image.open(sk.DESIGN / n).convert("RGB")).astype(np.int32)
-    t = pic("terrain_before.png")
-    T = np.where(real, f["terrain"], np.stack([np.abs(t - k["rgb"]).max(-1) for k in ix["terrains"]]).argmin(0)).astype(np.uint8)
-    Z = np.where(real, 0, np.clip(np.round(pic("height_before.png")[..., 0] / 60), 0, 3)).astype(np.uint8)
-
+def red_rock(places, T, Z, real, wall, sk, ix):
+    """The red mountains round the Lavaridge-Verdanturf Trail. Returns terrain, height, drawn tiles and the box they lie in."""
+    I = at.ID
+    H, W = T.shape
     mid, solid, meadow = footprint(places, H, W)
     here = mid >= 0
     ys, xs = np.nonzero(here)
@@ -117,7 +107,7 @@ def cmd_blend(a) -> None:
     Z1 = Z.copy()
     Z1[(N != T) | (dp < 16) | (dm < 8)] = 0
     held = real | ~(box & (distance(N != T, 8) < 6))
-    N, Z2 = steps(sk, ix, N, Z1, held, f["wall"])
+    N, Z2 = steps(sk, ix, N, Z1, held, wall)
     Z1 = np.where(held, Z1, Z2)
     Z1[~real & (~np.isin(N, [v for k, v in I.items() if k.startswith("rock")]) | (dp < 16))] = 0
     for _ in range(4):                                         # a cliff drops one level at a time
@@ -145,11 +135,116 @@ def cmd_blend(a) -> None:
         c = lab == k
         if c.sum() < 8 and (full == full[c][0]).sum() > c.sum():
             on &= ~c
-    lost = here & ~solid & real
+    return N, Z1, on, box
+
+
+def gorge(places, T, Z, real, wall, sk, ix):
+    """The Mauville-Fortree Gorge: it is drawn from the map itself (its edges are plain rock and wood), and only the ground round it is grown."""
+    I = at.ID
+    H, W = T.shape
+    mid, solid, _ = footprint(places, H, W)
+    here = mid >= 0
+    p = places[0]
+    x0, y0 = p["x"], p["y"]
+    h, w = (int(v.max() - v.min()) + 1 for v in np.nonzero(here))
+    X, Y = np.meshgrid(np.arange(W), np.arange(H))
+    beh = mv.behaviors()
+    lay = mv.Layout(p["map"])
+    wet = here & np.isin(mid, [i for i in np.unique(mid[here]) if beh[lay.metatile(int(i))[1] & 0xFF] in sm.WATER_BEHAVIOURS])
+    lab, _ = sm._label(wet)
+    wet &= np.bincount(lab.ravel())[lab] > 20                  # the river, not the pools
+    rng = np.random.default_rng(33)
+    n1, n2, n3 = (sm._value_noise(H, W, c, rng) for c in (9, 5, 7))
+    bank = np.full(H, x0 + 11)                                 # the river's left side, row by row: rock before it, wood after it
+    for y in range(y0 + 8, y0 + h):
+        bank[y] = wet[y].argmax() if wet[y].any() else bank[y - 1]
+    left = X < bank[:, None]
+    end = y0 + h - 7                                           # below the rocks that close the river the kit draws
+    dp = distance(here & ~solid & ~(left & (mid == PALE)))
+    N, Z1 = T.copy(), Z.copy()
+    rock0, sea0 = T == I["rock"], T == I["sea"]
+
+    N[here & left] = I["rock"]
+    wood = here & ~left
+    N[wood] = I["jungle"]
+    N[wood & (dp <= 1) & ~np.isin(mid, sm.JUNGLE)] = I["grass"]
+    N[wood & (Y < y0 + 5 * n1) & np.isin(T, [I["grass"], I["drygrass"], I["scrubsand"]])] = I["grass"]
+    up = ~real & rock0 & (Y < y0) & (X > x0 + 10 + 1.5 * (y0 - Y) + 5 * (n2 - .5))
+    N[up] = I["grass"]                                         # above the map its rock's edge bends to where it was
+    # the river's last stretch, widening into the water that was there
+    k = np.clip((Y - end) / 9, 0, 1)
+    a, b = x0 + 21 - 1.5 * k + 1.6 * (n2 - .5) * (k > 0), x0 + 26 + 2 * k + 1.6 * (n1 - .5) * (k > 0)
+    low = (Y >= end) & (Y < y0 + h) & here
+    N[low & (X < a)] = I["rock"]
+    N[here & (Y >= end - 3) & (X >= a) & (X <= b)] = I["sea"]
+    N[low & (X > b) & (X <= b + 4.5 + 3 * n2)] = I["grass"]     # its right bank: a strip of sandy grass, then grass, then the wood
+    N[low & (X > b) & (X <= b + 1.5 + 2 * n1)] = I["scrubsand"]
+    foot = y0 + h - .5 - 4 * n1
+    near = distance(rock0 & real & (X < x0), 6) <= 1 + 4 * n2
+    N[low & (X < a) & (Y > foot) & ~near] = I["grass"]
+    N[low & (X < a - 3) & (Y > foot + 2.5) & (T == I["jungle"]) & ~near] = I["jungle"]
+
+    Z1[here | up] = 0
+    # the ridge at the top left goes on above the map and turns west; the one at the bottom left ends in the rock's foot
+    edge = X - (x0 + 10 + 1.5 * (y0 - Y) + 5 * (n2 - .5) * (Y < y0 - 1))
+    top = ~real & (N == I["rock"]) & (Y < y0) & (X >= x0)
+    Z1[top] = np.minimum(Z1[top], 1)
+    roof = y0 - 3 - .55 * (X - x0) + 3 * (n1 - .5)
+    Z1[top & (edge < 0) & (Y > roof)] = 1
+    Z1[top & (edge < -1 - 3 * n3 * (Y < y0 - 1)) & (Y > roof + 1.5 + 2 * n3)] = 2
+    Z1[here & (Y < y0 + 2) & (X < x0 + 9)] = 2                 # as the map's own cliff there; further down all is drawn from the map
+    Z1[here & (Y < y0 + 2) & (X == x0 + 9)] = 1
+    Z1[here & (Y >= end) & (N == I["rock"]) & (X < a - 1.5 - 2 * n3 * k) & (Y < foot - 1.2 - 1.5 * n3)] = 1
+
+    box = np.zeros((H, W), bool)
+    box[max(y0 - 12, 0):y0 + h + 4, max(x0 - 4, 0):x0 + w + 4] = True
+    free = here & (Y < end)                                    # the rock left of the river is all rock; the wood closes up to the next map
+    loose = wood & (Y < y0 + 5) & np.isin(mid, (198, 199))     # the wood's upper edge may wander
+    fixed = free & (left | (N == I["jungle"])) & ~loose | here & (Y >= end - 3) & (N == I["sea"])
+    held = real | fixed | ~(box & (distance((N != T) | here, 4) < 3))
+    N2, Z2 = steps(sk, ix, N, Z1, held, wall)
+    N, Z1 = np.where(held, N, N2), np.where(held, Z1, Z2)
+    Z1[~real & here & (N != I["rock"])] = 0
+
+    # the map's own tiles down to the river's rocks. At its right edge only trees: a cliff would stop there in a straight cut
+    on = here & (Y < end) & ((X < x0 + w - 1) | np.isin(mid, (198, 199))) & ~loose
+    # cliffs that run out of the map at its left end in a rockfall
+    ends = np.argwhere(on & (X == x0) & np.isin(mid, PALE_CLIFF))
+    on[tuple(ends.T)] = False
+    DECOR.extend([int(x), int(y), "boulder"] for y, x in ends)
+    return N, Z1, on, box
+
+
+def cmd_blend(a) -> None:
+    import soar_kit as sk
+    places = [p for p in sm.hidden_places() if p.get("blend")]
+    f = sk.facts()
+    g, real, I = f["g"], f["real"], at.ID
+    H, W = real.shape
+    tiles, ix = sk.tiles_and_index(g)
+    old_tiles, old = sk.saved(g)
+    if len(tiles) != len(old_tiles) or (tiles != old_tiles).any():
+        raise SystemExit("soar_kit: the kit's tiles changed since this design was applied; run apply again first")
+    for n in ("terrain", "height"):
+        if not (sk.DESIGN / f"{n}_before.png").exists():
+            shutil.copy(sk.DESIGN / f"{n}.png", sk.DESIGN / f"{n}_before.png")
+    pic = lambda n: np.array(Image.open(sk.DESIGN / n).convert("RGB")).astype(np.int32)
+    t = pic("terrain_before.png")
+    T = np.where(real, f["terrain"], np.stack([np.abs(t - k["rgb"]).max(-1) for k in ix["terrains"]]).argmin(0)).astype(np.uint8)
+    Z = np.where(real, 0, np.clip(np.round(pic("height_before.png")[..., 0] / 60), 0, 3)).astype(np.uint8)
+
+    N, Z1, on, box = T, Z, np.zeros((H, W), bool), np.zeros((H, W), bool)
+    for style, grow in ((True, red_rock), ("gorge", gorge)):
+        some = [p for p in places if p["blend"] == style]
+        if some:
+            N, Z1, o, b = grow(some, N, Z1, real, f["wall"], sk, ix)
+            on, box = on | o, box | b
+    mid, solid, _ = footprint(places, H, W)
+    lost = (mid >= 0) & ~solid & real
     if lost.any():
         raise SystemExit(f"soar_kit: {lost.sum()} walkable tiles lie over a real map")
 
-    r = sk.run(ix, W, H, terrain=N, height=Z1, decor=[], real=real, wall=f["wall"], treePhase=f["phase"], visible=f["visible"], audit=True)
+    r = sk.run(ix, W, H, terrain=N, height=Z1, decor=DECOR, real=real, wall=f["wall"], treePhase=f["phase"], visible=f["visible"], audit=True)
     new = sk.cells(r["tiles"], W * H)
     b = box.ravel().tolist()
     stacks = [q if i else o for q, o, i in zip(new, old, b)]

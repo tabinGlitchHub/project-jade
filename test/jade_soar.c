@@ -103,6 +103,7 @@ TEST("Soaring: a hidden place shows ??? and can be landed on before the first vi
     PARAMETRIZE { map = MAP_VERDANTURF_MAUVILLE_MEADOW; flag = FLAG_JADE_FOUND_VERDANTURF_MAUVILLE_MEADOW; x = 20; y = 6; }
     PARAMETRIZE { map = MAP_PETALBURG_RUSTBORO_CLEARING; flag = FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING; x = 15; y = 10; }
     PARAMETRIZE { map = MAP_LAVARIDGE_VERDANTURF_TRAIL; flag = FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL; x = 71; y = 34; }
+    PARAMETRIZE { map = MAP_MAUVILLE_FORTREE_GORGE; flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE; x = 28; y = 15; }
 
     for (i = 0; i < JadeSoar_NumSpots(); i++)
     {

@@ -431,6 +431,13 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .landMap = MAP_LAVARIDGE_VERDANTURF_TRAIL, .landX = 71, .landY = 34,
         .name = COMPOUND_STRING("LAVARIDGE-VERDANTURF TRAIL"),
     },
+    {
+        .x = 1266, .y = 278,
+        .kind = JADE_SOAR_SPOT_HIDDEN,
+        .flag = FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE,
+        .landMap = MAP_MAUVILLE_FORTREE_GORGE, .landX = 28, .landY = 15,
+        .name = COMPOUND_STRING("MAUVILLE-FORTREE GORGE"),
+    },
 };
 
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
@@ -497,6 +504,7 @@ static const struct JadeSoarMapPos sJadeSoarMapPos[] =
     {MAP_PETALBURG_RUSTBORO_CLEARING, 112, 240}, // hidden
     {MAP_LAVARIDGE_VERDANTURF_TRAIL, 144, 140}, // hidden
     {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, 144, 80}, // hidden
+    {MAP_MAUVILLE_FORTREE_GORGE, 288, 54}, // hidden
 };
 
 // Rows and columns the map editor put in (n > 0) or took out of a map, last change first: this map leaves
@@ -565,4 +573,5 @@ static const struct JadeSoarRouteFlag sJadeSoarRouteFlags[] =
     {MAP_PETALBURG_RUSTBORO_CLEARING, FLAG_JADE_FOUND_PETALBURG_RUSTBORO_CLEARING},
     {MAP_LAVARIDGE_VERDANTURF_TRAIL, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
     {MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH, FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL},
+    {MAP_MAUVILLE_FORTREE_GORGE, FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE},
 };

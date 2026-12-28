@@ -9466,6 +9466,17 @@
       "border_filepath": "data/layouts/LavaridgeVerdanturfTrailNorth/border.bin",
       "blockdata_filepath": "data/layouts/LavaridgeVerdanturfTrailNorth/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_FORTREE_GORGE",
+      "name": "MauvilleFortreeGorge_Layout",
+      "width": 40,
+      "height": 134,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/MauvilleFortreeGorge/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleFortreeGorge/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

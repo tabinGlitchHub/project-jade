@@ -1709,11 +1709,11 @@ def apply_bounds(inside: np.ndarray, paint: dict, is_map: np.ndarray) -> np.ndar
 
 def open_gaps(inside: np.ndarray) -> np.ndarray:
     """No walls inside the region (user, 2026-12-27: secret places that only soaring reaches): the flight area plus every gap
-    it encloses, and the notch east of Route 111. The outer wall stays."""
+    it encloses, and the notch east of Route 111 with the gorge in it, up to the coast. The outer wall stays."""
     lab, _ = _label(~inside)
     outer = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])
     out = inside | ~np.isin(lab, outer)
-    out[62:200, 286:330] = True
+    out[48:200, 286:330] = True
     return out
 
 

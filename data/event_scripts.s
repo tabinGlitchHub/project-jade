@@ -197,6 +197,8 @@ gStdScripts_End::
 	.include "data/maps/Underwater_Route125/scripts.inc"
 	.include "data/maps/LittlerootPark/scripts.inc"
 	.include "data/maps/LittlerootParkEntrance/scripts.inc"
+	.include "data/maps/MauvilleFortreeGorge/scripts.inc"
+	.include "data/maps/MauvilleFortreeGorgeHouse/scripts.inc"
 	.include "data/maps/LavaridgeVerdanturfTrailNorth/scripts.inc"
 	.include "data/maps/LavaridgeVerdanturfTrail/scripts.inc"
 	.include "data/maps/VerdanturfRustboroHollowCave/scripts.inc"

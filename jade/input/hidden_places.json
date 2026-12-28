@@ -77,6 +77,17 @@
       "y": 80,
       "flag": "FLAG_JADE_FOUND_LAVARIDGE_VERDANTURF_TRAIL",
       "blend": true
+    },
+    {
+      "map": "MAP_MAUVILLE_FORTREE_GORGE",
+      "x": 288,
+      "y": 54,
+      "land": [
+        28,
+        15
+      ],
+      "flag": "FLAG_JADE_FOUND_MAUVILLE_FORTREE_GORGE",
+      "blend": "gorge"
     }
   ]
 }

@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters.
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB51 are used, 0xB50 is next).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB50 are used, 0xB4F is next).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -322,7 +322,15 @@ ROM, never as a ROM.
     the same place (also inside the Safari Zone, and between Littleroot and its park entrance).
   - **A place on red rock** gets `"blend": true`: run `soar_kit.py blend` before the export. It grows the red mountain round the paths
     with a wandering, scorched edge (`jade/tools/soarkit/blend.py`), always starting from `terrain_before.png`/`height_before.png`.
+  - **A place with a ground of its own** (the gorge) gets `"blend": "<name>"` and its own function in `blend.py`: it says which ground lies round the
+    map, and which of the map's tiles are drawn. Every place starts from the same "before" pictures, so the others don't change.
+    Draw the map whole up to its edge and grow only the ground outside it: leaving out tiles far from a path cut a roof in half (user, 2026-12-28:
+    "a tree tile bleeding into the house"). Look at the whole place enlarged from the air, and at the haze: `open_gaps` in `soarmap.py` must
+    cover the place, or the haze lies on it with straight edges.
   - Draw 7 tiles beyond the outermost path at the sides and 5 above and below, or the player sees cliffs stop at the map's edge.
+- **Brown rock beside water (General + Fortree, the gorge):** banks 379 N, 121 S, 378 W, 380 E, corners 372 370 388 386, inside 180 116 137. Rock that
+  looks down on rock uses the inner tiles (124, 117, 125), rock over grass the outer ones (145, 114, 122). Stairs need plain cliff on both sides, never
+  a corner (user, 2026-12-28). A house, door and water are Route 119's own tiles; a house stands with its door row on plain ground.
 - **Red rock (General + Lavaridge), how cliffs join (user, 2026-12-28: tiles were wrong "where 2 elevations meet"):**
   - Three heights never meet in one point. Beside a terrace the rock is one step higher, and its own cliff runs one row further up,
     so joints are inside corners (634 over 635, 632 over 636). A cliff face never stands next to a face of another height.

@@ -185,6 +185,10 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **What changed from the first attempt:** Claude Design no longer picks metatile ids. It paints two pictures, 1 px per cell:
   terrain (29 kinds) and height (0-3). `jade/tools/soarkit/soarkit.js` picks the tiles; the importer runs the same file.
 - **Made because Emerald has none:** 11 in-between terrains (scorched ground, three screes, ash grass, dry grass, tufted sand,
+- **Area D is in the game (G25-i), 2026-12-28, full suite 6,041 passed, 0 failed:** the Mauville-Fortree Gorge, `MauvilleFortreeGorge` (40x134, one map, at 288,54 on the
+  soaring map) and `MauvilleFortreeGorgeHouse`, the empty cottage by the spring lake for the user's quest person. `soar_kit.py blend` learned its ground
+  (`gorge` in `blend.py`). Captures: `jade.py shot holiday jade/tools/shot/gorge.txt`. Scripts in `out/drafts/area_d/` (only on this PC; change `plan.py`, not
+  the map by hand). No wild Pokémon, people or items yet (free spots in ROADMAP G25-i). Next areas: E, C, F. Next free flag going down: 0xB4F.
   three rock blends, dusty and singed trees) and ragged edges for every terrain, so any two can meet.
 - **Seams are checked:** the audit refuses straight runs of 10 cells, slanted runs of 16 steps, terrains that need a step
   between them, and open ground behind walkable ground.
