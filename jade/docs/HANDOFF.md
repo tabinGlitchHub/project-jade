@@ -19,7 +19,27 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); built, not committed, not playtested by the user
+## Session 2026-12-28 (latest): story quests in the log (G19-g) and the five quest givers' quests (G25-d/e); built, NOT committed, not playtested by the user
+
+Nothing of this is committed. Other sessions share the tree: commit only these hunks, and message the "Soaring map
+redesign handoff" session before committing to main (this work uses flags 0xB38-0xB3F, below the hidden places' 0xB41-0xB45).
+
+- **Story scenes in the log (G19-g, flow 85):** `QUEST_ZORUA_2`..`_8` and `QUEST_JADE_THETA_1`..`_4` (ids 75-85) read only
+  `VAR_JADE_ROGUE_ZORUA` / `VAR_JADE_THETA`. Capture `jade/tools/shot/quests_story.txt` on the `quests` boot.
+- **The five quest givers' quests (G25-d/e, flow 85, QUEST_DRAFTS §6):** Still hiding (86), The pond sketchbook (87),
+  The ball that wouldn't close (88), Letters in bottles (89), The wave that went back (90).
+  - Files: `data/scripts/jade_givers.inc`, `src/jade_givers.c` + `include/jade_givers.h` (step triggers chained in
+    `src/jade_rogue_reports.c`), map objects and OnTransition calls on Route 101/104/109/116/118, Oldale, Dewford, Pacifidlog,
+    Rustboro House4, Slateport House2, Mauville House3; 4 key items 931-934 with icons; pebble sprite
+    `OBJ_EVENT_GFX_JADE_PEBBLE`; `FLAG_DAILY_JADE_SKETCH` (was `FLAG_UNUSED_0x923`); flags 0xB38-0xB3F.
+  - Boot `play --givers` (44); warps `Debug_EventScript_JadeGiversTo*` in `data/scripts/debug.inc`.
+  - Captures `jade/tools/shot/givers_hiding.txt`, `_sketch`, `_openball`, `_openball_home`, `_bottles`, `_wave`: all five
+    run start to finish. Tests: 2 new in `test/jade_quests.c` (15 pass). Full `check` 2026-12-28: 6082 passed; 2 failed: the brother's letter description (1 px too wide, since fixed, `test/text.c` passes) and `test/jade_soar.c:127` (area F's Sandbanks landing x 28 vs 26, the soaring session's uncommitted work, told).
+  - Claude's choices (ROADMAP G25-d): Splash Plate instead of a Water TM, Nosepass gift under rule P-2, Big Pearl every
+    night after the quest, pebble sprite, letter key items.
+- **Desk list:** reload the quests page (quests.json changed); play `--givers`; still from before: `--tree`, `--omen`.
+
+## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); committed and pushed (e94ddb9079), not playtested by the user
 
 The user picked these three from QUEST_DRAFTS.md (§3, §2, §1). All three are uncommitted, and other sessions share the tree.
 Commit only these hunks, and message the "Soaring map redesign handoff" session before committing to main.
@@ -206,10 +226,11 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **Area C is in the game (G25-k), 2026-12-28, committed and pushed the same day, not playtested by the user:** the Littleroot-Slateport Coast (two joined maps) and the Sky Island with a small cave, whose
   landing and picture on the soaring map appear once the player has surfed into its shadow (`src/jade_sky_isle.c`, `data/scripts/jade_sky_isle.inc`). Full suite: 6,075 passed, 0 failed.
   Captures: `jade.py shot holiday jade/tools/shot/coast.txt`. The island's tileset is made by `jade/art/drafts/sky_isle/make_isle.py` from `plan.json` (`out/drafts/area_c/k/isle_plan.py` draws the plan, `out/drafts/area_c/isle2.py` puts it into the game); the maps' drawing scripts are in `out/drafts/area_c/`
-  (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-k). Next: area F, then the legendary quests G19-k can start.
-- **Area F is a draft (G25-l), 2026-12-28, waiting for the user's word:** four self-contained places in the sea south of Routes 118 and 123: a dune atoll (soaring corner 290,213), a
-  wooded ring with a landlocked lagoon (360,240), a rock island for the G19-k cave mouth (432,246) and sandbanks (494,245). Drawings and scripts in `out/drafts/area_f/` (git-ignored): `isles.py`
-  draws the maps, `dune.py` the new raised-sand tiles (palette 5; south faces are meant as ledges to jump down), which still need their own secondary tileset with Mossdeep's round trees.
+  (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-k). Area F is below.
+- **Area F is in the game (G25-l), 2026-12-28, committed and pushed the same day, not playtested by the user:** the Mauville-Slateport Dunes and Lagoon, the Pacifidlog-Lilycove Rock and Sandbar, four small places
+  in the sea south of Routes 118 and 123, each with its own "???" landing. New raised-sand tiles (`gTileset_Dunes`, `jade/art/drafts/dunes/`). Full suite: 6,078 passed, 0 failed.
+  Captures: `jade.py shot holiday jade/tools/shot/isles.txt`. Drawing scripts in `out/drafts/area_f/` (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-l).
+  All six areas are done. The Rock has the cave for G19-k §7a (`AtlasLair`, two rooms, opens after the three Regis; flow 60). Captures: `jade/tools/shot/atlas_lair.txt`. Its second room is empty: Regigigas and the quest entry aren't built.
 - **The Weather Tail (G19-n), 2026-12-28, built, committed and pushed the same day, not playtested by the user:** Treecko Village's story with the user's changes
   (Castform stays, no battle, forecast for a random area that the Castform can change once). Flow 85, `design/TREECKO_VILLAGE.md`, `play --weathertail` (boot 43),
   `test/jade_weather_tail.c`. The five rooms are dens of their own now (`gTileset_TreeckoHut`, drawn by `jade/art/drafts/treecko_hut/make_hut.py export`; captures

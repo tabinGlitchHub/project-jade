@@ -1726,6 +1726,46 @@
       "y": 11,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_MAUVILLE_SLATEPORT_DUNES",
+      "name": "MAUVILLE-SLATEPORT DUNES",
+      "x": 9,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MAUVILLE_SLATEPORT_LAGOON",
+      "name": "MAUVILLE-SLATEPORT LAGOON",
+      "x": 11,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_PACIFIDLOG_LILYCOVE_ROCK",
+      "name": "PACIFIDLOG-LILYCOVE ROCK",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_PACIFIDLOG_LILYCOVE_SANDBANKS",
+      "name": "PACIFIDLOG-LILYCOVE SANDBAR",
+      "x": 15,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ATLAS_LAIR",
+      "name": "ATLAS' LAIR",
+      "x": 13,
+      "y": 8,
+      "width": 1,
+      "height": 1
     }
   ]
 }

@@ -1,0 +1,329 @@
+# The four places of area F (G25-l): landings, a jump off a dune, the lagoon, and the air above in all seasons. Boot: holiday.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; JadeSoar_DebugPartnerInParty(); SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_DUNES), MAP_NUM(MAP_MAUVILLE_SLATEPORT_DUNES), WARP_ID_NONE, 33, 35); DoWarp(); }
+440 dump a_land
+450 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_DUNES), MAP_NUM(MAP_MAUVILLE_SLATEPORT_DUNES), WARP_ID_NONE, 30, 16); DoWarp(); }
+740 dump a_top
+750 hold DPAD_DOWN
+751 hold DPAD_DOWN
+752 hold DPAD_DOWN
+753 hold DPAD_DOWN
+754 hold DPAD_DOWN
+755 hold DPAD_DOWN
+756 hold DPAD_DOWN
+757 hold DPAD_DOWN
+758 hold DPAD_DOWN
+759 hold DPAD_DOWN
+760 hold DPAD_DOWN
+761 hold DPAD_DOWN
+762 hold DPAD_DOWN
+763 hold DPAD_DOWN
+764 hold DPAD_DOWN
+765 hold DPAD_DOWN
+766 hold DPAD_DOWN
+767 hold DPAD_DOWN
+768 hold DPAD_DOWN
+769 hold DPAD_DOWN
+770 hold DPAD_DOWN
+771 hold DPAD_DOWN
+772 hold DPAD_DOWN
+773 hold DPAD_DOWN
+774 hold DPAD_DOWN
+775 hold DPAD_DOWN
+776 hold DPAD_DOWN
+777 hold DPAD_DOWN
+778 hold DPAD_DOWN
+779 hold DPAD_DOWN
+780 hold DPAD_DOWN
+781 hold DPAD_DOWN
+782 hold DPAD_DOWN
+783 hold DPAD_DOWN
+784 hold DPAD_DOWN
+785 hold DPAD_DOWN
+786 hold DPAD_DOWN
+787 hold DPAD_DOWN
+788 hold DPAD_DOWN
+789 hold DPAD_DOWN
+790 dump a_jump
+850 dump a_down
+860 hold DPAD_UP
+861 hold DPAD_UP
+862 hold DPAD_UP
+863 hold DPAD_UP
+864 hold DPAD_UP
+865 hold DPAD_UP
+866 hold DPAD_UP
+867 hold DPAD_UP
+868 hold DPAD_UP
+869 hold DPAD_UP
+870 hold DPAD_UP
+871 hold DPAD_UP
+872 hold DPAD_UP
+873 hold DPAD_UP
+874 hold DPAD_UP
+875 hold DPAD_UP
+876 hold DPAD_UP
+877 hold DPAD_UP
+878 hold DPAD_UP
+879 hold DPAD_UP
+880 hold DPAD_UP
+881 hold DPAD_UP
+882 hold DPAD_UP
+883 hold DPAD_UP
+884 hold DPAD_UP
+885 hold DPAD_UP
+886 hold DPAD_UP
+887 hold DPAD_UP
+888 hold DPAD_UP
+889 hold DPAD_UP
+890 hold DPAD_UP
+891 hold DPAD_UP
+892 hold DPAD_UP
+893 hold DPAD_UP
+894 hold DPAD_UP
+895 hold DPAD_UP
+896 hold DPAD_UP
+897 hold DPAD_UP
+898 hold DPAD_UP
+899 hold DPAD_UP
+900 hold DPAD_UP
+901 hold DPAD_UP
+902 hold DPAD_UP
+903 hold DPAD_UP
+904 hold DPAD_UP
+905 hold DPAD_UP
+906 hold DPAD_UP
+907 hold DPAD_UP
+908 hold DPAD_UP
+909 hold DPAD_UP
+930 dump a_back
+940 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_DUNES), MAP_NUM(MAP_MAUVILLE_SLATEPORT_DUNES), WARP_ID_NONE, 37, 29); DoWarp(); }
+1230 dump a_pool
+1240 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_DUNES), MAP_NUM(MAP_MAUVILLE_SLATEPORT_DUNES), WARP_ID_NONE, 22, 33); DoWarp(); }
+1530 dump a_dune3
+1540 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 17); DoWarp(); }
+1830 dump b_land
+1840 hold DPAD_UP
+1841 hold DPAD_UP
+1842 hold DPAD_UP
+1843 hold DPAD_UP
+1844 hold DPAD_UP
+1845 hold DPAD_UP
+1846 hold DPAD_UP
+1847 hold DPAD_UP
+1848 hold DPAD_UP
+1849 hold DPAD_UP
+1850 hold DPAD_UP
+1851 hold DPAD_UP
+1852 hold DPAD_UP
+1853 hold DPAD_UP
+1854 hold DPAD_UP
+1855 hold DPAD_UP
+1856 hold DPAD_UP
+1857 hold DPAD_UP
+1858 hold DPAD_UP
+1859 hold DPAD_UP
+1860 hold DPAD_UP
+1861 hold DPAD_UP
+1862 hold DPAD_UP
+1863 hold DPAD_UP
+1864 hold DPAD_UP
+1865 hold DPAD_UP
+1866 hold DPAD_UP
+1867 hold DPAD_UP
+1868 hold DPAD_UP
+1869 hold DPAD_UP
+1870 hold DPAD_UP
+1871 hold DPAD_UP
+1872 hold DPAD_UP
+1873 hold DPAD_UP
+1874 hold DPAD_UP
+1875 hold DPAD_UP
+1876 hold DPAD_UP
+1877 hold DPAD_UP
+1878 hold DPAD_UP
+1879 hold DPAD_UP
+1880 hold DPAD_UP
+1881 hold DPAD_UP
+1882 hold DPAD_UP
+1883 hold DPAD_UP
+1884 hold DPAD_UP
+1885 hold DPAD_UP
+1886 hold DPAD_UP
+1887 hold DPAD_UP
+1888 hold DPAD_UP
+1889 hold DPAD_UP
+1890 hold DPAD_UP
+1891 hold DPAD_UP
+1892 hold DPAD_UP
+1893 hold DPAD_UP
+1894 hold DPAD_UP
+1895 hold DPAD_UP
+1896 hold DPAD_UP
+1897 hold DPAD_UP
+1898 hold DPAD_UP
+1899 hold DPAD_UP
+1900 hold DPAD_UP
+1901 hold DPAD_UP
+1902 hold DPAD_UP
+1903 hold DPAD_UP
+1904 hold DPAD_UP
+1905 hold DPAD_UP
+1906 hold DPAD_UP
+1907 hold DPAD_UP
+1908 hold DPAD_UP
+1909 hold DPAD_UP
+1910 hold DPAD_UP
+1911 hold DPAD_UP
+1912 hold DPAD_UP
+1913 hold DPAD_UP
+1914 hold DPAD_UP
+1915 hold DPAD_UP
+1916 hold DPAD_UP
+1917 hold DPAD_UP
+1918 hold DPAD_UP
+1919 hold DPAD_UP
+1920 hold DPAD_UP
+1921 hold DPAD_UP
+1922 hold DPAD_UP
+1923 hold DPAD_UP
+1924 hold DPAD_UP
+1925 hold DPAD_UP
+1926 hold DPAD_UP
+1927 hold DPAD_UP
+1928 hold DPAD_UP
+1929 hold DPAD_UP
+1950 dump b_stairs
+1960 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 27); DoWarp(); }
+2250 dump b_islet
+2260 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 12, 28); DoWarp(); }
+2550 dump b_grove
+2560 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 25, 39); DoWarp(); }
+2850 dump b_south
+2860 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 8); DoWarp(); }
+3150 dump b_north
+3160 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 28, 29); DoWarp(); }
+3450 dump c_land
+3460 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 30, 20); DoWarp(); }
+3750 dump c_top
+3760 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 17, 20); DoWarp(); }
+4050 dump c_dots
+4060 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 37, 25); DoWarp(); }
+4350 dump c_dots2
+4360 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 33, 26); DoWarp(); }
+4650 hold DPAD_UP
+4651 hold DPAD_UP
+4652 hold DPAD_UP
+4653 hold DPAD_UP
+4654 hold DPAD_UP
+4655 hold DPAD_UP
+4656 hold DPAD_UP
+4657 hold DPAD_UP
+4658 hold DPAD_UP
+4659 hold DPAD_UP
+4660 hold DPAD_UP
+4661 hold DPAD_UP
+4662 hold DPAD_UP
+4663 hold DPAD_UP
+4664 hold DPAD_UP
+4665 hold DPAD_UP
+4666 hold DPAD_UP
+4667 hold DPAD_UP
+4668 hold DPAD_UP
+4669 hold DPAD_UP
+4670 hold DPAD_UP
+4671 hold DPAD_UP
+4672 hold DPAD_UP
+4673 hold DPAD_UP
+4674 hold DPAD_UP
+4675 hold DPAD_UP
+4676 hold DPAD_UP
+4677 hold DPAD_UP
+4678 hold DPAD_UP
+4679 hold DPAD_UP
+4680 hold DPAD_UP
+4681 hold DPAD_UP
+4682 hold DPAD_UP
+4683 hold DPAD_UP
+4684 hold DPAD_UP
+4685 hold DPAD_UP
+4686 hold DPAD_UP
+4687 hold DPAD_UP
+4688 hold DPAD_UP
+4689 hold DPAD_UP
+4690 hold DPAD_UP
+4691 hold DPAD_UP
+4692 hold DPAD_UP
+4693 hold DPAD_UP
+4694 hold DPAD_UP
+4695 hold DPAD_UP
+4696 hold DPAD_UP
+4697 hold DPAD_UP
+4698 hold DPAD_UP
+4699 hold DPAD_UP
+4700 hold DPAD_UP
+4701 hold DPAD_UP
+4702 hold DPAD_UP
+4703 hold DPAD_UP
+4704 hold DPAD_UP
+4705 hold DPAD_UP
+4706 hold DPAD_UP
+4707 hold DPAD_UP
+4708 hold DPAD_UP
+4709 hold DPAD_UP
+4710 hold DPAD_UP
+4711 hold DPAD_UP
+4712 hold DPAD_UP
+4713 hold DPAD_UP
+4714 hold DPAD_UP
+4715 hold DPAD_UP
+4716 hold DPAD_UP
+4717 hold DPAD_UP
+4718 hold DPAD_UP
+4719 hold DPAD_UP
+4740 dump c_step
+4750 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 18, 28); DoWarp(); }
+5040 dump d_land
+5050 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 60, 34); DoWarp(); }
+5340 dump d_east
+5350 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 54, 14); DoWarp(); }
+5640 dump d_north
+5650 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 38, 43); DoWarp(); }
+5940 dump d_south
+5950 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 60, 29); DoWarp(); }
+6240 dump d_top
+6250 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_DUNES), MAP_NUM(MAP_MAUVILLE_SLATEPORT_DUNES), WARP_ID_NONE, 33, 35); DoWarp(); }
+6540 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+6980 dump air_a_summer
+6990 key B
+7002 hold DPAD_LEFT
+7403 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 17); DoWarp(); }
+7693 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+8133 dump air_b_summer
+8143 key B
+8155 hold DPAD_LEFT
+8556 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 4;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 17); DoWarp(); }
+8846 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+9286 dump air_b_winter
+9296 key B
+9308 hold DPAD_LEFT
+9709 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 3;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 17); DoWarp(); }
+9999 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+10439 dump air_b_autumn
+10449 key B
+10461 hold DPAD_LEFT
+10862 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 1;  SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_SLATEPORT_LAGOON), MAP_NUM(MAP_MAUVILLE_SLATEPORT_LAGOON), WARP_ID_NONE, 29, 17); DoWarp(); }
+11152 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+11592 dump air_b_spring
+11602 key B
+11614 hold DPAD_LEFT
+12015 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_ROCK), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_ROCK), WARP_ID_NONE, 28, 29); DoWarp(); }
+12305 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+12745 dump air_c_summer
+12755 key B
+12767 hold DPAD_LEFT
+13168 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void JadeSoar_DebugPartnerInParty(void); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2;  SetWarpDestination(MAP_GROUP(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), MAP_NUM(MAP_PACIFIDLOG_LILYCOVE_SANDBANKS), WARP_ID_NONE, 18, 28); DoWarp(); }
+13458 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+13898 dump air_d_summer
+13908 key B
+13920 hold DPAD_LEFT
+14321 exit

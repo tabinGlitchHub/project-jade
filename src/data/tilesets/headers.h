@@ -558,6 +558,17 @@ const struct Tileset gTileset_SkyIsle =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Dunes =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Dunes,
+    .palettes = gTilesetPalettes_Dunes,
+    .metatiles = gMetatiles_Dunes,
+    .metatileAttributes = gMetatileAttributes_Dunes,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_GenericBuilding =
 {
     .isCompressed = TRUE,

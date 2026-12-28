@@ -746,3 +746,5 @@ gSpecials::
 	def_special JadeForecast_GetState
 	def_special JadeForecast_Change
 	def_special IsWeatherChangeComplete
+	def_special JadeAtlasLair_HasCaughtRegis
+	def_special JadeAtlasLair_IsPartyRight

@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 is next).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 is next; 0xB40 to 0xB38 are taken).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -327,6 +327,8 @@ ROM, never as a ROM.
     the same place (also inside the Safari Zone, and between Littleroot and its park entrance).
   - **A place on red rock** gets `"blend": true`: run `soar_kit.py blend` before the export. It grows the red mountain round the paths
     with a wandering, scorched edge (`jade/tools/soarkit/blend.py`), always starting from `terrain_before.png`/`height_before.png`.
+  - **Small islands in open water** get `"blend": "isles"` (G25-l): all but the open sea is drawn from their maps, and islets the kit had
+    painted under or beside them go.
   - **A place with a ground of its own** (the gorge) gets `"blend": "<name>"` and its own function in `blend.py`: it says which ground lies round the
     map, and which of the map's tiles are drawn. Every place starts from the same "before" pictures, so the others don't change.
     Draw the map whole up to its edge and grow only the ground outside it: leaving out tiles far from a path cut a roof in half (user, 2026-12-28:
@@ -357,6 +359,13 @@ ROM, never as a ROM.
   - Mossdeep's round trees, where two overlap on a slant: in shallows 805 (lower right of the upper + upper left of the lower) and 804 (the other slant), on grass 854
     and 853, on sand 854. A rock on grass takes 104 105 106 (top), 112 114 (sides), 120 122 (lower corners);
     128 to 130, 136, 138, 144 and 146 are the same on sand. Shallows stay 2 tiles off white rock ridges, or the sea's hard corners show (G25-k).
+  - **Raised sand** (`gTileset_Dunes`, G25-l): `jade/art/drafts/dunes/make_dunes.py OUT_DIR` makes the tileset and the blocks of the three maps that use it from
+    `plan.json` (dune: 1 low, 2 a second one on top). `dune.py` paints a tile from its 3x3 neighbours, in palette 5's four sand tones. A front is
+    `MB_JUMP_SOUTH` only where the tile below is free: the jump doesn't check where it lands. A grass rim (metatile 2) over lower ground needs its collision bit.
+  - **Tinted rocks** (same tileset): the brown rock's seven colours are only in palette 3 (numbers 8 to 14), so the game's own rock tiles in another palette
+    give a rock of any colour. They stand on rock ground (the tile's lower layer becomes 113). `tint` rectangles in `plan.json`, colours in `TINTS`. Palette 12 (in some tilesets also 11 or 6) belongs to the seasons' trees.
+  - **Braille walls belong in caves (user, 2026-12-28), never on a cliff outdoors:** carved dots in smooth stone, three tiles wide (Cave 565 under 553), each tile
+    with the script. `AtlasLair` is the pattern for a wall that becomes a door. A line fits 14 letters, a window four lines; the rest is cut off without a warning.
 - **Colours of the soaring map:** `gba_quantize` has 15 palettes for the whole region. Common colours count more (`MAJOR`), reds more still
   (`RED`, for the roofs), and near-equal shades of one common colour are drawn the same (`same_shades`), so forests show no squares.
 
