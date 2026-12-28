@@ -1,5 +1,6 @@
 #include "global.h"
 #include "jade_game_options.h"
+#include "jade_quests.h"
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -264,6 +265,7 @@ static void CallCallbacks(void)
 
 void SetMainCallback2(MainCallback callback)
 {
+    JadeQuests_ForgetBoxes(); // Project Jade (G19-a)
     gMain.callback2 = callback;
     gMain.state = 0;
 }

@@ -872,8 +872,9 @@ static bool32 ShouldFieldEffectBeFogBlended(u8 *script)
 void FieldEffectScript_LoadFadedPalette(u8 **script)
 {
     struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
+    bool32 isLoaded = IndexOfSpritePaletteTag(palette->tag) != 0xFF;
     u32 paletteSlot = LoadSpritePalette(palette);
-    if (paletteSlot < 16)
+    if (paletteSlot < 16 && !isLoaded)
         JadeSeason_ApplyToPalettes(OBJ_PLTT_ID(paletteSlot), 16, FALSE); // Project Jade (goal 27): rustling grass
     (*script) += 4;
     SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
@@ -883,8 +884,9 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
 
 void FieldEffect_LoadFadedPalette(struct SpritePalette *palette, enum ColorMapType colorMap)
 {
+    bool32 isLoaded = IndexOfSpritePaletteTag(palette->tag) != 0xFF;
     u32 paletteSlot = LoadSpritePalette(palette);
-    if (paletteSlot < 16)
+    if (paletteSlot < 16 && !isLoaded)
         JadeSeason_ApplyToPalettes(OBJ_PLTT_ID(paletteSlot), 16, FALSE); // Project Jade (goal 27): rustling grass
     SetPaletteColorMapType(paletteSlot + 16, colorMap);
     UpdateSpritePaletteWithWeather(paletteSlot, TRUE);

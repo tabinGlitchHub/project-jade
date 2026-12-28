@@ -878,6 +878,13 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   the end). After editing quests.json by hand, the user reloads the page if it is open. Condition kinds the engine
   knows are in `compile_cond` (`quest_apply.py`); free-text ("other") conditions it knows are the `CUSTOM` list;
   anything else becomes "a script finishes it" and `quests check` says so.
+- **Quest checks must stay cheap (user, 2026-12-28: severe overworld lag):** the field looks at the quests all the time. Each "owns this
+  Mega Stone" check read all 420 PC places, for every stone, at every step and every 16 frames: 12 to 13 frozen frames each time, standing still
+  too. Now what the PC and party hold is read once (`ReadBoxes`) and kept until a script ends or a new screen opens (`JadeQuests_ForgetBoxes`,
+  called by `SetMainCallback2`), and 4 quests are checked per frame. Never read the PC boxes from code that runs per frame or per step.
+  `test/jade_quests.c` fails if, with a full PC, a step's check takes more than 1/8 of a frame or the one-time read more than one.
+  To go through whole boxes use `GetBoxMonSpeciesAndItem` (`src/pokemon.c`): `GetBoxMonData` decrypts and encrypts the whole Pokémon
+  for each question, about 1,100 cycles.
 - **Engine** (`src/jade_quests.c`): state in SaveBlock1's `jadeQuests` (appended, 252 B). Hooks:
   `JadeQuests_OnTalk` (field_control_avatar.c, both places that set `gSpecialVar_LastTalked`), `JadeQuests_OnStep`,
   `JadeQuests_OnScriptEnd` (script.c), `JadeQuests_FieldUpdate` and `JadeQuests_HidePopup` (overworld.c,

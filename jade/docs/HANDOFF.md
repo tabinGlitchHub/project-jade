@@ -134,6 +134,11 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   hollow with a small cave room, meadow, clearing (names and free spots: ROADMAP G25-g). Tried in the game: landings from "???", the cave
   in and out, the winter ice, planting a berry. Full suite 6,034 passed, 0 failed. No wild Pokémon, people or items in them yet: ask the user first. Next free flag
   going down: 0xB51. Next areas, one by one: A, D, E, C, F (G25-h).
+- **Overworld lag fixed (user's report on `--megastones`), committed and pushed 2026-12-28, not playtested by the user:** the quest checks read the whole
+  PC for each Mega Stone (KNOWLEDGE.md "Quest checks must stay cheap"). Measured on Route 120 and in every weather on Route 102: from about 88 of
+  120 frames lost to none on Route 120, at most single dropped frames elsewhere (rain, snow, a wild Pokémon appearing). Also faster: season trees
+  (same picture on every square of 4 maps in 4 seasons) and the rustling grass's colours. Full suite, together with the hidden places and the
+  rogue reports: 6,041 passed, 0 failed (2026-12-28).
 - **Layout check (user's rule, 2026-12-28):** run `jade/tools/layout_check.py` on every map that is drawn, and look at what it lists. The hits
   still listed on Routes 107, 117 and 122 (sandbars, houses, fences) were looked at and are fine.
 - **Soaring colours:** `gba_quantize` changed (common colours the same everywhere, KNOWLEDGE.md); all four seasons are exported with it.

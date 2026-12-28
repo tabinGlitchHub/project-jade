@@ -34,6 +34,8 @@ flowchart TD
 - **Trees:** `DrawMetatileAt` (`src/field_camera.c`) asks `JadeSeason_ChangeMetatile`, which gives some trees another palette. Palette 12 is
   free in every tileset with these trees, a second one (11 or 6) in Petalburg's, Lilycove's, Dewford's, Sootopolis's and Rustboro's.
   The other tilesets have two tree colours instead of three. A new tileset that uses palette 12 must be left out by hand.
+- **Keep it fast:** `JadeSeason_ChangeMetatile` runs for 16 squares in one frame at every step. It looks each tree up once per square, and
+  tile numbers go through a table (`sTreeParts`).
 - A tree's colour comes from its place on its own map (`HashPlace`), so it is the same however the player arrives.
 - **Petals and leaves:** four ground tiles on the general tileset's unused tiles 490 to 493, more of them beside trees.
 - **Snow on roofs:** `jade/tools/seasons_gfx.py` repaints roof tiles with the whites of their own palette and writes

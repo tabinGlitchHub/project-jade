@@ -15,7 +15,7 @@ Tests `test/jade_quests.c`, `test/jade_quest_npcs.c`. Try it: `play --quests` (p
 flowchart TD
     JSON["jade/input/quests.json<br/>(the quest page)"] --> APPLY["jade.py quests apply<br/>src/data/jade_quests.h"]
     APPLY --> EVAL
-    HOOKS["every 16 frames on the map, or at once after<br/>a script ends, a step, a talk (DoCB1_Overworld)"] --> EVAL{"each quest"}
+    HOOKS["4 quests per frame on the map (all of them in about 18 frames),<br/>or all at once after a script ends or a quest changes (DoCB1_Overworld)"] --> EVAL{"each quest"}
     EVAL -->|"not taken, unlocked"| GIVER{"giver?"}
     GIVER -->|"none (Main chapters)"| TAKE["taken: NEW QUEST pop-up"]
     GIVER -->|"an NPC"| TALK{"a talk with it ended?"}
