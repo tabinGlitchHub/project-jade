@@ -114,17 +114,8 @@ static u8 GetPokenavMainMenuType(void)
     return menuType;
 }
 
-// Project Jade (G19-a): QUESTS leaves the PokéNav for the quest log, which comes back to it with the cursor there.
-static EWRAM_DATA bool8 sOpenQuestLog = FALSE;
+// Project Jade (G19-a): QUESTS opens the quest log page (src/pokenav_quests.c), which comes back with the cursor there.
 static EWRAM_DATA bool8 sCursorOnQuests = FALSE;
-
-bool32 Pokenav_TakeOpenQuestLog(void)
-{
-    bool32 open = sOpenQuestLog;
-
-    sOpenQuestLog = FALSE;
-    return open;
-}
 
 void Pokenav_SetCursorOnQuests(void)
 {
@@ -300,9 +291,9 @@ static u32 HandleMainMenuInput(struct Pokenav_Menu *menu)
                 return POKENAV_MENU_FUNC_NO_RIBBON_WINNERS;
             }
         case POKENAV_MENUITEM_QUESTS:
-            sOpenQuestLog = TRUE;
-            PlaySE(SE_SELECT);
-            return POKENAV_MENU_FUNC_EXIT;
+            menu->helpBarIndex = HELPBAR_QUESTS_LIST;
+            SetMenuIdAndCB(menu, POKENAV_QUESTS);
+            return POKENAV_MENU_FUNC_OPEN_FEATURE;
         case POKENAV_MENUITEM_SWITCH_OFF:
             return POKENAV_MENU_FUNC_EXIT;
         }

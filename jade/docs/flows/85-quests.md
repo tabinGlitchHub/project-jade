@@ -4,7 +4,7 @@ G19-a (the engine and the log) and G19-i (the user's own first quests). **Built 
 Written on the quest page (`jade.py quests` → `jade/input/quests.json`); `jade.py quests apply` (`jade/tools/quest_apply.py`)
 writes `include/constants/jade_quests.h` (QUEST_* = the quest's place in the file, kept in `jade/data/quest_ids.json`:
 reordering is refused, since the number is the save slot) and `src/data/jade_quests.h` (the conditions compiled).
-Engine `src/jade_quests.c`, log `src/jade_quest_log.c`, the user's quests' people `src/jade_quest_npcs.c`.
+Engine `src/jade_quests.c`, log `src/pokenav_quests.c` (a PokéNav page, G19-o), the user's quests' people `src/jade_quest_npcs.c`.
 Tests `test/jade_quests.c`, `test/jade_quest_npcs.c`. Try it: `play --quests` (pop-ups, PokéNav QUESTS, the log),
 `play --karp`, `play --daycare`. Captures: `shot quests jade/tools/shot/quests.txt`, `shot karp jade/tools/shot/karp.txt`,
 `shot daycare jade/tools/shot/daycare.txt`.
@@ -27,15 +27,26 @@ flowchart TD
     STAGE -->|"fail conditions met"| FAIL["restart the stage or quest, or failed;<br/>QUEST FAILED pop-up"]
     NEXT -->|"last stage done"| DONE["QUEST / REQUEST COMPLETE pop-up<br/>repeatable: again after its cooldown days"]
     POP["pop-ups only once the player has the PokéNav,<br/>after the map name, hidden while a script runs"]
-    LOG["PokéNav > QUESTS: MAIN / SIDE / REQUESTS tabs (L/R),<br/>A: the quest's page, START: track it"] --> TRACK["the tracked objective in the start menu's bottom bar"]
+    LOG["PokéNav > QUESTS, a page like MATCH CALL in jade (G19-o):<br/>MAIN / SIDE / REQUESTS tabs (L/R),<br/>A: the quest's page, START: track it"] --> TRACK["the tracked objective in the start menu's bottom bar"]
+    TRACK --> MAPFLAG["a blinking flag on its stage's place in the town, fly and PokéNav maps;<br/>the PokéNav box shows the objective there (G19-p)"]
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class JSON,APPLY,HOOKS,EVAL,GIVER,TAKE,TALK,UNLOGGED,SCRIPT,STAGE,NEXT,FAIL,DONE,POP,LOG,TRACK done
+    class JSON,APPLY,HOOKS,EVAL,GIVER,TAKE,TALK,UNLOGGED,SCRIPT,STAGE,NEXT,FAIL,DONE,POP,LOG,TRACK,MAPFLAG done
 ```
 
 - **Save** (said to the user): `struct JadeQuestSave` (252 B) appended to SaveBlock1: a state byte per quest (status, stage),
   unseen bits, the tracked quest, a step counter and 8 timers. Room for 192 quests. A save from before it loads all
   zero; the first update then catches the quests up **silently** (no pop-ups for what was done long ago).
+- **The map flag** (G19-p): `quest_apply.py` gives each stage the map section of its first map pointer (`MAPSEC_NONE` without one); `JadeQuests_GetTrackedMapSec()` reads it for the tracked quest. `CreateRegionMapQuestFlag()` (`src/region_map.c`, after the player icon) puts a blinking pennant on the section's middle square in the fly map, the town map (`field_region_map.c`) and the PokéNav map (`pokenav_region_map.c`, which also prints the objective in its info box). Captures: `shot quests jade/tools/shot/quest_flag.txt`, `quest_flag_info.txt`, `quest_flag_fly.txt`.
+- **The log page** (G19-o, `src/pokenav_quests.c`): menu id `POKENAV_QUESTS`, header `POKENAV_GFX_QUESTS_MENU` (kept
+  after the other headers so their numbers stay), help bar texts `HELPBAR_QUESTS_*`. Graphics from
+  `jade/tools/quests_pokenav_gfx.py` (Match Call's frame and list in jade, the header's letters from the other headers).
+  The list is the PokéNav's own (`CreatePokenavList`: an item is a quest id); the flag and dot are drawn by its icon
+  function; a quest's page and an empty tab's message are a window on BG1 over the list. Capture:
+  `shot quests jade/tools/shot/quests_page.txt`.
+- **Dots after QUESTS** (fixed 2026-12-28): the old log left the PokéNav and came back; `InitWindows` then left BG1's
+  window buffer NULL, and `AddWindow` gave BG1 an empty tilemap. `SetWindowBgTilemapBufferOwnedElsewhere` (`src/window.c`)
+  keeps a screen's own buffer; the main menu's description window and the quest page call it.
 - **Script commands** (`asm/macros/event.inc`): `quest_start`, `quest_advance`, `quest_setstage`, `quest_complete`,
   `quest_fail`, `quest_getstate` and `quest_getstage` (into VAR_RESULT; `QUEST_STATE_*`). Rewards are given by the
   quest's own script; the log only lists them.

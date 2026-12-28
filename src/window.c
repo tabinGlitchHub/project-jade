@@ -20,6 +20,14 @@ static void DummyWindowBgTilemap(void)
 
 }
 
+// Project Jade: the BG's tilemap buffer belongs to its screen. AddWindow then keeps it instead of giving the BG a new,
+// empty one when InitWindows ran before the screen set that buffer (the PokéNav back from the quest log, G19-a).
+void SetWindowBgTilemapBufferOwnedElsewhere(u32 bg)
+{
+    if (gWindowBgTilemapBuffers[bg] == NULL)
+        gWindowBgTilemapBuffers[bg] = DummyWindowBgTilemap;
+}
+
 bool32 InitWindowsChecked(const struct WindowTemplate *templates, s32 staticSize)
 {
     bool32 terminated;

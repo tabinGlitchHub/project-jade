@@ -116,6 +116,7 @@ struct JadeQuestStage
     const u8 *objective;
     struct JadeQuestCondBlock success;
     struct JadeQuestCondBlock fail;
+    mapsec_u8_t mapSec; // the stage's place on the region map (the quest page's map pointer), MAPSEC_NONE: none (G19-p)
 };
 
 struct JadeQuestReward
@@ -174,6 +175,7 @@ void JadeQuests_ForceStageDone(u32 quest, u32 stage); // advances only if the qu
 u32 JadeQuests_GetTracked(void);
 void JadeQuests_SetTracked(u32 quest);
 const u8 *JadeQuests_GetObjective(u32 quest);
+mapsec_u8_t JadeQuests_GetTrackedMapSec(void); // the tracked quest's current place for the region maps (G19-p)
 const u8 *JadeQuests_GetStageObjective(u32 quest, u32 stage);
 
 // Hooks
@@ -187,8 +189,6 @@ void JadeQuests_FieldUpdate(void);     // every frame the player has control (sr
 void JadeQuests_Update(bool32 silent); // checks every quest; also called by the tests
 void JadeQuests_HidePopup(void);       // the player lost control
 
-// The log (src/jade_quest_log.c)
-void CB2_JadeQuestLog(void);
-void JadeQuestLog_Open(void (*returnTo)(void));
+// The log is a PokéNav page: src/pokenav_quests.c
 
 #endif // GUARD_JADE_QUESTS_H

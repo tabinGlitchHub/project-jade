@@ -148,12 +148,16 @@ static struct Pokemon *GetBattlerShownMon(enum BattlerId battler)
 
 u32 JadeSize_GetBattlerScale(enum BattlerId battler)
 {
-    if (!JadeSize_AreOn() || gBattleSpritesDataPtr == NULL || battler >= gBattlersCount)
-        return Q_8_8(1);
-    if (gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)
-        return Q_8_8(1); // the sprite shows the doll
-    return JadeSize_BattleScale(JadeSize_Shown(GetBattlerVisualSpecies(battler),
-                                               GetMonData(GetBattlerShownMon(battler), MON_DATA_JADE_SIZE)));
+    u32 scale = Q_8_8(1);
+
+    if (gBattleSpritesDataPtr == NULL || battler >= gBattlersCount)
+        return scale;
+    if (JadeSize_AreOn() && !gBattleSpritesDataPtr->battlerData[battler].behindSubstitute) // a substitute shows the doll
+        scale = JadeSize_BattleScale(JadeSize_Shown(GetBattlerVisualSpecies(battler),
+                                                    GetMonData(GetBattlerShownMon(battler), MON_DATA_JADE_SIZE)));
+    if (IsTripleBattle()) // Project Jade (goal 28, user 2026-12-28): six Pokémon are drawn 7% smaller, so the field breathes
+        scale = (scale * 93) / 100;
+    return scale;
 }
 
 // A battler's drawn scale, and the y shift that keeps its feet where they were: the rows under the picture's drawn

@@ -1,0 +1,22 @@
+# Back from the PokéNav's QUESTS (user, 2026-12-28: dots all over the PokéNav afterwards), then the other menus. Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+630 key DPAD_DOWN
+640 key DPAD_DOWN
+650 key DPAD_DOWN
+690 key A
+800 dump b02_log
+810 key B
+1000 dump b04_back
+1010 key DPAD_UP
+1040 dump b05_up
+1050 key A
+1250 dump b06_matchcall
+1260 key B
+1450 dump b07_back2
+1460 key DPAD_UP
+1470 key DPAD_UP
+1480 key A
+1700 dump b08_map
+1710 key B
+1900 dump b09_back3
+1910 exit

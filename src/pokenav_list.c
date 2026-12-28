@@ -932,6 +932,13 @@ void PokenavList_ToggleVerticalArrows(bool32 invisible)
     list->downArrow->sInvisible = invisible;
 }
 
+// Project Jade (G19-a): the QUESTS page hides the cursor while a quest's page covers the list.
+void PokenavList_SetCursorInvisible(bool32 invisible)
+{
+    struct PokenavList *list = GetSubstructPtr(POKENAV_SUBSTRUCT_LIST);
+    list->rightArrow->invisible = invisible;
+}
+
 #undef sTimer
 #undef sOffset
 #undef sInvisible

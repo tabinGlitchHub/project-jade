@@ -6,9 +6,9 @@ static const struct JadeQuestCond sQ0_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RESCUED_BIRC
 static const struct JadeQuestCond sQ0_S2_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_POKEMON_GET, 1}};
 static const struct JadeQuestStage sQ0_Stages[] =
 {
-    {COMPOUND_STRING("Meet the neighbours next door"), {sQ0_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Save Prof. Birch on Route 101"), {sQ0_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Choose your first Pokémon"), {sQ0_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Meet the neighbours next door"), {sQ0_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
+    {COMPOUND_STRING("Save Prof. Birch on Route 101"), {sQ0_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_101},
+    {COMPOUND_STRING("Choose your first Pokémon"), {sQ0_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
 };
 
 static const struct JadeQuestCond sQ1_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_01_NEW_HOME, 0}};
@@ -17,9 +17,9 @@ static const struct JadeQuestCond sQ1_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_POKEDEX_
 static const struct JadeQuestCond sQ1_S2_Ok[] = {{JQC_VAR, 1, VAR_LITTLEROOT_TOWN_STATE, 4}};
 static const struct JadeQuestStage sQ1_Stages[] =
 {
-    {COMPOUND_STRING("Battle your rival on Route 103"), {sQ1_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Get the Pokédex from Prof. Birch"), {sQ1_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Say goodbye to Mom in Littleroot"), {sQ1_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Battle your rival on Route 103"), {sQ1_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_103},
+    {COMPOUND_STRING("Get the Pokédex from Prof. Birch"), {sQ1_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
+    {COMPOUND_STRING("Say goodbye to Mom in Littleroot"), {sQ1_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
 };
 static const struct JadeQuestReward sQ1_Items[] = {{ITEM_POKE_BALL, 5}};
 
@@ -28,8 +28,8 @@ static const struct JadeQuestCond sQ2_S0_Ok[] = {{JQC_FLAG, 0, FLAG_HIDE_PETALBU
 static const struct JadeQuestCond sQ2_S1_Ok[] = {{JQC_VAR, 1, VAR_PETALBURG_CITY_STATE, 3}};
 static const struct JadeQuestStage sQ2_Stages[] =
 {
-    {COMPOUND_STRING("Visit Dad at the Petalburg Gym"), {sQ2_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Help Wally catch his first Pokémon"), {sQ2_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit Dad at the Petalburg Gym"), {sQ2_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_CITY},
+    {COMPOUND_STRING("Help Wally catch his first Pokémon"), {sQ2_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
 };
 
 static const struct JadeQuestCond sQ3_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_03_DAD, 0}};
@@ -37,8 +37,8 @@ static const struct JadeQuestCond sQ3_S0_Ok[] = {{JQC_FLAG, 0, FLAG_HIDE_PETALBU
 static const struct JadeQuestCond sQ3_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE01_GET, 1}};
 static const struct JadeQuestStage sQ3_Stages[] =
 {
-    {COMPOUND_STRING("Help the Devon researcher in Petalburg Woods"), {sQ3_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Beat Roxanne at the Rustboro Gym"), {sQ3_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Help the Devon researcher in Petalburg Woods"), {sQ3_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_WOODS},
+    {COMPOUND_STRING("Beat Roxanne at the Rustboro Gym"), {sQ3_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
 };
 static const struct JadeQuestReward sQ3_Items[] = {{ITEM_TM_ROCK_TOMB, 1}};
 
@@ -48,9 +48,9 @@ static const struct JadeQuestCond sQ4_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RETURNED_DEV
 static const struct JadeQuestCond sQ4_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_POKENAV, 1}};
 static const struct JadeQuestStage sQ4_Stages[] =
 {
-    {COMPOUND_STRING("Chase the thief into Rusturf Tunnel"), {sQ4_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Return the goods to the Devon researcher"), {sQ4_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Meet the president of Devon"), {sQ4_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Chase the thief into Rusturf Tunnel"), {sQ4_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTURF_TUNNEL},
+    {COMPOUND_STRING("Return the goods to the Devon researcher"), {sQ4_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
+    {COMPOUND_STRING("Meet the president of Devon"), {sQ4_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
 };
 static const struct JadeQuestReward sQ4_Items[] = {{ITEM_GREAT_BALL, 1}};
 
@@ -60,9 +60,9 @@ static const struct JadeQuestCond sQ5_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE02_GET,
 static const struct JadeQuestCond sQ5_S2_Ok[] = {{JQC_FLAG, 0, FLAG_DELIVERED_STEVEN_LETTER, 1}};
 static const struct JadeQuestStage sQ5_Stages[] =
 {
-    {COMPOUND_STRING("Sail to Dewford with Mr. Briney"), {sQ5_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Beat Brawly at the Dewford Gym"), {sQ5_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Give the letter to Steven in Granite Cave"), {sQ5_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Sail to Dewford with Mr. Briney"), {sQ5_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_DEWFORD_TOWN},
+    {COMPOUND_STRING("Beat Brawly at the Dewford Gym"), {sQ5_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_DEWFORD_TOWN},
+    {COMPOUND_STRING("Give the letter to Steven in Granite Cave"), {sQ5_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_GRANITE_CAVE},
 };
 static const struct JadeQuestReward sQ5_Items[] = {{ITEM_TM_STEEL_WING, 1}, {ITEM_TM_POWER_UP_PUNCH, 1}};
 
@@ -71,8 +71,8 @@ static const struct JadeQuestCond sQ6_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DELIVERED_DE
 static const struct JadeQuestCond sQ6_S1_Ok[] = {{JQC_VAR, 1, VAR_ROUTE110_STATE, 1}};
 static const struct JadeQuestStage sQ6_Stages[] =
 {
-    {COMPOUND_STRING("Deliver the parts at the Oceanic Museum"), {sQ6_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Battle your rival on Route 110"), {sQ6_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Deliver the parts at the Oceanic Museum"), {sQ6_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Battle your rival on Route 110"), {sQ6_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
 };
 static const struct JadeQuestReward sQ6_Items[] = {{ITEM_DOWSING_MACHINE, 1}};
 
@@ -81,8 +81,8 @@ static const struct JadeQuestCond sQ7_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_WAL
 static const struct JadeQuestCond sQ7_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE03_GET, 1}};
 static const struct JadeQuestStage sQ7_Stages[] =
 {
-    {COMPOUND_STRING("Battle Wally outside the Mauville Gym"), {sQ7_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Beat Wattson at the Mauville Gym"), {sQ7_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Battle Wally outside the Mauville Gym"), {sQ7_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAUVILLE_CITY},
+    {COMPOUND_STRING("Beat Wattson at the Mauville Gym"), {sQ7_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAUVILLE_CITY},
 };
 static const struct JadeQuestReward sQ7_Items[] = {{ITEM_TM_SHOCK_WAVE, 1}};
 
@@ -92,9 +92,9 @@ static const struct JadeQuestCond sQ8_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_EVI
 static const struct JadeQuestCond sQ8_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_METEORITE, 1}};
 static const struct JadeQuestStage sQ8_Stages[] =
 {
-    {COMPOUND_STRING("Follow Team Magma to Meteor Falls"), {sQ8_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Stop Maxie at the top of Mt. Chimney"), {sQ8_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Take the meteorite from the machine"), {sQ8_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Follow Team Magma to Meteor Falls"), {sQ8_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+    {COMPOUND_STRING("Stop Maxie at the top of Mt. Chimney"), {sQ8_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_CHIMNEY},
+    {COMPOUND_STRING("Take the meteorite from the machine"), {sQ8_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_CHIMNEY},
 };
 static const struct JadeQuestReward sQ8_Items[] = {{ITEM_METEORITE, 1}};
 
@@ -103,8 +103,8 @@ static const struct JadeQuestCond sQ9_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE04_GET,
 static const struct JadeQuestCond sQ9_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GO_GOGGLES, 1}};
 static const struct JadeQuestStage sQ9_Stages[] =
 {
-    {COMPOUND_STRING("Beat Flannery at the Lavaridge Gym"), {sQ9_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Get the Go-Goggles from your rival"), {sQ9_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Flannery at the Lavaridge Gym"), {sQ9_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LAVARIDGE_TOWN},
+    {COMPOUND_STRING("Get the Go-Goggles from your rival"), {sQ9_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LAVARIDGE_TOWN},
 };
 static const struct JadeQuestReward sQ9_Items[] = {{ITEM_TM_OVERHEAT, 1}, {ITEM_GO_GOGGLES, 1}};
 
@@ -113,8 +113,8 @@ static const struct JadeQuestCond sQ10_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE05_GET
 static const struct JadeQuestCond sQ10_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_SURF, 1}};
 static const struct JadeQuestStage sQ10_Stages[] =
 {
-    {COMPOUND_STRING("Beat Dad at the Petalburg Gym"), {sQ10_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Visit Wally's family"), {sQ10_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Dad at the Petalburg Gym"), {sQ10_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_CITY},
+    {COMPOUND_STRING("Visit Wally's family"), {sQ10_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_CITY},
 };
 static const struct JadeQuestReward sQ10_Items[] = {{ITEM_TM_FACADE, 1}};
 
@@ -123,8 +123,8 @@ static const struct JadeQuestCond sQ11_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_CA
 static const struct JadeQuestCond sQ11_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_FLY, 1}};
 static const struct JadeQuestStage sQ11_Stages[] =
 {
-    {COMPOUND_STRING("Drive Team Aqua out of the Weather Institute"), {sQ11_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Battle your rival on Route 119"), {sQ11_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Drive Team Aqua out of the Weather Institute"), {sQ11_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_119},
+    {COMPOUND_STRING("Battle your rival on Route 119"), {sQ11_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_119},
 };
 static const u16 sQ11_Mons[] = {SPECIES_CASTFORM};
 
@@ -134,9 +134,9 @@ static const struct JadeQuestCond sQ12_S1_Ok[] = {{JQC_FLAG, 0, FLAG_KECLEON_FLE
 static const struct JadeQuestCond sQ12_S2_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE06_GET, 1}};
 static const struct JadeQuestStage sQ12_Stages[] =
 {
-    {COMPOUND_STRING("Find Steven on Route 120"), {sQ12_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Reveal the Kecleon in Fortree"), {sQ12_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Beat Winona at the Fortree Gym"), {sQ12_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find Steven on Route 120"), {sQ12_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Reveal the Kecleon in Fortree"), {sQ12_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
+    {COMPOUND_STRING("Beat Winona at the Fortree Gym"), {sQ12_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
 };
 static const struct JadeQuestReward sQ12_Items[] = {{ITEM_TM_AERIAL_ACE, 1}, {ITEM_DEVON_SCOPE, 1}};
 
@@ -145,8 +145,8 @@ static const struct JadeQuestCond sQ13_S0_Ok[] = {{JQC_FLAG, 0, FLAG_MET_RIVAL_L
 static const struct JadeQuestCond sQ13_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_RED_OR_BLUE_ORB, 1}};
 static const struct JadeQuestStage sQ13_Stages[] =
 {
-    {COMPOUND_STRING("Meet your rival in Lilycove"), {sQ13_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Reach the summit of Mt. Pyre"), {sQ13_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Meet your rival in Lilycove"), {sQ13_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Reach the summit of Mt. Pyre"), {sQ13_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
 };
 static const struct JadeQuestReward sQ13_Items[] = {{ITEM_MAGMA_EMBLEM, 1}};
 
@@ -155,15 +155,15 @@ static const struct JadeQuestCond sQ14_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BEAT_MAGMA_
 static const struct JadeQuestCond sQ14_S1_Ok[] = {{JQC_FLAG, 0, FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, 1}};
 static const struct JadeQuestStage sQ14_Stages[] =
 {
-    {COMPOUND_STRING("Find the hideout on Jagged Pass"), {sQ14_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Reach Groudon before Maxie does"), {sQ14_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find the hideout on Jagged Pass"), {sQ14_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_JAGGED_PASS},
+    {COMPOUND_STRING("Reach Groudon before Maxie does"), {sQ14_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAGMA_HIDEOUT},
 };
 
 static const struct JadeQuestCond sQ15_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_15_MAGMA_HIDEOUT, 0}};
 static const struct JadeQuestCond sQ15_S0_Ok[] = {{JQC_FLAG, 0, FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, 1}};
 static const struct JadeQuestStage sQ15_Stages[] =
 {
-    {COMPOUND_STRING("Search the Aqua Hideout"), {sQ15_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Search the Aqua Hideout"), {sQ15_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_AQUA_HIDEOUT},
 };
 
 static const struct JadeQuestCond sQ16_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_16_AQUA_HIDEOUT, 0}};
@@ -172,9 +172,9 @@ static const struct JadeQuestCond sQ16_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_MA
 static const struct JadeQuestCond sQ16_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_DIVE, 1}};
 static const struct JadeQuestStage sQ16_Stages[] =
 {
-    {COMPOUND_STRING("Beat Tate and Liza at the Mossdeep Gym"), {sQ16_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Stop Team Magma at the Space Center"), {sQ16_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Visit Steven at home"), {sQ16_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Tate and Liza at the Mossdeep Gym"), {sQ16_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
+    {COMPOUND_STRING("Stop Team Magma at the Space Center"), {sQ16_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
+    {COMPOUND_STRING("Visit Steven at home"), {sQ16_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
 };
 static const struct JadeQuestReward sQ16_Items[] = {{ITEM_TM_CALM_MIND, 1}};
 
@@ -182,7 +182,7 @@ static const struct JadeQuestCond sQ17_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_17_
 static const struct JadeQuestCond sQ17_S0_Ok[] = {{JQC_FLAG, 0, FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, 1}};
 static const struct JadeQuestStage sQ17_Stages[] =
 {
-    {COMPOUND_STRING("Dive into the Seafloor Cavern"), {sQ17_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Dive into the Seafloor Cavern"), {sQ17_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SEAFLOOR_CAVERN},
 };
 
 static const struct JadeQuestCond sQ18_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_18_SEAFLOOR, 0}};
@@ -191,16 +191,16 @@ static const struct JadeQuestCond sQ18_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SOOTOPOLIS_
 static const struct JadeQuestCond sQ18_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_WATERFALL, 1}};
 static const struct JadeQuestStage sQ18_Stages[] =
 {
-    {COMPOUND_STRING("Go to Sootopolis City"), {sQ18_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Climb Sky Pillar"), {sQ18_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Talk to Wallace in Sootopolis"), {sQ18_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Go to Sootopolis City"), {sQ18_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
+    {COMPOUND_STRING("Climb Sky Pillar"), {sQ18_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SKY_PILLAR},
+    {COMPOUND_STRING("Talk to Wallace in Sootopolis"), {sQ18_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
 };
 
 static const struct JadeQuestCond sQ19_Unlock[] = {{JQC_QUEST, 2, QUEST_MAIN_19_SOOTOPOLIS, 0}};
 static const struct JadeQuestCond sQ19_S0_Ok[] = {{JQC_FLAG, 0, FLAG_BADGE08_GET, 1}};
 static const struct JadeQuestStage sQ19_Stages[] =
 {
-    {COMPOUND_STRING("Beat Juan at the Sootopolis Gym"), {sQ19_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat Juan at the Sootopolis Gym"), {sQ19_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
 };
 static const struct JadeQuestReward sQ19_Items[] = {{ITEM_TM_WATER_PULSE, 1}};
 
@@ -209,15 +209,15 @@ static const struct JadeQuestCond sQ20_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_WA
 static const struct JadeQuestCond sQ20_S1_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
 static const struct JadeQuestStage sQ20_Stages[] =
 {
-    {COMPOUND_STRING("Battle Wally in Victory Road"), {sQ20_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Beat the Elite Four and the Champion"), {sQ20_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Battle Wally in Victory Road"), {sQ20_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_VICTORY_ROAD},
+    {COMPOUND_STRING("Beat the Elite Four and the Champion"), {sQ20_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_EVER_GRANDE_CITY},
 };
 
 static const struct JadeQuestCond sQ21_Unlock[] = {{JQC_FLAG, 0, FLAG_RECEIVED_METEORITE, 1}};
 static const struct JadeQuestCond sQ21_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_TM_RETURN, 1}};
 static const struct JadeQuestStage sQ21_Stages[] =
 {
-    {COMPOUND_STRING("Give the meteorite to Prof. Cozmo in Fallarbor Town"), {sQ21_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Give the meteorite to Prof. Cozmo in Fallarbor Town"), {sQ21_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FALLARBOR_TOWN},
 };
 static const struct JadeQuestReward sQ21_Items[] = {{ITEM_TM_RETURN, 1}, {ITEM_MOON_STONE, 1}};
 
@@ -226,8 +226,8 @@ static const struct JadeQuestCond sQ22_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RUSTURF_TUN
 static const struct JadeQuestCond sQ22_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_HM_STRENGTH, 1}};
 static const struct JadeQuestStage sQ22_Stages[] =
 {
-    {COMPOUND_STRING("Smash the boulder in Rusturf Tunnel"), {sQ22_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("See Wanda and her boyfriend reunited"), {sQ22_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Smash the boulder in Rusturf Tunnel"), {sQ22_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTURF_TUNNEL},
+    {COMPOUND_STRING("See Wanda and her boyfriend reunited"), {sQ22_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTURF_TUNNEL},
 };
 static const struct JadeQuestReward sQ22_Items[] = {{ITEM_TM_STRENGTH, 1}, {ITEM_DESTINY_KNOT, 1}};
 
@@ -236,8 +236,8 @@ static const struct JadeQuestCond sQ23_S0_Ok[] = {{JQC_VAR, 1, VAR_NEW_MAUVILLE_
 static const struct JadeQuestCond sQ23_S1_Ok[] = {{JQC_FLAG, 0, FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, 1}};
 static const struct JadeQuestStage sQ23_Stages[] =
 {
-    {COMPOUND_STRING("Switch off the generator in New Mauville"), {sQ23_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Tell Wattson"), {sQ23_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Switch off the generator in New Mauville"), {sQ23_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NEW_MAUVILLE},
+    {COMPOUND_STRING("Tell Wattson"), {sQ23_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAUVILLE_CITY},
 };
 static const struct JadeQuestReward sQ23_Items[] = {{ITEM_TM_THUNDERBOLT, 1}, {ITEM_ELECTIRIZER, 1}};
 
@@ -252,14 +252,14 @@ static const struct JadeQuestCond sQ24_S6_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_L
 static const struct JadeQuestCond sQ24_S7_Ok[] = {{JQC_VAR, 1, VAR_TRICK_HOUSE_LEVEL, 8}};
 static const struct JadeQuestStage sQ24_Stages[] =
 {
-    {COMPOUND_STRING("Solve Trick House puzzle 1"), {sQ24_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 2"), {sQ24_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 3"), {sQ24_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 4"), {sQ24_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 5"), {sQ24_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 6"), {sQ24_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 7"), {sQ24_S6_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve Trick House puzzle 8"), {sQ24_S7_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Solve Trick House puzzle 1"), {sQ24_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 2"), {sQ24_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 3"), {sQ24_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 4"), {sQ24_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 5"), {sQ24_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 6"), {sQ24_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 7"), {sQ24_S6_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
+    {COMPOUND_STRING("Solve Trick House puzzle 8"), {sQ24_S7_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_110},
 };
 static const struct JadeQuestReward sQ24_Items[] = {{ITEM_RARE_CANDY, 1}, {ITEM_TIMER_BALL, 1}, {ITEM_HARD_STONE, 1}, {ITEM_SMOKE_BALL, 1}, {ITEM_TM_TAUNT, 1}, {ITEM_MAGNET, 1}, {ITEM_PP_MAX, 1}};
 
@@ -267,8 +267,8 @@ static const struct JadeQuestCond sQ25_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_SE
 static const struct JadeQuestCond sQ25_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_6_SODA_POP, 1}};
 static const struct JadeQuestStage sQ25_Stages[] =
 {
-    {COMPOUND_STRING("Beat the three trainers"), {sQ25_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Talk to the owner"), {sQ25_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Beat the three trainers"), {sQ25_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+    {COMPOUND_STRING("Talk to the owner"), {sQ25_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
 };
 static const struct JadeQuestReward sQ25_Items[] = {{ITEM_SODA_POP, 6}};
 
@@ -276,22 +276,22 @@ static const struct JadeQuestCond sQ26_S0_Ok[] = {{JQC_FLAG, 0, FLAG_WINGULL_DEL
 static const struct JadeQuestCond sQ26_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_MENTAL_HERB, 1}};
 static const struct JadeQuestStage sQ26_Stages[] =
 {
-    {COMPOUND_STRING("Find the Wingull in Mossdeep"), {sQ26_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Tell the boy in Fortree"), {sQ26_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find the Wingull in Mossdeep"), {sQ26_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
+    {COMPOUND_STRING("Tell the boy in Fortree"), {sQ26_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
 };
 static const struct JadeQuestReward sQ26_Items[] = {{ITEM_MENTAL_HERB, 1}};
 
 static const struct JadeQuestCond sQ27_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_COIN_CASE, 1}};
 static const struct JadeQuestStage sQ27_Stages[] =
 {
-    {COMPOUND_STRING("Bring her a Harbor Mail"), {sQ27_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Bring her a Harbor Mail"), {sQ27_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAUVILLE_CITY},
 };
 static const struct JadeQuestReward sQ27_Items[] = {{ITEM_COIN_CASE, 1}};
 
 static const struct JadeQuestCond sQ28_S0_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_TM_GIGA_DRAIN, 1}};
 static const struct JadeQuestStage sQ28_Stages[] =
 {
-    {COMPOUND_STRING("Show her a Grass-type Pokémon in your party"), {sQ28_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show her a Grass-type Pokémon in your party"), {sQ28_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_123},
 };
 static const struct JadeQuestReward sQ28_Items[] = {{ITEM_TM_GIGA_DRAIN, 1}};
 
@@ -303,12 +303,12 @@ static const struct JadeQuestCond sQ29_S4_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_YE
 static const struct JadeQuestCond sQ29_S5_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_SOOTHE_BELL, 1}};
 static const struct JadeQuestStage sQ29_Stages[] =
 {
-    {COMPOUND_STRING("Show a Pokémon with high Cool condition"), {sQ29_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show a Pokémon with high Beauty condition"), {sQ29_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show a Pokémon with high Cute condition"), {sQ29_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show a Pokémon with high Smart condition"), {sQ29_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show a Pokémon with high Tough condition"), {sQ29_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show the woman a Pokémon that loves you"), {sQ29_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Pokémon with high Cool condition"), {sQ29_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Show a Pokémon with high Beauty condition"), {sQ29_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Show a Pokémon with high Cute condition"), {sQ29_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Show a Pokémon with high Smart condition"), {sQ29_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Show a Pokémon with high Tough condition"), {sQ29_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Show the woman a Pokémon that loves you"), {sQ29_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
 };
 static const struct JadeQuestReward sQ29_Items[] = {{ITEM_RED_SCARF, 1}, {ITEM_BLUE_SCARF, 1}, {ITEM_PINK_SCARF, 1}, {ITEM_GREEN_SCARF, 1}, {ITEM_YELLOW_SCARF, 1}, {ITEM_SOOTHE_BELL, 1}};
 
@@ -317,9 +317,9 @@ static const struct JadeQuestCond sQ30_S1_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_SHOAL_S
 static const struct JadeQuestCond sQ30_S2_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_SHELL_BELL, 1}};
 static const struct JadeQuestStage sQ30_Stages[] =
 {
-    {COMPOUND_STRING("Collect 4 Shoal Salt"), {sQ30_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Collect 4 Shoal Shells"), {sQ30_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Bring them to the old man"), {sQ30_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Collect 4 Shoal Salt"), {sQ30_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SHOAL_CAVE},
+    {COMPOUND_STRING("Collect 4 Shoal Shells"), {sQ30_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SHOAL_CAVE},
+    {COMPOUND_STRING("Bring them to the old man"), {sQ30_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SHOAL_CAVE},
 };
 static const struct JadeQuestReward sQ30_Items[] = {{ITEM_SHELL_BELL, 1}};
 
@@ -331,12 +331,12 @@ static const struct JadeQuestCond sQ31_S4_Ok[] = {{JQC_FLAG, 0, FLAG_TOUGH_PAINT
 static const struct JadeQuestCond sQ31_S5_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GLASS_ORNAMENT, 1}};
 static const struct JadeQuestStage sQ31_Stages[] =
 {
-    {COMPOUND_STRING("Win a Master Rank Cool contest"), {sQ31_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Win a Master Rank Beauty contest"), {sQ31_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Win a Master Rank Cute contest"), {sQ31_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Win a Master Rank Smart contest"), {sQ31_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Win a Master Rank Tough contest"), {sQ31_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Visit the museum curator"), {sQ31_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Win a Master Rank Cool contest"), {sQ31_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Win a Master Rank Beauty contest"), {sQ31_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Win a Master Rank Cute contest"), {sQ31_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Win a Master Rank Smart contest"), {sQ31_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Win a Master Rank Tough contest"), {sQ31_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
+    {COMPOUND_STRING("Visit the museum curator"), {sQ31_S5_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
 };
 static const struct JadeQuestReward sQ31_Items[] = {{ITEM_POKEBLOCK_CASE, 1}};
 
@@ -344,7 +344,7 @@ static const struct JadeQuestCond sQ32_Unlock[] = {{JQC_FLAG, 0, FLAG_ITEM_ABAND
 static const struct JadeQuestCond sQ32_S0_Ok[] = {{JQC_FLAG, 0, FLAG_EXCHANGED_SCANNER, 1}};
 static const struct JadeQuestStage sQ32_Stages[] =
 {
-    {COMPOUND_STRING("Give it to Capt. Stern at Slateport Harbor"), {sQ32_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Give it to Capt. Stern at Slateport Harbor"), {sQ32_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
 };
 
 static const struct JadeQuestCond sQ33_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_POKEDEX_GET, 1}};
@@ -352,8 +352,8 @@ static const struct JadeQuestCond sQ33_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_HOENN_D
 static const struct JadeQuestCond sQ33_S1_Ok[] = {{JQC_NEVER, 0, 0, 0}};
 static const struct JadeQuestStage sQ33_Stages[] =
 {
-    {COMPOUND_STRING("Catch all the Hoenn Pokémon"), {sQ33_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Visit the game designer in Lilycove's Cove Lily Motel"), {sQ33_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Catch all the Hoenn Pokémon"), {sQ33_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Visit the game designer in Lilycove's Cove Lily Motel"), {sQ33_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
 };
 
 static const struct JadeQuestCond sQ34_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
@@ -361,8 +361,8 @@ static const struct JadeQuestCond sQ34_S0_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_KY
 static const struct JadeQuestCond sQ34_S1_Ok[] = {{JQC_FLAG, 0, FLAG_DEFEATED_GROUDON, 1}, {JQC_DEX_CAUGHT, 0, SPECIES_GROUDON, 0}};
 static const struct JadeQuestStage sQ34_Stages[] =
 {
-    {COMPOUND_STRING("Find Kyogre in the Marine Cave"), {sQ34_S0_Ok, 2, TRUE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find Groudon in the Terra Cave"), {sQ34_S1_Ok, 2, TRUE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find Kyogre in the Marine Cave"), {sQ34_S0_Ok, 2, TRUE}, {NULL, 0, FALSE}, MAPSEC_MARINE_CAVE},
+    {COMPOUND_STRING("Find Groudon in the Terra Cave"), {sQ34_S1_Ok, 2, TRUE}, {NULL, 0, FALSE}, MAPSEC_TERRA_CAVE},
 };
 
 static const struct JadeQuestCond sQ35_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
@@ -371,9 +371,9 @@ static const struct JadeQuestCond sQ35_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_SI
 static const struct JadeQuestCond sQ35_S2_Ok[] = {{JQC_FLAG, 0, FLAG_RECEIVED_GOLD_SHIELD, 1}};
 static const struct JadeQuestStage sQ35_Stages[] =
 {
-    {COMPOUND_STRING("Visit Scott at the Battle Frontier"), {sQ35_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Earn all seven silver symbols"), {sQ35_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Earn all seven gold symbols"), {sQ35_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Visit Scott at the Battle Frontier"), {sQ35_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_BATTLE_FRONTIER},
+    {COMPOUND_STRING("Earn all seven silver symbols"), {sQ35_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_BATTLE_FRONTIER},
+    {COMPOUND_STRING("Earn all seven gold symbols"), {sQ35_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_BATTLE_FRONTIER},
 };
 static const struct JadeQuestReward sQ35_Items[] = {{ITEM_LANSAT_BERRY, 1}, {ITEM_STARF_BERRY, 1}};
 
@@ -381,24 +381,24 @@ static const struct JadeQuestCond sQ36_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_RALTS
 static const struct JadeQuestCond sQ36_S1_Ok[] = {{JQC_FLAG, 0, FLAG_RUSTBORO_NPC_TRADE_COMPLETED, 1}};
 static const struct JadeQuestStage sQ36_Stages[] =
 {
-    {COMPOUND_STRING("Catch a Ralts"), {sQ36_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Make the trade"), {sQ36_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Catch a Ralts"), {sQ36_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Make the trade"), {sQ36_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
 };
 
 static const struct JadeQuestCond sQ37_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_VOLBEAT, 0}};
 static const struct JadeQuestCond sQ37_S1_Ok[] = {{JQC_FLAG, 0, FLAG_FORTREE_NPC_TRADE_COMPLETED, 1}};
 static const struct JadeQuestStage sQ37_Stages[] =
 {
-    {COMPOUND_STRING("Catch a Volbeat"), {sQ37_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Make the trade"), {sQ37_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Catch a Volbeat"), {sQ37_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Make the trade"), {sQ37_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
 };
 
 static const struct JadeQuestCond sQ38_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_BAGON, 0}};
 static const struct JadeQuestCond sQ38_S1_Ok[] = {{JQC_FLAG, 0, FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED, 1}};
 static const struct JadeQuestStage sQ38_Stages[] =
 {
-    {COMPOUND_STRING("Catch a Bagon"), {sQ38_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Make the trade"), {sQ38_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Catch a Bagon"), {sQ38_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Make the trade"), {sQ38_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PACIFIDLOG_TOWN},
 };
 
 static const struct JadeQuestCond sQ39_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
@@ -406,43 +406,43 @@ static const struct JadeQuestCond sQ39_S0_Ok[] = {{JQC_HAS_MON, 1, SPECIES_SKITT
 static const struct JadeQuestCond sQ39_S1_Ok[] = {{JQC_FLAG, 0, FLAG_BATTLE_FRONTIER_TRADE_DONE, 1}};
 static const struct JadeQuestStage sQ39_Stages[] =
 {
-    {COMPOUND_STRING("Catch a Skitty"), {sQ39_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Make the trade"), {sQ39_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Catch a Skitty"), {sQ39_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Make the trade"), {sQ39_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_BATTLE_FRONTIER},
 };
 
 static const struct JadeQuestCond sQ40_S0_Ok[] = {{JQC_VAR, 1, VAR_GLASS_WORKSHOP_STATE, 10}};
 static const struct JadeQuestStage sQ40_Stages[] =
 {
-    {COMPOUND_STRING("Collect ash and trade it for glass"), {sQ40_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Collect ash and trade it for glass"), {sQ40_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_113},
 };
 
 static const struct JadeQuestCond sQ41_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_LOTAD_RECORD, 0}};
 static const struct JadeQuestCond sQ41_S1_Ok[] = {{JQC_CHECK, 0, JQCHECK_SEEDOT_RECORD, 0}};
 static const struct JadeQuestStage sQ41_Stages[] =
 {
-    {COMPOUND_STRING("Show a Lotad bigger than the record"), {sQ41_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show a Seedot bigger than the record"), {sQ41_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show a Lotad bigger than the record"), {sQ41_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
+    {COMPOUND_STRING("Show a Seedot bigger than the record"), {sQ41_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
 };
 static const struct JadeQuestReward sQ41_Items[] = {{ITEM_ELIXIR, 2}};
 
 static const struct JadeQuestCond sQ42_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_FAVOR_LADY, 0}};
 static const struct JadeQuestStage sQ42_Stages[] =
 {
-    {COMPOUND_STRING("Bring her an item she likes"), {sQ42_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Bring her an item she likes"), {sQ42_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LILYCOVE_CITY},
 };
 
 static const struct JadeQuestCond sQ43_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 1}};
 static const struct JadeQuestCond sQ43_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 4}};
 static const struct JadeQuestStage sQ43_Stages[] =
 {
-    {COMPOUND_STRING("Chase the thief from Route 102 to Petalburg Woods"), {sQ43_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Chase the thief from Route 102 to Petalburg Woods"), {sQ43_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_WOODS},
 };
 
 static const struct JadeQuestCond sQ44_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
 static const struct JadeQuestCond sQ44_S0_Ok[] = {{JQC_CHAMPION, 0, 0, 1}};
 static const struct JadeQuestStage sQ44_Stages[] =
 {
-    {COMPOUND_STRING("Hold the champion title"), {sQ44_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Hold the champion title"), {sQ44_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestCond sQ45_Unlock[] = {{JQC_ON_MAP, 0, MAP_SEALED_CHAMBER_OUTER_ROOM, 0}};
@@ -452,22 +452,22 @@ static const struct JadeQuestCond sQ45_S2_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_BRAILLE
 static const struct JadeQuestCond sQ45_S3_Ok[] = {{JQC_FLAG, 0, FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED, 1}};
 static const struct JadeQuestStage sQ45_Stages[] =
 {
-    {COMPOUND_STRING("Open the doors in the Sealed Chamber"), {sQ45_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve the Desert Ruins puzzle"), {sQ45_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve the Island Cave puzzle"), {sQ45_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Solve the Ancient Tomb puzzle"), {sQ45_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Open the doors in the Sealed Chamber"), {sQ45_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SEALED_CHAMBER},
+    {COMPOUND_STRING("Solve the Desert Ruins puzzle"), {sQ45_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_DESERT_RUINS},
+    {COMPOUND_STRING("Solve the Island Cave puzzle"), {sQ45_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ISLAND_CAVE},
+    {COMPOUND_STRING("Solve the Ancient Tomb puzzle"), {sQ45_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ANCIENT_TOMB},
 };
 
 static const struct JadeQuestStage sQ46_Stages[] =
 {
-    {COMPOUND_STRING("Show the fisherman a MAGIKARP bigger than his"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Show the fisherman a MAGIKARP bigger than his"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_DEWFORD_TOWN},
 };
 static const struct JadeQuestReward sQ46_Items[] = {{ITEM_GYARADOSITE, 1}};
 
 static const struct JadeQuestCond sQ47_Unlock[] = {{JQC_BADGES, 1, 0, 4}, {JQC_VAR, 1, VAR_JADE_HOT_DELIVERY_STEPS, 200}};
 static const struct JadeQuestStage sQ47_Stages[] =
 {
-    {COMPOUND_STRING("Give the Day-Care man a POKéMON with MAGMA ARMOR or FLAME BODY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Give the Day-Care man a POKéMON with MAGMA ARMOR or FLAME BODY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_117},
 };
 static const struct JadeQuestReward sQ47_Items[] = {{ITEM_INCUBATOR, 1}};
 
@@ -477,9 +477,9 @@ static const struct JadeQuestCond sQ48_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_BANETTI
 static const struct JadeQuestCond sQ48_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_CHIMECHITE, 1}};
 static const struct JadeQuestStage sQ48_Stages[] =
 {
-    {COMPOUND_STRING("Find GENGARITE on MT. PYRE's slopes"), {sQ48_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find BANETTITE among MT. PYRE's graves"), {sQ48_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find CHIMECHITE at MT. PYRE's summit"), {sQ48_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find GENGARITE on MT. PYRE's slopes"), {sQ48_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
+    {COMPOUND_STRING("Find BANETTITE among MT. PYRE's graves"), {sQ48_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
+    {COMPOUND_STRING("Find CHIMECHITE at MT. PYRE's summit"), {sQ48_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
 };
 
 static const struct JadeQuestCond sQ49_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -490,11 +490,11 @@ static const struct JadeQuestCond sQ49_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_GLALITI
 static const struct JadeQuestCond sQ49_S4_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_FROSLASSITE, 1}};
 static const struct JadeQuestStage sQ49_Stages[] =
 {
-    {COMPOUND_STRING("Find ABSOLITE in ROUTE 120's rain"), {sQ49_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find ABSOLITE Z north of the INSTITUTE"), {sQ49_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find CAMERUPTITE in JAGGED PASS"), {sQ49_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find GLALITITE in SHOAL CAVE's ice"), {sQ49_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find FROSLASSITE deep in SHOAL CAVE"), {sQ49_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find ABSOLITE in ROUTE 120's rain"), {sQ49_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Find ABSOLITE Z north of the INSTITUTE"), {sQ49_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_119},
+    {COMPOUND_STRING("Find CAMERUPTITE in JAGGED PASS"), {sQ49_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_JAGGED_PASS},
+    {COMPOUND_STRING("Find GLALITITE in SHOAL CAVE's ice"), {sQ49_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SHOAL_CAVE},
+    {COMPOUND_STRING("Find FROSLASSITE deep in SHOAL CAVE"), {sQ49_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SHOAL_CAVE},
 };
 
 static const struct JadeQuestCond sQ50_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -505,11 +505,11 @@ static const struct JadeQuestCond sQ50_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_KANGASK
 static const struct JadeQuestCond sQ50_S4_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_BEEDRILLITE, 1}};
 static const struct JadeQuestStage sQ50_Stages[] =
 {
-    {COMPOUND_STRING("Find VICTREEBELITE, SAFARI northwest"), {sQ50_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find PINSIRITE, SAFARI north"), {sQ50_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find HERACRONITE, SAFARI northeast"), {sQ50_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find KANGASKHANITE, SAFARI southwest"), {sQ50_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find BEEDRILLITE, SAFARI southeast"), {sQ50_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find VICTREEBELITE, SAFARI northwest"), {sQ50_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SAFARI_ZONE},
+    {COMPOUND_STRING("Find PINSIRITE, SAFARI north"), {sQ50_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SAFARI_ZONE},
+    {COMPOUND_STRING("Find HERACRONITE, SAFARI northeast"), {sQ50_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SAFARI_ZONE},
+    {COMPOUND_STRING("Find KANGASKHANITE, SAFARI southwest"), {sQ50_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SAFARI_ZONE},
+    {COMPOUND_STRING("Find BEEDRILLITE, SAFARI southeast"), {sQ50_S4_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SAFARI_ZONE},
 };
 
 static const struct JadeQuestCond sQ51_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -518,9 +518,9 @@ static const struct JadeQuestCond sQ51_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_STARMIN
 static const struct JadeQuestCond sQ51_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SHARPEDONITE, 1}};
 static const struct JadeQuestStage sQ51_Stages[] =
 {
-    {COMPOUND_STRING("Find SLOWBRONITE, ROUTE 124 sandbar"), {sQ51_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find STARMINITE on ROUTE 127's shore"), {sQ51_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find SHARPEDONITE on ROUTE 133's beach"), {sQ51_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find SLOWBRONITE, ROUTE 124 sandbar"), {sQ51_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_124},
+    {COMPOUND_STRING("Find STARMINITE on ROUTE 127's shore"), {sQ51_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_127},
+    {COMPOUND_STRING("Find SHARPEDONITE on ROUTE 133's beach"), {sQ51_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_133},
 };
 
 static const struct JadeQuestCond sQ52_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -530,10 +530,10 @@ static const struct JadeQuestCond sQ52_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_RAICHUN
 static const struct JadeQuestCond sQ52_S3_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_RAICHUNITE_Y, 1}};
 static const struct JadeQuestStage sQ52_Stages[] =
 {
-    {COMPOUND_STRING("Find MANECTITE in NEW MAUVILLE"), {sQ52_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find AMPHAROSITE in NEW MAUVILLE"), {sQ52_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find RAICHUNITE X by the generator"), {sQ52_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find RAICHUNITE Y in the storerooms"), {sQ52_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find MANECTITE in NEW MAUVILLE"), {sQ52_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NEW_MAUVILLE},
+    {COMPOUND_STRING("Find AMPHAROSITE in NEW MAUVILLE"), {sQ52_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NEW_MAUVILLE},
+    {COMPOUND_STRING("Find RAICHUNITE X by the generator"), {sQ52_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NEW_MAUVILLE},
+    {COMPOUND_STRING("Find RAICHUNITE Y in the storerooms"), {sQ52_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NEW_MAUVILLE},
 };
 
 static const struct JadeQuestCond sQ53_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -541,8 +541,8 @@ static const struct JadeQuestCond sQ53_S0_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_PIDGEOT
 static const struct JadeQuestCond sQ53_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SKARMORITE, 1}};
 static const struct JadeQuestStage sQ53_Stages[] =
 {
-    {COMPOUND_STRING("Find PIDGEOTITE in FORTREE's treetops"), {sQ53_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find SKARMORITE on ROUTE 119's cliffs"), {sQ53_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find PIDGEOTITE in FORTREE's treetops"), {sQ53_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
+    {COMPOUND_STRING("Find SKARMORITE on ROUTE 119's cliffs"), {sQ53_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_119},
 };
 
 static const struct JadeQuestCond sQ54_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -551,9 +551,9 @@ static const struct JadeQuestCond sQ54_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_HOUNDOO
 static const struct JadeQuestCond sQ54_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_TYRANITARITE, 1}};
 static const struct JadeQuestStage sQ54_Stages[] =
 {
-    {COMPOUND_STRING("Find AERODACTYLITE in ROUTE 111's sand"), {sQ54_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find HOUNDOOMINITE in ROUTE 111's sand"), {sQ54_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find TYRANITARITE in DESERT UNDERPASS"), {sQ54_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find AERODACTYLITE in ROUTE 111's sand"), {sQ54_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_111},
+    {COMPOUND_STRING("Find HOUNDOOMINITE in ROUTE 111's sand"), {sQ54_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_111},
+    {COMPOUND_STRING("Find TYRANITARITE in DESERT UNDERPASS"), {sQ54_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_DESERT_UNDERPASS},
 };
 
 static const struct JadeQuestCond sQ55_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -562,9 +562,9 @@ static const struct JadeQuestCond sQ55_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_MEDICHA
 static const struct JadeQuestCond sQ55_S2_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_GALLADITE, 1}};
 static const struct JadeQuestStage sQ55_Stages[] =
 {
-    {COMPOUND_STRING("Find ALAKAZITE in SOOTOPOLIS CITY"), {sQ55_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find MEDICHAMITE in SOOTOPOLIS CITY"), {sQ55_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Find GALLADITE in the CAVE OF ORIGIN"), {sQ55_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find ALAKAZITE in SOOTOPOLIS CITY"), {sQ55_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
+    {COMPOUND_STRING("Find MEDICHAMITE in SOOTOPOLIS CITY"), {sQ55_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
+    {COMPOUND_STRING("Find GALLADITE in the CAVE OF ORIGIN"), {sQ55_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_CAVE_OF_ORIGIN},
 };
 
 static const struct JadeQuestCond sQ56_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -572,8 +572,8 @@ static const struct JadeQuestCond sQ56_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ56_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_VENUSAURITE, 1}, {JQC_HAS_ITEM, 1, ITEM_CHARIZARDITE_X, 1}, {JQC_HAS_ITEM, 1, ITEM_CHARIZARDITE_Y, 1}, {JQC_HAS_ITEM, 1, ITEM_BLASTOISINITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MEGANIUMITE, 1}, {JQC_HAS_ITEM, 1, ITEM_FERALIGITE, 1}};
 static const struct JadeQuestStage sQ56_Stages[] =
 {
-    {COMPOUND_STRING("Talk to the traveller at the LEAGUE"), {sQ56_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show him the POKéMON he asks for"), {sQ56_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to the traveller at the LEAGUE"), {sQ56_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_EVER_GRANDE_CITY},
+    {COMPOUND_STRING("Show him the POKéMON he asks for"), {sQ56_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}, MAPSEC_EVER_GRANDE_CITY},
 };
 
 static const struct JadeQuestCond sQ57_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -581,8 +581,8 @@ static const struct JadeQuestCond sQ57_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ57_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SCEPTILITE, 1}, {JQC_HAS_ITEM, 1, ITEM_BLAZIKENITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SWAMPERTITE, 1}};
 static const struct JadeQuestStage sQ57_Stages[] =
 {
-    {COMPOUND_STRING("Talk to PROF. BIRCH in his lab"), {sQ57_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show PROF. BIRCH what he asks for"), {sQ57_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to PROF. BIRCH in his lab"), {sQ57_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
+    {COMPOUND_STRING("Show PROF. BIRCH what he asks for"), {sQ57_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}, MAPSEC_LITTLEROOT_TOWN},
 };
 
 static const struct JadeQuestCond sQ58_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -590,8 +590,8 @@ static const struct JadeQuestCond sQ58_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ58_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_METAGROSSITE, 1}, {JQC_HAS_ITEM, 1, ITEM_AGGRONITE, 1}, {JQC_HAS_ITEM, 1, ITEM_STEELIXITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MAWILITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SABLENITE, 1}, {JQC_HAS_ITEM, 1, ITEM_SCIZORITE, 1}};
 static const struct JadeQuestStage sQ58_Stages[] =
 {
-    {COMPOUND_STRING("Talk to STEVEN deep in METEOR FALLS"), {sQ58_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show STEVEN the POKéMON he asks for"), {sQ58_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to STEVEN deep in METEOR FALLS"), {sQ58_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+    {COMPOUND_STRING("Show STEVEN the POKéMON he asks for"), {sQ58_S1_Ok, 6, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
 };
 
 static const struct JadeQuestCond sQ59_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -599,8 +599,8 @@ static const struct JadeQuestCond sQ59_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ59_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_SALAMENCITE, 1}, {JQC_HAS_ITEM, 1, ITEM_ALTARIANITE, 1}, {JQC_HAS_ITEM, 1, ITEM_DRAGONINITE, 1}};
 static const struct JadeQuestStage sQ59_Stages[] =
 {
-    {COMPOUND_STRING("Talk to the elder in METEOR FALLS"), {sQ59_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show the elder the dragons she wants"), {sQ59_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to the elder in METEOR FALLS"), {sQ59_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+    {COMPOUND_STRING("Show the elder the dragons she wants"), {sQ59_S1_Ok, 3, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
 };
 
 static const struct JadeQuestCond sQ60_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -608,8 +608,8 @@ static const struct JadeQuestCond sQ60_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ60_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_CLEFABLITE, 1}};
 static const struct JadeQuestStage sQ60_Stages[] =
 {
-    {COMPOUND_STRING("Talk to PROF. COZMO in FALLARBOR"), {sQ60_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show PROF. COZMO a CLEFABLE"), {sQ60_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to PROF. COZMO in FALLARBOR"), {sQ60_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FALLARBOR_TOWN},
+    {COMPOUND_STRING("Show PROF. COZMO a CLEFABLE"), {sQ60_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_FALLARBOR_TOWN},
 };
 
 static const struct JadeQuestCond sQ61_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_MEGA_RING, 1}};
@@ -617,81 +617,81 @@ static const struct JadeQuestCond sQ61_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MEGA_M
 static const struct JadeQuestCond sQ61_S1_Ok[] = {{JQC_HAS_ITEM, 1, ITEM_LATIASITE, 1}, {JQC_HAS_ITEM, 1, ITEM_LATIOSITE, 1}, {JQC_HAS_ITEM, 1, ITEM_MEWTWONITE_X, 1}, {JQC_HAS_ITEM, 1, ITEM_MEWTWONITE_Y, 1}};
 static const struct JadeQuestStage sQ61_Stages[] =
 {
-    {COMPOUND_STRING("Talk to MR. STONE at DEVON"), {sQ61_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Show MR. STONE what he asks for"), {sQ61_S1_Ok, 4, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Talk to MR. STONE at DEVON"), {sQ61_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
+    {COMPOUND_STRING("Show MR. STONE what he asks for"), {sQ61_S1_Ok, 4, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
 };
 
 static const struct JadeQuestStage sQ62_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ63_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ64_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ65_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ66_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ67_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ68_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ69_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ70_Stages[] =
 {
-    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Stop the Rogue POKéMON"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
 };
 
 static const struct JadeQuestStage sQ71_Stages[] =
 {
-    {COMPOUND_STRING("Go to PETALBURG WOODS"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Follow the noise in PETALBURG WOODS"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Stop the Rogue VIGOROTH"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Tell the SLAKOTH keeper"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Go to PETALBURG WOODS"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_104},
+    {COMPOUND_STRING("Follow the noise in PETALBURG WOODS"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_WOODS},
+    {COMPOUND_STRING("Stop the Rogue VIGOROTH"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_PETALBURG_WOODS},
+    {COMPOUND_STRING("Tell the SLAKOTH keeper"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_104},
 };
 static const struct JadeQuestReward sQ71_Items[] = {{ITEM_LEFTOVERS, 1}};
 
 static const struct JadeQuestStage sQ72_Stages[] =
 {
-    {COMPOUND_STRING("Find out where NURSE JOY went"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Get past the NUZLEAF"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Follow the NUZLEAF into the great tree"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Get through the NUZLEAF"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Stop the Rogue SHIFTRY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Back at the POKéMON CENTER"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Find out where NURSE JOY went"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
+    {COMPOUND_STRING("Get past the NUZLEAF"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Follow the NUZLEAF into the great tree"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Get through the NUZLEAF"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Stop the Rogue SHIFTRY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Back at the POKéMON CENTER"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
 };
 static const struct JadeQuestReward sQ72_Items[] = {{ITEM_LEAF_STONE, 1}, {ITEM_LUM_BERRY, 3}};
 
 static const struct JadeQuestStage sQ73_Stages[] =
 {
-    {COMPOUND_STRING("Hear what the treehouse couple are worried about"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Follow the couple onto ROUTE 120"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Catch up with the couple in the storm"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
-    {COMPOUND_STRING("Go to the couple's treehouse"), {NULL, 0, FALSE}, {NULL, 0, FALSE}},
+    {COMPOUND_STRING("Hear what the treehouse couple are worried about"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
+    {COMPOUND_STRING("Follow the couple onto ROUTE 120"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Catch up with the couple in the storm"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_120},
+    {COMPOUND_STRING("Go to the couple's treehouse"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_FORTREE_CITY},
 };
 static const struct JadeQuestReward sQ73_Items[] = {{ITEM_SCOPE_LENS, 1}};
 

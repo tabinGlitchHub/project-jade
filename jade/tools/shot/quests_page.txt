@@ -1,0 +1,25 @@
+# The PokéNav's QUESTS page (G19-a, user 2026-12-28: "B: jade panels"): list, cursor, a quest's page, tabs, back. Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+630 key DPAD_DOWN
+640 key DPAD_DOWN
+650 key DPAD_DOWN
+690 key A
+820 dump p02_list
+830 key DPAD_DOWN
+870 dump p03_down
+880 key A
+920 dump p04_page
+930 key DPAD_DOWN
+960 dump p05_page_scroll
+970 key B
+1000 dump p06_back_to_list
+1010 key R
+1060 dump p07_side
+1070 key R
+1120 dump p08_requests
+1130 key R
+1170 key START
+1200 dump p09_tracked
+1210 key B
+1400 dump p10_main_menu
+1810 exit

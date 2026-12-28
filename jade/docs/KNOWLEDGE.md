@@ -917,10 +917,13 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   (`quest_*` macros); a quest finished by script without being taken is never logged either. Rewards are the
   quest's script's job. Pop-ups need `FLAG_SYS_POKENAV_GET`; old saves and test boots catch up silently
   (`special JadeQuest_DebugCatchUp` in a boot script).
-- **Log** (`src/jade_quest_log.c`): PokéNav main menu > QUESTS (`POKENAV_MENUITEM_QUESTS`, the button's art
-  `graphics/pokenav/options/quests.png`, teal palette tag 9); the PokéNav shuts down, the log runs as its own
-  screen and returns to the PokéNav with the cursor on QUESTS. Styled with `jade_settings_ui` (the Options menu's
-  look). The tracked objective also shows in the start menu's bottom bar (`jade_start_menu.c: DrawObjective`).
+- **Map flag** (G19-p): a stage's place is `struct JadeQuestStage.mapSec`, written by `jade.py quests apply` from the stage's first map pointer (the map's `region_map_section` in `data/maps/*/map.json`). The region maps call `CreateRegionMapQuestFlag()` after `CreateRegionMapPlayerIcon`; the sprite is freed with the other icons in `FreeRegionMapIconResources`.
+- **Log** (`src/pokenav_quests.c`, G19-o): PokéNav main menu > QUESTS (`POKENAV_MENUITEM_QUESTS`, the button's art
+  `graphics/pokenav/options/quests.png`, teal palette tag 9) opens a PokéNav page like MATCH CALL in jade (menu id
+  `POKENAV_QUESTS`, header `POKENAV_GFX_QUESTS_MENU`, graphics from `jade/tools/quests_pokenav_gfx.py`); B returns
+  to the main menu with the cursor on QUESTS. A new PokéNav page: add a menu id before `POKENAV_MENU_IDS_END`, its
+  callbacks in `PokenavMenuCallbacks`, substructs, and call `SetWindowBgTilemapBufferOwnedElsewhere` before adding
+  windows to a BG whose tilemap buffer is the screen's own. The tracked objective also shows in the start menu's bottom bar (`jade_start_menu.c: DrawObjective`).
 - **The user's quests' people** (`src/jade_quest_npcs.c`, G19-i): the Dewford Magikarp fisherman (`DewfordTown`
   scripts; the shiny Feebas is `INGAME_TRADE_JADE_FEEBAS`, `InGameTrade.isShiny` is Jade's) and the Route 117
   Day-Care man's A Hot Delivery and incubator (`data/scripts/day_care.inc`; `struct JadeIncubator` at the end of

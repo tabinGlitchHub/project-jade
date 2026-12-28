@@ -871,6 +871,32 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
     return BATTLE_ENVIRONMENT_PLAIN;
 }
 
+// Project Jade (goal 28, user 2026-12-28): in a triple battle the foes' platform (map rows 6-9, columns 14-29) is 4 tiles
+// wider to the left, so all three stand on it: its left part moves out and the flat centre, columns 20-23, repeats (the
+// columns nearer the ends carry the curved rim). Backgrounds without that platform (space) are left alone.
+#define TRIPLE_PLATFORM_WIDEN 4
+static void WidenTriplePlatform(void)
+{
+    vu16 *map = (vu16 *)BG_SCREEN_ADDR(26); // volatile: a byte-wise memmove would write each byte twice in VRAM
+    u32 row, col;
+
+    if (!IsTripleBattle() || map[7 * 32 + 14] == map[7 * 32])
+        return;
+    for (row = 6; row <= 9; row++)
+    {
+        for (col = 14 - TRIPLE_PLATFORM_WIDEN; col < 14; col++)
+        {
+            if (map[row * 32 + col] != map[row * 32])
+                return; // not the usual layout
+        }
+    }
+    for (row = 6; row <= 9; row++)
+    {
+        for (col = 14 - TRIPLE_PLATFORM_WIDEN; col < 24 - TRIPLE_PLATFORM_WIDEN; col++)
+            map[row * 32 + col] = map[row * 32 + col + TRIPLE_PLATFORM_WIDEN];
+    }
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
@@ -879,6 +905,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     // Copy to bg3
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+    WidenTriplePlatform();
     LoadPalette(JadeSeason_GetBattlePalette(environment, gBattleEnvironmentInfo[environment].palette), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
@@ -1343,6 +1370,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         break;
     case 4:
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        WidenTriplePlatform();
         break;
     case 5:
         LoadPalette(JadeSeason_GetBattlePalette(GetBattleEnvironmentOverride(), gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);

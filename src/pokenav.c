@@ -7,7 +7,6 @@
 #include "palette.h"
 #include "pokemon_storage_system.h"
 #include "pokenav.h"
-#include "jade_quests.h"
 
 #define LOOPED_TASK_DECODE_STATE(action) (action - 5)
 
@@ -49,9 +48,8 @@ static void Task_RunLoopedTask_LinkMode(u8);
 static void Task_RunLoopedTask(u8);
 static void Task_Pokenav(u8);
 static void CB2_InitPokenavForTutorial(void);
-static void CB2_ReturnToPokenavQuests(void);
 
-const struct PokenavCallbacks PokenavMenuCallbacks[15] =
+const struct PokenavCallbacks PokenavMenuCallbacks[POKENAV_MENU_IDS_END - POKENAV_MENU_IDS_START] =
 {
     [POKENAV_MAIN_MENU - POKENAV_MENU_IDS_START] =
     {
@@ -203,6 +201,16 @@ const struct PokenavCallbacks PokenavMenuCallbacks[15] =
         .free1 = FreeRibbonsMonList,
         .free2 = FreeRibbonsMonMenu,
     },
+    [POKENAV_QUESTS - POKENAV_MENU_IDS_START] = // Project Jade (G19-a)
+    {
+        .init = PokenavCallback_Init_Quests,
+        .callback = GetQuestsCallback,
+        .open = OpenQuests,
+        .createLoopTask = CreateQuestsLoopedTask,
+        .isLoopTaskActive = IsQuestsLoopedTaskActive,
+        .free1 = FreeQuestsSubstruct1,
+        .free2 = FreeQuestsSubstruct2,
+    },
 };
 
 EWRAM_DATA u8 gNextLoopedTaskId = 0;
@@ -330,13 +338,6 @@ void CB2_InitPokeNav(void)
         SetMainCallback2(CB2_Pokenav);
         SetVBlankCallback(VBlankCB_Pokenav);
     }
-}
-
-// Project Jade (G19-a): back from the quest log, with the cursor on QUESTS.
-static void CB2_ReturnToPokenavQuests(void)
-{
-    Pokenav_SetCursorOnQuests();
-    CB2_InitPokeNav();
 }
 
 void OpenPokenavForTutorial(void)
@@ -502,9 +503,7 @@ static void Task_Pokenav(u8 taskId)
 
             FreeMenuHandlerSubstruct1();
             FreePokenavResources();
-            if (Pokenav_TakeOpenQuestLog()) // Project Jade (G19-a)
-                JadeQuestLog_Open(CB2_ReturnToPokenavQuests);
-            else if (calledFromScript)
+            if (calledFromScript)
                 SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             else
                 SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);

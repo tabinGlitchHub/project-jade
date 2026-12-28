@@ -1,0 +1,11 @@
+# The PokéNav map's info box on the tracked quest's place (G19-p): zoomed in, the cursor walks from Route 101 to Route 102. Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+690 key A
+900 key A
+1040 key DPAD_UP
+1080 dump f01_oldale
+1090 key DPAD_LEFT
+1130 dump f02_left1
+1140 key DPAD_LEFT
+1180 dump f03_left2
+1190 exit

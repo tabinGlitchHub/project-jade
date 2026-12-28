@@ -1,0 +1,12 @@
+# The tracked quest's flag on the region maps (G19-p): the PokéNav's Hoenn map (full, zoomed), the town map (the fly map: quest_flag_fly.txt). Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+690 key A
+900 dump f01_pokenav_map
+960 dump f02_pokenav_map_blink
+970 key A
+1100 dump f03_pokenav_zoomed
+1110 key B
+1300 key B
+1500 c CleanupOverworldWindowsAndTilemaps(); { extern void FieldInitRegionMap(MainCallback); extern void CB2_ReturnToFieldWithOpenMenu(void); FieldInitRegionMap(CB2_ReturnToFieldWithOpenMenu); }
+1700 dump f04_town_map
+1710 exit

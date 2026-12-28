@@ -10,6 +10,7 @@
 #include "jade_run_settings.h"
 #include "jade_settings_ui.h"
 #include "map_name_popup.h"
+#include "constants/region_map_sections.h"
 #include "menu.h"
 #include "money.h"
 #include "palette.h"
@@ -614,6 +615,19 @@ u32 JadeQuests_GetTracked(void)
 void JadeQuests_SetTracked(u32 quest)
 {
     Q->tracked = (quest < JADE_QUEST_COUNT) ? quest + 1 : 0;
+}
+
+// Project Jade (G19-p): the town map, the fly map and the PokéNav's map put a flag on this square.
+mapsec_u8_t JadeQuests_GetTrackedMapSec(void)
+{
+    u32 quest = JadeQuests_GetTracked(), stage;
+
+    if (quest >= JADE_QUEST_COUNT)
+        return MAPSEC_NONE;
+    stage = JadeQuests_GetStage(quest);
+    if (stage >= sJadeQuests[quest].numStages)
+        return MAPSEC_NONE;
+    return sJadeQuests[quest].stages[stage].mapSec;
 }
 
 const u8 *JadeQuests_GetObjective(u32 quest)

@@ -101,6 +101,9 @@ static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
     [HELPBAR_RIBBONS_MON_LIST]      = COMPOUND_STRING("{A_BUTTON}RIBBONS {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_LIST]          = COMPOUND_STRING("{A_BUTTON}CHECK {B_BUTTON}CANCEL"),
     [HELPBAR_RIBBONS_CHECK]         = COMPOUND_STRING("{B_BUTTON}CANCEL"),
+    [HELPBAR_QUESTS_LIST]           = COMPOUND_STRING("{A_BUTTON}PAGE {START_BUTTON}TRACK {B_BUTTON}BACK"), // Project Jade (G19-a)
+    [HELPBAR_QUESTS_PAGE]           = COMPOUND_STRING("{START_BUTTON}TRACK {B_BUTTON}CANCEL"),
+    [HELPBAR_QUESTS_EMPTY]          = COMPOUND_STRING("{L_BUTTON}{R_BUTTON}TABS {B_BUTTON}CANCEL"),
 };
 
 static const u8 sHelpBarTextColors[3] =
@@ -165,6 +168,15 @@ static const struct CompressedSpriteSheet sMenuLeftHeaderSpriteSheets[] =
         .size = 0x40,
         .tag = 0
     }
+};
+
+// Project Jade (G19-a): the QUESTS header, jade, with its own palette
+static const u16 sPokenavLeftHeaderQuests_Pal[] = INCGFX_U16("graphics/pokenav/left_headers/quests.png", ".gbapal");
+static const u32 sPokenavLeftHeaderQuests_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/quests.png", ".4bpp.smol");
+static const struct CompressedSpriteSheet sQuestsLeftHeaderSpriteSheet =
+{
+    .data = sPokenavLeftHeaderQuests_Gfx,
+    .size = 0x20,
 };
 
 static const struct CompressedSpriteSheetNoSize sPokenavSubMenuLeftHeaderSpriteSheets[] =
@@ -647,7 +659,7 @@ static void CreateLeftHeaderSprites(void)
 
 void LoadLeftHeaderGfxForIndex(u32 menuGfxId)
 {
-    if (menuGfxId < POKENAV_GFX_SUBMENUS_START)
+    if (menuGfxId < POKENAV_GFX_SUBMENUS_START || menuGfxId == POKENAV_GFX_QUESTS_MENU)
         LoadLeftHeaderGfxForMenu(menuGfxId);
     else
         LoadLeftHeaderGfxForSubMenu(menuGfxId - POKENAV_GFX_SUBMENUS_START);
@@ -666,18 +678,25 @@ void UpdateRegionMapRightHeaderTiles(u32 menuGfxId)
 static void LoadLeftHeaderGfxForMenu(u32 menuGfxId)
 {
     struct Pokenav_MainMenu *menu;
-    u32 size, tag;
+    const struct CompressedSpriteSheet *sheet;
+    u32 size;
 
-    if (menuGfxId >= POKENAV_GFX_SUBMENUS_START)
+    if (menuGfxId == POKENAV_GFX_QUESTS_MENU) // Project Jade (G19-a)
+        sheet = &sQuestsLeftHeaderSpriteSheet;
+    else if (menuGfxId < POKENAV_GFX_SUBMENUS_START)
+        sheet = &sMenuLeftHeaderSpriteSheets[menuGfxId];
+    else
         return;
 
     menu = GetSubstructPtr(POKENAV_SUBSTRUCT_MAIN_MENU);
-    tag = sMenuLeftHeaderSpriteSheets[menuGfxId].tag;
-    size = GetDecompressedDataSize(sMenuLeftHeaderSpriteSheets[menuGfxId].data);
-    LoadPalette(&gPokenavLeftHeader_Pal[tag * 16], OBJ_PLTT_ID(IndexOfSpritePaletteTag(1)), PLTT_SIZE_4BPP);
-    DecompressDataWithHeaderWram(sMenuLeftHeaderSpriteSheets[menuGfxId].data, menu->leftHeaderMenuBuffer);
+    size = GetDecompressedDataSize(sheet->data);
+    if (menuGfxId == POKENAV_GFX_QUESTS_MENU)
+        LoadPalette(sPokenavLeftHeaderQuests_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(1)), PLTT_SIZE_4BPP);
+    else
+        LoadPalette(&gPokenavLeftHeader_Pal[sheet->tag * 16], OBJ_PLTT_ID(IndexOfSpritePaletteTag(1)), PLTT_SIZE_4BPP);
+    DecompressDataWithHeaderWram(sheet->data, menu->leftHeaderMenuBuffer);
     RequestDma3Copy(menu->leftHeaderMenuBuffer, (void *)OBJ_VRAM0 + (GetSpriteTileStartByTag(2) * 32), size, 1);
-    menu->leftHeaderSprites[1]->oam.tileNum = GetSpriteTileStartByTag(2) + sMenuLeftHeaderSpriteSheets[menuGfxId].size;
+    menu->leftHeaderSprites[1]->oam.tileNum = GetSpriteTileStartByTag(2) + sheet->size;
 
     if (menuGfxId == POKENAV_GFX_MAP_MENU_ZOOMED_OUT || menuGfxId == POKENAV_GFX_MAP_MENU_ZOOMED_IN)
         menu->leftHeaderSprites[1]->x2 = 56;
@@ -710,7 +729,7 @@ void ShowLeftHeaderGfx(u32 menuGfxId, bool32 isMain, bool32 isOnRightSide)
     else
         tileTop = 0x10;
 
-    if (menuGfxId < POKENAV_GFX_SUBMENUS_START)
+    if (menuGfxId < POKENAV_GFX_SUBMENUS_START || menuGfxId == POKENAV_GFX_QUESTS_MENU)
         ShowLeftHeaderSprites(tileTop, isOnRightSide);
     else
         ShowLeftHeaderSubmenuSprites(tileTop, isOnRightSide);
@@ -718,7 +737,7 @@ void ShowLeftHeaderGfx(u32 menuGfxId, bool32 isMain, bool32 isOnRightSide)
 
 void HideMainOrSubMenuLeftHeader(u32 id, bool32 onRightSide)
 {
-    if (id < POKENAV_GFX_PARTY_MENU)
+    if (id < POKENAV_GFX_PARTY_MENU || id == POKENAV_GFX_QUESTS_MENU)
         HideLeftHeaderSprites(onRightSide);
     else
         HideLeftHeaderSubmenuSprites(onRightSide);

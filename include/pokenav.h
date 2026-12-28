@@ -90,6 +90,8 @@ enum
     POKENAV_SUBSTRUCT_REGION_MAP,
     POKENAV_SUBSTRUCT_LIST,
     POKENAV_SUBSTRUCT_MON_LIST,
+    POKENAV_SUBSTRUCT_QUESTS,      // Project Jade (G19-a): the QUESTS page (src/pokenav_quests.c)
+    POKENAV_SUBSTRUCT_QUESTS_GFX,
     POKENAV_SUBSTRUCT_COUNT,
 };
 
@@ -112,6 +114,8 @@ enum
 };
 
 #define POKENAV_GFX_SUBMENUS_START POKENAV_GFX_PARTY_MENU
+// Project Jade (G19-a): the QUESTS header, a main menu's header kept after the list so the others keep their numbers
+#define POKENAV_GFX_QUESTS_MENU POKENAV_GFX_MENUS_END
 
 #define POKENAV_MENU_IDS_START 100000
 enum
@@ -131,6 +135,8 @@ enum
     POKENAV_RIBBONS_MON_LIST,                   // The list of Pokémon with ribbons
     POKENAV_RIBBONS_SUMMARY_SCREEN,             // The ribbon summary screen shown when a Pokémon has been selected
     POKENAV_RIBBONS_RETURN_TO_MON_LIST,         // Exited the summary screen back to the ribbon list
+    POKENAV_QUESTS,                             // Project Jade (G19-a): the quest log
+    POKENAV_MENU_IDS_END
 };
 
 enum
@@ -162,11 +168,10 @@ enum
     POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
     POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
     POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
-    POKENAV_MENUITEM_QUESTS, // Project Jade (G19-a): opens the quest log (src/jade_quest_log.c)
+    POKENAV_MENUITEM_QUESTS, // Project Jade (G19-a): opens the quest log (src/pokenav_quests.c)
 };
 
 // Project Jade (G19-a): the QUESTS item (src/pokenav_menu_handler.c)
-bool32 Pokenav_TakeOpenQuestLog(void);
 void Pokenav_SetCursorOnQuests(void);
 
 // Max menu options (condition search uses 6)
@@ -188,6 +193,9 @@ enum
     HELPBAR_RIBBONS_MON_LIST,
     HELPBAR_RIBBONS_LIST,
     HELPBAR_RIBBONS_CHECK,
+    HELPBAR_QUESTS_LIST,  // Project Jade (G19-a)
+    HELPBAR_QUESTS_PAGE,
+    HELPBAR_QUESTS_EMPTY,
     HELPBAR_COUNT
 };
 
@@ -344,6 +352,7 @@ int PokenavList_PageDown(void);
 int PokenavList_PageUp(void);
 bool32 PokenavList_IsMoveWindowTaskActive(void);
 void PokenavList_ToggleVerticalArrows(bool32 invisible);
+void PokenavList_SetCursorInvisible(bool32 invisible); // Project Jade (G19-a)
 void PokenavList_DrawCurrentItemIcon(void);
 void PokenavList_EraseListForCheckPage(void);
 bool32 PokenavList_IsTaskActive(void);
@@ -439,6 +448,15 @@ bool32 OpenMatchCall(void);
 void CreateMatchCallLoopedTask(s32 index);
 bool32 IsMatchCallLoopedTaskActive(void);
 void FreeMatchCallSubstruct2(void);
+
+// pokenav_quests.c (Project Jade, G19-a)
+bool32 PokenavCallback_Init_Quests(void);
+u32 GetQuestsCallback(void);
+bool32 OpenQuests(void);
+void CreateQuestsLoopedTask(s32 index);
+bool32 IsQuestsLoopedTaskActive(void);
+void FreeQuestsSubstruct1(void);
+void FreeQuestsSubstruct2(void);
 
 // pokenav_region_map.c
 u32 PokenavCallback_Init_RegionMap(void);

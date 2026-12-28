@@ -1,7 +1,9 @@
 #include "global.h"
 #include "bg.h"
+#include "jade_quests.h"
 #include "decompress.h"
 #include "landmark.h"
+#include "line_break.h"
 #include "event_data.h"
 #include "field_effect.h"
 #include "main.h"
@@ -68,6 +70,7 @@ static bool32 IsChangeBgYForZoomActive(void);
 static void CreateCityZoomTextSprites(void);
 static void DrawCityMap(struct Pokenav_RegionMapGfx *, mapsec_s32_t, int);
 static void PrintLandmarkNames(struct Pokenav_RegionMapGfx *, mapsec_s32_t, int);
+static bool32 PrintQuestObjective(struct Pokenav_RegionMapGfx *, mapsec_s32_t, int);
 static void SetCityZoomTextInvisibility(bool32);
 static void Task_ChangeBgYForZoom(u8 taskId);
 static void UpdateCityZoomTextPosition(void);
@@ -333,6 +336,7 @@ static u32 LoopedTask_OpenRegionMap(s32 taskState)
         if (!GetZoomDisabled())
         {
             CreateRegionMapPlayerIcon(4, 9);
+            CreateRegionMapQuestFlag(); // Project Jade (G19-p)
             CreateRegionMapCursor(5, 10);
             TrySetPlayerIconBlink();
         }
@@ -564,17 +568,32 @@ static void UpdateMapSecInfoWindow(struct Pokenav_RegionMapGfx *state)
     {
     case MAPSECTYPE_CITY_CANFLY:
         FillWindowPixelBuffer(state->infoWindowId, PIXEL_FILL(1));
-        PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
         RegionMap_PrintName(state->infoWindowId, FONT_NARROW, regionMap->mapSecName, TEXT_SKIP_DRAW);
+        // Project Jade (G19-p): the tracked quest's objective takes the city picture's place on its town
+        if (PrintQuestObjective(state, regionMap->mapSecId, 17))
+        {
+            PutWindowTilemap(state->infoWindowId);
+            CopyWindowToVram(state->infoWindowId, COPYWIN_FULL);
+            SetCityZoomTextInvisibility(TRUE);
+            break;
+        }
+        PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
         DrawCityMap(state, regionMap->mapSecId, regionMap->posWithinMapSec);
         CopyWindowToVram(state->infoWindowId, COPYWIN_FULL);
         SetCityZoomTextInvisibility(FALSE);
         break;
     case MAPSECTYPE_CITY_CANTFLY:
         FillWindowPixelBuffer(state->infoWindowId, PIXEL_FILL(1));
-        PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
         RegionMap_PrintName(state->infoWindowId, FONT_NARROW, regionMap->mapSecName, TEXT_SKIP_DRAW);
-        FillBgTilemapBufferRect(1, 0x1041, 17, 6, 12, 11, 17);
+        if (PrintQuestObjective(state, regionMap->mapSecId, 17))
+        {
+            PutWindowTilemap(state->infoWindowId);
+        }
+        else
+        {
+            PutWindowRectTilemap(state->infoWindowId, 0, 0, 12, 2);
+            FillBgTilemapBufferRect(1, 0x1041, 17, 6, 12, 11, 17);
+        }
         CopyWindowToVram(state->infoWindowId, COPYWIN_FULL);
         SetCityZoomTextInvisibility(TRUE);
         break;
@@ -687,6 +706,42 @@ static void PrintLandmarkNames(struct Pokenav_RegionMapGfx *state, mapsec_s32_t 
         AddTextPrinterParameterized(state->infoWindowId, FONT_NARROW, gStringVar1, 0, i * 16 + 17, TEXT_SKIP_DRAW, NULL);
         i++;
     }
+    PrintQuestObjective(state, mapSecId, i * 16 + 17);
+}
+
+// Project Jade (G19-p): on the tracked quest's place the box also says what to do there.
+// Prints under y, as many lines as fit; FALSE when no tracked quest points here.
+static const u8 sText_QuestHeader[] = _("QUEST");
+
+static bool32 PrintQuestObjective(struct Pokenav_RegionMapGfx *state, mapsec_s32_t mapSecId, int y)
+{
+    u8 text[256];
+    u8 *line;
+    u32 quest = JadeQuests_GetTracked();
+
+    if (mapSecId == MAPSEC_NONE || JadeQuests_GetTrackedMapSec() != mapSecId)
+        return FALSE;
+    if (y > 104 - 8 - 12 - 10)
+        return TRUE; // no room under the landmarks
+    AddTextPrinterParameterized(state->infoWindowId, FONT_NARROW, sText_QuestHeader, 0, y, TEXT_SKIP_DRAW, NULL);
+    y += 14;
+
+    StringCopyN(text, JadeQuests_GetObjective(quest), sizeof(text) - 1);
+    text[sizeof(text) - 1] = EOS;
+    BreakStringAutomatic(text, 92, 0xFF, FONT_SMALL, HIDE_SCROLL_PROMPT);
+    line = text;
+    while (*line != EOS && y + 11 <= 104 - 4)
+    {
+        u8 *start = line;
+
+        while (*line != EOS && *line != CHAR_NEWLINE && *line != CHAR_PROMPT_SCROLL && *line != CHAR_PROMPT_CLEAR)
+            line++;
+        if (*line != EOS)
+            *line++ = EOS;
+        AddTextPrinterParameterized(state->infoWindowId, FONT_SMALL, start, 0, y, TEXT_SKIP_DRAW, NULL);
+        y += 11;
+    }
+    return TRUE;
 }
 
 static void CreateCityZoomTextSprites(void)

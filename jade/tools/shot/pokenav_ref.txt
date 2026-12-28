@@ -1,0 +1,19 @@
+# Reference: the PokéNav's Match Call list and Condition menu, for the quest log's PokéNav look (G19-a). Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+630 key DPAD_DOWN
+640 key DPAD_DOWN
+660 key A
+690 dump r01_mc_30
+720 dump r02_mc_60
+780 dump r03_mc_120
+900 dump r04_mc_240
+1100 dump r05_mc_440
+1110 key A
+1200 dump r06_mc_menu
+1210 key B
+1220 key B
+1450 dump r07_back
+1460 key DPAD_UP
+1470 key A
+1700 dump r08_condition
+1710 exit

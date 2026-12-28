@@ -54,15 +54,16 @@ const struct UCoords8 sBattlerCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT] =
 };
 
 // Project Jade (goal 28, flow 25 §7): a triple battle. Screen order: the player's left, middle, right at the bottom; the
-// foes' right, middle, left at the top. The middles stand a little further back.
+// foes' right, middle, left at the top, on a platform 4 tiles wider (battle_bg.c). The middles stand on the sides' line
+// and are drawn in front of them (GetBattlerSpriteSubpriority; user, 2026-12-28).
 static const struct UCoords8 sTripleBattlerCoords[MAX_BATTLERS_COUNT] =
 {
     [B_POSITION_PLAYER_LEFT]     = { 36, 82 },
-    [B_POSITION_PLAYER_MIDDLE]   = { 84, 78 },
-    [B_POSITION_PLAYER_RIGHT]    = { 132, 84 },
-    [B_POSITION_OPPONENT_RIGHT]  = { 118, 44 },
-    [B_POSITION_OPPONENT_MIDDLE] = { 166, 38 },
-    [B_POSITION_OPPONENT_LEFT]   = { 212, 44 },
+    [B_POSITION_PLAYER_MIDDLE]   = { 84, 84 },
+    [B_POSITION_PLAYER_RIGHT]    = { 132, 82 },
+    [B_POSITION_OPPONENT_RIGHT]  = { 112, 42 },
+    [B_POSITION_OPPONENT_MIDDLE] = { 160, 44 },
+    [B_POSITION_OPPONENT_LEFT]   = { 208, 42 },
 };
 
 static const struct UCoords8 *GetBattlerCoords(enum BattlerId battler)
@@ -2019,7 +2020,11 @@ u8 GetBattlerSpriteSubpriority(enum BattlerId battler)
     else
     {
         position = GetBattlerPosition(battler);
-        if (position == B_POSITION_PLAYER_LEFT)
+        if (position == B_POSITION_PLAYER_MIDDLE) // Project Jade (goal 28): a middle is drawn in front of its side
+            subpriority = 15;
+        else if (position == B_POSITION_OPPONENT_MIDDLE)
+            subpriority = 35;
+        else if (position == B_POSITION_PLAYER_LEFT)
             subpriority = 30;
         else if (position == B_POSITION_PLAYER_RIGHT)
             subpriority = 20;
@@ -2367,7 +2372,7 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
 
     // Set trace's priority based on battler's subpriority
     task->tPriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker);
-    if (task->tPriority == 20 || task->tPriority == 40)
+    if (task->tPriority == 15 || task->tPriority == 20 || task->tPriority == 35 || task->tPriority == 40) // Project Jade: + middles
         task->tPriority = 2;
     else
         task->tPriority = 3;

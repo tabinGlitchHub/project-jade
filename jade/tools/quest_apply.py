@@ -27,6 +27,9 @@ IDS = ROOT / "jade" / "data" / "quest_ids.json"
 OUT_CONST = ROOT / "include" / "constants" / "jade_quests.h"
 OUT_DATA = ROOT / "src" / "data" / "jade_quests.h"
 CAPACITY = 192        # JADE_QUEST_CAPACITY: the save's room (include/jade_quests.h)
+MAPS = ROOT / "data" / "maps"
+# Region map sections with no square of their own on the region map: a stage there gets no marker.
+NO_SQUARE = {"MAPSEC_NONE", "MAPSEC_DYNAMIC", "MAPSEC_SECRET_BASE"}
 MAX_STAGES = 31       # 5 bits of the state byte; stage == count means every stage is done
 
 CATEGORY = {"main": "JADE_QUEST_MAIN", "side": "JADE_QUEST_SIDE", "request": "JADE_QUEST_REQUEST"}
@@ -149,6 +152,16 @@ def load() -> dict:
     return json.loads(QUESTS.read_text(encoding="utf-8"))
 
 
+def map_sections() -> dict:
+    """MAP_X -> its region map section (data/maps/*/map.json), for the tracked quest's marker (G19-p)."""
+    out = {}
+    for f in MAPS.glob("*/map.json"):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        if m.get("id"):
+            out[m["id"]] = m.get("region_map_section") or "MAPSEC_NONE"
+    return out
+
+
 def build(d: dict, p: Problems):
     quests = d["quests"]
     ids = [q["id"] for q in quests]
@@ -166,6 +179,7 @@ def build(d: dict, p: Problems):
                 break
 
     data = []
+    sections = map_sections()
     for i, q in enumerate(quests):
         qid = q["id"]
         stages = q.get("stages") or []
@@ -176,11 +190,17 @@ def build(d: dict, p: Problems):
             p.errors.append(f"{qid}: {len(stages)} stages, at most {MAX_STAGES}")
         st = []
         for n, s in enumerate(stages):
+            ptr = (s.get("pointers") or [{}])[0].get("map")
+            sec = sections.get(ptr, "MAPSEC_NONE") if ptr else "MAPSEC_NONE"
+            if ptr and ptr not in sections:
+                p.notes.append(f"{qid} stage {n + 1}: map {ptr} not found; no marker on the region map")
+            if sec in NO_SQUARE:
+                sec = "MAPSEC_NONE"
             succ = compile_block(s.get("success"), quest_ids, f"{qid} stage {n + 1} success", p)
             fail = compile_block(s.get("fail"), quest_ids, f"{qid} stage {n + 1} fail", p)
             if not succ[0]:
                 p.notes.append(f"{qid} stage {n + 1}: no success condition; a script finishes it (quest_advance)")
-            st.append((s.get("objective") or f"Stage {n + 1}", succ, fail))
+            st.append((s.get("objective") or f"Stage {n + 1}", succ, fail, sec))
         giver = q.get("giver") or {"kind": "none"}
         npc = giver.get("npc") or {}
         local_id = npc.get("obj") if giver.get("kind") in ("existing", "new") else None
@@ -255,14 +275,14 @@ def render_data(data: list[dict]) -> str:
         n = f"Q{i}"
         out += render_block(f"s{n}_Unlock", q["unlock"])
         out += render_block(f"s{n}_Pause", q["pause"])
-        for k, (obj, succ, fail) in enumerate(q["stages"]):
+        for k, (obj, succ, fail, sec) in enumerate(q["stages"]):
             out += render_block(f"s{n}_S{k}_Ok", succ)
             out += render_block(f"s{n}_S{k}_Fail", fail)
         out.append(f"static const struct JadeQuestStage s{n}_Stages[] =")
         out.append("{")
-        for k, (obj, succ, fail) in enumerate(q["stages"]):
+        for k, (obj, succ, fail, sec) in enumerate(q["stages"]):
             out.append(f'    {{COMPOUND_STRING("{c_string(obj)}"), {block_init(f"s{n}_S{k}_Ok", succ)}, '
-                       f'{block_init(f"s{n}_S{k}_Fail", fail)}}},')
+                       f'{block_init(f"s{n}_S{k}_Fail", fail)}, {sec}}},')
         out.append("};")
         if q["items"]:
             out.append(f"static const struct JadeQuestReward s{n}_Items[] = {{"

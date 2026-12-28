@@ -1237,6 +1237,7 @@ static void AddOptionDescriptionWindow(void)
 {
     struct Pokenav_MenuGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MENU_GFX);
 
+    SetWindowBgTilemapBufferOwnedElsewhere(sOptionDescWindowTemplate.bg); // Project Jade: else BG1 loses its map (G19-a)
     gfx->optionDescWindowId = AddWindow(&sOptionDescWindowTemplate);
     PutWindowTilemap(gfx->optionDescWindowId);
     FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));

@@ -82,5 +82,6 @@ u32 WindowTemplateWidthPx(const struct WindowTemplate *template);
 
 extern struct Window gWindows[];
 extern void *gWindowBgTilemapBuffers[];
+void SetWindowBgTilemapBufferOwnedElsewhere(u32 bg); // Project Jade
 
 #endif // GUARD_WINDOW_H

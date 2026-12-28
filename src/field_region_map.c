@@ -150,6 +150,7 @@ static void FieldUpdateRegionMap(void)
     case 0:
         InitRegionMap(&sFieldRegionMapHandler->regionMap, FALSE);
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+        CreateRegionMapQuestFlag(); // Project Jade (G19-p)
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
         sFieldRegionMapHandler->state++;
         break;

@@ -138,6 +138,18 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_entries.h"
+#include "jade_quests.h"
+
+// Project Jade (G19-p): a flag on the tracked quest's current place, on the town map, the fly map and the PokéNav's
+// map. The place is the quest page's map pointer for the stage (`quests apply`). Graphic from quests_pokenav_gfx.py.
+#define TAG_QUEST_FLAG 0x6A51
+static const u16 sQuestFlag_Pal[] = INCGFX_U16("graphics/pokenav/region_map/quest_flag.png", ".gbapal");
+static const u8 sQuestFlag_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/quest_flag.png", ".4bpp");
+static EWRAM_DATA struct Sprite *sQuestFlagSprite = NULL;
+static EWRAM_DATA u8 sQuestFlagX = 0;
+static EWRAM_DATA u8 sQuestFlagY = 0;
+static void PlaceQuestFlag(void);
+static void SpriteCB_QuestFlag(struct Sprite *sprite);
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
@@ -710,6 +722,7 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
     sRegionMap = regionMap;
     sRegionMap->initStep = 0;
     sRegionMap->zoomed = zoomed;
+    sQuestFlagSprite = NULL; // Project Jade (G19-p): a new screen; the last one's sprites are gone
     sRegionMap->inputCallback = zoomed == TRUE ? ProcessRegionMapInput_Zoomed : ProcessRegionMapInput_Full;
     if (template != NULL)
     {
@@ -835,6 +848,13 @@ void FreeRegionMapIconResources(void)
         DestroySprite(sRegionMap->playerIconSprite);
         FreeSpriteTilesByTag(sRegionMap->playerIconTileTag);
         FreeSpritePaletteByTag(sRegionMap->playerIconPaletteTag);
+    }
+    if (sQuestFlagSprite != NULL) // Project Jade (G19-p)
+    {
+        DestroySprite(sQuestFlagSprite);
+        FreeSpriteTilesByTag(TAG_QUEST_FLAG);
+        FreeSpritePaletteByTag(TAG_QUEST_FLAG);
+        sQuestFlagSprite = NULL;
     }
 }
 
@@ -1784,10 +1804,21 @@ static void HideRegionMapPlayerIcon(void)
         sRegionMap->playerIconSprite->invisible = TRUE;
         sRegionMap->playerIconSprite->callback = SpriteCallbackDummy;
     }
+    if (sQuestFlagSprite != NULL) // Project Jade (G19-p): hidden while the map zooms, as the player's icon
+    {
+        sQuestFlagSprite->invisible = TRUE;
+        sQuestFlagSprite->callback = SpriteCallbackDummy;
+    }
 }
 
 static void UnhideRegionMapPlayerIcon(void)
 {
+    if (sQuestFlagSprite != NULL) // Project Jade (G19-p)
+    {
+        PlaceQuestFlag();
+        sQuestFlagSprite->callback = SpriteCB_QuestFlag;
+        sQuestFlagSprite->invisible = FALSE;
+    }
     if (sRegionMap->playerIconSprite != NULL)
     {
         if (sRegionMap->zoomed == TRUE)
@@ -1850,6 +1881,71 @@ static void SpriteCB_PlayerIcon(struct Sprite *sprite)
     {
         sprite->invisible = FALSE;
     }
+}
+
+// Project Jade (G19-p): the flag's pole stands in the middle square of the place, its foot near the square's bottom.
+void CreateRegionMapQuestFlag(void)
+{
+    struct SpriteSheet sheet = {sQuestFlag_Gfx, 0x80, TAG_QUEST_FLAG};
+    struct SpritePalette palette = {sQuestFlag_Pal, TAG_QUEST_FLAG};
+    struct SpriteTemplate template = {TAG_QUEST_FLAG, TAG_QUEST_FLAG, &sRegionMapPlayerIconOam, sRegionMapPlayerIconAnimTable,
+                                      NULL, gDummySpriteAffineAnimTable, SpriteCB_QuestFlag};
+    mapsec_u8_t mapSec = JadeQuests_GetTrackedMapSec();
+    const struct RegionMapLocation *place;
+    u8 spriteId;
+
+    sQuestFlagSprite = NULL;
+    if (mapSec >= MAPSEC_NONE || IsEventIslandMapSecId(mapSec))
+        return;
+    place = &gRegionMapEntries[mapSec];
+    if (place->width == 0 || place->height == 0)
+        return;
+    sQuestFlagX = place->x + place->width / 2 + MAPCURSOR_X_MIN;
+    sQuestFlagY = place->y + place->height / 2 + MAPCURSOR_Y_MIN;
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+    spriteId = CreateSprite(&template, 0, 0, 2); // behind the player's icon
+    if (spriteId == MAX_SPRITES)
+        return;
+    sQuestFlagSprite = &gSprites[spriteId];
+    PlaceQuestFlag();
+}
+
+static void PlaceQuestFlag(void)
+{
+    // The graphic's pole foot is at (4, 13) of 16x16: the sprite's centre is 4 right and 5 up of the foot.
+    if (!sRegionMap->zoomed)
+    {
+        sQuestFlagSprite->x = sQuestFlagX * 8 + 4 + 4;
+        sQuestFlagSprite->y = sQuestFlagY * 8 + 6 - 5;
+    }
+    else
+    {
+        sQuestFlagSprite->x = sQuestFlagX * 16 - 0x30 + 4;
+        sQuestFlagSprite->y = sQuestFlagY * 16 - 0x42 + 5 - 5;
+    }
+    sQuestFlagSprite->x2 = 0;
+    sQuestFlagSprite->y2 = 0;
+}
+
+// Scrolls with the zoomed map, and blinks off briefly once in a while so the place under it shows.
+static void SpriteCB_QuestFlag(struct Sprite *sprite)
+{
+    bool32 offscreen = FALSE;
+
+    if (sRegionMap->zoomed)
+    {
+        s32 x, y;
+
+        sprite->x2 = -2 * sRegionMap->scrollX;
+        sprite->y2 = -2 * sRegionMap->scrollY;
+        x = sprite->x + sprite->x2;
+        y = sprite->y + sprite->y2;
+        offscreen = (y < -8 || y > DISPLAY_HEIGHT + 8 || x < -8 || x > DISPLAY_WIDTH + 8);
+    }
+    if (++sprite->data[7] >= 60)
+        sprite->data[7] = 0;
+    sprite->invisible = offscreen || sprite->data[7] >= 50;
 }
 
 void TrySetPlayerIconBlink(void)
@@ -2013,6 +2109,7 @@ void CB2_OpenFlyMap(void)
         InitRegionMap(&sFlyMap->regionMap, FALSE);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+        CreateRegionMapQuestFlag(); // Project Jade (G19-p)
         sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;

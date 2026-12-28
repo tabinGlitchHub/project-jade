@@ -1,0 +1,5 @@
+# The tracked quest's flag on the fly map (G19-p), opened from a quiet overworld (opened while the start menu is up, the start menu frees its memory twice: a capture-only state). Boot: quests.
+500 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_OpenFlyMap(void); SetMainCallback2(CB2_OpenFlyMap); }
+700 dump f05_fly_map
+760 dump f06_fly_map_later
+770 exit

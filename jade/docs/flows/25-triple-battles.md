@@ -133,8 +133,12 @@ flowchart TD
   CUR --> AB["A or B: colours back"]
 ```
 
-- Positions (`battle_anim_mons.c` `sTripleBattlerCoords`): PL 36,82, PM 84,78, PR 132,84, OR 118,44, OM 166,38, OL 212,44.
+- Positions (`battle_anim_mons.c` `sTripleBattlerCoords`): PL 36,82, PM 84,84, PR 132,82, OR 112,42, OM 160,44, OL 208,42.
   `GetBattlerCoordsIndex` gives the double battle layout in triples; `GetBattlerCoords` reads the triple table.
+- Layout after the first test (G28-j): the middles stand on their side's line and are drawn in front of the edges
+  (`GetBattlerSpriteSubpriority`: player middle 15, foes' middle 35); all six are 7% smaller (`JadeSize_GetBattlerScale`,
+  scale × 93/100 in triples); the foes' platform is 4 tiles wider (`battle_bg.c` `WidenTriplePlatform`: its flat middle
+  columns repeat, only when the background has the usual layout; VRAM is written 16 bits at a time).
 - Cards (G28-f, `battle_interface.c` `sTripleHealthboxCoords`, `jade_healthbox.c` `sTripleLayout`): 78 wide, 19 high:
   name, level, gender, types in the notch, bar, status plate. A long name drops "Lv", then the gender sign. Art:
   `hpbox_art.py` writes `healthbox_triple.png` (64x40: a 64x32 sprite, then the 16x32 sprite's 8 tiles in the last row).
