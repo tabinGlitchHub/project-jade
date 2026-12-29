@@ -433,3 +433,46 @@ flowchart TD
 - They use their own random numbers, so battles play out as before. Off in the test runner (`TESTING`), which still checks the old animations.
 - Captures (boot `holiday`): `battle_weather.txt` (every kind), `battle_weather2.txt` (Blizzard in heavy rain), `battle_weather3.txt`
   (a full sprite table, the Bag and back).
+
+## 12. Sword/Shield-style battle menus (goal 29, G29-a to g; steps 1-3, 5 and the move info bar built 2026-12-29 on branch `battle-ui`, not playtested)
+
+```mermaid
+flowchart TD
+    MSG["messages: the short bar<br/>(32 px teal under the old box's frame, BG0 rows 15-19)"]
+    ACT["CHOOSEACTION"] --> CMD["command stack on the right:<br/>Fight, Pokémon, Bag, Run<br/>(Safari: Ball, Pokéblock, Go Near, Run; the park: Ball, Run)"]
+    CMD -->|"up/down, round from the end"| CMD
+    CMD -->|"A on Fight"| MOV["move stack: the moves in their types' colours (muted), name and PP"]
+    MOV -->|"up/down, round"| MOV
+    MOV --> INFO["the bar shows category · power, then how well it works<br/>on the foe (or the accuracy), with a tail to the chosen move"]
+    INFO -->|"L"| OPEN["the bar slides up (BG2) with the move info panel's details (§7);<br/>the tail comes back when it is up"]
+    OPEN -->|"L or B"| INFO
+    MOV -->|B| ACT
+    TODO["todo: triples (on hold, user), Z-move view"]:::todo
+    classDef todo fill:#553,stroke:#aa6
+```
+
+- `src/jade_battle_ui.c`, `include/jade_battle_ui.h`. On in every battle but the Battle Arena (its referee boxes keep the old layout).
+- BG0's three pages keep their roles (rows 0-19 messages, 20-39 actions, 40-59 moves); `jade/tools/battleui_gfx.py` writes the
+  bar's 4 tiles (`textbox.png` tiles 48-51), the map `jade_textbox_map.bin` and `jade_move_bar.png` (the move page's bar with a tail
+  to each of the four rows, 136x56 each).
+- The player's side is 12 px lower (G29-c): `GetBattlerCoords` and the trainer's back sprite; BG3's rows 11-13 move down a tile,
+  row 15 is row 13 flipped and rows 16-19 are ground (`JadeBattleUi_LowerPlayerPlatform`).
+- The stacks are drawn into windows, so they show and hide with their pages: the command stack in `B_WIN_ACTION_MENU`
+  (cols 21-29 of rows 33-39, BG palette 13), the moves in `B_WIN_JADE_MOVES` (cols 17-29 of rows 53-59, palette 14), the move page's
+  bar in `B_WIN_JADE_MOVE_BAR` (cols 0-16, palette 0; "Super effective" uses palette 0's unused colour 8, yellow).
+- Colours in Emerald's tones (G29-f): a command button is the HP boxes' cream with their dark outline and dark text, a 4 px
+  muted colour tab at its left (Fight red, Pokémon green, Bag yellow, Run blue), the chosen one 6 px left with the bar frame's red
+  rim (`DrawCommandPill`). A move button keeps its type's colour, 40% greyer and 88% as bright: frame-dark outline, light top
+  row, fill, dark bottom rows; the chosen one brighter, 6 px left, white rim.
+  `gActionSelectionCursor` keeps Emerald's 2x2 numbers (0 Fight, 1 Bag, 2 Pokémon, 3 Run). Fewer buttons sit at the bottom.
+- Emerald's move name, PP and type windows are never printed (their tiles are the move stack's). Z-move view: not shown yet.
+- Slides (step 5): a stack's buttons slide in from the right one after another when it appears (`Task_SlideStack`: the finished
+  stack is kept in a heap buffer and its bands copied back further left each frame).
+- The move info (G29-e): with these menus `jade_move_info.c` draws its details on the bar's teal in its frame, x 0-123 from y 98,
+  in a BG2 window (map rows 20-27, tiles 0xF0-0x16F, palette 12 in the frame's colours) and slides it by BG2's scroll from the
+  closed bar's place (y 124). While it moves the BG0 bar is empty; once up it shows only the tail (`jade_move_bar.png` 4-7).
+  `JadeMoveInfo_Close` slides it down (L or B); `JadeMoveInfo_Hide` closes it at once (a move picked). Arena: the old panel.
+- Gimmicks: the expansion's trigger icon (Mega etc.) stays left of the player's HP box, START toggles it (G29-g); capture `ui_mega.txt`.
+- Doubles: the player's HP boxes are 4 px higher (y 71 and 97), clear of the stack's top button. Triples (step 4): on hold.
+- Captures (boot `holiday`): `ui_bar.txt`, `ui_stack.txt`, `ui_moves.txt`, `ui_slide.txt`, `ui_info.txt`, `ui_triple.txt`,
+  `ui_triple_mock.txt`. Mock-ups: `jade/tools/battleui_mock.py`, `battleui_info_mock.py`, `battleui_cmd_mock.py`. Tests: `test/jade_battle_ui.c`.

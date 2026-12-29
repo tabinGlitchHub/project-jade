@@ -1,0 +1,22 @@
+# Goal 29 (G29-e): the move info in the move page's bar: L opens it (it slides up), the cursor moves with it open, L closes it (it slides down). Boot: holiday, moved to Route 101 at noon.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsEffectiveness = 1; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 14, 35); DoWarp(); }
+340 c { extern bool16 SetTimeOfDay(u16); extern void SetWeather(u32); SetTimeOfDay(12); SetWeather(0); }
+360 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1010 key A
+1260 key A
+1300 dump i0_closed
+1310 key L
+1311 dump i1
+1312 dump i2
+1313 dump i3
+1315 dump i4
+1330 dump i5_open
+1340 key DPAD_DOWN
+1360 dump i6_status
+1370 key DPAD_DOWN
+1390 dump i7_row3
+1400 key L
+1401 dump i8
+1403 dump i9
+1420 dump i10_closed
+1430 exit

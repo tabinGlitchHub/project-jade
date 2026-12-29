@@ -30,6 +30,7 @@
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
+#include "jade_battle_ui.h"
 
 // .rodata
 
@@ -154,32 +155,32 @@ const struct BgTemplate gBattleBgTemplates[] =
 
 static const struct WindowTemplate sStandardBattleWindowTemplates[] =
 {
-    [B_WIN_MSG] = {
+    [B_WIN_MSG] = { // goal 29: the short bar's teal (rows 16-19); 28 wide = 112 tiles, up to 0xFF
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
+        .tilemapLeft = 1,
+        .tilemapTop = 16,
+        .width = 28,
         .height = 4,
         .paletteNum = 0,
         .baseBlock = 0x0090,
     },
-    [B_WIN_ACTION_PROMPT] = {
+    [B_WIN_ACTION_PROMPT] = { // goal 29: the bar's left part on the action page; 76 tiles, up to 0x20B (free to 0x28F)
         .bg = 0,
         .tilemapLeft = 1,
-        .tilemapTop = 35,
-        .width = 14,
+        .tilemapTop = 36,
+        .width = 19,
         .height = 4,
         .paletteNum = 0,
         .baseBlock = 0x01c0,
     },
-    [B_WIN_ACTION_MENU] = {
+    [B_WIN_ACTION_MENU] = { // goal 29: the command stack, x 168-240, y 104-160 (63 tiles, 0x20C-0x24A)
         .bg = 0,
-        .tilemapLeft = 17,
-        .tilemapTop = 35,
-        .width = 12,
-        .height = 4,
-        .paletteNum = 5,
-        .baseBlock = 0x0190,
+        .tilemapLeft = 21,
+        .tilemapTop = 33,
+        .width = 9,
+        .height = 7,
+        .paletteNum = 13,
+        .baseBlock = 0x020c,
     },
     [B_WIN_MOVE_NAME_1] = {
         .bg = 0,
@@ -387,6 +388,24 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .height = 4,
         .paletteNum = 5,
         .baseBlock = 0x03BC,
+    },
+    [B_WIN_JADE_MOVE_BAR] = { // goal 29: cols 0-16 of the move page's rows 53-59 (119 tiles, 0x10C-0x182)
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 53,
+        .width = 17,
+        .height = 7,
+        .paletteNum = 0,
+        .baseBlock = 0x010c,
+    },
+    [B_WIN_JADE_MOVES] = { // goal 29: the move stack, x 136-240, y 104-160 (91 tiles, 0x290-0x2EA: the move name,
+        .bg = 0,           // PP and type windows' tiles, which the stack's battles never put on screen)
+        .tilemapLeft = 17,
+        .tilemapTop = 53,
+        .width = 13,
+        .height = 7,
+        .paletteNum = 14,
+        .baseBlock = 0x0290,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -906,6 +925,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
     WidenTriplePlatform();
+    JadeBattleUi_LowerPlayerPlatform();
     LoadPalette(JadeSeason_GetBattlePalette(environment, gBattleEnvironmentInfo[environment].palette), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
@@ -1021,7 +1041,7 @@ void DrawMainBattleBackground(void)
 void LoadBattleTextboxAndBackground(void)
 {
     DecompressDataWithHeaderVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
-    CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
+    CopyToBgTilemapBuffer(0, JadeBattleUi_GetTextboxTilemap(), 0, 0);
     CopyBgTilemapBufferToVram(0);
     LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     LoadBattleMenuWindowGfx();
@@ -1359,7 +1379,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         DecompressDataWithHeaderVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
         break;
     case 1:
-        CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
+        CopyToBgTilemapBuffer(0, JadeBattleUi_GetTextboxTilemap(), 0, 0);
         CopyBgTilemapBufferToVram(0);
         break;
     case 2:
@@ -1371,6 +1391,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
     case 4:
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
         WidenTriplePlatform();
+        JadeBattleUi_LowerPlayerPlatform();
         break;
     case 5:
         LoadPalette(JadeSeason_GetBattlePalette(GetBattleEnvironmentOverride(), gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);

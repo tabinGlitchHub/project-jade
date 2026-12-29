@@ -4,6 +4,8 @@
 const u32 gBattleTextboxTiles[] = INCGFX_U32("graphics/battle_interface/textbox.png", ".4bpp.smol");
 const u16 gBattleTextboxPalette[] = INCBIN_U16("graphics/battle_interface/textbox.gbapal");
 const u32 gBattleTextboxTilemap[] = INCGFX_U32("graphics/battle_interface/textbox_map.bin", ".smolTM");
+const u32 gJadeBattleTextboxTilemap[] = INCGFX_U32("graphics/battle_interface/jade_textbox_map.bin", ".smolTM"); // goal 29: jade/tools/battleui_gfx.py
+const u32 gJadeMoveBarGfx[] = INCGFX_U32("graphics/battle_interface/jade_move_bar.png", ".4bpp"); // goal 29: the same
 
 const u32 gUnusedGfx_OldCharmap[] = INCGFX_U32("graphics/unused/old_charmap.png", ".4bpp.smol"); // japanese table and bunch of stuff
 const u32 gUnusedTimemap_OldCharmap[] = INCGFX_U32("graphics/unused/old_charmap.bin", ".smolTM");

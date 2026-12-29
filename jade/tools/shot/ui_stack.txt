@@ -1,0 +1,20 @@
+# Goal 29 step 2: the command stack (Fight, Pokemon, Bag, Run), going down it and round. Boot: holiday, moved to Route 101 at noon.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 14, 35); DoWarp(); }
+340 c { extern bool16 SetTimeOfDay(u16); extern void SetWeather(u32); SetTimeOfDay(12); SetWeather(0); }
+360 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1010 key A
+1260 dump c_fight
+1270 key DPAD_DOWN
+1290 dump c_pokemon
+1300 key DPAD_DOWN
+1320 dump c_bag
+1330 key DPAD_DOWN
+1350 dump c_run
+1360 key DPAD_DOWN
+1380 dump c_wrap
+1390 key DPAD_UP
+1410 dump c_up
+1420 key DPAD_DOWN
+1440 key A
+1480 dump c_moves
+1490 exit

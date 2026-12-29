@@ -5,6 +5,8 @@
 // Shows the move under the cursor; call again when the cursor moves. Hide restores the screen.
 void JadeMoveInfo_Show(enum BattlerId battler);
 void JadeMoveInfo_Hide(void);
+// Closes it as the player asked (L or B): with the Sword/Shield-style menus the bar slides back down first (goal 29)
+void JadeMoveInfo_Close(void);
 // While a target is chosen (double battles): power against that target, its row marked
 void JadeMoveInfo_ShowTarget(enum BattlerId battler, enum BattlerId target);
 bool32 JadeMoveInfo_IsOpen(void);

@@ -5,6 +5,7 @@
 #include "battle_anim_speed.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
+#include "jade_battle_ui.h"
 #include "jade_game_options.h"
 #include "jade_move_info.h"
 #include "battle_dome.h"
@@ -103,6 +104,8 @@ static void ReloadMoveNames(enum BattlerId battler);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
+static void JadeDrawMoveStack(enum BattlerId battler, bool32 slideIn);
+static enum BattlerId sJadeMoveBattler; // Project Jade (goal 29): whose moves the stack shows
 static void OpenBattleStatusMenu(enum BattlerId battler);
 static void WaitForBattleStatusMenu(enum BattlerId battler);
 
@@ -345,6 +348,9 @@ static void HandleInputChooseAction(enum BattlerId battler)
             break;
         }
         BtlController_Complete(battler);
+    }
+    else if (JadeBattleUi_ActionDpad(&gActionSelectionCursor[battler])) // Project Jade (goal 29): up/down the stack
+    {
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
@@ -966,6 +972,19 @@ void HandleInputChooseMove(enum BattlerId battler)
             TryToHideMoveInfoWindow();
         }
     }
+    else if (JadeBattleUi_IsOn() && JOY_NEW(DPAD_ANY) && !gBattleStruct->zmove.viewing)
+    {
+        // Project Jade (goal 29): up and down along the move stack, round from the end; left and right do nothing
+        if (JOY_NEW(DPAD_UP | DPAD_DOWN) && gNumberOfMovesToChoose > 1)
+        {
+            gMoveSelectionCursor[battler] = JadeBattleUi_NextMoveCursor(gMoveSelectionCursor[battler],
+                                                                        gNumberOfMovesToChoose, JOY_NEW(DPAD_UP));
+            PlaySE(SE_SELECT);
+            MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
+            TryMoveSelectionDisplayMoveDescription(battler);
+            TryChangeZTrigger(battler, gMoveSelectionCursor[battler]);
+        }
+    }
     else if (JOY_NEW(DPAD_LEFT) && !gBattleStruct->zmove.viewing)
     {
         if (gMoveSelectionCursor[battler] & 1)
@@ -1053,7 +1072,7 @@ void HandleInputChooseMove(enum BattlerId battler)
         if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) || JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
         {
             gBattleStruct->descriptionSubmenu = FALSE;
-            JadeMoveInfo_Hide(); // Jade: the move info panel (G21-h)
+            JadeMoveInfo_Close(); // Jade: the move info panel (G21-h); the bar slides down (goal 29)
             PlaySE(SE_SELECT);
             if (B_SHOW_EFFECTIVENESS)
                 MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
@@ -1830,6 +1849,18 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
     gNumberOfMovesToChoose = 0;
 
+    if (JadeBattleUi_IsOn()) // Project Jade (goal 29): the move stack
+    {
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (moveInfo->moves[i] != MOVE_NONE)
+                gNumberOfMovesToChoose++;
+        }
+        sJadeMoveBattler = battler;
+        JadeDrawMoveStack(battler, TRUE);
+        return;
+    }
+
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         MoveSelectionDestroyCursorAt(i);
@@ -1846,6 +1877,8 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
 
 static void MoveSelectionDisplayPPString(enum BattlerId battler)
 {
+    if (JadeBattleUi_IsOn()) // goal 29: shown on the move stack
+        return;
     StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP);
 }
@@ -1857,6 +1890,8 @@ static void MoveSelectionDisplayPPNumber(enum BattlerId battler)
 
     if (gBattleResources->bufferA[battler][2] == TRUE) // check if we didn't want to display PP number
         return;
+    if (JadeBattleUi_IsOn()) // goal 29: shown on the move stack
+        return;
 
     SetPPNumbersPaletteInMoveSelection(battler);
     moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
@@ -1867,13 +1902,12 @@ static void MoveSelectionDisplayPPNumber(enum BattlerId battler)
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
 }
 
-static void MoveSelectionDisplayMoveType(enum BattlerId battler)
+// The type the move menu shows for a move slot (Project Jade, goal 29: split out of MoveSelectionDisplayMoveType)
+static enum Type GetShownMoveType(enum BattlerId battler, u32 slot)
 {
-    u8 *txtPtr, *end;
     enum Species speciesId = gBattleMons[battler].species;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
+    enum Move move = moveInfo->moves[slot];
     enum Type type = GetMoveType(move);
     enum BattleMoveEffects effect = GetMoveEffect(move);
 
@@ -1905,7 +1939,43 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
     }
-    type = JadeSpace_ModifyMoveType(type); // Jade: Water moves are Ice moves in Space Terrain
+    return JadeSpace_ModifyMoveType(type); // Jade: Water moves are Ice moves in Space Terrain
+}
+
+// Project Jade (goal 29): the move stack and the move page's bar, in place of the move name, PP and type windows
+static void JadeDrawMoveStack(enum BattlerId battler, bool32 slideIn)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+    struct JadeMoveButton buttons[MAX_MON_MOVES];
+    bool32 dynamax = IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX;
+    u32 i;
+
+    for (i = 0; i < MAX_MON_MOVES && moveInfo->moves[i] != MOVE_NONE; i++)
+    {
+        enum Move move = dynamax ? GetMaxMove(battler, moveInfo->moves[i]) : moveInfo->moves[i];
+
+        buttons[i].name = GetMoveName(move);
+        buttons[i].move = move;
+        buttons[i].type = GetShownMoveType(battler, i);
+        buttons[i].pp = moveInfo->currentPP[i];
+        buttons[i].maxPp = moveInfo->maxPP[i];
+        buttons[i].hidePp = gBattleResources->bufferA[battler][2] == TRUE;
+    }
+    // A status move shows its accuracy, as Emerald's menu showed no effectiveness for one
+    JadeBattleUi_DrawMoves(buttons, i, gMoveSelectionCursor[battler],
+                           B_SHOW_EFFECTIVENESS && !IsBattleMoveStatus(moveInfo->moves[gMoveSelectionCursor[battler]])
+                           ? CheckTargetTypeEffectiveness(battler) : EFFECTIVENESS_CANNOT_VIEW, slideIn);
+}
+
+static void MoveSelectionDisplayMoveType(enum BattlerId battler)
+{
+    u8 *txtPtr, *end;
+    enum Type type;
+
+    if (JadeBattleUi_IsOn()) // goal 29: shown on the move stack
+        return;
+    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
+    type = GetShownMoveType(battler, gMoveSelectionCursor[battler]);
     end = StringCopy(txtPtr, gTypesInfo[type].name);
 
     PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
@@ -1933,6 +2003,12 @@ void MoveSelectionCreateCursorAt(enum MoveSlot cursorPosition, u8 baseTileNum)
     src[0] = baseTileNum + 1;
     src[1] = baseTileNum + 2;
 
+    if (JadeBattleUi_IsOn()) // Project Jade (goal 29): the chosen button of the move stack
+    {
+        if (baseTileNum == 0 && !gBattleStruct->zmove.viewing)
+            JadeDrawMoveStack(sJadeMoveBattler, FALSE);
+        return;
+    }
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
 }
@@ -1943,6 +2019,8 @@ void MoveSelectionDestroyCursorAt(enum MoveSlot cursorPosition)
     src[0] = 0x1016;
     src[1] = 0x1016;
 
+    if (JadeBattleUi_IsOn()) // goal 29: the stack redraws when the cursor is set
+        return;
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
 }
@@ -1953,6 +2031,12 @@ void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
     src[0] = 1;
     src[1] = 2;
 
+    if (JadeBattleUi_DrawsCommands()) // Project Jade (goal 29): the chosen button of the command stack
+    {
+        JadeBattleUi_SetCommandCursor(cursorPosition);
+        return;
+    }
+
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
 }
@@ -1962,6 +2046,9 @@ void ActionSelectionDestroyCursorAt(u8 cursorPosition)
     u16 src[2];
     src[0] = 0x1016;
     src[1] = 0x1016;
+
+    if (JadeBattleUi_DrawsCommands()) // Project Jade (goal 29): the stack redraws when the cursor is set
+        return;
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
@@ -2487,17 +2574,7 @@ static void PlayerHandleBattleDebug(enum BattlerId battler)
     gBattlerControllerFuncs[battler] = Controller_WaitForDebug;
 }
 
-// Order based numerically, with EFFECTIVENESS_CANNOT_VIEW at 0 to always prioritize any other effectiveness during comparison
-enum
-{
-    EFFECTIVENESS_CANNOT_VIEW,
-    EFFECTIVENESS_NO_EFFECT,
-    EFFECTIVENESS_MOSTLY_INEFFECTIVE,
-    EFFECTIVENESS_NOT_VERY_EFFECTIVE,
-    EFFECTIVENESS_NORMAL,
-    EFFECTIVENESS_SUPER_EFFECTIVE,
-    EFFECTIVENESS_EXTREMELY_EFFECTIVE,
-};
+// The EFFECTIVENESS_* values are in jade_battle_ui.h (Project Jade, goal 29: the move info bar shows them)
 
 static bool32 ShouldShowTypeEffectiveness(u32 targetId)
 {
@@ -2582,6 +2659,8 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
     u8 *txtPtr;
 
+    if (JadeBattleUi_IsOn()) // goal 29: shown on the move page's bar (JadeDrawMoveStack)
+        return;
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
 
     if (!IsBattleMoveStatus(moveInfo->moves[gMoveSelectionCursor[battler]]))

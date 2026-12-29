@@ -1,0 +1,21 @@
+# Goal 29 step 3: the move stack and the move info bar with its tail, down the four moves and round; L opens the move info panel; B goes back. Boot: holiday, moved to Route 101 at noon.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsEffectiveness = 1; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 14, 35); DoWarp(); }
+340 c { extern bool16 SetTimeOfDay(u16); extern void SetWeather(u32); SetTimeOfDay(12); SetWeather(0); }
+360 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1010 key A
+1260 key A
+1300 dump m0
+1310 key DPAD_DOWN
+1330 dump m1
+1340 key DPAD_DOWN
+1360 dump m2
+1370 key DPAD_DOWN
+1390 dump m3
+1400 key DPAD_DOWN
+1420 dump m_wrap
+1430 key L
+1470 dump m_info
+1480 key L
+1500 key B
+1540 dump m_back
+1550 exit

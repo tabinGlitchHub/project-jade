@@ -15,6 +15,7 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "jade_battle_ui.h"
 #include "jade_champion.h"
 #include "jade_nuzlocke.h"
 #include "link.h"
@@ -3897,6 +3898,16 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     bool32 copyToVram;
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
+
+    if ((windowId & ~B_WIN_COPYTOVRAM) == B_WIN_ACTION_MENU && JadeBattleUi_DrawsCommands())
+    {
+        JadeBattleUi_DrawCommands(); // Project Jade (goal 29): the command stack instead of the 2x2 menu's text
+        return;
+    }
+    // Project Jade (goal 29): the move stack shows the moves; these windows' tiles are the stack's
+    if ((windowId & ~B_WIN_COPYTOVRAM) >= B_WIN_MOVE_NAME_1 && (windowId & ~B_WIN_COPYTOVRAM) <= B_WIN_SWITCH_PROMPT
+     && JadeBattleUi_DrawsCommands())
+        return;
 
     if (windowId & B_WIN_COPYTOVRAM)
     {

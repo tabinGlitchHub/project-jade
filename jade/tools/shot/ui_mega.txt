@@ -1,0 +1,26 @@
+# Goal 29 (G29-f): the stacks in Gen 3 colours and the Mega trigger with the new menus: Manectric holding Manectite
+# (Mega Ring in the bag) against a wild Wurmple. Boot: holiday.
+150 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); u32 item = ITEM_MANECTITE, ex, sp = SPECIES_MANECTRIC; struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0]; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; AddBagItem(ITEM_MEGA_RING, 1); SetMonData(mon, MON_DATA_SPECIES, &sp); ex = gExperienceTables[gSpeciesInfo[sp].growthRate][31] - 1; SetMonData(mon, MON_DATA_EXP, &ex); CalculateMonStats(mon); SetMonData(mon, MON_DATA_HELD_ITEM, &item); gSaveBlock2Ptr->optionsEffectiveness = 1; CreateWildMon(SPECIES_WURMPLE, 5); BattleSetup_StartWildBattle();
+750 key A
+900 dump c1_fight
+905 key DPAD_DOWN
+915 dump c2_pokemon
+920 key DPAD_UP
+935 key A
+990 dump m1_trigger
+995 key START
+1015 dump m2_mega_on
+1020 key DPAD_DOWN
+1035 dump m3_down
+1040 key L
+1070 dump m4_info
+1075 key L
+1100 dump m5_closed
+1105 key DPAD_UP
+1115 key A
+1250 dump m6_1250
+1330 dump m6_1330
+1420 dump m6_1420
+1584 dump m6_1584
+1632 dump m6_1632
+1700 exit

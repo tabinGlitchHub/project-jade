@@ -38,6 +38,7 @@
 #include "test/battle.h"
 #include "test/test.h"
 #include "jade_size.h"
+#include "jade_battle_ui.h"
 
 static EWRAM_DATA u8 sLinkSendTaskId = 0;
 static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
@@ -2508,6 +2509,8 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
     }
     else // Player's side
     {
+        if (JadeBattleUi_IsOn())
+            yPos += JADE_BATTLE_UI_PLAYER_DY; // goal 29: the player's side stands on the short bar
         if (isFrontPic)
         {
             DecompressTrainerFrontPic(trainerPicId, battler);
@@ -2560,7 +2563,8 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
         SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(battler));
         gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                          80,
-                                                         (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80,
+                                                         (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80
+                                                          + (JadeBattleUi_IsOn() ? JADE_BATTLE_UI_PLAYER_DY : 0),
                                                          30);
         if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
             gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];

@@ -17,6 +17,7 @@
 #include "trig.h"
 #include "util.h"
 #include "constants/battle_anim.h"
+#include "jade_battle_ui.h"
 
 extern const struct OamData gOamData_AffineNormal_ObjNormal_64x64;
 
@@ -68,9 +69,21 @@ static const struct UCoords8 sTripleBattlerCoords[MAX_BATTLERS_COUNT] =
 
 static const struct UCoords8 *GetBattlerCoords(enum BattlerId battler)
 {
+    static struct UCoords8 sLowered;
+    const struct UCoords8 *coords;
+
     if (IsTripleBattle() && GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES)
-        return &sTripleBattlerCoords[GetBattlerPosition(battler)];
-    return &sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)];
+        coords = &sTripleBattlerCoords[GetBattlerPosition(battler)];
+    else
+        coords = &sBattlerCoords[GetBattlerCoordsIndex(battler)][GetBattlerPosition(battler)];
+    // Project Jade, goal 29 (G29-c): the player's side stands on the short message bar, 12 px lower.
+    if (!IsContest() && IsOnPlayerSide(battler) && JadeBattleUi_IsOn())
+    {
+        sLowered = *coords;
+        sLowered.y += JADE_BATTLE_UI_PLAYER_DY;
+        return &sLowered;
+    }
+    return coords;
 }
 
 // Placeholders for Pokémon sprites to be created for a move animation effect (e.g. Role Play / Snatch)

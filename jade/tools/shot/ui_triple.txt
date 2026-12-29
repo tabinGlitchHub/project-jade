@@ -1,0 +1,18 @@
+# Goal 29 step 4: a wild triple battle with the command and move stacks (Intimidate adds messages, so A is pressed more often). Boot: holiday.
+150 c extern void BattleSetup_StartScriptedTripleWildBattle(void); extern void ZeroEnemyPartyMons(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; { static const u16 mine[3] = {SPECIES_COMBUSKEN, SPECIES_MARSHTOMP, SPECIES_KIRLIA}; static const u16 foes[3] = {SPECIES_BRELOOM, SPECIES_MIGHTYENA, SPECIES_SKARMORY}; ZeroEnemyPartyMons(); for (u32 k = 0; k < 3; k++) { CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][k], mine[k], 33 - (k == 2), 0, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS); CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][k], foes[k], 34 + (k == 2), 0, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS); GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][k]); } SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_DOUBLE_KICK, 0); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_FLAME_WHEEL, 1); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_BULK_UP, 2); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_PECK, 3); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][2], MOVE_CONFUSION, 0); SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][1], MOVE_MUD_SHOT, 0); { u32 psn = STATUS1_POISON, par = STATUS1_PARALYSIS, hp = 12; SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_STATUS, &psn); SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP, &hp); SetMonData(&gParties[B_TRAINER_OPPONENT_A][2], MON_DATA_STATUS, &par); } CalculatePlayerPartyCount(); } BattleSetup_StartScriptedTripleWildBattle();
+700 dump u0
+720 key A
+800 dump u1
+810 key A
+900 dump u2
+910 key A
+1000 dump u3
+1010 key A
+1100 dump u4
+1110 key A
+1200 dump u5
+1210 key A
+1300 dump u6
+1310 key A
+1400 dump u7
+1410 exit

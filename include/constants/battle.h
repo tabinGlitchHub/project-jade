@@ -615,6 +615,8 @@ enum BattleEnvironments
 #define B_WIN_MOVE_DESCRIPTION   24
 #define B_WIN_OAK_OLD_MAN        25
 #define B_CATCH_OR_NOT           26
+#define B_WIN_JADE_MOVE_BAR      27 // Project Jade (goal 29): the move page's bar with its tail and the move's info
+#define B_WIN_JADE_MOVES         28 // Project Jade (goal 29): the move stack
 
 // The following are duplicate id values for windows that Battle Arena uses differently.
 #define ARENA_WIN_PLAYER_NAME      15

@@ -1,0 +1,18 @@
+# Battle UI redesign (goal 29, Sword/Shield-like stack): base captures of a grass battle in summer, no weather, type icons on. Boot: holiday, moved to Route 101's tall grass at noon.
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 14, 35); DoWarp(); }
+340 c { extern bool16 SetTimeOfDay(u16); extern void SetWeather(u32); SetTimeOfDay(12); SetWeather(0); }
+360 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1000 dump c1000
+1010 key A
+1100 dump c1100
+1150 dump c1150
+1200 dump c1200
+1260 dump m_menu
+1262 c SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) & ~(DISPCNT_BG0_ON | DISPCNT_OBJ_ON));
+1263 dump m_bare
+1266 c SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_OBJ_ON);
+1267 dump m_nobg0
+1270 c SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_BG0_ON);
+1280 key A
+1330 dump m_moves
+1340 exit

@@ -756,8 +756,8 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
     },
     [BATTLE_COORDS_DOUBLES] =
     {
-        [B_POSITION_PLAYER_LEFT]    = { 154, 75 },
-        [B_POSITION_PLAYER_RIGHT]   = { 158, 101 },
+        [B_POSITION_PLAYER_LEFT]    = { 154, 71 },  // Project Jade (goal 29): 4 px up, clear of the command stack (y 108)
+        [B_POSITION_PLAYER_RIGHT]   = { 158, 97 },
         [B_POSITION_OPPONENT_LEFT]  = { 40,  18 },
         [B_POSITION_OPPONENT_RIGHT] = { 34,  44 },
     },

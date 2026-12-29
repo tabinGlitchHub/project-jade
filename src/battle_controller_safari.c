@@ -8,6 +8,7 @@
 #include "bg.h"
 #include "data.h"
 #include "item_menu.h"
+#include "jade_battle_ui.h"
 #include "jade_game_options.h"
 #include "jade_park.h"
 #include "link.h"
@@ -127,6 +128,9 @@ static void HandleInputChooseAction(enum BattlerId battler)
         const u8 *actions = GetSafariControllerActions();
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, actions[gActionSelectionCursor[battler]], 0);
         BtlController_Complete(battler);
+    }
+    else if (JadeBattleUi_ActionDpad(&gActionSelectionCursor[battler])) // Project Jade (goal 29): up/down the stack
+    {
     }
     else if (JOY_NEW(DPAD_LEFT))
     {

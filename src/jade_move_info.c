@@ -10,6 +10,7 @@
 #include "battle_util.h"
 #include "bg.h"
 #include "gpu_regs.h"
+#include "jade_battle_ui.h"
 #include "jade_move_info.h"
 #include "malloc.h"
 #include "menu.h"
@@ -18,6 +19,7 @@
 #include "pokemon_summary_screen.h"
 #include "random.h"
 #include "sprite.h"
+#include "task.h"
 #include "string_util.h"
 #include "text.h"
 #include "window.h"
@@ -44,11 +46,26 @@
 #define TEXT_WIN_BG0_TOP    47     // BG0 row shown at screen row 7 in the FIGHT menu (BG0 scrolled by 40 rows)
 #define TEXT_WIN_BASE_BLOCK 0x350  // the expansion's description box's tiles, unused now
 
-#define RIGHT_EDGE          125    // the details' right edge in the window
+// Goal 29 (flow 95 §12, G29-e): with the Sword/Shield-style menus the panel is the move page's bar opened upward
+// instead: the same details on the bar's teal, in its frame (x 0-123, from y BAR_OPEN_TOP), on BG2 so it can slide
+// up out of the closed bar and back down (BG2's scroll); the tail to the chosen move is drawn on BG0 by
+// jade_battle_ui.c once it is open. "Bar mode" is JadeBattleUi_IsOn(); the Battle Arena keeps the panel.
+#define BAR_OPEN_TOP        98     // jade/tools/battleui_gfx.py OPEN_TOP
+#define BAR_CLOSED_TOP      124    // the closed bar's frame
+#define BAR_W               124    // x 0-123
+#define BAR_MAP_ROW         20     // BG2 map rows 20-27 hold the bar (map y 160): scroll = 160 - top
+#define BAR_WIN_ROWS        8
+#define BAR_BG2_TILE        0xF0   // BG2 tiles 0xF0-0x16F = VRAM 0x5E00-0x6DFF: BG0's tiles 0x2F0-0x36F, the move names'
+                                   // and the old description box's, which the move stack's battles never show
+#define BAR_BLANK_TILE      0x1F0  // a blank BG2 tile (the panel's 9-slice place, unused in bar mode) for the rest of BG2
+#define BAR_PAD_Y           5      // the details start under the frame (4 px) and a pixel of teal
+#define IsBarMode()         JadeBattleUi_IsOn()
+
+#define RIGHT_EDGE          (IsBarMode() ? 117 : 125) // the details' right edge in the window
 #define ROW_Y(i)            (29 + (i) * 12)
 #define ROW_NAME_W          40
 #define BAR_X               47
-#define BAR_W               22
+#define HPBAR_W             22
 #define PCT_X               71
 #define CATEGORY_ICON_X     (RIGHT_EDGE - 16)
 
@@ -65,6 +82,17 @@ static const u16 sPanelPalette[16] =
     [COL_UP] = RGB(21, 29, 31),         [COL_BAND_LIGHT] = RGB(29, 10, 17), [COL_BAND_DARK] = RGB(21, 6, 12),
     [COL_INK] = RGB(5, 5, 7),           [COL_RIM] = RGB(13, 17, 20),       [COL_HP_GREEN] = RGB(11, 26, 16),
     [COL_HP_YELLOW] = RGB(31, 26, 7),   [COL_HP_RED] = RGB(29, 9, 7),      [COL_BAR_EMPTY] = RGB(8, 8, 9),
+    [COL_DOWN] = RGB(31, 23, 22),
+};
+
+// Bar mode (goal 29): the same slots on the bar's teal, in the Emerald frame's colours. The frame's red is the HP red.
+static const u16 sBarPalette[16] =
+{
+    [COL_CLEAR] = RGB(0, 0, 0),         [COL_WHITE] = RGB(31, 31, 31),     [COL_BLACK] = RGB(9, 8, 10),   // frame's dark edge
+    [COL_GOLD] = RGB(31, 29, 12),       [COL_DIM] = RGB(26, 25, 26),       [COL_LABEL] = RGB(28, 28, 27),
+    [COL_UP] = RGB(21, 29, 31),         [COL_BAND_LIGHT] = RGB(29, 10, 17), [COL_BAND_DARK] = RGB(21, 6, 12),
+    [COL_INK] = RGB(13, 20, 20),        [COL_RIM] = RGB(16, 17, 17),       [COL_HP_GREEN] = RGB(11, 26, 16), // teal, grey
+    [COL_HP_YELLOW] = RGB(31, 26, 7),   [COL_HP_RED] = RGB(26, 9, 7),      [COL_BAR_EMPTY] = RGB(8, 8, 9),
     [COL_DOWN] = RGB(31, 23, 22),
 };
 
@@ -114,15 +142,32 @@ static const struct WindowTemplate sTextWindowTemplate =
     .baseBlock = TEXT_WIN_BASE_BLOCK,
 };
 
+// The bar's details are drawn in a BG0 window that is never put on BG0 (BG2's tilemap buffer is the battle
+// animations'): its pixels are copied to BG2's tiles by CopyBarToVram, and OpenBar writes BG2's map itself
+static const struct WindowTemplate sBarWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 0,
+    .tilemapTop = 0,
+    .width = BAR_W / 8 + 1,      // 16 tiles: x 124-127 stay clear
+    .height = BAR_WIN_ROWS,
+    .paletteNum = PANEL_PAL,
+    .baseBlock = TEXT_WIN_BASE_BLOCK, // never copied there
+};
+
 struct MoveInfoPanel
 {
-    u16 savedMap[PANEL_TILE_ROWS * 32];
+    u16 savedMap[32 * 32]; // BG2's map: the rows the panel covers, or all of it for the bar
     u16 bldcnt, bldalpha, winin, winout, bg2cnt, dispcnt;
     u16 bg2x, bg2y;
     u8 windowId;
     u8 focus;   // the target the cursor is on while choosing one, else MAX_BATTLERS_COUNT
     bool8 promptHidden;
+    s16 barTop;     // bar mode: where the bar's top is now, and where it slides to
+    s16 barTarget;
 };
+
+static void Task_SlideBar(u8 taskId);
 
 static EWRAM_DATA struct MoveInfoPanel *sPanel = NULL;
 
@@ -184,10 +229,120 @@ static void WritePanelMap(void)
     }
 }
 
+static u32 SavedMapRow(void)
+{
+    return IsBarMode() ? 0 : PANEL_TILE_TOP;
+}
+
+static u32 SavedMapRows(void)
+{
+    return IsBarMode() ? 32 : PANEL_TILE_ROWS;
+}
+
+static void CopyBarToVram(void)
+{
+    // straight to VRAM: BG2CNT's char base (1) is set here, the BG library's idea of it may differ by now
+    CpuFastCopy((const void *)GetWindowAttribute(sPanel->windowId, WINDOW_TILE_DATA),
+                (void *)(BG_CHAR_ADDR(1) + BAR_BG2_TILE * TILE_SIZE_4BPP),
+                sBarWindowTemplate.width * sBarWindowTemplate.height * TILE_SIZE_4BPP);
+}
+
+// The category icon moves at once; BG2 follows on the next frame (Task_SlideBar), since the battle builds its
+// sprites before the tasks run and an icon moved by a task shows a frame later than BG2's scroll would
+static void SetBarTop(s32 top)
+{
+    sPanel->barTop = top;
+    if (gCategoryIconSpriteId != 0xFF)
+        gSprites[gCategoryIconSpriteId].y = top + BAR_PAD_Y + 9;
+}
+
+// Bar mode: BG2 shows the bar, opaque, under BG0 (the move stack and the tail) and over the battlers
+static bool32 OpenBar(void)
+{
+    u32 windowId = AddWindow(&sBarWindowTemplate);
+    u16 *map = (u16 *)BG_SCREEN_ADDR(PANEL_BG2_MAP);
+    u32 row, col;
+
+    if (windowId == WINDOW_NONE)
+        return FALSE;
+    sPanel = AllocZeroed(sizeof(*sPanel));
+    if (sPanel == NULL)
+    {
+        RemoveWindow(windowId);
+        return FALSE;
+    }
+    sPanel->windowId = windowId;
+    sPanel->focus = MAX_BATTLERS_COUNT;
+    sPanel->bg2cnt = GetGpuReg(REG_OFFSET_BG2CNT);
+    sPanel->dispcnt = GetGpuReg(REG_OFFSET_DISPCNT);
+    sPanel->bldcnt = GetGpuReg(REG_OFFSET_BLDCNT);
+    sPanel->bldalpha = GetGpuReg(REG_OFFSET_BLDALPHA);
+    sPanel->winin = GetGpuReg(REG_OFFSET_WININ);
+    sPanel->winout = GetGpuReg(REG_OFFSET_WINOUT);
+    sPanel->bg2x = gBattle_BG2_X;
+    sPanel->bg2y = gBattle_BG2_Y;
+    CpuCopy16(map, sPanel->savedMap, sizeof(sPanel->savedMap));
+
+    LoadPalette(sBarPalette, BG_PLTT_ID(PANEL_PAL), PLTT_SIZE_4BPP);
+    CpuFill32(0, (void *)(BG_CHAR_ADDR(1) + BAR_BLANK_TILE * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+    for (row = 0; row < 32; row++)
+    {
+        for (col = 0; col < 32; col++)
+        {
+            u32 barRow = row - BAR_MAP_ROW;
+            if (barRow < BAR_WIN_ROWS && col < sBarWindowTemplate.width)
+                map[row * 32 + col] = (BAR_BG2_TILE + barRow * sBarWindowTemplate.width + col) | (PANEL_PAL << 12);
+            else
+                map[row * 32 + col] = BAR_BLANK_TILE | (PANEL_PAL << 12);
+        }
+    }
+    gBattle_BG2_X = 0;
+    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(PANEL_BG2_MAP) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetBarTop(BAR_CLOSED_TOP);
+    gBattle_BG2_Y = BAR_MAP_ROW * 8 - BAR_CLOSED_TOP;
+    sPanel->barTarget = BAR_OPEN_TOP;
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+    JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN); // the closed bar goes; this one rises out of its place
+    if (!FuncIsActiveTask(Task_SlideBar))
+        CreateTask(Task_SlideBar, 4);
+    return TRUE;
+}
+
+// Moves the bar a part of the way each frame (halving the rest, at least 2 px), then shows the tail or closes it
+static void Task_SlideBar(u8 taskId)
+{
+    s32 d;
+
+    if (sPanel == NULL)
+    {
+        DestroyTask(taskId);
+        return;
+    }
+    gBattle_BG2_Y = BAR_MAP_ROW * 8 - sPanel->barTop; // where the icon went last frame
+    d = sPanel->barTarget - sPanel->barTop;
+    if (d != 0)
+    {
+        s32 step = d / 2;
+        if (step > -2 && step < 2)
+            step = (d > 0) ? min(d, 2) : max(d, -2);
+        SetBarTop(sPanel->barTop + step);
+        return;
+    }
+    DestroyTask(taskId);
+    if (sPanel->barTarget == BAR_OPEN_TOP)
+        JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_OPEN);
+    else
+        JadeMoveInfo_Hide();
+}
+
 static bool32 OpenPanel(void)
 {
-    u32 windowId = AddWindow(&sTextWindowTemplate);
+    u32 windowId;
     u16 *map = (u16 *)BG_SCREEN_ADDR(PANEL_BG2_MAP);
+
+    if (IsBarMode())
+        return OpenBar();
+    windowId = AddWindow(&sTextWindowTemplate);
 
     if (windowId == WINDOW_NONE)
         return FALSE;
@@ -207,7 +362,7 @@ static bool32 OpenPanel(void)
     sPanel->dispcnt = GetGpuReg(REG_OFFSET_DISPCNT);
     sPanel->bg2x = gBattle_BG2_X;
     sPanel->bg2y = gBattle_BG2_Y;
-    CpuCopy16(&map[PANEL_TILE_TOP * 32], sPanel->savedMap, sizeof(sPanel->savedMap));
+    CpuCopy16(&map[PANEL_TILE_TOP * 32], sPanel->savedMap, PANEL_TILE_ROWS * 32 * 2);
 
     LoadPalette(sPanelPalette, BG_PLTT_ID(PANEL_PAL), PLTT_SIZE_4BPP);
     WritePanelTiles();
@@ -229,18 +384,23 @@ void JadeMoveInfo_Hide(void)
 
     if (sPanel == NULL)
         return;
+    if (FuncIsActiveTask(Task_SlideBar))
+        DestroyTask(FindTaskIdByFunc(Task_SlideBar));
 
     if (gCategoryIconSpriteId != 0xFF)
     {
         DestroySprite(&gSprites[gCategoryIconSpriteId]);
         gCategoryIconSpriteId = 0xFF;
     }
-    FillWindowPixelBuffer(sPanel->windowId, PIXEL_FILL(0));
-    ClearWindowTilemap(sPanel->windowId);
-    CopyBgTilemapBufferToVram(0);
+    if (!IsBarMode()) // the bar's window was never put on BG0
+    {
+        FillWindowPixelBuffer(sPanel->windowId, PIXEL_FILL(0));
+        ClearWindowTilemap(sPanel->windowId);
+        CopyBgTilemapBufferToVram(0);
+    }
     RemoveWindow(sPanel->windowId);
 
-    CpuCopy16(sPanel->savedMap, &map[PANEL_TILE_TOP * 32], sizeof(sPanel->savedMap));
+    CpuCopy16(sPanel->savedMap, &map[SavedMapRow() * 32], SavedMapRows() * 32 * 2);
     SetGpuReg(REG_OFFSET_BLDCNT, sPanel->bldcnt);
     SetGpuReg(REG_OFFSET_BLDALPHA, sPanel->bldalpha);
     SetGpuReg(REG_OFFSET_WININ, sPanel->winin);
@@ -254,6 +414,24 @@ void JadeMoveInfo_Hide(void)
     if (sPanel->promptHidden && gBattleStruct->moveInfoSpriteId != MAX_SPRITES)
         gSprites[gBattleStruct->moveInfoSpriteId].invisible = FALSE;
     FREE_AND_SET_NULL(sPanel);
+    if (IsBarMode())
+        JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_CLOSED);
+}
+
+void JadeMoveInfo_Close(void)
+{
+    if (sPanel == NULL)
+        return;
+    if (!IsBarMode())
+    {
+        JadeMoveInfo_Hide();
+        return;
+    }
+    // bar mode: the tail goes, the bar slides back down into the closed one, then Task_SlideBar hides it
+    JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN);
+    sPanel->barTarget = BAR_CLOSED_TOP;
+    if (!FuncIsActiveTask(Task_SlideBar))
+        CreateTask(Task_SlideBar, 4);
 }
 
 // --- what the player knows: a foe's ability and item count only once the battle has shown them ----------
@@ -380,7 +558,7 @@ void JadeMoveInfo_EstimateDamage(enum BattlerId battlerAtk, enum BattlerId battl
 
 static void Print(const u8 *str, u32 font, u32 x, u32 y, const u8 *color)
 {
-    AddTextPrinterParameterized4(sPanel->windowId, font, x, y, 0, 0, color, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized4(sPanel->windowId, font, x, y + (IsBarMode() ? BAR_PAD_Y : 0), 0, 0, color, TEXT_SKIP_DRAW, str);
 }
 
 static void PrintRight(const u8 *str, u32 font, u32 right, u32 y, const u8 *color)
@@ -399,7 +577,33 @@ static u32 PrintAt(const u8 *str, u32 font, u32 x, u32 y, const u8 *color)
 static void FillRect(u32 color, u32 x, u32 y, u32 w, u32 h)
 {
     if (w > 0 && h > 0)
-        FillWindowPixelRect(sPanel->windowId, PIXEL_FILL(color), x, y, w, h);
+        FillWindowPixelRect(sPanel->windowId, PIXEL_FILL(color), x, y + (IsBarMode() ? BAR_PAD_Y : 0), w, h);
+}
+
+// Bar mode: teal under the old box's frame along the top and the right edge (dark, red, red, grey), the top right
+// corner rounded as on the closed bar (jade/tools/battleui_gfx.py T_CORNER)
+static void DrawBarBackground(void)
+{
+    static const u8 sRing[4] = {COL_BLACK, COL_HP_RED, COL_HP_RED, COL_RIM};
+    // depth of the corner's pixels (x 120-123, y 0-3): -1 outside, 0-3 the ring, 4 teal
+    static const s8 sCorner[4][4] = {{0, 0, -1, -1}, {1, 1, 0, -1}, {2, 1, 1, 0}, {3, 2, 1, 0}};
+    u32 id = sPanel->windowId, y, x;
+
+    FillWindowPixelBuffer(id, PIXEL_FILL(0));
+    FillWindowPixelRect(id, PIXEL_FILL(COL_INK), 0, 4, BAR_W - 4, BAR_WIN_ROWS * 8 - 4);
+    for (y = 0; y < 4; y++)
+        FillWindowPixelRect(id, PIXEL_FILL(sRing[y]), 0, y, BAR_W - 4, 1);
+    for (x = 0; x < 4; x++)
+        FillWindowPixelRect(id, PIXEL_FILL(sRing[3 - x]), BAR_W - 4 + x, 4, 1, BAR_WIN_ROWS * 8 - 4);
+    for (y = 0; y < 4; y++)
+    {
+        for (x = 0; x < 4; x++)
+        {
+            s32 d = sCorner[y][x];
+            if (d >= 0)
+                FillWindowPixelRect(id, PIXEL_FILL(d < 4 ? sRing[d] : COL_INK), BAR_W - 4 + x, y, 1, 1);
+        }
+    }
 }
 
 static void DrawHeader(enum Move move, enum Type type, enum DamageCategory category, const u8 *tag)
@@ -418,7 +622,8 @@ static void DrawHeader(enum Move move, enum Type type, enum DamageCategory categ
         PrintRight(tag, FONT_SMALL_NARROWER, CATEGORY_ICON_X - 3, 4, sColor_Label);
 
     if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, CATEGORY_ICON_X + 8, PANEL_TILE_TOP * 8 + 9, 0);
+        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, CATEGORY_ICON_X + 8,
+                                             IsBarMode() ? sPanel->barTop + BAR_PAD_Y + 9 : PANEL_TILE_TOP * 8 + 9, 0);
     StartSpriteAnim(&gSprites[gCategoryIconSpriteId], category);
 }
 
@@ -497,12 +702,12 @@ static void DrawRowName(enum BattlerId battler, u32 y, bool32 hidden)
 // HP now with the hit taken off: certain loss red, the roll's spread yellow, what is left green
 static void DrawDamageBar(u32 y, u32 hp, u32 maxHp, u32 low, u32 high)
 {
-    u32 inner = BAR_W - 2;
+    u32 inner = HPBAR_W - 2;
     u32 hpPx = (hp * inner + maxHp - 1) / maxHp;
     u32 leftHigh = (high >= hp) ? 0 : (hp - high) * inner / maxHp;
     u32 leftLow = (low >= hp) ? 0 : (hp - low) * inner / maxHp;
 
-    FillRect(COL_BLACK, BAR_X, y, BAR_W, 5);
+    FillRect(COL_BLACK, BAR_X, y, HPBAR_W, 5);
     FillRect(COL_BAR_EMPTY, BAR_X + 1, y + 1, inner, 3);
     FillRect(COL_HP_GREEN, BAR_X + 1, y + 1, leftHigh, 3);
     FillRect(COL_HP_YELLOW, BAR_X + 1 + leftHigh, y + 1, leftLow - leftHigh, 3);
@@ -812,7 +1017,10 @@ static void DrawPanel(enum BattlerId battler)
         gimmick = GIMMICK_TERA;
     }
 
-    FillWindowPixelBuffer(sPanel->windowId, PIXEL_FILL(0));
+    if (IsBarMode())
+        DrawBarBackground();
+    else
+        FillWindowPixelBuffer(sPanel->windowId, PIXEL_FILL(0));
 
     if (priority != 0)
     {
@@ -860,8 +1068,15 @@ static void DrawPanel(enum BattlerId battler)
         DrawDescription(move);
     }
 
-    PutWindowTilemap(sPanel->windowId);
-    CopyWindowToVram(sPanel->windowId, COPYWIN_FULL);
+    if (IsBarMode())
+    {
+        CopyBarToVram(); // OpenBar wrote BG2's map itself
+    }
+    else
+    {
+        PutWindowTilemap(sPanel->windowId);
+        CopyWindowToVram(sPanel->windowId, COPYWIN_FULL);
+    }
 
     // the "L Move info" prompt sits where the panel is (it comes back when target selection is left with B)
     if (gBattleStruct->moveInfoSpriteId != MAX_SPRITES && !gSprites[gBattleStruct->moveInfoSpriteId].invisible)
@@ -875,6 +1090,12 @@ void JadeMoveInfo_Show(enum BattlerId battler)
 {
     if (sPanel == NULL && !OpenPanel())
         return;
+    if (IsBarMode() && sPanel->barTarget != BAR_OPEN_TOP) // opened again while it slid down
+    {
+        sPanel->barTarget = BAR_OPEN_TOP;
+        if (!FuncIsActiveTask(Task_SlideBar))
+            CreateTask(Task_SlideBar, 4);
+    }
     sPanel->focus = MAX_BATTLERS_COUNT;
     DrawPanel(battler);
 }
