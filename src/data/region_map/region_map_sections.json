@@ -1798,6 +1798,30 @@
       "y": 2,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_MIRAGE_FOREST",
+      "name": "MIRAGE FOREST",
+      "x": 17,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MIRAGE_CAVE",
+      "name": "MIRAGE CAVE",
+      "x": 15,
+      "y": 13,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MIRAGE_MOUNTAIN",
+      "name": "MIRAGE MOUNTAIN",
+      "x": 26,
+      "y": 3,
+      "width": 1,
+      "height": 1
     }
   ]
 }

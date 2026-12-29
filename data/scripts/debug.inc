@@ -1356,6 +1356,59 @@ Debug_EventScript_JadeStormTest::
 	release
 	end
 
+@ Project Jade (G13-j): `jade.py play --clouds`. The soar boot's save outside a Nuzlocke run with Ultra Balls; the first
+@ rustling cloud comes at once, just ahead on the right, when soaring.
+Debug_EventScript_JadeCloudsTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	callnative JadeSoar_DebugCloudSoon
+	release
+	end
+
+@ Project Jade (G13-f): `jade.py play --mirage`. The clouds boot's save; the boot asks which type's Mirage spot is out today
+@ (the one nearest Ever Grande of each type). Soar to it, land, and meet its Pokémon at the champion's levels.
+Debug_EventScript_JadeMirageTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	setvar VAR_0x8004, 23 @ island, east of Shoal Cave
+	msgbox Debug_Text_JadeMirageIsland, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 10 @ forest, east of Mossdeep
+	msgbox Debug_Text_JadeMirageForest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 26 @ mountain, south-east
+	msgbox Debug_Text_JadeMirageMountain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 4 @ cave, south-east
+Debug_EventScript_JadeMirageDone::
+	callnative Debug_JadeMirageSpot
+	release
+	end
+
+Debug_Text_JadeMirageIsland:
+	.string "Today's MIRAGE spot: the ISLAND,\neast of SHOAL CAVE?$"
+
+Debug_Text_JadeMirageForest:
+	.string "The FOREST, east of MOSSDEEP?$"
+
+Debug_Text_JadeMirageMountain:
+	.string "The MOUNTAIN, south-east?\n(NO: the CAVE, south-east)$"
+
+@ Project Jade (G19-s): `jade.py play --lugia`. Underwater Route 126 as champion outside a Nuzlocke run, the three soaring
+@ birds caught (src/jade_dev.c), Swampert with Surf and Dive, Ultra Balls. Lugia's shadow passes as the map opens.
+Debug_EventScript_JadeLugiaTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	setmonmove 2, 0, MOVE_SURF
+	setmonmove 2, 1, MOVE_DIVE
+	additem ITEM_ULTRA_BALL, 30
+	release
+	end
+
 @ Project Jade (G19-r): `jade.py play --birds`. Route 125 in winter as champion outside a Nuzlocke run, the Eon Flute and
 @ Ultra Balls; the first YES stays for Articuno over Shoal Cave, the others move to Zapdos's autumn or Moltres's summer.
 Debug_EventScript_JadeBirdsTest::

@@ -30,6 +30,7 @@
 #include "siirtc.h"
 #include "constants/rgb.h"
 #include "wild_encounter.h"
+#include "constants/berry.h"
 
 // Project Jade, goal 27: seasons. The clock's date gives a new game its first season, every second Badge moves it on by
 // one, and once the player is champion so do every 15,000 steps. Maps outdoors are drawn in the season's colours: the
@@ -1045,4 +1046,56 @@ u32 JadeSeason_GetWildSpeciesHere(u32 species, u32 area)
 {
     return JadeSeason_GetWildSpeciesAt(species, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
                                        area, JadeSeason_GetShown());
+}
+
+// Stage 6 (G27-h): each Berry's favourite season, by its colour (the ORAS colours the game uses).
+// In it, a tree's stages take a quarter less time and it gives half as many Berries again (rounded up).
+enum JadeSeason JadeSeason_GetBerrySeason(u32 berryColor)
+{
+    switch (berryColor)
+    {
+    case BERRY_COLOR_PINK:
+        return JADE_SPRING;
+    case BERRY_COLOR_GREEN:
+        return JADE_SUMMER;
+    case BERRY_COLOR_BLUE:
+        return JADE_WINTER;
+    default: // red and yellow (and purple, which only the XY colours use)
+        return JADE_AUTUMN;
+    }
+}
+
+bool32 JadeSeason_IsBerryInSeason(u32 berryColor)
+{
+    return JadeSeason_GetBerrySeason(berryColor) == JadeSeason_GetCurrent();
+}
+
+u32 JadeSeason_GetBerryStageMinutes(u32 minutes, u32 berryColor)
+{
+    if (!JadeSeason_IsBerryInSeason(berryColor) || minutes < 2)
+        return minutes;
+    return minutes - minutes / 4;
+}
+
+u32 JadeSeason_GetBerryYield(u32 yield, u32 berryColor)
+{
+    if (!JadeSeason_IsBerryInSeason(berryColor))
+        return yield;
+    return yield + (yield + 1) / 2;
+}
+
+const u8 *JadeSeason_GetName(enum JadeSeason season)
+{
+    switch (season)
+    {
+    case JADE_SPRING:
+        return COMPOUND_STRING("Spring");
+    case JADE_SUMMER:
+        return COMPOUND_STRING("Summer");
+    case JADE_AUTUMN:
+        return COMPOUND_STRING("Autumn");
+    case JADE_WINTER:
+    default:
+        return COMPOUND_STRING("Winter");
+    }
 }

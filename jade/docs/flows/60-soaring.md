@@ -2,7 +2,7 @@
 
 Goal 13 (the user's idea, 2026-12-14; decisions G13-a..g in [ROADMAP.md](../ROADMAP.md)). The map, the soaring
 screen and the Lati story are built and pass their tests. The user's first playtest of the screen is fixed;
-the story hasn't been playtested. The Mirage spots are not built yet.
+the story hasn't been playtested. The Mirage spots are built (G13-f, 2026-12-29), not playtested by the user.
 
 Files:
 - tile painter `py jade/tools/jade.py soarpaint` (`jade/tools/soarpaint.py`, `soarpaint/index.html`), saving
@@ -167,7 +167,9 @@ flowchart TD
     VIS -->|"yes"| A["'A Land' shown"]
     A -->|"A"| LAND["Fade to black, warp to the spot's<br/>landing tile, Fly's landing animation"]
     SCR --> MUS["Soaring music: MUS_ROUTE119;<br/>B does nothing"]
-    SCR --> MIR["Mirage spots: one a day, ORAS daily rotation (G13-f);<br/>each type starts with the Mirage Tower pool"]
+    SCR --> MIR["Mirage spots (G13-f): one of 32 out a day,<br/>13 down the list a day from a start the Trainer ID gives;<br/>its island a 128x128 sprite in the season's colours"]
+    MIR -->|"over it: plate + 'A Land'"| MLAND["The type's map: MIRAGE CAVE, FOREST,<br/>ISLAND or MOUNTAIN (vanilla copies),<br/>each its own Nuzlocke area; left by the Eon Flute"]
+    MLAND --> MMON["Wild Pokémon from the type's pool of later<br/>generations (28 families), the clouds' levels,<br/>the stage by level (src/jade_mirage.c)"]
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -176,7 +178,7 @@ flowchart TD
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     class FLUTE,USE,NO,OUT,SCR,SPOT,VIS,GREY,A,LAND,MUS done
     class STORY,PICK,ROAM,SOUL done
-    class MIR todo
+    class MIR,MLAND,MMON done
 ```
 
 **The legendary birds** (G19-r, G19-k §7c): `src/jade_soar.c`, `test/jade_soar_birds.c`, `play --birds`.
@@ -205,17 +207,51 @@ flowchart TD
     class UP,OUTQ,AR,ZA,MO,EMPTY,CRY,CS,FLY,BT,GONE,RET,AIR,WO done
 ```
 
+**Rustling clouds** (G13-j): `src/jade_soar.c`, `test/jade_soar_clouds.c`, `play --clouds`.
+
+```mermaid
+flowchart TD
+    FL["Flying"] -->|"40-80 s"| SP["A cloud shakes 64-104 px from the rider,<br/>its shadow below, drifting on the wind"]
+    SP -->|"20 s, or flown 200 px away"| GO["It blinks away"] --> FL
+    SP -->|"the rider flies into it"| GU["A gust, fade"]
+    GU --> BT["Wild battle on the sky background:<br/>Starly, Pidove, Fletchling, Drifloon, Noibat,<br/>Rufflet, Vullaby or Hawlucha, the stage its level reached"]
+    LV["Levels: 28-32 up to 5 Badges, then 32-36, 36-40,<br/>40-45 with 8, 55-60 after the Hall of Fame"] --> BT
+    BT -->|"Nuzlocke"| NZ["Counts as the place under the cloud"]
+    BT -->|"won, caught or ran"| AIR["Back in the air where the rider was"] --> FL
+    BT -->|"lost"| WO["Whiteout"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class FL,SP,GO,GU,BT,LV,NZ,AIR,WO done
+```
+
+**The Guardian of the Seas** (G19-s, G19-k §7d): `src/jade_lugia.c`, `data/maps/Underwater_Route126/scripts.inc`, `test/jade_lugia.c`, `play --lugia`.
+
+```mermaid
+flowchart TD
+    B3["Articuno, Zapdos and Moltres all done<br/>(caught; a Nuzlocke run: or defeated)"] --> SKY["Next soaring flight: Lugia's faint cry,<br/>'Far below the waves, something answered the birds' cries...'"]
+    B3 --> DIVE["Next dive on Route 126"]
+    DIVE --> SH["The screen trembles, a low rumble;<br/>a huge dark Lugia glides over the diver to the trench;<br/>'Something enormous swam past...!'"]
+    SH --> TR["Lugia rests at the end of the seaweed trench<br/>north of Sootopolis"]
+    TR -->|"the player swims in, or talks to it"| BT["It turns, its cry, wild battle Lv70<br/>(Nuzlocke: Underwater Route 126's area)"]
+    BT -->|"caught"| GONE["Gone for good"]
+    BT -->|"defeated"| RET["Gone; back in the trench after 500 steps<br/>(never in a Nuzlocke run)"]
+    BT -->|"ran"| RAN["'Lugia vanished into the deep!'<br/>back the next time the map loads"]
+    RET --> TR
+    RAN --> TR
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class B3,SKY,DIVE,SH,TR,BT,GONE,RET,RAN done
+```
+
 **Built:**
 - the Eon Flute (`ITEM_EON_FLUTE` 874; the Poké Flute icon for now);
 - the take-off and the soaring screen;
 - landing;
 - 34 route visited flags, set on entering a route (`JadeSoar_OnMapLoaded`).
+- the Mirage spots (G13-f): `src/jade_mirage.c`, the maps `data/maps/Mirage*`, the islands' pictures `jade/tools/soar_mirage_gfx.py`.
 
 - the Lati story (`data/scripts/jade_soar.inc`): Route 118, Southern Island, the roamer, the Soul Dew; the
   S.S. Tidal hidden at Southern Island until the Eon Ticket.
 
 **Not built yet:**
-- the Mirage spots (their places are already in the preview);
 - the Lati in the take-off animation (it still uses the generic bird);
 - the Eon Flute's own icon.
 

@@ -45,12 +45,31 @@ s32 JadeSoar_GetBirdOut(void);                        // the bird flying this se
 u16 JadeSoar_GetBirdSpecies(u32 bird);
 u32 JadeSoar_GetBirdMapsec(u32 bird);
 void JadeSoar_GetBirdPos(u32 bird, u16 timer, s32 *x, s32 *y); // in the air, soaring-map pixels, at that frame count
-bool32 JadeSoar_IsBirdBattle(void);                   // in one of their battles
-u32 JadeSoar_GetBattleBirdMapsec(void);               // that battle's Nuzlocke area
+bool32 JadeSoar_IsBirdBattle(void);                   // in one of their battles, or a cloud's (G13-j)
+u32 JadeSoar_GetBattleBirdMapsec(void);               // that battle's Nuzlocke area (a cloud's: the place under it)
 void JadeSoar_SetBirdBattle(s32 bird);                // for tests: -1 = none
 void JadeSoar_OnBirdBattleEnd(u32 bird, u32 outcome); // B_OUTCOME_*
 void JadeSoar_StepBirdReturns(void);                  // every step
 bool32 JadeSoar_IsBirdDone(u16 species);              // caught, or defeated in a Nuzlocke run (the quest log)
 void JadeSoar_OnSeasonChange(void);                   // the cries can be heard again
+
+// G13-j: rustling clouds. About once a minute of flight a cloud shakes near the rider; flying into it starts a wild
+// battle with one of the sky's eight families (Starly, Pidove, Fletchling, Drifloon, Noibat, Rufflet, Vullaby, Hawlucha:
+// found nowhere else), at levels set by the Badges, the stage its level has reached. In a Nuzlocke run it counts as the
+// place under the cloud. JadeSoar_IsBirdBattle() is TRUE in these battles too (the sky background).
+u32 JadeSoar_CountCloudMons(void);
+u32 JadeSoar_GetCloudWeight(u32 i);                   // out of 100
+void JadeSoar_GetCloudLevels(u32 *min, u32 *max);
+u16 JadeSoar_GetCloudSpecies(u32 roll, u32 level);    // roll 0-99
+u32 JadeSoar_MapsecAt(s32 px, s32 py);                // the region map section under a soaring-map pixel
+bool32 JadeSoar_IsCloudBattle(void);
+void JadeSoar_SetCloudBattle(u32 mapsec);             // for tests: MAPSEC_NONE = none
+void JadeSoar_DebugCloudSoon(void);                   // play --clouds: the first cloud at once, just ahead
+
+// G13-f: the Mirage spots' places on the soaring map (src/data/jade_soar_spots.h); include/jade_mirage.h has the rest.
+u32 JadeSoar_CountMirages(void);
+void JadeSoar_GetMiragePos(u32 i, s32 *px, s32 *py);  // the island's middle, soaring-map pixels
+u32 JadeSoar_GetMirageType(u32 i);                    // JADE_MIRAGE_*
+s32 JadeSoar_GetMirageSpot(void);                     // the spot number today's island has for JadeSoar_SpotAt and the rest
 
 #endif // GUARD_JADE_SOAR_H

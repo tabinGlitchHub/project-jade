@@ -32,6 +32,20 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_UNDERWATER_126_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUGIA)",
+      "x": 41,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Underwater_Route126_EventScript_Lugia",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
       "local_id": "LOCALID_JADE_STATIC_9",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SWAMPERT)",
       "x": 33,
@@ -55,7 +69,35 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "Underwater_Route126_EventScript_Guardian"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "Underwater_Route126_EventScript_Guardian"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "Underwater_Route126_EventScript_Guardian"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

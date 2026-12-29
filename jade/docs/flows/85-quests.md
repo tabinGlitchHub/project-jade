@@ -120,7 +120,7 @@ flowchart TD
   something to say about the stones; Steven talks after his battle line.
 - Save: six hand-given extra flags (0xB58–0xB5D), nothing else.
 
-## Legendary quests (G19-k): 7a, 7b and 7c built, Lugia (7d) still to come
+## Legendary quests (G19-k): all four built
 
 The drafts are in [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §7. **7a Atlas' Lair is built** (2026-12-28, not
 playtested): the island and lair scenes by the soaring session (flow 60), the log entry `QUEST_REGIGIGAS` (id 91) here. It
@@ -135,6 +135,10 @@ stage 1 ends on `FLAG_JADE_STORM_CAVE_FOUND` (the lightning scene), stage 2 when
 flow 60), the log entry `QUEST_LEGEND_BIRDS` (id 93, visible): from the first Hall of Fame, one stage that ends on
 `JQCHECK_THREE_BIRDS` (`JadeSoar_IsBirdDone` for all three: caught, or defeated in a Nuzlocke run; a Galarian Articuno
 doesn't count). The three in the log: `jade.py shot quests jade/tools/shot/quests_legends.txt`.
+**7d The Guardian of the Seas is built** (2026-12-29, not playtested): Lugia by the soaring session (G19-s,
+`src/jade_lugia.c`), the log entry `QUEST_LUGIA` (id 94): starts on `FLAG_JADE_LUGIA_STIRRED` (the "Far below the waves..."
+note on the first flight after the three birds), stage 1 on `FLAG_JADE_LUGIA_SHADOW_SEEN`, stage 2 on
+`FLAG_JADE_DEFEATED_LUGIA` (caught or defeated, as Regigigas). Capture `jade.py shot lugia jade/tools/shot/lugia.txt`.
 
 ```mermaid
 flowchart TD
@@ -151,8 +155,7 @@ flowchart TD
 
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class L0,LU todo
-    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC done
+    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC,L0,LU done
 ```
 
 ## Rogue reports that repeat (G19-l): built 2026-12-28, not playtested

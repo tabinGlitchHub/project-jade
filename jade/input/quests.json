@@ -11722,6 +11722,118 @@
    },
    "notes": "QUEST_DRAFTS.md §7c (G19-k). The birds in the air: G19-r, src/jade_soar.c.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_LUGIA",
+   "category": "side",
+   "title": "The Guardian of the Seas",
+   "summary": "Something answers the birds from the deep.",
+   "description": "When the three birds fight, the guardian of the seas rises to calm them. Divers near SOOTOPOLIS say a huge silver shadow has been seen under the waves.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_JADE_LUGIA_STIRRED",
+      "set": "set"
+     }
+    ],
+    "note": "the \"Far below the waves...\" note on the first flight after the three soaring birds are done (G19-s)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Dive near SOOTOPOLIS and look for the guardian",
+     "pointers": [
+      {
+       "map": "MAP_UNDERWATER_ROUTE126",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Under ROUTE 126"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_LUGIA_SHADOW_SEEN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the shadow passes on the first dive"
+    },
+    {
+     "objective": "Follow the shadow",
+     "pointers": [
+      {
+       "map": "MAP_UNDERWATER_ROUTE126",
+       "tiles": [
+        [
+         41,
+         18
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A trench in the seaweed"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_DEFEATED_LUGIA",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "caught or defeated"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "LUGIA, if caught"
+   },
+   "notes": "QUEST_DRAFTS.md §7d (G19-k). Scenes: G19-s, src/jade_lugia.c, data/maps/Underwater_Route126.",
+   "origin": "jade"
   }
  ],
  "encounters": []

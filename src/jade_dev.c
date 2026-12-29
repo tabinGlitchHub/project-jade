@@ -92,6 +92,15 @@
 // - JADE_DEV_BOOT_BIRDS: the champion boot's save outside a Nuzlocke run, the Eon Flute and Ultra Balls, on Route 125 in
 //   winter (G19-r, Debug_EventScript_JadeBirdsTest); the script asks which bird and moves to Route 110 in autumn for
 //   Zapdos or Lavaridge in summer for Moltres (Debug_JadeBirdsSeason). Soaring, the bird circles its landmark.
+// - JADE_DEV_BOOT_CLOUDS: the soar boot's save (Ever Grande, champion, the Eon Flute, every place visited) outside a
+//   Nuzlocke run, with Ultra Balls (G13-j, Debug_EventScript_JadeCloudsTest): soaring, a rustling cloud shows up just
+//   ahead on the right after a second and a half.
+// - JADE_DEV_BOOT_MIRAGE: the clouds boot's save at Ever Grande (G13-f, Debug_EventScript_JadeMirageTest): the boot asks which
+//   type's Mirage spot is out (the one nearest Ever Grande: island east of Shoal Cave, forest east of Mossdeep, mountain or
+//   cave south-east), Debug_JadeMirageSpot. Soar to it and land; its Pokémon are at the champion's levels.
+// - JADE_DEV_BOOT_LUGIA: underwater on Route 126 north of the seaweed trench (G19-s, Debug_EventScript_JadeLugiaTest): the
+//   champion boot's save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, Ultra Balls.
+//   Lugia's shadow passes at once; swim down into the trench for the battle.
 // - JADE_DEV_BOOT_STORM: on Route 134 three steps below the storm cave's rock (G19-k, Debug_EventScript_JadeStormTest): the
 //   champion boot's save outside a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; Route 134 always
 //   storms in this ROM (src/jade_storm_cave.c), so the lightning scene plays at once, then the cave and its two Regis.
@@ -121,6 +130,7 @@
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "jade_dev.h"
+#include "jade_mirage.h"
 #include "jade_run_settings.h"
 #include "jade_season.h"
 #include "main.h"
@@ -170,6 +180,9 @@ extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeBirdsTest[];
+extern const u8 Debug_EventScript_JadeLugiaTest[];
+extern const u8 Debug_EventScript_JadeCloudsTest[];
+extern const u8 Debug_EventScript_JadeMirageTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -441,6 +454,33 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootClouds(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeCloudsTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+static void FieldCB_BootMirage(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeMirageTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+// VAR_0x8004: the spot (src/data/jade_soar_spots.h, sJadeSoarMirages)
+void Debug_JadeMirageSpot(void)
+{
+    JadeMirage_DebugSetSpot(gSpecialVar_0x8004);
+}
+
+static void FieldCB_BootLugia(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeLugiaTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootBirds(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeBirdsTest);
@@ -623,6 +663,35 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_CLOUDS)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootClouds;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_MIRAGE)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootMirage;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_LUGIA)
+    {
+        // before the warp, so the map's transition script sees the birds done: caught (flag set, not pending)
+        for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+            FlagSet(flag);
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(FLAG_JADE_DEFEATED_ARTICUNO);
+        FlagSet(FLAG_JADE_DEFEATED_ZAPDOS);
+        FlagSet(FLAG_JADE_DEFEATED_MOLTRES);
+        FlagSet(FLAG_JADE_LUGIA_STIRRED);
+        SetWarpDestination(MAP_GROUP(MAP_UNDERWATER_ROUTE126), MAP_NUM(MAP_UNDERWATER_ROUTE126), WARP_ID_NONE, 34, 10);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootLugia;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_BIRDS)

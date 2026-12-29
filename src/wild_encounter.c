@@ -1,5 +1,6 @@
 #include "global.h"
 #include "jade_season.h"
+#include "jade_mirage.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -516,6 +517,18 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 {
     u8 wildMonIndex = 0;
     u8 level;
+    u16 mirageSpecies;
+
+    // Project Jade (G13-f): a Mirage map's Pokémon come from its own pool, at levels by the Badges (src/jade_mirage.c)
+    if ((area == WILD_AREA_LAND || area == WILD_AREA_WATER) && JadeMirage_PickWildMon(&mirageSpecies, &level))
+    {
+        if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        if (flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
+            return FALSE;
+        CreateWildMon(mirageSpecies, level);
+        return TRUE;
+    }
 
     switch (area)
     {

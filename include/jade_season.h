@@ -43,6 +43,12 @@ bool32 JadeSeason_IsImportantTrainerClass(u32 trainerClass);
 // Stage 5 (G27-g): a wild table's species in a season (area: WILD_AREA_LAND or WILD_AREA_WATER; others never change).
 u32 JadeSeason_GetWildSpeciesAt(u32 species, u32 mapGroup, u32 mapNum, u32 area, enum JadeSeason season);
 u32 JadeSeason_GetWildSpeciesHere(u32 species, u32 area); // on the current map, in the season it is drawn in
+// Stage 6 (G27-h): Berries' favourite seasons (berryColor: BERRY_COLOR_*), by the current season.
+enum JadeSeason JadeSeason_GetBerrySeason(u32 berryColor);
+bool32 JadeSeason_IsBerryInSeason(u32 berryColor);
+u32 JadeSeason_GetBerryStageMinutes(u32 minutes, u32 berryColor); // a quarter less in season
+u32 JadeSeason_GetBerryYield(u32 yield, u32 berryColor);          // half again, rounded up, in season
+const u8 *JadeSeason_GetName(enum JadeSeason season);
 const u16 *JadeSeason_GetBattlePalette(u32 environment, const u16 *palette);
 void JadeSeason_ApplyToPalettes(u32 offset, u32 count, bool32 unfadedOnly);
 

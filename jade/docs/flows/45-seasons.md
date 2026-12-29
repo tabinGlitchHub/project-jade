@@ -13,7 +13,7 @@ flowchart TD
     CUR -->|"a map loads (not walking over a map's edge)"| SHOWN["JadeSeason_GetShown"]
     SHOWN --> COL["colours outdoors (built)"]
     SHOWN --> TILES["new tiles, things in the air (built)"]
-    SHOWN --> PLAY["ponds, weather, battles (built); wild Pokémon, Berries (todo)"]
+    SHOWN --> PLAY["ponds, weather, battles, wild Pokémon, Berries (built)"]
 ```
 
 - Spring starts in March, summer in June, autumn in September, winter in December. A clock without a valid month counts as summer.
@@ -118,6 +118,22 @@ flowchart TD
 - The lists the user accepted: spring 18 swaps, autumn 17, winter 23 (no species loses its last place in a season). Tweak them in
   the placer; `jade.py route ROUTE101` prints each season's swaps.
 
+## 3e. Berries (stage 6, G27-h)
+
+```mermaid
+flowchart TD
+  C["the Berry's colour (ORAS colours)"] --> F{"pink: spring<br/>green: summer<br/>red, yellow: autumn<br/>blue: winter"}
+  F --> Q{is it the season now? JadeSeason_GetCurrent}
+  Q -->|no| N[Emerald's growth and harvest]
+  Q -->|yes| Y["each stage a quarter shorter<br/>half as many Berries again, rounded up (at most 31)"]
+  F --> T["Berry tag: 'Best in Autumn' right of the name"]
+```
+
+- A stage's length is fixed when it starts (`GetSeasonStageDuration`, `src/berry.c`), so a season change counts from the next
+  stage. The harvest is counted when the tree goes from budding to ripe (`GetSeasonBerryYield`). How long ripe Berries stay before
+  they fall is not shortened. Mulch, water, weeds and pests work as before on top.
+- Spring 12 Berries, summer 15, autumn 25, winter 14 (user, 2026-12-27: by colour).
+
 ## 4. Checks against vanilla (user, 2026-12-27: for every changed tile)
 
 Run both after any change to season tiles or trees, each in under a minute:
@@ -143,7 +159,7 @@ Run both after any change to season tiles or trees, each in under a minute:
 | 3 | frozen small ponds: walkable, ice fishing | built, not playtested |
 | 4 | weather, battle weather, battle backgrounds | built, not playtested |
 | 5 | wild Pokémon per season, tabs in the placer | built, not playtested |
-| 6 | Berries' favourite seasons | todo |
+| 6 | Berries' favourite seasons, shown on the Berry tag | built, not playtested |
 
 Tests: `test/jade_season.c`. Captures (boot `holiday`): `jade/tools/shot/seasons.txt`, `season_tiles.txt`, `season_ponds.txt`, `season_fish.txt`, `season_weather.txt`, `season_roll.txt` (the real roll, a map edge,
-indoors and back), `wb_*.txt` (battles), `season_wild.txt` (300 Route 101 picks in winter and in summer). Mock-ups: `jade/tools/seasons_mock.py`.
+indoors and back), `wb_*.txt` (battles), `season_wild.txt` (300 Route 101 picks in winter and in summer), `season_berry.txt` (boot `bag`: four Berry tags). Mock-ups: `jade/tools/seasons_mock.py`.

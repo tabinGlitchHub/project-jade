@@ -114,6 +114,8 @@ static u32 LegendBit(u32 species)
         return JADE_LEGEND_REGIELEKI;
     case SPECIES_REGIDRAGO:
         return JADE_LEGEND_REGIDRAGO;
+    case SPECIES_LUGIA:
+        return JADE_LEGEND_LUGIA;
     default:
         return 0;
     }
@@ -133,6 +135,8 @@ static u32 LegendDefeatFlag(u32 species)
         return FLAG_JADE_DEFEATED_REGIELEKI;
     case SPECIES_REGIDRAGO:
         return FLAG_JADE_DEFEATED_REGIDRAGO;
+    case SPECIES_LUGIA:
+        return FLAG_JADE_DEFEATED_LUGIA;
     default:
         return FLAG_DEFEATED_RAYQUAZA;
     }
@@ -157,6 +161,8 @@ void JadeTheta_OnLegendDefeated(void)
         return;
     VarSet(VAR_JADE_LEGEND_RETURN, (VarGet(VAR_JADE_LEGEND_RETURN) & JADE_LEGEND_PENDING_MASK) | bit);
 }
+
+STATIC_ASSERT(JADE_LEGEND_RETURN_STEPS < (1 << (16 - JADE_LEGEND_STEP_SHIFT)), JadeLegendStepsFitTheVar);
 
 // Every step: JADE_LEGEND_RETURN_STEPS after the last defeat, the waiting legends' FLAG_DEFEATED_* are cleared. Kyogre
 // and Groudon then come back the vanilla way (the Weather Institute's scientist starts the abnormal weather for the
@@ -187,6 +193,8 @@ void JadeTheta_StepLegendReturns(void)
         FlagClear(FLAG_JADE_DEFEATED_REGIELEKI);
     if (pending & JADE_LEGEND_REGIDRAGO)
         FlagClear(FLAG_JADE_DEFEATED_REGIDRAGO);
+    if (pending & JADE_LEGEND_LUGIA)
+        FlagClear(FLAG_JADE_DEFEATED_LUGIA);
     VarSet(VAR_JADE_LEGEND_RETURN, 0);
 }
 

@@ -68,7 +68,7 @@ ROM, never as a ROM.
 | Difficulty lookup | `src/difficulty.c`, `include/constants/difficulty.h` | Tier rules: `src/jade_difficulty.c` |
 | Nuzlocke rules | `src/jade_nuzlocke.c` | Goal 5b. Hooks: `BattleStartClearSetData` and `ReturnFromBattleToOverworld` (battle_main.c), `DoFaintedEffectsBlock` and `Cmd_trygivecaughtmonnick` (battle_script_commands.c), `BufferStringBattle` (battle_message.c), `GetBallThrowableState` and the Revive check (item_use.c), the `ScriptGive*` gifts, `LoadPlayerParty` |
 | Losing a Nuzlocke run | `src/jade_nuzlocke.c`, `src/jade_run_settings.c` (`CB2_JadeRunLost`), `data/scripts/jade_nuzlocke.inc` (the next run's intro skip) | Hooks: `CB2_WhiteOut`, `CB2_NewGame`, `CB2_ContinueSavedGame` (overworld.c), start, middle and end of `NewGameInitData` (new_game.c) |
-| Seasons | `src/jade_season.c` (when they change, colours, tiles, ponds, weather, battle backgrounds, wild Pokémon swaps from `wild_seasons` in placements.json via `src/data/jade_season_wild.h`); a new behaviour `MB_FROZEN_POND` replaces pond water and puddles in winter; flow 45 |
+| Seasons | `src/jade_season.c` (when they change, colours, tiles, ponds, weather, battle backgrounds, wild Pokémon swaps from `wild_seasons` in placements.json via `src/data/jade_season_wild.h`, Berries' favourite seasons read by `src/berry.c` and the Berry tag); a new behaviour `MB_FROZEN_POND` replaces pond water and puddles in winter; flow 45 |
 | HP boxes in battle | `src/jade_healthbox.c` (everything drawn inside a card), `src/battle_interface.c` (sprites, bar timing), art and type signs from `jade/tools/hpbox_art.py`; flow 95 §10 |
 | Weather on screen in battle | `src/jade_battle_weather.c` (particles, background tint), a full sprite table takes a particle's slot (`src/sprite.c`); flow 95 §11 |
 | Littleroot park | `src/jade_park.c`, `data/maps/LittlerootPark` (placeholder map, attendant inside), entrance: the house door (3,12) on `MAP_LITTLEROOT_PARK_ENTRANCE` (a 6x20 map joined to Littleroot's west edge) → park (14,6); the park's open gate (15,6) → that door; gate blocks are `gTileset_Petalburg` metatiles 656–659 | Its Pokémon are the expansion's generated overworld encounters: park hooks in `wild_encounter_ow.c` (look for `JadePark_`) make them from the park list's records (species, nature, IVs, shininess) and start the park battle. Specials `JadePark_IsOpen`, `JadePark_ClearSpawns` (end of `data/specials.inc`). The battle is a Safari battle with a third action set, `SAFARI_ACTIONS_JADE_PARK` (`safari_zone.c`, `battle_safari.c`, `battle_controller_safari.c`, `battle_interface.c`, `battle_main.c`); `BattleSetup_StartJadeParkBattle` (battle_setup.c); Park Ball guaranteed in `ComputeBallData`. Starter slot fix in `CB2_GiveStarter`. Map how-to: [PARK_MAP.md](PARK_MAP.md) |
@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42-0xB41 and 0xB37-0xB36 the Forgotten Regis', 0xB35-0xB30 the soaring birds' (G19-r), 0xB2F is next; 0xB40 to 0xB38 are taken).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42-0xB41 and 0xB37-0xB36 the Forgotten Regis', 0xB35-0xB30 the soaring birds' (G19-r), 0xB2F-0xB2D Lugia's (G19-s), 0xB2C is next; 0xB40 to 0xB38 are taken).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -1133,6 +1133,15 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --storm` (mode 46, `out/project-jade-storm.gba`, G19-k): Route 134 three steps below the Forgotten Regis' rock, the champion boot's save outside
   a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; that ROM always storms on Route 134, so the lightning scene plays at once
   (`Debug_EventScript_JadeStormTest`). Captures: `jade/tools/shot/storm_cave.txt` (the scene from afar, the sealed rock, both Regis, the braille).
+- `jade play --clouds` (mode 49, `out/project-jade-clouds.gba`, G13-j): the soar boot's save (Ever Grande, champion, the Eon Flute, every place
+  visited) outside a Nuzlocke run with 30 Ultra Balls (`Debug_EventScript_JadeCloudsTest`). Use the Eon Flute: after the season's bird cry
+  (if one is out), the first rustling cloud shows up 64 pixels to the right after a second and a half. Captures: `jade/tools/shot/soar_clouds.txt`.
+- `jade play --mirage` (mode 51, `out/project-jade-mirage.gba`, G13-f): the clouds boot's save at Ever Grande; the boot asks which type's Mirage spot
+  is out today (the one of each type nearest Ever Grande: the island east of Shoal Cave, the forest east of Mossdeep, the mountain or the cave
+  south-east, `Debug_EventScript_JadeMirageTest`). Captures: `jade/tools/shot/mirage.txt` (the cave and the mountain flown to and landed on, then each map).
+- `jade play --lugia` (mode 48, `out/project-jade-lugia.gba`, G19-s): underwater on Route 126 north of the seaweed trench, the champion boot's
+  save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, 30 Ultra Balls (`Debug_EventScript_JadeLugiaTest`).
+  Lugia's shadow passes as the map opens; swim 4 right and 6 down into the trench for the battle. Captures: `jade/tools/shot/lugia.txt`.
 - `jade play --birds` (mode 47, `out/project-jade-birds.gba`, G19-r): Route 125 in winter, the champion boot's save outside a Nuzlocke run, the
   Eon Flute and 30 Ultra Balls (`Debug_EventScript_JadeBirdsTest`). It asks which bird: YES stays for Articuno over Shoal Cave, then Zapdos
   (Route 110 in autumn) or Moltres (Lavaridge in summer). Use the Eon Flute: the cry, then the bird circles its landmark. Captures:
@@ -1202,7 +1211,8 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 
 ## 6. Pitfalls
 
-- **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`),
+- **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`, plus the
+  families switched on one by one: Zorua, Regigigas, Regieleki, Regidrago, the eight cloud families of G13-j and the Mirage spots' 28 of G13-f),
   but the test ROM enables every species, so a script test passes while the real game locks up (found 2026-12-23
   with Cofagrigus in the `--deoxys` boot). Check boot and debug scripts in a headless replay.
 - **`gettimeofday` answers in `VAR_0x8000`**, not `VAR_RESULT` (found 2026-12-28 in the Big Pearl's setup).

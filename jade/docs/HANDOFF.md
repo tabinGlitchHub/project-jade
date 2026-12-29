@@ -22,7 +22,7 @@ flight. Replace it at the end of each session.
 ## Session 2026-12-28/29 (latest): story quests in the log (G19-g), the five quest givers' quests (G25-d/e) and the legendary quests in the log (G19-k); committed and pushed 2026-12-29, not playtested by the user
 
 Other sessions share the tree: commit only your own hunks, and message the "Soaring map redesign handoff" session before
-committing to main. This work uses flags 0xB38-0xB3F. Lugia's log entry `QUEST_LUGIA` (§7d) is next for this session, once the soaring session sends its flags.
+committing to main. This work uses flags 0xB38-0xB3F. The Guardian of the Seas (`QUEST_LUGIA`, id 94, §7d) is built 2026-12-29 on Lugia's flags (G19-s, pushed 5a2d092301), committed and pushed; test in `test/jade_quests.c` (19 pass), capture `jade.py shot lugia jade/tools/shot/lugia.txt`.
 
 - **Story scenes in the log (G19-g, flow 85):** `QUEST_ZORUA_2`..`_8` and `QUEST_JADE_THETA_1`..`_4` (ids 75-85) read only
   `VAR_JADE_ROGUE_ZORUA` / `VAR_JADE_THETA`. Capture `jade/tools/shot/quests_story.txt` on the `quests` boot.
@@ -40,7 +40,7 @@ committing to main. This work uses flags 0xB38-0xB3F. Lugia's log entry `QUEST_L
 - **Atlas' Lair in the log (G19-k, 2026-12-29):** `QUEST_REGIGIGAS` (id 91), unlocked by the new `JQCHECK_THREE_REGIS`; the wall's first reading sets stage 2 (`AtlasLair_EventScript_QuestReadWall` in `data/maps/AtlasLair/scripts.inc`, the soaring session's file). Test in `test/jade_quests.c` (16 pass); `test/jade_atlas_lair.c` 5 pass.
 - **The Forgotten Regis in the log (G19-k §7b, 2026-12-29):** `QUEST_REGI_FORGOTTEN` (id 92), `JQCHECK_FORGOTTEN_REGIS`; scenes are the soaring session's (pushed 7fae82634c). Test in `test/jade_quests.c` (17 pass). Next free hand-allocated flag going down: 0xB35.
 - **Wings of the Seasons in the log (G19-k §7c, 2026-12-29):** `QUEST_LEGEND_BIRDS` (id 93), `JQCHECK_THREE_BIRDS` (`JadeSoar_IsBirdDone`); birds in the air are the soaring session's (pushed 275a16d324). Test in `test/jade_quests.c` (18 pass); capture `quests_legends.txt`. Next free hand-allocated flag going down: 0xB2F.
-- **Desk list:** reload the quests page (quests.json changed); play `--givers`, `--lair` and `--storm`; still from before: `--tree`, `--omen`.
+- **Desk list:** reload the quests page (quests.json changed); play `--givers`, `--lair`, `--storm` and `--lugia`; still from before: `--tree`, `--omen`.
 
 ## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); committed and pushed (e94ddb9079), not playtested by the user
 
@@ -234,6 +234,18 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   in the sea south of Routes 118 and 123, each with its own "???" landing. New raised-sand tiles (`gTileset_Dunes`, `jade/art/drafts/dunes/`). Full suite: 6,078 passed, 0 failed.
   Captures: `jade.py shot holiday jade/tools/shot/isles.txt`. Drawing scripts in `out/drafts/area_f/` (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-l).
   All six areas are done. The Rock has the cave for G19-k §7a (`AtlasLair`, two rooms, opens after the three Regis; flow 60). Captures: `jade/tools/shot/atlas_lair.txt`. Regigigas waits in the second room (G19-k, 2026-12-28, `play --lair`, captures `jade/tools/shot/lair_gigas.txt`); §7b, the Forgotten Regis, is built too (G19-q, 2026-12-29, `play --storm`, captures `jade/tools/shot/storm_cave.txt`): the braille plate in Atlas' Lair, Route 134's autumn storms, the lightning scene and `SlateportPacifidlogCave` with Regidrago and Regieleki. Their quest-log entry is the quest session's.
+- **Rustling clouds (G13-j), 2026-12-29:** about once a minute of soaring a cloud shakes near the rider; flying into it starts a wild battle with one of
+  eight new flyer families found only there (Starly, Pidove, Fletchling, Drifloon, Noibat, Rufflet, Vullaby, Hawlucha), levels with the Badges, the place
+  under the cloud as its Nuzlocke area (`src/jade_soar.c`, flow 60, `play --clouds`, `test/jade_soar_clouds.c`, captures `jade/tools/shot/soar_clouds.txt`).
+- **Mirage spots (G13-f), 2026-12-29:** one of the 32 ORAS spots is out a day; its island floats on the soaring screen and leads to its type's map
+  (`MAP_MIRAGE_CAVE`, `_FOREST`, `_ISLAND`, `_MOUNTAIN`, copies of vanilla places), each with a pool of later-generation Pokémon picked with the user
+  (28 new families), the clouds' levels (`src/jade_mirage.c`, flow 60, `play --mirage`, `test/jade_mirage.c`, captures `jade/tools/shot/mirage.txt`).
+  `jade.py placements apply` (run for the maps' tables) also moves the rogue report Pokémon in 23 map.json files ahead of the item balls: those
+  edits are not part of G13-f and were left uncommitted in the tree.
+- **The Guardian of the Seas (G19-s), 2026-12-29:** once the three soaring birds are done, the sky says something answered from the deep;
+  the next dive on Route 126 shows Lugia's huge shadow gliding to the seaweed trench north of Sootopolis, where Lugia (Lv70) waits
+  (`src/jade_lugia.c`, `data/maps/Underwater_Route126`, flow 60, `play --lugia`, `test/jade_lugia.c`, captures `jade/tools/shot/lugia.txt`).
+  QUEST_LUGIA in the log is the quest session's.
 - **The soaring birds (G19-r), 2026-12-29:** Articuno, Zapdos and Moltres circle Shoal Cave, New Mauville and the crater above Lavaridge on the soaring map,
   each in its season after the first Hall of Fame; flying into one starts its Lv60 battle, then the rider is back in the air (`src/jade_soar.c`, flow 60, `play --birds`,
   `test/jade_soar_birds.c`, captures `jade/tools/shot/soar_birds.txt`). The three old statics are out of placements.json. QUEST_LEGEND_BIRDS is the quest session's.
@@ -273,8 +285,23 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   2-vs-1 and link battles. Two sessions building at once break each other's link: check nothing runs in `/root/jade-build` first.
 - **Weather on screen in battle (G26-e, same day, flow 95 §11):** rain, snow, hail, sand and wind particles all battle long, sun and fog
   tint the background; the weather icon and the turn's weather animations are gone. Not playtested.
-- **Seasons (goal 27, same day, flow 45):** stages 1 to 5 built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds, wild Pokémon per season with Spring/Autumn/Winter tabs in the placer, G27-g), not playtested.
-- **Next:** seasons stage 6: Berries' favourite seasons.
+- **Seasons (goal 27, same day, flow 45):** all six stages built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds, wild Pokémon per season with Spring/Autumn/Winter tabs in the placer G27-g, Berries' favourite seasons G27-h), not playtested.
+- **Goal 28, triple battles (in progress):** choices G28-a to g made (ROADMAP). Engine work is on the branch `triple-battles` in a
+  separate clone, `C:\Users\tabin\MyProjects\project-jade-triple` (origin = this repo), with its own WSL copy. Build there with
+  `MSYS2_ENV_CONV_EXCL=JADE_WSL_SRC JADE_WSL_SRC=/root/jade-build-triple/pokeemerald ~/AppData/Local/Python/bin/python.exe jade/tools/jade.py build`
+  (Git Bash; the first variable stops it rewriting the path). Design and steps: that branch's `jade/docs/flows/25-triple-battles.md`.
+  **Steps 1-5 built and merged into main 2026-12-28 (6906c284c6, pushed; full suite 6067 passed, 0 failed)** (flow 25 §4-§9): engine core; moves and abilities (reach,
+  spread moves, allies, no Shift G28-e); the screen (rails of short cards G28-f, out-of-reach targets dimmed G28-g, pop-ups,
+  "Go! X, Y and Z!"); the AI (aims within reach, plans with the ally next to it); content: triple trainers (G28-h, fewer
+  than 3 usable Pokémon gives a double or single), dark grass patches on Routes 110, 121, 119 (G28-i), balls refused while
+  more than one foe stands, `play --triple`. `test/jade_triple.c` has 21 tests. Screen checks: `jade.py shot holiday
+  jade/tools/shot/triple.txt` and `jade.py shot triple jade/tools/shot/triple_wild.txt` (with the two variables above, plus
+  `JADE_SHOT_TREE=/root/jade-shot-triple` and `MSYS2_ENV_CONV_EXCL="JADE_WSL_SRC;JADE_SHOT_TREE"`: other sessions shoot in
+  /root/jade-shot, and sharing it once deleted a running shot). Sprite memory is nearly full in a triple battle: count tiles before adding sprites (§7).
+  `play --triple` is boot 42 (main took 39 for `--woods`). Next: the user playtests `play --triple`. Still open: the AI's "both
+  foes" checks ignore the foes' middle; trainer slide-ins for middles. The branch changes map.bin of Routes 110, 119, 121, the general tileset
+  and jade.py: expect merge work where main changed them too. In the clone, `git diff` once
+  showed `tools/` files changed in line endings only (CRLF); `git checkout -- tools/` put them back.
 
 ## Session 2026-12-27 (parallel session): soar kit for Claude Design's second attempt at the soaring map (G13-h); committed and pushed
 
