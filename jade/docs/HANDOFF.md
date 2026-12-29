@@ -22,7 +22,7 @@ flight. Replace it at the end of each session.
 ## Session 2026-12-28/29 (latest): story quests in the log (G19-g), the five quest givers' quests (G25-d/e) and the legendary quests in the log (G19-k); committed and pushed 2026-12-29, not playtested by the user
 
 Other sessions share the tree: commit only your own hunks, and message the "Soaring map redesign handoff" session before
-committing to main. This work uses flags 0xB38-0xB3F. Lugia's log entry `QUEST_LUGIA` (§7d) is next for this session, once the soaring session sends its flags.
+committing to main. This work uses flags 0xB38-0xB3F. The Guardian of the Seas (`QUEST_LUGIA`, id 94, §7d) is built 2026-12-29 on Lugia's flags (G19-s, pushed 5a2d092301), committed and pushed; test in `test/jade_quests.c` (19 pass), capture `jade.py shot lugia jade/tools/shot/lugia.txt`.
 
 - **Story scenes in the log (G19-g, flow 85):** `QUEST_ZORUA_2`..`_8` and `QUEST_JADE_THETA_1`..`_4` (ids 75-85) read only
   `VAR_JADE_ROGUE_ZORUA` / `VAR_JADE_THETA`. Capture `jade/tools/shot/quests_story.txt` on the `quests` boot.
@@ -40,7 +40,7 @@ committing to main. This work uses flags 0xB38-0xB3F. Lugia's log entry `QUEST_L
 - **Atlas' Lair in the log (G19-k, 2026-12-29):** `QUEST_REGIGIGAS` (id 91), unlocked by the new `JQCHECK_THREE_REGIS`; the wall's first reading sets stage 2 (`AtlasLair_EventScript_QuestReadWall` in `data/maps/AtlasLair/scripts.inc`, the soaring session's file). Test in `test/jade_quests.c` (16 pass); `test/jade_atlas_lair.c` 5 pass.
 - **The Forgotten Regis in the log (G19-k §7b, 2026-12-29):** `QUEST_REGI_FORGOTTEN` (id 92), `JQCHECK_FORGOTTEN_REGIS`; scenes are the soaring session's (pushed 7fae82634c). Test in `test/jade_quests.c` (17 pass). Next free hand-allocated flag going down: 0xB35.
 - **Wings of the Seasons in the log (G19-k §7c, 2026-12-29):** `QUEST_LEGEND_BIRDS` (id 93), `JQCHECK_THREE_BIRDS` (`JadeSoar_IsBirdDone`); birds in the air are the soaring session's (pushed 275a16d324). Test in `test/jade_quests.c` (18 pass); capture `quests_legends.txt`. Next free hand-allocated flag going down: 0xB2F.
-- **Desk list:** reload the quests page (quests.json changed); play `--givers`, `--lair` and `--storm`; still from before: `--tree`, `--omen`.
+- **Desk list:** reload the quests page (quests.json changed); play `--givers`, `--lair`, `--storm` and `--lugia`; still from before: `--tree`, `--omen`.
 
 ## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); committed and pushed (e94ddb9079), not playtested by the user
 

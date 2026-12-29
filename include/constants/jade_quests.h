@@ -97,8 +97,9 @@
 #define QUEST_REGIGIGAS                       91
 #define QUEST_REGI_FORGOTTEN                  92
 #define QUEST_LEGEND_BIRDS                    93
+#define QUEST_LUGIA                           94
 
-#define JADE_QUEST_COUNT 94
+#define JADE_QUEST_COUNT 95
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

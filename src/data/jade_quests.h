@@ -871,6 +871,15 @@ static const struct JadeQuestStage sQ93_Stages[] =
     {COMPOUND_STRING("Catch ARTICUNO, ZAPDOS and MOLTRES"), {sQ93_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_125},
 };
 
+static const struct JadeQuestCond sQ94_Unlock[] = {{JQC_FLAG, 0, FLAG_JADE_LUGIA_STIRRED, 1}};
+static const struct JadeQuestCond sQ94_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_LUGIA_SHADOW_SEEN, 1}};
+static const struct JadeQuestCond sQ94_S1_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_DEFEATED_LUGIA, 1}};
+static const struct JadeQuestStage sQ94_Stages[] =
+{
+    {COMPOUND_STRING("Dive near SOOTOPOLIS and look for the guardian"), {sQ94_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_UNDERWATER_126},
+    {COMPOUND_STRING("Follow the shadow"), {sQ94_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_UNDERWATER_126},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2653,6 +2662,24 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .unlock = {sQ93_Unlock, 1, FALSE},
         .pause = {NULL, 0, FALSE},
         .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_LUGIA] =
+    {
+        .title = COMPOUND_STRING("The Guardian of the Seas"),
+        .summary = COMPOUND_STRING("Something answers the birds from the deep."),
+        .description = COMPOUND_STRING("When the three birds fight, the guardian of the seas rises to calm them. Divers near SOOTOPOLIS say a huge silver shadow has been seen under the waves."),
+        .rewardNote = COMPOUND_STRING("LUGIA, if caught"),
+        .stages = sQ94_Stages,
+        .unlock = {sQ94_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,

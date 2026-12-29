@@ -582,3 +582,35 @@ TEST("Quests: Wings of the Seasons shows from the first Hall of Fame and ends wi
     FlagClear(FLAG_JADE_DEFEATED_ZAPDOS);
     FlagClear(FLAG_JADE_DEFEATED_MOLTRES);
 }
+
+TEST("Quests: The Guardian of the Seas starts with the note in the sky and follows Lugia's flags (G19-k)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_JADE_LUGIA_STIRRED);
+    FlagClear(FLAG_JADE_LUGIA_SHADOW_SEEN);
+    FlagClear(FLAG_JADE_DEFEATED_LUGIA);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LUGIA), JQS_NONE);
+
+    FlagSet(FLAG_JADE_LUGIA_STIRRED);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LUGIA), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_LUGIA), 0);
+
+    FlagSet(FLAG_JADE_LUGIA_SHADOW_SEEN);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_LUGIA), 1);
+
+    FlagSet(FLAG_JADE_DEFEATED_LUGIA);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LUGIA), JQS_DONE);
+
+    // Defeated outside a Nuzlocke run, Lugia is back in the trench 500 steps later: the quest stays done.
+    FlagClear(FLAG_JADE_DEFEATED_LUGIA);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LUGIA), JQS_DONE);
+
+    FlagClear(FLAG_JADE_LUGIA_STIRRED);
+    FlagClear(FLAG_JADE_LUGIA_SHADOW_SEEN);
+    FlagClear(FLAG_JADE_DEFEATED_LUGIA);
+}

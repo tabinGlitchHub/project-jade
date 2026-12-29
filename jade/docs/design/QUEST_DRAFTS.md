@@ -1503,7 +1503,7 @@ The Galarian birds stay in Artisan Cave, as they are now. They are not part of t
 
 ### 7d. The Guardian of the Seas (Lugia)
 
-**Built 2026-12-29** (not playtested): G19-s, `src/jade_lugia.c`, `data/maps/Underwater_Route126`. The log entry `QUEST_LUGIA` is the quest session's. It unlocks on `JadeLugia_HasAwoken()` (`JadeSoar_IsBirdDone` for all three, not the Pokédex); the note shows in the sky on the next flight (`FLAG_JADE_LUGIA_STIRRED`); stage 1 ends on `FLAG_JADE_LUGIA_SHADOW_SEEN`; stage 2 on `FLAG_JADE_DEFEATED_LUGIA` (caught or defeated), for good with `JadeTheta_IsLegendDone(SPECIES_LUGIA)` (caught, or defeated in a Nuzlocke run). `JadeLugia_GetState()` gives the whole state (asleep, shadow due, in the trench, gone).
+**Built 2026-12-29** (not playtested): G19-s, `src/jade_lugia.c`, `data/maps/Underwater_Route126`. The log entry `QUEST_LUGIA` is built too (2026-12-29, flow 85): it starts on `FLAG_JADE_LUGIA_STIRRED`, so its NEW QUEST pop-up follows the note in the sky. It unlocks on `JadeLugia_HasAwoken()` (`JadeSoar_IsBirdDone` for all three, not the Pokédex); the note shows in the sky on the next flight (`FLAG_JADE_LUGIA_STIRRED`); stage 1 ends on `FLAG_JADE_LUGIA_SHADOW_SEEN`; stage 2 on `FLAG_JADE_DEFEATED_LUGIA` (caught or defeated), for good with `JadeTheta_IsLegendDone(SPECIES_LUGIA)` (caught, or defeated in a Nuzlocke run). `JadeLugia_GetState()` gives the whole state (asleep, shadow due, in the trench, gone).
 
 ```
 QUEST: The Guardian of the Seas   [Side]   id: QUEST_LUGIA
