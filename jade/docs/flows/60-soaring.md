@@ -179,6 +179,32 @@ flowchart TD
     class MIR todo
 ```
 
+**The legendary birds** (G19-r, G19-k §7c): `src/jade_soar.c`, `test/jade_soar_birds.c`, `play --birds`.
+
+```mermaid
+flowchart TD
+    UP["Soaring screen opens"] --> OUTQ{"First Hall of Fame done,<br/>the ground drawn in the bird's season,<br/>its flag not set?"}
+    OUTQ -->|"winter"| AR["Articuno circles Shoal Cave's island"]
+    OUTQ -->|"autumn"| ZA["Zapdos circles New Mauville's dome"]
+    OUTQ -->|"summer"| MO["Moltres circles the crater above Lavaridge"]
+    OUTQ -->|"spring, or none out"| EMPTY["The sky is empty"]
+    AR --> CRY{"Its cry heard<br/>this season?"}
+    ZA --> CRY
+    MO --> CRY
+    CRY -->|"no"| CS["Its cry, 'A cry rang out across the sky...'"]
+    CRY -->|"yes"| FLY["A loop every 8.5 s, its shadow below"]
+    CS --> FLY
+    FLY -->|"the rider flies into it"| BT["Its cry, fade, wild battle Lv60<br/>(sky background; Nuzlocke: the sky is its own area)"]
+    BT -->|"caught"| GONE["Gone for good"]
+    BT -->|"defeated"| RET["Gone; back after 500 steps<br/>(never in a Nuzlocke run)"]
+    BT -->|"ran"| AIR["Back in the air where the rider was;<br/>fly off before it can start again"]
+    BT -->|"lost"| WO["Whiteout"]
+    GONE --> AIR
+    RET --> AIR
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class UP,OUTQ,AR,ZA,MO,EMPTY,CRY,CS,FLY,BT,GONE,RET,AIR,WO done
+```
+
 **Built:**
 - the Eon Flute (`ITEM_EON_FLUTE` 874; the Poké Flute icon for now);
 - the take-off and the soaring screen;

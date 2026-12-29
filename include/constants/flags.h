@@ -1715,7 +1715,13 @@
 #define FLAG_JADE_HEARD_FORGOTTEN_REGIS             0xB42 // Project Jade (G19-k): the small braille in Atlas' Lair was read: the Forgotten Regis' hunt is on
 #define FLAG_JADE_STORM_CAVE_FOUND                  0xB41 // Project Jade (G19-k): lightning showed the cave on Route 134
 #define FLAG_JADE_DEFEATED_REGIELEKI                0xB37 // Project Jade (G19-k): Regieleki in that cave was defeated or caught
-#define FLAG_JADE_DEFEATED_REGIDRAGO                0xB36 // Project Jade (G19-k): Regidrago in that cave was defeated or caught (next free going down: 0xB35)
+#define FLAG_JADE_DEFEATED_REGIDRAGO                0xB36 // Project Jade (G19-k): Regidrago in that cave was defeated or caught
+#define FLAG_JADE_DEFEATED_ARTICUNO                 0xB35 // Project Jade (G19-r): the soaring Articuno was caught, or defeated and not back yet
+#define FLAG_JADE_DEFEATED_ZAPDOS                   0xB34 // Project Jade (G19-r): the same for Zapdos
+#define FLAG_JADE_DEFEATED_MOLTRES                  0xB33 // Project Jade (G19-r): the same for Moltres
+#define FLAG_JADE_HEARD_ARTICUNO                    0xB32 // Project Jade (G19-r): Articuno's cry was heard in the sky this season
+#define FLAG_JADE_HEARD_ZAPDOS                      0xB31 // Project Jade (G19-r): the same for Zapdos
+#define FLAG_JADE_HEARD_MOLTRES                     0xB30 // Project Jade (G19-r): the same for Moltres (next free going down: 0xB2F)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)

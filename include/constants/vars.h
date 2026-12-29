@@ -277,7 +277,7 @@
 #define VAR_JADE_ROGUE_SLOT_0                            0x40FB // Project Jade (G19-l): open rogue report 1: spot+1 | rogue << 4 | spawn << 8 (0 = none)
 #define VAR_JADE_ROGUE_SLOT_1                            0x40FC // Project Jade (G19-l): open rogue report 2, as slot 1
 #define VAR_JADE_ROGUE_STEPS                             0x40FD // Project Jade (G19-l): steps left until the next rogue report (0 = not drawn yet)
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+#define VAR_JADE_BIRD_RETURN                             0x40FE // Project Jade (G19-r): soaring birds defeated and waiting to return: bits 0-2 the birds, the rest the steps since (src/jade_soar.c)
 #define VAR_JADE_DEXNAV_SPECIES                          0x40FF // Project Jade (G14): DN_VAR_SPECIES, the species registered for R (environment in the top 2 bits)
 
 #define VARS_END                                         0x40FF

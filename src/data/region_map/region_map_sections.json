@@ -1774,6 +1774,30 @@
       "y": 10,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SHOAL_CAVE_SKY",
+      "name": "SHOAL CAVE SKY",
+      "x": 24,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_NEW_MAUVILLE_SKY",
+      "name": "NEW MAUVILLE SKY",
+      "x": 8,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MT_CHIMNEY_SKY",
+      "name": "MT. CHIMNEY SKY",
+      "x": 6,
+      "y": 2,
+      "width": 1,
+      "height": 1
     }
   ]
 }

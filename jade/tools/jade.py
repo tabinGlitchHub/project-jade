@@ -1260,7 +1260,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "birds": 47, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1276,6 +1276,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     shelly: the Weather Institute 1F below the stairs, Team Aqua inside, rogue Zorua meeting 5 upstairs (G10-g).
     hideout: the Magma Hideout 4F a few steps from Tabitha, rogue Zorua meeting 6 ahead (G10-h).
     pillar: Sky Pillar's summit one step below Rayquaza, rogue Zorua meeting 7 ahead (G10-i).
+    birds: Route 125 in winter as champion with the Eon Flute; the boot asks for Articuno, Zapdos or Moltres, each soaring in its season (G19-r).
     storm: Route 134 below the storm cave's rock, always a thunderstorm: the lightning scene, the cave and its two Regis (G19-k).
     lair: Atlas' Lair below the braille wall, the party it asks for: the wall, then Regigigas (G19-k).
     sooto: Sootopolis as vanilla's Rayquaza scene ends, rogue Zorua meeting 8 starts (G10-j).
@@ -1528,6 +1529,8 @@ def main():
                    help="new game in the Weather Institute 1F, Team Aqua inside, rogue Zorua meeting 5 upstairs (G10-g)")
     p.add_argument("--hideout", action="store_true",
                    help="new game in the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)")
+    p.add_argument("--birds", action="store_true",
+                   help="new game as champion with the Eon Flute below the soaring Articuno (winter), Zapdos (autumn) or Moltres (summer), as the boot asks (G19-r)")
     p.add_argument("--storm", action="store_true",
                    help="new game on Route 134 by the storm cave's rock in a thunderstorm: the lightning scene, the cave, Regieleki and Regidrago (G19-k)")
     p.add_argument("--lair", action="store_true",

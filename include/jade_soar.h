@@ -33,4 +33,24 @@ void JadeSoar_DebugPartnerInParty(void);
 void JadeSoar_StartRoamer(void);
 u16 JadeSoar_GetPartnerSpecies(void);
 
+// G19-r (B1, QUEST_DRAFTS 7c): Articuno (winter, over Shoal Cave), Zapdos (autumn, New Mauville) and Moltres (summer,
+// the crater above Lavaridge) fly a loop on the soaring map, after the first Hall of Fame, with their shadow below.
+// Flying into one starts its battle (Lv60); after it the rider is back in the air where they were. Caught, it is gone;
+// defeated, it is back JADE_SOAR_BIRD_RETURN_STEPS later (never in a Nuzlocke run, where the sky over each landmark
+// is its own area, MAPSEC_*_SKY). The first flight in its season: its cry and "A cry rang out across the sky...".
+#define JADE_SOAR_BIRD_COUNT 3
+#define JADE_SOAR_BIRD_LEVEL 60
+#define JADE_SOAR_BIRD_RETURN_STEPS 500
+s32 JadeSoar_GetBirdOut(void);                        // the bird flying this season, or -1
+u16 JadeSoar_GetBirdSpecies(u32 bird);
+u32 JadeSoar_GetBirdMapsec(u32 bird);
+void JadeSoar_GetBirdPos(u32 bird, u16 timer, s32 *x, s32 *y); // in the air, soaring-map pixels, at that frame count
+bool32 JadeSoar_IsBirdBattle(void);                   // in one of their battles
+u32 JadeSoar_GetBattleBirdMapsec(void);               // that battle's Nuzlocke area
+void JadeSoar_SetBirdBattle(s32 bird);                // for tests: -1 = none
+void JadeSoar_OnBirdBattleEnd(u32 bird, u32 outcome); // B_OUTCOME_*
+void JadeSoar_StepBirdReturns(void);                  // every step
+bool32 JadeSoar_IsBirdDone(u16 species);              // caught, or defeated in a Nuzlocke run (the quest log)
+void JadeSoar_OnSeasonChange(void);                   // the cries can be heard again
+
 #endif // GUARD_JADE_SOAR_H

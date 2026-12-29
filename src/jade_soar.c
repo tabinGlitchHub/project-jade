@@ -7,6 +7,8 @@
 // tile is copied in when it scrolls into view.
 
 #include "global.h"
+#include "battle.h"
+#include "battle_main.h"
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -36,15 +38,20 @@
 #include "sprite.h"
 #include "task.h"
 #include "text.h"
+#include "trig.h"
 #include "window.h"
+#include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/jade_soar.h"
 #include "constants/field_effects.h"
 #include "constants/maps.h"
+#include "constants/moves.h"
+#include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
+#include "constants/vars.h"
 
 struct JadeSoarSpot
 {
@@ -77,6 +84,44 @@ struct JadeSoarRouteFlag
 };
 
 #include "data/jade_soar_spots.h"
+
+// G19-r (B1, QUEST_DRAFTS 7c): the Kanto birds circle their landmarks, each in its season, from the first Hall of
+// Fame on. The loop's centre is in soaring-map pixels: Shoal Cave's island, New Mauville's dome and the crater above
+// Lavaridge. Levels and moves: the user's (Lv60, each with its own move), the rest as `placements apply` picks them.
+extern const u32 gObjectEventPic_Articuno[];
+extern const u32 gObjectEventPic_Zapdos[];
+extern const u32 gObjectEventPic_Moltres[];
+
+struct JadeSoarBird
+{
+    const u32 *pic;         // its overworld pic: six 32x32 frames
+    u16 species;
+    u8 season;
+    u8 mapsec;              // its Nuzlocke area (N-11): the sky over the landmark
+    s16 x, y;               // the loop's centre, where its shadow circles
+    u8 rx, ry;              // the loop's half width and height
+    u16 defeatFlag;         // caught, or defeated and not back yet
+    u16 heardFlag;          // its cry was heard this season
+    u16 moves[MAX_MON_MOVES];
+};
+
+static const struct JadeSoarBird sJadeSoarBirds[JADE_SOAR_BIRD_COUNT] =
+{
+    {gObjectEventPic_Articuno, SPECIES_ARTICUNO, JADE_WINTER, MAPSEC_SHOAL_CAVE_SKY, 2862, 470, 48, 30,
+     FLAG_JADE_DEFEATED_ARTICUNO, FLAG_JADE_HEARD_ARTICUNO, {MOVE_ICE_BEAM, MOVE_BRAVE_BIRD, MOVE_HAIL, MOVE_CALM_MIND}},
+    {gObjectEventPic_Zapdos, SPECIES_ZAPDOS, JADE_AUTUMN, MAPSEC_NEW_MAUVILLE_SKY, 1132, 926, 44, 28,
+     FLAG_JADE_DEFEATED_ZAPDOS, FLAG_JADE_HEARD_ZAPDOS, {MOVE_AGILITY, MOVE_DISCHARGE, MOVE_RAIN_DANCE, MOVE_HURRICANE}},
+    {gObjectEventPic_Moltres, SPECIES_MOLTRES, JADE_SUMMER, MAPSEC_MT_CHIMNEY_SKY, 775, 387, 48, 30,
+     FLAG_JADE_DEFEATED_MOLTRES, FLAG_JADE_HEARD_MOLTRES, {MOVE_SAFEGUARD, MOVE_AIR_SLASH, MOVE_SUNNY_DAY, MOVE_ERUPTION}},
+};
+
+#define BIRD_HEIGHT 22          // pixels the bird flies above its shadow
+#define BIRD_PERIOD 512         // frames per loop
+#define BIRD_TOUCH_X 14         // pixels: flying into it
+#define BIRD_TOUCH_Y 12
+#define BIRD_CLEAR 36           // after its battle: no new one until the rider is this far away
+#define BIRD_RETURN_BITS ((1 << JADE_SOAR_BIRD_COUNT) - 1) // VAR_JADE_BIRD_RETURN: the birds waiting; the rest, the steps
+#define BIRD_STEP_SHIFT JADE_SOAR_BIRD_COUNT
 
 static const u32 sSoarTiles_Spring[] = INCBIN_U32("graphics/jade_soar/tiles_spring.bin");
 static const u32 sSoarMap_Spring[] = INCBIN_U32("graphics/jade_soar/map_spring.bin");
@@ -141,17 +186,23 @@ extern const u16 gObjectEventPal_May[];
 #define TAG_RIDER  0x7A11
 #define TAG_MARKER 0x7A12
 #define TAG_SKY_ISLE 0x7A13
+#define TAG_BIRD     0x7A14
+#define TAG_BIRD_SHADOW 0x7A15
 #define SKY_ISLE_SIZE (128 * 128 / 2) // bytes of one season's picture
 
 enum {
     WIN_NAME,
     WIN_LAND,
+    WIN_MSG,
 };
 
 enum {
     SOAR_FADE_IN,
     SOAR_FLY,
     SOAR_LAND_FADE,
+    SOAR_CRY,          // G19-r: "A cry rang out across the sky..."
+    SOAR_BIRD_TOUCH,   // flew into the bird: its cry, then the fade to its battle
+    SOAR_BIRD_FADE,
 };
 
 struct SoarState
@@ -163,15 +214,29 @@ struct SoarState
     u8 dir;                      // 0 down, 1 up, 2 left, 3 right
     u8 state;
     u16 timer;
+    u16 landTimer;               // G19-r: frames into the cry or the bird's encounter
     s16 spotUnder;
     bool8 nameShown, landShown;
     s16 landSpot;
     u8 mountSpriteId, riderSpriteId;
     u8 skyIsleSpriteIds[4];
+    u8 birdSpriteId, birdShadowSpriteId; // MAX_SPRITES when no bird flies here this season
+    s8 bird;                     // sJadeSoarBirds index of the one out, or -1
+    bool8 birdClear;             // back from its battle: no new one until the rider has flown off
     u8 markerSpriteIds[NUM_MARKERS];
     u32 mountGfx[6 * 32 * 32 / 8];  // 6 frames of 32x32 4bpp
     u32 markerGfx[4 * 8];
+    u32 birdGfx[6 * 32 * 32 / 8];
 };
+
+// Where the rider was when a bird's battle began, to put them back in the air afterwards (G19-r).
+static EWRAM_DATA struct {
+    s32 x, y;
+    u16 timer;
+    u8 dir;
+    bool8 resume;
+} sSoarResume = {0};
+static EWRAM_DATA u8 sBirdBattle = 0; // the battle's bird + 1, 0 = none
 
 static EWRAM_DATA struct SoarState *sSoar = NULL;
 
@@ -220,6 +285,15 @@ static const struct WindowTemplate sSoarWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 0x01 + 10 * 3,
     },
+    [WIN_MSG] = {           // G19-r: the cry's line; palette 15 holds the plain menu colours while it shows
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 15,
+        .width = 26,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x60,
+    },
     DUMMY_WIN_TEMPLATE
 };
 
@@ -227,6 +301,7 @@ static const struct WindowTemplate sSoarWindowTemplates[] =
 static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 static const u8 sText_Land[] = _("{A_BUTTON} Land");
 static const u8 sText_Secret[] = _("???");
+static const u8 sText_BirdCry[] = _("A cry rang out across the sky...");
 
 static const struct OamData sOam32x32 =
 {
@@ -239,6 +314,14 @@ static const struct OamData sOam64x64 =
 {
     .shape = SPRITE_SHAPE(64x64),
     .size = SPRITE_SIZE(64x64),
+    .priority = 1,
+};
+
+static const struct OamData sOam16x8Blend =
+{
+    .objMode = ST_OAM_OBJ_BLEND,
+    .shape = SPRITE_SHAPE(16x8),
+    .size = SPRITE_SIZE(16x8),
     .priority = 1,
 };
 
@@ -292,6 +375,36 @@ static const struct SpriteTemplate sSkyIsleTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
+
+static const struct SpriteTemplate sBirdTemplate =
+{
+    .tileTag = TAG_BIRD,
+    .paletteTag = TAG_BIRD,
+    .oam = &sOam32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sBirdShadowTemplate =
+{
+    .tileTag = TAG_BIRD_SHADOW,
+    .paletteTag = TAG_BIRD_SHADOW,
+    .oam = &sOam16x8Blend,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// The bird's shadow: a 14x6 oval in colour 1, two 8x8 tiles, blended with the map (BLDALPHA).
+static const u32 sBirdShadowGfx[2 * 8] =
+{
+    0x00000000, 0x11000000, 0x11111100, 0x11111110, 0x11111110, 0x11111100, 0x11000000, 0x00000000,
+    0x00000000, 0x00000011, 0x00111111, 0x01111111, 0x01111111, 0x00111111, 0x00000011, 0x00000000,
+};
+static const u16 sBirdShadowPalette[16] = {RGB(0, 0, 0), RGB(1, 2, 5)};
 
 // marker colours: 1 outline, 2 town, 3 route, 4 special, 5 not visited
 static const u16 sMarkerPalette[16] =
@@ -653,27 +766,153 @@ static void MakeMarkerGfx(void)
 
 // Pokémon overworld pics are INCGFX_COMP: with OW_GFX_COMPRESS == OGC_FAST that is the per-frame ".rlfast"
 // format (sprite.c decodes it the same way), with OGC_SMALL a headered ".smol", with OGC_NONE plain 4bpp.
-static void LoadMountGfx(const u32 *pic)
+// dest holds six 32x32 frames (the mount's and the birds' pics are all that size).
+static void LoadOverworldPic(const u32 *pic, u32 *dest)
 {
-    u32 i, frames, frameSize;
+    u32 i, frames, frameSize, size = 6 * 32 * 32 / 2;
 
     if (IsCompressedData(pic))
     {
-        DecompressDataWithHeaderWram(pic, sSoar->mountGfx);
+        DecompressDataWithHeaderWram(pic, dest);
     }
     else if (OW_GFX_COMPRESS == OGC_FAST)
     {
         frameSize = GetRlFastUncompSize((const u8 *)pic);
         frames = GetRlFastUncompFrames((const u8 *)pic);
-        if (frameSize * frames > sizeof(sSoar->mountGfx))
-            frames = sizeof(sSoar->mountGfx) / frameSize;
+        if (frameSize * frames > size)
+            frames = size / frameSize;
         for (i = 0; i < frames; i++)
-            RlFastUncomp((const u8 *)pic, (u8 *)sSoar->mountGfx + i * frameSize, i, frameSize);
+            RlFastUncomp((const u8 *)pic, (u8 *)dest + i * frameSize, i, frameSize);
     }
     else
     {
-        CpuCopy16(pic, sSoar->mountGfx, sizeof(sSoar->mountGfx));
+        CpuCopy16(pic, dest, size);
     }
+}
+
+// ------------------------------------------------------------------ the legendary birds (G19-r)
+// Out: after the first Hall of Fame, in its season (the one the ground below is drawn in), neither caught nor
+// defeated and waiting to come back. Not by the Pokédex: a Galarian form caught in Artisan Cave counts as the same
+// species there.
+static bool32 IsBirdOut(u32 bird)
+{
+    return FlagGet(FLAG_SYS_GAME_CLEAR) && JadeSeason_GetShown() == sJadeSoarBirds[bird].season
+        && !FlagGet(sJadeSoarBirds[bird].defeatFlag);
+}
+
+s32 JadeSoar_GetBirdOut(void)
+{
+    for (u32 i = 0; i < JADE_SOAR_BIRD_COUNT; i++)
+    {
+        if (IsBirdOut(i))
+            return i;
+    }
+    return -1;
+}
+
+u16 JadeSoar_GetBirdSpecies(u32 bird)
+{
+    return sJadeSoarBirds[bird].species;
+}
+
+u32 JadeSoar_GetBirdMapsec(u32 bird)
+{
+    return sJadeSoarBirds[bird].mapsec;
+}
+
+// Where it flies at this frame count, in the air (the shadow is BIRD_HEIGHT below), and which way it faces.
+void JadeSoar_GetBirdPos(u32 bird, u16 timer, s32 *x, s32 *y)
+{
+    const struct JadeSoarBird *b = &sJadeSoarBirds[bird];
+    u32 angle = (timer * 256 / BIRD_PERIOD) & 0xFF;
+
+    *x = b->x + Cos(angle, b->rx);
+    *y = b->y + Sin(angle, b->ry) - BIRD_HEIGHT;
+}
+
+static u32 GetBirdDir(u32 bird, u16 timer) // 0 down, 1 up, 2 left, 3 right
+{
+    const struct JadeSoarBird *b = &sJadeSoarBirds[bird];
+    u32 angle = (timer * 256 / BIRD_PERIOD) & 0xFF;
+    s32 vx = -Sin(angle, b->rx), vy = Cos(angle, b->ry); // the way round the loop
+
+    if (abs(vx) >= abs(vy))
+        return vx < 0 ? 2 : 3;
+    return vy < 0 ? 1 : 0;
+}
+
+bool32 JadeSoar_IsBirdBattle(void)
+{
+    return sBirdBattle != 0;
+}
+
+u32 JadeSoar_GetBattleBirdMapsec(void)
+{
+    return sBirdBattle != 0 ? sJadeSoarBirds[sBirdBattle - 1].mapsec : MAPSEC_NONE;
+}
+
+void JadeSoar_SetBirdBattle(s32 bird)
+{
+    sBirdBattle = bird + 1;
+}
+
+// The battle's end (before the screen comes back): caught, it is gone for good; defeated, it is back 500 steps later
+// outside a Nuzlocke run, as the other legends (G19-k), and gone for good in one; run from, it flies on.
+void JadeSoar_OnBirdBattleEnd(u32 bird, u32 outcome)
+{
+    u32 value;
+
+    if (outcome != B_OUTCOME_CAUGHT && outcome != B_OUTCOME_WON)
+        return;
+    FlagSet(sJadeSoarBirds[bird].defeatFlag);
+    if (outcome == B_OUTCOME_CAUGHT || FlagGet(FLAG_JADE_NUZLOCKE))
+        return;
+    value = VarGet(VAR_JADE_BIRD_RETURN) & BIRD_RETURN_BITS; // each new defeat starts the count again
+    VarSet(VAR_JADE_BIRD_RETURN, value | (1 << bird));
+}
+
+// Done for good (the quest log, G19-r): caught, or, in a Nuzlocke run, defeated. Outside one a defeated bird's flag is
+// set too while it waits to return (its bit in VAR_JADE_BIRD_RETURN); a flag without that bit is a catch.
+bool32 JadeSoar_IsBirdDone(u16 species)
+{
+    for (u32 i = 0; i < JADE_SOAR_BIRD_COUNT; i++)
+    {
+        if (sJadeSoarBirds[i].species != species)
+            continue;
+        if (!FlagGet(sJadeSoarBirds[i].defeatFlag))
+            return FALSE;
+        return FlagGet(FLAG_JADE_NUZLOCKE) || !(VarGet(VAR_JADE_BIRD_RETURN) & (1 << i));
+    }
+    return FALSE;
+}
+
+// Every step in the field (JadeTheta_StepLegendReturns).
+void JadeSoar_StepBirdReturns(void)
+{
+    u32 value = VarGet(VAR_JADE_BIRD_RETURN);
+    u32 pending = value & BIRD_RETURN_BITS;
+    u32 steps = value >> BIRD_STEP_SHIFT;
+
+    if (pending == 0)
+        return;
+    if (++steps < JADE_SOAR_BIRD_RETURN_STEPS)
+    {
+        VarSet(VAR_JADE_BIRD_RETURN, pending | (steps << BIRD_STEP_SHIFT));
+        return;
+    }
+    for (u32 i = 0; i < JADE_SOAR_BIRD_COUNT; i++)
+    {
+        if (pending & (1 << i))
+            FlagClear(sJadeSoarBirds[i].defeatFlag);
+    }
+    VarSet(VAR_JADE_BIRD_RETURN, 0);
+}
+
+// A new season (JadeSeason_OnStep): each bird's cry can be heard again in its next season.
+void JadeSoar_OnSeasonChange(void)
+{
+    for (u32 i = 0; i < JADE_SOAR_BIRD_COUNT; i++)
+        FlagClear(sJadeSoarBirds[i].heardFlag);
 }
 
 static void CreateSprites(void)
@@ -684,7 +923,7 @@ static void CreateSprites(void)
     struct SpriteSheet sheet;
     struct SpritePalette pal;
 
-    LoadMountGfx(partner == SPECIES_LATIAS ? gObjectEventPic_Latias : gObjectEventPic_Latios);
+    LoadOverworldPic(partner == SPECIES_LATIAS ? gObjectEventPic_Latias : gObjectEventPic_Latios, sSoar->mountGfx);
     sheet = (struct SpriteSheet){sSoar->mountGfx, sizeof(sSoar->mountGfx), TAG_MOUNT};
     LoadSpriteSheet(&sheet);
     pal = (struct SpritePalette){shiny ? gSpeciesInfo[partner].overworldShinyPalette : gSpeciesInfo[partner].overworldPalette, TAG_MOUNT};
@@ -715,6 +954,24 @@ static void CreateSprites(void)
     {
         sSoar->markerSpriteIds[i] = CreateSprite(&sMarkerTemplate, 0, 0, 3);
         gSprites[sSoar->markerSpriteIds[i]].invisible = TRUE;
+    }
+
+    sSoar->birdSpriteId = sSoar->birdShadowSpriteId = MAX_SPRITES;
+    if (sSoar->bird >= 0)
+    {
+        u16 species = sJadeSoarBirds[sSoar->bird].species;
+
+        LoadOverworldPic(sJadeSoarBirds[sSoar->bird].pic, sSoar->birdGfx);
+        sheet = (struct SpriteSheet){sSoar->birdGfx, sizeof(sSoar->birdGfx), TAG_BIRD};
+        LoadSpriteSheet(&sheet);
+        pal = (struct SpritePalette){gSpeciesInfo[species].overworldPalette, TAG_BIRD};
+        LoadSpritePalette(&pal);
+        sheet = (struct SpriteSheet){sBirdShadowGfx, sizeof(sBirdShadowGfx), TAG_BIRD_SHADOW};
+        LoadSpriteSheet(&sheet);
+        pal = (struct SpritePalette){sBirdShadowPalette, TAG_BIRD_SHADOW};
+        LoadSpritePalette(&pal);
+        sSoar->birdSpriteId = CreateSprite(&sBirdTemplate, 0, 0, 0);
+        sSoar->birdShadowSpriteId = CreateSprite(&sBirdShadowTemplate, 0, 0, 5);
     }
 
     sSoar->skyIsleSpriteIds[0] = MAX_SPRITES;
@@ -753,6 +1010,48 @@ static void UpdateSkyIsle(void)
     }
 }
 
+static void UpdateBird(void)
+{
+    static const u8 sFrameOfDir[] = {0, 2, 4, 4};
+    struct Sprite *bird, *shadow;
+    u32 dir, flap = (sSoar->timer >> 3) & 1;
+    s32 x, y;
+
+    if (sSoar->birdSpriteId == MAX_SPRITES)
+        return;
+    bird = &gSprites[sSoar->birdSpriteId];
+    shadow = &gSprites[sSoar->birdShadowSpriteId];
+    JadeSoar_GetBirdPos(sSoar->bird, sSoar->timer, &x, &y);
+    dir = GetBirdDir(sSoar->bird, sSoar->timer);
+    bird->oam.tileNum = GetSpriteTileStartByTag(TAG_BIRD) + (sFrameOfDir[dir] + flap) * 16;
+    bird->oam.matrixNum = (dir == 3) ? ST_OAM_HFLIP : 0;
+    bird->x = x - sSoar->camX;
+    bird->y = y - sSoar->camY - ((sSoar->timer >> 4) & 1);
+    shadow->x = x - sSoar->camX;
+    shadow->y = y + BIRD_HEIGHT - sSoar->camY + 8;
+    bird->invisible = bird->x < -32 || bird->y < -32 || bird->x > DISPLAY_WIDTH + 32 || bird->y > DISPLAY_HEIGHT + 32;
+    shadow->invisible = bird->invisible;
+}
+
+// Flying into it. After its battle the rider has to fly off first, or the next one would start at once.
+static bool32 IsTouchingBird(void)
+{
+    s32 x, y, dx, dy;
+
+    if (sSoar->bird < 0)
+        return FALSE;
+    JadeSoar_GetBirdPos(sSoar->bird, sSoar->timer, &x, &y);
+    dx = abs((sSoar->x >> 4) - x);
+    dy = abs((sSoar->y >> 4) - 3 - y); // the rider's middle
+    if (sSoar->birdClear)
+    {
+        if (dx > BIRD_CLEAR || dy > BIRD_CLEAR)
+            sSoar->birdClear = FALSE;
+        return FALSE;
+    }
+    return dx < BIRD_TOUCH_X && dy < BIRD_TOUCH_Y;
+}
+
 static void UpdateSprites(void)
 {
     static const u8 sFrameOfDir[] = {0, 2, 4, 4};    // down, up, left, right (left flipped)
@@ -765,6 +1064,7 @@ static void UpdateSprites(void)
     u32 i, used = 0;
 
     UpdateSkyIsle();
+    UpdateBird();
     mount->oam.tileNum = GetSpriteTileStartByTag(TAG_MOUNT) + (frame + flap) * 16;
     rider->oam.tileNum = GetSpriteTileStartByTag(TAG_RIDER) + frame * 16;
     mount->oam.matrixNum = rider->oam.matrixNum = (sSoar->dir == 3) ? ST_OAM_HFLIP : 0;
@@ -873,6 +1173,8 @@ static void Fly(void)
 
 static void FreeSoar(void)
 {
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     FreeAllWindowBuffers();
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -892,19 +1194,147 @@ static void Land(void)
     SetFieldCallbackFlyIntoMap();  // Fly's landing animation once the map has faded in
 }
 
+// ------------------------------------------------------------------ the birds' cry and battles (G19-r)
+// A plain box in palette 15 (the plates' palette, so they go while it shows; UpdateWindows brings them back).
+static void ShowBirdCryText(void)
+{
+    u32 w = sSoarWindowTemplates[WIN_MSG].width * 8, h = sSoarWindowTemplates[WIN_MSG].height * 8;
+
+    MapNamePopUp_ClearThemedPlate(WIN_NAME);
+    MapNamePopUp_ClearThemedPlate(WIN_LAND);
+    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    FillWindowPixelBuffer(WIN_MSG, PIXEL_FILL(2));
+    FillWindowPixelRect(WIN_MSG, PIXEL_FILL(3), 1, 1, w - 2, h - 2);
+    FillWindowPixelRect(WIN_MSG, PIXEL_FILL(1), 2, 2, w - 4, h - 4);
+    PutWindowTilemap(WIN_MSG);
+    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_BirdCry, 8, 8, GetPlayerTextSpeedDelay(), NULL);
+    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+}
+
+static void HideBirdCryText(void)
+{
+    ClearWindowTilemap(WIN_MSG);
+    CopyWindowToVram(WIN_MSG, COPYWIN_MAP);
+    sSoar->spotUnder = -2; // the plates are drawn again
+    sSoar->landShown = FALSE;
+}
+
+static void CB2_EndBirdBattle(void);
+
+static void StartBirdBattle(void)
+{
+    const struct JadeSoarBird *bird = &sJadeSoarBirds[sSoar->bird];
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    struct PokemonTemplate wild = {
+        .species = bird->species,
+        .level = JADE_SOAR_BIRD_LEVEL,
+        .gender = MON_GENDER_RANDOM,
+        .nature = NATURE_RANDOM,
+        .origin = STATIC_WILDMON_ORIGIN,
+        .ivs = {USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS},
+    };
+    u32 metLocation = bird->mapsec;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        wild.moves[i] = bird->moves[i];
+    sSoarResume.x = sSoar->x;
+    sSoarResume.y = sSoar->y;
+    sSoarResume.dir = sSoar->dir;
+    sSoarResume.timer = sSoar->timer;
+    sSoarResume.resume = TRUE;
+    sBirdBattle = sSoar->bird + 1;
+    FreeSoar();
+    ZeroEnemyPartyMons();
+    CreateMonFromTemplate(mon, &wild);
+    SetMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
+    gMain.savedCallback = CB2_EndBirdBattle;
+    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    SetMainCallback2(CB2_InitBattle);
+}
+
+static void CB2_EndBirdBattle(void)
+{
+    u32 bird = sBirdBattle - 1;
+
+    sBirdBattle = 0;
+    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+    if (gBattleOutcome == B_OUTCOME_LOST || gBattleOutcome == B_OUTCOME_DREW || gBattleOutcome == B_OUTCOME_FORFEITED)
+    {
+        sSoarResume.resume = FALSE;
+        Overworld_ResetStateAfterFly();
+        SetMainCallback2(CB2_WhiteOut);
+        return;
+    }
+    JadeSoar_OnBirdBattleEnd(bird, gBattleOutcome);
+    if (B_TOXIC_REVERSAL >= GEN_5) // as after any wild battle
+    {
+        u32 poison = STATUS1_POISON;
+
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_STATUS) == STATUS1_TOXIC_POISON)
+                SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_STATUS, &poison);
+        }
+    }
+    SetMainCallback2(CB2_JadeSoar);
+}
+
 static void Task_JadeSoar(u8 taskId)
 {
     sSoar->timer++;
     switch (sSoar->state)
     {
     case SOAR_FADE_IN:
-        if (!gPaletteFade.active)
+        if (gPaletteFade.active)
+            break;
+        sSoar->state = SOAR_FLY;
+        // The first flight in a bird's season: its cry, from somewhere out of sight.
+        if (sSoar->bird >= 0 && !FlagGet(sJadeSoarBirds[sSoar->bird].heardFlag))
+        {
+            FlagSet(sJadeSoarBirds[sSoar->bird].heardFlag);
+            PlayCry_ByMode(sJadeSoarBirds[sSoar->bird].species, 0, CRY_MODE_ENCOUNTER);
+            sSoar->landTimer = 0;
+            sSoar->state = SOAR_CRY;
+        }
+        break;
+    case SOAR_CRY:
+        if (++sSoar->landTimer == 40)
+            ShowBirdCryText();
+        if (sSoar->landTimer > 40 && !IsTextPrinterActiveOnWindow(WIN_MSG) && JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            HideBirdCryText();
             sSoar->state = SOAR_FLY;
+        }
+        break;
+    case SOAR_BIRD_TOUCH:
+        if (++sSoar->landTimer == 40)
+        {
+            PlayMapChosenOrBattleBGM(MUS_RG_VS_LEGEND);
+            BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 16, RGB_BLACK);
+            sSoar->state = SOAR_BIRD_FADE;
+        }
+        break;
+    case SOAR_BIRD_FADE:
+        if (!gPaletteFade.active)
+        {
+            DestroyTask(taskId);
+            StartBirdBattle();
+            return;
+        }
         break;
     case SOAR_FLY:
         Fly();
         UpdateWindows();
-        if (JOY_NEW(A_BUTTON) && sSoar->landShown)
+        if (IsTouchingBird())
+        {
+            PlayCry_ByMode(sJadeSoarBirds[sSoar->bird].species, 0, CRY_MODE_ENCOUNTER);
+            sSoar->landTimer = 0;
+            sSoar->state = SOAR_BIRD_TOUCH;
+        }
+        else if (JOY_NEW(A_BUTTON) && sSoar->landShown)
         {
             PlaySE(SE_SELECT);
             sSoar->landSpot = sSoar->spotUnder;
@@ -930,6 +1360,7 @@ static void Task_JadeSoar(u8 taskId)
 static void CB2_JadeSoar_Run(void)
 {
     RunTasks();
+    RunTextPrinters();
     AnimateSprites();
     BuildOamBuffer();
     DoScheduledBgTilemapCopiesToVram();
@@ -981,12 +1412,23 @@ static void CB2_JadeSoar(void)
     case 2:
         LoadPalette(sSoar->picture->palettes, BG_PLTT_ID(0), JADE_SOAR_NUM_PALS * PLTT_SIZE_4BPP);
         LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+        if (sSoarResume.resume) // back from a bird's battle (G19-r)
+        {
+            sSoar->x = sSoarResume.x;
+            sSoar->y = sSoarResume.y;
+            sSoar->dir = sSoarResume.dir;
+            sSoar->timer = sSoarResume.timer;
+            sSoar->birdClear = TRUE;
+            sSoarResume.resume = FALSE;
+        }
+        else
         {
             s32 px, py;
             JadeSoar_GetStartPos(&px, &py);
             sSoar->x = px << 4;
             sSoar->y = py << 4;
         }
+        sSoar->bird = JadeSoar_GetBirdOut();
         sSoar->spotUnder = -1;
         UpdateCamera();
         LoadVisibleCells();
@@ -1002,6 +1444,8 @@ static void CB2_JadeSoar(void)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_JadeSoar);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1);          // the bird's shadow is see-through
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(7, 9));
         ShowBg(0);
         ShowBg(1);
         CreateTask(Task_JadeSoar, 0);

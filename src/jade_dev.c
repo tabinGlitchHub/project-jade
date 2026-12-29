@@ -89,6 +89,9 @@
 //   XL and shiny XL in the party, for the request, the reward and the shiny Feebas trade.
 // - JADE_DEV_BOOT_LAIR: in Atlas' Lair two steps below the braille wall (G19-k, Debug_EventScript_JadeLairTest): the
 //   champion boot's save outside a Nuzlocke run, the Eon Flute, the three Regis and three fainted Pokémon, Ultra Balls.
+// - JADE_DEV_BOOT_BIRDS: the champion boot's save outside a Nuzlocke run, the Eon Flute and Ultra Balls, on Route 125 in
+//   winter (G19-r, Debug_EventScript_JadeBirdsTest); the script asks which bird and moves to Route 110 in autumn for
+//   Zapdos or Lavaridge in summer for Moltres (Debug_JadeBirdsSeason). Soaring, the bird circles its landmark.
 // - JADE_DEV_BOOT_STORM: on Route 134 three steps below the storm cave's rock (G19-k, Debug_EventScript_JadeStormTest): the
 //   champion boot's save outside a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; Route 134 always
 //   storms in this ROM (src/jade_storm_cave.c), so the lightning scene plays at once, then the cave and its two Regis.
@@ -117,6 +120,7 @@
 #include "field_screen_effect.h"
 #include "jade_dev.h"
 #include "jade_run_settings.h"
+#include "jade_season.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -163,6 +167,7 @@ extern const u8 Debug_EventScript_JadeKarpTest[];
 extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeStormTest[];
+extern const u8 Debug_EventScript_JadeBirdsTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -433,6 +438,21 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootBirds(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeBirdsTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+// The season the next map is drawn in (before the script's warp): VAR_0x8004 = JADE_* season. With all eight Badges the
+// season is the save's base alone.
+void Debug_JadeBirdsSeason(void)
+{
+    gSaveBlock2Ptr->jadeSeasonBase = gSpecialVar_0x8004 + 1;
+    gSaveBlock2Ptr->jadeSeasonSteps = 0;
+}
+
 static void FieldCB_BootStorm(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeStormTest);
@@ -593,6 +613,18 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_BIRDS)
+    {
+        // before the warp: the ground is drawn in winter, after the first Hall of Fame
+        for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+            FlagSet(flag);
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+        gSaveBlock2Ptr->jadeSeasonBase = JADE_WINTER + 1;
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE125), MAP_NUM(MAP_ROUTE125), WARP_ID_NONE, 20, 21);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootBirds;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_STORM)

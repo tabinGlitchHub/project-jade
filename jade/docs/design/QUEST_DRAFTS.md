@@ -1091,7 +1091,7 @@ the game. The user's words are in ROADMAP G19-k. Lines marked *Claude* are sugge
 
 | Needs | For | State 2026-12-27 |
 |---|---|---|
-| **B1. Soaring encounters:** a Pokémon that flies a loop on the soaring map in its season; flying into it starts a wild battle, and after the battle the player is back in the air | 7c, then 7d | not built (soaring session) |
+| **B1. Soaring encounters:** a Pokémon that flies a loop on the soaring map in its season; flying into it starts a wild battle, and after the battle the player is back in the air | 7c, then 7d | built for the birds (G19-r, 2026-12-29); Lugia (7d) not yet |
 | **B2. Area F of the hidden map:** a small island there, made with `mapedit`, with a landing spot (G25-g, G25-h) | 7a, then 7b | not built (the map session does B first, then A, D, E, C, F) |
 | Regigigas, Regieleki and Regidrago families switched on (`P_FAMILY_*` in `include/config/species_enabled.h`; Gen 4 and Gen 8 are off) | 7a, 7b | small, done when building |
 | A special that checks the party for the puzzle (7a, stage 3) | 7a | small, done when building |
@@ -1214,6 +1214,8 @@ Regidrago Lv70 *Claude*, west chamber; the same rules as Regieleki
 ```
 
 ### 7c. Wings of the Seasons (the Kanto birds)
+
+**Built 2026-12-29** (not playtested): the birds in the air (G19-r, `src/jade_soar.c`, flow 60). The log entry `QUEST_LEGEND_BIRDS` is the quest session's. A bird done for good (caught, or defeated in a Nuzlocke run) is `JadeSoar_IsBirdDone(species)`; "Pokédex caught" would also count a Galarian form from Artisan Cave.
 
 ```
 QUEST: Wings of the Seasons   [Side]   id: QUEST_LEGEND_BIRDS

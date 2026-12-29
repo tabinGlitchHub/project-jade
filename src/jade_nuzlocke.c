@@ -9,6 +9,7 @@
 #include "jade_nuzlocke.h"
 #include "jade_park.h"
 #include "jade_rogue.h"
+#include "jade_soar.h"
 #include "jade_theta.h"
 #include "jade_run_settings.h"
 #include "load_save.h"
@@ -219,6 +220,8 @@ static enum JadeCatchRule DecideCatchRule(void)
     struct Pokemon *wildMon = &gParties[B_TRAINER_OPPONENT_A][0];
     u32 mapsec = gMapHeader.regionMapSectionId;
 
+    if (JadeSoar_IsBirdBattle())
+        mapsec = JadeSoar_GetBattleBirdMapsec(); // G19-r: the sky over the bird's landmark, not the ground taken off from
     if (IsMonShiny(wildMon))
         return JADE_CATCH_ALLOWED; // shiny exception: catchable, and the area stays as it is
     if (JadeNuzlocke_IsAreaUsed(mapsec))

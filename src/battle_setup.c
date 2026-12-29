@@ -66,6 +66,7 @@
 #include "jade_riki.h"
 #include "jade_difficulty.h"
 #include "jade_park.h"
+#include "jade_soar.h"
 #include "jade_theta.h"
 
 enum TransitionType
@@ -883,6 +884,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     if (JadeTheta_IsDeoxysBattle())
         return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below
+    if (JadeSoar_IsBirdBattle())
+        return BATTLE_ENVIRONMENT_RAYQUAZA; // Project Jade (G19-r): in the open sky (graphics/battle_environment/sky, as for Rayquaza)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE120_GREAT_TREE)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE120_GREAT_TREE))
         return BATTLE_ENVIRONMENT_LONG_GRASS; // Project Jade (G19-b): inside the great tree, not a building

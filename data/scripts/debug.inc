@@ -1356,6 +1356,40 @@ Debug_EventScript_JadeStormTest::
 	release
 	end
 
+@ Project Jade (G19-r): `jade.py play --birds`. Route 125 in winter as champion outside a Nuzlocke run, the Eon Flute and
+@ Ultra Balls; the first YES stays for Articuno over Shoal Cave, the others move to Zapdos's autumn or Moltres's summer.
+Debug_EventScript_JadeBirdsTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	msgbox Debug_Text_JadeBirdsArticuno, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeBirdsDone
+	msgbox Debug_Text_JadeBirdsZapdos, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeBirdsZapdos
+	setvar VAR_0x8004, 1 @ JADE_SUMMER
+	callnative Debug_JadeBirdsSeason
+	warp MAP_LAVARIDGE_TOWN, 9, 7
+	waitstate
+	end
+
+Debug_EventScript_JadeBirdsZapdos::
+	setvar VAR_0x8004, 2 @ JADE_AUTUMN
+	callnative Debug_JadeBirdsSeason
+	warp MAP_ROUTE110, 19, 40
+	waitstate
+	end
+
+Debug_EventScript_JadeBirdsDone::
+	release
+	end
+
+Debug_Text_JadeBirdsArticuno:
+	.string "ARTICUNO: winter, over SHOAL CAVE?$"
+
+Debug_Text_JadeBirdsZapdos:
+	.string "ZAPDOS: autumn, over NEW MAUVILLE?\n(NO: MOLTRES, summer, MT. CHIMNEY)$"
+
 @ Project Jade (G19-k): `jade.py play --lair`. Atlas' Lair two steps below the braille wall, with the party it asks for
 @ outside a Nuzlocke run; the Eon Flute for the way home.
 Debug_EventScript_JadeLairTest::

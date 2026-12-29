@@ -19,6 +19,7 @@
 #include "trig.h"
 #include "constants/weather.h"
 #include "jade_season.h"
+#include "jade_soar.h"
 #include "jade_storm_cave.h"
 #include "jade_weather_tail.h"
 #include "bg.h"
@@ -153,6 +154,7 @@ void JadeSeason_OnStep(void)
     JadeSeason_GetCurrent(); // makes sure the base is set
     gSaveBlock2Ptr->jadeSeasonSteps = 0;
     gSaveBlock2Ptr->jadeSeasonBase = gSaveBlock2Ptr->jadeSeasonBase % JADE_SEASON_COUNT + 1;
+    JadeSoar_OnSeasonChange(); // G19-r: the birds' cries can be heard again
 }
 
 // Not when walking over a map's edge: the two maps share half their palettes and would not match.

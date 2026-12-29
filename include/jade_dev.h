@@ -15,6 +15,7 @@
 #define JADE_DEV_BOOT_GRANITE 11 // `jade.py play --granite`: Route 106 below Granite Cave's door, rogue Zorua meeting 2 ahead (G10-d)
 #define JADE_DEV_BOOT_METEOR 13 // `jade.py play --meteor`: Meteor Falls 1F two steps east of the Magma scene, rogue Zorua meeting 4 after it (G10-f)
 #define JADE_DEV_BOOT_HIDEOUT 15 // `jade.py play --hideout`: the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)
+#define JADE_DEV_BOOT_BIRDS 47 // `jade.py play --birds`: champion with the Eon Flute below the soaring Articuno (winter), Zapdos (autumn) or Moltres (summer) (G19-r)
 #define JADE_DEV_BOOT_STORM 46 // `jade.py play --storm`: Route 134 by the storm cave's rock in a thunderstorm, the Forgotten Regis' braille read (G19-k)
 #define JADE_DEV_BOOT_LAIR 45 // `jade.py play --lair`: Atlas' Lair below the braille wall, the three Regis and three fainted Pokémon (G19-k)
 #define JADE_DEV_BOOT_PILLAR 16 // `jade.py play --pillar`: Sky Pillar's summit below Rayquaza, rogue Zorua meeting 7 ahead (G10-i)

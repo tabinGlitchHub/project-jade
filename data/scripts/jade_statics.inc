@@ -87,12 +87,9 @@ JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_8_CAUGHT, JadeStatic_EventScript_8_Show
 	call_if_unset FLAG_JADE_STATIC_9_CAUGHT, JadeStatic_EventScript_9_Show
 	call_if_unset FLAG_JADE_STATIC_10_CAUGHT, JadeStatic_EventScript_10_Show
-	call_if_unset FLAG_JADE_STATIC_11_CAUGHT, JadeStatic_EventScript_11_Show
-	call_if_unset FLAG_JADE_STATIC_12_CAUGHT, JadeStatic_EventScript_12_Show
 	call_if_unset FLAG_JADE_STATIC_13_CAUGHT, JadeStatic_EventScript_13_Show
 	call_if_unset FLAG_JADE_STATIC_14_CAUGHT, JadeStatic_EventScript_14_Show
 	call_if_unset FLAG_JADE_STATIC_15_CAUGHT, JadeStatic_EventScript_15_Show
-	call_if_unset FLAG_JADE_STATIC_16_CAUGHT, JadeStatic_EventScript_16_Show
 	call_if_unset FLAG_JADE_STATIC_17_CAUGHT, JadeStatic_EventScript_17_Show
 	call_if_unset FLAG_JADE_STATIC_18_CAUGHT, JadeStatic_EventScript_18_Show
 	call_if_unset FLAG_JADE_STATIC_19_CAUGHT, JadeStatic_EventScript_19_Show
@@ -428,62 +425,6 @@ JadeStatic_EventScript_10_Text_No:
 JadeStatic_EventScript_10_Text_Joined:
 	.string "The PORYGON joined {PLAYER}!$"
 
-@ Articuno Lv50, Shoal Cave Low Tide Ice Room tile 8,9: battle, from the start.
-JadeStatic_EventScript_11_Show::
-	clearflag FLAG_JADE_STATIC_11_HIDE
-	return
-
-JadeStatic_EventScript_11::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setwildbattle SPECIES_ARTICUNO, 50
-	createmon 1, 0, SPECIES_ARTICUNO, 50, move1=MOVE_BRAVE_BIRD, move2=MOVE_ICE_BEAM, move3=MOVE_REFLECT, move4=MOVE_CALM_MIND
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_11_Caught
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_11_Gone
-	release
-	end
-
-JadeStatic_EventScript_11_Caught::
-	setflag FLAG_JADE_STATIC_11_CAUGHT
-JadeStatic_EventScript_11_Gone::
-	setflag FLAG_JADE_STATIC_11_HIDE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
-
-@ Zapdos Lv50, Route 133 tile 34,15: battle, from the start.
-JadeStatic_EventScript_12_Show::
-	clearflag FLAG_JADE_STATIC_12_HIDE
-	return
-
-JadeStatic_EventScript_12::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ZAPDOS, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setwildbattle SPECIES_ZAPDOS, 50
-	createmon 1, 0, SPECIES_ZAPDOS, 50, move1=MOVE_CHARGE, move2=MOVE_AGILITY, move3=MOVE_DISCHARGE, move4=MOVE_HURRICANE
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_12_Caught
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_12_Gone
-	release
-	end
-
-JadeStatic_EventScript_12_Caught::
-	setflag FLAG_JADE_STATIC_12_CAUGHT
-JadeStatic_EventScript_12_Gone::
-	setflag FLAG_JADE_STATIC_12_HIDE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
-
 @ Entei Lv50, Scorched Slab tile 7,4: battle, after the Elite Four.
 JadeStatic_EventScript_13_Show::
 	clearflag FLAG_JADE_STATIC_13_HIDE
@@ -565,34 +506,6 @@ JadeStatic_EventScript_15_Caught::
 	setflag FLAG_JADE_STATIC_15_CAUGHT
 JadeStatic_EventScript_15_Gone::
 	setflag FLAG_JADE_STATIC_15_HIDE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
-
-@ Moltres Lv50, Mt Chimney tile 31,7: battle, from the start.
-JadeStatic_EventScript_16_Show::
-	clearflag FLAG_JADE_STATIC_16_HIDE
-	return
-
-JadeStatic_EventScript_16::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_MOLTRES, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setwildbattle SPECIES_MOLTRES, 50
-	createmon 1, 0, SPECIES_MOLTRES, 50, move1=MOVE_FLAMETHROWER, move2=MOVE_SAFEGUARD, move3=MOVE_AIR_SLASH, move4=MOVE_ERUPTION
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_16_Caught
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_16_Gone
-	release
-	end
-
-JadeStatic_EventScript_16_Caught::
-	setflag FLAG_JADE_STATIC_16_CAUGHT
-JadeStatic_EventScript_16_Gone::
-	setflag FLAG_JADE_STATIC_16_HIDE
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

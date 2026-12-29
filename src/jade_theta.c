@@ -13,6 +13,7 @@
 #include "jade_meteor_run.h"
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
+#include "jade_soar.h"
 #include "jade_theta.h"
 #include "jade_story_text.h"
 #include "jade_theta_space.h"
@@ -166,6 +167,7 @@ void JadeTheta_StepLegendReturns(void)
     u32 pending = value & JADE_LEGEND_PENDING_MASK;
     u32 steps = value >> JADE_LEGEND_STEP_SHIFT;
 
+    JadeSoar_StepBirdReturns(); // G19-r: the soaring birds count on their own (VAR_JADE_BIRD_RETURN)
     if (pending == 0)
         return;
     if (++steps < JADE_LEGEND_RETURN_STEPS)

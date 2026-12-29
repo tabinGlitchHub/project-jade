@@ -6965,28 +6965,6 @@
       "text": "A PORYGON is hiding here, flickering like a slot machine screen.\n\nIt must have escaped from the GAME CORNER and wants somewhere safe."
     },
     {
-      "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
-      "species": "SPECIES_ARTICUNO",
-      "level": 50,
-      "kind": "static",
-      "note": "has calm mind as special move (regardless of legality)",
-      "x": 8,
-      "y": 9,
-      "elevation": 4,
-      "specialMove": "MOVE_CALM_MIND"
-    },
-    {
-      "map": "MAP_ROUTE133",
-      "species": "SPECIES_ZAPDOS",
-      "level": 50,
-      "kind": "static",
-      "note": "has hurricane as special move",
-      "x": 34,
-      "y": 15,
-      "elevation": 3,
-      "specialMove": "MOVE_HURRICANE"
-    },
-    {
       "map": "MAP_SCORCHED_SLAB",
       "species": "SPECIES_ENTEI",
       "level": 50,
@@ -7018,17 +6996,6 @@
       "y": 44,
       "elevation": 3,
       "specialMove": "MOVE_LIFE_DEW"
-    },
-    {
-      "map": "MAP_MT_CHIMNEY",
-      "species": "SPECIES_MOLTRES",
-      "level": 50,
-      "kind": "static",
-      "note": "has special move Eruption, ignore legality",
-      "x": 31,
-      "y": 7,
-      "elevation": 3,
-      "specialMove": "MOVE_ERUPTION"
     },
     {
       "map": "MAP_MT_PYRE_6F",
