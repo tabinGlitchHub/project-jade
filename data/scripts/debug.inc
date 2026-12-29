@@ -1356,6 +1356,17 @@ Debug_EventScript_JadeStormTest::
 	release
 	end
 
+@ Project Jade (G13-j): `jade.py play --clouds`. The soar boot's save outside a Nuzlocke run with Ultra Balls; the first
+@ rustling cloud comes at once, just ahead on the right, when soaring.
+Debug_EventScript_JadeCloudsTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	callnative JadeSoar_DebugCloudSoon
+	release
+	end
+
 @ Project Jade (G19-s): `jade.py play --lugia`. Underwater Route 126 as champion outside a Nuzlocke run, the three soaring
 @ birds caught (src/jade_dev.c), Swampert with Surf and Dive, Ultra Balls. Lugia's shadow passes as the map opens.
 Debug_EventScript_JadeLugiaTest::

@@ -92,6 +92,9 @@
 // - JADE_DEV_BOOT_BIRDS: the champion boot's save outside a Nuzlocke run, the Eon Flute and Ultra Balls, on Route 125 in
 //   winter (G19-r, Debug_EventScript_JadeBirdsTest); the script asks which bird and moves to Route 110 in autumn for
 //   Zapdos or Lavaridge in summer for Moltres (Debug_JadeBirdsSeason). Soaring, the bird circles its landmark.
+// - JADE_DEV_BOOT_CLOUDS: the soar boot's save (Ever Grande, champion, the Eon Flute, every place visited) outside a
+//   Nuzlocke run, with Ultra Balls (G13-j, Debug_EventScript_JadeCloudsTest): soaring, a rustling cloud shows up just
+//   ahead on the right after a second and a half.
 // - JADE_DEV_BOOT_LUGIA: underwater on Route 126 north of the seaweed trench (G19-s, Debug_EventScript_JadeLugiaTest): the
 //   champion boot's save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, Ultra Balls.
 //   Lugia's shadow passes at once; swim down into the trench for the battle.
@@ -174,6 +177,7 @@ extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeBirdsTest[];
 extern const u8 Debug_EventScript_JadeLugiaTest[];
+extern const u8 Debug_EventScript_JadeCloudsTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -445,6 +449,13 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootClouds(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeCloudsTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootLugia(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeLugiaTest);
@@ -634,6 +645,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_CLOUDS)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootClouds;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_LUGIA)

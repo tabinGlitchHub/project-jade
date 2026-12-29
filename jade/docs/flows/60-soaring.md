@@ -205,6 +205,22 @@ flowchart TD
     class UP,OUTQ,AR,ZA,MO,EMPTY,CRY,CS,FLY,BT,GONE,RET,AIR,WO done
 ```
 
+**Rustling clouds** (G13-j): `src/jade_soar.c`, `test/jade_soar_clouds.c`, `play --clouds`.
+
+```mermaid
+flowchart TD
+    FL["Flying"] -->|"40-80 s"| SP["A cloud shakes 64-104 px from the rider,<br/>its shadow below, drifting on the wind"]
+    SP -->|"20 s, or flown 200 px away"| GO["It blinks away"] --> FL
+    SP -->|"the rider flies into it"| GU["A gust, fade"]
+    GU --> BT["Wild battle on the sky background:<br/>Starly, Pidove, Fletchling, Drifloon, Noibat,<br/>Rufflet, Vullaby or Hawlucha, the stage its level reached"]
+    LV["Levels: 28-32 up to 5 Badges, then 32-36, 36-40,<br/>40-45 with 8, 55-60 after the Hall of Fame"] --> BT
+    BT -->|"Nuzlocke"| NZ["Counts as the place under the cloud"]
+    BT -->|"won, caught or ran"| AIR["Back in the air where the rider was"] --> FL
+    BT -->|"lost"| WO["Whiteout"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class FL,SP,GO,GU,BT,LV,NZ,AIR,WO done
+```
+
 **The Guardian of the Seas** (G19-s, G19-k §7d): `src/jade_lugia.c`, `data/maps/Underwater_Route126/scripts.inc`, `test/jade_lugia.c`, `play --lugia`.
 
 ```mermaid

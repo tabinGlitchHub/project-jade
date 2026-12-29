@@ -1133,6 +1133,9 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --storm` (mode 46, `out/project-jade-storm.gba`, G19-k): Route 134 three steps below the Forgotten Regis' rock, the champion boot's save outside
   a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; that ROM always storms on Route 134, so the lightning scene plays at once
   (`Debug_EventScript_JadeStormTest`). Captures: `jade/tools/shot/storm_cave.txt` (the scene from afar, the sealed rock, both Regis, the braille).
+- `jade play --clouds` (mode 49, `out/project-jade-clouds.gba`, G13-j): the soar boot's save (Ever Grande, champion, the Eon Flute, every place
+  visited) outside a Nuzlocke run with 30 Ultra Balls (`Debug_EventScript_JadeCloudsTest`). Use the Eon Flute: after the season's bird cry
+  (if one is out), the first rustling cloud shows up 64 pixels to the right after a second and a half. Captures: `jade/tools/shot/soar_clouds.txt`.
 - `jade play --lugia` (mode 48, `out/project-jade-lugia.gba`, G19-s): underwater on Route 126 north of the seaweed trench, the champion boot's
   save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, 30 Ultra Balls (`Debug_EventScript_JadeLugiaTest`).
   Lugia's shadow passes as the map opens; swim 4 right and 6 down into the trench for the battle. Captures: `jade/tools/shot/lugia.txt`.
@@ -1205,7 +1208,8 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 
 ## 6. Pitfalls
 
-- **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`),
+- **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`, plus the
+  families switched on one by one: Zorua, Regigigas, Regieleki, Regidrago and the eight cloud families of G13-j),
   but the test ROM enables every species, so a script test passes while the real game locks up (found 2026-12-23
   with Cofagrigus in the `--deoxys` boot). Check boot and debug scripts in a headless replay.
 - **`gettimeofday` answers in `VAR_0x8000`**, not `VAR_RESULT` (found 2026-12-28 in the Big Pearl's setup).
