@@ -1356,6 +1356,17 @@ Debug_EventScript_JadeStormTest::
 	release
 	end
 
+@ Project Jade (G19-s): `jade.py play --lugia`. Underwater Route 126 as champion outside a Nuzlocke run, the three soaring
+@ birds caught (src/jade_dev.c), Swampert with Surf and Dive, Ultra Balls. Lugia's shadow passes as the map opens.
+Debug_EventScript_JadeLugiaTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	setmonmove 2, 0, MOVE_SURF
+	setmonmove 2, 1, MOVE_DIVE
+	additem ITEM_ULTRA_BALL, 30
+	release
+	end
+
 @ Project Jade (G19-r): `jade.py play --birds`. Route 125 in winter as champion outside a Nuzlocke run, the Eon Flute and
 @ Ultra Balls; the first YES stays for Articuno over Shoal Cave, the others move to Zapdos's autumn or Moltres's summer.
 Debug_EventScript_JadeBirdsTest::

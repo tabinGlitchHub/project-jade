@@ -19,6 +19,7 @@
 #include "follower_npc.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
+#include "jade_lugia.h"
 #include "jade_season.h"
 #include "jade_soar.h"
 #include "main.h"
@@ -215,6 +216,7 @@ struct SoarState
     u8 state;
     u16 timer;
     u16 landTimer;               // G19-r: frames into the cry or the bird's encounter
+    const u8 *msgText;           // the cry's line, or Lugia's (G19-s)
     s16 spotUnder;
     bool8 nameShown, landShown;
     s16 landSpot;
@@ -288,9 +290,9 @@ static const struct WindowTemplate sSoarWindowTemplates[] =
     [WIN_MSG] = {           // G19-r: the cry's line; palette 15 holds the plain menu colours while it shows
         .bg = 0,
         .tilemapLeft = 2,
-        .tilemapTop = 15,
+        .tilemapTop = 14,
         .width = 26,
-        .height = 4,
+        .height = 5,
         .paletteNum = 15,
         .baseBlock = 0x60,
     },
@@ -302,6 +304,7 @@ static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, T
 static const u8 sText_Land[] = _("{A_BUTTON} Land");
 static const u8 sText_Secret[] = _("???");
 static const u8 sText_BirdCry[] = _("A cry rang out across the sky...");
+static const u8 sText_LugiaStirs[] = _("Far below the waves, something\nanswered the birds' cries..."); // G19-s
 
 static const struct OamData sOam32x32 =
 {
@@ -1196,7 +1199,7 @@ static void Land(void)
 
 // ------------------------------------------------------------------ the birds' cry and battles (G19-r)
 // A plain box in palette 15 (the plates' palette, so they go while it shows; UpdateWindows brings them back).
-static void ShowBirdCryText(void)
+static void ShowBirdCryText(const u8 *text, u32 y)
 {
     u32 w = sSoarWindowTemplates[WIN_MSG].width * 8, h = sSoarWindowTemplates[WIN_MSG].height * 8;
 
@@ -1207,7 +1210,7 @@ static void ShowBirdCryText(void)
     FillWindowPixelRect(WIN_MSG, PIXEL_FILL(3), 1, 1, w - 2, h - 2);
     FillWindowPixelRect(WIN_MSG, PIXEL_FILL(1), 2, 2, w - 4, h - 4);
     PutWindowTilemap(WIN_MSG);
-    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_BirdCry, 8, 8, GetPlayerTextSpeedDelay(), NULL);
+    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, text, 8, y, GetPlayerTextSpeedDelay(), NULL);
     CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
 }
 
@@ -1291,18 +1294,28 @@ static void Task_JadeSoar(u8 taskId)
         if (gPaletteFade.active)
             break;
         sSoar->state = SOAR_FLY;
+        // G19-s: the last of the three birds is done; Lugia answers from the deep (once).
+        if (JadeLugia_HasAwoken() && !FlagGet(FLAG_JADE_LUGIA_STIRRED))
+        {
+            FlagSet(FLAG_JADE_LUGIA_STIRRED);
+            PlayCry_ByMode(SPECIES_LUGIA, 0, CRY_MODE_WEAK);
+            sSoar->msgText = sText_LugiaStirs;
+            sSoar->landTimer = 0;
+            sSoar->state = SOAR_CRY;
+        }
         // The first flight in a bird's season: its cry, from somewhere out of sight.
-        if (sSoar->bird >= 0 && !FlagGet(sJadeSoarBirds[sSoar->bird].heardFlag))
+        else if (sSoar->bird >= 0 && !FlagGet(sJadeSoarBirds[sSoar->bird].heardFlag))
         {
             FlagSet(sJadeSoarBirds[sSoar->bird].heardFlag);
             PlayCry_ByMode(sJadeSoarBirds[sSoar->bird].species, 0, CRY_MODE_ENCOUNTER);
+            sSoar->msgText = sText_BirdCry;
             sSoar->landTimer = 0;
             sSoar->state = SOAR_CRY;
         }
         break;
     case SOAR_CRY:
         if (++sSoar->landTimer == 40)
-            ShowBirdCryText();
+            ShowBirdCryText(sSoar->msgText, sSoar->msgText == sText_BirdCry ? 12 : 4);
         if (sSoar->landTimer > 40 && !IsTextPrinterActiveOnWindow(WIN_MSG) && JOY_NEW(A_BUTTON | B_BUTTON))
         {
             HideBirdCryText();

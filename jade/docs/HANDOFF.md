@@ -234,6 +234,10 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   in the sea south of Routes 118 and 123, each with its own "???" landing. New raised-sand tiles (`gTileset_Dunes`, `jade/art/drafts/dunes/`). Full suite: 6,078 passed, 0 failed.
   Captures: `jade.py shot holiday jade/tools/shot/isles.txt`. Drawing scripts in `out/drafts/area_f/` (only on this PC). No wild Pokémon, people or items yet (free spots in ROADMAP G25-l).
   All six areas are done. The Rock has the cave for G19-k §7a (`AtlasLair`, two rooms, opens after the three Regis; flow 60). Captures: `jade/tools/shot/atlas_lair.txt`. Regigigas waits in the second room (G19-k, 2026-12-28, `play --lair`, captures `jade/tools/shot/lair_gigas.txt`); §7b, the Forgotten Regis, is built too (G19-q, 2026-12-29, `play --storm`, captures `jade/tools/shot/storm_cave.txt`): the braille plate in Atlas' Lair, Route 134's autumn storms, the lightning scene and `SlateportPacifidlogCave` with Regidrago and Regieleki. Their quest-log entry is the quest session's.
+- **The Guardian of the Seas (G19-s), 2026-12-29:** once the three soaring birds are done, the sky says something answered from the deep;
+  the next dive on Route 126 shows Lugia's huge shadow gliding to the seaweed trench north of Sootopolis, where Lugia (Lv70) waits
+  (`src/jade_lugia.c`, `data/maps/Underwater_Route126`, flow 60, `play --lugia`, `test/jade_lugia.c`, captures `jade/tools/shot/lugia.txt`).
+  QUEST_LUGIA in the log is the quest session's.
 - **The soaring birds (G19-r), 2026-12-29:** Articuno, Zapdos and Moltres circle Shoal Cave, New Mauville and the crater above Lavaridge on the soaring map,
   each in its season after the first Hall of Fame; flying into one starts its Lv60 battle, then the rider is back in the air (`src/jade_soar.c`, flow 60, `play --birds`,
   `test/jade_soar_birds.c`, captures `jade/tools/shot/soar_birds.txt`). The three old statics are out of placements.json. QUEST_LEGEND_BIRDS is the quest session's.

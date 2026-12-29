@@ -92,6 +92,9 @@
 // - JADE_DEV_BOOT_BIRDS: the champion boot's save outside a Nuzlocke run, the Eon Flute and Ultra Balls, on Route 125 in
 //   winter (G19-r, Debug_EventScript_JadeBirdsTest); the script asks which bird and moves to Route 110 in autumn for
 //   Zapdos or Lavaridge in summer for Moltres (Debug_JadeBirdsSeason). Soaring, the bird circles its landmark.
+// - JADE_DEV_BOOT_LUGIA: underwater on Route 126 north of the seaweed trench (G19-s, Debug_EventScript_JadeLugiaTest): the
+//   champion boot's save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, Ultra Balls.
+//   Lugia's shadow passes at once; swim down into the trench for the battle.
 // - JADE_DEV_BOOT_STORM: on Route 134 three steps below the storm cave's rock (G19-k, Debug_EventScript_JadeStormTest): the
 //   champion boot's save outside a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; Route 134 always
 //   storms in this ROM (src/jade_storm_cave.c), so the lightning scene plays at once, then the cave and its two Regis.
@@ -170,6 +173,7 @@ extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeBirdsTest[];
+extern const u8 Debug_EventScript_JadeLugiaTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -441,6 +445,13 @@ static void FieldCB_BootKarp(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootLugia(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeLugiaTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootBirds(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeBirdsTest);
@@ -623,6 +634,21 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE121), MAP_NUM(MAP_ROUTE121), WARP_ID_NONE, 27, 7);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootTriple;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_LUGIA)
+    {
+        // before the warp, so the map's transition script sees the birds done: caught (flag set, not pending)
+        for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+            FlagSet(flag);
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(FLAG_JADE_DEFEATED_ARTICUNO);
+        FlagSet(FLAG_JADE_DEFEATED_ZAPDOS);
+        FlagSet(FLAG_JADE_DEFEATED_MOLTRES);
+        FlagSet(FLAG_JADE_LUGIA_STIRRED);
+        SetWarpDestination(MAP_GROUP(MAP_UNDERWATER_ROUTE126), MAP_NUM(MAP_UNDERWATER_ROUTE126), WARP_ID_NONE, 34, 10);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootLugia;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_BIRDS)

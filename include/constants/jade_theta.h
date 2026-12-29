@@ -29,17 +29,18 @@
 #define JADE_THETA_DEOXYS_LEVEL_RADICAL      84
 
 // Quest 4 (T9): outside a Nuzlocke run a defeated Kyogre, Groudon or the later Rayquaza comes back 500 steps after
-// the defeat, to be caught (user, 2026-12-24); so do Regigigas, Regieleki and Regidrago (G19-k). VAR_JADE_LEGEND_RETURN:
-// bits 0-5 the legends waiting to return, the rest the steps since the last defeat (one count for all of them).
+// the defeat, to be caught (user, 2026-12-24); so do Regigigas, Regieleki, Regidrago and Lugia (G19-k). VAR_JADE_LEGEND_RETURN:
+// bits 0-6 the legends waiting to return, the rest the steps since the last defeat (one count for all of them).
 #define JADE_LEGEND_KYOGRE                  (1 << 0)
 #define JADE_LEGEND_GROUDON                 (1 << 1)
 #define JADE_LEGEND_RAYQUAZA                (1 << 2)
 #define JADE_LEGEND_REGIGIGAS               (1 << 3)
 #define JADE_LEGEND_REGIELEKI               (1 << 4)
 #define JADE_LEGEND_REGIDRAGO               (1 << 5)
+#define JADE_LEGEND_LUGIA                   (1 << 6)
 #define JADE_LEGEND_PENDING_MASK            (JADE_LEGEND_KYOGRE | JADE_LEGEND_GROUDON | JADE_LEGEND_RAYQUAZA | JADE_LEGEND_REGIGIGAS \
-                                             | JADE_LEGEND_REGIELEKI | JADE_LEGEND_REGIDRAGO)
-#define JADE_LEGEND_STEP_SHIFT              6
+                                             | JADE_LEGEND_REGIELEKI | JADE_LEGEND_REGIDRAGO | JADE_LEGEND_LUGIA)
+#define JADE_LEGEND_STEP_SHIFT              7 // 9 bits of steps: up to 511
 #define JADE_LEGEND_RETURN_STEPS            500
 
 #endif // GUARD_CONSTANTS_JADE_THETA_H

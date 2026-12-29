@@ -313,7 +313,7 @@ ROM, never as a ROM.
 - **Adding a hidden place (G25-g):**
   1. Make the map with `mapedit` (no exits) and give it its own `MAPSEC_` at the end of `region_map_sections.json`.
      Name: `<NEAREST>-<SECOND NEAREST> <KIND>`, under 40 characters and at most 112 pixels in the narrowest font (the save menu; tested).
-  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42-0xB41 and 0xB37-0xB36 the Forgotten Regis', 0xB35-0xB30 the soaring birds' (G19-r), 0xB2F is next; 0xB40 to 0xB38 are taken).
+  2. Give it a `FLAG_JADE_FOUND_...` in `include/constants/flags.h` (these go downwards: 0xB57 to 0xB4F are used, 0xB4E is Treecko Village's hint, 0xB4D the Weather Tail's, 0xB4C to 0xB4A area C's, 0xB49 to 0xB44 area F's, 0xB43 Regigigas's (G19-k), 0xB42-0xB41 and 0xB37-0xB36 the Forgotten Regis', 0xB35-0xB30 the soaring birds' (G19-r), 0xB2F-0xB2D Lugia's (G19-s), 0xB2C is next; 0xB40 to 0xB38 are taken).
   3. Add the map to both theme tables in `src/map_name_popup.c`.
   4. Add it to `jade/input/hidden_places.json` and run `soarmap.py --export`.
   5. Run the layout check (below) and look at the pictures, the map's own and the one from the air.
@@ -1133,6 +1133,9 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --storm` (mode 46, `out/project-jade-storm.gba`, G19-k): Route 134 three steps below the Forgotten Regis' rock, the champion boot's save outside
   a Nuzlocke run, Swampert with Surf, the Eon Flute, the small braille read; that ROM always storms on Route 134, so the lightning scene plays at once
   (`Debug_EventScript_JadeStormTest`). Captures: `jade/tools/shot/storm_cave.txt` (the scene from afar, the sealed rock, both Regis, the braille).
+- `jade play --lugia` (mode 48, `out/project-jade-lugia.gba`, G19-s): underwater on Route 126 north of the seaweed trench, the champion boot's
+  save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, 30 Ultra Balls (`Debug_EventScript_JadeLugiaTest`).
+  Lugia's shadow passes as the map opens; swim 4 right and 6 down into the trench for the battle. Captures: `jade/tools/shot/lugia.txt`.
 - `jade play --birds` (mode 47, `out/project-jade-birds.gba`, G19-r): Route 125 in winter, the champion boot's save outside a Nuzlocke run, the
   Eon Flute and 30 Ultra Balls (`Debug_EventScript_JadeBirdsTest`). It asks which bird: YES stays for Articuno over Shoal Cave, then Zapdos
   (Route 110 in autumn) or Moltres (Lavaridge in summer). Use the Eon Flute: the cry, then the bird circles its landmark. Captures:

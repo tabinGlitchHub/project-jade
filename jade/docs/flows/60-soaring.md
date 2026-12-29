@@ -205,6 +205,24 @@ flowchart TD
     class UP,OUTQ,AR,ZA,MO,EMPTY,CRY,CS,FLY,BT,GONE,RET,AIR,WO done
 ```
 
+**The Guardian of the Seas** (G19-s, G19-k §7d): `src/jade_lugia.c`, `data/maps/Underwater_Route126/scripts.inc`, `test/jade_lugia.c`, `play --lugia`.
+
+```mermaid
+flowchart TD
+    B3["Articuno, Zapdos and Moltres all done<br/>(caught; a Nuzlocke run: or defeated)"] --> SKY["Next soaring flight: Lugia's faint cry,<br/>'Far below the waves, something answered the birds' cries...'"]
+    B3 --> DIVE["Next dive on Route 126"]
+    DIVE --> SH["The screen trembles, a low rumble;<br/>a huge dark Lugia glides over the diver to the trench;<br/>'Something enormous swam past...!'"]
+    SH --> TR["Lugia rests at the end of the seaweed trench<br/>north of Sootopolis"]
+    TR -->|"the player swims in, or talks to it"| BT["It turns, its cry, wild battle Lv70<br/>(Nuzlocke: Underwater Route 126's area)"]
+    BT -->|"caught"| GONE["Gone for good"]
+    BT -->|"defeated"| RET["Gone; back in the trench after 500 steps<br/>(never in a Nuzlocke run)"]
+    BT -->|"ran"| RAN["'Lugia vanished into the deep!'<br/>back the next time the map loads"]
+    RET --> TR
+    RAN --> TR
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class B3,SKY,DIVE,SH,TR,BT,GONE,RET,RAN done
+```
+
 **Built:**
 - the Eon Flute (`ITEM_EON_FLUTE` 874; the Poké Flute icon for now);
 - the take-off and the soaring screen;
