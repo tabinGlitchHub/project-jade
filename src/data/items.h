@@ -14901,6 +14901,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_BrothersLetter,
         .iconPalette = gItemIconPalette_BrothersLetter,
     },
+
+    [ITEM_RAINBOW_WING] = // Project Jade (G19-t): The Rainbow Wing
+    {
+        .name = ITEM_NAME("Rainbow Wing"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A feather that\n"
+            "shines in seven\n"
+            "colors."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RainbowWing,
+        .iconPalette = gItemIconPalette_RainbowWing,
+    },
 };
 
 #undef ITEM_NAME

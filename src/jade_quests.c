@@ -4,6 +4,7 @@
 #include "jade_atlas_lair.h"
 #include "jade_storm_cave.h"
 #include "jade_soar.h"
+#include "jade_rainbow_wing.h"
 #include "bg.h"
 #include "difficulty.h"
 #include "event_data.h"
@@ -313,6 +314,8 @@ static bool32 RunCheck(u32 check)
         return FlagGet(FLAG_JADE_HEARD_FORGOTTEN_REGIS) && !JadeStormCave_IsHuntOn();
     case JQCHECK_THREE_BIRDS:
         return JadeSoar_IsBirdDone(SPECIES_ARTICUNO) && JadeSoar_IsBirdDone(SPECIES_ZAPDOS) && JadeSoar_IsBirdDone(SPECIES_MOLTRES);
+    case JQCHECK_THREE_BEASTS:
+        return JadeRainbowWing_HasCaughtBeasts();
     }
     return FALSE;
 }

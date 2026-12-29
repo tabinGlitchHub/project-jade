@@ -42,6 +42,7 @@
       "flag": "FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL"
     },
     {
+      "local_id": "LOCALID_MT_PYRE_2F_SKITTY_WOMAN",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
       "x": 9,
       "y": 3,
@@ -118,6 +119,20 @@
       "trainer_sight_or_berry_tree_id": "2",
       "script": "MtPyre_2F_EventScript_Leah",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MT_PYRE_2F_JADE_FAN",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+      "x": 11,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRainbowWing_EventScript_GraveFan",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

@@ -1670,3 +1670,84 @@ Notes on the lists:
 - **Birch's report calls** (G19-h: they ring anywhere) and the reward call.
 - **A random rogue report:** a spot and a rogue picked at random, the quest's text filled in from them, and a repeatable Main quest.
 - **Save:** a few bytes for the 2 open reports: spot, rogue and spawn tile each. Much less than a full quest slot.
+
+## 9. More legendaries: Ho-Oh, Celebi and Jirachi (drafts, 2026-12-29)
+
+9a, 9b and 9c built 2026-12-29 (not playtested). The user wrote the Ho-Oh story (9a). The user picked the Celebi and Jirachi hints (9b, 9c) from Claude's list.
+Lines marked *Claude* are Claude's suggestions, waiting for the user's word.
+
+### What exists and what is missing (checked 2026-12-29)
+
+| Needed | State |
+|---|---|
+| Ho-Oh: species on (`P_GEN_2_POKEMON`), cry, overworld sprite (`graphics/pokemon/ho_oh/overworld.png`) | exists |
+| Skitty's cry, played faint (`CRY_MODE_WEAK`) | exists |
+| Sacred Ash (`ITEM_SACRED_ASH`, vanilla, with an icon) | exists |
+| Rainbow Wing | **missing**: it isn't an item in the expansion. A new key item with its own Emerald-style icon (`item_icon.py`), or only a sprite on the ground if the player never holds it |
+| The Pokéfan (`OBJ_EVENT_GFX_POKEFAN_M`) | exists |
+| Mt. Pyre's summit with the old couple and the orbs, and the graves inside | exists; the couple can hide for the scene behind a flag |
+| The three beasts' caught flags: Entei `FLAG_JADE_STATIC_14_CAUGHT`, Raikou `_15_`, Suicune `_17_` | exist. The numbers come from `placements apply`, so the check reads them from there |
+| **Mt. Chimney's summit**: a new hidden map above the crater, made with `mapedit` and checked with `layout_check` | **missing** |
+| A "beaten, not caught" flag for the static legendaries | **missing**: the statics only keep CAUGHT and HIDE, and HIDE is set from the start. `placements apply` writes the scripts, so it would gain a BEATEN flag |
+
+### 9a. The Rainbow Wing (Ho-Oh)
+
+**Built 2026-12-29** (not playtested): `QUEST_HO_OH`, `data/scripts/jade_rainbow_wing.inc`, `play --rainbow`; flow 85.
+
+QUEST: The Rainbow Wing   [Side]   id: QUEST_HO_OH
+Unlocks: Entei, Raikou and Suicune all caught (a new custom check, like the Regis').
+Giver: the Pokéfan. He waits outside Lavaridge's Pokémon Center, the nearest town to Mt. Chimney (user).
+
+1. **"Ho-Oh is mine to find."** You meet him after catching the three beasts. He knows the old story: the beasts were brought
+   back from the ashes by a rainbow-coloured bird. He wants Ho-Oh, but won't say why, and is short with the player.
+   He says the bird was last seen at the top of Mt. Chimney. Stage: "Race the POKéFAN to the top of MT. CHIMNEY".
+2. **The race.** On Mt. Chimney he dashes up a new path past the crater to the summit (the new map). However the player
+   climbs, he is at the top first: the story needs him to win (no timer).
+3. **Chimney's summit.** No Ho-Oh, only a Rainbow Wing shining on the rock. He grabs it ("I got here first, so it's mine").
+   When the player steps up, **he battles** (user): a team that isn't a trainer's and has no plan, to show the
+   helplessness and despair of grief. Two Pokémon at about the third gym's level, picked by Claude (user):
+   - **Azurill Lv21**: Splash, Charm, Water Sport, Helping Hand. Helping Hand fails in a single battle because there is
+     no partner: it was Skitty's partner move in their double battles.
+   - **Whismur Lv22**: Howl, Screech, Supersonic, Astonish. Mostly wailing; only Astonish hurts.
+
+   All of these are level-up moves at those levels (gamedata.json). Trainer class Pokéfan; the lines and the reward money
+   are *Claude*. He loses and runs off with the wing anyway *Claude*: "I don't care! I'll call it at the top of MT. PYRE!"
+   Stage: "Go to the summit of MT. PYRE".
+4. **Mt. Pyre's summit.** The old couple and their orbs are hidden for the scene. He holds up the wing; a rainbow flash fills
+   the sky, then Ho-Oh lands with its cry. Now he tells the truth: he wants his Skitty back. It died a few months ago.
+   Ho-Oh lets out a low, sad cry. The text tells the player it can save the weak and the dying, never the dead. It leaves
+   Sacred Ash at his feet and flies off. He stands there without a word. The screen fades to black.
+5. **The grave.** Back inside Mt. Pyre, the player stands beside him at one of the graves. He sprinkles the ash, which
+   sparkles. The music stops. After two or three seconds of silence comes a faint Skitty cry, and he smiles. The scene
+   ends and he walks away without a word. Quest done.
+
+Settled (user, 2026-12-29):
+- **The grave is on Mt. Pyre 2F.** The woman there, who already mourns "my darling SKITTY" in vanilla, is his mother.
+  It is the same Skitty. The grave scene happens beside her, and her line changes after the quest (*Claude* for the text).
+- **Ho-Oh in the sky.** After the grave scene he gives the player the Rainbow Wing, a new key item with its own icon
+  ("It brought me here. Maybe it'll take you somewhere too"). Holding it, the player can meet Ho-Oh on the soaring map
+  after rain (mechanic B1, like the birds; that code belongs to the soaring session). The spot, a rainbow over Mt. Pyre, and
+  Lv70 like Lugia are *Claude*. The quest ends at the grave; the meeting in the sky is an added stage or a second quest *Claude*.
+- **Giver and title:** he waits outside Lavaridge's Pokémon Center; the title is "The Rainbow Wing".
+
+### 9b. Voice of the Forest (Celebi hint) *title Claude*
+
+**Built 2026-12-29** (not playtested): `QUEST_CELEBI`, given by the man of FortreeCity_House5 (`data/scripts/jade_legend_hints.inc`); done on `FLAG_JADE_STATIC_19_HIDE` (no BEATEN flag needed, KNOWLEDGE quests).
+
+QUEST: Voice of the Forest   [Side]   id: QUEST_CELEBI   hidden until unlocked
+Unlocks: The Thousand-Year Tree (QUEST_ROGUE_SHIFTRY) done, and the Hall of Fame (Celebi appears only after the Elite Four).
+Giver: the old treehouse couple in Fortree from The Bad Omen *Claude*. They say the great tree once had a guardian, the
+voice of the forest, that slipped through time "to the cave where all things began".
+1. "Look for the forest's guardian in the CAVE OF ORIGIN". Done when Celebi is caught or beaten (BEATEN flag above).
+Celebi stays where the user placed it: Cave of Origin B1F, Lv24.
+
+### 9c. The Wishing Star (Jirachi hint) *title Claude*
+
+**Built 2026-12-29** (not playtested): `QUEST_JIRACHI`, given by Prof. Cozmo; done on `FLAG_JADE_STATIC_5_HIDE`.
+
+QUEST: The Wishing Star   [Side]   id: QUEST_JIRACHI   hidden until unlocked
+Unlocks: the Hall of Fame.
+Giver: Prof. Cozmo in Fallarbor (he studies meteorites) *Claude*. He gets one new line: an old tale of a star that grants wishes and
+sleeps "where the meteors fell, behind the falling water".
+1. "Find the wishing star in METEOR FALLS". Done when Jirachi is caught or beaten.
+Jirachi stays where the user placed it: Meteor Falls B1F 2R, Lv40.

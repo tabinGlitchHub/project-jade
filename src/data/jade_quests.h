@@ -880,6 +880,28 @@ static const struct JadeQuestStage sQ94_Stages[] =
     {COMPOUND_STRING("Follow the shadow"), {sQ94_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_UNDERWATER_126},
 };
 
+static const struct JadeQuestCond sQ95_Unlock[] = {{JQC_CHECK, 0, JQCHECK_THREE_BEASTS, 0}};
+static const struct JadeQuestStage sQ95_Stages[] =
+{
+    {COMPOUND_STRING("Race the POKéFAN to the top of MT. CHIMNEY"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_CHIMNEY},
+    {COMPOUND_STRING("Follow him to the summit of MT. PYRE"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
+    {COMPOUND_STRING("Stay with him at SKITTY's grave"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
+};
+
+static const struct JadeQuestCond sQ96_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}, {JQC_QUEST, 2, QUEST_ROGUE_SHIFTRY, 0}, {JQC_QUEST, 2, QUEST_ABSOL_OMEN, 0}};
+static const struct JadeQuestCond sQ96_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_STATIC_19_HIDE, 1}};
+static const struct JadeQuestStage sQ96_Stages[] =
+{
+    {COMPOUND_STRING("Look for the forest's guardian in the CAVE OF ORIGIN"), {sQ96_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_CAVE_OF_ORIGIN},
+};
+
+static const struct JadeQuestCond sQ97_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ97_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_STATIC_5_HIDE, 1}};
+static const struct JadeQuestStage sQ97_Stages[] =
+{
+    {COMPOUND_STRING("Find the wishing star in METEOR FALLS"), {sQ97_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2682,6 +2704,58 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .numStages = 2,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_HO_OH] =
+    {
+        .title = COMPOUND_STRING("The Rainbow Wing"),
+        .summary = COMPOUND_STRING("A POKéFAN races you for HO-OH."),
+        .description = COMPOUND_STRING("A POKéFAN in LAVARIDGE wants HO-OH, and badly, but he won't say why. He says it was last seen at the top of MT. CHIMNEY."),
+        .rewardNote = COMPOUND_STRING("the RAINBOW WING"),
+        .stages = sQ95_Stages,
+        .unlock = {sQ95_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_CELEBI] =
+    {
+        .title = COMPOUND_STRING("Voice of the Forest"),
+        .summary = COMPOUND_STRING("The great tree once had a guardian."),
+        .description = COMPOUND_STRING("A man in FORTREE says the great tree on ROUTE 120 once had a guardian, the voice of the forest. One day it slipped through time, to the cave where all things began."),
+        .stages = sQ96_Stages,
+        .unlock = {sQ96_Unlock, 3, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JIRACHI] =
+    {
+        .title = COMPOUND_STRING("The Wishing Star"),
+        .summary = COMPOUND_STRING("A star that grants wishes sleeps somewhere."),
+        .description = COMPOUND_STRING("PROF. COZMO in FALLARBOR told an old tale: a star that grants wishes fell long ago, and sleeps where the meteors fell, behind the falling water."),
+        .stages = sQ97_Stages,
+        .unlock = {sQ97_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
         .repeat = JADE_REPEAT_NONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,

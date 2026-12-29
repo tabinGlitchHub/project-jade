@@ -1,0 +1,90 @@
+# The Celebi and Jirachi hints (G19-t) on the `rainbow` boot: champion, The Thousand-Year Tree and The Bad Omen done by
+# `c` lines, then the talks of the man of Fortree's treehouse (FortreeCity_House5) and Prof. Cozmo, run straight from their
+# scripts (Cozmo wanders). JQ lines log QUEST_CELEBI (96) and QUEST_JIRACHI (97): 0 none, 1 active.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; FlagSet(FLAG_SYS_GAME_CLEAR); FlagClear(FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO); FlagClear(FLAG_JADE_STATIC_19_HIDE); FlagClear(FLAG_JADE_STATIC_5_HIDE); /* the Hall of Fame shows the statics */
+12 c { extern bool32 JadeQuests_Start(u32); extern void JadeQuests_Complete(u32); JadeQuests_Start(72); JadeQuests_Complete(72); JadeQuests_Start(73); JadeQuests_Complete(73); }
+200 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY_HOUSE5), MAP_NUM(MAP_FORTREE_CITY_HOUSE5), WARP_ID_NONE, 3, 4); DoWarp(); }
+440 dump h01
+441 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+450 c { extern const u8 FortreeCity_House5_EventScript_Man[]; extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); gSpecialVar_LastTalked = 3; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(3, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(FortreeCity_House5_EventScript_Man); }
+480 dump h02
+480 key A
+520 dump h03
+520 key A
+560 dump h04
+560 key A
+600 dump h05
+600 key A
+640 dump h06
+640 key A
+680 dump h07
+680 key A
+720 dump h08
+720 key A
+760 dump h09
+760 key A
+800 dump h10
+800 key A
+840 dump h11
+1040 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+1050 c { extern const u8 FortreeCity_House5_EventScript_Man[]; extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); gSpecialVar_LastTalked = 3; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(3, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(FortreeCity_House5_EventScript_Man); }
+1080 dump h12
+1080 key A
+1120 dump h13
+1120 key A
+1160 dump h14
+1160 key A
+1200 dump h15
+1400 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+1410 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_FALLARBOR_TOWN_COZMOS_HOUSE), MAP_NUM(MAP_FALLARBOR_TOWN_COZMOS_HOUSE), WARP_ID_NONE, 6, 5); DoWarp(); }
+1650 dump h16
+1651 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+1660 c { extern const u8 FallarborTown_CozmosHouse_EventScript_ProfCozmo[]; extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); gSpecialVar_LastTalked = 1; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(1, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(FallarborTown_CozmosHouse_EventScript_ProfCozmo); }
+1690 dump h17
+1690 key A
+1730 dump h18
+1730 key A
+1770 dump h19
+1770 key A
+1810 dump h20
+1810 key A
+1850 dump h21
+1850 key A
+1890 dump h22
+1890 key A
+1930 dump h23
+1930 key A
+1970 dump h24
+1970 key A
+2010 dump h25
+2010 key A
+2050 dump h26
+2050 key A
+2090 dump h27
+2090 key A
+2130 dump h28
+2130 key A
+2170 dump h29
+2170 key A
+2210 dump h30
+2210 key A
+2250 dump h31
+2250 key A
+2290 dump h32
+2290 key A
+2330 dump h33
+2330 key A
+2370 dump h34
+2370 key A
+2410 dump h35
+2610 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+2620 c { extern const u8 FallarborTown_CozmosHouse_EventScript_ProfCozmo[]; extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); gSpecialVar_LastTalked = 1; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(1, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(FallarborTown_CozmosHouse_EventScript_ProfCozmo); }
+2650 dump h36
+2650 key A
+2690 dump h37
+2690 key A
+2730 dump h38
+2730 key A
+2770 dump h39
+2970 c { extern u32 JadeQuests_GetStatus(u32); DebugPrintf("JQ celebi %d jirachi %d", JadeQuests_GetStatus(96), JadeQuests_GetStatus(97)); }
+3000 exit

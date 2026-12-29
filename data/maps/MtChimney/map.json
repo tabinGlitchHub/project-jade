@@ -411,6 +411,20 @@
       "flag": "FLAG_HIDE_MT_CHIMNEY_TRAINERS"
     },
     {
+      "local_id": "LOCALID_MT_CHIMNEY_JADE_FAN",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+      "x": 22,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRainbowWing_EventScript_ChimneyFan",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
       "local_id": "LOCALID_JADE_ITEM_40",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 30,
@@ -467,9 +481,35 @@
       "elevation": 3,
       "dest_map": "MAP_JAGGED_PASS",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 22,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_MT_CHIMNEY_SUMMIT",
+      "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JadeRainbowWing_EventScript_ChimneyRace"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JadeRainbowWing_EventScript_ChimneyRace"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

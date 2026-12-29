@@ -1,8 +1,18 @@
 MtPyre_2F_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveHole_FixCrackedGround
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MtPyre_2F_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, MtPyre_2F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, MtPyre_2F_SetHoleWarp
 	.byte 0
+
+@ Project Jade (G19-t): The Rainbow Wing's grave scene, then the cracked floor as before (CaveHole_*).
+MtPyre_2F_OnTransition:
+	call JadeRainbowWing_EventScript_GraveSetup
+	goto CaveHole_FixCrackedGround
+
+MtPyre_2F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, JadeRainbowWing_EventScript_GraveScene
+	map_script_2 VAR_ICE_STEP_COUNT, 0, EventScript_FallDownHole
+	.2byte 0
 
 MtPyre_2F_SetHoleWarp:
 	setstepcallback STEP_CB_CRACKED_FLOOR
@@ -10,8 +20,7 @@ MtPyre_2F_SetHoleWarp:
 	end
 
 MtPyre_2F_EventScript_Woman::
-	msgbox MtPyre_2F_Text_MemoriesOfSkitty, MSGBOX_NPC
-	end
+	goto JadeRainbowWing_EventScript_Mother @ Project Jade (G19-t): The Rainbow Wing's fan is her son
 
 MtPyre_2F_EventScript_PokefanM::
 	msgbox MtPyre_2F_Text_TumbledFromFloorAbove, MSGBOX_NPC

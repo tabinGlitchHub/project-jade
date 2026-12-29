@@ -2156,3 +2156,7 @@ const u16 gItemIconPalette_BottleLetter3[] = INCGFX_U16("graphics/items/icon_pal
 // Project Jade: jade/tools/item_icon.py
 const u32 gItemIcon_BrothersLetter[] = INCGFX_U32("graphics/items/icons/brothers_letter.png", ".4bpp.smol");
 const u16 gItemIconPalette_BrothersLetter[] = INCGFX_U16("graphics/items/icon_palettes/brothers_letter.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_RainbowWing[] = INCGFX_U32("graphics/items/icons/rainbow_wing.png", ".4bpp.smol");
+const u16 gItemIconPalette_RainbowWing[] = INCGFX_U16("graphics/items/icon_palettes/rainbow_wing.pal", ".gbapal");

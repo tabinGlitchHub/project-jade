@@ -17,6 +17,7 @@ FortreeCity_House5_EventScript_PokefanF::
 	end
 
 FortreeCity_House5_EventScript_Man::
+	call JadeHints_EventScript_ForestVoice @ Project Jade (G19-t): Voice of the Forest
 	call JadeOmen_EventScript_House5Man @ Project Jade (G19-e)
 	msgbox FortreeCity_House5_Text_AdaptedToNature, MSGBOX_NPC
 	end

@@ -1,4 +1,4 @@
-# Session handoff (2026-12-28)
+# Session handoff (2026-12-29)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -19,7 +19,35 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-28/29 (latest): story quests in the log (G19-g), the five quest givers' quests (G25-d/e) and the legendary quests in the log (G19-k); committed and pushed 2026-12-29, not playtested by the user
+## Session 2026-12-29 (latest): The Rainbow Wing and the Celebi and Jirachi hints (G19-t, flow 85); committed and pushed 2026-12-29, not playtested by the user
+
+The user's Ho-Oh story (QUEST_DRAFTS §9a, ROADMAP G19-t). Other sessions share the tree: commit only your own hunks and
+message the "Soaring map redesign handoff" session first. The placements-apply map.json edits (rogue reports ahead of item
+balls, 23 maps incl. MtPyre_Summit) are not this session's and stay uncommitted for the user to decide.
+
+- **Quest:** `QUEST_HO_OH` (id 95, hidden), unlocked by `JQCHECK_THREE_BEASTS` (Entei, Raikou, Suicune caught); stages: race
+  up Mt. Chimney, follow him to Mt. Pyre's summit, stay at Skitty's grave. Script `data/scripts/jade_rainbow_wing.inc`, code
+  `src/jade_rainbow_wing.c` (beasts check, music off for the grave, music back).
+- **Maps:** new `MAP_MT_CHIMNEY_SUMMIT` (layout `MtChimney_Summit`, 30x22, layout_check 0 odd places), a cave mouth opened
+  by setmetatile on Mt. Chimney (warp 4 at 22,22) once the quest has started; objects and calls in Lavaridge, Mt. Chimney,
+  Mt. Pyre's summit (the orb couple now hide on FLAG_TEMP_11) and Mt. Pyre 2F (the mourning woman is his mother).
+- **New ids:** `ITEM_RAINBOW_WING` (935, key item, icon from Serebii's sprite), `TRAINER_JADE_POKEFAN_MILES` (866: Azurill 21,
+  Whismur 22, no AI), `FLAG_JADE_HOOH_FAN_AHEAD` 0xB2C (next free going down: 0xB2B).
+- **Boot** `play --rainbow` (50). Capture `jade.py shot rainbow jade/tools/shot/rainbow.txt` runs the whole quest (about 15
+  minutes): stages 0, 1, 2, done; the wing in the Key Items pocket. Test in `test/jade_quests.c` (20 pass).
+- **Bugs met** (both in KNOWLEDGE): `trainerbattle_no_intro` from a coord trigger needs `setvar VAR_LAST_TALKED`; `fadeoutbgm`
+  before a warp blocks it (use `special Script_FadeOutMapMusic`, `waitstate` after the warp).
+- **Celebi and Jirachi hints (§9b/9c):** `QUEST_CELEBI` (96, the man of FortreeCity_House5 after The Thousand-Year Tree, The
+  Bad Omen and the Hall of Fame) and `QUEST_JIRACHI` (97, Prof. Cozmo after the Hall of Fame), `data/scripts/jade_legend_hints.inc`.
+  Done on the static's HIDE flag through the new quest condition "the static X caught or beaten" (quest_apply.py
+  `STATIC_DONE`), so no BEATEN flag was needed. Capture `jade.py shot rainbow jade/tools/shot/legend_hints.txt`; test in
+  `test/jade_quests.c` (21 pass).
+- **Checks:** full `check` 2026-12-29 with everything: 6121 passed, 0 failed (18 known-failing upstream).
+- **Next:** the Ho-Oh sky meeting with the wing after rain is the soaring session's code, not built.
+- **Desk list:** play `--rainbow` (music silence at the grave and the faint Skitty cry need sound); reload the quests page
+  (quests.json changed).
+
+## Session 2026-12-28/29: story quests in the log (G19-g), the five quest givers' quests (G25-d/e) and the legendary quests in the log (G19-k); committed and pushed 2026-12-29, not playtested by the user
 
 Other sessions share the tree: commit only your own hunks, and message the "Soaring map redesign handoff" session before
 committing to main. This work uses flags 0xB38-0xB3F. The Guardian of the Seas (`QUEST_LUGIA`, id 94, §7d) is built 2026-12-29 on Lugia's flags (G19-s, pushed 5a2d092301), committed and pushed; test in `test/jade_quests.c` (19 pass), capture `jade.py shot lugia jade/tools/shot/lugia.txt`.

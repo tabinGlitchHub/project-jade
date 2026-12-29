@@ -5,6 +5,7 @@
 #include "item.h"
 #include "pokemon.h"
 #include "jade_quests.h"
+#include "jade_rainbow_wing.h"
 #include "jade_givers.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
@@ -613,4 +614,65 @@ TEST("Quests: The Guardian of the Seas starts with the note in the sky and follo
     FlagClear(FLAG_JADE_LUGIA_STIRRED);
     FlagClear(FLAG_JADE_LUGIA_SHADOW_SEEN);
     FlagClear(FLAG_JADE_DEFEATED_LUGIA);
+}
+
+TEST("Quests: The Rainbow Wing waits for the three beasts and the Pokefan's talk, then follows its scenes (G19-t)")
+{
+    ResetQuests(TRUE);
+    SetDexCaught(SPECIES_ENTEI, TRUE);
+    SetDexCaught(SPECIES_RAIKOU, TRUE);
+    EXPECT(!JadeRainbowWing_HasCaughtBeasts());
+    SetDexCaught(SPECIES_SUICUNE, TRUE);
+    EXPECT(JadeRainbowWing_HasCaughtBeasts());
+
+    // His talk takes it (a script-only giver): the beasts alone don't.
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH), JQS_NONE);
+    JadeQuests_Start(QUEST_HO_OH);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_HO_OH), 0);
+
+    // Each stage waits for its scene.
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_HO_OH), 0);
+    JadeQuests_SetStage(QUEST_HO_OH, 1);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_HO_OH), 1);
+    JadeQuests_SetStage(QUEST_HO_OH, 2);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_HO_OH), 2);
+    JadeQuests_Complete(QUEST_HO_OH);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH), JQS_DONE);
+
+    SetDexCaught(SPECIES_ENTEI, FALSE);
+    SetDexCaught(SPECIES_RAIKOU, FALSE);
+    SetDexCaught(SPECIES_SUICUNE, FALSE);
+}
+
+TEST("Quests: Voice of the Forest and The Wishing Star end when their static is caught or beaten (G19-t)")
+{
+    // After the Hall of Fame the statics not caught are shown (HIDE clear); catching or beating one sets HIDE again.
+    ResetQuests(TRUE);
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    FlagClear(FLAG_JADE_STATIC_19_HIDE); // Celebi (the quest's condition names it: jade/tools/quest_apply.py STATIC_DONE)
+    FlagClear(FLAG_JADE_STATIC_5_HIDE);  // Jirachi
+
+    // Script-only givers: the Hall of Fame alone doesn't start them.
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_CELEBI), JQS_NONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JIRACHI), JQS_NONE);
+    JadeQuests_Start(QUEST_CELEBI);
+    JadeQuests_Start(QUEST_JIRACHI);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_CELEBI), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JIRACHI), JQS_ACTIVE);
+
+    FlagSet(FLAG_JADE_STATIC_19_HIDE); // Celebi beaten
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_CELEBI), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JIRACHI), JQS_ACTIVE);
+    FlagSet(FLAG_JADE_STATIC_5_HIDE);  // Jirachi caught
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JIRACHI), JQS_DONE);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
 }

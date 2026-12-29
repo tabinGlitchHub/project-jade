@@ -886,6 +886,7 @@
 // Trainers on the free ids (G20-a), from 864 up.
 #define TRAINER_JADE_CHAMP_DRAKE_ORANGE     864 // Project Jade (G20-b): Drake of the Orange Islands, a champion
 #define TRAINER_JADE_ZINNIA                 865 // Project Jade (G10-k): Zinnia, the Lorekeeper, on Sky Pillar's summit
+#define TRAINER_JADE_POKEFAN_MILES          866 // Project Jade (G19-t): the grieving Pokéfan on Mt. Chimney's summit (The Rainbow Wing)
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

@@ -307,3 +307,44 @@ flowchart TD
 ```
 
 A wrong answer costs nothing: the grandchild shakes its head and shows the sign again.
+
+## The Rainbow Wing (G19-t): built 2026-12-29, not playtested
+
+Ho-Oh's story, the user's idea (2026-12-29). Draft and texts: [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §9a. Log
+entry `QUEST_HO_OH` (id 95, hidden until it starts); scripts `data/scripts/jade_rainbow_wing.inc`, code
+`src/jade_rainbow_wing.c`; Miles is `TRAINER_JADE_POKEFAN_MILES` (866, a Jade id with its flag in SaveBlock3); the hidden peak
+is a new map, `MAP_MT_CHIMNEY_SUMMIT` (Jagged Pass's top rows with a strip of peak, reached through a cave mouth that opens
+behind Mt. Chimney's rocks once the quest has started). Boot `play --rainbow`; capture `jade.py shot rainbow jade/tools/shot/rainbow.txt`.
+
+```mermaid
+flowchart TD
+    H0["Entei, Raikou and Suicune caught<br/>(JQCHECK_THREE_BEASTS)"] --> H1["Lavaridge: a Pokéfan asks about Ho-Oh,<br/>quest starts, he runs off"]
+    H1 --> H2["Mt. Chimney: he waits by the rocks,<br/>'Too slow!', goes into the new cave"]
+    H2 --> H3["Mt. Chimney's summit (new map):<br/>no Ho-Oh, only its Rainbow Wing; he takes it"]
+    H3 --> H4["battle: Azurill Lv21, Whismur Lv22,<br/>no plan, only grief"]
+    H4 --> H5["he runs off to Mt. Pyre's summit<br/>(the orb couple hidden for the scene)"]
+    H5 --> H6["he calls Ho-Oh with the wing; it cannot bring back the dead,<br/>it leaves Sacred Ash and flies away"]
+    H6 --> H7["Mt. Pyre 2F, no music: the ash on his Skitty's grave,<br/>a faint cry, he smiles and walks away"]
+    H7 --> H8["he leaves the Rainbow Wing to the player;<br/>his mother on 2F has new words"]
+    H8 -.-> H9["later: the wing opens Ho-Oh's meeting<br/>in the sky after rain (soaring, not built)"]
+
+    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class H0,H1,H2,H3,H4,H5,H6,H7,H8 done
+    class H9 todo
+```
+
+**The Celebi and Jirachi hints** (QUEST_DRAFTS §9b/9c, built 2026-12-29, not playtested): one new line each from someone who
+knows a tale, then a log entry that ends when the static the user placed is caught or beaten (its `FLAG_JADE_STATIC_<n>_HIDE`,
+KNOWLEDGE quests). Scripts `data/scripts/jade_legend_hints.inc`.
+
+```mermaid
+flowchart TD
+    C0["Hall of Fame, The Thousand-Year Tree<br/>and The Bad Omen done"] --> C1["Fortree treehouse man: the great tree's guardian<br/>went to the cave where all things began"]
+    C1 --> C2["Voice of the Forest: CAVE OF ORIGIN B1F,<br/>Celebi Lv24 caught or beaten"]
+    J0["Hall of Fame"] --> J1["Prof. Cozmo: a wishing star sleeps<br/>where the meteors fell, behind the falling water"]
+    J1 --> J2["The Wishing Star: METEOR FALLS B1F 2R,<br/>Jirachi Lv40 caught or beaten"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class C0,C1,C2,J0,J1,J2 done
+```

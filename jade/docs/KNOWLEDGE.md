@@ -413,6 +413,13 @@ ROM, never as a ROM.
   Teleport, `move4=MOVE_NONE` so `createmon` doesn't fill in Teleport) is a plain wild battle under the area's
   Nuzlocke rule. Ran or lost: it stays. Beaten: it teleports away and the player keeps the spoon. Caught: it
   holds the spoon, and the bag's spoon or the ball at the entrance goes with it.
+- **Trainer battle from a coord trigger:** `trainerbattle_no_intro` first moves `VAR_LAST_TALKED` (Movement_RevealTrainer).
+  In a scene started by a trigger it still names an object of the last map talked on, so the debug build stops on
+  an assert ("apply movement for local id ... but no object found", scrcmd.c). `setvar VAR_LAST_TALKED, LOCALID_...`
+  of the trainer just before it (The Rainbow Wing's summit, G19-t).
+- **Music off before a warp:** `fadeoutbgm` only pauses the track (m4aMPlayFadeOutTemporarily), and the warp's task waits
+  for the map music to stop, so a `warp...` after it never happens (black screen). Use `special Script_FadeOutMapMusic`
+  (it waits itself), and put `waitstate` after every `warp...` (else the assert "Leaving script while a warp is in progress").
 - **Held item on a catch:** `special JadeRogue_SetCatchHeldItem` (item in `VAR_0x8004`) before a scripted wild
   battle; the catch (`GIVECAUGHTMON_GIVE_AND_SHOW_MSG` in `battle_script_commands.c`, next to the Nuzlocke catch
   log) gives that item to the caught Pokémon if it holds nothing, once; `special JadeRogue_ClearCatchHeldItem`
@@ -927,7 +934,10 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   its save slot: `jade/data/quest_ids.json` remembers the order and `apply` refuses a change to it (new quests go at
   the end). After editing quests.json by hand, the user reloads the page if it is open. Condition kinds the engine
   knows are in `compile_cond` (`quest_apply.py`); free-text ("other") conditions it knows are the `CUSTOM` list;
-  anything else becomes "a script finishes it" and `quests check` says so.
+  anything else becomes "a script finishes it" and `quests check` says so. "the static X caught or beaten" (G19-t) is
+  the placed static's `FLAG_JADE_STATIC_<n>_HIDE`, found by its comment in `flags.h`: set from a new game, cleared at
+  each Hall of Fame for the ones not caught, set again on a catch or a win, so it suits quests that start after the Hall
+  of Fame. After `placements apply` adds or moves a static, run `quests apply` again.
 - **Quest checks must stay cheap (user, 2026-12-28: severe overworld lag):** the field looks at the quests all the time. Each "owns this
   Mega Stone" check read all 420 PC places, for every stone, at every step and every 16 frames: 12 to 13 frozen frames each time, standing still
   too. Now what the PC and party hold is read once (`ReadBoxes`) and kept until a script ends or a new screen opens (`JadeQuests_ForgetBoxes`,
@@ -1139,6 +1149,10 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --mirage` (mode 51, `out/project-jade-mirage.gba`, G13-f): the clouds boot's save at Ever Grande; the boot asks which type's Mirage spot
   is out today (the one of each type nearest Ever Grande: the island east of Shoal Cave, the forest east of Mossdeep, the mountain or the cave
   south-east, `Debug_EventScript_JadeMirageTest`). Captures: `jade/tools/shot/mirage.txt` (the cave and the mountain flown to and landed on, then each map).
+- `jade play --rainbow` (mode 50, `out/project-jade-rainbow.gba`, G19-t): Lavaridge one step below the Pokéfan, 8 badges, Entei, Raikou
+  and Suicune caught, Mt. Chimney and Mt. Pyre's story done, Blaziken, Gardevoir and Swellow with Fly (`Debug_EventScript_JadeRainbowTest`).
+  Talk to him to start The Rainbow Wing, then Mt. Chimney (he waits by the rocks south of the cable car), its summit, Mt. Pyre's summit and 2F.
+  Captures: `jade/tools/shot/rainbow.txt`.
 - `jade play --lugia` (mode 48, `out/project-jade-lugia.gba`, G19-s): underwater on Route 126 north of the seaweed trench, the champion boot's
   save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, 30 Ultra Balls (`Debug_EventScript_JadeLugiaTest`).
   Lugia's shadow passes as the map opens; swim 4 right and 6 down into the trench for the battle. Captures: `jade/tools/shot/lugia.txt`.

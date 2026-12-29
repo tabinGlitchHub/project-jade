@@ -752,6 +752,9 @@ gSpecials::
 	def_special IsWeatherChangeComplete
 	def_special JadeAtlasLair_HasCaughtRegis
 	def_special JadeAtlasLair_IsPartyRight
+	def_special JadeRainbowWing_HasCaughtBeasts
+	def_special JadeRainbowWing_SilenceNextMap
+	def_special JadeRainbowWing_MusicBack
 	def_special JadeStormCave_IsMouthOpen
 	def_special JadeStormCave_IsLightningDue
 	def_special JadeStormCave_CameraStep

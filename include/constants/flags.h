@@ -1724,7 +1724,8 @@
 #define FLAG_JADE_HEARD_MOLTRES                     0xB30 // Project Jade (G19-r): the same for Moltres
 #define FLAG_JADE_LUGIA_STIRRED                     0xB2F // Project Jade (G19-s): "Far below the waves..." was shown in the sky after the third bird
 #define FLAG_JADE_LUGIA_SHADOW_SEEN                 0xB2E // Project Jade (G19-s): Lugia's shadow passed on Underwater Route 126; it rests in the trench
-#define FLAG_JADE_DEFEATED_LUGIA                    0xB2D // Project Jade (G19-s): Lugia was caught, or defeated and not back yet (next free going down: 0xB2C)
+#define FLAG_JADE_DEFEATED_LUGIA                    0xB2D // Project Jade (G19-s): Lugia was caught, or defeated and not back yet
+#define FLAG_JADE_HOOH_FAN_AHEAD                    0xB2C // Project Jade (G19-t): The Rainbow Wing's Pokéfan has run into Mt. Chimney's hidden cave (next free going down: 0xB2B)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 #define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
 #define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone

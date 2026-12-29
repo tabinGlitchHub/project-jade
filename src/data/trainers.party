@@ -77282,3 +77282,32 @@ Modest Nature
 - Thunderbolt
 - Roost
 
+=== TRAINER_JADE_POKEFAN_MILES ===
+Name: MILES
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+
+/* Project Jade (G19-t): the Pokéfan who lost his Skitty, on Mt. Chimney's summit (The Rainbow Wing, QUEST_DRAFTS §9a).
+   A team with no plan, "to display the helplessness and desperation of grief" (user, 2026-12-29): two Pokémon at
+   about the third gym's level, no items, no AI (his moves are picked at random). Helping Hand fails without a partner:
+   it was Skitty's partner move. Hard and Radical: automatic.
+*/
+
+Azurill
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Splash
+- Charm
+- Water Sport
+- Helping Hand
+
+Whismur
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Howl
+- Screech
+- Supersonic
+- Astonish

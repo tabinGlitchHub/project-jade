@@ -65,7 +65,25 @@ CUSTOM = [
     ("Pokédex caught REGIROCK, REGICE and REGISTEEL", ("JQC_CHECK", 0, "JQCHECK_THREE_REGIS", 0)),
     ("REGIELEKI and REGIDRAGO both done", ("JQC_CHECK", 0, "JQCHECK_FORGOTTEN_REGIS", 0)),
     ("ARTICUNO, ZAPDOS and MOLTRES of the skies done", ("JQC_CHECK", 0, "JQCHECK_THREE_BIRDS", 0)),
+    ("Pokédex caught ENTEI, RAIKOU and SUICUNE", ("JQC_CHECK", 0, "JQCHECK_THREE_BEASTS", 0)),
 ]
+
+# "the static CELEBI caught or beaten": a placed static's HIDE flag. `placements apply` numbers the statics, so the flag
+# is looked up by its comment in flags.h ("Celebi on Cave Of Origin B 1F, hidden"); after `placements apply` changes the
+# statics, run `quests apply` again. HIDE is set from a new game, cleared at every Hall of Fame for the ones not caught, and
+# set again when one is caught or beaten (data/scripts/jade_statics.inc): so for a quest that starts after the Hall of
+# Fame, "set" means caught or beaten.
+STATIC_DONE = re.compile(r"the static ([A-Z][A-Z0-9_ .'-]*?) caught or beaten")
+
+
+def static_hide_flag(species: str) -> str | None:
+    want = species.strip().lower()
+    for line in (ROOT / "include" / "constants" / "flags.h").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"#define (FLAG_JADE_STATIC_\d+_HIDE) .*placements apply\): (.+?) on .*, hidden$", line)
+        if m and m.group(2).strip().lower() == want:
+            return m.group(1)
+    return None
+
 
 # Reward notes meant for us, not the player.
 DEV_NOTE = re.compile(r"Jade gift|\bG\d+-|^if |Claude|TODO", re.I)
@@ -134,6 +152,13 @@ def compile_cond(it: dict, quest_ids: dict, where: str, p: Problems):
         for prefix, cond in CUSTOM:
             if text.startswith(prefix):
                 return cond
+        m = STATIC_DONE.match(text)
+        if m:
+            flag = static_hide_flag(m.group(1))
+            if flag:
+                return ("JQC_FLAG", 0, flag, 1)
+            p.errors.append(f"{where}: no placed static {m.group(1)} in include/constants/flags.h (placements apply)")
+            return ("JQC_NEVER", 0, 0, 0)
         p.notes.append(f"{where}: 'other' condition {text!r} isn't known; it waits for a script's quest_advance")
         return ("JQC_NEVER", 0, 0, 0)
     p.notes.append(f"{where}: condition {t!r} isn't tested by the engine yet; it waits for a script")

@@ -1,0 +1,579 @@
+# The Rainbow Wing (G19-t) on the `rainbow` boot: the Pokefan in Lavaridge, the race at Mt. Chimney's hidden cave,
+# the summit, the wing and his battle, Ho-Oh on Mt. Pyre's summit, the grave on 2F. Warps by `c` lines between the scenes.
+# JPOS lines log the quest and the objects. Made by a generator (scratchpad gen.py): re-time it as a whole.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET; VarSet(VAR_REPEL_STEP_COUNT, 250);
+30 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+30 dump r01_start
+38 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+40 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+40 dump r02
+48 key A
+80 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+80 dump r03
+88 key A
+120 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+120 dump r04
+128 key A
+160 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+160 dump r05
+168 key A
+200 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+200 dump r06
+208 key A
+238 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+240 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+240 dump r07
+248 key A
+280 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+280 dump r08
+288 key A
+320 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+320 dump r09
+328 key A
+360 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+360 dump r10
+368 key A
+400 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+400 dump r11
+408 key A
+438 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+440 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+440 dump r12
+448 key A
+480 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+480 dump r13
+488 key A
+520 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+520 dump r14
+528 key A
+560 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+560 dump r15
+568 key A
+640 dump r16
+641 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+644 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY), MAP_NUM(MAP_MT_CHIMNEY), WARP_ID_NONE, 20, 25); DoWarp(); }
+874 dump r17_warp
+875 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+880 key DPAD_UP
+902 key DPAD_UP
+928 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+930 dump r18_walk
+952 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+954 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+954 dump r19
+962 key A
+994 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+994 dump r20
+1002 key A
+1034 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+1034 dump r21
+1042 key A
+1074 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+1074 dump r22
+1082 key A
+1114 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+1114 dump r23
+1122 key A
+1152 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1154 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+1154 dump r24
+1162 key A
+1274 dump r25
+1275 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1278 key DPAD_UP
+1304 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1306 dump r26_walk
+1330 key DPAD_RIGHT
+1352 key DPAD_RIGHT
+1374 key DPAD_RIGHT
+1400 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1402 dump r27_walk
+1426 key DPAD_UP
+1448 key DPAD_UP
+1474 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1476 dump r28_walk
+1740 dump r29
+1741 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1744 key DPAD_DOWN
+1766 key DPAD_DOWN
+1792 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+1794 dump r30_walk
+1818 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_SUMMIT), MAP_NUM(MAP_MT_CHIMNEY_SUMMIT), WARP_ID_NONE, 16, 8); DoWarp(); }
+2048 dump r31_warp
+2049 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2054 key DPAD_LEFT
+2076 key DPAD_LEFT
+2098 key DPAD_LEFT
+2124 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2126 dump r32_walk
+2148 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2150 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2150 dump r33
+2158 key A
+2190 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2190 dump r34
+2198 key A
+2230 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2230 dump r35
+2238 key A
+2270 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2270 dump r36
+2278 key A
+2310 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2310 dump r37
+2318 key A
+2348 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2350 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2350 dump r38
+2358 key A
+2390 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2390 dump r39
+2398 key A
+2430 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2430 dump r40
+2438 key A
+2770 dump r41
+2771 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2772 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2774 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2774 dump r42
+2782 key A
+2814 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2814 dump r43
+2822 key A
+2854 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2854 dump r44
+2862 key A
+2894 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2894 dump r45
+2902 key A
+2934 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2934 dump r46
+2942 key A
+2972 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2974 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+2974 dump r47
+2982 key A
+3014 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3014 dump r48
+3022 key A
+3054 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3054 dump r49
+3062 key A
+3094 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3094 dump r50
+3102 key A
+3134 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3134 dump r51
+3142 key A
+3172 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3174 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3174 dump r52
+3182 key A
+3214 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3214 dump r53
+3222 key A
+3254 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3254 dump r54
+3262 key A
+3294 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3294 dump r55
+3302 key A
+3334 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3334 dump r56
+3342 key A
+3372 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3374 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3374 dump r57
+3382 key A
+3414 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3414 dump r58
+3422 key A
+3454 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3454 dump r59
+3462 key A
+3494 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3494 dump r60
+3502 key A
+3534 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3534 dump r61
+3542 key A
+3572 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3574 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3574 dump r62
+3582 key A
+3614 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3614 dump r63
+3622 key A
+3654 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3654 dump r64
+3662 key A
+3694 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3694 dump r65
+3702 key A
+3734 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3734 dump r66
+3742 key A
+3772 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3774 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3774 dump r67
+3782 key A
+3814 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3814 dump r68
+3822 key A
+3854 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3854 dump r69
+3862 key A
+3894 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3894 dump r70
+3902 key A
+3934 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3934 dump r71
+3942 key A
+3972 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+3974 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+3974 dump r72
+3982 key A
+4014 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4014 dump r73
+4022 key A
+4054 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4054 dump r74
+4062 key A
+4094 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4094 dump r75
+4102 key A
+4134 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4134 dump r76
+4142 key A
+4172 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4174 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4174 dump r77
+4182 key A
+4214 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4214 dump r78
+4222 key A
+4254 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4254 dump r79
+4262 key A
+4294 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4294 dump r80
+4302 key A
+4334 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4334 dump r81
+4342 key A
+4372 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4374 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4374 dump r82
+4382 key A
+4414 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4414 dump r83
+4422 key A
+4454 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4454 dump r84
+4462 key A
+4494 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4494 dump r85
+4502 key A
+4534 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4534 dump r86
+4542 key A
+4572 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4574 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4574 dump r87
+4582 key A
+4614 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4614 dump r88
+4622 key A
+4654 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4654 dump r89
+4662 key A
+4694 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4694 dump r90
+4702 key A
+4734 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4734 dump r91
+4742 key A
+4772 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4774 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4774 dump r92
+4782 key A
+4814 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4814 dump r93
+4822 key A
+4854 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4854 dump r94
+4862 key A
+4894 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4894 dump r95
+4902 key A
+4934 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4934 dump r96
+4942 key A
+4972 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+4974 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+4974 dump r97
+4982 key A
+5014 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5014 dump r98
+5022 key A
+5054 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5054 dump r99
+5062 key A
+5094 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5094 dump r100
+5102 key A
+5134 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5134 dump r101
+5142 key A
+5172 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5174 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5174 dump r102
+5182 key A
+5214 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5214 dump r103
+5222 key A
+5254 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5254 dump r104
+5262 key A
+5294 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5294 dump r105
+5302 key A
+5434 dump r106
+5435 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5438 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MT_PYRE_SUMMIT), MAP_NUM(MAP_MT_PYRE_SUMMIT), WARP_ID_NONE, 23, 12); DoWarp(); }
+5668 dump r107_warp
+5669 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5674 key DPAD_UP
+5696 key DPAD_UP
+5722 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5724 dump r108_walk
+5746 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5748 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5748 dump r109
+5756 key A
+5788 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5788 dump r110
+5796 key A
+5828 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5828 dump r111
+5836 key A
+5868 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5868 dump r112
+5876 key A
+5908 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5908 dump r113
+5916 key A
+5946 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+5948 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5948 dump r114
+5956 key A
+5988 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+5988 dump r115
+5996 key A
+6028 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6028 dump r116
+6036 key A
+6068 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6068 dump r117
+6076 key A
+6108 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6108 dump r118
+6116 key A
+6146 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6148 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6148 dump r119
+6156 key A
+6188 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6188 dump r120
+6196 key A
+6228 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6228 dump r121
+6236 key A
+6268 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6268 dump r122
+6276 key A
+6308 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6308 dump r123
+6316 key A
+6346 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6348 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6348 dump r124
+6356 key A
+6388 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6388 dump r125
+6396 key A
+6428 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6428 dump r126
+6436 key A
+6468 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6468 dump r127
+6476 key A
+6508 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6508 dump r128
+6516 key A
+6546 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6548 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6548 dump r129
+6556 key A
+6588 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6588 dump r130
+6596 key A
+6628 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6628 dump r131
+6636 key A
+6668 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6668 dump r132
+6676 key A
+6708 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6708 dump r133
+6716 key A
+6746 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6748 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6748 dump r134
+6756 key A
+6788 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6788 dump r135
+6796 key A
+6828 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6828 dump r136
+6836 key A
+6868 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6868 dump r137
+6876 key A
+6908 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6908 dump r138
+6916 key A
+6946 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+6948 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6948 dump r139
+6956 key A
+6988 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+6988 dump r140
+6996 key A
+7028 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7028 dump r141
+7036 key A
+7068 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7068 dump r142
+7076 key A
+7108 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7108 dump r143
+7116 key A
+7146 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7148 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7148 dump r144
+7156 key A
+7188 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7188 dump r145
+7196 key A
+7228 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7228 dump r146
+7236 key A
+7268 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7268 dump r147
+7276 key A
+7308 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7308 dump r148
+7316 key A
+7548 dump r149
+7549 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7550 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7552 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7552 dump r150
+7560 key A
+7592 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7592 dump r151
+7600 key A
+7632 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7632 dump r152
+7640 key A
+7672 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7672 dump r153
+7680 key A
+7712 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7712 dump r154
+7720 key A
+7750 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7752 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7752 dump r155
+7760 key A
+7792 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7792 dump r156
+7800 key A
+7832 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7832 dump r157
+7840 key A
+7872 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7872 dump r158
+7880 key A
+7912 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7912 dump r159
+7920 key A
+7950 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+7952 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7952 dump r160
+7960 key A
+7992 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+7992 dump r161
+8000 key A
+8032 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8032 dump r162
+8040 key A
+8072 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8072 dump r163
+8080 key A
+8112 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8112 dump r164
+8120 key A
+8150 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8152 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8152 dump r165
+8160 key A
+8192 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8192 dump r166
+8200 key A
+8232 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8232 dump r167
+8240 key A
+8272 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8272 dump r168
+8280 key A
+8312 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8312 dump r169
+8320 key A
+8350 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8352 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8352 dump r170
+8360 key A
+8392 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8392 dump r171
+8400 key A
+8432 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8432 dump r172
+8440 key A
+8472 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8472 dump r173
+8480 key A
+8512 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8512 dump r174
+8520 key A
+8550 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8552 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8552 dump r175
+8560 key A
+8592 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8592 dump r176
+8600 key A
+8632 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8632 dump r177
+8640 key A
+8672 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8672 dump r178
+8680 key A
+8712 c if (gBattleMons[0].hp) gBattleMons[0].hp = gBattleMons[0].maxHP; gBattleMons[1].hp = gBattleMons[1].hp > 1 ? 1 : gBattleMons[1].hp;
+8712 dump r179
+8720 key A
+8852 dump r180
+8853 c { extern u32 JadeQuests_GetStatus(u32); extern u32 JadeQuests_GetStage(u32); int i; DebugPrintf("JQ %d stage %d", JadeQuests_GetStatus(95), JadeQuests_GetStage(95)); for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS id%d %d,%d inv%d", gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+8866 exit

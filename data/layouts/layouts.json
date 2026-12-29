@@ -9697,6 +9697,17 @@
       "border_filepath": "data/layouts/MirageMountain/border.bin",
       "blockdata_filepath": "data/layouts/MirageMountain/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_CHIMNEY_SUMMIT",
+      "name": "MtChimney_Summit_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/MtChimney_Summit/border.bin",
+      "blockdata_filepath": "data/layouts/MtChimney_Summit/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

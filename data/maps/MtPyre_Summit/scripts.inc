@@ -3,6 +3,7 @@ MtPyre_Summit_MapScripts::
 	.byte 0
 
 MtPyre_Summit_OnTransition:
+	call JadeRainbowWing_EventScript_PyreSetup @ Project Jade (G19-t); first: the call below ends the script
 	call_if_eq VAR_MT_PYRE_STATE, 2, MtPyre_Summit_EventScript_SetArchieMaxiePositions
 	end
 

@@ -98,8 +98,11 @@
 #define QUEST_REGI_FORGOTTEN                  92
 #define QUEST_LEGEND_BIRDS                    93
 #define QUEST_LUGIA                           94
+#define QUEST_HO_OH                           95
+#define QUEST_CELEBI                          96
+#define QUEST_JIRACHI                         97
 
-#define JADE_QUEST_COUNT 95
+#define JADE_QUEST_COUNT 98
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

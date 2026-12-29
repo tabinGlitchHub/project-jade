@@ -1112,7 +1112,8 @@ enum __attribute__((packed)) Item
     ITEM_BOTTLE_LETTER_2 = 932, // Project Jade (G25-d): Letters in bottles, found on Route 109's beach
     ITEM_BOTTLE_LETTER_3 = 933, // Project Jade (G25-d): Letters in bottles, found on Route 104's beach
     ITEM_BROTHERS_LETTER = 934, // Project Jade (G25-d): Letters in bottles, from the brother in Pacifidlog
-    ITEMS_COUNT = ITEM_BROTHERS_LETTER + 1, // Project Jade: the last id
+    ITEM_RAINBOW_WING = 935, // Project Jade (G19-t): The Rainbow Wing; left at Skitty's grave on Mt. Pyre, calls Ho-Oh after rain
+    ITEMS_COUNT = ITEM_RAINBOW_WING + 1, // Project Jade: the last id
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

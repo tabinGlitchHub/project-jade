@@ -1,10 +1,12 @@
 MtChimney_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MtChimney_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtChimney_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, JadeRainbowWing_EventScript_ChimneyOnLoad @ Project Jade (G19-t): the hidden cave
 	.byte 0
 
 MtChimney_OnTransition:
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 1
+	call JadeRainbowWing_EventScript_ChimneySetup @ Project Jade (G19-t)
 	end
 
 MtChimney_OnResume:

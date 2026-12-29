@@ -11834,6 +11834,316 @@
    },
    "notes": "QUEST_DRAFTS.md §7d (G19-k). Scenes: G19-s, src/jade_lugia.c, data/maps/Underwater_Route126.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_HO_OH",
+   "category": "side",
+   "title": "The Rainbow Wing",
+   "summary": "A POKéFAN races you for HO-OH.",
+   "description": "A POKéFAN in LAVARIDGE wants HO-OH, and badly, but he won't say why. He says it was last seen at the top of MT. CHIMNEY.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the POKéFAN outside LAVARIDGE's POKéMON CENTER"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "custom",
+      "text": "Pokédex caught ENTEI, RAIKOU and SUICUNE"
+     }
+    ],
+    "note": "he only shows up once the three beasts are caught"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Race the POKéFAN to the top of MT. CHIMNEY",
+     "pointers": [
+      {
+       "map": "MAP_MT_CHIMNEY",
+       "tiles": [
+        [
+         22,
+         22
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A cave in the rock"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the scene on the summit moves it on"
+    },
+    {
+     "objective": "Follow him to the summit of MT. PYRE",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_SUMMIT",
+       "tiles": [
+        [
+         23,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The altar"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the Ho-Oh scene moves it on"
+    },
+    {
+     "objective": "Stay with him at SKITTY's grave",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_2F",
+       "tiles": [
+        [
+         12,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "SKITTY's grave"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the grave scene finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "the RAINBOW WING"
+   },
+   "notes": "QUEST_DRAFTS.md §9a (G19-t), the user's story. Scenes: data/scripts/jade_rainbow_wing.inc; maps LavaridgeTown, MtChimney, MtChimney_Summit, MtPyre_Summit, MtPyre_2F.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_CELEBI",
+   "category": "side",
+   "title": "Voice of the Forest",
+   "summary": "The great tree once had a guardian.",
+   "description": "A man in FORTREE says the great tree on ROUTE 120 once had a guardian, the voice of the forest. One day it slipped through time, to the cave where all things began.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the man in FORTREE's treehouse (FortreeCity_House5)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     },
+     {
+      "type": "quest",
+      "quest": "QUEST_ROGUE_SHIFTRY",
+      "state": "done"
+     },
+     {
+      "type": "quest",
+      "quest": "QUEST_ABSOL_OMEN",
+      "state": "done"
+     }
+    ],
+    "note": "after The Thousand-Year Tree, The Bad Omen (he is home again) and the Hall of Fame; talking to him starts it (data/scripts/jade_legend_hints.inc)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Look for the forest's guardian in the CAVE OF ORIGIN",
+     "pointers": [
+      {
+       "map": "MAP_CAVE_OF_ORIGIN_B1F",
+       "tiles": [
+        [
+         9,
+         14
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The deepest chamber"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "the static CELEBI caught or beaten"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Celebi, the static the user placed (Cave of Origin B1F, Lv24): caught or beaten"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_DRAFTS.md §9a (G19-t), the user's story. Scenes: data/scripts/jade_rainbow_wing.inc; maps LavaridgeTown, MtChimney, MtChimney_Summit, MtPyre_Summit, MtPyre_2F.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JIRACHI",
+   "category": "side",
+   "title": "The Wishing Star",
+   "summary": "A star that grants wishes sleeps somewhere.",
+   "description": "PROF. COZMO in FALLARBOR told an old tale: a star that grants wishes fell long ago, and sleeps where the meteors fell, behind the falling water.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. COZMO in FALLARBOR"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": "after the Hall of Fame; talking to Prof. Cozmo starts it (data/scripts/jade_legend_hints.inc)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the wishing star in METEOR FALLS",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_B1F_2R",
+       "tiles": [
+        [
+         5,
+         9
+        ]
+       ],
+       "mode": "tiles",
+       "label": "Behind the falling water"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "the static JIRACHI caught or beaten"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "Jirachi, the static the user placed (Meteor Falls B1F 2R, Lv40): caught or beaten"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_DRAFTS.md §9a (G19-t), the user's story. Scenes: data/scripts/jade_rainbow_wing.inc; maps LavaridgeTown, MtChimney, MtChimney_Summit, MtPyre_Summit, MtPyre_2F.",
+   "origin": "jade"
   }
  ],
  "encounters": []

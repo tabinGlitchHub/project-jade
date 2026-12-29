@@ -1529,6 +1529,32 @@ Debug_EventScript_JadeGiversTest::
 	release
 	end
 
+@ Project Jade (G19-t): `jade.py play --rainbow`, set up in src/jade_dev.c (JADE_DEV_BOOT_RAINBOW). The fan stands right
+@ above the player; talk to him for The Rainbow Wing, then go to Mt. Chimney (Fly to Lavaridge, Route 112's cable car).
+Debug_EventScript_JadeRainbowTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	givemon SPECIES_BLAZIKEN, 55, move1=MOVE_BLAZE_KICK, move2=MOVE_SKY_UPPERCUT, move3=MOVE_ROCK_SLIDE, move4=MOVE_BULK_UP
+	givemon SPECIES_GARDEVOIR, 52, move1=MOVE_PSYCHIC, move2=MOVE_MOONBLAST, move3=MOVE_CALM_MIND, move4=MOVE_THUNDERBOLT
+	givemon SPECIES_SWELLOW, 50, move1=MOVE_FLY, move2=MOVE_FACADE, move3=MOVE_AERIAL_ACE, move4=MOVE_QUICK_ATTACK
+	additem ITEM_SUPER_POTION, 5
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 @ For captures of the quest givers' quests (G25-d/e): warps beside each scene.
 Debug_EventScript_JadeGiversToOldale::
 	lockall
