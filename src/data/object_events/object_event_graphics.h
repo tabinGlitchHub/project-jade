@@ -404,6 +404,7 @@ const u32 gObjectEventPic_JadeMegaTwinkle[] = INCGFX_U32("graphics/object_events
 const u32 gObjectEventPic_JadeNurseLying[] = INCGFX_U32("graphics/object_events/pics/people/jade_nurse_lying.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Jade (G19-b)
 const u32 gObjectEventPic_JadeTreeckoElder[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_treecko_elder.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Jade (G25-j)
 const u32 gObjectEventPic_JadeTreeckoTwig[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/jade_treecko_twig.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_JadePebble[] = INCGFX_U32("graphics/object_events/pics/misc/jade_pebble.png", ".4bpp", "-mwidth 2 -mheight 2"); // Project Jade (G25-d)
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");
 const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/lugia.pal", ".gbapal");

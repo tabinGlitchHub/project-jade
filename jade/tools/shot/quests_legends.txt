@@ -1,0 +1,26 @@
+# The legendary quests in the log (G19-k): Atlas' Lair, The Forgotten Regis and Wings of the Seasons, on the `play --quests`
+# boot: champion, the three Regis caught, the rock opened and the small braille read.
+600 c FlagSet(FLAG_SYS_GAME_CLEAR); FlagSet(FLAG_JADE_ATLAS_CAVE_OPEN); FlagSet(FLAG_JADE_HEARD_FORGOTTEN_REGIS); GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_REGIROCK), FLAG_SET_CAUGHT); GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_REGICE), FLAG_SET_CAUGHT); GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_REGISTEEL), FLAG_SET_CAUGHT); { extern void JadeQuests_Update(bool32); JadeQuests_Update(FALSE); }
+640 dump p01_popup
+760 dump p02_popup
+1300 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+1420 key DPAD_DOWN
+1430 key DPAD_DOWN
+1440 key DPAD_DOWN
+1470 key A
+1590 dump q01_main
+1600 key R
+1640 dump q02_side
+1650 repeat 8 60 DPAD_DOWN
+2140 dump q03_side_bottom
+2150 key A
+2190 dump q04_birds
+2200 key B
+2230 key DPAD_UP
+2250 key A
+2290 dump q05_forgotten
+2300 key B
+2330 key DPAD_UP
+2350 key A
+2390 dump q06_atlas
+2400 exit

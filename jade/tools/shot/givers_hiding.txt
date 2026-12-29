@@ -1,0 +1,85 @@
+# Still hiding (G25-d) on the `givers` boot: the boy on Route 101, his friend in Oldale, then the find.
+# Made by scratchpad gen.py: re-time it as a whole.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250);
+20 dump g00_start
+28 key DPAD_LEFT
+48 key DPAD_LEFT
+68 key DPAD_LEFT
+88 key DPAD_LEFT
+114 dump g01_boy
+122 key A
+154 dump g02_boy
+162 key A
+194 dump g03_boy
+202 key A
+234 dump g04_boy
+242 key A
+274 dump g05_boy
+282 key A
+314 dump g06_boy
+322 key A
+354 dump g07_boy
+362 key A
+394 c { extern const u8 Debug_EventScript_JadeGiversToOldale[]; extern void ScriptContext_SetupScript(const u8 *); ScriptContext_SetupScript(Debug_EventScript_JadeGiversToOldale); }
+614 key DPAD_UP
+630 key DPAD_UP
+656 dump g08_oldale
+664 key A
+696 dump g09_oldale
+704 key A
+736 dump g10_oldale
+744 key A
+776 dump g11_oldale
+784 key A
+816 dump g12_oldale
+824 key A
+856 dump g13_oldale
+864 key A
+956 dump g14_gone
+964 c { extern const u8 Debug_EventScript_JadeGiversToRoute101[]; extern void ScriptContext_SetupScript(const u8 *); ScriptContext_SetupScript(Debug_EventScript_JadeGiversToRoute101); }
+1184 key DPAD_LEFT
+1200 key DPAD_LEFT
+1220 key DPAD_LEFT
+1276 dump g15_find
+1284 key A
+1326 dump g16_find
+1334 key A
+1376 dump g17_find
+1384 key A
+1426 dump g18_find
+1434 key A
+1476 dump g19_find
+1484 key A
+1526 dump g20_find
+1534 key A
+1576 dump g21_find
+1584 key A
+1626 dump g22_find
+1634 key A
+1676 dump g23_find
+1684 key A
+1726 dump g24_find
+1734 key A
+1776 dump g25_find
+1784 key A
+1826 dump g26_find
+1834 key A
+1876 dump g27_find
+1884 key A
+1926 dump g28_find
+1934 key A
+1976 dump g29_leave
+2026 dump g30_leave
+2076 dump g31_leave
+2126 dump g32_leave
+2176 dump g33_leave
+2226 dump g34_leave
+2276 dump g35_leave
+2326 dump g36_leave
+2376 dump g37_leave
+2426 dump g38_leave
+2476 dump g39_leave
+2526 dump g40_leave
+2576 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2578 dump g41_end
+2586 exit

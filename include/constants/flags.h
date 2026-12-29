@@ -1576,7 +1576,7 @@
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
+#define FLAG_DAILY_JADE_SKETCH                      (DAILY_FLAGS_START + 0x3)  // Project Jade (G25-d): the Route 102 artist drew today's page (The pond sketchbook)
 #define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
 #define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
 #define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
@@ -1723,6 +1723,14 @@
 #define FLAG_JADE_HEARD_ZAPDOS                      0xB31 // Project Jade (G19-r): the same for Zapdos
 #define FLAG_JADE_HEARD_MOLTRES                     0xB30 // Project Jade (G19-r): the same for Moltres (next free going down: 0xB2F)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
+#define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
+#define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone
+#define FLAG_JADE_OPEN_BALL_STONE_3                 0xB3D // Project Jade (G25-d): ... the third stone
+#define FLAG_JADE_OPEN_BALL_NOSEPASS_HOME           0xB3C // Project Jade (G25-d): the old Nosepass went home to the Rustboro engineer
+#define FLAG_JADE_BOTTLE_1                          0xB3B // Project Jade (G25-d): Letters in bottles: the bottle on Dewford's beach was picked up
+#define FLAG_JADE_BOTTLE_2                          0xB3A // Project Jade (G25-d): ... the bottle on Route 109's beach
+#define FLAG_JADE_BOTTLE_3                          0xB39 // Project Jade (G25-d): ... the bottle on Route 104's beach
+#define FLAG_JADE_WAVE_PEARL                        0xB38 // Project Jade (G25-e): The wave that went back: the Wailord's Big Pearl on Route 118's islet was picked up
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000

@@ -1807,6 +1807,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_rogue_reports.inc" @ Project Jade (G19-l): rogue reports that repeat
 	.include "data/scripts/jade_rogue_story.inc" @ Project Jade (G19-f): the story's Rogue reports
 	.include "data/scripts/jade_absol_omen.inc" @ Project Jade (G19-e): The Bad Omen
+	.include "data/scripts/jade_givers.inc" @ Project Jade (G25-d/e): the quest givers' quests
 	.include "data/scripts/jade_weather_tail.inc" @ Project Jade (G25-j): Treecko Village's story
 	.include "data/scripts/jade_sky_isle.inc" @ Project Jade (G25-k): the shadow of the floating island
 	.include "data/scripts/jade_riki.inc" @ Project Jade (G12): Black Belt Riki's training on Route 106

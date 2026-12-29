@@ -1,0 +1,61 @@
+# The open ball (G25-d) on the `givers` boot: the Nosepass goes home (stones already found), then the engineer.
+# Made by scratchpad gen.py: re-time it as a whole.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250);
+20 c { extern void JadeQuests_Start(u32); extern void JadeQuests_SetStage(u32, u32); JadeQuests_Start(88); JadeQuests_SetStage(88, 1); FlagSet(FLAG_JADE_OPEN_BALL_STONE_1); FlagSet(FLAG_JADE_OPEN_BALL_STONE_2); FlagSet(FLAG_JADE_OPEN_BALL_STONE_3); }
+30 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 14, 3); DoWarp(); }
+250 key DPAD_UP
+266 dump g00_ball
+274 key A
+306 dump g01_ball
+314 key A
+346 dump g02_ball
+354 key A
+386 dump g03_ball
+394 key A
+426 dump g04_ball
+434 key A
+466 dump g05_ball
+474 key A
+506 dump g06_ball
+514 key A
+546 dump g07_ball
+554 key A
+586 dump g08_ball
+594 key A
+626 dump g09_ball
+634 key A
+666 dump g10_after
+706 dump g11_after
+746 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+748 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_RUSTBORO_CITY_HOUSE4), MAP_NUM(MAP_RUSTBORO_CITY_HOUSE4), WARP_ID_NONE, 7, 5); DoWarp(); }
+968 key DPAD_UP
+984 dump g12_stones
+992 key A
+1024 dump g13_stones
+1032 key A
+1064 dump g14_stones
+1072 key A
+1104 dump g15_stones
+1112 key A
+1144 dump g16_stones
+1152 key A
+1184 dump g17_stones
+1192 key A
+1224 dump g18_stones
+1232 key A
+1264 dump g19_stones
+1272 key A
+1304 dump g20_stones
+1312 key A
+1344 dump g21_stones
+1352 key A
+1384 dump g22_done
+1424 dump g23_done
+1464 dump g24_again
+1472 key A
+1504 dump g25_again
+1512 key A
+1544 dump g26_again
+1552 key A
+1584 dump g27_end
+1592 exit

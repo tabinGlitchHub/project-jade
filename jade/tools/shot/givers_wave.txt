@@ -1,0 +1,105 @@
+# The wrong wave (G25-e) on the `givers` boot: the hermit, the WAILORD at night from the islet, the stuck WAILMER, the hermit's thanks, the Big Pearl.
+# Made by scratchpad gen.py: re-time it as a whole.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250);
+20 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_CITY_HOUSE3), MAP_NUM(MAP_MAUVILLE_CITY_HOUSE3), WARP_ID_NONE, 2, 4); DoWarp(); }
+240 key DPAD_UP
+256 dump g00_ask
+264 key A
+296 dump g01_ask
+304 key A
+336 dump g02_ask
+344 key A
+376 dump g03_ask
+384 key A
+416 dump g04_ask
+424 key A
+456 dump g05_ask
+464 key A
+496 dump g06_ask
+504 key A
+536 dump g07_ask
+544 key A
+576 c { extern struct Time gLocalTime; extern void RtcCalcLocalTime(void); extern void RtcCalcLocalTimeOffset(s32, s32, s32, s32); extern u16 SetTimeOfDay(u16); RtcCalcLocalTime(); RtcCalcLocalTimeOffset(gLocalTime.days, 23, 0, 0); gSaveBlock2Ptr->optionsDayTint = 2; }
+586 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 43, 12); DoWarp(); }
+806 key DPAD_LEFT
+822 key DPAD_LEFT
+848 dump g08_tide
+872 dump g09_tide
+896 dump g10_tide
+920 dump g11_tide
+944 dump g12_tide
+968 dump g13_tide
+992 dump g14_tide
+1016 dump g15_tide
+1040 dump g16_tide
+1064 dump g17_tide
+1088 dump g18_tide
+1096 key A
+1128 dump g19_tide
+1136 key A
+1168 dump g20_tide
+1176 key A
+1208 dump g21_tide
+1216 key A
+1248 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 8, 17); DoWarp(); }
+1468 key DPAD_UP
+1484 dump g22_wailmer
+1492 key A
+1524 dump g23_wailmer
+1532 key A
+1564 dump g24_wailmer
+1572 key A
+1604 dump g25_wailmer
+1624 dump g26_wailmer
+1644 dump g27_wailmer
+1664 dump g28_wailmer
+1684 dump g29_wailmer
+1704 dump g30_wailmer
+1724 dump g31_wailmer
+1732 key A
+1764 dump g32_wailmer
+1772 key A
+1804 dump g33_wailmer
+1812 key A
+1844 dump g34_wailmer
+1852 key A
+1884 dump g35_wailmer
+1892 key A
+1924 c { extern struct Time gLocalTime; extern void RtcCalcLocalTime(void); extern void RtcCalcLocalTimeOffset(s32, s32, s32, s32); extern u16 SetTimeOfDay(u16); RtcCalcLocalTime(); RtcCalcLocalTimeOffset(gLocalTime.days, 12, 0, 0); gSaveBlock2Ptr->optionsDayTint = 2; }
+1934 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_CITY_HOUSE3), MAP_NUM(MAP_MAUVILLE_CITY_HOUSE3), WARP_ID_NONE, 2, 4); DoWarp(); }
+2154 key DPAD_UP
+2170 dump g36_thanks
+2178 key A
+2210 dump g37_thanks
+2218 key A
+2250 dump g38_thanks
+2258 key A
+2290 dump g39_thanks
+2298 key A
+2330 dump g40_thanks
+2338 key A
+2370 dump g41_thanks
+2378 key A
+2410 dump g42_thanks
+2418 key A
+2450 dump g43_thanks
+2458 key A
+2490 dump g44_thanks
+2498 key A
+2530 dump g45_thanks
+2538 key A
+2570 c { extern struct Time gLocalTime; extern void RtcCalcLocalTime(void); extern void RtcCalcLocalTimeOffset(s32, s32, s32, s32); extern u16 SetTimeOfDay(u16); RtcCalcLocalTime(); RtcCalcLocalTimeOffset(gLocalTime.days, 23, 0, 0); gSaveBlock2Ptr->optionsDayTint = 2; }
+2580 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 43, 12); DoWarp(); }
+2800 key DPAD_LEFT
+2816 dump g46_pearl
+2824 key A
+2856 dump g47_pearl
+2864 key A
+2896 dump g48_pearl
+2904 key A
+2936 dump g49_pearl
+2944 key A
+2976 dump g50_pearl
+2984 key A
+3016 dump g51_end
+3024 exit

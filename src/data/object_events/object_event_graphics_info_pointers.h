@@ -239,6 +239,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeMegaTwi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeNurseLying;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeTreeckoElder;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadeTreeckoTwig;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JadePebble;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Deoxys;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BirthIslandStone;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brandon;
@@ -654,6 +655,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_JADE_NURSE_LYING] =         &gObjectEventGraphicsInfo_JadeNurseLying, // Project Jade (G19-b)
     [OBJ_EVENT_GFX_JADE_TREECKO_ELDER] =       &gObjectEventGraphicsInfo_JadeTreeckoElder, // Project Jade (G25-j)
     [OBJ_EVENT_GFX_JADE_TREECKO_TWIG] =        &gObjectEventGraphicsInfo_JadeTreeckoTwig, // Project Jade (G25-j)
+    [OBJ_EVENT_GFX_JADE_PEBBLE] =              &gObjectEventGraphicsInfo_JadePebble, // Project Jade (G25-d)
     [OBJ_EVENT_GFX_DEOXYS] =                   &gObjectEventGraphicsInfo_Deoxys,
     [OBJ_EVENT_GFX_DEOXYS_TRIANGLE] =          &gObjectEventGraphicsInfo_BirthIslandStone,
     [OBJ_EVENT_GFX_BRANDON] =                  &gObjectEventGraphicsInfo_Brandon,

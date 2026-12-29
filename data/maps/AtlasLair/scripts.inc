@@ -55,6 +55,7 @@ AtlasLair_EventScript_Wall::
 	lockall
 	goto_if_set FLAG_JADE_ATLAS_WALL_OPEN, AtlasLair_EventScript_ShowBraille
 AtlasLair_EventScript_ReadWall::
+	call AtlasLair_EventScript_QuestReadWall
 	specialvar VAR_RESULT, JadeAtlasLair_IsPartyRight
 	goto_if_eq VAR_RESULT, TRUE, AtlasLair_EventScript_OpenWall
 AtlasLair_EventScript_ShowBraille::
@@ -62,6 +63,15 @@ AtlasLair_EventScript_ShowBraille::
 	braillemsgbox AtlasLair_Braille_FatherWillAppear
 	releaseall
 	end
+
+@ QUEST_REGIGIGAS (G19-k): reading the wall finishes "Read the wall in the cave".
+AtlasLair_EventScript_QuestReadWall::
+	quest_getstate QUEST_REGIGIGAS
+	goto_if_ne VAR_RESULT, QUEST_STATE_ACTIVE, Common_EventScript_NopReturn
+	quest_getstage QUEST_REGIGIGAS
+	goto_if_ne VAR_RESULT, 1, Common_EventScript_NopReturn
+	quest_setstage QUEST_REGIGIGAS, 2
+	return
 
 AtlasLair_EventScript_OpenWall::
 	playmoncry SPECIES_REGIROCK, CRY_MODE_ENCOUNTER

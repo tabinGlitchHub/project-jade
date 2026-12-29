@@ -5,6 +5,7 @@ Route101_MapScripts::
 
 Route101_OnTransition:
 	call ProfBirch_EventScript_UpdateLocation
+	call JadeGivers_EventScript_Route101Setup @ Project Jade (G25-d): Still hiding
 	end
 
 Route101_OnFrame:
@@ -297,8 +298,7 @@ Route101_Text_RouteSign:
 	.string "{UP_ARROW} OLDALE TOWN$"
 
 Route101_EventScript_HidingBoy::
-	msgbox Route101_Text_HidingBoy, MSGBOX_NPC
-	end
+	goto JadeGivers_EventScript_HidingBoy @ Project Jade (G25-d): Still hiding
 
 Route101_Text_HidingBoy:
 	.string "Shh! Get down!\n"

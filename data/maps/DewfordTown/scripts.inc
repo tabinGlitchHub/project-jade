@@ -4,6 +4,7 @@ DewfordTown_MapScripts::
 
 DewfordTown_OnTransition:
 	setflag FLAG_VISITED_DEWFORD_TOWN
+	call JadeGivers_EventScript_DewfordSetup @ Project Jade (G25-d): Letters in bottles
 	end
 
 DewfordTown_EventScript_Briney::

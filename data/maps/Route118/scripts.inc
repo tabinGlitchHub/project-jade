@@ -5,6 +5,7 @@ Route118_MapScripts::
 	.byte 0
 
 Route118_OnTransition:
+	call JadeGivers_EventScript_Route118Setup @ Project Jade (G25-e): The wave that went back
 	setflag FLAG_HIDE_JADE_LATIS @ Project Jade (G13): the Latis only fly in during the scene
 	call GabbyAndTy_EventScript_UpdateLocation
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup

@@ -9257,6 +9257,2471 @@
    },
    "notes": "jade/docs/design/TREECKO_VILLAGE.md (G25-j). Script-driven: data/scripts/jade_weather_tail.inc.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_2",
+   "category": "side",
+   "title": "The Kadabra's spoon",
+   "summary": "Someone left a TWISTED SPOON in GRANITE CAVE.",
+   "description": "A TWISTED SPOON turned up at the entrance of GRANITE CAVE, and its owner, a raging KADABRA, wants it back.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 5
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Face the raging KADABRA in GRANITE CAVE",
+     "pointers": [
+      {
+       "map": "MAP_GRANITE_CAVE_B1F",
+       "tiles": [
+        [
+         3,
+         17
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The KADABRA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 6
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "beat or catch it"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "the TWISTED SPOON"
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 2, G10-d.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_3",
+   "category": "side",
+   "title": "Caught in the net",
+   "summary": "A ZORUA was tangled up on SLATEPORT's pier.",
+   "description": "A TEAM AQUA grunt's TENTACOOL had the ZORUA wrapped up on the pier by STERN's SHIPYARD.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 7
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Free ZORUA on SLATEPORT's pier",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "SLATEPORT's pier"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 7
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 3, G10-e. Logged once it happened.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_4",
+   "category": "side",
+   "title": "The second COZMO",
+   "summary": "There were two PROF. COZMOs in METEOR FALLS.",
+   "description": "After TEAM MAGMA and TEAM AQUA left METEOR FALLS, a second PROF. COZMO stayed behind, and showed you a vision of SKY PILLAR.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "any",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "=",
+      "value": 8
+     },
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "=",
+      "value": 9
+     },
+     {
+      "type": "flag",
+      "flag": "FLAG_JADE_METEOR_STAR_PIECE",
+      "set": "set"
+     }
+    ],
+    "note": "meeting 4 is optional: VAR 8/9 only while it plays and until meeting 5, or the Star Piece it left was taken"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Talk to the second PROF. COZMO",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [
+        [
+         24,
+         13
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. COZMO"
+      }
+     ],
+     "success": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 8
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_METEOR_STAR_PIECE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_STAR_PIECE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 4, G10-f. Optional; logged once it happened. Its stage has no condition and passes at once.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_5",
+   "category": "side",
+   "title": "The wrong SHELLY",
+   "summary": "A SHELLY at the WEATHER INSTITUTE wasn't SHELLY.",
+   "description": "At the WEATHER INSTITUTE, a SHELLY sent two TEAM AQUA grunts away to MT. PYRE. Then the real SHELLY walked in.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 10
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Get through the WEATHER INSTITUTE",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119_WEATHER_INSTITUTE_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "WEATHER INSTITUTE 2F"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 10
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 5, G10-g. Logged once it happened.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_6",
+   "category": "side",
+   "title": "Side by side",
+   "summary": "TABITHA wanted a fair fight. Someone offered to even it.",
+   "description": "Deep in TEAM MAGMA's hideout, TABITHA challenged you to a fair double battle, and one of his grunts wasn't what it seemed.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 11
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat TABITHA in a fair fight",
+     "pointers": [
+      {
+       "map": "MAP_MAGMA_HIDEOUT_4F",
+       "tiles": [
+        [
+         22,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "TABITHA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 11
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 6, QUEST_DRAFTS.md §4, G10-h. Logged once it happened: the scene itself restarts on a white-out.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_7",
+   "category": "side",
+   "title": "RAYQUAZA's stand-in",
+   "summary": "RAYQUAZA couldn't wake, so someone went in its place.",
+   "description": "At the top of SKY PILLAR, RAYQUAZA lay hurt and asleep. ZORUA took its shape, and its power, and flew to SOOTOPOLIS.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 12
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Wake RAYQUAZA at the top of SKY PILLAR",
+     "pointers": [
+      {
+       "map": "MAP_SKY_PILLAR_TOP",
+       "tiles": [
+        [
+         14,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "RAYQUAZA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 12
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 7, G10-i. Logged once it happened.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_ZORUA_8",
+   "category": "side",
+   "title": "It chooses you",
+   "summary": "ZORUA came back to SOOTOPOLIS for you.",
+   "description": "When the sky over SOOTOPOLIS cleared, ZORUA dropped down, its glow hardened into the CONDENSED WILL, and it chose you as its trainer.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_ROGUE_ZORUA",
+      "op": "≥",
+      "value": 13
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find ZORUA by SOOTOPOLIS's POKéMON CENTER",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [
+        [
+         44,
+         32
+        ]
+       ],
+       "mode": "tiles",
+       "label": "ZORUA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_ROGUE_ZORUA",
+        "op": "≥",
+        "value": 14
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "only shown when the party and every box were full"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_CONDENSED_WILL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "ZORUA joins you"
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_ROGUE_ZORUA (include/constants/jade_rogue.h). Meeting 8, G10-j.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JADE_THETA_1",
+   "category": "main",
+   "title": "Falling stars",
+   "summary": "PROF. COZMO needs a guard in METEOR FALLS.",
+   "description": "Meteorites keep falling all over HOENN. PROF. COZMO wants samples from METEOR FALLS, and its deep caves are no place for a scientist.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "object"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_THETA",
+      "op": "≥",
+      "value": 1
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Meet PROF. COZMO in METEOR FALLS",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [
+        [
+         25,
+         13
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. COZMO"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 2
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Find the last sample behind the waterfall",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_B1F_2R",
+       "tiles": [
+        [
+         4,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SHELGON's den"
+      }
+     ],
+     "success": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_METEOR_SAMPLE",
+        "qty": 1,
+        "where": "bag"
+       },
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the SHELGON guards it"
+    },
+    {
+     "objective": "Bring the sample to PROF. COZMO",
+     "pointers": [
+      {
+       "map": "MAP_METEOR_FALLS_1F_1R",
+       "tiles": [
+        [
+         25,
+         13
+        ]
+       ],
+       "mode": "tiles",
+       "label": "PROF. COZMO"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 4
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_THETA (include/constants/jade_theta.h). QUEST_DRAFTS.md §5, G10-k.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JADE_THETA_2",
+   "category": "main",
+   "title": "Written in the stars",
+   "summary": "Take PROF. COZMO's sample to the SPACE CENTER.",
+   "description": "PROF. COZMO's meteorite sample is like nothing he's seen. The MOSSDEEP SPACE CENTER can analyse it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_THETA",
+      "op": "≥",
+      "value": 4
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Take the sample to the SPACE CENTER",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_SPACE_CENTER_2F",
+       "tiles": [
+        [
+         9,
+         2
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The DIRECTOR"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 5
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Wait for the SPACE CENTER's call",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 6
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Hurry back to the SPACE CENTER",
+     "pointers": [
+      {
+       "map": "MAP_MOSSDEEP_CITY_SPACE_CENTER_2F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "SPACE CENTER 2F"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 7
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SPACE_SUIT",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_THETA (include/constants/jade_theta.h). QUEST_DRAFTS.md §5, G10-k.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JADE_THETA_3",
+   "category": "main",
+   "title": "The Dragon Lord",
+   "summary": "ZINNIA waits at the top of SKY PILLAR.",
+   "description": "A meteor carrying something alive is falling toward HOENN. ZINNIA of the Draconids says only RAYQUAZA can stop it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_THETA",
+      "op": "≥",
+      "value": 7
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Meet ZINNIA at the top of SKY PILLAR",
+     "pointers": [
+      {
+       "map": "MAP_SKY_PILLAR_TOP",
+       "tiles": [
+        [
+         14,
+         9
+        ]
+       ],
+       "mode": "tiles",
+       "label": "ZINNIA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 8
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    },
+    {
+     "objective": "Ride with RAYQUAZA and stop the meteor",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 9
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_MEGA_RING",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_MASTER_BALL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "THETA-DEOXYS"
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_THETA (include/constants/jade_theta.h). QUEST_DRAFTS.md §5, G10-k. The draft's stages 2 and 3 are one: the game has no stage between the ride and home.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_JADE_THETA_4",
+   "category": "main",
+   "title": "A distant roar",
+   "summary": "Something calls from the top of SKY PILLAR.",
+   "description": "With KYOGRE and GROUDON caught, a roar from the sky calls you back to SKY PILLAR.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "varCmp",
+      "var": "VAR_JADE_THETA",
+      "op": "≥",
+      "value": 10
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Answer the call at the top of SKY PILLAR",
+     "pointers": [
+      {
+       "map": "MAP_SKY_PILLAR_TOP",
+       "tiles": [
+        [
+         14,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "RAYQUAZA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_THETA",
+        "op": "≥",
+        "value": 11
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": ""
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "RAYQUAZA"
+   },
+   "notes": "Jade: already built; the quest only records it from VAR_JADE_THETA (include/constants/jade_theta.h). QUEST_DRAFTS.md §5, G10-k.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_STILL_HIDING",
+   "category": "side",
+   "title": "Still hiding",
+   "summary": "A boy on ROUTE 101 has been hiding all day.",
+   "description": "A boy in ROUTE 101's west clearing is sure he's winning at hide-and-seek. Nobody has come looking for him since the morning.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the hiding boy on ROUTE 101"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the other players in OLDALE TOWN",
+     "pointers": [
+      {
+       "map": "MAP_OLDALE_TOWN",
+       "tiles": [
+        [
+         16,
+         7
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A girl by the POKé MART"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Go back to the hiding boy",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE101",
+       "tiles": [
+        [
+         2,
+         24
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The hiding boy"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SMOKE_BALL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_POND_SKETCHBOOK",
+   "category": "request",
+   "title": "The pond sketchbook",
+   "summary": "Show the artist on ROUTE 102 a POKéMON of the water.",
+   "description": "A girl by ROUTE 102's pond is drawing every POKéMON that lives in or by the water, but they all dive before she can draw them. One that sits still with its trainer would do. She draws one page a day.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the artist by ROUTE 102's pond"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show her a LOTAD (page 1)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a MARILL (page 2)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a SURSKIT (page 3)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a WINGULL (page 4)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a GOLDEEN (page 5)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a MAGIKARP (page 6)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a CORPHISH (page 7)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a BARBOACH (page 8)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a TENTACOOL (page 9)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a WAILMER (page 10)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a CLAMPERL (page 11)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    },
+    {
+     "objective": "Show her a LUVDISC (page 12)",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [
+        [
+         39,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The artist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a POKéMON of that family in the party; one page a day"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_NET_BALL",
+      "qty": 6
+     },
+     {
+      "item": "ITEM_DIVE_BALL",
+      "qty": 6
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a SMEARGLE EGG when the book is full"
+   },
+   "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_OPEN_BALL",
+   "category": "side",
+   "title": "The ball that wouldn't close",
+   "summary": "Where do the stones on the old engineer's doorstep come from?",
+   "description": "A retired DEVON engineer in RUSTBORO built his first POKé BALL thirty-one years ago. It never shut, and the POKéMON he tested it on wandered off. Yet pretty stones keep turning up on his doorstep.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the retired engineer in RUSTBORO"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Follow the trail of stones on ROUTE 116",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE116",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Three small stones"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Find what leaves the stones",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE116",
+       "tiles": [
+        [
+         14,
+         2
+        ]
+       ],
+       "mode": "tiles",
+       "label": "North of the trail"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell the engineer in RUSTBORO",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_HOUSE4",
+       "tiles": [
+        [
+         7,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The engineer"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a FIRE, WATER or THUNDER STONE"
+   },
+   "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_BOTTLE_LETTERS",
+   "category": "side",
+   "title": "Letters in bottles",
+   "summary": "An old woman's brother wrote to her in bottles.",
+   "description": "An old woman in SLATEPORT's harbor row got letter number 4 from her brother, washed up last week. Numbers 1 to 3 must be on some beach. Read in order, they may tell where he went.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the old woman in SLATEPORT"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the 3 bottles on the beaches",
+     "pointers": [
+      {
+       "map": "MAP_DEWFORD_TOWN",
+       "tiles": [
+        [
+         17,
+         16
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A bottle"
+      },
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         32,
+         9
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A bottle"
+      },
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         16,
+         57
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A bottle"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Bring the letters to the old woman",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_HOUSE2",
+       "tiles": [
+        [
+         4,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The old woman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Find her brother in PACIFIDLOG TOWN",
+     "pointers": [
+      {
+       "map": "MAP_PACIFIDLOG_TOWN",
+       "tiles": [
+        [
+         3,
+         14
+        ]
+       ],
+       "mode": "tiles",
+       "label": "Her brother"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Bring LETTER No. 5 to SLATEPORT",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_HOUSE2",
+       "tiles": [
+        [
+         4,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The old woman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_MYSTIC_WATER",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_RARE_CANDY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_WRONG_WAVE",
+   "category": "side",
+   "title": "The wave that went back",
+   "summary": "The hermit's waves are going the wrong way.",
+   "description": "A hermit lives in MAUVILLE's yellow building, reached only by ROUTE 118's hidden channel. He has counted the waves for eleven years. Last night, one went by the wrong way.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the hermit in MAUVILLE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Watch the bay from the islet at night",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE118",
+       "tiles": [
+        [
+         42,
+         12
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The islet"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Search the hidden channel",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE118",
+       "tiles": [
+        [
+         8,
+         16
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The hidden channel"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell the hermit",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_HOUSE3",
+       "tiles": [
+        [
+         2,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The hermit"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SPLASH_PLATE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a BIG PEARL on the islet, one night"
+   },
+   "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REGIGIGAS",
+   "category": "side",
+   "title": "Atlas' Lair",
+   "summary": "Something old sleeps on a lone island.",
+   "description": "REGIROCK, REGICE and REGISTEEL were made by a giant older than HOENN. With all three found, an island far out at sea, where no road goes, has opened up.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "custom",
+      "text": "Pokédex caught REGIROCK, REGICE and REGISTEEL"
+     }
+    ],
+    "note": "the moment the third one is caught (G19-k)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the island no road reaches",
+     "pointers": [
+      {
+       "map": "MAP_PACIFIDLOG_LILYCOVE_ROCK",
+       "tiles": [
+        [
+         28,
+         25
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A rock face"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_ATLAS_CAVE_OPEN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "reached only by soaring; the rock gives way on landing"
+    },
+    {
+     "objective": "Read the wall in the cave",
+     "pointers": [
+      {
+       "map": "MAP_ATLAS_LAIR",
+       "tiles": [
+        [
+         8,
+         20
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The braille wall"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": "a script finishes it"
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "AtlasLair_EventScript_QuestReadWall"
+    },
+    {
+     "objective": "Bring the three REGIS, and three who have fallen",
+     "pointers": [
+      {
+       "map": "MAP_ATLAS_LAIR",
+       "tiles": [
+        [
+         8,
+         20
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The braille wall"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_ATLAS_WALL_OPEN",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "6 Pokemon: the Regis able to battle and 3 fainted; in a Nuzlocke run the Regis alone"
+    },
+    {
+     "objective": "Face REGIGIGAS",
+     "pointers": [
+      {
+       "map": "MAP_ATLAS_LAIR",
+       "tiles": [
+        [
+         8,
+         7
+        ]
+       ],
+       "mode": "tiles",
+       "label": "REGIGIGAS"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_DEFEATED_REGIGIGAS",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "caught or defeated"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "REGIGIGAS, if caught"
+   },
+   "notes": "QUEST_DRAFTS.md §7a (G19-k). Scenes: data/maps/PacifidlogLilycoveRock and AtlasLair (scripts.inc).",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REGI_FORGOTTEN",
+   "category": "side",
+   "title": "The Forgotten Regis",
+   "summary": "Two lost Regis wake in the storm.",
+   "description": "The giant made two more children, then lost them: one of lightning and one of dragons. They wait where the sea runs fast, and wake only in a thunderstorm.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_JADE_HEARD_FORGOTTEN_REGIS",
+      "set": "set"
+     }
+    ],
+    "note": "reading the small braille plate in Atlas' Lair"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the cave in the fast water by SLATEPORT",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE134",
+       "tiles": [
+        [
+         26,
+         27
+        ]
+       ],
+       "mode": "tiles",
+       "label": "A cracked rock"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_STORM_CAVE_FOUND",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "it opens in a thunderstorm"
+    },
+    {
+     "objective": "Wake the forgotten REGIS",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_PACIFIDLOG_CAVE",
+       "tiles": [
+        [
+         8,
+         7
+        ]
+       ],
+       "mode": "tiles",
+       "label": "REGIDRAGO"
+      },
+      {
+       "map": "MAP_SLATEPORT_PACIFIDLOG_CAVE",
+       "tiles": [
+        [
+         29,
+         7
+        ]
+       ],
+       "mode": "tiles",
+       "label": "REGIELEKI"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "REGIELEKI and REGIDRAGO both done"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "both caught; in a Nuzlocke run caught or defeated (the storm's hunt is over)"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "REGIELEKI and REGIDRAGO, if caught"
+   },
+   "notes": "QUEST_DRAFTS.md §7b (G19-k). Scenes: data/maps/AtlasLair, Route134, SlateportPacifidlogCave; src/jade_storm_cave.c.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_LEGEND_BIRDS",
+   "category": "side",
+   "title": "Wings of the Seasons",
+   "summary": "Three legendary birds circle the skies.",
+   "description": "Sailors and pilots speak of three great birds that fly over HOENN, each in its own season: ARTICUNO in winter, MOLTRES in summer and ZAPDOS in autumn.",
+   "visibility": "visible",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "gameClear"
+     }
+    ],
+    "note": "the first Hall of Fame"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Catch ARTICUNO, ZAPDOS and MOLTRES",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE125",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "ARTICUNO: winter skies over SHOAL CAVE"
+      },
+      {
+       "map": "MAP_MT_CHIMNEY",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "MOLTRES: summer skies over MT. CHIMNEY"
+      },
+      {
+       "map": "MAP_NEW_MAUVILLE_ENTRANCE",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "ZAPDOS: autumn skies over NEW MAUVILLE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "ARTICUNO, ZAPDOS and MOLTRES of the skies done"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "on the soaring map; caught, or defeated in a Nuzlocke run (JadeSoar_IsBirdDone); the Galarian birds don't count"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "ARTICUNO, ZAPDOS and MOLTRES, if caught"
+   },
+   "notes": "QUEST_DRAFTS.md §7c (G19-k). The birds in the air: G19-r, src/jade_soar.c.",
+   "origin": "jade"
   }
  ],
  "encounters": []

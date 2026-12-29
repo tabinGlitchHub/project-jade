@@ -106,6 +106,8 @@
 // - JADE_DEV_BOOT_TREE: in Fortree two steps below the Pokémon Center's door (G19-b, Debug_EventScript_JadeTreeTest):
 //   the champion boot's save with a Zorua in the last party slot; Birch's Thousand-Year Tree call comes after 3 steps,
 //   then Chansey is at the counter. Debug_EventScript_JadeTreeEdge (for captures) warps onto Route 120 two steps above the forest's edge.
+// - JADE_DEV_BOOT_GIVERS: on Route 101, five steps right of the hiding boy (G25-d/e, Debug_EventScript_JadeGiversTest):
+//   6 badges, every town to Fly to, a party for Surf, Strength and Fly and a Lotad for the artist's first page.
 // - JADE_DEV_BOOT_WEATHERTAIL: in Treecko Village, 6 steps below the square (G25-j, Debug_EventScript_JadeWeatherTailTest):
 //   5 badges, the Weather Institute freed, 4 Pokémon; walking up starts The Weather Tail.
 // - JADE_DEV_BOOT_DAYCARE: on Route 117 below the Day-Care man, who is out with A Hot Delivery's request (4 badges, a
@@ -175,6 +177,7 @@ extern const u8 Debug_EventScript_JadeWoodsTest[];
 extern const u8 Debug_EventScript_JadeTreeTest[];
 extern const u8 Debug_EventScript_JadeOmenTest[];
 extern const u8 Debug_EventScript_JadeWeatherTailTest[];
+extern const u8 Debug_EventScript_JadeGiversTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -529,6 +532,13 @@ static void FieldCB_BootWeatherTail(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootGivers(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeGiversTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootWoods(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeWoodsTest);
@@ -690,6 +700,23 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_TREECKO_VILLAGE), MAP_NUM(MAP_TREECKO_VILLAGE), WARP_ID_NONE, 16, 26);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootWeatherTail;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_GIVERS)
+    {
+        static const u16 sVisited[] = {
+            FLAG_VISITED_LITTLEROOT_TOWN, FLAG_VISITED_OLDALE_TOWN, FLAG_VISITED_PETALBURG_CITY, FLAG_VISITED_RUSTBORO_CITY,
+            FLAG_VISITED_DEWFORD_TOWN, FLAG_VISITED_SLATEPORT_CITY, FLAG_VISITED_MAUVILLE_CITY, FLAG_VISITED_VERDANTURF_TOWN,
+            FLAG_VISITED_FALLARBOR_TOWN, FLAG_VISITED_LAVARIDGE_TOWN, FLAG_VISITED_FORTREE_CITY, FLAG_VISITED_PACIFIDLOG_TOWN,
+        };
+        u32 i;
+        for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE06_GET; i++)
+            FlagSet(i);
+        for (i = 0; i < ARRAY_COUNT(sVisited); i++)
+            FlagSet(sVisited[i]);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 7, 24);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootGivers;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_WOODS)

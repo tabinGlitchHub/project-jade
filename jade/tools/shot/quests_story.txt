@@ -1,0 +1,22 @@
+# The Zorua meetings 2-8 and the Theta chapter in the quest log (G19-g), on the `play --quests` boot: the story
+# vars set as if Zorua waits in Sootopolis (meeting 8's stage) and the Space Center has the sample (Theta 2, stage 2).
+600 c VarSet(VAR_JADE_ROGUE_ZORUA, 13); VarSet(VAR_JADE_THETA, 5); FlagSet(FLAG_JADE_METEOR_STAR_PIECE); { extern void JadeQuests_Update(bool32); JadeQuests_Update(FALSE); }
+640 dump p01_popup
+760 dump p02_popup
+1300 c CleanupOverworldWindowsAndTilemaps(); { extern void CB2_InitPokeNav(void); SetMainCallback2(CB2_InitPokeNav); }
+1420 key DPAD_DOWN
+1430 key DPAD_DOWN
+1440 key DPAD_DOWN
+1470 key A
+1590 dump q01_main
+1600 repeat 8 40 DPAD_DOWN
+1930 dump q02_main_bottom
+1940 key A
+1980 dump q03_main_page
+1990 key B
+2010 key R
+2040 dump q04_side
+2050 repeat 8 60 DPAD_DOWN
+2540 dump q05_side_bottom
+2550 key A
+2590 dump q06_side_page

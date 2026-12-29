@@ -158,6 +158,7 @@
       "flag": "FLAG_TEMP_1D"
     },
     {
+      "local_id": "LOCALID_ROUTE102_ARTIST",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 39,
       "y": 5,

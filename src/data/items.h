@@ -14837,6 +14837,70 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Incubator,
         .iconPalette = gItemIconPalette_Incubator,
     },
+
+    [ITEM_BOTTLE_LETTER_1] = // Project Jade (G25-d): Letters in bottles
+    {
+        .name = ITEM_NAME("Letter No. 1"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A letter in a green\n"
+            "bottle, washed up\n"
+            "on Dewford's beach."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BottleLetter1,
+        .iconPalette = gItemIconPalette_BottleLetter1,
+    },
+
+    [ITEM_BOTTLE_LETTER_2] = // Project Jade (G25-d): Letters in bottles
+    {
+        .name = ITEM_NAME("Letter No. 2"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A letter in a blue\n"
+            "bottle, washed up\n"
+            "on Route 109."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BottleLetter2,
+        .iconPalette = gItemIconPalette_BottleLetter2,
+    },
+
+    [ITEM_BOTTLE_LETTER_3] = // Project Jade (G25-d): Letters in bottles
+    {
+        .name = ITEM_NAME("Letter No. 3"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A letter in an amber\n"
+            "bottle, washed up\n"
+            "on Route 104."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BottleLetter3,
+        .iconPalette = gItemIconPalette_BottleLetter3,
+    },
+
+    [ITEM_BROTHERS_LETTER] = // Project Jade (G25-d): Letters in bottles
+    {
+        .name = ITEM_NAME("Letter No. 5"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A reply from her\n"
+            "brother, sent from\n"
+            "Pacifidlog."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BrothersLetter,
+        .iconPalette = gItemIconPalette_BrothersLetter,
+    },
 };
 
 #undef ITEM_NAME

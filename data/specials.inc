@@ -732,6 +732,8 @@ gSpecials::
 	def_special JadeRogueReports_QueueThanksCall
 	def_special JadeRogueReports_BuildApproach
 	def_special JadeRogueReports_BuildPlayerPath
+	def_special JadeGivers_SketchCheck
+	def_special JadeGivers_BuildWalk
 	def_special JadeRogueReports_FindZorua
 	def_special JadeRogueReports_IsChanseyNurse
 	def_special JadeAbsolStorm_Strike

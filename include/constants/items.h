@@ -1108,7 +1108,11 @@ enum __attribute__((packed)) Item
     ITEM_SPACE_SUIT = 928, // Project Jade (G10-k): the Theta chapter, from the Space Center before Sky Pillar
     ITEM_MAIL_BOX = 929, // Project Jade (G22): from Mom in Littleroot; switches on Delibird's mail deliveries
     ITEM_INCUBATOR = 930, // Project Jade (G19-i): from the Route 117 Day-Care man (A Hot Delivery); eggs hatch as with Flame Body
-    ITEMS_COUNT = ITEM_INCUBATOR + 1, // Project Jade: the last id
+    ITEM_BOTTLE_LETTER_1 = 931, // Project Jade (G25-d): Letters in bottles, found on Dewford's beach
+    ITEM_BOTTLE_LETTER_2 = 932, // Project Jade (G25-d): Letters in bottles, found on Route 109's beach
+    ITEM_BOTTLE_LETTER_3 = 933, // Project Jade (G25-d): Letters in bottles, found on Route 104's beach
+    ITEM_BROTHERS_LETTER = 934, // Project Jade (G25-d): Letters in bottles, from the brother in Pacifidlog
+    ITEMS_COUNT = ITEM_BROTHERS_LETTER + 1, // Project Jade: the last id
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

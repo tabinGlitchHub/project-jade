@@ -62,6 +62,9 @@ CUSTOM = [
     ("new Lotad record", ("JQC_CHECK", 0, "JQCHECK_LOTAD_RECORD", 0)),
     ("new Seedot record", ("JQC_CHECK", 0, "JQCHECK_SEEDOT_RECORD", 0)),
     ("her favour is done", ("JQC_CHECK", 0, "JQCHECK_FAVOR_LADY", 0)),
+    ("Pokédex caught REGIROCK, REGICE and REGISTEEL", ("JQC_CHECK", 0, "JQCHECK_THREE_REGIS", 0)),
+    ("REGIELEKI and REGIDRAGO both done", ("JQC_CHECK", 0, "JQCHECK_FORGOTTEN_REGIS", 0)),
+    ("ARTICUNO, ZAPDOS and MOLTRES of the skies done", ("JQC_CHECK", 0, "JQCHECK_THREE_BIRDS", 0)),
 ]
 
 # Reward notes meant for us, not the player.

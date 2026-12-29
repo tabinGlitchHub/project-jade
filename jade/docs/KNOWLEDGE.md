@@ -1205,6 +1205,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - **`givemon` of a disabled species hangs the game.** Only Gen 1-3 are on (`include/config/species_enabled.h`),
   but the test ROM enables every species, so a script test passes while the real game locks up (found 2026-12-23
   with Cofagrigus in the `--deoxys` boot). Check boot and debug scripts in a headless replay.
+- **`gettimeofday` answers in `VAR_0x8000`**, not `VAR_RESULT` (found 2026-12-28 in the Big Pearl's setup).
+- **Night in a capture**: `SetTimeOfDay(h)` only tints the screen and is reset by each map load. For scripts and
+  `GetTimeOfDay()`, move the clock: `RtcCalcLocalTime(); RtcCalcLocalTimeOffset(gLocalTime.days, 23, 0, 0);` (see
+  `jade/tools/shot/givers_wave.txt`). After a warp in a capture, the first press of a new direction only turns the
+  player; B never starts a talk.
 - **Save compatibility**: adding fields to SaveBlock1/2, or changing their order, invalidates old
   saves. Use free flags/vars instead where possible.
 - **Flags/vars**: only use ones marked `UNUSED`. Many vanilla flags are set by scripts in places you

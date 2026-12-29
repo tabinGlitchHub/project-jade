@@ -1,10 +1,14 @@
 @ Project Jade (G25-d): a quest giver's house, behind a building that had no door.
 RustboroCity_House4_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_House4_OnTransition
 	.byte 0
 
-RustboroCity_House4_EventScript_Engineer::
-	msgbox RustboroCity_House4_Text_Engineer, MSGBOX_NPC
+RustboroCity_House4_OnTransition:
+	call JadeGivers_EventScript_EngineerHouseSetup @ Project Jade (G25-d): The ball that wouldn't close
 	end
+
+RustboroCity_House4_EventScript_Engineer::
+	goto JadeGivers_EventScript_Engineer
 
 RustboroCity_House4_Text_Engineer:
 	.string "I built POKé BALLS at DEVON for\n"

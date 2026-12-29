@@ -423,6 +423,7 @@ enum
     OBJ_EVENT_GFX_JADE_NURSE_LYING, // Project Jade (G19-b): Fortree's Nurse Joy asleep on the floor of the great tree's hollow
     OBJ_EVENT_GFX_JADE_TREECKO_ELDER, // Project Jade (G25-j): Treecko Village's very old Treecko
     OBJ_EVENT_GFX_JADE_TREECKO_TWIG, // Project Jade (G25-j): his grandchild, a twig in its mouth
+    OBJ_EVENT_GFX_JADE_PEBBLE, // Project Jade (G25-d): a small pointed stone on Route 116 (The ball that wouldn't close)
     NUM_OBJ_EVENT_GFX,
 };
 

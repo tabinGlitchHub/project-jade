@@ -3,8 +3,7 @@ SlateportCity_House2_MapScripts::
 	.byte 0
 
 SlateportCity_House2_EventScript_OldWoman::
-	msgbox SlateportCity_House2_Text_OldWoman, MSGBOX_NPC
-	end
+	goto JadeGivers_EventScript_OldWoman @ Project Jade (G25-d): Letters in bottles
 
 SlateportCity_House2_Text_OldWoman:
 	.string "My brother went to sea when I was\n"

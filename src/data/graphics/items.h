@@ -2140,3 +2140,19 @@ const u16 gItemIconPalette_MailBox[] = INCGFX_U16("graphics/items/icon_palettes/
 // Project Jade: jade/tools/item_icon.py
 const u32 gItemIcon_Incubator[] = INCGFX_U32("graphics/items/icons/incubator.png", ".4bpp.smol");
 const u16 gItemIconPalette_Incubator[] = INCGFX_U16("graphics/items/icon_palettes/incubator.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_BottleLetter1[] = INCGFX_U32("graphics/items/icons/bottle_letter_1.png", ".4bpp.smol");
+const u16 gItemIconPalette_BottleLetter1[] = INCGFX_U16("graphics/items/icon_palettes/bottle_letter_1.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_BottleLetter2[] = INCGFX_U32("graphics/items/icons/bottle_letter_2.png", ".4bpp.smol");
+const u16 gItemIconPalette_BottleLetter2[] = INCGFX_U16("graphics/items/icon_palettes/bottle_letter_2.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_BottleLetter3[] = INCGFX_U32("graphics/items/icons/bottle_letter_3.png", ".4bpp.smol");
+const u16 gItemIconPalette_BottleLetter3[] = INCGFX_U16("graphics/items/icon_palettes/bottle_letter_3.pal", ".gbapal");
+
+// Project Jade: jade/tools/item_icon.py
+const u32 gItemIcon_BrothersLetter[] = INCGFX_U32("graphics/items/icons/brothers_letter.png", ".4bpp.smol");
+const u16 gItemIconPalette_BrothersLetter[] = INCGFX_U16("graphics/items/icon_palettes/brothers_letter.pal", ".gbapal");

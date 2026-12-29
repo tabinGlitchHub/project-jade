@@ -114,8 +114,7 @@ Route102_Text_RouteSignPetalburg:
 	.string "{LEFT_ARROW} PETALBURG CITY$"
 
 Route102_EventScript_SketchGirl::
-	msgbox Route102_Text_SketchGirl, MSGBOX_NPC
-	end
+	goto JadeGivers_EventScript_Artist @ Project Jade (G25-d): The pond sketchbook
 
 Route102_Text_SketchGirl:
 	.string "I'm drawing every POKéMON that\n"

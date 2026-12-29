@@ -19,10 +19,10 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-28 (latest): story quests in the log (G19-g) and the five quest givers' quests (G25-d/e); built, NOT committed, not playtested by the user
+## Session 2026-12-28/29 (latest): story quests in the log (G19-g), the five quest givers' quests (G25-d/e) and the legendary quests in the log (G19-k); committed and pushed 2026-12-29, not playtested by the user
 
-Nothing of this is committed. Other sessions share the tree: commit only these hunks, and message the "Soaring map
-redesign handoff" session before committing to main (this work uses flags 0xB38-0xB3F, below the hidden places' 0xB41-0xB45).
+Other sessions share the tree: commit only your own hunks, and message the "Soaring map redesign handoff" session before
+committing to main. This work uses flags 0xB38-0xB3F. Lugia's log entry `QUEST_LUGIA` (§7d) is next for this session, once the soaring session sends its flags.
 
 - **Story scenes in the log (G19-g, flow 85):** `QUEST_ZORUA_2`..`_8` and `QUEST_JADE_THETA_1`..`_4` (ids 75-85) read only
   `VAR_JADE_ROGUE_ZORUA` / `VAR_JADE_THETA`. Capture `jade/tools/shot/quests_story.txt` on the `quests` boot.
@@ -34,14 +34,17 @@ redesign handoff" session before committing to main (this work uses flags 0xB38-
     `OBJ_EVENT_GFX_JADE_PEBBLE`; `FLAG_DAILY_JADE_SKETCH` (was `FLAG_UNUSED_0x923`); flags 0xB38-0xB3F.
   - Boot `play --givers` (44); warps `Debug_EventScript_JadeGiversTo*` in `data/scripts/debug.inc`.
   - Captures `jade/tools/shot/givers_hiding.txt`, `_sketch`, `_openball`, `_openball_home`, `_bottles`, `_wave`: all five
-    run start to finish. Tests: 2 new in `test/jade_quests.c` (15 pass). Full `check` 2026-12-28: 6082 passed; 2 failed: the brother's letter description (1 px too wide, since fixed, `test/text.c` passes) and `test/jade_soar.c:127` (area F's Sandbanks landing x 28 vs 26, the soaring session's uncommitted work, told).
+    run start to finish. Tests: 2 new in `test/jade_quests.c` (15 pass). Full `check` 2026-12-28: 6082 passed; 2 failed: the brother's letter description (1 px too wide, since fixed, `test/text.c` passes) and `test/jade_soar.c:127` (area F's Sandbanks landing, fixed in the soaring session's push 0b597e9cf0).
   - Claude's choices (ROADMAP G25-d): Splash Plate instead of a Water TM, Nosepass gift under rule P-2, Big Pearl every
     night after the quest, pebble sprite, letter key items.
-- **Desk list:** reload the quests page (quests.json changed); play `--givers`; still from before: `--tree`, `--omen`.
+- **Atlas' Lair in the log (G19-k, 2026-12-29):** `QUEST_REGIGIGAS` (id 91), unlocked by the new `JQCHECK_THREE_REGIS`; the wall's first reading sets stage 2 (`AtlasLair_EventScript_QuestReadWall` in `data/maps/AtlasLair/scripts.inc`, the soaring session's file). Test in `test/jade_quests.c` (16 pass); `test/jade_atlas_lair.c` 5 pass.
+- **The Forgotten Regis in the log (G19-k §7b, 2026-12-29):** `QUEST_REGI_FORGOTTEN` (id 92), `JQCHECK_FORGOTTEN_REGIS`; scenes are the soaring session's (pushed 7fae82634c). Test in `test/jade_quests.c` (17 pass). Next free hand-allocated flag going down: 0xB35.
+- **Wings of the Seasons in the log (G19-k §7c, 2026-12-29):** `QUEST_LEGEND_BIRDS` (id 93), `JQCHECK_THREE_BIRDS` (`JadeSoar_IsBirdDone`); birds in the air are the soaring session's (pushed 275a16d324). Test in `test/jade_quests.c` (18 pass); capture `quests_legends.txt`. Next free hand-allocated flag going down: 0xB2F.
+- **Desk list:** reload the quests page (quests.json changed); play `--givers`, `--lair` and `--storm`; still from before: `--tree`, `--omen`.
 
 ## Session 2026-12-28 (later): the rogue story trio (G19-f, G19-b, G19-e, flow 85); committed and pushed (e94ddb9079), not playtested by the user
 
-The user picked these three from QUEST_DRAFTS.md (§3, §2, §1). All three are uncommitted, and other sessions share the tree.
+The user picked these three from QUEST_DRAFTS.md (§3, §2, §1). Committed and pushed (e94ddb9079).
 Commit only these hunks, and message the "Soaring map redesign handoff" session before committing to main.
 
 - **The Sleepless Woods** (`QUEST_ROGUE_VIGOROTH`, id 71):
@@ -626,7 +629,7 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   `py jade/tools/startmenu_mock.py export` (icons fitted into two palettes). Tests `test/jade_start_menu.c` (3).
   render_shot.py learned windows and blending. Captured: `shot bag .../start_menu.txt` (open, D-pad, close) and
   `shot dexnav .../start_menu_shortcuts.txt` (R = save prompt, cancel back to the grid; L = DexNav and back).
-  Not captured: Safari, Pyramid (solid menu in the dark), link/Union Room. Uncommitted.
+  Not captured: Safari, Pyramid (solid menu in the dark), link/Union Room.
   Full `check` after it (2026-12-24): 5884 passed, 0 failed (same 4 assumptions, 6308 total).
 - **Playtested OK** ("works and looks good"); the user asked to polish the gear icon: redrawn symmetric
   (`icon_option` in the mock script, re-exported). Full `check` after it: 5884 passed, 0 failed.

@@ -1,0 +1,114 @@
+# The open ball (G25-d) on the `givers` boot: the engineer, the three stones, the old ball (the Nosepass joins), then a stone.
+# Made by scratchpad gen.py: re-time it as a whole.
+10 c gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250);
+20 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_RUSTBORO_CITY_HOUSE4), MAP_NUM(MAP_RUSTBORO_CITY_HOUSE4), WARP_ID_NONE, 7, 5); DoWarp(); }
+240 key DPAD_UP
+256 dump g00_ask
+264 key A
+296 dump g01_ask
+304 key A
+336 dump g02_ask
+344 key A
+376 dump g03_ask
+384 key A
+416 dump g04_ask
+424 key A
+456 dump g05_ask
+464 key A
+496 dump g06_ask
+504 key A
+536 dump g07_ask
+544 key A
+576 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 5, 8); DoWarp(); }
+796 key DPAD_DOWN
+812 dump g08_stone1
+820 key A
+852 dump g09_stone1
+860 key A
+892 dump g10_stone1
+900 key A
+932 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 8, 14); DoWarp(); }
+1152 key DPAD_RIGHT
+1168 dump g11_stone2
+1176 key A
+1208 dump g12_stone2
+1216 key A
+1248 dump g13_stone2
+1256 key A
+1288 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 14, 6); DoWarp(); }
+1508 key DPAD_LEFT
+1524 dump g14_stone3
+1532 key A
+1564 dump g15_stone3
+1572 key A
+1604 dump g16_stone3
+1612 key A
+1644 dump g17_stone3
+1652 key A
+1684 dump g18_stone3
+1692 key A
+1724 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 14, 3); DoWarp(); }
+1944 key DPAD_UP
+1960 dump g19_ball
+1968 key A
+2000 dump g20_ball
+2008 key B
+2040 dump g21_ball
+2048 key B
+2080 dump g22_ball
+2088 key B
+2120 dump g23_ball
+2128 key B
+2160 dump g24_ball
+2168 key B
+2200 dump g25_ball
+2208 key B
+2240 dump g26_ball
+2248 key B
+2280 dump g27_ball
+2288 key B
+2320 dump g28_ball
+2328 key B
+2360 dump g29_ball
+2368 key B
+2400 dump g30_ball
+2408 key B
+2440 dump g31_ball
+2448 key B
+2480 dump g32_ball
+2488 key B
+2520 dump g33_after
+2560 dump g34_after
+2600 c { int i; for (i = 0; i < 16; i++) if (gObjectEvents[i].active) DebugPrintf("JPOS %d id%d %d,%d inv%d", sF, gObjectEvents[i].localId, gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7, gObjectEvents[i].invisible); }
+2602 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_RUSTBORO_CITY_HOUSE4), MAP_NUM(MAP_RUSTBORO_CITY_HOUSE4), WARP_ID_NONE, 7, 5); DoWarp(); }
+2822 key DPAD_UP
+2838 dump g35_stones
+2846 key A
+2878 dump g36_stones
+2886 key A
+2918 dump g37_stones
+2926 key A
+2958 dump g38_stones
+2966 key A
+2998 dump g39_stones
+3006 key A
+3038 dump g40_stones
+3046 key A
+3078 dump g41_stones
+3086 key A
+3118 dump g42_stones
+3126 key A
+3158 dump g43_stones
+3166 key A
+3198 dump g44_stones
+3206 key A
+3238 dump g45_done
+3278 dump g46_done
+3318 dump g47_again
+3326 key A
+3358 dump g48_again
+3366 key A
+3398 dump g49_again
+3406 key A
+3438 dump g50_end
+3446 exit

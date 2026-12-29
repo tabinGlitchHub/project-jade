@@ -86,6 +86,9 @@ enum JadeQuestCheck
     JQCHECK_LOTAD_RECORD,
     JQCHECK_SEEDOT_RECORD,
     JQCHECK_FAVOR_LADY,
+    JQCHECK_THREE_REGIS, // Regirock, Regice and Registeel caught (Pokédex), for Atlas' Lair (G19-k)
+    JQCHECK_FORGOTTEN_REGIS, // the storm cave's hunt is over: Regieleki and Regidrago both done (G19-k §7b)
+    JQCHECK_THREE_BIRDS,     // the soaring Articuno, Zapdos and Moltres all done for good (G19-k §7c; Galarian forms don't count)
 };
 
 enum JadeQuestOp

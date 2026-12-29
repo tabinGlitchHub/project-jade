@@ -704,6 +704,173 @@ static const struct JadeQuestStage sQ74_Stages[] =
     {COMPOUND_STRING("Return to TREECKO VILLAGE"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_TREECKO_VILLAGE},
 };
 
+static const struct JadeQuestCond sQ75_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 5}};
+static const struct JadeQuestCond sQ75_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 6}};
+static const struct JadeQuestStage sQ75_Stages[] =
+{
+    {COMPOUND_STRING("Face the raging KADABRA in GRANITE CAVE"), {sQ75_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_GRANITE_CAVE},
+};
+
+static const struct JadeQuestCond sQ76_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 7}};
+static const struct JadeQuestCond sQ76_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 7}};
+static const struct JadeQuestStage sQ76_Stages[] =
+{
+    {COMPOUND_STRING("Free ZORUA on SLATEPORT's pier"), {sQ76_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+};
+
+static const struct JadeQuestCond sQ77_Unlock[] = {{JQC_VAR, 0, VAR_JADE_ROGUE_ZORUA, 8}, {JQC_VAR, 0, VAR_JADE_ROGUE_ZORUA, 9}, {JQC_FLAG, 0, FLAG_JADE_METEOR_STAR_PIECE, 1}};
+static const struct JadeQuestCond sQ77_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 8}, {JQC_FLAG, 0, FLAG_JADE_METEOR_STAR_PIECE, 1}};
+static const struct JadeQuestStage sQ77_Stages[] =
+{
+    {COMPOUND_STRING("Talk to the second PROF. COZMO"), {sQ77_S0_Ok, 2, TRUE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+};
+static const struct JadeQuestReward sQ77_Items[] = {{ITEM_STAR_PIECE, 1}};
+
+static const struct JadeQuestCond sQ78_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 10}};
+static const struct JadeQuestCond sQ78_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 10}};
+static const struct JadeQuestStage sQ78_Stages[] =
+{
+    {COMPOUND_STRING("Get through the WEATHER INSTITUTE"), {sQ78_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_119},
+};
+
+static const struct JadeQuestCond sQ79_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 11}};
+static const struct JadeQuestCond sQ79_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 11}};
+static const struct JadeQuestStage sQ79_Stages[] =
+{
+    {COMPOUND_STRING("Beat TABITHA in a fair fight"), {sQ79_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAGMA_HIDEOUT},
+};
+
+static const struct JadeQuestCond sQ80_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 12}};
+static const struct JadeQuestCond sQ80_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 12}};
+static const struct JadeQuestStage sQ80_Stages[] =
+{
+    {COMPOUND_STRING("Wake RAYQUAZA at the top of SKY PILLAR"), {sQ80_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SKY_PILLAR},
+};
+
+static const struct JadeQuestCond sQ81_Unlock[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 13}};
+static const struct JadeQuestCond sQ81_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_ROGUE_ZORUA, 14}};
+static const struct JadeQuestStage sQ81_Stages[] =
+{
+    {COMPOUND_STRING("Find ZORUA by SOOTOPOLIS's POKéMON CENTER"), {sQ81_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SOOTOPOLIS_CITY},
+};
+static const struct JadeQuestReward sQ81_Items[] = {{ITEM_CONDENSED_WILL, 1}};
+
+static const struct JadeQuestCond sQ82_Unlock[] = {{JQC_VAR, 1, VAR_JADE_THETA, 1}};
+static const struct JadeQuestCond sQ82_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 2}};
+static const struct JadeQuestCond sQ82_S1_Ok[] = {{JQC_HAS_ITEM, 0, ITEM_METEOR_SAMPLE, 1}, {JQC_VAR, 1, VAR_JADE_THETA, 4}};
+static const struct JadeQuestCond sQ82_S2_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 4}};
+static const struct JadeQuestStage sQ82_Stages[] =
+{
+    {COMPOUND_STRING("Meet PROF. COZMO in METEOR FALLS"), {sQ82_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+    {COMPOUND_STRING("Find the last sample behind the waterfall"), {sQ82_S1_Ok, 2, TRUE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+    {COMPOUND_STRING("Bring the sample to PROF. COZMO"), {sQ82_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
+};
+
+static const struct JadeQuestCond sQ83_Unlock[] = {{JQC_VAR, 1, VAR_JADE_THETA, 4}};
+static const struct JadeQuestCond sQ83_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 5}};
+static const struct JadeQuestCond sQ83_S1_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 6}};
+static const struct JadeQuestCond sQ83_S2_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 7}};
+static const struct JadeQuestStage sQ83_Stages[] =
+{
+    {COMPOUND_STRING("Take the sample to the SPACE CENTER"), {sQ83_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
+    {COMPOUND_STRING("Wait for the SPACE CENTER's call"), {sQ83_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+    {COMPOUND_STRING("Hurry back to the SPACE CENTER"), {sQ83_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MOSSDEEP_CITY},
+};
+static const struct JadeQuestReward sQ83_Items[] = {{ITEM_SPACE_SUIT, 1}};
+
+static const struct JadeQuestCond sQ84_Unlock[] = {{JQC_VAR, 1, VAR_JADE_THETA, 7}};
+static const struct JadeQuestCond sQ84_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 8}};
+static const struct JadeQuestCond sQ84_S1_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 9}};
+static const struct JadeQuestStage sQ84_Stages[] =
+{
+    {COMPOUND_STRING("Meet ZINNIA at the top of SKY PILLAR"), {sQ84_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SKY_PILLAR},
+    {COMPOUND_STRING("Ride with RAYQUAZA and stop the meteor"), {sQ84_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+};
+static const struct JadeQuestReward sQ84_Items[] = {{ITEM_MEGA_RING, 1}, {ITEM_MASTER_BALL, 1}};
+
+static const struct JadeQuestCond sQ85_Unlock[] = {{JQC_VAR, 1, VAR_JADE_THETA, 10}};
+static const struct JadeQuestCond sQ85_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_THETA, 11}};
+static const struct JadeQuestStage sQ85_Stages[] =
+{
+    {COMPOUND_STRING("Answer the call at the top of SKY PILLAR"), {sQ85_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SKY_PILLAR},
+};
+
+static const struct JadeQuestStage sQ86_Stages[] =
+{
+    {COMPOUND_STRING("Find the other players in OLDALE TOWN"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_OLDALE_TOWN},
+    {COMPOUND_STRING("Go back to the hiding boy"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_101},
+};
+static const struct JadeQuestReward sQ86_Items[] = {{ITEM_SMOKE_BALL, 1}};
+
+static const struct JadeQuestStage sQ87_Stages[] =
+{
+    {COMPOUND_STRING("Show her a LOTAD (page 1)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a MARILL (page 2)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a SURSKIT (page 3)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a WINGULL (page 4)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a GOLDEEN (page 5)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a MAGIKARP (page 6)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a CORPHISH (page 7)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a BARBOACH (page 8)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a TENTACOOL (page 9)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a WAILMER (page 10)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a CLAMPERL (page 11)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+    {COMPOUND_STRING("Show her a LUVDISC (page 12)"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_102},
+};
+static const struct JadeQuestReward sQ87_Items[] = {{ITEM_NET_BALL, 6}, {ITEM_DIVE_BALL, 6}};
+
+static const struct JadeQuestStage sQ88_Stages[] =
+{
+    {COMPOUND_STRING("Follow the trail of stones on ROUTE 116"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_116},
+    {COMPOUND_STRING("Find what leaves the stones"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_116},
+    {COMPOUND_STRING("Tell the engineer in RUSTBORO"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
+};
+
+static const struct JadeQuestStage sQ89_Stages[] =
+{
+    {COMPOUND_STRING("Find the 3 bottles on the beaches"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_DEWFORD_TOWN},
+    {COMPOUND_STRING("Bring the letters to the old woman"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+    {COMPOUND_STRING("Find her brother in PACIFIDLOG TOWN"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_PACIFIDLOG_TOWN},
+    {COMPOUND_STRING("Bring LETTER No. 5 to SLATEPORT"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_CITY},
+};
+static const struct JadeQuestReward sQ89_Items[] = {{ITEM_MYSTIC_WATER, 1}, {ITEM_RARE_CANDY, 3}};
+
+static const struct JadeQuestStage sQ90_Stages[] =
+{
+    {COMPOUND_STRING("Watch the bay from the islet at night"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_118},
+    {COMPOUND_STRING("Search the hidden channel"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_118},
+    {COMPOUND_STRING("Tell the hermit"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_MAUVILLE_CITY},
+};
+static const struct JadeQuestReward sQ90_Items[] = {{ITEM_SPLASH_PLATE, 1}};
+
+static const struct JadeQuestCond sQ91_Unlock[] = {{JQC_CHECK, 0, JQCHECK_THREE_REGIS, 0}};
+static const struct JadeQuestCond sQ91_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_ATLAS_CAVE_OPEN, 1}};
+static const struct JadeQuestCond sQ91_S2_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_ATLAS_WALL_OPEN, 1}};
+static const struct JadeQuestCond sQ91_S3_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_DEFEATED_REGIGIGAS, 1}};
+static const struct JadeQuestStage sQ91_Stages[] =
+{
+    {COMPOUND_STRING("Find the island no road reaches"), {sQ91_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_PACIFIDLOG_LILYCOVE_ROCK},
+    {COMPOUND_STRING("Read the wall in the cave"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ATLAS_LAIR},
+    {COMPOUND_STRING("Bring the three REGIS, and three who have fallen"), {sQ91_S2_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ATLAS_LAIR},
+    {COMPOUND_STRING("Face REGIGIGAS"), {sQ91_S3_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ATLAS_LAIR},
+};
+
+static const struct JadeQuestCond sQ92_Unlock[] = {{JQC_FLAG, 0, FLAG_JADE_HEARD_FORGOTTEN_REGIS, 1}};
+static const struct JadeQuestCond sQ92_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_STORM_CAVE_FOUND, 1}};
+static const struct JadeQuestCond sQ92_S1_Ok[] = {{JQC_CHECK, 0, JQCHECK_FORGOTTEN_REGIS, 0}};
+static const struct JadeQuestStage sQ92_Stages[] =
+{
+    {COMPOUND_STRING("Find the cave in the fast water by SLATEPORT"), {sQ92_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_134},
+    {COMPOUND_STRING("Wake the forgotten REGIS"), {sQ92_S1_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_SLATEPORT_PACIFIDLOG_CAVE},
+};
+
+static const struct JadeQuestCond sQ93_Unlock[] = {{JQC_FLAG, 0, FLAG_SYS_GAME_CLEAR, 1}};
+static const struct JadeQuestCond sQ93_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_THREE_BIRDS, 0}};
+static const struct JadeQuestStage sQ93_Stages[] =
+{
+    {COMPOUND_STRING("Catch ARTICUNO, ZAPDOS and MOLTRES"), {sQ93_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_125},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2139,6 +2306,355 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .numStages = 5,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_2] =
+    {
+        .title = COMPOUND_STRING("The Kadabra's spoon"),
+        .summary = COMPOUND_STRING("Someone left a TWISTED SPOON in GRANITE CAVE."),
+        .description = COMPOUND_STRING("A TWISTED SPOON turned up at the entrance of GRANITE CAVE, and its owner, a raging KADABRA, wants it back."),
+        .rewardNote = COMPOUND_STRING("the TWISTED SPOON"),
+        .stages = sQ75_Stages,
+        .unlock = {sQ75_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_3] =
+    {
+        .title = COMPOUND_STRING("Caught in the net"),
+        .summary = COMPOUND_STRING("A ZORUA was tangled up on SLATEPORT's pier."),
+        .description = COMPOUND_STRING("A TEAM AQUA grunt's TENTACOOL had the ZORUA wrapped up on the pier by STERN's SHIPYARD."),
+        .stages = sQ76_Stages,
+        .unlock = {sQ76_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_4] =
+    {
+        .title = COMPOUND_STRING("The second COZMO"),
+        .summary = COMPOUND_STRING("There were two PROF. COZMOs in METEOR FALLS."),
+        .description = COMPOUND_STRING("After TEAM MAGMA and TEAM AQUA left METEOR FALLS, a second PROF. COZMO stayed behind, and showed you a vision of SKY PILLAR."),
+        .stages = sQ77_Stages,
+        .unlock = {sQ77_Unlock, 3, TRUE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ77_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_5] =
+    {
+        .title = COMPOUND_STRING("The wrong SHELLY"),
+        .summary = COMPOUND_STRING("A SHELLY at the WEATHER INSTITUTE wasn't SHELLY."),
+        .description = COMPOUND_STRING("At the WEATHER INSTITUTE, a SHELLY sent two TEAM AQUA grunts away to MT. PYRE. Then the real SHELLY walked in."),
+        .stages = sQ78_Stages,
+        .unlock = {sQ78_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_6] =
+    {
+        .title = COMPOUND_STRING("Side by side"),
+        .summary = COMPOUND_STRING("TABITHA wanted a fair fight. Someone offered to even it."),
+        .description = COMPOUND_STRING("Deep in TEAM MAGMA's hideout, TABITHA challenged you to a fair double battle, and one of his grunts wasn't what it seemed."),
+        .stages = sQ79_Stages,
+        .unlock = {sQ79_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_7] =
+    {
+        .title = COMPOUND_STRING("RAYQUAZA's stand-in"),
+        .summary = COMPOUND_STRING("RAYQUAZA couldn't wake, so someone went in its place."),
+        .description = COMPOUND_STRING("At the top of SKY PILLAR, RAYQUAZA lay hurt and asleep. ZORUA took its shape, and its power, and flew to SOOTOPOLIS."),
+        .stages = sQ80_Stages,
+        .unlock = {sQ80_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_ZORUA_8] =
+    {
+        .title = COMPOUND_STRING("It chooses you"),
+        .summary = COMPOUND_STRING("ZORUA came back to SOOTOPOLIS for you."),
+        .description = COMPOUND_STRING("When the sky over SOOTOPOLIS cleared, ZORUA dropped down, its glow hardened into the CONDENSED WILL, and it chose you as its trainer."),
+        .rewardNote = COMPOUND_STRING("ZORUA joins you"),
+        .stages = sQ81_Stages,
+        .unlock = {sQ81_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ81_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JADE_THETA_1] =
+    {
+        .title = COMPOUND_STRING("Falling stars"),
+        .summary = COMPOUND_STRING("PROF. COZMO needs a guard in METEOR FALLS."),
+        .description = COMPOUND_STRING("Meteorites keep falling all over HOENN. PROF. COZMO wants samples from METEOR FALLS, and its deep caves are no place for a scientist."),
+        .stages = sQ82_Stages,
+        .unlock = {sQ82_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JADE_THETA_2] =
+    {
+        .title = COMPOUND_STRING("Written in the stars"),
+        .summary = COMPOUND_STRING("Take PROF. COZMO's sample to the SPACE CENTER."),
+        .description = COMPOUND_STRING("PROF. COZMO's meteorite sample is like nothing he's seen. The MOSSDEEP SPACE CENTER can analyse it."),
+        .stages = sQ83_Stages,
+        .unlock = {sQ83_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ83_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JADE_THETA_3] =
+    {
+        .title = COMPOUND_STRING("The Dragon Lord"),
+        .summary = COMPOUND_STRING("ZINNIA waits at the top of SKY PILLAR."),
+        .description = COMPOUND_STRING("A meteor carrying something alive is falling toward HOENN. ZINNIA of the Draconids says only RAYQUAZA can stop it."),
+        .rewardNote = COMPOUND_STRING("THETA-DEOXYS"),
+        .stages = sQ84_Stages,
+        .unlock = {sQ84_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ84_Items,
+        .numRewardItems = 2,
+        .numStages = 2,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_JADE_THETA_4] =
+    {
+        .title = COMPOUND_STRING("A distant roar"),
+        .summary = COMPOUND_STRING("Something calls from the top of SKY PILLAR."),
+        .description = COMPOUND_STRING("With KYOGRE and GROUDON caught, a roar from the sky calls you back to SKY PILLAR."),
+        .rewardNote = COMPOUND_STRING("RAYQUAZA"),
+        .stages = sQ85_Stages,
+        .unlock = {sQ85_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_MAIN,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_STILL_HIDING] =
+    {
+        .title = COMPOUND_STRING("Still hiding"),
+        .summary = COMPOUND_STRING("A boy on ROUTE 101 has been hiding all day."),
+        .description = COMPOUND_STRING("A boy in ROUTE 101's west clearing is sure he's winning at hide-and-seek. Nobody has come looking for him since the morning."),
+        .stages = sQ86_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ86_Items,
+        .numRewardItems = 1,
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_POND_SKETCHBOOK] =
+    {
+        .title = COMPOUND_STRING("The pond sketchbook"),
+        .summary = COMPOUND_STRING("Show the artist on ROUTE 102 a POKéMON of the water."),
+        .description = COMPOUND_STRING("A girl by ROUTE 102's pond is drawing every POKéMON that lives in or by the water, but they all dive before she can draw them. One that sits still with its trainer would do. She draws one page a day."),
+        .rewardNote = COMPOUND_STRING("a SMEARGLE EGG when the book is full"),
+        .stages = sQ87_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ87_Items,
+        .numRewardItems = 2,
+        .numStages = 12,
+        .category = JADE_QUEST_REQUEST,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_OPEN_BALL] =
+    {
+        .title = COMPOUND_STRING("The ball that wouldn't close"),
+        .summary = COMPOUND_STRING("Where do the stones on the old engineer's doorstep come from?"),
+        .description = COMPOUND_STRING("A retired DEVON engineer in RUSTBORO built his first POKé BALL thirty-one years ago. It never shut, and the POKéMON he tested it on wandered off. Yet pretty stones keep turning up on his doorstep."),
+        .rewardNote = COMPOUND_STRING("a FIRE, WATER or THUNDER STONE"),
+        .stages = sQ88_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_BOTTLE_LETTERS] =
+    {
+        .title = COMPOUND_STRING("Letters in bottles"),
+        .summary = COMPOUND_STRING("An old woman's brother wrote to her in bottles."),
+        .description = COMPOUND_STRING("An old woman in SLATEPORT's harbor row got letter number 4 from her brother, washed up last week. Numbers 1 to 3 must be on some beach. Read in order, they may tell where he went."),
+        .stages = sQ89_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ89_Items,
+        .numRewardItems = 2,
+        .numStages = 4,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_WRONG_WAVE] =
+    {
+        .title = COMPOUND_STRING("The wave that went back"),
+        .summary = COMPOUND_STRING("The hermit's waves are going the wrong way."),
+        .description = COMPOUND_STRING("A hermit lives in MAUVILLE's yellow building, reached only by ROUTE 118's hidden channel. He has counted the waves for eleven years. Last night, one went by the wrong way."),
+        .rewardNote = COMPOUND_STRING("a BIG PEARL on the islet, one night"),
+        .stages = sQ90_Stages,
+        .unlock = {NULL, 0, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ90_Items,
+        .numRewardItems = 1,
+        .numStages = 3,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_REGIGIGAS] =
+    {
+        .title = COMPOUND_STRING("Atlas' Lair"),
+        .summary = COMPOUND_STRING("Something old sleeps on a lone island."),
+        .description = COMPOUND_STRING("REGIROCK, REGICE and REGISTEEL were made by a giant older than HOENN. With all three found, an island far out at sea, where no road goes, has opened up."),
+        .rewardNote = COMPOUND_STRING("REGIGIGAS, if caught"),
+        .stages = sQ91_Stages,
+        .unlock = {sQ91_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 4,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_REGI_FORGOTTEN] =
+    {
+        .title = COMPOUND_STRING("The Forgotten Regis"),
+        .summary = COMPOUND_STRING("Two lost Regis wake in the storm."),
+        .description = COMPOUND_STRING("The giant made two more children, then lost them: one of lightning and one of dragons. They wait where the sea runs fast, and wake only in a thunderstorm."),
+        .rewardNote = COMPOUND_STRING("REGIELEKI and REGIDRAGO, if caught"),
+        .stages = sQ92_Stages,
+        .unlock = {sQ92_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 2,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_LEGEND_BIRDS] =
+    {
+        .title = COMPOUND_STRING("Wings of the Seasons"),
+        .summary = COMPOUND_STRING("Three legendary birds circle the skies."),
+        .description = COMPOUND_STRING("Sailors and pilots speak of three great birds that fly over HOENN, each in its own season: ARTICUNO in winter, MOLTRES in summer and ZAPDOS in autumn."),
+        .rewardNote = COMPOUND_STRING("ARTICUNO, ZAPDOS and MOLTRES, if caught"),
+        .stages = sQ93_Stages,
+        .unlock = {sQ93_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,

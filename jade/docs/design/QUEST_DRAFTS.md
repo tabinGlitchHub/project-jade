@@ -573,6 +573,7 @@ player, and the first time the player sees the traveller it ran from.
 
 ```
 QUEST: Side by side   [Side]   id: QUEST_ZORUA_6
+(In the quest log since 2026-12-28 with meetings 2-8, logged once the scene is over: ROADMAP G19-g, flow 85.)
 Log line: Tabitha wants a fair fight. Someone offers to even it.
 Description: Deep in Team Magma's hideout, Tabitha challenges you to a fair double battle, and one of his grunts
   isn't what it seems.
@@ -704,6 +705,8 @@ the Director NPC, Zinnia's recognition line and the Aster lines (§4 there). Pla
 the Space Center in **Mossdeep** (O1), Cozmo on Meteor Falls 1F (O12), the den in B1F 2R (O3).
 
 Four quests, all Main. Story var `VAR_JADE_THETA` (THETA_CHAPTER §6).
+
+**In the quest log since 2026-12-28** (ROADMAP G19-g, flow 85): the entries read only `VAR_JADE_THETA`; "The Dragon Lord" has 2 stages (Zinnia; the ride and the meteor), since the game has no stage between the ride and home.
 
 ```
 QUEST: Falling stars   [Main]   id: QUEST_JADE_THETA_1
@@ -1080,6 +1083,247 @@ game with an opening line and no quest behind it. Write the quest on the quest p
 | Sketching girl, Route 102, by the pond (39,5) | Every Pokémon dives before she can draw it | **The Pond Sketchbook** [Request, repeats]: show her a Pokémon that lives in or by water, a new one each time |
 | Hermit, Mauville, `MAP_MAUVILLE_CITY_HOUSE3`, reached only by Route 118's hidden channel | He can't believe anyone found him. He counts the waves; last night one went by the wrong way | **The Wave That Went Back** [Side, hidden]: something large crosses the bay at night against the tide; watch from the islet with him and find out what it is looking for |
 
+### Full drafts (2026-12-28): built 2026-12-28
+
+**Built** (user: "build all five as drafted"), flow 85 and ROADMAP G25-d. What changed while building: the hermit's TM became a Splash Plate, the Nosepass joins under rule P-2, the Big Pearl shows every night after the quest. Not playtested.
+
+Claude's drafts of the five ideas above, in the QUEST_HANDOFF format. **Nothing here is decided**: titles, lines,
+places and rewards are suggestions. Spots marked "pick when building" are chosen with `layout_check` and a look at
+the map. Every new object uses an existing sprite unless it says otherwise.
+
+```
+QUEST: Still hiding   [Side]   id: QUEST_STILL_HIDING
+Log line: A boy on ROUTE 101 has been hiding all day.
+Description: A boy in ROUTE 101's west clearing is sure he's winning at hide-and-seek. Nobody has come looking
+  for him since the morning.
+In the log: hidden until it starts
+Giver: existing NPC, the hiding boy (Route 101, 2,24)
+Unlocks when: the player has their first POKéMON (FLAG_SYS_POKEMON_GET)
+Pausable: no   Can fail: no   Repeat: once
+
+Stage 1: Find the other players in OLDALE TOWN
+  Where: Oldale Town, a new NPC: a girl (sprite LITTLE_GIRL) by the POKéMON MART, sitting on the fence
+  Succeeds when: talk to her
+  Cutscene "Forgotten":
+    1. girl says: "Hide-and-seek? With TIMMY?
+                   ...Oh no. That was this MORNING.
+                   We went home for lunch and
+                   forgot all about him!"
+    2. girl shows emote "!"
+    3. girl says: "Is he still hiding?! I'll go and
+                   find him. Don't tell him where
+                   I'm coming from!"
+    4. girl walks off north (to the route), disappears
+  Then: moves the quest to stage 2
+
+Stage 2: Go back to the hiding boy
+  Where: Route 101, 2,24
+  Succeeds when: the cutscene below ends (plays when the player comes within 3 tiles of the boy)
+  Cutscene "Found you":
+    1. the girl walks in from the east and stops beside the bush, the boy shows emote "!"
+    2. girl says: "FOUND YOU!"
+    3. boy says: "Aww! ...Wait. You only found me
+                  because {PLAYER} told you!
+                  That means I WON, right?"
+    4. girl says: "...Fine. You won. You win a
+                  whole day of hiding."
+    5. boy says (to the player): "Here, a prize for my helper!
+                  It's what I use to sneak away
+                  from wild POKéMON!"
+    6. gives SMOKE BALL
+    7. both walk off east together, disappear
+Rewards: SMOKE BALL
+Notes: The boy's name, TIMMY, is only said by the girl. Before the quest the boy keeps his opening line.
+```
+
+```
+QUEST: The pond sketchbook   [Request]   id: QUEST_POND_SKETCHBOOK
+Log line: Show the artist on ROUTE 102 a POKéMON of the water.
+Description: A girl by ROUTE 102's pond is drawing every POKéMON that lives in or by the water, but they all dive
+  before she can draw them. One that sits still with its trainer would do.
+In the log: hidden until it starts
+Giver: existing NPC, the sketching girl (Route 102, 39,5)
+Unlocks when: always (her talk)
+Pausable: no   Can fail: no   Repeat: daily (one page a day)
+Fetch form: show a POKéMON in the party; she asks for the next one on her list, in order
+
+Her list (12 pages; a new var keeps the page): LOTAD, MARILL, SURSKIT, WINGULL, GOLDEEN, MAGIKARP, CORPHISH,
+  BARBOACH, TENTACOOL, WAILMER, CLAMPERL, LUVDISC
+  (note: all catchable in Hoenn; any member of the family counts, so a LOMBRE is a fine LOTAD)
+
+Stage 1: Show her a {SPECIES}
+  Where: Route 102, by the pond
+  Succeeds when: talk to her with that POKéMON (or its family) in the party
+  Cutscene "Hold still":
+    1. girl says: "Oh! A {SPECIES}! Can it stay
+                   right there? Just like that!"
+    2. sound effect (pencil scratch: SE_BALL_TRAY_ENTER or similar), screen fades a little and back
+    3. girl says: "Done! Page {N}! Here, for sitting
+                   so nicely."
+    4. gives 1 NET BALL (odd pages) or 1 DIVE BALL (even pages)
+  Then: the request is done for today; tomorrow she asks for the next page
+  After page 12 (once):
+    girl says: "My book is full! No more ripples!
+                ...The POKéMON who taught me to
+                draw would love you. Take her EGG."
+    gives an EGG: SMEARGLE (Lv1 when hatched)
+Rewards: NET BALL or DIVE BALL a page; a SMEARGLE EGG at the end
+Notes: Nuzlocke: the egg is a gift, so it uses Route 102's area if that is still free (N-2).
+```
+
+```
+QUEST: The ball that wouldn't close   [Side]   id: QUEST_OPEN_BALL
+Log line: Where do the stones on the old engineer's doorstep come from?
+Description: A retired DEVON engineer in RUSTBORO built his first POKé BALL thirty-one years ago. It never shut,
+  and the POKéMON he tested it on wandered off. Yet pretty stones keep turning up on his doorstep.
+In the log: hidden until it starts
+Giver: existing NPC, the engineer (Rustboro City House 4)
+Unlocks when: 1st badge (FLAG_BADGE01_GET)
+Pausable: no   Can fail: no   Repeat: once
+
+Stage 1: Follow the trail of stones on ROUTE 116
+  Where: Route 116, three small grey stones (new objects, sprite BREAKABLE_ROCK at a smaller look, or a new 16x16
+    pebble), each a few screens further east (pick when building)
+  Succeeds when: examine all three
+  Each stone says: "A smooth little stone. Its point
+                    faces north..." (the third: "...There's a trail of them,
+                    leading north into the grass.")
+  note: Nosepass's nose always points north; that is the hint
+  Then: moves the quest to stage 2
+
+Stage 2: Find what leaves the stones
+  Where: Route 116, a quiet dead end north of the third stone (pick when building)
+  Succeeds when: the cutscene below ends
+  Cutscene "The compass":
+    1. an old NOSEPASS (map object, overworld POKéMON sprite) faces north beside a cracked, open POKé BALL
+    2. player examines the ball: "An old POKé BALL. It can't close.
+                                  There's a DEVON mark from long ago."
+    3. NOSEPASS turns to the player, its cry
+    4. screen says: "The NOSEPASS seems to be waiting
+                     for something..."
+    5. a choice: "Take it home to the engineer" / "Let it choose"
+       Take it home: NOSEPASS follows the player (it disappears here; it is in the engineer's house next visit)
+       Let it choose: NOSEPASS looks at the ball, then at the player. It nudges the ball to the player's feet:
+         it joins the player (a gift: NOSEPASS Lv18, its old ball shown as a POKé BALL, holding a HARD STONE)
+  Then: moves the quest to stage 3
+
+Stage 3: Tell the engineer
+  Where: Rustboro City House 4
+  Succeeds when: talk to him
+  If it came home: "...My first POKéMON. You came back.
+                    And all those stones were you,
+                    bringing me presents."
+                   He gives one stone of the player's choice: FIRE STONE, WATER STONE or THUNDER STONE
+  If it chose the player: "It chose you? Ha! Then my ball
+                    finally did its job.
+                    Here, the stones it left me.
+                    Its trainer should have one."
+                   Same choice of stone
+Rewards: a FIRE, WATER or THUNDER STONE (player's choice); maybe NOSEPASS
+Notes: Nuzlocke: the NOSEPASS gift uses Route 116's area (N-2); if that area is used, "Let it choose" ends with it
+  going home anyway.
+```
+
+```
+QUEST: Letters in bottles   [Side]   id: QUEST_BOTTLE_LETTERS
+Log line: An old woman's brother wrote to her in bottles.
+Description: An old woman in SLATEPORT's harbor row got letter number 4 from her brother, washed up last week.
+  Numbers 1 to 3 must be on some beach. Read in order, they may tell where he went.
+In the log: hidden until it starts
+Giver: existing NPC, the old woman (Slateport City House 2)
+Unlocks when: always (her talk)
+Pausable: no   Can fail: no   Repeat: once
+
+While stages 1-3 run: a bottle twinkles on three beaches (the Mega Stone twinkle sprite, G19-j), each picked up once
+  and kept as a key item, LETTER 1 to 3, until handed over:
+  - Dewford Town, the south beach (pick when building)
+  - Route 109, the beach east of the Seashore House
+  - Route 104, the south beach by Mr. BRINEY's cottage
+
+Stage 1: Find the bottles on the beaches (0/3)
+  Succeeds when: all three picked up, in any order
+  Each says, picked up: "{PLAYER} found a bottle! There's a
+                         letter inside, number {N}."
+Stage 2: Bring the letters to the old woman
+  Succeeds when: talk to her
+  Cutscene "Read in order":
+    1. woman says: "One... two... three. In order.
+                    'Dear sister. The sea is wide.'
+                    'I have found a town that floats.'
+                    'I am staying. Come if you can.'"
+    2. woman says: "A town that floats... PACIFIDLOG!
+                    These old legs can't go to sea.
+                    Would you find him for me?"
+    3. gives MYSTIC WATER
+  Then: moves the quest to stage 3
+Stage 3: Find her brother in PACIFIDLOG TOWN
+  Where: Pacifidlog Town, a new NPC, an old man (sprite OLD_MAN) on the dock of the west house (pick when building)
+  Succeeds when: talk to him
+  Cutscene "Number five":
+    1. old man says: "My sister? She got them?
+                      I threw the last one sixty years
+                      ago. I thought the sea took them."
+    2. old man says: "Take this one back to her. I
+                      wrote it today."
+    3. gives LETTER 5 (key item)
+Stage 4: Bring letter 5 home
+  Where: Slateport City House 2
+  Succeeds when: talk to the old woman
+    woman says: "...He wrote back. After sixty years.
+                 Thank you, child. Here, he'd want
+                 a sailor to have this."
+    gives 3 RARE CANDY (Claude's suggestion; or a TM of the user's choice)
+Rewards: MYSTIC WATER; 3 RARE CANDY
+Notes: Pacifidlog needs Surf (5th badge), so the quest stays open a long time; that is fine for a Side
+  quest. The letters are key items removed at stage 2 and 4.
+```
+
+```
+QUEST: The wave that went back   [Side]   id: QUEST_WRONG_WAVE
+Log line: The hermit's waves are going the wrong way.
+Description: A hermit lives in MAUVILLE's yellow building, reached only by ROUTE 118's hidden channel. He has counted
+  the waves for eleven years. Last night, one went by the wrong way.
+In the log: hidden until it starts
+Giver: existing NPC, the hermit (Mauville City House 3)
+Unlocks when: always (his talk)
+Pausable: no   Can fail: no   Repeat: once
+
+Stage 1: Watch the bay from the islet at night
+  Where: Route 118, the empty islet (42,12 is its kept spot)
+  Succeeds when: stand on the islet at night (8 PM to 4 AM: the timeOfDay "night" condition)
+  Cutscene "Against the tide" (plays on stepping onto the islet at night):
+    1. screen shakes (small), sound effect (a big splash)
+    2. a WAILORD (map object, its follower sprite) rises in the bay south of the islet, moving west against the
+       waves, slowly
+    3. WAILORD's cry, it turns toward the hidden channel, then sinks (disappears)
+    4. screen says: "It's searching for something
+                     near the hidden channel..."
+  Then: moves the quest to stage 2
+Stage 2: Search the hidden channel
+  Where: Route 118's hidden channel south of the rocks (pick a nook when building)
+  Succeeds when: talk to the stuck WAILMER
+  Cutscene "Small and stuck":
+    1. a WAILMER (map object) lies wedged between two rocks, its cry (weak)
+    2. screen says: "A WAILMER is stuck between the
+                     rocks! It's too heavy to move..."
+    3. with a party POKéMON that can use STRENGTH (inherent HMs): "{MON} pushed the
+       rocks apart!"; otherwise: "Maybe a strong POKéMON could
+                               push these rocks..." (stage stays)
+    4. WAILMER swims out south, disappears; far away WAILORD's cry
+  Then: moves the quest to stage 3
+Stage 3: Tell the hermit
+  Where: Mauville City House 3
+  Succeeds when: talk to him
+    hermit says: "A WAILORD looking for its calf?
+                  So that's why the waves ran wrong!
+                  ...Eleven years, and that was the
+                  most exciting night of them all."
+    gives TM (Claude's pick: a Water TM the player can't get earlier, e.g. Water Pulse, if that suits the TM list)
+  And: the next night, a BIG PEARL lies on the islet (42,12): the WAILORD's thanks (a one-time item ball)
+Rewards: a Water TM; a BIG PEARL on the islet
+Notes: Route 118's bay needs Surf (5th badge); Strength (4th badge) is there by then.
+```
+
 ---
 
 ## 7. Legendary quests: the Regis, the birds and Lugia (G19-k)
@@ -1105,6 +1349,8 @@ the game. The user's words are in ROADMAP G19-k. Lines marked *Claude* are sugge
 The quest engine already has the conditions needed: "Pokédex caught", flags, "on map" and pop-ups (flow 85).
 
 ### 7a. Atlas' Lair (Regigigas)
+
+**Built 2026-12-28** (not playtested): the island and lair by the soaring session, the log entry `QUEST_REGIGIGAS` (flow 85). As drafted; stage 1 finishes when the rock gives way on landing, stage 2 on the wall's first reading.
 
 ```
 QUEST: Atlas' Lair   [Side]   id: QUEST_REGIGIGAS
@@ -1172,6 +1418,8 @@ Regigigas's story).
 
 ### 7b. The Forgotten Regis (Regieleki and Regidrago)
 
+**Built 2026-12-29** (not playtested): scenes by the soaring session (ROADMAP G19-q), the log entry `QUEST_REGI_FORGOTTEN` (flow 85). It starts on reading the small braille plate; stage 2 ends when the storm's hunt ends, so outside a Nuzlocke run both must be caught (a defeated one comes back).
+
 ```
 QUEST: The Forgotten Regis   [Side]   id: QUEST_REGI_FORGOTTEN
 Log line: Two lost Regis wake in the storm.
@@ -1215,7 +1463,7 @@ Regidrago Lv70 *Claude*, west chamber; the same rules as Regieleki
 
 ### 7c. Wings of the Seasons (the Kanto birds)
 
-**Built 2026-12-29** (not playtested): the birds in the air (G19-r, `src/jade_soar.c`, flow 60). The log entry `QUEST_LEGEND_BIRDS` is the quest session's. A bird done for good (caught, or defeated in a Nuzlocke run) is `JadeSoar_IsBirdDone(species)`; "Pokédex caught" would also count a Galarian form from Artisan Cave.
+**Built 2026-12-29** (not playtested): the birds in the air (G19-r, `src/jade_soar.c`, flow 60). The log entry `QUEST_LEGEND_BIRDS` is built too (2026-12-29, flow 85): it ends on `JadeSoar_IsBirdDone` for all three, not the Pokédex. A bird done for good (caught, or defeated in a Nuzlocke run) is `JadeSoar_IsBirdDone(species)`; "Pokédex caught" would also count a Galarian form from Artisan Cave.
 
 ```
 QUEST: Wings of the Seasons   [Side]   id: QUEST_LEGEND_BIRDS

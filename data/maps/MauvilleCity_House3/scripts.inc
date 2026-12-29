@@ -3,8 +3,7 @@ MauvilleCity_House3_MapScripts::
 	.byte 0
 
 MauvilleCity_House3_EventScript_Hermit::
-	msgbox MauvilleCity_House3_Text_Hermit, MSGBOX_NPC
-	end
+	goto JadeGivers_EventScript_Hermit @ Project Jade (G25-e): The wave that went back
 
 MauvilleCity_House3_Text_Hermit:
 	.string "…Wh-what?! A visitor?!\p"

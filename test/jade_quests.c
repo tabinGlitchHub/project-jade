@@ -5,6 +5,7 @@
 #include "item.h"
 #include "pokemon.h"
 #include "jade_quests.h"
+#include "jade_givers.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
 #include "constants/characters.h"
@@ -12,6 +13,8 @@
 #include "constants/items.h"
 #include "constants/jade_quest_npcs.h"
 #include "constants/jade_quests.h"
+#include "constants/jade_rogue.h"
+#include "constants/jade_theta.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
 
@@ -332,4 +335,250 @@ TEST("Quests: a Mega Stone giver explains first, then gives every stone for the 
     // The other givers keep their own stones.
     gSpecialVar_0x8009 = JADE_MEGA_GIVER_COZMO;
     EXPECT_EQ(JadeMega_GiverState(), JADE_MEGA_FIRST);
+}
+
+TEST("Quests: Zorua's meetings 2-8 are logged from its story var; the optional meeting 4 only when played (G19-g)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_JADE_METEOR_STAR_PIECE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SPOON);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_2), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_3), JQS_NONE);
+    // Meeting 4 skipped: the net, then straight to the Weather Institute.
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_NET);
+    JadeQuests_Update(FALSE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_SHELLY);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_2), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_3), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_4), JQS_NONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_5), JQS_DONE);
+    // Meeting 4 played: logged as soon as it ends.
+    ResetQuests(TRUE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_STAR);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_4), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_5), JQS_NONE);
+    // Meeting 8 with a full PC: Zorua waits by the Pokémon Center.
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_WAITING);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_8), JQS_ACTIVE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, JADE_ROGUE_JOINED);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_ZORUA_8), JQS_DONE);
+    VarSet(VAR_JADE_ROGUE_ZORUA, 0);
+}
+
+TEST("Quests: the Theta chapter's four quests follow VAR_JADE_THETA (G19-g, G10-k)")
+{
+    ResetQuests(TRUE);
+    VarSet(VAR_JADE_THETA, JADE_THETA_NONE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_1), JQS_NONE);
+    VarSet(VAR_JADE_THETA, JADE_THETA_CALLED);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_1), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_JADE_THETA_1), 0);
+    VarSet(VAR_JADE_THETA, JADE_THETA_DEN_CLEAR);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_JADE_THETA_1), 1);
+    VarSet(VAR_JADE_THETA, JADE_THETA_URGENT);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_1), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_2), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_JADE_THETA_2), 2);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_3), JQS_NONE);
+    VarSet(VAR_JADE_THETA, JADE_THETA_DONE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_3), JQS_DONE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_4), JQS_NONE);
+    VarSet(VAR_JADE_THETA, JADE_THETA_ROAR);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_4), JQS_ACTIVE);
+    VarSet(VAR_JADE_THETA, JADE_THETA_RAYQUAZA_DONE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_JADE_THETA_4), JQS_DONE);
+    VarSet(VAR_JADE_THETA, 0);
+}
+
+TEST("Quests: the quest givers' five quests wait for their givers' scripts; stages move only by script (G25-d, G25-e)")
+{
+    static const u16 quests[] = {QUEST_STILL_HIDING, QUEST_POND_SKETCHBOOK, QUEST_OPEN_BALL, QUEST_BOTTLE_LETTERS, QUEST_WRONG_WAVE};
+    u32 i;
+
+    ResetQuests(TRUE);
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    FlagSet(FLAG_BADGE01_GET);
+    FlagSet(FLAG_JADE_BOTTLE_1);
+    FlagSet(FLAG_JADE_BOTTLE_2);
+    FlagSet(FLAG_JADE_BOTTLE_3);
+    JadeQuests_Update(FALSE);
+    for (i = 0; i < ARRAY_COUNT(quests); i++)
+        EXPECT_EQ(JadeQuests_GetStatus(quests[i]), JQS_NONE);
+
+    JadeQuests_Start(QUEST_BOTTLE_LETTERS);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_BOTTLE_LETTERS), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_BOTTLE_LETTERS), 0); // the bottles' flags alone don't move it: the third bottle's script does
+    JadeQuests_SetStage(QUEST_BOTTLE_LETTERS, 3);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_BOTTLE_LETTERS), 3);
+    JadeQuests_Complete(QUEST_BOTTLE_LETTERS);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_BOTTLE_LETTERS), JQS_DONE);
+    FlagClear(FLAG_JADE_BOTTLE_1);
+    FlagClear(FLAG_JADE_BOTTLE_2);
+    FlagClear(FLAG_JADE_BOTTLE_3);
+    FlagClear(FLAG_BADGE01_GET);
+}
+
+TEST("Quests: the pond sketchbook's page takes any Pokemon of its family, never an Egg (G25-d)")
+{
+    ResetQuests(TRUE);
+    ZeroPlayerPartyMons();
+    JadeQuests_Start(QUEST_POND_SKETCHBOOK);
+
+    // Page 1, a LOTAD: a LUDICOLO will do.
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(gStringVar2[0], CHAR_1);
+    RUN_OVERWORLD_SCRIPT(givemon SPECIES_LUDICOLO, 40;);
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+
+    // Page 2, a MARILL: its baby AZURILL counts too.
+    JadeQuests_SetStage(QUEST_POND_SKETCHBOOK, 1);
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    RUN_OVERWORLD_SCRIPT(givemon SPECIES_AZURILL, 5;);
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+
+    // Page 3, a SURSKIT: an Egg can't sit for a drawing.
+    JadeQuests_SetStage(QUEST_POND_SKETCHBOOK, 2);
+    RUN_OVERWORLD_SCRIPT(giveegg SPECIES_SURSKIT;);
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+
+    // Page 12 is the last; the number has two digits.
+    JadeQuests_SetStage(QUEST_POND_SKETCHBOOK, 11);
+    JadeGivers_SketchCheck();
+    EXPECT_EQ(gStringVar2[0], CHAR_1);
+    EXPECT_EQ(gStringVar2[1], CHAR_2);
+}
+
+static void SetDexCaught(u32 species, bool32 caught)
+{
+    u32 n = SpeciesToNationalPokedexNum(species) - 1;
+
+    if (caught)
+        gSaveBlock1Ptr->dexCaught[n / 8] |= 1 << (n % 8);
+    else
+        gSaveBlock1Ptr->dexCaught[n / 8] &= ~(1 << (n % 8));
+}
+
+TEST("Quests: Atlas' Lair starts with the third Regi caught and follows the lair's flags (G19-k)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_JADE_ATLAS_CAVE_OPEN);
+    FlagClear(FLAG_JADE_ATLAS_WALL_OPEN);
+    FlagClear(FLAG_JADE_DEFEATED_REGIGIGAS);
+    SetDexCaught(SPECIES_REGIROCK, TRUE);
+    SetDexCaught(SPECIES_REGICE, TRUE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGIGIGAS), JQS_NONE);
+
+    SetDexCaught(SPECIES_REGISTEEL, TRUE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGIGIGAS), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_REGIGIGAS), 0);
+
+    FlagSet(FLAG_JADE_ATLAS_CAVE_OPEN); // the rock gave way
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_REGIGIGAS), 1);
+
+    FlagSet(FLAG_JADE_ATLAS_WALL_OPEN); // the wall opened at the first reading: the reading stage passes with it
+    JadeQuests_SetStage(QUEST_REGIGIGAS, 2);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_REGIGIGAS), 3);
+
+    FlagSet(FLAG_JADE_DEFEATED_REGIGIGAS);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGIGIGAS), JQS_DONE);
+
+    SetDexCaught(SPECIES_REGIROCK, FALSE);
+    SetDexCaught(SPECIES_REGICE, FALSE);
+    SetDexCaught(SPECIES_REGISTEEL, FALSE);
+    FlagClear(FLAG_JADE_ATLAS_CAVE_OPEN);
+    FlagClear(FLAG_JADE_ATLAS_WALL_OPEN);
+    FlagClear(FLAG_JADE_DEFEATED_REGIGIGAS);
+}
+
+TEST("Quests: The Forgotten Regis starts at the small braille and ends with the storm cave's hunt (G19-k)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_JADE_HEARD_FORGOTTEN_REGIS);
+    FlagClear(FLAG_JADE_STORM_CAVE_FOUND);
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGI_FORGOTTEN), JQS_NONE);
+
+    FlagSet(FLAG_JADE_HEARD_FORGOTTEN_REGIS);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGI_FORGOTTEN), JQS_ACTIVE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_REGI_FORGOTTEN), 0);
+
+    FlagSet(FLAG_JADE_STORM_CAVE_FOUND); // the lightning showed the way
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStage(QUEST_REGI_FORGOTTEN), 1);
+
+    // One caught is not enough; a defeated one comes back, so outside a Nuzlocke run only a catch counts.
+    SetDexCaught(SPECIES_REGIELEKI, TRUE);
+    FlagSet(FLAG_JADE_DEFEATED_REGIDRAGO);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGI_FORGOTTEN), JQS_ACTIVE);
+
+    SetDexCaught(SPECIES_REGIDRAGO, TRUE);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_REGI_FORGOTTEN), JQS_DONE);
+
+    SetDexCaught(SPECIES_REGIELEKI, FALSE);
+    SetDexCaught(SPECIES_REGIDRAGO, FALSE);
+    FlagClear(FLAG_JADE_DEFEATED_REGIDRAGO);
+    FlagClear(FLAG_JADE_HEARD_FORGOTTEN_REGIS);
+    FlagClear(FLAG_JADE_STORM_CAVE_FOUND);
+}
+
+TEST("Quests: Wings of the Seasons shows from the first Hall of Fame and ends with the three soaring birds, never a Galarian one (G19-k)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    FlagClear(FLAG_JADE_DEFEATED_ARTICUNO);
+    FlagClear(FLAG_JADE_DEFEATED_ZAPDOS);
+    FlagClear(FLAG_JADE_DEFEATED_MOLTRES);
+    VarSet(VAR_JADE_BIRD_RETURN, 0);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LEGEND_BIRDS), JQS_NONE);
+
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LEGEND_BIRDS), JQS_ACTIVE);
+
+    // A Galarian Articuno marks Articuno caught in the Pokedex: that's not the bird of the skies.
+    SetDexCaught(SPECIES_ARTICUNO, TRUE);
+    FlagSet(FLAG_JADE_DEFEATED_ZAPDOS);
+    FlagSet(FLAG_JADE_DEFEATED_MOLTRES);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LEGEND_BIRDS), JQS_ACTIVE);
+
+    FlagSet(FLAG_JADE_DEFEATED_ARTICUNO);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_LEGEND_BIRDS), JQS_DONE);
+
+    SetDexCaught(SPECIES_ARTICUNO, FALSE);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+    FlagClear(FLAG_JADE_DEFEATED_ARTICUNO);
+    FlagClear(FLAG_JADE_DEFEATED_ZAPDOS);
+    FlagClear(FLAG_JADE_DEFEATED_MOLTRES);
 }

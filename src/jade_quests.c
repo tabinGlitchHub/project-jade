@@ -1,6 +1,9 @@
 #include "global.h"
 #include "jade_rogue_reports.h"
 #include "jade_quests.h"
+#include "jade_atlas_lair.h"
+#include "jade_storm_cave.h"
+#include "jade_soar.h"
 #include "bg.h"
 #include "difficulty.h"
 #include "event_data.h"
@@ -304,6 +307,12 @@ static bool32 RunCheck(u32 check)
     case JQCHECK_FAVOR_LADY:
         return gSaveBlock1Ptr->lilycoveLady.favor.id == LILYCOVE_LADY_FAVOR
             && gSaveBlock1Ptr->lilycoveLady.favor.state != LILYCOVE_LADY_STATE_READY;
+    case JQCHECK_THREE_REGIS:
+        return JadeAtlasLair_HasCaughtRegis();
+    case JQCHECK_FORGOTTEN_REGIS:
+        return FlagGet(FLAG_JADE_HEARD_FORGOTTEN_REGIS) && !JadeStormCave_IsHuntOn();
+    case JQCHECK_THREE_BIRDS:
+        return JadeSoar_IsBirdDone(SPECIES_ARTICUNO) && JadeSoar_IsBirdDone(SPECIES_ZAPDOS) && JadeSoar_IsBirdDone(SPECIES_MOLTRES);
     }
     return FALSE;
 }

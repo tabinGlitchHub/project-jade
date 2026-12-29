@@ -1450,6 +1450,117 @@ Debug_EventScript_JadeTreeTest::
 	release
 	end
 
+@ Project Jade (G25-d/e): `jade.py play --givers`. Route 101, five steps right of the hiding boy.
+Debug_EventScript_JadeGiversTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	givemon SPECIES_MARSHTOMP, 36, move1=MOVE_SURF, move2=MOVE_STRENGTH, move3=MOVE_PROTECT, move4=MOVE_MUD_SHOT
+	givemon SPECIES_SWELLOW, 34, move1=MOVE_FLY, move2=MOVE_QUICK_ATTACK, move3=MOVE_ENDEAVOR, move4=MOVE_DOUBLE_TEAM
+	givemon SPECIES_LOTAD, 20, move1=MOVE_ABSORB, move2=MOVE_WATER_GUN, move3=MOVE_GROWL, move4=MOVE_MIST
+	additem ITEM_ULTRA_BALL, 10
+	additem ITEM_SUPER_POTION, 5
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	release
+	end
+
+@ For captures of the quest givers' quests (G25-d/e): warps beside each scene.
+Debug_EventScript_JadeGiversToOldale::
+	lockall
+	warpsilent MAP_OLDALE_TOWN, 16, 9
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute101::
+	lockall
+	warpsilent MAP_ROUTE101, 7, 24
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRustboro::
+	lockall
+	warpsilent MAP_RUSTBORO_CITY_HOUSE4, 7, 6
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute116::
+	lockall
+	warpsilent MAP_ROUTE116, 5, 11
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute116North::
+	lockall
+	warpsilent MAP_ROUTE116, 14, 5
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute102::
+	lockall
+	warpsilent MAP_ROUTE102, 41, 5
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToDewford::
+	lockall
+	warpsilent MAP_DEWFORD_TOWN, 17, 14
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute109::
+	lockall
+	warpsilent MAP_ROUTE109, 32, 11
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToRoute104::
+	lockall
+	warpsilent MAP_ROUTE104, 16, 59
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToSlateport::
+	lockall
+	warpsilent MAP_SLATEPORT_CITY_HOUSE2, 4, 6
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToPacifidlog::
+	lockall
+	warpsilent MAP_PACIFIDLOG_TOWN, 3, 16
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToIslet::
+	lockall
+	warpsilent MAP_ROUTE118, 42, 13
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToChannel::
+	lockall
+	warpsilent MAP_ROUTE118, 8, 18
+	waitstate
+	end
+
+Debug_EventScript_JadeGiversToMauville::
+	lockall
+	warpsilent MAP_MAUVILLE_CITY_HOUSE3, 2, 5
+	waitstate
+	end
+
 @ Project Jade (G25-j): `jade.py play --weathertail`. Treecko Village, 6 steps below its square; walk up.
 Debug_EventScript_JadeWeatherTailTest::
 	call EventScript_JadeSkipIntro_SetState

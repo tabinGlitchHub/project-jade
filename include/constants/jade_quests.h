@@ -78,8 +78,27 @@
 #define QUEST_ROGUE_SHIFTRY                   72
 #define QUEST_ABSOL_OMEN                      73
 #define QUEST_WEATHER_TAIL                    74
+#define QUEST_ZORUA_2                         75
+#define QUEST_ZORUA_3                         76
+#define QUEST_ZORUA_4                         77
+#define QUEST_ZORUA_5                         78
+#define QUEST_ZORUA_6                         79
+#define QUEST_ZORUA_7                         80
+#define QUEST_ZORUA_8                         81
+#define QUEST_JADE_THETA_1                    82
+#define QUEST_JADE_THETA_2                    83
+#define QUEST_JADE_THETA_3                    84
+#define QUEST_JADE_THETA_4                    85
+#define QUEST_STILL_HIDING                    86
+#define QUEST_POND_SKETCHBOOK                 87
+#define QUEST_OPEN_BALL                       88
+#define QUEST_BOTTLE_LETTERS                  89
+#define QUEST_WRONG_WAVE                      90
+#define QUEST_REGIGIGAS                       91
+#define QUEST_REGI_FORGOTTEN                  92
+#define QUEST_LEGEND_BIRDS                    93
 
-#define JADE_QUEST_COUNT 75
+#define JADE_QUEST_COUNT 94
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

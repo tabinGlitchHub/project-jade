@@ -120,9 +120,21 @@ flowchart TD
   something to say about the stones; Steven talks after his battle line.
 - Save: six hand-given extra flags (0xB58–0xB5D), nothing else.
 
-## Legendary quests (G19-k): drafted, waiting on two mechanics
+## Legendary quests (G19-k): 7a, 7b and 7c built, Lugia (7d) still to come
 
-Not built. The drafts are in [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §7.
+The drafts are in [design/QUEST_DRAFTS.md](../design/QUEST_DRAFTS.md) §7. **7a Atlas' Lair is built** (2026-12-28, not
+playtested): the island and lair scenes by the soaring session (flow 60), the log entry `QUEST_REGIGIGAS` (id 91) here. It
+starts the moment the third Regi is caught (`JQCHECK_THREE_REGIS`), then follows `FLAG_JADE_ATLAS_CAVE_OPEN`, the wall's
+first reading (`AtlasLair_EventScript_QuestReadWall`), `FLAG_JADE_ATLAS_WALL_OPEN` and `FLAG_JADE_DEFEATED_REGIGIGAS`
+(caught or defeated). Test in `test/jade_quests.c`; capture `jade.py shot lair jade/tools/shot/lair_gigas.txt`.
+**7b The Forgotten Regis is built** (2026-12-29, not playtested): scenes by the soaring session (`src/jade_storm_cave.c`),
+the log entry `QUEST_REGI_FORGOTTEN` (id 92): starts on `FLAG_JADE_HEARD_FORGOTTEN_REGIS` (the small braille plate),
+stage 1 ends on `FLAG_JADE_STORM_CAVE_FOUND` (the lightning scene), stage 2 when the storm's hunt is over
+(`JQCHECK_FORGOTTEN_REGIS`: both caught; in a Nuzlocke run caught or defeated). Capture `jade.py shot storm jade/tools/shot/storm_cave.txt`.
+**7c Wings of the Seasons is built** (2026-12-29, not playtested): the birds in the air by the soaring session (G19-r,
+flow 60), the log entry `QUEST_LEGEND_BIRDS` (id 93, visible): from the first Hall of Fame, one stage that ends on
+`JQCHECK_THREE_BIRDS` (`JadeSoar_IsBirdDone` for all three: caught, or defeated in a Nuzlocke run; a Galarian Articuno
+doesn't count). The three in the log: `jade.py shot quests jade/tools/shot/quests_legends.txt`.
 
 ```mermaid
 flowchart TD
@@ -138,7 +150,9 @@ flowchart TD
     L0 --> LU["7d The Guardian of the Seas:<br/>a shadow under Sootopolis, Lugia in a trench, Lv70"]
 
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC,L0,LU todo
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class L0,LU todo
+    class B2,R0,RA,RP,RG,RB,RE,B1,C0,BC done
 ```
 
 ## Rogue reports that repeat (G19-l): built 2026-12-28, not playtested
@@ -199,6 +213,64 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class B4,VC,V1,V2,V3,V4,CH,TC,T1,T2,T3,T3b,TB,TR,TN,T4,T5,T6,FV,O1,O2,O3,O4,O5,O6 done
+```
+
+## Story scenes in the log (G19-g): built 2026-12-28, not playtested
+
+Zorua's meetings 2-8 and the Theta chapter were built before the quest log, so their scripts don't call `quest_*`. Their
+entries (`QUEST_ZORUA_2`..`_8`, Side; `QUEST_JADE_THETA_1`..`_4`, Main, titled as in QUEST_DRAFTS §4/§5) only read the
+story vars, `VAR_JADE_ROGUE_ZORUA` and `VAR_JADE_THETA`. Tests in `test/jade_quests.c`; capture `jade.py shot quests
+jade/tools/shot/quests_story.txt`.
+
+```mermaid
+flowchart TD
+    ZV["VAR_JADE_ROGUE_ZORUA"] --> Z2["2 The Kadabra's spoon: open from SPOON (5) until KADABRA (6)"]
+    ZV --> ZD["3, 5, 6, 7: logged DONE as each scene sets its stage<br/>(NET 7, SHELLY 10, FAIR 11, STANDIN 12)"]
+    ZV --> Z4{"4 The second COZMO (optional)"}
+    Z4 -->|"var is VISION/STAR (8/9),<br/>or its Star Piece was taken"| Z4d["logged DONE"]
+    Z4 -->|"skipped: NET straight to SHELLY"| Z4n["never shown"]
+    ZV --> Z8["8 It chooses you: from WAITING (13), open only while<br/>Zorua waits by the PC; DONE at JOINED (14)"]
+    TV["VAR_JADE_THETA"] --> T1q["1 Falling stars (1-4): meet Cozmo, the sample, bring it back"]
+    T1q --> T2q["2 Written in the stars (4-7): the Director, wait for the call, the briefing"]
+    T2q --> T3q["3 The Dragon Lord (7-9): Zinnia, then the ride and the meteor<br/>(one stage: the game has none between)"]
+    T3q --> T4q["4 A distant roar (10-11): Rayquaza on the summit"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class Z2,ZD,Z4,Z4d,Z4n,Z8,T1q,T2q,T3q,T4q done
+```
+
+An existing save past these scenes gets their "QUEST COMPLETE" pop-ups once, at the next update (the catch-up is silent
+only for saves from before the log).
+
+## The quest givers' quests (G25-d, G25-e): built 2026-12-28, not playtested
+
+The five people placed for quests (QUEST_DRAFTS §6) now give them. Scripts `data/scripts/jade_givers.inc`, code
+`src/jade_givers.c` (the sketch check, a walk builder, two step triggers chained after the rogue reports'). Each quest
+keeps its progress in its stage; flags `0xB3F`-`0xB38` hold what a stage can't. Boot `play --givers`; captures
+`jade.py shot givers jade/tools/shot/givers_hiding.txt` (also `_sketch`, `_openball`, `_openball_home`, `_bottles`, `_wave`).
+Tests in `test/jade_quests.c`.
+
+```mermaid
+flowchart TD
+    H0["Still hiding: the boy on Route 101 (after the first Pokémon)"] --> H1["Oldale: his friend forgot the game, runs off"]
+    H1 --> H2["back within 3 tiles of the boy: FOUND YOU!<br/>Smoke Ball, both leave"]
+    S0["The pond sketchbook (Request): the girl at Route 102's pond"] --> S1["show today's page's Pokémon, any of its family, not an Egg<br/>one page a day (daily flag): Net Ball / Dive Ball"]
+    S1 --> S2["page 12 (LUVDISC, needs a free party slot): SMEARGLE Egg"]
+    O0["The ball that wouldn't close: Rustboro engineer (badge 1)"] --> O1["three pebbles on Route 116"]
+    O1 --> O2{"the old Nosepass by its ball"}
+    O2 -->|"take it home"| O3["it waits in the engineer's house"]
+    O2 -->|"let it choose"| O4["Nosepass Lv18 joins, Hard Stone<br/>(a gift: Nuzlocke rule P-2)"]
+    O3 --> O5["engineer: Fire, Water or Thunder Stone"]
+    O4 --> O5
+    B0["Letters in bottles: old woman, Slateport"] --> B1["bottles on Dewford, Route 109, Route 104 (Letters No. 1-3)"]
+    B1 --> B2["read in order: Mystic Water; her brother in Pacifidlog"]
+    B2 --> B3["he writes back (Letter No. 5): 3 Rare Candies"]
+    W0["The wave that went back: the hermit (Route 118's hidden channel)"] --> W1["the islet at night: a Wailord swims against the tide, dives"]
+    W1 --> W2["the hidden channel: a Wailmer stuck in rocks; Strength (inherent) frees it"]
+    W2 --> W3["hermit: Splash Plate. After that, a Big Pearl on the islet at night"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class H0,H1,H2,S0,S1,S2,O0,O1,O2,O3,O4,O5,B0,B1,B2,B3,W0,W1,W2,W3 done
 ```
 
 ## The Weather Tail (G19-n): built 2026-12-28, not playtested

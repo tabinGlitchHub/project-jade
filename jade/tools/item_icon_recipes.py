@@ -162,3 +162,59 @@ def incubator():
     icon.solid(rect(5, 18, 18, 18), YELLOW[2])  # the warm glow strip
     icon.solid(rect(3, 16, 20, 16), STEEL[1])   # the dome's metal rim
     return icon.image()
+
+
+# Letters in bottles (G25-d): sea-glass tints (dark, base, light) and the paper.
+SEA_GLASS = {
+    1: ((48, 112, 80), (104, 176, 128), (184, 232, 192)),   # green
+    2: ((56, 96, 152), (112, 160, 208), (192, 224, 248)),   # blue
+    3: ((144, 96, 40), (208, 152, 72), (240, 208, 136)),    # amber
+}
+PAPER = ((200, 184, 144), (240, 232, 200), (255, 255, 240))
+INK = (64, 48, 40)
+DIGITS = {1: ["010", "110", "010", "010", "111"], 2: ["110", "001", "010", "100", "111"],
+          3: ["110", "001", "010", "001", "110"], 5: ["111", "100", "110", "001", "110"]}
+
+
+def _digit(icon, n, x0, y0):
+    icon.solid({(x0 + x, y0 + y) for y, row in enumerate(DIGITS[n]) for x, c in enumerate(row) if c == "1"}, INK)
+
+
+def _bottle_letter(n):
+    icon = Icon()
+    body = rrect(5, 9, 18, 22, 4)
+    icon.shade(body, SEA_GLASS[n])
+    icon.shade(rect(9, 4, 14, 9), SEA_GLASS[n])
+    icon.shade(rrect(9, 1, 14, 4, 1), CORK)
+    paper = rrect(9, 11, 14, 20, 1)
+    icon.shade(paper, PAPER)
+    _digit(icon, n, 10, 13)
+    icon.solid({(7, 12), (7, 13), (7, 14), (8, 11)}, SEA_GLASS[n][2])  # the glass's glint
+    return icon.image()
+
+
+def bottle_letter_1():
+    """Letter No. 1 (G25-d): a green sea-glass bottle, corked, a rolled letter with a 1 inside."""
+    return _bottle_letter(1)
+
+
+def bottle_letter_2():
+    """Letter No. 2 (G25-d): the same in blue glass, a 2 on the letter."""
+    return _bottle_letter(2)
+
+
+def bottle_letter_3():
+    """Letter No. 3 (G25-d): the same in amber glass, a 3 on the letter."""
+    return _bottle_letter(3)
+
+
+def brothers_letter():
+    """Letter No. 5 (G25-d): the brother's new letter, a cream envelope with a red wax seal and a 5."""
+    icon = Icon()
+    env = rect(2, 6, 21, 19)
+    icon.shade(env, PAPER)
+    flap = {(x, y) for x in range(2, 22) for y in range(6, 14) if y - 6 <= min(x - 2, 21 - x) * 7 // 10}
+    icon.solid({(x, y) for (x, y) in flap if (x, y + 1) not in flap or y == 13}, PAPER[0])
+    icon.shade(ell(9, 10, 14, 15), RED)
+    _digit(icon, 5, 16, 13)
+    return icon.image()
