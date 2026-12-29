@@ -1,9 +1,9 @@
 # Triple battles (goal 28)
 
 Black & White triple battles: three Pokémon a side, for a handful of trainers and a few grass patches (ROADMAP G28-a to d).
-Upstream (pokeemerald-expansion) has none, so this is engine work. It is built on the branch `triple-battles`, in its own
-folder (`project-jade-triple`) with its own WSL copy (`JADE_WSL_SRC=/root/jade-build-triple/pokeemerald`), and merged into
-`main` once singles and doubles pass the full suite.
+Upstream (pokeemerald-expansion) has none, so this is engine work. It was built on the branch `triple-battles` in a second
+folder with its own WSL copy and merged into `main` on 2026-12-28 (6906c284c6); the folder, the WSL copy and the local branch
+were removed on 2026-12-29, when the project went back to one session.
 
 ## 1. Positions
 
