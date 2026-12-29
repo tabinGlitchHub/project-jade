@@ -7,6 +7,7 @@
 #include "fieldmap.h"
 #include "item.h"
 #include "item_menu.h"
+#include "jade_season.h"
 #include "main.h"
 #include "random.h"
 #include "script_pokemon_util.h"
@@ -23,6 +24,8 @@ static u8 CalcBerryYield(struct BerryTree *tree);
 static u32 GetBerryTreeAge(u8 id, u8 stage);
 static u8 GetBerryCountByBerryTreeId(u8 id);
 static u16 GetStageDurationByBerryType(u8);
+static u16 GetSeasonStageDuration(u8);
+static u8 GetSeasonBerryYield(struct BerryTree *tree);
 static u8 GetDrainRateByBerryType(u8);
 static u8 GetWaterBonusByBerryType(u8);
 static u8 GetWeedingBonusByBerryType(u8);
@@ -2462,7 +2465,7 @@ bool32 BerryTreeGrow(struct BerryTree *tree)
             tree->stage++;
         break;
     case BERRY_STAGE_BUDDING:
-        tree->berryYield = CalcBerryYield(tree);
+        tree->berryYield = GetSeasonBerryYield(tree); // Project Jade (G27-h): more in its season
         tree->stage = BERRY_STAGE_BERRIES;
         break;
     case BERRY_STAGE_BERRIES:
@@ -2563,7 +2566,7 @@ void BerryTreeTimeUpdate(s32 minutes)
                         break;
                     }
                     time -= tree->minutesUntilNextStage;
-                    tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(tree->berry), tree->mulch, tree->stage);
+                    tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetSeasonStageDuration(tree->berry), tree->mulch, tree->stage);
                     if (!BerryTreeGrow(tree))
                         break;
                     if (tree->stage == BERRY_STAGE_BERRIES)
@@ -2579,7 +2582,7 @@ void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
     struct BerryTree *tree = GetBerryTreeInfo(id);
 
     tree->berry = berry;
-    tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(berry), tree->mulch, stage);
+    tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetSeasonStageDuration(berry), tree->mulch, stage);
     tree->stage = stage;
     tree->moistureLevel = 100;
     if (OW_BERRY_ALWAYS_WATERABLE)
@@ -2593,8 +2596,10 @@ void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
     }
     else if (stage == BERRY_STAGE_BERRIES)
     {
-        tree->berryYield = CalcBerryYield(tree);
-        tree->minutesUntilNextStage *= ((tree->mulch == ITEM_TO_MULCH(ITEM_STABLE_MULCH)) ? 6 : 4);
+        tree->berryYield = GetSeasonBerryYield(tree);
+        // How long ripe Berries stay is not shortened by the season.
+        tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(berry), tree->mulch, stage)
+                                    * ((tree->mulch == ITEM_TO_MULCH(ITEM_STABLE_MULCH)) ? 6 : 4);
     }
 
     // Stop growth, to keep tree at this stage until the player has seen it
@@ -2718,6 +2723,19 @@ static u8 GetBerryCountByBerryTreeId(u8 id)
 static u16 GetStageDurationByBerryType(u8 berry)
 {
     return GetBerryInfo(berry)->growthDuration * 60 / (OW_BERRY_SIX_STAGES ? 6 : 4);
+}
+
+// Project Jade (G27-h): in a Berry's favourite season its stages take a quarter less time
+// and it gives half as many Berries again, rounded up (jade_season.c).
+static u16 GetSeasonStageDuration(u8 berry)
+{
+    return JadeSeason_GetBerryStageMinutes(GetStageDurationByBerryType(berry), GetBerryInfo(berry)->color);
+}
+
+static u8 GetSeasonBerryYield(struct BerryTree *tree)
+{
+    u32 yield = JadeSeason_GetBerryYield(CalcBerryYield(tree), GetBerryInfo(tree->berry)->color);
+    return min(yield, 31); // berryYield has 5 bits
 }
 
 static u8 GetDrainRateByBerryType(u8 berry)

@@ -1,0 +1,13 @@
+# Seasons stage 6 (G27-h): the Berry tag with its favourite season. Boot `bag`: Cheri, Pecha, Rawst, Oran first.
+0 bag POCKET_BERRIES
+90 key A
+130 dump m_menu
+140 key A
+230 dump t1_cheri
+240 key DPAD_DOWN
+300 dump t2_pecha
+310 key DPAD_DOWN
+370 dump t3_rawst
+380 key DPAD_DOWN
+440 dump t4_oran
+450 exit

@@ -285,8 +285,23 @@ The user asked for four quests to be drafted now and built once the mechanics ex
   2-vs-1 and link battles. Two sessions building at once break each other's link: check nothing runs in `/root/jade-build` first.
 - **Weather on screen in battle (G26-e, same day, flow 95 §11):** rain, snow, hail, sand and wind particles all battle long, sun and fog
   tint the background; the weather icon and the turn's weather animations are gone. Not playtested.
-- **Seasons (goal 27, same day, flow 45):** stages 1 to 5 built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds, wild Pokémon per season with Spring/Autumn/Winter tabs in the placer, G27-g), not playtested.
-- **Next:** seasons stage 6: Berries' favourite seasons.
+- **Seasons (goal 27, same day, flow 45):** all six stages built (when they change, colours, tiles, things in the air, frozen ponds with ice fishing, weather and battle backgrounds, wild Pokémon per season with Spring/Autumn/Winter tabs in the placer G27-g, Berries' favourite seasons G27-h), not playtested.
+- **Goal 28, triple battles (in progress):** choices G28-a to g made (ROADMAP). Engine work is on the branch `triple-battles` in a
+  separate clone, `C:\Users\tabin\MyProjects\project-jade-triple` (origin = this repo), with its own WSL copy. Build there with
+  `MSYS2_ENV_CONV_EXCL=JADE_WSL_SRC JADE_WSL_SRC=/root/jade-build-triple/pokeemerald ~/AppData/Local/Python/bin/python.exe jade/tools/jade.py build`
+  (Git Bash; the first variable stops it rewriting the path). Design and steps: that branch's `jade/docs/flows/25-triple-battles.md`.
+  **Steps 1-5 built and merged into main 2026-12-28 (6906c284c6, pushed; full suite 6067 passed, 0 failed)** (flow 25 §4-§9): engine core; moves and abilities (reach,
+  spread moves, allies, no Shift G28-e); the screen (rails of short cards G28-f, out-of-reach targets dimmed G28-g, pop-ups,
+  "Go! X, Y and Z!"); the AI (aims within reach, plans with the ally next to it); content: triple trainers (G28-h, fewer
+  than 3 usable Pokémon gives a double or single), dark grass patches on Routes 110, 121, 119 (G28-i), balls refused while
+  more than one foe stands, `play --triple`. `test/jade_triple.c` has 21 tests. Screen checks: `jade.py shot holiday
+  jade/tools/shot/triple.txt` and `jade.py shot triple jade/tools/shot/triple_wild.txt` (with the two variables above, plus
+  `JADE_SHOT_TREE=/root/jade-shot-triple` and `MSYS2_ENV_CONV_EXCL="JADE_WSL_SRC;JADE_SHOT_TREE"`: other sessions shoot in
+  /root/jade-shot, and sharing it once deleted a running shot). Sprite memory is nearly full in a triple battle: count tiles before adding sprites (§7).
+  `play --triple` is boot 42 (main took 39 for `--woods`). Next: the user playtests `play --triple`. Still open: the AI's "both
+  foes" checks ignore the foes' middle; trainer slide-ins for middles. The branch changes map.bin of Routes 110, 119, 121, the general tileset
+  and jade.py: expect merge work where main changed them too. In the clone, `git diff` once
+  showed `tools/` files changed in line endings only (CRLF); `git checkout -- tools/` put them back.
 
 ## Session 2026-12-27 (parallel session): soar kit for Claude Design's second attempt at the soaring map (G13-h); committed and pushed
 

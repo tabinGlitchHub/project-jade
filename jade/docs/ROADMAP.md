@@ -1211,7 +1211,7 @@ Third round, waiting for the choice (`py -X utf8 jade/tools/hpbox_dex.py`): D1 t
 type ribbons), D3 the scanner (one-colour screen that turns amber, then red). **Chosen: D2, with the types moved from the edge into the notch at the top right, merged seamlessly**
 (`page` in that tool), on calmed type colours. Built the same day: `src/jade_healthbox.c`.
 
-### 27. Seasons (asked 2026-12-27; stages 1 to 5 of 6 built, flow 45)
+### 27. Seasons (asked 2026-12-27; all 6 stages built, not playtested; flow 45)
 
 User: a seasons feature; it would need palette swaps, or perhaps new sprites or replacements.
 
@@ -1222,9 +1222,9 @@ Look (G27-b): "B", new colours plus new tiles: mixed pink, red and gold trees, s
 the air. Summer is Emerald's own look. Mock-ups: `jade/tools/seasons_mock.py` -> `out/seasons_mock/` (`town.png`, `route.png`).
 
 Seasons also change (G27-c) wild Pokémon, weather, small ponds (frozen in winter: walkable, with shortcuts; sea and
-story routes stay water) and Berries (a favourite season each). Stages 1 to 5 (when they change, colours, tiles, frozen ponds, weather, wild Pokémon: G27-g) are built, 2026-12-27; the stages are in flow 45. DAY TINT tints on top of the season.
+story routes stay water) and Berries (a favourite season each). All six stages (when they change, colours, tiles, frozen ponds, weather, wild Pokémon G27-g, Berries G27-h) are built, 2026-12-27; the stages are in flow 45. DAY TINT tints on top of the season.
 
-### 28. Triple battles (asked 2026-12-27; steps 1 to 5 built on branch `triple-battles`, flow 25)
+### 28. Triple battles (asked 2026-12-27; steps 1 to 5 built, merged into main 2026-12-28, flow 25)
 
 User: "a triple battle engine upgrade like in Black & White; only a handful of trainers will do triple battles and a handful of wild
 encounters that are triple encounters". The expansion has no triple battles (Emerald's engine is built for at most two Pokémon a side),
@@ -1397,6 +1397,7 @@ Content waiting for it: the Thousand-Year Tree's Nuzleaf gang (G19-m) is a wild 
 | G27-f | Seasonal weather | User, 2026-12-27: about 1 in 3 on clear routes. Spring rain and morning fog, summer harsh sun, autumn rain, thunderstorms and fog, winter snow and overcast skies; no terrains from any of them. Wild battles and everyday trainers start in it; Leaders, rivals and other bosses only get the season's background, outdoors. Desert, ash, Mt. Pyre, Routes 119, 120, 123 and story weather keep their own. |
 | G27-g | Wild Pokémon per season | User, 2026-12-27: summer is Emerald's own tables. Spring, autumn and winter swap some grass and Surf species per route (the suggested lists: 18, 17 and 23 swaps), same slots, chances and levels; fishing and Rock Smash never change. The user tweaks them in the placer's season tabs (`wild_seasons` in placements.json). |
 | G28-a | Triple battle rules | User, 2026-12-27: full Black & White rules. An edge Pokémon reaches the foes in front of it and in the middle; only "any target" moves reach the far edge; spread moves hit neighbours only; the middle Pokémon reaches everyone; Shift moves an edge Pokémon to the middle. |
+| G27-h | Berries' favourite seasons | User, 2026-12-27: by ORAS colour, pink = spring, green = summer, red and yellow = autumn, blue = winter. In its season a tree grows about a quarter faster and gives half as many Berries again (rounded up); other seasons as before. |
 | G28-b | Catching in wild triples | User, 2026-12-27: no Poké Ball until one wild Pokémon is left (as B/W wild doubles, X/Y hordes). |
 | G28-c | How wild triples start | User, 2026-12-27: special grass patches placed on the map always start a triple battle (like B/W's dark grass gives doubles). |
 | G28-e | No Shift | User, 2026-12-28: step 2 is built without Shift (an edge Pokémon swapping with the middle). |

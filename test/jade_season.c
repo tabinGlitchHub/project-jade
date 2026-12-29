@@ -13,6 +13,10 @@
 #include "field_weather.h"
 #include "constants/trainers.h"
 #include "wild_encounter.h"
+#include "berry.h"
+#include "constants/berry.h"
+#include "constants/items.h"
+#include "item.h"
 
 // Project Jade, goal 27: when seasons change.
 
@@ -253,4 +257,50 @@ TEST("Seasons: Route 101's Wurmple are Swinub in winter, and summer keeps Emeral
     gMapHeader = header;
     EXPECT_EQ(here, expected);
     EXPECT_EQ(at, expected);
+}
+
+// Stage 6 (G27-h): Berries' favourite seasons.
+static void SetSeason(enum JadeSeason season)
+{
+    SetBadges(0);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+    gSaveBlock2Ptr->jadeSeasonBase = season + 1;
+}
+
+TEST("Seasons: each Berry's colour gives its favourite season")
+{
+    EXPECT_EQ(JadeSeason_GetBerrySeason(GetBerryInfo(ItemIdToBerryType(ITEM_PECHA_BERRY))->color), JADE_SPRING);
+    EXPECT_EQ(JadeSeason_GetBerrySeason(GetBerryInfo(ItemIdToBerryType(ITEM_RAWST_BERRY))->color), JADE_SUMMER);
+    EXPECT_EQ(JadeSeason_GetBerrySeason(GetBerryInfo(ItemIdToBerryType(ITEM_CHERI_BERRY))->color), JADE_AUTUMN);
+    EXPECT_EQ(JadeSeason_GetBerrySeason(GetBerryInfo(ItemIdToBerryType(ITEM_SITRUS_BERRY))->color), JADE_AUTUMN);
+    EXPECT_EQ(JadeSeason_GetBerrySeason(GetBerryInfo(ItemIdToBerryType(ITEM_ORAN_BERRY))->color), JADE_WINTER);
+}
+
+TEST("Seasons: a Berry grows a quarter faster and gives half as many again in its season only")
+{
+    struct BerryTree *tree = GetBerryTreeInfo(1);
+    u32 berry = ItemIdToBerryType(ITEM_CHERI_BERRY); // red: autumn
+    u32 minutes, yield;
+
+    SetSeason(JADE_SUMMER);
+    PlantBerryTree(1, berry, BERRY_STAGE_PLANTED, TRUE);
+    minutes = tree->minutesUntilNextStage;
+    tree->stage = BERRY_STAGE_BUDDING;
+    tree->berryYield = 1;
+    BerryTreeGrow(tree);
+    yield = tree->berryYield;
+    EXPECT_EQ((u32)tree->stage, BERRY_STAGE_BERRIES);
+    EXPECT_GT(yield, 0);
+
+    SetSeason(JADE_AUTUMN);
+    PlantBerryTree(1, berry, BERRY_STAGE_PLANTED, TRUE);
+    EXPECT_EQ((u32)tree->minutesUntilNextStage, minutes - minutes / 4);
+    tree->stage = BERRY_STAGE_BUDDING;
+    tree->berryYield = 1;
+    BerryTreeGrow(tree);
+    EXPECT_EQ((u32)tree->berryYield, yield + (yield + 1) / 2);
+
+    SetSeason(JADE_WINTER);
+    PlantBerryTree(1, berry, BERRY_STAGE_PLANTED, TRUE);
+    EXPECT_EQ((u32)tree->minutesUntilNextStage, minutes);
 }

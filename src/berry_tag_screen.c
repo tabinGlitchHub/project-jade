@@ -26,17 +26,19 @@
 #include "item_menu_icons.h"
 #include "decompress.h"
 #include "international_string_util.h"
+#include "jade_season.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-// There are 4 windows used in berry tag screen.
+// There are 5 windows used in berry tag screen.
 enum
 {
     WIN_BERRY_NAME,
     WIN_SIZE_FIRM,
     WIN_DESC,
-    WIN_BERRY_TAG
+    WIN_BERRY_TAG,
+    WIN_SEASON, // Project Jade (G27-h): the Berry's favourite season, right of its name
 };
 
 struct BerryTagScreenStruct
@@ -138,6 +140,15 @@ static const struct WindowTemplate sWindowTemplates[] =
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 257,
+    },
+    [WIN_SEASON] = {
+        .bg = 1,
+        .tilemapLeft = 19,
+        .tilemapTop = 4,
+        .width = 10,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 273,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -416,6 +427,12 @@ static void PrintBerryNumberAndName(void)
     StringCopy(gStringVar2, berryInfo->name);
     StringExpandPlaceholders(gStringVar4, sText_NumberVar1Var2);
     PrintTextInBerryTagScreen(WIN_BERRY_NAME, gStringVar4, 0, 1, 0, 0);
+
+    // Project Jade (G27-h): "Best in Autumn", right-aligned on the name's line
+    FillWindowPixelBuffer(WIN_SEASON, PIXEL_FILL(0));
+    StringCopy(gStringVar1, JadeSeason_GetName(JadeSeason_GetBerrySeason(berryInfo->color)));
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Best in {STR_VAR_1}"));
+    PrintTextInBerryTagScreen(WIN_SEASON, gStringVar4, GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 80), 1, 0, 0);
 }
 
 static void PrintBerrySize(void)
