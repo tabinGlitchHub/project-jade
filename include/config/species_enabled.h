@@ -264,7 +264,7 @@
 #define P_FAMILY_STARLY                  TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_BIDOOF                  P_GEN_4_POKEMON
 #define P_FAMILY_KRICKETOT               P_GEN_4_POKEMON
-#define P_FAMILY_SHINX                   P_GEN_4_POKEMON
+#define P_FAMILY_SHINX                   TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_CRANIDOS                P_GEN_4_POKEMON
 #define P_FAMILY_SHIELDON                P_GEN_4_POKEMON
 #define P_FAMILY_BURMY                   P_GEN_4_POKEMON
@@ -280,8 +280,8 @@
 #define P_FAMILY_BRONZOR                 P_GEN_4_POKEMON
 #define P_FAMILY_CHATOT                  P_GEN_4_POKEMON
 #define P_FAMILY_SPIRITOMB               P_GEN_4_POKEMON
-#define P_FAMILY_GIBLE                   P_GEN_4_POKEMON
-#define P_FAMILY_RIOLU                   P_GEN_4_POKEMON
+#define P_FAMILY_GIBLE                   TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_RIOLU                   TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_HIPPOPOTAS              P_GEN_4_POKEMON
 #define P_FAMILY_SKORUPI                 P_GEN_4_POKEMON
 #define P_FAMILY_CROAGUNK                P_GEN_4_POKEMON
@@ -316,9 +316,9 @@
 #define P_FAMILY_MUNNA                   P_GEN_5_POKEMON
 #define P_FAMILY_PIDOVE                  TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_BLITZLE                 P_GEN_5_POKEMON
-#define P_FAMILY_ROGGENROLA              P_GEN_5_POKEMON
-#define P_FAMILY_WOOBAT                  P_GEN_5_POKEMON
-#define P_FAMILY_DRILBUR                 P_GEN_5_POKEMON
+#define P_FAMILY_ROGGENROLA              TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_WOOBAT                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_DRILBUR                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_AUDINO                  P_GEN_5_POKEMON
 #define P_FAMILY_TIMBURR                 P_GEN_5_POKEMON
 #define P_FAMILY_TYMPOLE                 P_GEN_5_POKEMON
@@ -327,9 +327,9 @@
 #define P_FAMILY_SEWADDLE                P_GEN_5_POKEMON
 #define P_FAMILY_VENIPEDE                P_GEN_5_POKEMON
 #define P_FAMILY_COTTONEE                P_GEN_5_POKEMON
-#define P_FAMILY_PETILIL                 P_GEN_5_POKEMON
+#define P_FAMILY_PETILIL                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_BASCULIN                P_GEN_5_POKEMON
-#define P_FAMILY_SANDILE                 P_GEN_5_POKEMON
+#define P_FAMILY_SANDILE                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_DARUMAKA                P_GEN_5_POKEMON
 #define P_FAMILY_MARACTUS                P_GEN_5_POKEMON
 #define P_FAMILY_DWEBBLE                 P_GEN_5_POKEMON
@@ -345,25 +345,25 @@
 #define P_FAMILY_SOLOSIS                 P_GEN_5_POKEMON
 #define P_FAMILY_DUCKLETT                P_GEN_5_POKEMON
 #define P_FAMILY_VANILLITE               P_GEN_5_POKEMON
-#define P_FAMILY_DEERLING                P_GEN_5_POKEMON
+#define P_FAMILY_DEERLING                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_EMOLGA                  P_GEN_5_POKEMON
 #define P_FAMILY_KARRABLAST              P_GEN_5_POKEMON
-#define P_FAMILY_FOONGUS                 P_GEN_5_POKEMON
-#define P_FAMILY_FRILLISH                P_GEN_5_POKEMON
-#define P_FAMILY_ALOMOMOLA               P_GEN_5_POKEMON
+#define P_FAMILY_FOONGUS                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_FRILLISH                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_ALOMOMOLA               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_JOLTIK                  P_GEN_5_POKEMON
 #define P_FAMILY_FERROSEED               P_GEN_5_POKEMON
 #define P_FAMILY_KLINK                   P_GEN_5_POKEMON
 #define P_FAMILY_TYNAMO                  P_GEN_5_POKEMON
 #define P_FAMILY_ELGYEM                  P_GEN_5_POKEMON
 #define P_FAMILY_LITWICK                 P_GEN_5_POKEMON
-#define P_FAMILY_AXEW                    P_GEN_5_POKEMON
+#define P_FAMILY_AXEW                    TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_CUBCHOO                 P_GEN_5_POKEMON
 #define P_FAMILY_CRYOGONAL               P_GEN_5_POKEMON
 #define P_FAMILY_SHELMET                 P_GEN_5_POKEMON
 #define P_FAMILY_STUNFISK                P_GEN_5_POKEMON
 #define P_FAMILY_MIENFOO                 P_GEN_5_POKEMON
-#define P_FAMILY_DRUDDIGON               P_GEN_5_POKEMON
+#define P_FAMILY_DRUDDIGON               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_GOLETT                  P_GEN_5_POKEMON
 #define P_FAMILY_PAWNIARD                P_GEN_5_POKEMON
 #define P_FAMILY_BOUFFALANT              P_GEN_5_POKEMON
@@ -372,7 +372,7 @@
 #define P_FAMILY_HEATMOR                 P_GEN_5_POKEMON
 #define P_FAMILY_DURANT                  P_GEN_5_POKEMON
 #define P_FAMILY_DEINO                   P_GEN_5_POKEMON
-#define P_FAMILY_LARVESTA                P_GEN_5_POKEMON
+#define P_FAMILY_LARVESTA                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_COBALION                P_GEN_5_POKEMON
 #define P_FAMILY_TERRAKION               P_GEN_5_POKEMON
 #define P_FAMILY_VIRIZION                P_GEN_5_POKEMON
@@ -392,7 +392,7 @@
 #define P_FAMILY_BUNNELBY                P_GEN_6_POKEMON
 #define P_FAMILY_FLETCHLING              TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_SCATTERBUG              P_GEN_6_POKEMON
-#define P_FAMILY_LITLEO                  P_GEN_6_POKEMON
+#define P_FAMILY_LITLEO                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_FLABEBE                 P_GEN_6_POKEMON
 #define P_FAMILY_SKIDDO                  P_GEN_6_POKEMON
 #define P_FAMILY_PANCHAM                 P_GEN_6_POKEMON
@@ -402,20 +402,20 @@
 #define P_FAMILY_SPRITZEE                P_GEN_6_POKEMON
 #define P_FAMILY_SWIRLIX                 P_GEN_6_POKEMON
 #define P_FAMILY_INKAY                   P_GEN_6_POKEMON
-#define P_FAMILY_BINACLE                 P_GEN_6_POKEMON
-#define P_FAMILY_SKRELP                  P_GEN_6_POKEMON
-#define P_FAMILY_CLAUNCHER               P_GEN_6_POKEMON
+#define P_FAMILY_BINACLE                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_SKRELP                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_CLAUNCHER               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_HELIOPTILE              P_GEN_6_POKEMON
 #define P_FAMILY_TYRUNT                  P_GEN_6_POKEMON
 #define P_FAMILY_AMAURA                  P_GEN_6_POKEMON
 #define P_FAMILY_HAWLUCHA                TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_DEDENNE                 P_GEN_6_POKEMON
-#define P_FAMILY_CARBINK                 P_GEN_6_POKEMON
+#define P_FAMILY_CARBINK                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_GOOMY                   P_GEN_6_POKEMON
 #define P_FAMILY_KLEFKI                  P_GEN_6_POKEMON
-#define P_FAMILY_PHANTUMP                P_GEN_6_POKEMON
-#define P_FAMILY_PUMPKABOO               P_GEN_6_POKEMON
-#define P_FAMILY_BERGMITE                P_GEN_6_POKEMON
+#define P_FAMILY_PHANTUMP                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_PUMPKABOO               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
+#define P_FAMILY_BERGMITE                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_NOIBAT                  TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_XERNEAS                 P_GEN_6_POKEMON
 #define P_FAMILY_YVELTAL                 P_GEN_6_POKEMON
@@ -433,20 +433,20 @@
 #define P_FAMILY_CRABRAWLER              P_GEN_7_POKEMON
 #define P_FAMILY_ORICORIO                P_GEN_7_POKEMON
 #define P_FAMILY_CUTIEFLY                P_GEN_7_POKEMON
-#define P_FAMILY_ROCKRUFF                P_GEN_7_POKEMON
+#define P_FAMILY_ROCKRUFF                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_WISHIWASHI              P_GEN_7_POKEMON
-#define P_FAMILY_MAREANIE                P_GEN_7_POKEMON
+#define P_FAMILY_MAREANIE                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_MUDBRAY                 P_GEN_7_POKEMON
 #define P_FAMILY_DEWPIDER                P_GEN_7_POKEMON
-#define P_FAMILY_FOMANTIS                P_GEN_7_POKEMON
+#define P_FAMILY_FOMANTIS                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_MORELULL                P_GEN_7_POKEMON
-#define P_FAMILY_SALANDIT                P_GEN_7_POKEMON
+#define P_FAMILY_SALANDIT                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_STUFFUL                 P_GEN_7_POKEMON
 #define P_FAMILY_BOUNSWEET               P_GEN_7_POKEMON
 #define P_FAMILY_COMFEY                  P_GEN_7_POKEMON
 #define P_FAMILY_ORANGURU                P_GEN_7_POKEMON
 #define P_FAMILY_PASSIMIAN               P_GEN_7_POKEMON
-#define P_FAMILY_WIMPOD                  P_GEN_7_POKEMON
+#define P_FAMILY_WIMPOD                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_SANDYGAST               P_GEN_7_POKEMON
 #define P_FAMILY_PYUKUMUKU               P_GEN_7_POKEMON
 #define P_FAMILY_TYPE_NULL               P_GEN_7_POKEMON

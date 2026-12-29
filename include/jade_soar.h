@@ -66,4 +66,10 @@ bool32 JadeSoar_IsCloudBattle(void);
 void JadeSoar_SetCloudBattle(u32 mapsec);             // for tests: MAPSEC_NONE = none
 void JadeSoar_DebugCloudSoon(void);                   // play --clouds: the first cloud at once, just ahead
 
+// G13-f: the Mirage spots' places on the soaring map (src/data/jade_soar_spots.h); include/jade_mirage.h has the rest.
+u32 JadeSoar_CountMirages(void);
+void JadeSoar_GetMiragePos(u32 i, s32 *px, s32 *py);  // the island's middle, soaring-map pixels
+u32 JadeSoar_GetMirageType(u32 i);                    // JADE_MIRAGE_*
+s32 JadeSoar_GetMirageSpot(void);                     // the spot number today's island has for JadeSoar_SpotAt and the rest
+
 #endif // GUARD_JADE_SOAR_H

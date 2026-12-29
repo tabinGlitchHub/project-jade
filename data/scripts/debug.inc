@@ -1367,6 +1367,37 @@ Debug_EventScript_JadeCloudsTest::
 	release
 	end
 
+@ Project Jade (G13-f): `jade.py play --mirage`. The clouds boot's save; the boot asks which type's Mirage spot is out today
+@ (the one nearest Ever Grande of each type). Soar to it, land, and meet its Pokémon at the champion's levels.
+Debug_EventScript_JadeMirageTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	setvar VAR_0x8004, 23 @ island, east of Shoal Cave
+	msgbox Debug_Text_JadeMirageIsland, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 10 @ forest, east of Mossdeep
+	msgbox Debug_Text_JadeMirageForest, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 26 @ mountain, south-east
+	msgbox Debug_Text_JadeMirageMountain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
+	setvar VAR_0x8004, 4 @ cave, south-east
+Debug_EventScript_JadeMirageDone::
+	callnative Debug_JadeMirageSpot
+	release
+	end
+
+Debug_Text_JadeMirageIsland:
+	.string "Today's MIRAGE spot: the ISLAND,\neast of SHOAL CAVE?$"
+
+Debug_Text_JadeMirageForest:
+	.string "The FOREST, east of MOSSDEEP?$"
+
+Debug_Text_JadeMirageMountain:
+	.string "The MOUNTAIN, south-east?\n(NO: the CAVE, south-east)$"
+
 @ Project Jade (G19-s): `jade.py play --lugia`. Underwater Route 126 as champion outside a Nuzlocke run, the three soaring
 @ birds caught (src/jade_dev.c), Swampert with Surf and Dive, Ultra Balls. Lugia's shadow passes as the map opens.
 Debug_EventScript_JadeLugiaTest::

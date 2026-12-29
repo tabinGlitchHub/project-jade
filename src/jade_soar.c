@@ -20,6 +20,7 @@
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "jade_lugia.h"
+#include "jade_mirage.h"
 #include "jade_season.h"
 #include "jade_soar.h"
 #include "main.h"
@@ -85,6 +86,12 @@ struct JadeSoarRouteFlag
     u16 flag;
 };
 
+struct JadeSoarMirage      // G13-f
+{
+    s16 x, y;               // soaring-map pixels: the island's middle
+    u8 type;                // JADE_MIRAGE_*
+};
+
 #include "data/jade_soar_spots.h"
 
 // G19-r (B1, QUEST_DRAFTS 7c): the Kanto birds circle their landmarks, each in its season, from the first Hall of
@@ -141,6 +148,10 @@ static const u16 sSoarPalettes_Winter[] = INCBIN_U16("graphics/jade_soar/palette
 static const u32 sSkyIsleGfx[] = INCBIN_U32("graphics/jade_soar/sky_isle.bin");
 static const u16 sSkyIslePalettes[] = INCBIN_U16("graphics/jade_soar/sky_isle_palettes.bin");
 static const u8 sSoarBounds[] = INCBIN_U8("graphics/jade_soar/bounds.bin");
+// Today's Mirage spot (G13-f): a 128x128 island in four 64x64 sprites, a picture and 16 colours per type and season
+// (jade/tools/soar_mirage_gfx.py; type after type, spring to winter in each).
+static const u32 sMirageGfx[] = INCBIN_U32("graphics/jade_soar/mirage.bin");
+static const u16 sMiragePalettes[] = INCBIN_U16("graphics/jade_soar/mirage_palettes.bin");
 
 struct SoarPicture
 {
@@ -191,6 +202,8 @@ extern const u16 gObjectEventPal_May[];
 #define TAG_BIRD     0x7A14
 #define TAG_BIRD_SHADOW 0x7A15
 #define TAG_CLOUD    0x7A16
+#define TAG_MIRAGE   0x7A17
+#define MIRAGE_RADIUS 28 // pixels from the island's middle: over it (7 metatiles, soarmap.py MIRAGE_RADIUS)
 #define SKY_ISLE_SIZE (128 * 128 / 2) // bytes of one season's picture
 
 enum {
@@ -226,6 +239,8 @@ struct SoarState
     s16 landSpot;
     u8 mountSpriteId, riderSpriteId;
     u8 skyIsleSpriteIds[4];
+    u8 mirageSpriteIds[4];
+    s8 mirage;              // today's Mirage spot, or -1
     u8 birdSpriteId, birdShadowSpriteId; // MAX_SPRITES when no bird flies here this season
     u8 cloudSpriteId, cloudShadowSpriteId; // G13-j
     bool8 cloudOut;
@@ -398,6 +413,17 @@ static const struct SpriteTemplate sSkyIsleTemplate =
     .callback = SpriteCallbackDummy,
 };
 
+static const struct SpriteTemplate sMirageTemplate =
+{
+    .tileTag = TAG_MIRAGE,
+    .paletteTag = TAG_MIRAGE,
+    .oam = &sOam64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
 static const struct SpriteTemplate sBirdTemplate =
 {
     .tileTag = TAG_BIRD,
@@ -484,6 +510,59 @@ u32 JadeSoar_NumSpots(void)
     return ARRAY_COUNT(sJadeSoarSpots);
 }
 
+// ------------------------------------------------------------------ the Mirage spots (G13-f)
+// Today's island is one more spot after the table's, JADE_SOAR_MIRAGE_SPOT: a place to land on like the others, named after its
+// type's map, with no marker (the island itself shows it) and no visited flag.
+#define MIRAGE_SPOT ((s32)ARRAY_COUNT(sJadeSoarSpots))
+
+static EWRAM_DATA struct JadeSoarSpot sMirageSpot = {0};
+
+u32 JadeSoar_CountMirages(void)
+{
+    return ARRAY_COUNT(sJadeSoarMirages);
+}
+
+void JadeSoar_GetMiragePos(u32 i, s32 *px, s32 *py)
+{
+    *px = sJadeSoarMirages[i].x;
+    *py = sJadeSoarMirages[i].y;
+}
+
+u32 JadeSoar_GetMirageType(u32 i)
+{
+    return sJadeSoarMirages[i].type;
+}
+
+s32 JadeSoar_GetMirageSpot(void)
+{
+    return MIRAGE_SPOT;
+}
+
+static const struct JadeSoarSpot *GetSpot(s32 spot)
+{
+    static const u8 *const sNames[JADE_MIRAGE_TYPES] =
+    {
+        [JADE_MIRAGE_CAVE] = COMPOUND_STRING("MIRAGE CAVE"),
+        [JADE_MIRAGE_FOREST] = COMPOUND_STRING("MIRAGE FOREST"),
+        [JADE_MIRAGE_ISLAND] = COMPOUND_STRING("MIRAGE ISLAND"),
+        [JADE_MIRAGE_MOUNTAIN] = COMPOUND_STRING("MIRAGE MOUNTAIN"),
+    };
+    s32 today;
+    u32 type;
+
+    if (spot != MIRAGE_SPOT)
+        return &sJadeSoarSpots[spot];
+    today = JadeMirage_GetTodaysSpot();
+    type = sJadeSoarMirages[today].type;
+    sMirageSpot.x = sJadeSoarMirages[today].x;
+    sMirageSpot.y = sJadeSoarMirages[today].y;
+    sMirageSpot.kind = JADE_SOAR_SPOT_SPECIAL;
+    sMirageSpot.landMap = JadeMirage_GetMap(type);
+    JadeMirage_GetLanding(type, &sMirageSpot.landX, &sMirageSpot.landY);
+    sMirageSpot.name = sNames[type];
+    return &sMirageSpot;
+}
+
 static bool32 IsSpotKnown(s32 spot)
 {
     return sJadeSoarSpots[spot].needs == 0 || FlagGet(sJadeSoarSpots[spot].needs) || FlagGet(sJadeSoarSpots[spot].flag);
@@ -515,11 +594,21 @@ s32 JadeSoar_SpotAt(s32 px, s32 py)
             bestDist = d;
         }
     }
+    if (best < 0) // G13-f: over today's island (spots keep clear of the maps, so none is nearer)
+    {
+        const struct JadeSoarMirage *m = &sJadeSoarMirages[JadeMirage_GetTodaysSpot()];
+        s32 dx = m->x - px, dy = m->y - py;
+
+        if (dx * dx + dy * dy <= MIRAGE_RADIUS * MIRAGE_RADIUS)
+            best = MIRAGE_SPOT;
+    }
     return best;
 }
 
 bool32 JadeSoar_IsSpotLandable(s32 spot)
 {
+    if (spot == MIRAGE_SPOT)
+        return TRUE;
     if (spot < 0 || spot >= (s32)ARRAY_COUNT(sJadeSoarSpots) || !IsSpotKnown(spot))
         return FALSE;
     return FlagGet(sJadeSoarSpots[spot].flag) || sJadeSoarSpots[spot].kind == JADE_SOAR_SPOT_HIDDEN;
@@ -528,20 +617,24 @@ bool32 JadeSoar_IsSpotLandable(s32 spot)
 // A hidden place (G25-g) has no marker and only "???" on its sign until the player has been there.
 bool32 JadeSoar_IsSpotSecret(s32 spot)
 {
+    if (spot == MIRAGE_SPOT)
+        return FALSE;
     return sJadeSoarSpots[spot].kind == JADE_SOAR_SPOT_HIDDEN && !FlagGet(sJadeSoarSpots[spot].flag);
 }
 
 void JadeSoar_GetSpotPos(s32 spot, s32 *px, s32 *py)
 {
-    *px = sJadeSoarSpots[spot].x;
-    *py = sJadeSoarSpots[spot].y;
+    *px = GetSpot(spot)->x;
+    *py = GetSpot(spot)->y;
 }
 
 void JadeSoar_GetSpotLand(s32 spot, u16 *map, s32 *x, s32 *y)
 {
-    *map = sJadeSoarSpots[spot].landMap;
-    *x = sJadeSoarSpots[spot].landX;
-    *y = sJadeSoarSpots[spot].landY;
+    const struct JadeSoarSpot *s = GetSpot(spot);
+
+    *map = s->landMap;
+    *x = s->landX;
+    *y = s->landY;
 }
 
 // The map editor's added rows and columns aren't on the soaring map (G25-b): from map coordinates to the tile it
@@ -590,6 +683,17 @@ void JadeSoar_GetStartPos(s32 *px, s32 *py)
             return;
         }
     }
+    // A Mirage map (G13-f): over today's island if it is of this map's type, else over the type's first spot.
+    if (JadeMirage_IsMirageMap())
+    {
+        u32 type = JadeMirage_GetMapType(), spot = JadeMirage_GetTodaysSpot();
+
+        for (i = 0; sJadeSoarMirages[spot].type != type && i < ARRAY_COUNT(sJadeSoarMirages); i++)
+            spot = i;
+        *px = sJadeSoarMirages[spot].x;
+        *py = sJadeSoarMirages[spot].y;
+        return;
+    }
     // A place that isn't drawn on the map (Sootopolis inside its crater, for one): its marked spot.
     for (i = 0; i < ARRAY_COUNT(sJadeSoarSpots); i++)
     {
@@ -628,7 +732,8 @@ bool32 JadeSoar_LatiChoicePending(void)
 
 bool32 JadeSoar_CanUseHere(void)
 {
-    return Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);
+    // A Mirage map (G13-f) is left the way it was come to, its cave too: it has no other way out.
+    return Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) || JadeMirage_IsMirageMap();
 }
 
 // ------------------------------------------------------------------ the partner
@@ -1171,6 +1276,7 @@ static void UpdateCloud(void)
 
 static void CB2_EndBirdBattle(void);
 static void FreeSoar(void);
+static void CreateMirage(void);
 
 static void StartCloudBattle(void)
 {
@@ -1272,6 +1378,9 @@ static void CreateSprites(void)
         sSoar->birdShadowSpriteId = CreateSprite(&sBirdShadowTemplate, 0, 0, 5);
     }
 
+    sSoar->mirage = JadeMirage_GetTodaysSpot();
+    CreateMirage();
+
     sSoar->skyIsleSpriteIds[0] = MAX_SPRITES;
     if (JadeSoar_GetSkyIsleSpot() >= 0)
     {
@@ -1286,6 +1395,36 @@ static void CreateSprites(void)
             sSoar->skyIsleSpriteIds[i] = CreateSprite(&sSkyIsleTemplate, 0, 0, 4);
             gSprites[sSoar->skyIsleSpriteIds[i]].oam.tileNum += i * 64;
         }
+    }
+}
+
+// Today's Mirage spot (G13-f): its island, in the shown season's colours.
+static void CreateMirage(void)
+{
+    u32 type = sJadeSoarMirages[sSoar->mirage].type, pic = type * JADE_SEASON_COUNT + JadeSeason_GetShown();
+    struct SpriteSheet sheet = {&sMirageGfx[pic * SKY_ISLE_SIZE / sizeof(u32)], SKY_ISLE_SIZE, TAG_MIRAGE};
+    struct SpritePalette pal = {&sMiragePalettes[pic * 16], TAG_MIRAGE};
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&pal);
+    for (u32 i = 0; i < ARRAY_COUNT(sSoar->mirageSpriteIds); i++)
+    {
+        sSoar->mirageSpriteIds[i] = CreateSprite(&sMirageTemplate, 0, 0, 6);
+        gSprites[sSoar->mirageSpriteIds[i]].oam.tileNum += i * 64;
+    }
+}
+
+static void UpdateMirage(void)
+{
+    const struct JadeSoarMirage *m = &sJadeSoarMirages[sSoar->mirage];
+
+    for (u32 i = 0; i < ARRAY_COUNT(sSoar->mirageSpriteIds); i++)
+    {
+        struct Sprite *part = &gSprites[sSoar->mirageSpriteIds[i]];
+
+        part->x = m->x - sSoar->camX + ((i & 1) ? 32 : -32);
+        part->y = m->y - sSoar->camY + ((i & 2) ? 32 : -32);
+        part->invisible = part->x < -32 || part->y < -32 || part->x > DISPLAY_WIDTH + 32 || part->y > DISPLAY_HEIGHT + 32;
     }
 }
 
@@ -1362,6 +1501,7 @@ static void UpdateSprites(void)
     u32 i, used = 0;
 
     UpdateSkyIsle();
+    UpdateMirage();
     UpdateBird();
     UpdateCloud();
     mount->oam.tileNum = GetSpriteTileStartByTag(TAG_MOUNT) + (frame + flap) * 16;
@@ -1396,7 +1536,7 @@ static void ShowPlate(u32 win, s32 spot, const u8 *text)
 {
     u32 width = sSoarWindowTemplates[win].width * 8;
     u32 font = GetFontIdToFit(text, FONT_NORMAL, 0, width);
-    u16 map = sJadeSoarSpots[spot].landMap;
+    u16 map = GetSpot(spot)->landMap;
     u8 first[MAP_NAME_BUFFER_LENGTH], second[MAP_NAME_BUFFER_LENGTH];
 
     MapNamePopUp_DrawThemedPlate(win, Overworld_GetMapHeaderByGroupAndId(map >> 8, map & 0xFF)->regionMapSectionId, FRAME_TILE);
@@ -1418,7 +1558,7 @@ static void UpdateWindows(void)
     sSoar->spotUnder = spot;
     sSoar->landShown = JadeSoar_IsSpotLandable(spot);
     if (spot >= 0)
-        ShowPlate(WIN_NAME, spot, JadeSoar_IsSpotSecret(spot) ? sText_Secret : sJadeSoarSpots[spot].name);
+        ShowPlate(WIN_NAME, spot, JadeSoar_IsSpotSecret(spot) ? sText_Secret : GetSpot(spot)->name);
     else
         MapNamePopUp_ClearThemedPlate(WIN_NAME);
     if (sSoar->landShown)
@@ -1482,7 +1622,7 @@ static void FreeSoar(void)
 
 static void Land(void)
 {
-    const struct JadeSoarSpot *spot = &sJadeSoarSpots[sSoar->landSpot];
+    const struct JadeSoarSpot *spot = GetSpot(sSoar->landSpot);
     u16 map = spot->landMap;
 
     FreeSoar();

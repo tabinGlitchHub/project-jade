@@ -491,6 +491,43 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
     },
 };
 
+// The Mirage spots (G13-f): their middle on the soaring map (pixels) and type, in the order of MIRAGE in soarmap.py.
+static const struct JadeSoarMirage sJadeSoarMirages[] =
+{
+    {2152, 1444, JADE_MIRAGE_CAVE}, // South of Pacifidlog
+    {1952, 1196, JADE_MIRAGE_CAVE}, // North of Route 132
+    {552, 156, JADE_MIRAGE_CAVE}, // North of Fallarbor
+    {1552, 156, JADE_MIRAGE_CAVE}, // North of Fortree
+    {3312, 1284, JADE_MIRAGE_CAVE}, // South East
+    {632, 1764, JADE_MIRAGE_CAVE}, // South of Route 107
+    {2592, 396, JADE_MIRAGE_CAVE}, // North of Route 124
+    {148, 800, JADE_MIRAGE_CAVE}, // West of Rustboro
+    {2272, 436, JADE_MIRAGE_FOREST}, // North of Lilycove
+    {1952, 1444, JADE_MIRAGE_FOREST}, // South of Route 132
+    {3116, 680, JADE_MIRAGE_FOREST}, // East of Mossdeep
+    {1072, 1776, JADE_MIRAGE_FOREST}, // South of Route 109
+    {2664, 396, JADE_MIRAGE_FOREST}, // North of Route 124
+    {308, 312, JADE_MIRAGE_FOREST}, // West of Route 114
+    {148, 1400, JADE_MIRAGE_FOREST}, // West of Route 105
+    {1072, 156, JADE_MIRAGE_FOREST}, // North of Route 111
+    {388, 1680, JADE_MIRAGE_ISLAND}, // West of Dewford Town
+    {148, 1080, JADE_MIRAGE_ISLAND}, // West of Route 104
+    {556, 360, JADE_MIRAGE_ISLAND}, // Route 114
+    {2388, 696, JADE_MIRAGE_ISLAND}, // Route 124
+    {1880, 1444, JADE_MIRAGE_ISLAND}, // Route 132
+    {1312, 1444, JADE_MIRAGE_ISLAND}, // South of Route 134
+    {2080, 1444, JADE_MIRAGE_ISLAND}, // South of Pacifidlog
+    {3116, 520, JADE_MIRAGE_ISLAND}, // East of Shoal Cave
+    {3116, 752, JADE_MIRAGE_MOUNTAIN}, // East of Mossdeep
+    {2912, 396, JADE_MIRAGE_MOUNTAIN}, // North of Mossdeep
+    {3406, 1288, JADE_MIRAGE_MOUNTAIN}, // South East
+    {2344, 436, JADE_MIRAGE_MOUNTAIN}, // North of Lilycove
+    {148, 1008, JADE_MIRAGE_MOUNTAIN}, // West of Route 104
+    {2912, 1444, JADE_MIRAGE_MOUNTAIN}, // South of Route 129
+    {2264, 1444, JADE_MIRAGE_MOUNTAIN}, // South of Route 131
+    {3120, 426, JADE_MIRAGE_MOUNTAIN}, // North East
+};
+
 // Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.
 static const struct JadeSoarMapPos sJadeSoarMapPos[] =
 {

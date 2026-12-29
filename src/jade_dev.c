@@ -95,6 +95,9 @@
 // - JADE_DEV_BOOT_CLOUDS: the soar boot's save (Ever Grande, champion, the Eon Flute, every place visited) outside a
 //   Nuzlocke run, with Ultra Balls (G13-j, Debug_EventScript_JadeCloudsTest): soaring, a rustling cloud shows up just
 //   ahead on the right after a second and a half.
+// - JADE_DEV_BOOT_MIRAGE: the clouds boot's save at Ever Grande (G13-f, Debug_EventScript_JadeMirageTest): the boot asks which
+//   type's Mirage spot is out (the one nearest Ever Grande: island east of Shoal Cave, forest east of Mossdeep, mountain or
+//   cave south-east), Debug_JadeMirageSpot. Soar to it and land; its Pokémon are at the champion's levels.
 // - JADE_DEV_BOOT_LUGIA: underwater on Route 126 north of the seaweed trench (G19-s, Debug_EventScript_JadeLugiaTest): the
 //   champion boot's save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, Ultra Balls.
 //   Lugia's shadow passes at once; swim down into the trench for the battle.
@@ -127,6 +130,7 @@
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "jade_dev.h"
+#include "jade_mirage.h"
 #include "jade_run_settings.h"
 #include "jade_season.h"
 #include "main.h"
@@ -178,6 +182,7 @@ extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeBirdsTest[];
 extern const u8 Debug_EventScript_JadeLugiaTest[];
 extern const u8 Debug_EventScript_JadeCloudsTest[];
+extern const u8 Debug_EventScript_JadeMirageTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
 extern const u8 Debug_EventScript_JadeRoguesTest[];
@@ -456,6 +461,19 @@ static void FieldCB_BootClouds(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootMirage(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeMirageTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
+// VAR_0x8004: the spot (src/data/jade_soar_spots.h, sJadeSoarMirages)
+void Debug_JadeMirageSpot(void)
+{
+    JadeMirage_DebugSetSpot(gSpecialVar_0x8004);
+}
+
 static void FieldCB_BootLugia(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeLugiaTest);
@@ -652,6 +670,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootClouds;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_MIRAGE)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootMirage;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_LUGIA)

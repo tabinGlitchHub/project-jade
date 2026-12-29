@@ -38775,6 +38775,312 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_MIRAGE_CAVE",
+          "base_label": "gMirageCave",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "species": "SPECIES_ROGGENROLA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_DRILBUR",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_WOOBAT",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_AXEW",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_CARBINK",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_RIOLU",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_WOOBAT",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_AXEW",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_GIBLE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_RIOLU",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_GIBLE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_CARBINK",
+                "min_level": 28,
+                "max_level": 32
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MIRAGE_FOREST",
+          "base_label": "gMirageForest",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "species": "SPECIES_DEERLING",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_FOONGUS",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PETILIL",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PHANTUMP",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_FOMANTIS",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SHINX",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PETILIL",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PHANTUMP",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PUMPKABOO",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SHINX",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_PUMPKABOO",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_FOMANTIS",
+                "min_level": 28,
+                "max_level": 32
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MIRAGE_ISLAND",
+          "base_label": "gMirageIsland",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "species": "SPECIES_BINACLE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_WIMPOD",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_MAREANIE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_CLAUNCHER",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_FRILLISH",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_ALOMOMOLA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_WIMPOD",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_MAREANIE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SKRELP",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_ALOMOMOLA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SKRELP",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_CLAUNCHER",
+                "min_level": 28,
+                "max_level": 32
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "species": "SPECIES_CLAUNCHER",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_FRILLISH",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_ALOMOMOLA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SKRELP",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_BINACLE",
+                "min_level": 28,
+                "max_level": 32
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MIRAGE_MOUNTAIN",
+          "base_label": "gMirageMountain",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "species": "SPECIES_SANDILE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_LITLEO",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_ROCKRUFF",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_BERGMITE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SALANDIT",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_DRUDDIGON",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_ROCKRUFF",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_BERGMITE",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_LARVESTA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_SALANDIT",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_LARVESTA",
+                "min_level": 28,
+                "max_level": 32
+              },
+              {
+                "species": "SPECIES_DRUDDIGON",
+                "min_level": 28,
+                "max_level": 32
+              }
+            ]
+          }
         }
       ]
     },

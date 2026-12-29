@@ -1657,6 +1657,12 @@ def export_spots(w: dict, sp: list[dict]) -> None:
                   f"        .landMap = {l['map']}, .landX = {l['x']}, .landY = {l['y']},",
                   f"        .name = COMPOUND_STRING(\"{name}\"),",
                   "    },"]
+    # G13-f: the Mirage spots, one of them out a day (src/jade_mirage.c); their islands are sprites (soar_mirage_gfx.py)
+    types = {"cave": "JADE_MIRAGE_CAVE", "forest": "JADE_MIRAGE_FOREST", "island": "JADE_MIRAGE_ISLAND", "mountain": "JADE_MIRAGE_MOUNTAIN"}
+    lines += ["};", "", "// The Mirage spots (G13-f): their middle on the soaring map (pixels) and type, in the order of MIRAGE in soarmap.py.",
+              "static const struct JadeSoarMirage sJadeSoarMirages[] =", "{"]
+    lines += [f"    {{{int(round(s['x'] * 4))}, {int(round(s['y'] * 4))}, {types[s['kind']]}}}, // {s['name']}"
+              for s in sp if s["kind"] in types]
     lines += ["};", "", "// Where each stitched map sits on the soaring map (metatiles), to start soaring above the player.",
               "static const struct JadeSoarMapPos sJadeSoarMapPos[] =", "{"]
     for m, v in w["maps"].items():

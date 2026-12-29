@@ -9653,6 +9653,50 @@
       "border_filepath": "data/layouts/SlateportPacifidlogCave/border.bin",
       "blockdata_filepath": "data/layouts/SlateportPacifidlogCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRAGE_ISLAND",
+      "name": "MirageIsland_Layout",
+      "width": 42,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MirageIsland/border.bin",
+      "blockdata_filepath": "data/layouts/MirageIsland/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRAGE_FOREST",
+      "name": "MirageForest_Layout",
+      "width": 29,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/MirageForest/border.bin",
+      "blockdata_filepath": "data/layouts/MirageForest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRAGE_CAVE",
+      "name": "MirageCave_Layout",
+      "width": 32,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MirageCave/border.bin",
+      "blockdata_filepath": "data/layouts/MirageCave/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRAGE_MOUNTAIN",
+      "name": "MirageMountain_Layout",
+      "width": 30,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/MirageMountain/border.bin",
+      "blockdata_filepath": "data/layouts/MirageMountain/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

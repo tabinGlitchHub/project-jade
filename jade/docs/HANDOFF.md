@@ -237,6 +237,11 @@ The user asked for four quests to be drafted now and built once the mechanics ex
 - **Rustling clouds (G13-j), 2026-12-29:** about once a minute of soaring a cloud shakes near the rider; flying into it starts a wild battle with one of
   eight new flyer families found only there (Starly, Pidove, Fletchling, Drifloon, Noibat, Rufflet, Vullaby, Hawlucha), levels with the Badges, the place
   under the cloud as its Nuzlocke area (`src/jade_soar.c`, flow 60, `play --clouds`, `test/jade_soar_clouds.c`, captures `jade/tools/shot/soar_clouds.txt`).
+- **Mirage spots (G13-f), 2026-12-29:** one of the 32 ORAS spots is out a day; its island floats on the soaring screen and leads to its type's map
+  (`MAP_MIRAGE_CAVE`, `_FOREST`, `_ISLAND`, `_MOUNTAIN`, copies of vanilla places), each with a pool of later-generation Pokémon picked with the user
+  (28 new families), the clouds' levels (`src/jade_mirage.c`, flow 60, `play --mirage`, `test/jade_mirage.c`, captures `jade/tools/shot/mirage.txt`).
+  `jade.py placements apply` (run for the maps' tables) also moves the rogue report Pokémon in 23 map.json files ahead of the item balls: those
+  edits are not part of G13-f and were left uncommitted in the tree.
 - **The Guardian of the Seas (G19-s), 2026-12-29:** once the three soaring birds are done, the sky says something answered from the deep;
   the next dive on Route 126 shows Lugia's huge shadow gliding to the seaweed trench north of Sootopolis, where Lugia (Lv70) waits
   (`src/jade_lugia.c`, `data/maps/Underwater_Route126`, flow 60, `play --lugia`, `test/jade_lugia.c`, captures `jade/tools/shot/lugia.txt`).
