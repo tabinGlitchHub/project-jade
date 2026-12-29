@@ -41,6 +41,17 @@ bool32 JadeSurf_IsMountSprite(struct Sprite *sprite);
 // hasPlayerOffset: fishing froze the player's offset (SetSurfBlob_PlayerOffset), which already holds the rider's seat.
 void JadeSurf_UpdateMount(struct Sprite *mount, struct Sprite *playerSprite, u8 bobState, bool32 hasPlayerOffset);
 
+// G18-d: how fast the player swims, from the surfing Pokémon's real Speed stat (IVs, EVs, level and nature included).
+// 1x (8 frames a tile, the vanilla surf speed) at Speed 80; 0.8x at 40 or less, 2x at 280 or more, a straight line between.
+// The frames a tile takes at that Speed: 10 (0.8x) to 4 (2x).
+u32 JadeSurf_FramesPerTile(u32 speed);
+// The Speed of the Pokémon remembered in VAR_JADE_SURF_MON (the first party member of that species and shininess), 0 if none.
+u32 JadeSurf_GetSurferSpeed(void);
+// The frames of the player's next surf step: 8 when the surfer isn't in the party.
+u32 JadeSurf_GetStepFrames(void);
+// The pixels a step of `frames` frames moves on frame `i`: the tile's 16 spread evenly.
+u32 JadeSurf_StepPixels(u32 frames, u32 i);
+
 // For the tests: the table's size and its entries.
 u32 JadeSurf_GetMountCount(void);
 const struct JadeSurfMount *JadeSurf_GetMountAt(u32 index);

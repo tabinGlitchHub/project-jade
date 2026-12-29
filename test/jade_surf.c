@@ -167,3 +167,62 @@ TEST("Surf mounts: fishing while surfing keeps the rider where it sits (G18-a)")
     RunTasks();
     EXPECT_EQ(IndexOfSpritePaletteTag(0xD7A1), 0xFF);
 }
+
+TEST("Surf speed: 1x at Speed 80, 0.8x at 40 or less, 2x at 280 or more (G18-d)")
+{
+    EXPECT_EQ(JadeSurf_FramesPerTile(1), 10);
+    EXPECT_EQ(JadeSurf_FramesPerTile(40), 10);
+    EXPECT_EQ(JadeSurf_FramesPerTile(80), 8);    // the vanilla surf speed
+    EXPECT_EQ(JadeSurf_FramesPerTile(180), 5);   // 1.5x: 5.33 frames
+    EXPECT_EQ(JadeSurf_FramesPerTile(280), 4);
+    EXPECT_EQ(JadeSurf_FramesPerTile(999), 4);
+    // faster Pokémon never swim slower
+    for (u32 speed = 1; speed < 400; speed++)
+        EXPECT_LE(JadeSurf_FramesPerTile(speed + 1), JadeSurf_FramesPerTile(speed));
+}
+
+TEST("Surf speed: every step moves exactly one tile (G18-d)")
+{
+    for (u32 frames = 4; frames <= 10; frames++)
+    {
+        u32 total = 0;
+        for (u32 i = 0; i < frames; i++)
+        {
+            EXPECT_GE(JadeSurf_StepPixels(frames, i), 1);
+            total += JadeSurf_StepPixels(frames, i);
+        }
+        EXPECT_EQ(total, 16);
+    }
+}
+
+TEST("Surf speed: the surfing Pokémon's real Speed counts, not its base Speed (G18-d)")
+{
+    u32 speed;
+
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WAILMER, 50, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_LAPRAS, 50, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    speed = MAX_PER_STAT_IVS;
+    SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPEED_IV, &speed);
+    speed = MAX_PER_STAT_EVS;
+    SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPEED_EV, &speed);
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][1]);
+
+    // nobody remembered: the vanilla speed
+    VarSet(VAR_JADE_SURF_MON, 0);
+    EXPECT_EQ(JadeSurf_GetSurferSpeed(), 0);
+    EXPECT_EQ(JadeSurf_GetStepFrames(), 8);
+
+    VarSet(VAR_JADE_SURF_MON, SPECIES_LAPRAS);
+    speed = JadeSurf_GetSurferSpeed();
+    EXPECT_EQ(speed, GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPEED));
+    EXPECT_GT(speed, 90);   // base 60 at level 50 with 31 IVs and 252 EVs: above the base stat
+    EXPECT_EQ(JadeSurf_GetStepFrames(), JadeSurf_FramesPerTile(speed));
+
+    // a surfer no longer in the party (or of another shininess): the vanilla speed
+    VarSet(VAR_JADE_SURF_MON, SPECIES_LAPRAS | 0x8000);
+    EXPECT_EQ(JadeSurf_GetSurferSpeed(), 0);
+    VarSet(VAR_JADE_SURF_MON, SPECIES_TENTACOOL);
+    EXPECT_EQ(JadeSurf_GetStepFrames(), 8);
+    VarSet(VAR_JADE_SURF_MON, 0);
+}

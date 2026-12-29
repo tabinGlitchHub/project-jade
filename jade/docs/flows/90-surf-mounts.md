@@ -36,6 +36,31 @@ frame (6 for 32x32, 12 for 64x64, plus half the extra size of a 64x64 frame); th
 mount's adjustment is `size/5 + (size - 32)/2 - 8`. The rider offset per direction is in the table (`riderDy`), the waterline row
 (`waterline`) and the foam's centre (`foamDx`) too.
 
+## B2. Surf speed (G18-d, 2026-12-29)
+
+The player swims as fast as the surfing Pokémon's real Speed stat (level, IVs, EVs and nature included, read live from the party,
+so it follows level-ups and vitamins): 1x, the vanilla surf speed of 8 frames a tile, at Speed 80; 0.8x at 40 or less, 2x at
+280 or more, a straight line between. Not built into a save: nothing new is stored.
+
+```mermaid
+flowchart TD
+    IN["the player holds a direction on water<br/>(PlayerWalkFast -> MovementAction_WalkFast*_Step0)"] --> Q{"GetWalkFastSpeed:<br/>surfing, and no script holds the controls?"}
+    Q -->|"no: cutscenes, currents (FAST_2), DexNav creeping (WalkSlow), Waterfall"| VAN["MOVE_SPEED_FAST_1: 8 frames of 2 px"]
+    Q -->|"yes"| MON["JadeSurf_GetSurferSpeed:<br/>the first party Pokémon of VAR_JADE_SURF_MON's species and shininess,<br/>its MON_DATA_SPEED (none: 8 frames)"]
+    MON --> F["JadeSurf_FramesPerTile:<br/>mult = clamp(0.8 + (Speed - 40) x 0.005, 0.8, 2.0)<br/>frames = round(8 / mult): 10, 9, 8, 7, 6, 5, 4"]
+    F --> STEP["MOVE_SPEED_JADE_SURF: NpcTakeStep -> JadeSurfTakeStep<br/>the tile's 16 px spread over those frames (JadeSurf_StepPixels)"]
+    STEP --> FOL["a follower walking fast during that step uses the same speed"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class IN,Q,VAN,MON,F,STEP,FOL done
+```
+
+Frames a tile by Speed: up to 48 10 (0.8x), 49-68 9, 69-93 8 (1x), 94-126 7, 127-170 6, 171-235 5, 236 and more 4 (2x). The steps are whole
+frames, so the speed goes in these 7 stages. Code: `GetWalkFastSpeed` and `JadeSurfTakeStep` in `src/event_object_movement.c`,
+the numbers in `src/jade_surf.c`. Tests: `test/jade_surf.c` ("Surf speed: ..."). Capture: `jade/tools/shot/surf_speed.txt`
+(boot `surf`, logs the player's tile and sprite position every frame of three swims; measured 2026-12-29: Speed 40 10 frames a
+tile in 1-2 px steps, 280 4 frames of 4 px, 80 8 frames of 2 px, as before). Swimming up into the waterfall's foot without
+Waterfall still pushes the player back down at the current's speed, as in vanilla.
+
 ## C. The sprites (`jade/tools/surf_mounts.py`)
 
 - **Which Pokémon:** every species of the pool that can use Surf (its TM compatibility, or Surf in its level-up or egg moves): 129.

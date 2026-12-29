@@ -23,6 +23,7 @@
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "jade_game_options.h"
+#include "jade_surf.h"
 #include "item.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
@@ -80,6 +81,7 @@ enum {
     MOVE_SPEED_FAST_2, // water current / acro bike
     MOVE_SPEED_FASTER, // mach bike's max speed
     MOVE_SPEED_FASTEST,
+    MOVE_SPEED_JADE_SURF, // Project Jade G18-d: surfing, as fast as the surfing Pokémon's Speed (jade_surf.h)
 };
 
 enum {
@@ -5908,7 +5910,8 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
     }
-    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1)
+    else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1
+          || gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_JADE_SURF) // Jade G18-d: WalkFast picks the surf speed up
     {
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
     }
@@ -7622,9 +7625,31 @@ bool8 MovementAction_Delay16_Step0(struct ObjectEvent *objectEvent, struct Sprit
     return MovementAction_Delay_Step1(objectEvent, sprite);
 }
 
+// Project Jade G18-d: the player swims a tile in as many frames as the surfing Pokémon's Speed gives (JadeSurf_GetStepFrames),
+// from 10 (0.8x) to 4 (2x), 8 being the vanilla surf speed. Only the player's own steps (no script holds the controls: a cutscene's
+// walk_fast keeps its timing), and a follower while the player is in such a step, so it keeps up.
+static EWRAM_DATA u8 sJadeSurfFrames = 0;
+
+static u8 GetWalkFastSpeed(struct ObjectEvent *objectEvent)
+{
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING))
+        return MOVE_SPEED_FAST_1;
+    if (objectEvent->isPlayer)
+    {
+        if (ArePlayerFieldControlsLocked())
+            return MOVE_SPEED_FAST_1;
+        sJadeSurfFrames = JadeSurf_GetStepFrames();
+        return MOVE_SPEED_JADE_SURF;
+    }
+    if ((objectEvent->localId == OBJ_EVENT_ID_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
+     && gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_JADE_SURF)
+        return MOVE_SPEED_JADE_SURF;
+    return MOVE_SPEED_FAST_1;
+}
+
 bool8 MovementAction_WalkFastDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    InitMovementNormal(objectEvent, sprite, DIR_SOUTH, MOVE_SPEED_FAST_1);
+    InitMovementNormal(objectEvent, sprite, DIR_SOUTH, GetWalkFastSpeed(objectEvent));
     return MovementAction_WalkFastDown_Step1(objectEvent, sprite);
 }
 
@@ -7640,7 +7665,7 @@ bool8 MovementAction_WalkFastDown_Step1(struct ObjectEvent *objectEvent, struct 
 
 bool8 MovementAction_WalkFastUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    InitMovementNormal(objectEvent, sprite, DIR_NORTH, MOVE_SPEED_FAST_1);
+    InitMovementNormal(objectEvent, sprite, DIR_NORTH, GetWalkFastSpeed(objectEvent));
     return MovementAction_WalkFastUp_Step1(objectEvent, sprite);
 }
 
@@ -7657,9 +7682,9 @@ bool8 MovementAction_WalkFastUp_Step1(struct ObjectEvent *objectEvent, struct Sp
 bool8 MovementAction_WalkFastLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (objectEvent->directionOverwrite)
-        InitMovementNormal(objectEvent, sprite, objectEvent->directionOverwrite, MOVE_SPEED_FAST_1);
+        InitMovementNormal(objectEvent, sprite, objectEvent->directionOverwrite, GetWalkFastSpeed(objectEvent));
     else
-        InitMovementNormal(objectEvent, sprite, DIR_WEST, MOVE_SPEED_FAST_1);
+        InitMovementNormal(objectEvent, sprite, DIR_WEST, GetWalkFastSpeed(objectEvent));
     return MovementAction_WalkFastLeft_Step1(objectEvent, sprite);
 }
 
@@ -7676,9 +7701,9 @@ bool8 MovementAction_WalkFastLeft_Step1(struct ObjectEvent *objectEvent, struct 
 bool8 MovementAction_WalkFastRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (objectEvent->directionOverwrite)
-        InitMovementNormal(objectEvent, sprite, objectEvent->directionOverwrite, MOVE_SPEED_FAST_1);
+        InitMovementNormal(objectEvent, sprite, objectEvent->directionOverwrite, GetWalkFastSpeed(objectEvent));
     else
-        InitMovementNormal(objectEvent, sprite, DIR_EAST, MOVE_SPEED_FAST_1);
+        InitMovementNormal(objectEvent, sprite, DIR_EAST, GetWalkFastSpeed(objectEvent));
     return MovementAction_WalkFastRight_Step1(objectEvent, sprite);
 }
 
@@ -10709,8 +10734,25 @@ static const s16 sStepTimes[] = {
     [MOVE_SPEED_FASTEST] = ARRAY_COUNT(sStep8Funcs),
 };
 
+// Project Jade G18-d: a surf step of sJadeSurfFrames frames, the tile's 16 pixels spread over them.
+static bool8 JadeSurfTakeStep(struct Sprite *sprite)
+{
+    u32 frames = sJadeSurfFrames;
+    s32 px;
+
+    if (sprite->sTimer >= frames)
+        return FALSE;
+    px = JadeSurf_StepPixels(frames, sprite->sTimer);
+    sprite->x += px * sDirectionToVectors[sprite->sDirection].x;
+    sprite->y += px * sDirectionToVectors[sprite->sDirection].y;
+    sprite->sTimer++;
+    return sprite->sTimer >= frames;
+}
+
 static bool8 NpcTakeStep(struct Sprite *sprite)
 {
+    if (sprite->sSpeed == MOVE_SPEED_JADE_SURF)
+        return JadeSurfTakeStep(sprite);
     if (sprite->sTimer >= sStepTimes[sprite->sSpeed])
         return FALSE;
 

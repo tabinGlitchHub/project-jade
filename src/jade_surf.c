@@ -77,6 +77,57 @@ const struct JadeSurfMount *JadeSurf_GetCurrent(enum Species *species, bool32 *s
     return JadeSurf_Find(*species);
 }
 
+// G18-d: the surf speed. The multiplier in thousandths: 800 + 5 per point of Speed above 40, held to 800..2000.
+#define SURF_SPEED_FLOOR 40
+#define SURF_MULT_MIN 800
+#define SURF_MULT_MAX 2000
+#define SURF_MULT_PER_POINT 5
+#define SURF_VANILLA_FRAMES 8       // MOVE_SPEED_FAST_1: 8 frames of 2 px
+
+u32 JadeSurf_FramesPerTile(u32 speed)
+{
+    u32 mult = SURF_MULT_MIN;
+
+    if (speed > SURF_SPEED_FLOOR)
+        mult += (speed - SURF_SPEED_FLOOR) * SURF_MULT_PER_POINT;
+    if (mult > SURF_MULT_MAX)
+        mult = SURF_MULT_MAX;
+    // 8 frames at 1x, rounded to the nearest frame
+    return (SURF_VANILLA_FRAMES * 1000 * 2 + mult) / (2 * mult);
+}
+
+u32 JadeSurf_GetSurferSpeed(void)
+{
+    enum Species species;
+    bool32 shiny;
+
+    JadeSurf_GetCurrent(&species, &shiny);
+    if (species == SPECIES_NONE)
+        return 0;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == species && !GetMonData(mon, MON_DATA_IS_EGG) && IsMonShiny(mon) == shiny)
+            return GetMonData(mon, MON_DATA_SPEED);
+    }
+    return 0;
+}
+
+u32 JadeSurf_GetStepFrames(void)
+{
+    u32 speed = JadeSurf_GetSurferSpeed();
+
+    if (speed == 0)
+        return SURF_VANILLA_FRAMES;
+    return JadeSurf_FramesPerTile(speed);
+}
+
+u32 JadeSurf_StepPixels(u32 frames, u32 i)
+{
+    return 16 * (i + 1) / frames - 16 * i / frames;
+}
+
 u32 JadeSurf_GetMountCount(void)
 {
     return ARRAY_COUNT(sJadeSurfMounts);
