@@ -19,10 +19,10 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-29 (latest): surf speed (G18-d, pushed e76d44b234) and the surf race (goal 30, flow 100); the race is uncommitted, not playtested
+## Session 2026-12-29 (latest): surf speed (G18-d, pushed e76d44b234) and the surf race (goal 30, flow 100, pushed db8d24080b); not playtested
 
 - **Surf speed G18-d:** committed and pushed (e76d44b234). Not playtested.
-- **Surf race (goal 30):** built, uncommitted (waits for the user's word). Decisions G30-a to G30-m; flow 100 says how it works. After the user's first try (G30-g): buoys count on reaching their line, and quest pop-ups wait for the race to end (they garbled the HUD).
+- **Surf race (goal 30):** committed and pushed 2026-12-30 (db8d24080b). Decisions G30-a to G30-m; flow 100 says how it works. After the user's first try (G30-g): buoys count on reaching their line, and quest pop-ups wait for the race to end (they garbled the HUD).
   After the second (G30-h to m): rivals at the next badge's cap with real Speed stats, swimmer riders with coloured tops
   (two shared palettes: one per rival used up the 16 sprite palettes and hung the game after the countdown), rules once then
   a menu (Participate / How it works? / Attempts / Exit), prizes on the beach after the warp back, six start slots a tile
