@@ -14,6 +14,7 @@
 #include "link.h"
 #include "main.h"
 #include "main_menu.h"
+#include "jade_version.h"
 #include "menu.h"
 #include "list_menu.h"
 #include "mystery_event_menu.h"
@@ -388,6 +389,16 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .height = MENU_HEIGHT_ERROR,
         .paletteNum = 15,
         .baseBlock = 0x16D
+    },
+    // Project Jade (user 2026-12-31): the version, bottom-left
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 18,
+        .width = 16,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 0x1E0
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -765,6 +776,12 @@ static void Task_DisplayMainMenu(u8 taskId)
 
     if (!gPaletteFade.active)
     {
+        // Project Jade: the version in the bottom-left corner (window 8)
+        static const u8 sJadeVersionColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3};
+        FillWindowPixelBuffer(8, PIXEL_FILL(0));
+        AddTextPrinterParameterized3(8, FONT_SMALL, 2, 2, sJadeVersionColors, TEXT_SKIP_DRAW, COMPOUND_STRING(JADE_VERSION_TEXT));
+        PutWindowTilemap(8);
+        CopyWindowToVram(8, COPYWIN_FULL);
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
         SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);

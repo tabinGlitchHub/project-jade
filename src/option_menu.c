@@ -1010,16 +1010,8 @@ static const struct OptionsPage sPages[JADE_OPTIONS_PAGE_COUNT] =
 static const u8 sText_KeyL[] = _("{L_BUTTON}");
 static const u8 sText_KeyR[] = _("{R_BUTTON}");
 static const u8 sText_FrameType[] = _("TYPE ");
-// Project Jade (user 2026-12-31: "put version numbers in option screen"): the version and the build's commit, under the
-// tabs' help. jade.py build writes jade_build_id.h into the build copy; without it (tests) the commit reads "dev".
-#if __has_include("jade_build_id.h")
-#include "jade_build_id.h"
-#endif
-#ifndef JADE_BUILD_ID
-#define JADE_BUILD_ID "dev"
-#endif
-#define JADE_VERSION "0.1"
-static const u8 *const sHelp_Tabs[2] = {COMPOUND_STRING("Left and Right change the page."), COMPOUND_STRING("PROJECT JADE v" JADE_VERSION " (build " JADE_BUILD_ID ")")};
+#include "jade_version.h"
+static const u8 *const sHelp_Tabs[2] = {COMPOUND_STRING("Left and Right change the page."), COMPOUND_STRING(JADE_VERSION_TEXT)};
 
 // --- graphics ----------------------------------------------------------------------------------------------
 
