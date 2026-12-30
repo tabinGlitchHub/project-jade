@@ -38442,13 +38442,13 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Tri Attack
 - Screech
 
-Gardevoir @ Sitrus Berry
+Gallade @ Sitrus Berry
 Level: 45
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_WALLY_VR_1 ===
 Name: WALLY
@@ -38520,17 +38520,17 @@ Adamant Nature
 - Leaf Blade
 - Shadow Sneak
 
-Gardevoir @ Twisted Spoon
+Magnezone @ Twisted Spoon
 Level: 50
-Ability: Trace
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Shiny: Yes
 Modest Nature
-- Psychic
-- Moonblast
-- Calm Mind
-- Shadow Ball
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Volt Switch
 
 === TRAINER_WALLY_VR_1 ===
 Name: WALLY
@@ -38602,17 +38602,17 @@ Adamant Nature
 - Sacred Sword
 - Leaf Blade
 
-Gardevoir @ Choice Specs
+Magnezone @ Choice Specs
 Level: 50
-Ability: Trace
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Shiny: Yes
 Timid Nature
-- Psychic
-- Moonblast
-- Shadow Ball
-- Focus Blast
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Volt Switch
 
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: BRENDAN
@@ -51994,13 +51994,13 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Tri Attack
 - Screech
 
-Gardevoir @ Sitrus Berry
+Gallade @ Sitrus Berry
 Level: 58
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_WALLY_VR_2 ===
 Name: WALLY
@@ -52072,17 +52072,17 @@ Adamant Nature
 - Leaf Blade
 - Shadow Sneak
 
-Gardevoir @ Twisted Spoon
+Magnezone @ Twisted Spoon
 Level: 64
-Ability: Trace
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Shiny: Yes
 Modest Nature
-- Psychic
-- Moonblast
-- Calm Mind
-- Shadow Ball
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Volt Switch
 
 === TRAINER_WALLY_VR_2 ===
 Name: WALLY
@@ -52154,17 +52154,17 @@ Timid Nature
 - Luster Purge
 - Calm Mind
 
-Gardevoir @ Choice Specs
+Magnezone @ Choice Specs
 Level: 64
-Ability: Trace
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Shiny: Yes
 Timid Nature
-- Psychic
-- Moonblast
-- Shadow Ball
-- Focus Blast
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Volt Switch
 
 === TRAINER_WALLY_VR_3 ===
 Name: WALLY
@@ -52208,13 +52208,13 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gallade
 Level: 51
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_WALLY_VR_4 ===
 Name: WALLY
@@ -52258,13 +52258,13 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gallade
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_WALLY_VR_5 ===
 Name: WALLY
@@ -52308,13 +52308,13 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gallade
 Level: 57
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
 Name: BRENDAN
@@ -75296,16 +75296,16 @@ Modest Nature
 - Tri Attack
 - Hidden Power
 
-Gardevoir @ Twisted Spoon
+Gallade @ Twisted Spoon
 Level: 58
-Ability: Trace
+Ability: Sharpness
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Psychic
-- Moonblast
-- Calm Mind
-- Shadow Ball
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_JADE_CHAMP_WALLY ===
 Name: WALLY
@@ -75378,16 +75378,16 @@ Modest Nature
 - Tri Attack
 - Hidden Power
 
-Gardevoir @ Twisted Spoon
+Gallade @ Twisted Spoon
 Level: 64
-Ability: Trace
+Ability: Sharpness
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Psychic
-- Moonblast
-- Calm Mind
-- Shadow Ball
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_JADE_CHAMP_WALLY ===
 Name: WALLY
@@ -75460,16 +75460,16 @@ Timid Nature
 - Tri Attack
 - Hidden Power
 
-Gardevoir @ Choice Specs
+Gallade @ Choice Specs
 Level: 64
-Ability: Trace
+Ability: Sharpness
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Psychic
-- Moonblast
-- Shadow Ball
-- Mystical Fire
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
 
 === TRAINER_JADE_CHAMP_STEVEN ===
 Name: STEVEN
