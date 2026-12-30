@@ -17,6 +17,7 @@
 // particles use their own random numbers, so the battle's never change.
 
 extern const u8 gWeatherRainTiles[];
+extern bool8 gJadeMoveBgShown;
 
 enum
 {
@@ -406,8 +407,19 @@ static void UpdateTint(u32 kind)
     sTinted = TRUE;
 }
 
+// While a move shows its own background (Psychic's and the like) the particles hide and no new ones come
+static void HideParticles(bool32 hide)
+{
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (IsParticle(&gSprites[i]))
+            gSprites[i].invisible = hide;
+    }
+}
+
 void JadeBattleWeather_Reset(void)
 {
+    gJadeMoveBgShown = FALSE;
     sKind = KIND_NONE;
     sSpawnTimer = 0;
     sTinted = FALSE;
@@ -430,6 +442,9 @@ void JadeBattleWeather_Update(void)
     }
     UpdateTint(kind);
     if (sKinds[kind].count == 0 || !LoadGfx(kind))
+        return;
+    HideParticles(gJadeMoveBgShown);
+    if (gJadeMoveBgShown)
         return;
     free = CountSprites(&particles);
     if (sSpawnTimer != 0)

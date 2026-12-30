@@ -123,6 +123,9 @@ EWRAM_DATA enum BattlerId gBattleAnimTarget = 0;
 EWRAM_DATA enum Species gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {SPECIES_NONE};
 EWRAM_DATA u8 gAnimCustomPanning = 0;
 EWRAM_DATA static bool8 sAnimHideHpBoxes = FALSE;
+// Project Jade: a move's own background is on screen (from its fade out to the default one coming back); the battle's
+// live weather hides meanwhile (jade_battle_weather.c; user, 2026-12-30)
+EWRAM_DATA bool8 gJadeMoveBgShown = FALSE;
 
 #include "data/battle_anim.h"
 
@@ -1737,6 +1740,8 @@ static void Task_FadeToBg(u8 taskId)
 {
     if (gTasks[taskId].tState == 0)
     {
+        if (gTasks[taskId].tBackgroundId != -1)
+            gJadeMoveBgShown = TRUE;
         BeginHardwarePaletteFade(0xE8, 0, 0, 16, 0);
         gTasks[taskId].tState++;
         return;
@@ -1772,6 +1777,7 @@ static void Task_FadeToBg(u8 taskId)
 
 void LoadMoveBg(u16 bgId)
 {
+    gJadeMoveBgShown = TRUE;
     if (IsContest())
     {
         const u32 *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
@@ -1794,6 +1800,7 @@ void LoadMoveBg(u16 bgId)
 
 static void LoadDefaultBg(void)
 {
+    gJadeMoveBgShown = FALSE;
     if (IsContest())
         LoadContestBgAfterMoveAnim();
     else if (B_TERRAIN_BG_CHANGE == TRUE && gFieldTimers.terrain != B_TERRAIN_NONE)

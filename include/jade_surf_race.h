@@ -55,6 +55,8 @@ void JadeSurfRace_DebugLog(void);
 u32 JadeSurfRace_GetRivalCount(void);
 const struct JadeSurfRaceRival *JadeSurfRace_GetRival(u32 i);
 bool32 JadeSurfRace_IsBuoyPassed(u32 cp, s32 x, s32 y);
+bool32 JadeSurfRace_IsWall(s32 cx, s32 cy);
+bool32 JadeSurfRace_BlocksPlayerAt(s16 x, s16 y);
 u32 JadeSurfRace_GetCheckpointCount(void);
 const struct JadeSurfRaceCheckpoint *JadeSurfRace_GetCheckpoint(u32 i);
 // The frames a rival's line takes (the player in playerSlot) at framesPerTile, counted the way the race moves it (to the

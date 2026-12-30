@@ -12,6 +12,7 @@ u32 JadeSize_FromPersonality(u32 personality);
 bool32 JadeSize_AreOn(void);
 bool32 JadeSize_IsLockedM(enum Species species);
 bool32 JadeSize_IsLockedL(enum Species species);
+bool32 JadeSize_IsAtLeastM(enum Species species);
 u32 JadeSize_Shown(enum Species species, u32 storedSize);
 u32 JadeSize_BattleScale(u32 size);
 u32 JadeSize_FieldScale(u32 size);

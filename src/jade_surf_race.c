@@ -44,6 +44,12 @@
 
 #define R108_DX (-60)
 #define R108_DY 40
+// The course's west wall: Route 108's left edge (beyond it is Route 107, which would put the racer out). The user,
+// 2026-12-30: "at the roundabout, add a temporary wall of some kind, it seems as soon as i go a bit beyond i get
+// disqualified". A rope of floats is drawn on the first blocked column, on the rows where Route 108's edge is water.
+#define WALL_X          (R108_DX - 1)
+static const u8 sWallRows108[] = {0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19};
+#define WALL_FLOATS     ARRAY_COUNT(sWallRows108)
 
 #define TAG_RIVAL_MOUNT_PAL 0xD7B0   // + rival
 #define TAG_RIDER_M_PAL     0xD7B8
@@ -101,6 +107,7 @@ struct SurfRace
     u16 oldSurfMon;     // VAR_JADE_SURF_MON before the race, put back after it
     u8 playerSlot;      // on the start line (from the last race's place)
     u8 buoySprites[SURF_RACE_CHECKPOINTS];
+    u8 wallSprites[WALL_FLOATS];
     struct Racer rivals[SURF_RACE_RIVALS];
     struct SpriteFrameImage mountImages[SURF_RACE_RIVALS][8];
     struct SpriteTemplate mountTemplates[SURF_RACE_RIVALS];
@@ -153,6 +160,24 @@ bool32 JadeSurfRace_MapToCourse(s32 mx, s32 my, u32 mapGroup, u32 mapNum, s32 *c
         return TRUE;
     }
     return FALSE;
+}
+
+bool32 JadeSurfRace_IsWall(s32 cx, s32 cy)
+{
+    return cx <= WALL_X;
+}
+
+// Collision hook (field_player_avatar.c): x, y are map coordinates (with MAP_OFFSET) on the map the player is on.
+bool32 JadeSurfRace_BlocksPlayerAt(s16 x, s16 y)
+{
+    s32 cx, cy;
+
+    if (!JadeSurfRace_IsActive())
+        return FALSE;
+    if (!JadeSurfRace_MapToCourse(x - MAP_OFFSET, y - MAP_OFFSET, gSaveBlock1Ptr->location.mapGroup,
+                                  gSaveBlock1Ptr->location.mapNum, &cx, &cy))
+        return FALSE;
+    return JadeSurfRace_IsWall(cx, cy);
 }
 
 // Tiles still to go to the buoy's line, along the way the leg runs (0: passed). The user, 2026-12-29: no need to touch the buoy.
@@ -430,6 +455,11 @@ static const struct SpriteFrameImage sBuoyImages[] = {
     {(const u8 *)sBuoyGfx, 4 * TILE_SIZE_4BPP},
     {(const u8 *)sBuoyGfx + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP},
 };
+static const u32 sWallGfx[] = INCGFX_U32("graphics/jade/surf_race/barrier.png", ".4bpp");
+static const struct SpriteFrameImage sWallImages[] = {
+    {(const u8 *)sWallGfx, 4 * TILE_SIZE_4BPP},
+    {(const u8 *)sWallGfx + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP},
+};
 static const union AnimCmd sBuoyAnim[] = {ANIMCMD_FRAME(0, 24), ANIMCMD_FRAME(1, 24), ANIMCMD_JUMP(0)};
 static const union AnimCmd *const sBuoyAnims[] = {sBuoyAnim};
 static const struct OamData sBuoyOam = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 2};
@@ -439,6 +469,15 @@ static const struct SpriteTemplate sBuoyTemplate = {
     .oam = &sBuoyOam,
     .anims = sBuoyAnims,
     .images = sBuoyImages,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sWallTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_BUOY_PAL,
+    .oam = &sBuoyOam,
+    .anims = sBuoyAnims,
+    .images = sWallImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
@@ -507,6 +546,17 @@ static void CreateBuoys(void)
             gSprites[sRace->buoySprites[i]].invisible = TRUE;
         }
     }
+    for (i = 0; i < WALL_FLOATS; i++)
+    {
+        sRace->wallSprites[i] = CreateSprite(&sWallTemplate, 0, 0, 160);
+        if (sRace->wallSprites[i] != MAX_SPRITES)
+        {
+            gSprites[sRace->wallSprites[i]].coordOffsetEnabled = TRUE;
+            gSprites[sRace->wallSprites[i]].invisible = TRUE;
+            // the floats bob out of step, not as one
+            gSprites[sRace->wallSprites[i]].animDelayCounter = (i * 7) % 24;
+        }
+    }
 }
 
 // Screen position (sprite space) of a course tile's centre, or FALSE when the tile is not on the map the player is on.
@@ -554,6 +604,22 @@ static void PlaceBuoys(void)
         // the next buoy to reach is the only one that flashes
         if (i == sRace->playerCp && (sRace->animTimer & 16))
             sprite->invisible = TRUE;
+    }
+    for (i = 0; i < WALL_FLOATS; i++)
+    {
+        struct Sprite *sprite;
+
+        if (sRace->wallSprites[i] == MAX_SPRITES)
+            continue;
+        sprite = &gSprites[sRace->wallSprites[i]];
+        if (!CourseTileToSprite(WALL_X, sWallRows108[i] + R108_DY, &x, &y) || !IsOnScreen(x, y))
+        {
+            sprite->invisible = TRUE;
+            continue;
+        }
+        sprite->x = x;
+        sprite->y = y;
+        sprite->invisible = FALSE;
     }
 }
 
@@ -633,6 +699,12 @@ static void DestroyRaceSprites(void)
         if (sRace->buoySprites[i] != MAX_SPRITES)
             DestroySprite(&gSprites[sRace->buoySprites[i]]);
         sRace->buoySprites[i] = MAX_SPRITES;
+    }
+    for (i = 0; i < WALL_FLOATS; i++)
+    {
+        if (sRace->wallSprites[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[sRace->wallSprites[i]]);
+        sRace->wallSprites[i] = MAX_SPRITES;
     }
     FreeSpritePaletteByTag(TAG_RIDER_M_PAL);
     FreeSpritePaletteByTag(TAG_RIDER_F_PAL);
@@ -1055,6 +1127,8 @@ void JadeSurfRace_Prepare(void)
         sRace->rivals[i].mountSprite = sRace->rivals[i].riderSprite = MAX_SPRITES;
     for (i = 0; i < SURF_RACE_CHECKPOINTS; i++)
         sRace->buoySprites[i] = MAX_SPRITES;
+    for (i = 0; i < WALL_FLOATS; i++)
+        sRace->wallSprites[i] = MAX_SPRITES;
     sRace->oldSurfMon = VarGet(VAR_JADE_SURF_MON);
     JadeSurf_RememberMount(gSpecialVar_0x8004);
     sRace->state = RACE_WARPING;

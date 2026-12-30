@@ -184,6 +184,12 @@ extern const u16 gObjectEventPal_May[];
 #define SPOT_RADIUS 14                           // pixels: "over" a marked place
 #define HIDDEN_RADIUS 48                         // the same for a hidden place (G25-g): it has no marker to aim at
 #define NUM_MARKERS 24
+// The boost (R held while flying): a whoosh and wind streaks streaming past (user, 2026-12-30: "add a boost sound
+// effect and light visual effect when boosting on lati when holding R").
+#define NUM_STREAKS      8
+#define STREAK_LIFE      10
+#define STREAK_SPEED     7          // pixels a frame, against the way the rider flies
+#define BOOST_SE_GAP     40         // frames before a new boost can whoosh again
 #define SPEED_NORMAL 32                          // 1/16 pixel per frame: 2 px
 #define SPEED_FAST 64                            // R held (ORAS: shoulder buttons speed up / slow down)
 #define SPEED_SLOW 16                            // L held
@@ -203,6 +209,7 @@ extern const u16 gObjectEventPal_May[];
 #define TAG_BIRD_SHADOW 0x7A15
 #define TAG_CLOUD    0x7A16
 #define TAG_MIRAGE   0x7A17
+#define TAG_STREAK   0x7A18
 #define MIRAGE_RADIUS 28 // pixels from the island's middle: over it (7 metatiles, soarmap.py MIRAGE_RADIUS)
 #define SKY_ISLE_SIZE (128 * 128 / 2) // bytes of one season's picture
 
@@ -250,6 +257,12 @@ struct SoarState
     s8 bird;                     // sJadeSoarBirds index of the one out, or -1
     bool8 birdClear;             // back from its battle: no new one until the rider has flown off
     u8 markerSpriteIds[NUM_MARKERS];
+    u8 streakSpriteIds[NUM_STREAKS];
+    u8 streakLife[NUM_STREAKS];
+    s8 streakVx[NUM_STREAKS], streakVy[NUM_STREAKS];
+    s8 boostDx, boostDy;         // the way the rider boosts, 0 0 when not boosting
+    u8 boostSeWait;
+    u32 streakGfx[2 * 4 * 8];   // two 16x16 frames: a streak across, a streak up and down
     u32 mountGfx[6 * 32 * 32 / 8];  // 6 frames of 32x32 4bpp
     u32 markerGfx[4 * 8];
     u32 birdGfx[6 * 32 * 32 / 8];
@@ -385,6 +398,26 @@ static const struct SpriteTemplate sRiderTemplate =
     .tileTag = TAG_RIDER,
     .paletteTag = TAG_RIDER,
     .oam = &sOam32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct OamData sOam16x16 =
+{
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 1,
+};
+
+static const u16 sStreakPalette[16] = {RGB(0, 0, 0), RGB(31, 31, 31), RGB(22, 27, 31)};
+
+static const struct SpriteTemplate sStreakTemplate =
+{
+    .tileTag = TAG_STREAK,
+    .paletteTag = TAG_STREAK,
+    .oam = &sOam16x16,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -909,6 +942,33 @@ static void MakeMarkerGfx(void)
     }
 }
 
+static void SetStreakPixel(u32 frame, u32 x, u32 y, u32 c)
+{
+    u32 *row = &sSoar->streakGfx[frame * 32 + ((y / 8) * 2 + x / 8) * 8 + (y % 8)];
+
+    *row = (*row & ~(0xF << (4 * (x % 8)))) | (c << (4 * (x % 8)));
+}
+
+// Frame 0 a thin streak across (white, a pale tail), frame 1 the same up and down.
+static void MakeStreakGfx(void)
+{
+    u32 i;
+
+    memset(sSoar->streakGfx, 0, sizeof(sSoar->streakGfx));
+    for (i = 1; i < 15; i++)
+    {
+        u32 c = (i < 5) ? 2 : 1;
+
+        SetStreakPixel(0, i, 7, c);
+        SetStreakPixel(1, 7, i, c);
+    }
+    for (i = 6; i < 12; i++)
+    {
+        SetStreakPixel(0, i, 9, 2);
+        SetStreakPixel(1, 9, i, 2);
+    }
+}
+
 // Pokémon overworld pics are INCGFX_COMP: with OW_GFX_COMPRESS == OGC_FAST that is the per-frame ".rlfast"
 // format (sprite.c decodes it the same way), with OGC_SMALL a headered ".smol", with OGC_NONE plain 4bpp.
 // dest holds six 32x32 frames (the mount's and the birds' pics are all that size).
@@ -1278,21 +1338,31 @@ static void CB2_EndBirdBattle(void);
 static void FreeSoar(void);
 static void CreateMirage(void);
 
-static void StartCloudBattle(void)
+// A rustling cloud's wild Pokémon. The moves must say MOVE_DEFAULT: since 1.18 CreateMonFromTemplate leaves an empty
+// slot empty, and the first build's Pokémon had no moves at all (a Staraptor that could only Struggle; user, 2026-12-30).
+void JadeSoar_CreateCloudMon(struct Pokemon *mon, u32 species, u32 level)
 {
-    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
-    u32 min, max, level, metLocation;
     struct PokemonTemplate wild = {
+        .species = species,
+        .level = level,
         .gender = MON_GENDER_RANDOM,
         .nature = NATURE_RANDOM,
         .origin = WILDMON_ORIGIN,
         .ivs = {USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS, USE_RANDOM_IVS},
+        .moves = {MOVE_DEFAULT, MOVE_DEFAULT, MOVE_DEFAULT, MOVE_DEFAULT},
     };
+
+    CreateMonFromTemplate(mon, &wild);
+}
+
+static void StartCloudBattle(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    u32 min, max, level, species, metLocation;
 
     JadeSoar_GetCloudLevels(&min, &max);
     level = min + Random() % (max - min + 1);
-    wild.level = level;
-    wild.species = JadeSoar_GetCloudSpecies(Random() % 100, level);
+    species = JadeSoar_GetCloudSpecies(Random() % 100, level);
     metLocation = JadeSoar_MapsecAt(sSoar->cloudX, sSoar->cloudY + CLOUD_HEIGHT);
     sSoarResume.x = sSoar->x;
     sSoarResume.y = sSoar->y;
@@ -1302,7 +1372,7 @@ static void StartCloudBattle(void)
     JadeSoar_SetCloudBattle(metLocation);
     FreeSoar();
     ZeroEnemyPartyMons();
-    CreateMonFromTemplate(mon, &wild);
+    JadeSoar_CreateCloudMon(mon, species, level);
     SetMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
     gMain.savedCallback = CB2_EndBirdBattle;
     gBattleTypeFlags = 0;
@@ -1343,6 +1413,17 @@ static void CreateSprites(void)
     LoadSpriteSheet(&sheet);
     pal = (struct SpritePalette){sMarkerPalette, TAG_MARKER};
     LoadSpritePalette(&pal);
+
+    MakeStreakGfx();
+    sheet = (struct SpriteSheet){sSoar->streakGfx, sizeof(sSoar->streakGfx), TAG_STREAK};
+    LoadSpriteSheet(&sheet);
+    pal = (struct SpritePalette){sStreakPalette, TAG_STREAK};
+    LoadSpritePalette(&pal);
+    for (i = 0; i < NUM_STREAKS; i++)
+    {
+        sSoar->streakSpriteIds[i] = CreateSprite(&sStreakTemplate, 0, 0, 3);
+        gSprites[sSoar->streakSpriteIds[i]].invisible = TRUE;
+    }
 
     sSoar->mountSpriteId = CreateSprite(&sMountTemplate, 0, 0, 2);
     sSoar->riderSpriteId = CreateSprite(&sRiderTemplate, 0, 0, 1);
@@ -1489,6 +1570,57 @@ static bool32 IsTouchingBird(void)
     return dx < BIRD_TOUCH_X && dy < BIRD_TOUCH_Y;
 }
 
+// While boosting a new streak every few frames, a little ahead of the rider, and each one streams back past them.
+static void UpdateStreaks(s32 sx, s32 sy)
+{
+    u32 i;
+
+    if ((sSoar->boostDx || sSoar->boostDy) && sSoar->state == SOAR_FLY && !(sSoar->timer & 1))
+    {
+        for (i = 0; i < NUM_STREAKS; i++)
+        {
+            struct Sprite *streak;
+            s32 across = (s32)(Random() % 48) - 24, ahead = 8 + Random() % 24;
+
+            if (sSoar->streakLife[i] || sSoar->streakSpriteIds[i] == MAX_SPRITES)
+                continue;
+            streak = &gSprites[sSoar->streakSpriteIds[i]];
+            sSoar->streakLife[i] = STREAK_LIFE;
+            sSoar->streakVx[i] = -sSoar->boostDx * STREAK_SPEED;
+            sSoar->streakVy[i] = -sSoar->boostDy * STREAK_SPEED;
+            if (sSoar->boostDx)
+            {
+                streak->x = sx + sSoar->boostDx * ahead;
+                streak->y = sy - 4 + (sSoar->boostDy ? sSoar->boostDy * ahead : 0) + across / 2;
+            }
+            else
+            {
+                streak->x = sx + across;
+                streak->y = sy - 4 + sSoar->boostDy * ahead;
+            }
+            streak->oam.tileNum = GetSpriteTileStartByTag(TAG_STREAK) + (sSoar->boostDx ? 0 : 4);
+            break;
+        }
+    }
+    for (i = 0; i < NUM_STREAKS; i++)
+    {
+        struct Sprite *streak;
+
+        if (sSoar->streakSpriteIds[i] == MAX_SPRITES)
+            continue;
+        streak = &gSprites[sSoar->streakSpriteIds[i]];
+        if (!sSoar->streakLife[i])
+        {
+            streak->invisible = TRUE;
+            continue;
+        }
+        sSoar->streakLife[i]--;
+        streak->x += sSoar->streakVx[i];
+        streak->y += sSoar->streakVy[i];
+        streak->invisible = FALSE;
+    }
+}
+
 static void UpdateSprites(void)
 {
     static const u8 sFrameOfDir[] = {0, 2, 4, 4};    // down, up, left, right (left flipped)
@@ -1510,6 +1642,7 @@ static void UpdateSprites(void)
     mount->x = rider->x = sx;
     mount->y = sy + 2 - bob;
     rider->y = sy - 8 - bob;
+    UpdateStreaks(sx, sy);
 
     for (i = 0; i < ARRAY_COUNT(sJadeSoarSpots) && used < NUM_MARKERS; i++)
     {
@@ -1585,6 +1718,21 @@ static void Fly(void)
         speed = SPEED_FAST;
     else if (held & L_BUTTON)
         speed = SPEED_SLOW;
+    // the boost's whoosh, as it starts (not again until a short while after the last)
+    if (sSoar->boostSeWait)
+        sSoar->boostSeWait--;
+    if (speed == SPEED_FAST && (dx || dy))
+    {
+        if (!sSoar->boostDx && !sSoar->boostDy && !sSoar->boostSeWait)
+            PlaySE(SE_M_FLY);
+        sSoar->boostSeWait = BOOST_SE_GAP;
+        sSoar->boostDx = dx;
+        sSoar->boostDy = dy;
+    }
+    else
+    {
+        sSoar->boostDx = sSoar->boostDy = 0;
+    }
     if (dx && dy)
         speed = speed * 181 / 256;              // 1/sqrt(2)
     if (dx)

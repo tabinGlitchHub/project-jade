@@ -207,6 +207,10 @@ flowchart TD
     class UP,OUTQ,AR,ZA,MO,EMPTY,CRY,CS,FLY,BT,GONE,RET,AIR,WO done
 ```
 
+**Boost** (G13-k): R held while flying doubles the speed (L halves it); as a boost starts the Fly move's whoosh plays
+(not again within 40 frames), and thin white wind lines stream past the rider while it lasts (`UpdateStreaks`, capture
+`jade/tools/shot/soar_boost.txt`, boot `soar`).
+
 **Rustling clouds** (G13-j): `src/jade_soar.c`, `test/jade_soar_clouds.c`, `play --clouds`.
 
 ```mermaid
@@ -217,10 +221,11 @@ flowchart TD
     GU --> BT["Wild battle on the sky background:<br/>Starly, Pidove, Fletchling, Drifloon, Noibat,<br/>Rufflet, Vullaby or Hawlucha, the stage its level reached"]
     LV["Levels: 28-32 up to 5 Badges, then 32-36, 36-40,<br/>40-45 with 8, 55-60 after the Hall of Fame"] --> BT
     BT -->|"Nuzlocke"| NZ["Counts as the place under the cloud"]
+    BT --- MV["its level-up moves (MOVE_DEFAULT: the first build's had none, G13-k)"]
     BT -->|"won, caught or ran"| AIR["Back in the air where the rider was"] --> FL
     BT -->|"lost"| WO["Whiteout"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class FL,SP,GO,GU,BT,LV,NZ,AIR,WO done
+    class FL,SP,GO,GU,BT,LV,NZ,AIR,WO,MV done
 ```
 
 **The Guardian of the Seas** (G19-s, G19-k §7d): `src/jade_lugia.c`, `data/maps/Underwater_Route126/scripts.inc`, `test/jade_lugia.c`, `play --lugia`.

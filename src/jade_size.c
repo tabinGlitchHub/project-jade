@@ -20,7 +20,8 @@
 // - New Pokémon: CreateBoxMon stores JadeSize_FromPersonality, so a trainer's Pokémon (made from the same personality
 //   each time) always has the same size, and a wild one is random. 15% S, 55% M, 20% L, 10% XL (G23-b).
 // - Drawn size: Options > POKéMON SIZES OFF draws everything M; a legendary or mythical with a base stat total of 600
-//   or more is always L; Theta Deoxys and its formes are always M (G23-c); otherwise the stored size.
+//   or more is always L; Theta Deoxys and its formes are always M (G23-c); any other legendary or mythical is never
+//   drawn S, at least M (G23-g); otherwise the stored size.
 // - Battle: S 0.8x, M 1x, L 1.1x, XL 1.15x (G23-a). Each frame (BattleMainCB2) the battlers' Pokémon sprites get
 //   their scale, the feet staying where they were; where it fits, a clean filter draws the picture (baked
 //   pictures, below); the Gen 4 shadow under a foe is scaled with it
@@ -113,6 +114,15 @@ bool32 JadeSize_IsLockedL(enum Species species)
          + info->baseSpDefense >= JADE_SIZE_LOCK_BST;
 }
 
+// G23-g (user, 2026-12-30, after an S Articuno: "lets limit all legendaries to minimum of M"): no legendary or
+// mythical is drawn S.
+bool32 JadeSize_IsAtLeastM(enum Species species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[SanitizeSpeciesId(species)];
+
+    return info->isRestrictedLegendary || info->isSubLegendary || info->isMythical;
+}
+
 // The size a Pokémon of this species with this stored size is drawn at.
 u32 JadeSize_Shown(enum Species species, u32 storedSize)
 {
@@ -120,7 +130,9 @@ u32 JadeSize_Shown(enum Species species, u32 storedSize)
         return JADE_SIZE_M;
     if (JadeSize_IsLockedL(species))
         return JADE_SIZE_L;
-    return storedSize < JADE_SIZE_COUNT ? storedSize : JADE_SIZE_M;
+    if (storedSize >= JADE_SIZE_COUNT || (storedSize == JADE_SIZE_S && JadeSize_IsAtLeastM(species)))
+        return JADE_SIZE_M;
+    return storedSize;
 }
 
 u32 JadeSize_BattleScale(u32 size)

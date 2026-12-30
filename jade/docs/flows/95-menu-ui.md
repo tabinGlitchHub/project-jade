@@ -472,6 +472,9 @@ flowchart TD
   in a BG2 window (map rows 20-27, tiles 0xF0-0x16F, palette 12 in the frame's colours) and slides it by BG2's scroll from the
   closed bar's place (y 124). While it moves the BG0 bar is empty; once up it shows only the tail (`jade_move_bar.png` 4-7).
   `JadeMoveInfo_Close` slides it down (L or B); `JadeMoveInfo_Hide` closes it at once (a move picked). Arena: the old panel.
+  BG2 comes on only once the bar's first picture is in VRAM (`EnableBar`, G29-h): drawing it takes about 4 frames.
+- BG0 tile 0xFF stays blank (G29-h): a move animation's monbg fills BG1's empty cells with it. The message window is
+  0x8F-0xFE for that. While a move shows its own background the live weather's particles hide (`gJadeMoveBgShown`).
 - Gimmicks: the expansion's trigger icon (Mega etc.) stays left of the player's HP box, START toggles it (G29-g); capture `ui_mega.txt`.
 - Doubles: the player's HP boxes are 4 px higher (y 71 and 97), clear of the stack's top button. Triples (step 4): on hold.
 - Captures (boot `holiday`): `ui_bar.txt`, `ui_stack.txt`, `ui_moves.txt`, `ui_slide.txt`, `ui_info.txt`, `ui_triple.txt`,

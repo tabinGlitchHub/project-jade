@@ -165,6 +165,7 @@ struct MoveInfoPanel
     bool8 promptHidden;
     s16 barTop;     // bar mode: where the bar's top is now, and where it slides to
     s16 barTarget;
+    bool8 barPending; // bar mode: opened, BG2 not shown yet (EnableBar, once its first picture is in VRAM)
 };
 
 static void Task_SlideBar(u8 taskId);
@@ -261,7 +262,6 @@ static bool32 OpenBar(void)
 {
     u32 windowId = AddWindow(&sBarWindowTemplate);
     u16 *map = (u16 *)BG_SCREEN_ADDR(PANEL_BG2_MAP);
-    u32 row, col;
 
     if (windowId == WINDOW_NONE)
         return FALSE;
@@ -284,6 +284,21 @@ static bool32 OpenBar(void)
     CpuCopy16(map, sPanel->savedMap, sizeof(sPanel->savedMap));
 
     LoadPalette(sBarPalette, BG_PLTT_ID(PANEL_PAL), PLTT_SIZE_4BPP);
+    sPanel->barTop = BAR_CLOSED_TOP;     // the category icon is drawn here; EnableBar starts the slide up
+    sPanel->barTarget = BAR_OPEN_TOP;
+    sPanel->barPending = TRUE;
+    return TRUE;
+}
+
+// Shows BG2 once the bar's tiles are drawn (DrawPanel). The user, 2026-12-30: "there is a frame of glitchiness while
+// the battle info section slides open". BG2 used to be switched on as L was pressed, before the details were drawn;
+// the damage rows can take more than a frame, and that frame showed BG2 over tiles still holding the move names.
+static void EnableBar(void)
+{
+    u16 *map = (u16 *)BG_SCREEN_ADDR(PANEL_BG2_MAP);
+    u32 row, col;
+
+    sPanel->barPending = FALSE;
     CpuFill32(0, (void *)(BG_CHAR_ADDR(1) + BAR_BLANK_TILE * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     for (row = 0; row < 32; row++)
     {
@@ -305,7 +320,6 @@ static bool32 OpenBar(void)
     JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN); // the closed bar goes; this one rises out of its place
     if (!FuncIsActiveTask(Task_SlideBar))
         CreateTask(Task_SlideBar, 4);
-    return TRUE;
 }
 
 // Moves the bar a part of the way each frame (halving the rest, at least 2 px), then shows the tail or closes it
@@ -1070,7 +1084,9 @@ static void DrawPanel(enum BattlerId battler)
 
     if (IsBarMode())
     {
-        CopyBarToVram(); // OpenBar wrote BG2's map itself
+        CopyBarToVram();
+        if (sPanel->barPending)
+            EnableBar(); // writes BG2's map itself
     }
     else
     {

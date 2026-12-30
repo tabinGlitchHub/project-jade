@@ -61,6 +61,8 @@ u32 JadeSoar_CountCloudMons(void);
 u32 JadeSoar_GetCloudWeight(u32 i);                   // out of 100
 void JadeSoar_GetCloudLevels(u32 *min, u32 *max);
 u16 JadeSoar_GetCloudSpecies(u32 roll, u32 level);    // roll 0-99
+struct Pokemon;
+void JadeSoar_CreateCloudMon(struct Pokemon *mon, u32 species, u32 level);
 u32 JadeSoar_MapsecAt(s32 px, s32 py);                // the region map section under a soaring-map pixel
 bool32 JadeSoar_IsCloudBattle(void);
 void JadeSoar_SetCloudBattle(u32 mapsec);             // for tests: MAPSEC_NONE = none

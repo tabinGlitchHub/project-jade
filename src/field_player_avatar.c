@@ -977,6 +977,9 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
+    if (objectEvent->isPlayer && JadeSurfRace_BlocksPlayerAt(x, y)) // Project Jade G30: the course's west wall
+        return COLLISION_IMPASSABLE;
+
     if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 

@@ -136,3 +136,26 @@ TEST("Soaring clouds: a cloud battle in a Nuzlocke run uses up the place under t
     FlagClear(FLAG_JADE_NUZLOCKE);
     gMapHeader.regionMapSectionId = savedMapsec;
 }
+
+TEST("Soaring clouds: the cloud's Pokemon knows its level-up moves, not none (G13-j)")
+{
+    struct Pokemon mon;
+    u32 i, roll, level;
+
+    for (level = 5; level <= 70; level += 13)
+    {
+        for (roll = 0; roll < 100; roll += 7)
+        {
+            u32 species = JadeSoar_GetCloudSpecies(roll, level);
+
+            JadeSoar_CreateCloudMon(&mon, species, level);
+            EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), species);
+            EXPECT_EQ(GetMonData(&mon, MON_DATA_LEVEL), level);
+            EXPECT_NE(GetMonData(&mon, MON_DATA_MOVE1), MOVE_NONE);
+            for (i = 0; i < MAX_MON_MOVES; i++)
+                EXPECT_LT(GetMonData(&mon, MON_DATA_MOVE1 + i), MOVES_COUNT);
+        }
+    }
+    JadeSoar_CreateCloudMon(&mon, SPECIES_STARAPTOR, 40);
+    EXPECT_NE(GetMonData(&mon, MON_DATA_MOVE4), MOVE_NONE);
+}

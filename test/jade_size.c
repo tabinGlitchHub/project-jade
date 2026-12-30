@@ -84,7 +84,18 @@ TEST("Legendaries and mythicals with a base stat total of 600 or more are always
     EXPECT_EQ(JadeSize_Shown(SPECIES_DEOXYS_THETA_SPEED, JADE_SIZE_XL), JADE_SIZE_M);
     EXPECT(JadeSize_IsLockedM(SPECIES_DEOXYS_THETA));
     EXPECT(!JadeSize_IsLockedM(SPECIES_DEOXYS_NORMAL));
-    EXPECT_EQ(JadeSize_Shown(SPECIES_REGIROCK, JADE_SIZE_S), JADE_SIZE_S);
+}
+
+TEST("Legendaries and mythicals under 600 are never drawn S, at least M (G23-g)")
+{
+    gSaveBlock2Ptr->optionsSizesOff = FALSE;
+    EXPECT_EQ(JadeSize_Shown(SPECIES_ARTICUNO, JADE_SIZE_S), JADE_SIZE_M);
+    EXPECT_EQ(JadeSize_Shown(SPECIES_REGIROCK, JADE_SIZE_S), JADE_SIZE_M);
+    EXPECT_EQ(JadeSize_Shown(SPECIES_CELEBI, JADE_SIZE_S), JADE_SIZE_L);     // mythical, 600: locked L
+    EXPECT_EQ(JadeSize_Shown(SPECIES_ARTICUNO, JADE_SIZE_M), JADE_SIZE_M);
+    EXPECT_EQ(JadeSize_Shown(SPECIES_ARTICUNO, JADE_SIZE_L), JADE_SIZE_L);
+    EXPECT_EQ(JadeSize_Shown(SPECIES_ARTICUNO, JADE_SIZE_XL), JADE_SIZE_XL);
+    EXPECT_EQ(JadeSize_Shown(SPECIES_ZIGZAGOON, JADE_SIZE_S), JADE_SIZE_S);
 }
 
 TEST("Options > POKéMON SIZES OFF draws every Pokémon M (G23)")

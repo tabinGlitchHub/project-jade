@@ -155,14 +155,18 @@ const struct BgTemplate gBattleBgTemplates[] =
 
 static const struct WindowTemplate sStandardBattleWindowTemplates[] =
 {
-    [B_WIN_MSG] = { // goal 29: the short bar's teal (rows 16-19); 28 wide = 112 tiles, up to 0xFF
+    // goal 29: the short bar's teal (rows 16-19); 28 wide = 112 tiles, 0x8F-0xFE. BG0's tile 0xFF must stay blank:
+    // a move animation's monbg fills every other cell of BG1 with it (battle_anim.c, MoveBattlerSpriteToBG). Here at
+    // first from 0x90, this window's teal filled it, and a move with a background (Psychic) showed a teal screen
+    // with a window round the target (user, 2026-12-30). Tiles 0x8C-0x8F are free (the VS windows end at 0x8B).
+    [B_WIN_MSG] = {
         .bg = 0,
         .tilemapLeft = 1,
         .tilemapTop = 16,
         .width = 28,
         .height = 4,
         .paletteNum = 0,
-        .baseBlock = 0x0090,
+        .baseBlock = 0x008F,
     },
     [B_WIN_ACTION_PROMPT] = { // goal 29: the bar's left part on the action page; 76 tiles, up to 0x20B (free to 0x28F)
         .bg = 0,

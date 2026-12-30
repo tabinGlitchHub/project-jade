@@ -2,6 +2,7 @@
 #include "test/test.h"
 #include "jade_surf_race.h"
 #include "event_data.h"
+#include "fieldmap.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/items.h"
@@ -189,4 +190,21 @@ TEST("Surf race: a buoy counts on reaching its line, near it or far off (G30)")
     EXPECT_EQ(home->passDir, DIR_NORTH);
     EXPECT(JadeSurfRace_IsBuoyPassed(6, home->buoyX - 3, home->buoyY));
     EXPECT(!JadeSurfRace_IsBuoyPassed(6, home->buoyX, home->buoyY + 1));
+}
+
+TEST("Surf race: a wall at Route 108's west edge keeps racers on the course past the turn buoy (G30)")
+{
+    const struct JadeSurfRaceCheckpoint *turn = JadeSurfRace_GetCheckpoint(2);
+    s32 cx, cy;
+
+    // Route 108's column 0 is open, the column beyond it (Route 107) is the wall
+    JadeSurfRace_MapToCourse(0, 8, MAP_GROUP(MAP_ROUTE108), MAP_NUM(MAP_ROUTE108), &cx, &cy);
+    EXPECT(!JadeSurfRace_IsWall(cx, cy));
+    JadeSurfRace_MapToCourse(-1, 8, MAP_GROUP(MAP_ROUTE108), MAP_NUM(MAP_ROUTE108), &cx, &cy);
+    EXPECT(JadeSurfRace_IsWall(cx, cy));
+    // the turn buoy's line is inside the wall, so it can still be passed
+    EXPECT(!JadeSurfRace_IsWall(turn->buoyX, turn->buoyY));
+    EXPECT(!JadeSurfRace_IsWall(turn->buoyX - 1, turn->buoyY));
+    // not during an ordinary swim
+    EXPECT(!JadeSurfRace_BlocksPlayerAt(MAP_OFFSET - 1, MAP_OFFSET + 8));
 }

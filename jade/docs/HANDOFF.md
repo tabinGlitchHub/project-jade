@@ -19,7 +19,24 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-29 (latest): surf speed (G18-d, pushed e76d44b234) and the surf race (goal 30, flow 100, pushed db8d24080b); not playtested
+## Session 2026-12-30 (latest): the user's first looks at `--soar` and `--battle`, and the surf race's wall; uncommitted, waiting for the user's word
+
+- **Surf race wall (G30-n):** past the turn buoy the player can't step off Route 108 into Route 107 (which put them out);
+  a rope of floats marks the edge (`barrier.png`). Full check passed (6139).
+- **Sizes (G23-g):** legendaries, sub-legendaries and mythicals are never drawn S (an S Articuno); the 600+ BST ones stay L.
+- **Soaring (G13-k):** R boost whooshes (SE_M_FLY) and draws wind lines; rustling-cloud Pokémon get level-up moves
+  (MOVE_DEFAULT: they had none since 1.18's CreateMonFromTemplate, a Staraptor only Struggled).
+- **Battle (G29-h):** move info's BG2 comes on after its picture is drawn (drawing takes ~4 frames, that was the glitch
+  frame); the message window moved to 0x8F so BG0 tile 0xFF stays blank (move backgrounds like Psychic's were a teal
+  screen); live weather hides while a move shows its own background. R ball shortcut works in captures (the test ROM's
+  save may simply be out of balls).
+- **Poké Park:** the "Soaring map redesign handoff" session redid the exit hut and the layout (its files: the park's
+  map/layout, entrance map.json, test/jade_park.c, PARK_MAP.md, KNOWLEDGE.md's park row, NUZLOCKE.md, flow 20,
+  shot/park.txt). Keep each session's files in its own commit.
+- **Desk list:** play `--surfrace` (rope at the turn), `--soar` (boost, a cloud battle's moves), `--battle` (L move info,
+  Psychic's background, R ball with balls in the bag).
+
+## Session 2026-12-29: surf speed (G18-d, pushed e76d44b234) and the surf race (goal 30, flow 100, pushed db8d24080b); not playtested
 
 - **Surf speed G18-d:** committed and pushed (e76d44b234). Not playtested.
 - **Surf race (goal 30):** committed and pushed 2026-12-30 (db8d24080b). Decisions G30-a to G30-m; flow 100 says how it works. After the user's first try (G30-g): buoys count on reaching their line, and quest pop-ups wait for the race to end (they garbled the HUD).

@@ -17,9 +17,10 @@ flowchart TD
     SETW --> SHOWN
     SHOWN -->|"Options > POKéMON SIZES OFF,<br/>or Theta Deoxys and its formes (G23-c)"| M["M"]
     SHOWN -->|"legendary or mythical, BST 600+ (G23-c)"| L["L"]
+    SHOWN -->|"other legendary or mythical stored S (G23-g)"| M2["M"]
     SHOWN -->|"otherwise"| OWN["its own size"]
-    M & L & OWN --> BATTLE["battle, each frame (BattleMainCB2):<br/>the battlers' marked sprites at S 0.8, L 1.1, XL 1.15;<br/>feet kept in place; Substitute's doll M;<br/>Illusion: the disguise's size;<br/>a move animation's copies of a Pokémon (stat-change shine,<br/>Double Team, Iron Defense) at its size;<br/>monbg (the Pokémon drawn on BG1/BG2, Dragon Pulse and hundreds more):<br/>the picture drawn there scaled, Transform/form changes redrawn"]
-    M & L & OWN --> FIELD["field, each frame (OverworldBasic):<br/>follower, visible wild Pokémon, other Pokémon objects (M or L)<br/>at S 0.8, L 1.1, XL 1.15; feet on the tile;<br/>drawn in front of or behind the player as any size is"]
+    M & L & M2 & OWN --> BATTLE["battle, each frame (BattleMainCB2):<br/>the battlers' marked sprites at S 0.8, L 1.1, XL 1.15;<br/>feet kept in place; Substitute's doll M;<br/>Illusion: the disguise's size;<br/>a move animation's copies of a Pokémon (stat-change shine,<br/>Double Team, Iron Defense) at its size;<br/>monbg (the Pokémon drawn on BG1/BG2, Dragon Pulse and hundreds more):<br/>the picture drawn there scaled, Transform/form changes redrawn"]
+    M & L & M2 & OWN --> FIELD["field, each frame (OverworldBasic):<br/>follower, visible wild Pokémon, other Pokémon objects (M or L)<br/>at S 0.8, L 1.1, XL 1.15; feet on the tile;<br/>drawn in front of or behind the player as any size is"]
     BATTLE --> SHADOWB["the foe's Gen 4 shadow scaled with it,<br/>its two halves kept joined (SpriteCB_EnemyShadow)"]
     FIELD --> SHADOWF["the object's shadow copies its scale<br/>(UpdateShadowFieldEffect)"]
     BATTLE & FIELD & SHADOWB & SHADOWF --> DRAW["BuildOamBuffer: a spare OAM matrix per scaled sprite<br/>(its own matrix / the scale, or the scale with its flips),<br/>double-size when it grows; the sprite itself untouched,<br/>so every animation still runs, scaled"]
@@ -30,7 +31,7 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class NEW,ROLL,OWE,HASH,SETW,SHOWN,M,L,OWN,BATTLE,FIELD,SHADOWB,SHADOWF,DRAW,EDGE,BAKE,BAKED done
+    class NEW,ROLL,OWE,HASH,SETW,SHOWN,M,L,OWN,BATTLE,FIELD,SHADOWB,SHADOWF,DRAW,EDGE,BAKE,BAKED,M2 done
 ```
 
 - **Baked pictures** (G23-f): `JadeSize_OnBattlerPicLoaded` (battle_gfx_sfx_util.c, after each load into

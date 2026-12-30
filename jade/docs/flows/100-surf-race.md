@@ -1,7 +1,7 @@
 # 100 Surf race
 
 Goal 30. **Built 2026-12-29, not playtested by the user since G30-h to m.** A race on the water from Slateport's beach
-(Route 109): the player and five rivals, there and back along Route 108. Decisions G30-a to G30-m in ROADMAP.md.
+(Route 109): the player and five rivals, there and back along Route 108. Decisions G30-a to G30-n in ROADMAP.md.
 Code: `src/jade_surf_race.c` (the race, the records window), `data/scripts/jade_surf_race.inc` (the organiser, the
 prize on the beach), `src/data/jade_surf_race.h` and `graphics/jade/surf_race/riders_m.png`/`riders_f.png` (written by
 `jade/tools/surf_race.py --apply`; never hand-edit), tests `test/jade_surf_race.c`.
@@ -53,6 +53,9 @@ flowchart LR
   runs north or south, anywhere across the water (G30-g; the first build needed a small gate round the buoy, which the user
   found impossible to read). So the best line goes out and back along one lane, and the rock buoys mark distance.
   The player's place on the HUD compares buoys passed, then the tiles to the next line.
+- A wall at Route 108's west edge (G30-n): past the turn buoy the player can't step off Route 108 into Route 107
+  (which would put them out). `JadeSurfRace_BlocksPlayerAt` in `CheckForObjectEventCollision`; a rope of floats
+  (`graphics/jade/surf_race/barrier.png`, the buoy's palette) is drawn on the blocked column where 108's edge is water.
 - The finish counts as the step onto the line starts (the player's coordinates change then), for rivals the same way.
 
 ## Rivals (G30-b, G30-c, G30-h)
