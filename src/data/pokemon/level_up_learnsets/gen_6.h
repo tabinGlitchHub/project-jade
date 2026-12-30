@@ -53,7 +53,6 @@ static const struct LevelUpMove sVenusaurLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 3, MOVE_GROWL),
     LEVEL_UP_MOVE( 7, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 9, MOVE_VINE_WHIP),
@@ -110,11 +109,6 @@ static const struct LevelUpMove sCharmeleonLevelUpLearnset[] = { // Project Jade
 };
 
 static const struct LevelUpMove sCharizardLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_SHADOW_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -125,10 +119,13 @@ static const struct LevelUpMove sCharizardLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(21, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(28, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(32, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(32, MOVE_SHADOW_CLAW),
     LEVEL_UP_MOVE(36, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(41, MOVE_BREAKING_SWIPE),
     LEVEL_UP_MOVE(41, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(44, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(44, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(50, MOVE_INFERNO),
     LEVEL_UP_MOVE(55, MOVE_SCORCHING_SANDS),
     LEVEL_UP_MOVE(58, MOVE_HEAT_WAVE),
@@ -179,7 +176,6 @@ static const struct LevelUpMove sWartortleLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FLASH_CANNON),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
@@ -193,6 +189,7 @@ static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(24, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(28, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(32, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(32, MOVE_FLASH_CANNON),
     LEVEL_UP_MOVE(36, MOVE_HARD_PRESS),
     LEVEL_UP_MOVE(40, MOVE_SNIPE_SHOT),
     LEVEL_UP_MOVE(45, MOVE_HEADLONG_RUSH),
@@ -205,10 +202,10 @@ static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = { // Project Jade 
 #if P_FAMILY_CATERPIE
 static const struct LevelUpMove sCaterpieLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 8, MOVE_REST),
     LEVEL_UP_MOVE(12, MOVE_SNORE),
+    LEVEL_UP_MOVE(12, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(18, MOVE_ELECTROWEB),
     LEVEL_UP_END
@@ -216,18 +213,18 @@ static const struct LevelUpMove sCaterpieLevelUpLearnset[] = { // Project Jade (
 
 static const struct LevelUpMove sMetapodLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 7, MOVE_HARDEN),
     LEVEL_UP_MOVE( 8, MOVE_REST),
     LEVEL_UP_MOVE(12, MOVE_SNORE),
+    LEVEL_UP_MOVE(12, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(18, MOVE_ELECTROWEB),
     LEVEL_UP_END
 };
 
 static const struct LevelUpMove sButterfreeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(10, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(10, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(12, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE(12, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(12, MOVE_SLEEP_POWDER),
@@ -250,30 +247,30 @@ static const struct LevelUpMove sButterfreeLevelUpLearnset[] = { // Project Jade
 #if P_FAMILY_WEEDLE
 static const struct LevelUpMove sWeedleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 8, MOVE_REST),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE(15, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(18, MOVE_ELECTROWEB),
     LEVEL_UP_END
 };
 
 static const struct LevelUpMove sKakunaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 7, MOVE_HARDEN),
     LEVEL_UP_MOVE( 8, MOVE_REST),
     LEVEL_UP_MOVE(18, MOVE_ELECTROWEB),
+    LEVEL_UP_MOVE(18, MOVE_STRUGGLE_BUG),
     LEVEL_UP_END
 };
 
 static const struct LevelUpMove sBeedrillLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(10, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(13, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(16, MOVE_TWINEEDLE),
     LEVEL_UP_MOVE(18, MOVE_ELECTROWEB),
+    LEVEL_UP_MOVE(18, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(19, MOVE_DRILL_RUN),
     LEVEL_UP_MOVE(22, MOVE_PURSUIT),
     LEVEL_UP_MOVE(26, MOVE_POISON_JAB),
@@ -331,7 +328,6 @@ static const struct LevelUpMove sPidgeottoLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sPidgeotLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
@@ -376,7 +372,6 @@ static const struct LevelUpMove sRattataLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sRaticateLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
@@ -387,6 +382,7 @@ static const struct LevelUpMove sRaticateLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(10, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_PURSUIT),
     LEVEL_UP_MOVE(16, MOVE_HYPER_FANG),
+    LEVEL_UP_MOVE(16, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(19, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(20, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(24, MOVE_CHIP_AWAY),
@@ -416,10 +412,9 @@ static const struct LevelUpMove sRattataAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRaticateAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sRaticateAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
@@ -429,6 +424,7 @@ static const struct LevelUpMove sRaticateAlolaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(10, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_PURSUIT),
     LEVEL_UP_MOVE(16, MOVE_HYPER_FANG),
+    LEVEL_UP_MOVE(16, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(19, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(24, MOVE_CRUNCH),
     LEVEL_UP_MOVE(29, MOVE_SUCKER_PUNCH),
@@ -460,7 +456,6 @@ static const struct LevelUpMove sSpearowLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sFearowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_DRILL_RUN),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -510,13 +505,9 @@ static const struct LevelUpMove sEkansLevelUpLearnset[] = { // Project Jade (G6)
 };
 
 static const struct LevelUpMove sArbokLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 9, MOVE_BITE),
     LEVEL_UP_MOVE(11, MOVE_POISON_FANG),
@@ -524,6 +515,9 @@ static const struct LevelUpMove sArbokLevelUpLearnset[] = { // Project Jade (G6)
     LEVEL_UP_MOVE(15, MOVE_POISON_TAIL),
     LEVEL_UP_MOVE(17, MOVE_SCREECH),
     LEVEL_UP_MOVE(19, MOVE_SLAM),
+    LEVEL_UP_MOVE(19, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(19, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(20, MOVE_ACID),
     LEVEL_UP_MOVE(22, MOVE_CRUNCH),
     LEVEL_UP_MOVE(27, MOVE_STOCKPILE),
@@ -587,12 +581,12 @@ static const struct LevelUpMove sPikachuLevelUpLearnset[] = { // Project Jade (G
 static const struct LevelUpMove sRaichuLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDERBOLT),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
-    LEVEL_UP_MOVE( 1, MOVE_DISCHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_SLAM),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
     LEVEL_UP_MOVE( 3, MOVE_WILD_CHARGE),
+    LEVEL_UP_MOVE( 3, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE( 3, MOVE_SWIFT),
+    LEVEL_UP_MOVE( 3, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE( 3, MOVE_SLAM),
+    LEVEL_UP_MOVE( 3, MOVE_AGILITY),
     LEVEL_UP_MOVE( 7, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE( 8, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(12, MOVE_QUICK_ATTACK),
@@ -613,17 +607,17 @@ static const struct LevelUpMove sRaichuLevelUpLearnset[] = { // Project Jade (G6
 #if P_ALOLAN_FORMS
 static const struct LevelUpMove sRaichuAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PSYCHIC),
-    LEVEL_UP_MOVE( 1, MOVE_PSYCHIC),
     LEVEL_UP_MOVE( 1, MOVE_SPEED_SWAP),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDERBOLT),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
-    LEVEL_UP_MOVE( 1, MOVE_DISCHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_SLAM),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
     LEVEL_UP_MOVE( 3, MOVE_WILD_CHARGE),
+    LEVEL_UP_MOVE( 3, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE( 3, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE( 3, MOVE_SWIFT),
+    LEVEL_UP_MOVE( 3, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE( 3, MOVE_SLAM),
+    LEVEL_UP_MOVE( 3, MOVE_AGILITY),
     LEVEL_UP_MOVE( 7, MOVE_CHARGE),
     LEVEL_UP_MOVE( 8, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(12, MOVE_NUZZLE),
@@ -753,8 +747,7 @@ static const struct LevelUpMove sNidorinaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sNidoqueenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
+static const struct LevelUpMove sNidoqueenLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
@@ -800,8 +793,7 @@ static const struct LevelUpMove sNidorinoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sNidokingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
+static const struct LevelUpMove sNidokingLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
@@ -833,7 +825,6 @@ static const struct LevelUpMove sCleffaLevelUpLearnset[] = { // Project Jade (G6
 static const struct LevelUpMove sClefairyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
@@ -846,6 +837,7 @@ static const struct LevelUpMove sClefairyLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(12, MOVE_AFTER_YOU),
     LEVEL_UP_MOVE(16, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(16, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(16, MOVE_SING),
     LEVEL_UP_MOVE(20, MOVE_METRONOME),
     LEVEL_UP_MOVE(22, MOVE_WAKE_UP_SLAP),
     LEVEL_UP_MOVE(24, MOVE_MOONLIGHT),
@@ -864,15 +856,12 @@ static const struct LevelUpMove sClefairyLevelUpLearnset[] = { // Project Jade (
 static const struct LevelUpMove sClefableLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_KISS),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_ENCORE),
-    LEVEL_UP_MOVE( 1, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE( 1, MOVE_FOLLOW_ME),
-    LEVEL_UP_MOVE( 1, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE( 1, MOVE_GRAVITY),
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
@@ -880,14 +869,17 @@ static const struct LevelUpMove sClefableLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE( 1, MOVE_STORED_POWER),
     LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 1, MOVE_METRONOME),
-    LEVEL_UP_MOVE( 1, MOVE_METEOR_MASH),
-    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
     LEVEL_UP_MOVE( 1, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_WAKE_UP_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_MINIMIZE),
     LEVEL_UP_MOVE( 7, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE( 7, MOVE_SING),
     LEVEL_UP_MOVE(21, MOVE_METEOR_BEAM),
+    LEVEL_UP_MOVE(21, MOVE_MOONLIGHT),
+    LEVEL_UP_MOVE(21, MOVE_COSMIC_POWER),
+    LEVEL_UP_MOVE(21, MOVE_METEOR_MASH),
+    LEVEL_UP_MOVE(21, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(21, MOVE_WAKE_UP_SLAP),
     LEVEL_UP_MOVE(24, MOVE_METEOR_ASSAULT),
     LEVEL_UP_END
 };
@@ -971,13 +963,13 @@ static const struct LevelUpMove sNinetalesAlolaLevelUpLearnset[] = { // Project 
 #if P_FAMILY_JIGGLYPUFF
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sIgglybuffLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 3, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 5, MOVE_POUND),
     LEVEL_UP_MOVE( 9, MOVE_SWEET_KISS),
     LEVEL_UP_MOVE(11, MOVE_COPYCAT),
     LEVEL_UP_MOVE(14, MOVE_FLY),
+    LEVEL_UP_MOVE(14, MOVE_SING),
     LEVEL_UP_END
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -988,11 +980,11 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = { // Project Jade
     LEVEL_UP_MOVE( 1, MOVE_SWEET_KISS),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 4, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE( 8, MOVE_COVET),
+    LEVEL_UP_MOVE( 8, MOVE_SING),
     LEVEL_UP_MOVE(12, MOVE_STOCKPILE),
     LEVEL_UP_MOVE(12, MOVE_SPIT_UP),
     LEVEL_UP_MOVE(12, MOVE_SWALLOW),
@@ -1016,11 +1008,8 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = { // Project Jade
 static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_STOCKPILE),
     LEVEL_UP_MOVE( 1, MOVE_ECHOED_VOICE),
-    LEVEL_UP_MOVE( 1, MOVE_ROUND),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_GYRO_BALL),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE( 1, MOVE_SWALLOW),
     LEVEL_UP_MOVE( 1, MOVE_SPIT_UP),
     LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
@@ -1030,16 +1019,19 @@ static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = { // Project Jade
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_MIMIC),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_FLYING_PRESS),
-    LEVEL_UP_MOVE( 1, MOVE_FLY),
     LEVEL_UP_MOVE( 5, MOVE_PLAY_ROUGH),
+    LEVEL_UP_MOVE( 5, MOVE_ROUND),
+    LEVEL_UP_MOVE( 5, MOVE_COVET),
+    LEVEL_UP_MOVE( 5, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE( 5, MOVE_SING),
+    LEVEL_UP_MOVE( 5, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE( 5, MOVE_FLY),
     LEVEL_UP_MOVE( 9, MOVE_ICE_BALL),
     LEVEL_UP_MOVE(13, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(13, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(13, MOVE_FLYING_PRESS),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_JIGGLYPUFF
@@ -1066,10 +1058,8 @@ static const struct LevelUpMove sZubatLevelUpLearnset[] = { // Project Jade (G6)
 
 static const struct LevelUpMove sGolbatLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(11, MOVE_BITE),
@@ -1079,6 +1069,7 @@ static const struct LevelUpMove sGolbatLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(24, MOVE_SWIFT),
     LEVEL_UP_MOVE(27, MOVE_POISON_FANG),
     LEVEL_UP_MOVE(32, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(32, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE(35, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(40, MOVE_HAZE),
     LEVEL_UP_MOVE(43, MOVE_VENOSHOCK),
@@ -1089,12 +1080,9 @@ static const struct LevelUpMove sGolbatLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sCrobatLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CROSS_POISON),
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(11, MOVE_BITE),
@@ -1104,6 +1092,8 @@ static const struct LevelUpMove sCrobatLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(24, MOVE_SWIFT),
     LEVEL_UP_MOVE(27, MOVE_POISON_FANG),
     LEVEL_UP_MOVE(32, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(32, MOVE_CROSS_POISON),
+    LEVEL_UP_MOVE(32, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE(35, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(40, MOVE_HAZE),
     LEVEL_UP_MOVE(43, MOVE_VENOSHOCK),
@@ -1155,27 +1145,26 @@ static const struct LevelUpMove sGloomLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVileplumeLevelUpLearnset[] = {
+static const struct LevelUpMove sVileplumeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE( 1, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE( 1, MOVE_POISON_POWDER),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(49, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(49, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(59, MOVE_PETAL_DANCE),
     LEVEL_UP_MOVE(64, MOVE_SOLAR_BEAM),
     LEVEL_UP_END
 };
 
 #if P_GEN_2_CROSS_EVOS
-static const struct LevelUpMove sBellossomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_STORM),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_BLADE),
+static const struct LevelUpMove sBellossomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(24, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(24, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(49, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(49, MOVE_LEAF_BLADE),
     LEVEL_UP_MOVE(64, MOVE_LEAF_STORM),
     LEVEL_UP_END
 };
@@ -1204,14 +1193,12 @@ static const struct LevelUpMove sParasLevelUpLearnset[] = { // Project Jade (G6)
 };
 
 static const struct LevelUpMove sParasectLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CROSS_POISON),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_POISON_POWDER),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 6, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 6, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE(11, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(11, MOVE_CROSS_POISON),
     LEVEL_UP_MOVE(14, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(17, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(22, MOVE_SPORE),
@@ -1250,9 +1237,6 @@ static const struct LevelUpMove sVenonatLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sVenomothLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_QUIVER_DANCE),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BUZZ),
-    LEVEL_UP_MOVE( 1, MOVE_SILVER_WIND),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
@@ -1261,6 +1245,7 @@ static const struct LevelUpMove sVenomothLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(11, MOVE_CONFUSION),
     LEVEL_UP_MOVE(13, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE(17, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(17, MOVE_SILVER_WIND),
     LEVEL_UP_MOVE(23, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(25, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(29, MOVE_SLEEP_POWDER),
@@ -1302,15 +1287,15 @@ static const struct LevelUpMove sDugtrioLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_TRI_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(12, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(15, MOVE_MAGNITUDE),
     LEVEL_UP_MOVE(18, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(23, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(23, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(28, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE(33, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(33, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(38, MOVE_DIG),
     LEVEL_UP_MOVE(41, MOVE_ZING_ZAP),
     LEVEL_UP_MOVE(48, MOVE_EARTHQUAKE),
@@ -1321,14 +1306,14 @@ static const struct LevelUpMove sDugtrioLevelUpLearnset[] = { // Project Jade (G
 };
 
 #if P_ALOLAN_FORMS
-static const struct LevelUpMove sDiglettAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sDiglettAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 4, MOVE_GROWL),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(14, MOVE_MAGNITUDE),
     LEVEL_UP_MOVE(18, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(18, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(22, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(25, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE(28, MOVE_EARTH_POWER),
@@ -1339,23 +1324,23 @@ static const struct LevelUpMove sDiglettAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDugtrioAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sDugtrioAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE( 1, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 4, MOVE_GROWL),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(14, MOVE_MAGNITUDE),
     LEVEL_UP_MOVE(18, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(18, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(22, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(22, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(25, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE(30, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(30, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(35, MOVE_DIG),
     LEVEL_UP_MOVE(41, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(47, MOVE_EARTHQUAKE),
@@ -1386,11 +1371,9 @@ static const struct LevelUpMove sMeowthLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sPersianLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 6, MOVE_BITE),
     LEVEL_UP_MOVE( 9, MOVE_FAKE_OUT),
@@ -1406,6 +1389,7 @@ static const struct LevelUpMove sPersianLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(56, MOVE_CAPTIVATE),
     LEVEL_UP_MOVE(61, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(65, MOVE_FEINT),
+    LEVEL_UP_MOVE(65, MOVE_PLAY_ROUGH),
     LEVEL_UP_END
 };
 
@@ -1430,17 +1414,15 @@ static const struct LevelUpMove sMeowthAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPersianAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sPersianAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SWIFT),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_QUASH),
-    LEVEL_UP_MOVE( 1, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 6, MOVE_BITE),
+    LEVEL_UP_MOVE( 6, MOVE_SWIFT),
     LEVEL_UP_MOVE( 9, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(14, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(17, MOVE_SCREECH),
@@ -1454,6 +1436,7 @@ static const struct LevelUpMove sPersianAlolaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(61, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(65, MOVE_FEINT),
     LEVEL_UP_MOVE(69, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(69, MOVE_PLAY_ROUGH),
     LEVEL_UP_END
 };
 #endif //P_ALOLAN_FORMS
@@ -1476,17 +1459,15 @@ static const struct LevelUpMove sMeowthGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPerrserkerLevelUpLearnset[] = {
+static const struct LevelUpMove sPerrserkerLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_IRON_HEAD),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE( 1, MOVE_METAL_BURST),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(12, MOVE_PAY_DAY),
     LEVEL_UP_MOVE(16, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(16, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(20, MOVE_TAUNT),
     LEVEL_UP_MOVE(24, MOVE_SWAGGER),
     LEVEL_UP_MOVE(31, MOVE_FURY_SWIPES),
@@ -1494,6 +1475,8 @@ static const struct LevelUpMove sPerrserkerLevelUpLearnset[] = {
     LEVEL_UP_MOVE(42, MOVE_SLASH),
     LEVEL_UP_MOVE(48, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(54, MOVE_THRASH),
+    LEVEL_UP_MOVE(54, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(54, MOVE_IRON_DEFENSE),
     LEVEL_UP_END
 };
 #endif //P_GALARIAN_FORMS
@@ -1546,8 +1529,7 @@ static const struct LevelUpMove sGolduckLevelUpLearnset[] = { // Project Jade (G
 #endif //P_FAMILY_PSYDUCK
 
 #if P_FAMILY_MANKEY
-static const struct LevelUpMove sMankeyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
+static const struct LevelUpMove sMankeyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -1557,6 +1539,7 @@ static const struct LevelUpMove sMankeyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(17, MOVE_SEISMIC_TOSS),
     LEVEL_UP_MOVE(21, MOVE_SCREECH),
     LEVEL_UP_MOVE(25, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(25, MOVE_COVET),
     LEVEL_UP_MOVE(33, MOVE_SWAGGER),
     LEVEL_UP_MOVE(37, MOVE_CROSS_CHOP),
     LEVEL_UP_MOVE(41, MOVE_THRASH),
@@ -1616,13 +1599,13 @@ static const struct LevelUpMove sAnnihilapeLevelUpLearnset[] = {
 
 #if P_FAMILY_GROWLITHE
 static const struct LevelUpMove sGrowlitheLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_ROAR),
     LEVEL_UP_MOVE( 6, MOVE_EMBER),
     LEVEL_UP_MOVE( 8, MOVE_LEER),
     LEVEL_UP_MOVE(10, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(12, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(17, MOVE_FLAME_WHEEL),
+    LEVEL_UP_MOVE(17, MOVE_BITE),
     LEVEL_UP_MOVE(19, MOVE_REVERSAL),
     LEVEL_UP_MOVE(21, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(23, MOVE_TAKE_DOWN),
@@ -1641,12 +1624,12 @@ static const struct LevelUpMove sGrowlitheLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sArcanineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_ROAR),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(22, MOVE_PLAY_ROUGH),
+    LEVEL_UP_MOVE(22, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(22, MOVE_BITE),
+    LEVEL_UP_MOVE(22, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(28, MOVE_RAGING_FURY),
     LEVEL_UP_MOVE(31, MOVE_CLOSE_COMBAT),
     LEVEL_UP_MOVE(34, MOVE_EXTREME_SPEED),
@@ -1668,13 +1651,13 @@ static const struct LevelUpMove sGrowlitheHisuiLevelUpLearnset[] = {
 
 static const struct LevelUpMove sArcanineHisuiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_EXTREME_SPEED),
     LEVEL_UP_MOVE( 5, MOVE_EMBER),
     LEVEL_UP_MOVE( 9, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(21, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(29, MOVE_CRUNCH),
     LEVEL_UP_MOVE(29, MOVE_RAGING_FURY),
+    LEVEL_UP_MOVE(29, MOVE_EXTREME_SPEED),
     LEVEL_UP_MOVE(37, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(47, MOVE_FLARE_BLITZ),
     LEVEL_UP_END
@@ -1700,10 +1683,9 @@ static const struct LevelUpMove sPoliwagLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPoliwhirlLevelUpLearnset[] = {
+static const struct LevelUpMove sPoliwhirlLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 5, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 8, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(11, MOVE_BUBBLE),
@@ -1720,13 +1702,12 @@ static const struct LevelUpMove sPoliwhirlLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sPoliwrathLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CIRCLE_THROW),
-    LEVEL_UP_MOVE( 1, MOVE_BUBBLE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_SUBMISSION),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
     LEVEL_UP_MOVE(32, MOVE_DYNAMIC_PUNCH),
+    LEVEL_UP_MOVE(32, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(32, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(32, MOVE_SUBMISSION),
+    LEVEL_UP_MOVE(32, MOVE_BULK_UP),
     LEVEL_UP_MOVE(43, MOVE_MIND_READER),
     LEVEL_UP_MOVE(53, MOVE_CIRCLE_THROW),
     LEVEL_UP_END
@@ -1734,13 +1715,13 @@ static const struct LevelUpMove sPoliwrathLevelUpLearnset[] = { // Project Jade 
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sPolitoedLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BUBBLE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_PERISH_SONG),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(27, MOVE_SWAGGER),
     LEVEL_UP_MOVE(37, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(37, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(37, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(48, MOVE_HYPER_VOICE),
     LEVEL_UP_END
 };
@@ -1753,10 +1734,9 @@ static const struct LevelUpMove sAbraLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKadabraLevelUpLearnset[] = {
+static const struct LevelUpMove sKadabraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 1, MOVE_KINESIS),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(16, MOVE_CONFUSION),
     LEVEL_UP_MOVE(18, MOVE_DISABLE),
     LEVEL_UP_MOVE(21, MOVE_PSYBEAM),
@@ -1773,10 +1753,9 @@ static const struct LevelUpMove sKadabraLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAlakazamLevelUpLearnset[] = {
+static const struct LevelUpMove sAlakazamLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 1, MOVE_KINESIS),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(16, MOVE_CONFUSION),
     LEVEL_UP_MOVE(18, MOVE_DISABLE),
     LEVEL_UP_MOVE(21, MOVE_PSYBEAM),
@@ -1816,11 +1795,10 @@ static const struct LevelUpMove sMachopLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
+static const struct LevelUpMove sMachokeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_KARATE_CHOP),
     LEVEL_UP_MOVE( 3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 7, MOVE_KARATE_CHOP),
     LEVEL_UP_MOVE( 9, MOVE_FORESIGHT),
@@ -1839,12 +1817,11 @@ static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMachampLevelUpLearnset[] = {
+static const struct LevelUpMove sMachampLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_KARATE_CHOP),
     LEVEL_UP_MOVE( 3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 7, MOVE_KARATE_CHOP),
     LEVEL_UP_MOVE( 9, MOVE_FORESIGHT),
@@ -1887,8 +1864,6 @@ static const struct LevelUpMove sBellsproutLevelUpLearnset[] = { // Project Jade
 };
 
 static const struct LevelUpMove sWeepinbellLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE( 9, MOVE_BRANCH_POKE),
@@ -1899,6 +1874,7 @@ static const struct LevelUpMove sWeepinbellLevelUpLearnset[] = { // Project Jade
     LEVEL_UP_MOVE(23, MOVE_ACID),
     LEVEL_UP_MOVE(25, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE(27, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE(27, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(29, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(32, MOVE_LEAF_BLADE),
     LEVEL_UP_MOVE(35, MOVE_GASTRO_ACID),
@@ -1915,16 +1891,16 @@ static const struct LevelUpMove sVictreebelLevelUpLearnset[] = { // Project Jade
     LEVEL_UP_MOVE( 1, MOVE_STOCKPILE),
     LEVEL_UP_MOVE( 1, MOVE_SWALLOW),
     LEVEL_UP_MOVE( 1, MOVE_SPIT_UP),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_SLEEP_POWDER),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_BRANCH_POKE),
-    LEVEL_UP_MOVE( 1, MOVE_SLUDGE_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE( 4, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE( 4, MOVE_VINE_WHIP),
+    LEVEL_UP_MOVE( 4, MOVE_SLEEP_POWDER),
+    LEVEL_UP_MOVE( 4, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 6, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(12, MOVE_LEAF_STORM),
+    LEVEL_UP_MOVE(12, MOVE_SLUDGE_WAVE),
     LEVEL_UP_MOVE(27, MOVE_LEAF_TORNADO),
     LEVEL_UP_END
 };
@@ -1952,9 +1928,8 @@ static const struct LevelUpMove sTentacoolLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTentacruelLevelUpLearnset[] = {
+static const struct LevelUpMove sTentacruelLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REFLECT_TYPE),
-    LEVEL_UP_MOVE( 1, MOVE_WRING_OUT),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
@@ -2000,11 +1975,10 @@ static const struct LevelUpMove sGeodudeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGravelerLevelUpLearnset[] = {
+static const struct LevelUpMove sGravelerLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE( 4, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(10, MOVE_ROLLOUT),
@@ -2022,12 +1996,11 @@ static const struct LevelUpMove sGravelerLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGolemLevelUpLearnset[] = {
+static const struct LevelUpMove sGolemLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE( 4, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(10, MOVE_STEAMROLLER),
@@ -2067,11 +2040,10 @@ static const struct LevelUpMove sGeodudeAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGravelerAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sGravelerAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE( 4, MOVE_CHARGE),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(10, MOVE_ROLLOUT),
@@ -2089,12 +2061,11 @@ static const struct LevelUpMove sGravelerAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGolemAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sGolemAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE( 4, MOVE_CHARGE),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(10, MOVE_STEAMROLLER),
@@ -2137,8 +2108,6 @@ static const struct LevelUpMove sPonytaLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sRapidashLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_POISON_JAB),
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
@@ -2151,6 +2120,7 @@ static const struct LevelUpMove sRapidashLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(25, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(27, MOVE_SCORCHING_SANDS),
     LEVEL_UP_MOVE(29, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(29, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(33, MOVE_INFERNO),
     LEVEL_UP_MOVE(35, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE(37, MOVE_AGILITY),
@@ -2159,6 +2129,7 @@ static const struct LevelUpMove sRapidashLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(41, MOVE_FIRE_BLAST),
     LEVEL_UP_MOVE(45, MOVE_BOUNCE),
     LEVEL_UP_MOVE(49, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(49, MOVE_MEGAHORN),
     LEVEL_UP_END
 };
 
@@ -2180,24 +2151,24 @@ static const struct LevelUpMove sPonytaGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRapidashGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sRapidashGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PSYCHO_CUT),
-    LEVEL_UP_MOVE( 1, MOVE_PSYCHO_CUT),
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(15, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE(20, MOVE_AGILITY),
     LEVEL_UP_MOVE(25, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(25, MOVE_CONFUSION),
     LEVEL_UP_MOVE(30, MOVE_STOMP),
     LEVEL_UP_MOVE(35, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(43, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(43, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(49, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(56, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(63, MOVE_HEALING_WISH),
+    LEVEL_UP_MOVE(63, MOVE_MEGAHORN),
     LEVEL_UP_END
 };
 #endif //P_GALARIAN_FORMS
@@ -2205,7 +2176,6 @@ static const struct LevelUpMove sRapidashGalarLevelUpLearnset[] = {
 
 #if P_FAMILY_SLOWPOKE
 static const struct LevelUpMove sSlowpokeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 5, MOVE_GROWL),
@@ -2215,6 +2185,7 @@ static const struct LevelUpMove sSlowpokeLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(23, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(28, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(32, MOVE_CURSE),
     LEVEL_UP_MOVE(36, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE(39, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(41, MOVE_AMNESIA),
@@ -2226,7 +2197,6 @@ static const struct LevelUpMove sSlowpokeLevelUpLearnset[] = { // Project Jade (
 };
 
 static const struct LevelUpMove sSlowbroLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -2237,6 +2207,7 @@ static const struct LevelUpMove sSlowbroLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(23, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(28, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(32, MOVE_CURSE),
     LEVEL_UP_MOVE(36, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE(40, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(41, MOVE_IRON_DEFENSE),
@@ -2250,9 +2221,6 @@ static const struct LevelUpMove sSlowbroLevelUpLearnset[] = { // Project Jade (G
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sSlowkingLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_POWER_GEM),
-    LEVEL_UP_MOVE( 1, MOVE_HIDDEN_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TRICK_ROOM),
@@ -2261,8 +2229,11 @@ static const struct LevelUpMove sSlowkingLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(14, MOVE_CONFUSION),
     LEVEL_UP_MOVE(19, MOVE_DISABLE),
     LEVEL_UP_MOVE(23, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(23, MOVE_HIDDEN_POWER),
     LEVEL_UP_MOVE(28, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(32, MOVE_POWER_GEM),
+    LEVEL_UP_MOVE(32, MOVE_CURSE),
     LEVEL_UP_MOVE(36, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(39, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(41, MOVE_SWAGGER),
@@ -2275,9 +2246,8 @@ static const struct LevelUpMove sSlowkingLevelUpLearnset[] = { // Project Jade (
 #endif //P_GEN_2_CROSS_EVOS
 
 #if P_GALARIAN_FORMS
-static const struct LevelUpMove sSlowpokeGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sSlowpokeGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 3, MOVE_GROWL),
     LEVEL_UP_MOVE( 6, MOVE_ACID),
     LEVEL_UP_MOVE( 9, MOVE_YAWN),
@@ -2286,6 +2256,7 @@ static const struct LevelUpMove sSlowpokeGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(18, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(24, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(24, MOVE_CURSE),
     LEVEL_UP_MOVE(27, MOVE_AMNESIA),
     LEVEL_UP_MOVE(30, MOVE_SURF),
     LEVEL_UP_MOVE(33, MOVE_SLACK_OFF),
@@ -2296,12 +2267,10 @@ static const struct LevelUpMove sSlowpokeGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSlowbroGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sSlowbroGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SHELL_SIDE_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_SHELL_SIDE_ARM),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_ACID),
     LEVEL_UP_MOVE( 9, MOVE_YAWN),
@@ -2310,8 +2279,10 @@ static const struct LevelUpMove sSlowbroGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(18, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(24, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(24, MOVE_CURSE),
     LEVEL_UP_MOVE(27, MOVE_AMNESIA),
     LEVEL_UP_MOVE(30, MOVE_SURF),
+    LEVEL_UP_MOVE(30, MOVE_SHELL_SIDE_ARM),
     LEVEL_UP_MOVE(33, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE(36, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(39, MOVE_PSYCH_UP),
@@ -2321,14 +2292,10 @@ static const struct LevelUpMove sSlowbroGalarLevelUpLearnset[] = {
 };
 
 #if P_GEN_2_CROSS_EVOS
-static const struct LevelUpMove sSlowkingGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sSlowkingGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_EERIE_SPELL),
-    LEVEL_UP_MOVE( 1, MOVE_EERIE_SPELL),
-    LEVEL_UP_MOVE( 1, MOVE_POWER_GEM),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE( 1, MOVE_SWAGGER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_ACID),
     LEVEL_UP_MOVE( 9, MOVE_YAWN),
@@ -2337,6 +2304,10 @@ static const struct LevelUpMove sSlowkingGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(18, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(24, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(24, MOVE_EERIE_SPELL),
+    LEVEL_UP_MOVE(24, MOVE_POWER_GEM),
+    LEVEL_UP_MOVE(24, MOVE_NASTY_PLOT),
+    LEVEL_UP_MOVE(24, MOVE_CURSE),
     LEVEL_UP_MOVE(27, MOVE_AMNESIA),
     LEVEL_UP_MOVE(30, MOVE_SURF),
     LEVEL_UP_MOVE(33, MOVE_SLACK_OFF),
@@ -2372,8 +2343,7 @@ static const struct LevelUpMove sMagnemiteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMagnetonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
+static const struct LevelUpMove sMagnetonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
@@ -2400,11 +2370,9 @@ static const struct LevelUpMove sMagnetonLevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
+static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_MOVE( 1, MOVE_MIRROR_COAT),
-    LEVEL_UP_MOVE( 1, MOVE_BARRIER),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
@@ -2420,6 +2388,7 @@ static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = {
     LEVEL_UP_MOVE(25, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(29, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE(33, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(33, MOVE_BARRIER),
     LEVEL_UP_MOVE(39, MOVE_SCREECH),
     LEVEL_UP_MOVE(43, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(49, MOVE_LOCK_ON),
@@ -2433,8 +2402,6 @@ static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = {
 
 #if P_FAMILY_FARFETCHD
 static const struct LevelUpMove sFarfetchdLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_JAB),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -2450,6 +2417,7 @@ static const struct LevelUpMove sFarfetchdLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(33, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(37, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(41, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(41, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(45, MOVE_FALSE_SWIPE),
     LEVEL_UP_MOVE(51, MOVE_CLOSE_COMBAT),
     LEVEL_UP_MOVE(55, MOVE_BRAVE_BIRD),
@@ -2477,10 +2445,8 @@ static const struct LevelUpMove sFarfetchdGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSirfetchdLevelUpLearnset[] = {
+static const struct LevelUpMove sSirfetchdLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRST_IMPRESSION),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -2493,7 +2459,9 @@ static const struct LevelUpMove sSirfetchdLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_BRICK_BREAK),
     LEVEL_UP_MOVE(45, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(50, MOVE_SLAM),
+    LEVEL_UP_MOVE(50, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(55, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(55, MOVE_FIRST_IMPRESSION),
     LEVEL_UP_MOVE(60, MOVE_FINAL_GAMBIT),
     LEVEL_UP_MOVE(65, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(70, MOVE_METEOR_ASSAULT),
@@ -2569,12 +2537,10 @@ static const struct LevelUpMove sSeelLevelUpLearnset[] = { // Project Jade (G6):
 };
 
 static const struct LevelUpMove sDewgongLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_SIGNAL_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
     LEVEL_UP_MOVE( 3, MOVE_GROWL),
     LEVEL_UP_MOVE( 7, MOVE_SIGNAL_BEAM),
+    LEVEL_UP_MOVE( 7, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(11, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(13, MOVE_ENCORE),
     LEVEL_UP_MOVE(17, MOVE_ICE_SHARD),
@@ -2659,13 +2625,12 @@ static const struct LevelUpMove sGrimerAlolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMukAlolaLevelUpLearnset[] = {
+static const struct LevelUpMove sMukAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_VENOM_DRENCH),
     LEVEL_UP_MOVE( 1, MOVE_VENOM_DRENCH),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_DISABLE),
@@ -2706,24 +2671,23 @@ static const struct LevelUpMove sShellderLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCloysterLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
-    LEVEL_UP_MOVE( 1, MOVE_SHELL_SMASH),
+static const struct LevelUpMove sCloysterLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_PROTECT),
-    LEVEL_UP_MOVE( 1, MOVE_AURORA_BEAM),
     LEVEL_UP_MOVE(13, MOVE_SPIKE_CANNON),
     LEVEL_UP_MOVE(28, MOVE_SPIKES),
     LEVEL_UP_MOVE(50, MOVE_ICICLE_CRASH),
+    LEVEL_UP_MOVE(50, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(50, MOVE_SHELL_SMASH),
+    LEVEL_UP_MOVE(50, MOVE_AURORA_BEAM),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SHELLDER
 
 #if P_FAMILY_GASTLY
-static const struct LevelUpMove sGastlyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
+static const struct LevelUpMove sGastlyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 5, MOVE_SPITE),
     LEVEL_UP_MOVE( 8, MOVE_MEAN_LOOK),
@@ -2731,6 +2695,7 @@ static const struct LevelUpMove sGastlyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(15, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(19, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(22, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(22, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(26, MOVE_PAYBACK),
     LEVEL_UP_MOVE(29, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE(33, MOVE_DREAM_EATER),
@@ -2741,8 +2706,7 @@ static const struct LevelUpMove sGastlyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHaunterLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
+static const struct LevelUpMove sHaunterLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 1, MOVE_SPITE),
     LEVEL_UP_MOVE( 5, MOVE_SPITE),
@@ -2751,6 +2715,7 @@ static const struct LevelUpMove sHaunterLevelUpLearnset[] = {
     LEVEL_UP_MOVE(15, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(19, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(22, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(22, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(25, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(28, MOVE_PAYBACK),
     LEVEL_UP_MOVE(33, MOVE_SHADOW_BALL),
@@ -2762,8 +2727,7 @@ static const struct LevelUpMove sHaunterLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGengarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
+static const struct LevelUpMove sGengarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 1, MOVE_SPITE),
     LEVEL_UP_MOVE( 5, MOVE_SPITE),
@@ -2772,6 +2736,7 @@ static const struct LevelUpMove sGengarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(15, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(19, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(22, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(22, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(25, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(28, MOVE_PAYBACK),
     LEVEL_UP_MOVE(33, MOVE_SHADOW_BALL),
@@ -2812,10 +2777,6 @@ static const struct LevelUpMove sOnixLevelUpLearnset[] = { // Project Jade (G6):
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sSteelixLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_PSYCHIC_FANGS),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
@@ -2830,11 +2791,15 @@ static const struct LevelUpMove sSteelixLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(22, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(25, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(28, MOVE_BODY_PRESS),
+    LEVEL_UP_MOVE(28, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(28, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(28, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(30, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(34, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(37, MOVE_CRUNCH),
     LEVEL_UP_MOVE(37, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(40, MOVE_IRON_TAIL),
+    LEVEL_UP_MOVE(40, MOVE_PSYCHIC_FANGS),
     LEVEL_UP_MOVE(43, MOVE_STEEL_ROLLER),
     LEVEL_UP_MOVE(46, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(49, MOVE_HEAD_SMASH),
@@ -2845,11 +2810,11 @@ static const struct LevelUpMove sSteelixLevelUpLearnset[] = { // Project Jade (G
 #endif //P_FAMILY_ONIX
 
 #if P_FAMILY_DROWZEE
-static const struct LevelUpMove sDrowzeeLevelUpLearnset[] = {
+static const struct LevelUpMove sDrowzeeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 5, MOVE_DISABLE),
     LEVEL_UP_MOVE( 9, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 9, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(17, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(21, MOVE_MEDITATE),
@@ -2865,17 +2830,14 @@ static const struct LevelUpMove sDrowzeeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHypnoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
+static const struct LevelUpMove sHypnoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_NIGHTMARE),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 5, MOVE_DISABLE),
     LEVEL_UP_MOVE( 9, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 9, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(17, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(21, MOVE_MEDITATE),
@@ -2918,7 +2880,6 @@ static const struct LevelUpMove sKrabbyLevelUpLearnset[] = { // Project Jade (G6
 static const struct LevelUpMove sKinglerLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 9, MOVE_LEER),
@@ -2962,12 +2923,11 @@ static const struct LevelUpMove sVoltorbLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sElectrodeLevelUpLearnset[] = {
+static const struct LevelUpMove sElectrodeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SONIC_BOOM),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
     LEVEL_UP_MOVE( 4, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE( 6, MOVE_EERIE_IMPULSE),
     LEVEL_UP_MOVE( 9, MOVE_SPARK),
@@ -3001,7 +2961,6 @@ static const struct LevelUpMove sVoltorbHisuiLevelUpLearnset[] = {
 
 static const struct LevelUpMove sElectrodeHisuiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_STORM),
     LEVEL_UP_MOVE( 5, MOVE_TACKLE),
     LEVEL_UP_MOVE( 9, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(15, MOVE_SPARK),
@@ -3010,6 +2969,7 @@ static const struct LevelUpMove sElectrodeHisuiLevelUpLearnset[] = { // Project 
     LEVEL_UP_MOVE(37, MOVE_THUNDER),
     LEVEL_UP_MOVE(47, MOVE_CHLOROBLAST),
     LEVEL_UP_MOVE(47, MOVE_SELF_DESTRUCT),
+    LEVEL_UP_MOVE(47, MOVE_LEAF_STORM),
     LEVEL_UP_END
 };
 #endif //P_HISUIAN_FORMS
@@ -3018,8 +2978,6 @@ static const struct LevelUpMove sElectrodeHisuiLevelUpLearnset[] = { // Project 
 #if P_FAMILY_EXEGGCUTE
 static const struct LevelUpMove sExeggcuteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BARRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 7, MOVE_REFLECT),
     LEVEL_UP_MOVE(11, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(17, MOVE_BULLET_SEED),
@@ -3027,12 +2985,14 @@ static const struct LevelUpMove sExeggcuteLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(21, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE(23, MOVE_SLEEP_POWDER),
     LEVEL_UP_MOVE(25, MOVE_MUD_BOMB),
+    LEVEL_UP_MOVE(25, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(27, MOVE_CONFUSION),
     LEVEL_UP_MOVE(33, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(35, MOVE_RECYCLE),
     LEVEL_UP_MOVE(37, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE(40, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(43, MOVE_SOLAR_BEAM),
+    LEVEL_UP_MOVE(43, MOVE_UPROAR),
     LEVEL_UP_MOVE(47, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE(50, MOVE_BESTOW),
     LEVEL_UP_MOVE(53, MOVE_SEED_FLARE),
@@ -3040,15 +3000,15 @@ static const struct LevelUpMove sExeggcuteLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sExeggutorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SEED_BOMB),
     LEVEL_UP_MOVE( 1, MOVE_BARRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
-    LEVEL_UP_MOVE( 1, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE( 9, MOVE_RECYCLE),
     LEVEL_UP_MOVE(14, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(17, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE(17, MOVE_SEED_BOMB),
+    LEVEL_UP_MOVE(17, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(17, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(17, MOVE_STOMP),
+    LEVEL_UP_MOVE(17, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE(27, MOVE_EGG_BOMB),
     LEVEL_UP_MOVE(37, MOVE_WOOD_HAMMER),
     LEVEL_UP_MOVE(47, MOVE_LEAF_STORM),
@@ -3058,18 +3018,18 @@ static const struct LevelUpMove sExeggutorLevelUpLearnset[] = { // Project Jade 
 #if P_ALOLAN_FORMS
 static const struct LevelUpMove sExeggutorAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DRAGON_HAMMER),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_HAMMER),
-    LEVEL_UP_MOVE( 1, MOVE_SEED_BOMB),
     LEVEL_UP_MOVE( 1, MOVE_BARRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_TRICK_ROOM),
-    LEVEL_UP_MOVE( 1, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE( 9, MOVE_RECYCLE),
     LEVEL_UP_MOVE(14, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(17, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE(17, MOVE_SEED_BOMB),
+    LEVEL_UP_MOVE(17, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(17, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(17, MOVE_MUD_BOMB),
     LEVEL_UP_MOVE(27, MOVE_EGG_BOMB),
     LEVEL_UP_MOVE(27, MOVE_SEED_FLARE),
+    LEVEL_UP_MOVE(27, MOVE_DRAGON_HAMMER),
     LEVEL_UP_MOVE(37, MOVE_WOOD_HAMMER),
     LEVEL_UP_MOVE(47, MOVE_LEAF_STORM),
     LEVEL_UP_END
@@ -3102,8 +3062,6 @@ static const struct LevelUpMove sCuboneLevelUpLearnset[] = { // Project Jade (G6
 static const struct LevelUpMove sMarowakLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BONE_CLUB),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 3, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 7, MOVE_BONE_CLUB),
     LEVEL_UP_MOVE(11, MOVE_HEADBUTT),
@@ -3129,8 +3087,6 @@ static const struct LevelUpMove sMarowakLevelUpLearnset[] = { // Project Jade (G
 static const struct LevelUpMove sMarowakAlolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BONE_CLUB),
-    LEVEL_UP_MOVE( 1, MOVE_FLAME_WHEEL),
     LEVEL_UP_MOVE( 3, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 7, MOVE_BONE_CLUB),
     LEVEL_UP_MOVE(11, MOVE_FLAME_WHEEL),
@@ -3164,14 +3120,12 @@ static const struct LevelUpMove sTyrogueLevelUpLearnset[] = {
 };
 #endif //P_GEN_2_CROSS_EVOS
 
-static const struct LevelUpMove sHitmonleeLevelUpLearnset[] = {
+static const struct LevelUpMove sHitmonleeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REVERSAL),
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_MEGA_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_REVENGE),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE( 5, MOVE_MEDITATE),
     LEVEL_UP_MOVE( 9, MOVE_ROLLING_KICK),
+    LEVEL_UP_MOVE( 9, MOVE_REVENGE),
     LEVEL_UP_MOVE(13, MOVE_JUMP_KICK),
     LEVEL_UP_MOVE(17, MOVE_BRICK_BREAK),
     LEVEL_UP_MOVE(21, MOVE_FOCUS_ENERGY),
@@ -3188,11 +3142,8 @@ static const struct LevelUpMove sHitmonleeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHitmonchanLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
+static const struct LevelUpMove sHitmonchanLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_COUNTER),
-    LEVEL_UP_MOVE( 1, MOVE_FOCUS_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_REVENGE),
     LEVEL_UP_MOVE( 1, MOVE_COMET_PUNCH),
     LEVEL_UP_MOVE( 6, MOVE_AGILITY),
     LEVEL_UP_MOVE(11, MOVE_PURSUIT),
@@ -3204,6 +3155,7 @@ static const struct LevelUpMove sHitmonchanLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE(36, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(36, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(36, MOVE_REVENGE),
     LEVEL_UP_MOVE(41, MOVE_SKY_UPPERCUT),
     LEVEL_UP_MOVE(46, MOVE_MEGA_PUNCH),
     LEVEL_UP_MOVE(50, MOVE_DETECT),
@@ -3214,11 +3166,8 @@ static const struct LevelUpMove sHitmonchanLevelUpLearnset[] = {
 };
 
 #if P_GEN_2_CROSS_EVOS
-static const struct LevelUpMove sHitmontopLevelUpLearnset[] = {
+static const struct LevelUpMove sHitmontopLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ENDEAVOR),
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_REVENGE),
-    LEVEL_UP_MOVE( 1, MOVE_ROLLING_KICK),
     LEVEL_UP_MOVE( 6, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(10, MOVE_PURSUIT),
     LEVEL_UP_MOVE(15, MOVE_QUICK_ATTACK),
@@ -3232,6 +3181,8 @@ static const struct LevelUpMove sHitmontopLevelUpLearnset[] = {
     LEVEL_UP_MOVE(46, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(50, MOVE_DETECT),
     LEVEL_UP_MOVE(55, MOVE_CLOSE_COMBAT),
+    LEVEL_UP_MOVE(55, MOVE_REVENGE),
+    LEVEL_UP_MOVE(55, MOVE_ROLLING_KICK),
     LEVEL_UP_MOVE(60, MOVE_ENDEAVOR),
     LEVEL_UP_END
 };
@@ -3264,8 +3215,6 @@ static const struct LevelUpMove sLickitungLevelUpLearnset[] = { // Project Jade 
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sLickilickyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_WRING_OUT),
-    LEVEL_UP_MOVE( 1, MOVE_POWER_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 9, MOVE_DEFENSE_CURL),
@@ -3333,12 +3282,10 @@ static const struct LevelUpMove sWeezingLevelUpLearnset[] = {
 };
 
 #if P_GALARIAN_FORMS
-static const struct LevelUpMove sWeezingGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sWeezingGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_HIT),
-    LEVEL_UP_MOVE( 1, MOVE_STRANGE_STEAM),
     LEVEL_UP_MOVE( 1, MOVE_DEFOG),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_SMOG),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE( 1, MOVE_HAZE),
@@ -3351,6 +3298,8 @@ static const struct LevelUpMove sWeezingGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(20, MOVE_SLUDGE),
     LEVEL_UP_MOVE(24, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(28, MOVE_SELF_DESTRUCT),
+    LEVEL_UP_MOVE(28, MOVE_STRANGE_STEAM),
+    LEVEL_UP_MOVE(28, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(32, MOVE_SLUDGE_BOMB),
     LEVEL_UP_MOVE(38, MOVE_TOXIC),
     LEVEL_UP_MOVE(44, MOVE_BELCH),
@@ -3364,13 +3313,13 @@ static const struct LevelUpMove sWeezingGalarLevelUpLearnset[] = {
 #endif //P_FAMILY_KOFFING
 
 #if P_FAMILY_RHYHORN
-static const struct LevelUpMove sRhyhornLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
+static const struct LevelUpMove sRhyhornLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 5, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE( 9, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(13, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(17, MOVE_STOMP),
+    LEVEL_UP_MOVE(17, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(21, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(25, MOVE_CHIP_AWAY),
     LEVEL_UP_MOVE(29, MOVE_ROCK_BLAST),
@@ -3385,7 +3334,6 @@ static const struct LevelUpMove sRhyhornLevelUpLearnset[] = {
 
 static const struct LevelUpMove sRhydonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HORN_DRILL),
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
@@ -3393,6 +3341,7 @@ static const struct LevelUpMove sRhydonLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE( 9, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(13, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(17, MOVE_STOMP),
+    LEVEL_UP_MOVE(17, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(21, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(25, MOVE_CHIP_AWAY),
     LEVEL_UP_MOVE(29, MOVE_ROCK_BLAST),
@@ -3409,10 +3358,7 @@ static const struct LevelUpMove sRhydonLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sRhyperiorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_WRECKER),
     LEVEL_UP_MOVE( 1, MOVE_HORN_DRILL),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_JAB),
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
@@ -3420,10 +3366,12 @@ static const struct LevelUpMove sRhyperiorLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE( 9, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(13, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(17, MOVE_STOMP),
+    LEVEL_UP_MOVE(17, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(21, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(25, MOVE_CHIP_AWAY),
     LEVEL_UP_MOVE(29, MOVE_ROCK_BLAST),
     LEVEL_UP_MOVE(33, MOVE_DRILL_RUN),
+    LEVEL_UP_MOVE(33, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(37, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(41, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(42, MOVE_HAMMER_ARM),
@@ -3449,8 +3397,7 @@ static const struct LevelUpMove sHappinyLevelUpLearnset[] = {
 };
 #endif //P_GEN_4_CROSS_EVOS
 
-static const struct LevelUpMove sChanseyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
+static const struct LevelUpMove sChanseyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -3473,11 +3420,9 @@ static const struct LevelUpMove sChanseyLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sBlisseyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE( 5, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 9, MOVE_REFRESH),
     LEVEL_UP_MOVE(12, MOVE_DOUBLE_SLAP),
@@ -3485,6 +3430,7 @@ static const struct LevelUpMove sBlisseyLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(20, MOVE_BESTOW),
     LEVEL_UP_MOVE(23, MOVE_MINIMIZE),
     LEVEL_UP_MOVE(27, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(27, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(31, MOVE_SING),
     LEVEL_UP_MOVE(34, MOVE_FLING),
     LEVEL_UP_MOVE(38, MOVE_HEAL_PULSE),
@@ -3591,7 +3537,6 @@ static const struct LevelUpMove sHorseaLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sSeadraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -3615,7 +3560,6 @@ static const struct LevelUpMove sSeadraLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sKingdraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
@@ -3659,9 +3603,7 @@ static const struct LevelUpMove sGoldeenLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSeakingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_JAB),
+static const struct LevelUpMove sSeakingLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
@@ -3674,6 +3616,7 @@ static const struct LevelUpMove sSeakingLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(29, MOVE_AGILITY),
     LEVEL_UP_MOVE(32, MOVE_WATERFALL),
+    LEVEL_UP_MOVE(32, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(40, MOVE_HORN_DRILL),
     LEVEL_UP_MOVE(46, MOVE_SOAK),
     LEVEL_UP_MOVE(54, MOVE_MEGAHORN),
@@ -3705,23 +3648,21 @@ static const struct LevelUpMove sStaryuLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sStarmieLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
+static const struct LevelUpMove sStarmieLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_RECOVER),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE(40, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(40, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(40, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE(40, MOVE_RECOVER),
+    LEVEL_UP_MOVE(40, MOVE_SWIFT),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_STARYU
 
 #if P_FAMILY_MR_MIME
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sMimeJrLevelUpLearnset[] = {
+static const struct LevelUpMove sMimeJrLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TICKLE),
-    LEVEL_UP_MOVE( 1, MOVE_BARRIER),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 4, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 8, MOVE_MEDITATE),
     LEVEL_UP_MOVE(11, MOVE_DOUBLE_SLAP),
@@ -3730,10 +3671,12 @@ static const struct LevelUpMove sMimeJrLevelUpLearnset[] = {
     LEVEL_UP_MOVE(22, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(22, MOVE_REFLECT),
     LEVEL_UP_MOVE(25, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(25, MOVE_CONFUSION),
     LEVEL_UP_MOVE(29, MOVE_SUBSTITUTE),
     LEVEL_UP_MOVE(32, MOVE_RECYCLE),
     LEVEL_UP_MOVE(36, MOVE_TRICK),
     LEVEL_UP_MOVE(39, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(39, MOVE_BARRIER),
     LEVEL_UP_MOVE(43, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE(46, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(50, MOVE_SAFEGUARD),
@@ -3741,15 +3684,12 @@ static const struct LevelUpMove sMimeJrLevelUpLearnset[] = {
 };
 #endif //P_GEN_4_CROSS_EVOS
 
-static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
+static const struct LevelUpMove sMrMimeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE( 1, MOVE_GUARD_SWAP),
-    LEVEL_UP_MOVE( 1, MOVE_BARRIER),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 4, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 8, MOVE_MEDITATE),
     LEVEL_UP_MOVE(11, MOVE_DOUBLE_SLAP),
@@ -3759,10 +3699,13 @@ static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(22, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(22, MOVE_REFLECT),
     LEVEL_UP_MOVE(25, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(25, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(25, MOVE_CONFUSION),
     LEVEL_UP_MOVE(29, MOVE_SUBSTITUTE),
     LEVEL_UP_MOVE(32, MOVE_RECYCLE),
     LEVEL_UP_MOVE(36, MOVE_TRICK),
     LEVEL_UP_MOVE(39, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(39, MOVE_BARRIER),
     LEVEL_UP_MOVE(43, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE(46, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(50, MOVE_SAFEGUARD),
@@ -3770,7 +3713,7 @@ static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
 };
 
 #if P_GALARIAN_FORMS
-static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_ENCORE),
     LEVEL_UP_MOVE( 1, MOVE_ROLE_PLAY),
@@ -3780,13 +3723,12 @@ static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE( 1, MOVE_REFLECT),
     LEVEL_UP_MOVE( 1, MOVE_SAFEGUARD),
-    LEVEL_UP_MOVE( 1, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(12, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(12, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(16, MOVE_ALLY_SWITCH),
     LEVEL_UP_MOVE(20, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(24, MOVE_DOUBLE_KICK),
@@ -3796,13 +3738,13 @@ static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(44, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(48, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(48, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(52, MOVE_TEETER_DANCE),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMrRimeLevelUpLearnset[] = {
+static const struct LevelUpMove sMrRimeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FAKE_TEARS),
-    LEVEL_UP_MOVE( 1, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE( 1, MOVE_AFTER_YOU),
     LEVEL_UP_MOVE( 1, MOVE_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
@@ -3814,13 +3756,12 @@ static const struct LevelUpMove sMrRimeLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE( 1, MOVE_REFLECT),
     LEVEL_UP_MOVE( 1, MOVE_SAFEGUARD),
-    LEVEL_UP_MOVE( 1, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(12, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(12, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(16, MOVE_ALLY_SWITCH),
     LEVEL_UP_MOVE(20, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(24, MOVE_DOUBLE_KICK),
@@ -3830,6 +3771,8 @@ static const struct LevelUpMove sMrRimeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(44, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(48, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(48, MOVE_SLACK_OFF),
+    LEVEL_UP_MOVE(48, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(52, MOVE_TEETER_DANCE),
     LEVEL_UP_END
 };
@@ -3923,18 +3866,17 @@ static const struct LevelUpMove sSmoochumLevelUpLearnset[] = {
 };
 #endif //P_GEN_2_CROSS_EVOS
 
-static const struct LevelUpMove sJynxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAINING_KISS),
+static const struct LevelUpMove sJynxLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PERISH_SONG),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
-    LEVEL_UP_MOVE( 1, MOVE_LOVELY_KISS),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 5, MOVE_LICK),
     LEVEL_UP_MOVE( 8, MOVE_LOVELY_KISS),
     LEVEL_UP_MOVE(11, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(15, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE(18, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(18, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(21, MOVE_HEART_STAMP),
     LEVEL_UP_MOVE(25, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(28, MOVE_FAKE_TEARS),
@@ -3992,12 +3934,10 @@ static const struct LevelUpMove sElectabuzzLevelUpLearnset[] = {
 static const struct LevelUpMove sElectivireLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_ION_DELUGE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_SUPERCELL_SLAM),
     LEVEL_UP_MOVE( 5, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 8, MOVE_LOW_KICK),
     LEVEL_UP_MOVE(12, MOVE_SWIFT),
@@ -4006,10 +3946,12 @@ static const struct LevelUpMove sElectivireLevelUpLearnset[] = { // Project Jade
     LEVEL_UP_MOVE(22, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE(26, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(29, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(29, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE(36, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(42, MOVE_SCREECH),
     LEVEL_UP_MOVE(49, MOVE_THUNDERBOLT),
     LEVEL_UP_MOVE(55, MOVE_THUNDER),
+    LEVEL_UP_MOVE(55, MOVE_SUPERCELL_SLAM),
     LEVEL_UP_MOVE(62, MOVE_GIGA_IMPACT),
     LEVEL_UP_MOVE(65, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_END
@@ -4058,8 +4000,7 @@ static const struct LevelUpMove sMagmarLevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sMagmortarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
+static const struct LevelUpMove sMagmortarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SMOG),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -4072,6 +4013,7 @@ static const struct LevelUpMove sMagmortarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(22, MOVE_FLAME_BURST),
     LEVEL_UP_MOVE(26, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(29, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(29, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE(36, MOVE_LAVA_PLUME),
     LEVEL_UP_MOVE(42, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(49, MOVE_FLAMETHROWER),
@@ -4083,13 +4025,13 @@ static const struct LevelUpMove sMagmortarLevelUpLearnset[] = {
 #endif //P_FAMILY_MAGMAR
 
 #if P_FAMILY_PINSIR
-static const struct LevelUpMove sPinsirLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
+static const struct LevelUpMove sPinsirLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 4, MOVE_BIND),
     LEVEL_UP_MOVE( 8, MOVE_SEISMIC_TOSS),
     LEVEL_UP_MOVE(11, MOVE_HARDEN),
     LEVEL_UP_MOVE(15, MOVE_REVENGE),
+    LEVEL_UP_MOVE(15, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(18, MOVE_VITAL_THROW),
     LEVEL_UP_MOVE(22, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(26, MOVE_BRICK_BREAK),
@@ -4206,14 +4148,14 @@ static const struct LevelUpMove sGyaradosLevelUpLearnset[] = {
 #endif //P_FAMILY_MAGIKARP
 
 #if P_FAMILY_LAPRAS
-static const struct LevelUpMove sLaprasLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SING),
+static const struct LevelUpMove sLaprasLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 4, MOVE_MIST),
     LEVEL_UP_MOVE( 7, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(10, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(14, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(14, MOVE_SING),
     LEVEL_UP_MOVE(18, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(22, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(27, MOVE_PERISH_SONG),
@@ -4239,11 +4181,11 @@ static const struct LevelUpMove sEeveeLevelUpLearnset[] = { // Project Jade (G6)
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_SWIFT),
+    LEVEL_UP_MOVE(20, MOVE_COVET),
     LEVEL_UP_MOVE(25, MOVE_BITE),
     LEVEL_UP_MOVE(30, MOVE_COPYCAT),
     LEVEL_UP_MOVE(35, MOVE_BATON_PASS),
@@ -4257,15 +4199,10 @@ static const struct LevelUpMove sEeveeLevelUpLearnset[] = { // Project Jade (G6)
 static const struct LevelUpMove sVaporeonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
@@ -4273,14 +4210,19 @@ static const struct LevelUpMove sVaporeonLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_HAZE),
     LEVEL_UP_MOVE(25, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(25, MOVE_BITE),
+    LEVEL_UP_MOVE(25, MOVE_COVET),
+    LEVEL_UP_MOVE(25, MOVE_SWIFT),
     LEVEL_UP_MOVE(28, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(30, MOVE_AURORA_BEAM),
     LEVEL_UP_MOVE(33, MOVE_AURORA_VEIL),
     LEVEL_UP_MOVE(35, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(40, MOVE_MUDDY_WATER),
+    LEVEL_UP_MOVE(40, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(45, MOVE_ACID_ARMOR),
     LEVEL_UP_MOVE(50, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(58, MOVE_WATER_SPOUT),
     LEVEL_UP_END
 };
@@ -4288,18 +4230,12 @@ static const struct LevelUpMove sVaporeonLevelUpLearnset[] = { // Project Jade (
 static const struct LevelUpMove sJolteonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
@@ -4307,26 +4243,28 @@ static const struct LevelUpMove sJolteonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(25, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(28, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE(30, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(30, MOVE_SWIFT),
+    LEVEL_UP_MOVE(30, MOVE_COVET),
+    LEVEL_UP_MOVE(30, MOVE_BITE),
     LEVEL_UP_MOVE(33, MOVE_SPIKES),
     LEVEL_UP_MOVE(35, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(40, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(45, MOVE_AGILITY),
     LEVEL_UP_MOVE(50, MOVE_THUNDER),
+    LEVEL_UP_MOVE(50, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(50, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(58, MOVE_ZAP_CANNON),
     LEVEL_UP_END
 };
 
 static const struct LevelUpMove sFlareonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_EMBER),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
@@ -4336,6 +4274,8 @@ static const struct LevelUpMove sFlareonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_SMOG),
     LEVEL_UP_MOVE(25, MOVE_BITE),
+    LEVEL_UP_MOVE(25, MOVE_SWIFT),
+    LEVEL_UP_MOVE(25, MOVE_COVET),
     LEVEL_UP_MOVE(28, MOVE_SCORCHING_SANDS),
     LEVEL_UP_MOVE(30, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(33, MOVE_TAR_SHOT),
@@ -4343,6 +4283,8 @@ static const struct LevelUpMove sFlareonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(40, MOVE_LAVA_PLUME),
     LEVEL_UP_MOVE(45, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(50, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(50, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(50, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
     LEVEL_UP_MOVE(58, MOVE_RAGING_FURY),
     LEVEL_UP_END
@@ -4352,13 +4294,9 @@ static const struct LevelUpMove sFlareonLevelUpLearnset[] = { // Project Jade (G
 static const struct LevelUpMove sEspeonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
@@ -4367,14 +4305,18 @@ static const struct LevelUpMove sEspeonLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_SWIFT),
+    LEVEL_UP_MOVE(20, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_COVET),
     LEVEL_UP_MOVE(25, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(28, MOVE_AURA_SPHERE),
     LEVEL_UP_MOVE(30, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(33, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(35, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE(40, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(40, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(45, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(50, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(50, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
     LEVEL_UP_MOVE(58, MOVE_STORED_POWER),
     LEVEL_UP_END
@@ -4384,21 +4326,19 @@ static const struct LevelUpMove sUmbreonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 0, MOVE_SNARL),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
-    LEVEL_UP_MOVE( 1, MOVE_FOUL_PLAY),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 9, MOVE_PURSUIT),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(20, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(20, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_COVET),
     LEVEL_UP_MOVE(25, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(28, MOVE_DESTINY_BOND),
     LEVEL_UP_MOVE(30, MOVE_MOONLIGHT),
@@ -4408,6 +4348,8 @@ static const struct LevelUpMove sUmbreonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(45, MOVE_SCREECH),
     LEVEL_UP_MOVE(50, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(55, MOVE_FOUL_PLAY),
     LEVEL_UP_MOVE(58, MOVE_CRUNCH),
     LEVEL_UP_END
 };
@@ -4416,15 +4358,10 @@ static const struct LevelUpMove sUmbreonLevelUpLearnset[] = { // Project Jade (G
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sLeafeonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_RAZOR_LEAF),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
@@ -4433,6 +4370,9 @@ static const struct LevelUpMove sLeafeonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(25, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(25, MOVE_SWIFT),
+    LEVEL_UP_MOVE(25, MOVE_BITE),
+    LEVEL_UP_MOVE(25, MOVE_COVET),
     LEVEL_UP_MOVE(28, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE(30, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(33, MOVE_SPIKY_SHIELD),
@@ -4440,7 +4380,9 @@ static const struct LevelUpMove sLeafeonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(40, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(45, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(50, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(50, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(58, MOVE_SOLAR_BLADE),
     LEVEL_UP_END
 };
@@ -4449,14 +4391,10 @@ static const struct LevelUpMove sGlaceonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 0, MOVE_ICY_WIND),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_SWIFT),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
@@ -4464,6 +4402,8 @@ static const struct LevelUpMove sGlaceonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(20, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(23, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(25, MOVE_BITE),
+    LEVEL_UP_MOVE(25, MOVE_COVET),
+    LEVEL_UP_MOVE(25, MOVE_SWIFT),
     LEVEL_UP_MOVE(28, MOVE_AURORA_VEIL),
     LEVEL_UP_MOVE(30, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(33, MOVE_MUD_BOMB),
@@ -4471,7 +4411,9 @@ static const struct LevelUpMove sGlaceonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(40, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(45, MOVE_MIRROR_COAT),
     LEVEL_UP_MOVE(50, MOVE_BLIZZARD),
+    LEVEL_UP_MOVE(50, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(58, MOVE_HYDRO_PUMP),
     LEVEL_UP_END
 };
@@ -4482,13 +4424,9 @@ static const struct LevelUpMove sSylveonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 0, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE( 1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
@@ -4496,6 +4434,8 @@ static const struct LevelUpMove sSylveonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(20, MOVE_SWIFT),
+    LEVEL_UP_MOVE(20, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_COVET),
     LEVEL_UP_MOVE(25, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(28, MOVE_SCORCHING_SANDS),
     LEVEL_UP_MOVE(30, MOVE_DRAINING_KISS),
@@ -4504,7 +4444,9 @@ static const struct LevelUpMove sSylveonLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(40, MOVE_SKILL_SWAP),
     LEVEL_UP_MOVE(45, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(50, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(50, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(55, MOVE_LAST_RESORT),
+    LEVEL_UP_MOVE(55, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(58, MOVE_HYPER_VOICE),
     LEVEL_UP_END
 };
@@ -4532,8 +4474,7 @@ static const struct LevelUpMove sPorygonLevelUpLearnset[] = {
 };
 
 #if P_GEN_2_CROSS_EVOS
-static const struct LevelUpMove sPorygon2LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
+static const struct LevelUpMove sPorygon2LevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE( 1, MOVE_CONVERSION_2),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
@@ -4555,14 +4496,12 @@ static const struct LevelUpMove sPorygon2LevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sPorygonZLevelUpLearnset[] = {
+static const struct LevelUpMove sPorygonZLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TRICK_ROOM),
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE( 1, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE( 1, MOVE_CONVERSION_2),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_CONVERSION),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE( 7, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
     LEVEL_UP_MOVE(18, MOVE_RECOVER),
@@ -4570,6 +4509,7 @@ static const struct LevelUpMove sPorygonZLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE(34, MOVE_EMBARGO),
     LEVEL_UP_MOVE(40, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(40, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(45, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(50, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(56, MOVE_MAGIC_COAT),
@@ -4600,11 +4540,9 @@ static const struct LevelUpMove sOmanyteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sOmastarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
+static const struct LevelUpMove sOmastarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(16, MOVE_ROLLOUT),
@@ -4639,8 +4577,7 @@ static const struct LevelUpMove sKabutoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKabutopsLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
+static const struct LevelUpMove sKabutopsLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
@@ -4664,23 +4601,22 @@ static const struct LevelUpMove sKabutopsLevelUpLearnset[] = {
 
 #if P_FAMILY_AERODACTYL
 static const struct LevelUpMove sAerodactylLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE( 1, MOVE_HEAD_SMASH),
     LEVEL_UP_MOVE( 9, MOVE_ROAR),
     LEVEL_UP_MOVE(17, MOVE_AGILITY),
     LEVEL_UP_MOVE(25, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(25, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(25, MOVE_BITE),
     LEVEL_UP_MOVE(33, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(33, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(33, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(33, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(41, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(49, MOVE_SKY_DROP),
     LEVEL_UP_MOVE(57, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(65, MOVE_HYPER_BEAM),
+    LEVEL_UP_MOVE(65, MOVE_HEAD_SMASH),
     LEVEL_UP_MOVE(73, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(81, MOVE_GIGA_IMPACT),
     LEVEL_UP_END
@@ -4689,8 +4625,7 @@ static const struct LevelUpMove sAerodactylLevelUpLearnset[] = { // Project Jade
 
 #if P_FAMILY_SNORLAX
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sMunchlaxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_LAST_RESORT),
+static const struct LevelUpMove sMunchlaxLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_RECYCLE),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 1, MOVE_METRONOME),
@@ -4736,10 +4671,7 @@ static const struct LevelUpMove sSnorlaxLevelUpLearnset[] = {
 #endif //P_FAMILY_SNORLAX
 
 #if P_FAMILY_ARTICUNO
-static const struct LevelUpMove sArticunoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROOST),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
-    LEVEL_UP_MOVE( 1, MOVE_FREEZE_DRY),
+static const struct LevelUpMove sArticunoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAILWIND),
     LEVEL_UP_MOVE( 1, MOVE_SHEER_COLD),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
@@ -4750,6 +4682,7 @@ static const struct LevelUpMove sArticunoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(36, MOVE_AGILITY),
     LEVEL_UP_MOVE(43, MOVE_ICE_BEAM),
+    LEVEL_UP_MOVE(43, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(50, MOVE_REFLECT),
     LEVEL_UP_MOVE(57, MOVE_HAIL),
     LEVEL_UP_MOVE(64, MOVE_TAILWIND),
@@ -4784,10 +4717,7 @@ static const struct LevelUpMove sArticunoGalarLevelUpLearnset[] = {
 #endif //P_FAMILY_ARTICUNO
 
 #if P_FAMILY_ZAPDOS
-static const struct LevelUpMove sZapdosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROOST),
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
-    LEVEL_UP_MOVE( 1, MOVE_DRILL_PECK),
+static const struct LevelUpMove sZapdosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 8, MOVE_THUNDER_WAVE),
@@ -4830,17 +4760,13 @@ static const struct LevelUpMove sZapdosGalarLevelUpLearnset[] = {
 #endif //P_FAMILY_ZAPDOS
 
 #if P_FAMILY_MOLTRES
-static const struct LevelUpMove sMoltresLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROOST),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
-    LEVEL_UP_MOVE( 1, MOVE_SKY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
+static const struct LevelUpMove sMoltresLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 8, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(15, MOVE_AGILITY),
     LEVEL_UP_MOVE(22, MOVE_ENDURE),
     LEVEL_UP_MOVE(29, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(29, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(36, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(43, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(50, MOVE_AIR_SLASH),
@@ -4895,10 +4821,9 @@ static const struct LevelUpMove sDratiniLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDragonairLevelUpLearnset[] = {
+static const struct LevelUpMove sDragonairLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
     LEVEL_UP_MOVE( 5, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(11, MOVE_TWISTER),
@@ -4916,19 +4841,16 @@ static const struct LevelUpMove sDragonairLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sDragoniteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ROOST),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE( 5, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(11, MOVE_TWISTER),
     LEVEL_UP_MOVE(15, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(21, MOVE_SLAM),
+    LEVEL_UP_MOVE(21, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(21, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(21, MOVE_ROOST),
     LEVEL_UP_MOVE(25, MOVE_AGILITY),
     LEVEL_UP_MOVE(33, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(39, MOVE_AQUA_TAIL),
@@ -4937,6 +4859,7 @@ static const struct LevelUpMove sDragoniteLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(55, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(61, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(67, MOVE_OUTRAGE),
+    LEVEL_UP_MOVE(67, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE(75, MOVE_HYPER_BEAM),
     LEVEL_UP_MOVE(81, MOVE_HURRICANE),
     LEVEL_UP_END
@@ -4944,11 +4867,11 @@ static const struct LevelUpMove sDragoniteLevelUpLearnset[] = { // Project Jade 
 #endif //P_FAMILY_DRATINI
 
 #if P_FAMILY_MEWTWO
-static const struct LevelUpMove sMewtwoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+static const struct LevelUpMove sMewtwoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE( 8, MOVE_SWIFT),
+    LEVEL_UP_MOVE( 8, MOVE_CONFUSION),
     LEVEL_UP_MOVE(15, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(22, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(29, MOVE_MIRACLE_EYE),
@@ -5005,10 +4928,9 @@ static const struct LevelUpMove sChikoritaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBayleefLevelUpLearnset[] = {
+static const struct LevelUpMove sBayleefLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE( 6, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 9, MOVE_POISON_POWDER),
@@ -5025,11 +4947,9 @@ static const struct LevelUpMove sBayleefLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMeganiumLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_PETAL_BLIZZARD),
+static const struct LevelUpMove sMeganiumLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE( 6, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 9, MOVE_POISON_POWDER),
@@ -5089,9 +5009,7 @@ static const struct LevelUpMove sQuilavaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTyphlosionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ERUPTION),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
+static const struct LevelUpMove sTyphlosionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GYRO_BALL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -5117,8 +5035,6 @@ static const struct LevelUpMove sTyphlosionLevelUpLearnset[] = {
 static const struct LevelUpMove sTyphlosionHisuiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_HEX),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_ERUPTION),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE( 6, MOVE_EMBER),
     LEVEL_UP_MOVE(11, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(18, MOVE_FLAME_WHEEL),
@@ -5127,6 +5043,8 @@ static const struct LevelUpMove sTyphlosionHisuiLevelUpLearnset[] = { // Project
     LEVEL_UP_MOVE(40, MOVE_INFERNAL_PARADE),
     LEVEL_UP_MOVE(43, MOVE_OVERHEAT),
     LEVEL_UP_MOVE(43, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(43, MOVE_ERUPTION),
+    LEVEL_UP_MOVE(43, MOVE_HEAT_WAVE),
     LEVEL_UP_END
 };
 #endif //P_HISUIAN_FORMS
@@ -5218,7 +5136,6 @@ static const struct LevelUpMove sSentretLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sFurretLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
@@ -5229,6 +5146,7 @@ static const struct LevelUpMove sFurretLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(17, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(21, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE(28, MOVE_SLAM),
+    LEVEL_UP_MOVE(28, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE(32, MOVE_REST),
     LEVEL_UP_MOVE(36, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(42, MOVE_AMNESIA),
@@ -5263,12 +5181,9 @@ static const struct LevelUpMove sHoothootLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sNoctowlLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_DREAM_EATER),
-    LEVEL_UP_MOVE( 1, MOVE_SKY_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 5, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 9, MOVE_PECK),
     LEVEL_UP_MOVE(13, MOVE_UPROAR),
@@ -5284,6 +5199,7 @@ static const struct LevelUpMove sNoctowlLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(57, MOVE_PSYCHO_SHIFT),
     LEVEL_UP_MOVE(62, MOVE_ROOST),
     LEVEL_UP_MOVE(67, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(67, MOVE_SKY_ATTACK),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_HOOTHOOT
@@ -5312,9 +5228,6 @@ static const struct LevelUpMove sLedybaLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sLedianLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_COMET_PUNCH),
@@ -5333,6 +5246,9 @@ static const struct LevelUpMove sLedianLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(33, MOVE_BULLET_PUNCH),
     LEVEL_UP_MOVE(36, MOVE_AGILITY),
     LEVEL_UP_MOVE(41, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(41, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(41, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(41, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE(46, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(48, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(52, MOVE_DRAIN_PUNCH),
@@ -5363,8 +5279,6 @@ static const struct LevelUpMove sSpinarakLevelUpLearnset[] = { // Project Jade (
 
 static const struct LevelUpMove sAriadosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_VENOM_DRENCH),
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
@@ -5372,6 +5286,8 @@ static const struct LevelUpMove sAriadosLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 5, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 8, MOVE_CONSTRICT),
     LEVEL_UP_MOVE(12, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(12, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(12, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(15, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(19, MOVE_SHADOW_SNEAK),
     LEVEL_UP_MOVE(23, MOVE_FURY_SWIPES),
@@ -5416,10 +5332,10 @@ static const struct LevelUpMove sLanturnLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE( 1, MOVE_EERIE_IMPULSE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BELL),
     LEVEL_UP_MOVE(12, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(12, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(14, MOVE_FLASH),
     LEVEL_UP_MOVE(16, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(18, MOVE_CHARGE_BEAM),
@@ -5457,7 +5373,6 @@ static const struct LevelUpMove sTogepiLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sTogeticLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_CHARM),
     LEVEL_UP_MOVE( 1, MOVE_METRONOME),
@@ -5472,6 +5387,7 @@ static const struct LevelUpMove sTogeticLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(25, MOVE_BESTOW),
     LEVEL_UP_MOVE(29, MOVE_WISH),
     LEVEL_UP_MOVE(33, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(33, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(37, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(41, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(45, MOVE_DOUBLE_EDGE),
@@ -5520,7 +5436,6 @@ static const struct LevelUpMove sXatuLevelUpLearnset[] = { // Project Jade (G6):
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE( 6, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE( 9, MOVE_TELEPORT),
     LEVEL_UP_MOVE(12, MOVE_LUCKY_CHANT),
@@ -5533,6 +5448,7 @@ static const struct LevelUpMove sXatuLevelUpLearnset[] = { // Project Jade (G6):
     LEVEL_UP_MOVE(39, MOVE_MIRACLE_EYE),
     LEVEL_UP_MOVE(43, MOVE_PSYCHO_SHIFT),
     LEVEL_UP_MOVE(49, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(49, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(53, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE(53, MOVE_GUARD_SWAP),
     LEVEL_UP_MOVE(57, MOVE_ME_FIRST),
@@ -5560,10 +5476,9 @@ static const struct LevelUpMove sMareepLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFlaaffyLevelUpLearnset[] = {
+static const struct LevelUpMove sFlaaffyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 4, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 8, MOVE_THUNDER_SHOCK),
@@ -5581,21 +5496,18 @@ static const struct LevelUpMove sFlaaffyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAmpharosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
+static const struct LevelUpMove sAmpharosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_MOVE( 1, MOVE_ION_DELUGE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 4, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 8, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(11, MOVE_COTTON_SPORE),
     LEVEL_UP_MOVE(16, MOVE_CHARGE),
     LEVEL_UP_MOVE(20, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(20, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE(25, MOVE_ELECTRO_BALL),
     LEVEL_UP_MOVE(29, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(30, MOVE_THUNDER_PUNCH),
@@ -5606,6 +5518,7 @@ static const struct LevelUpMove sAmpharosLevelUpLearnset[] = {
     LEVEL_UP_MOVE(57, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(62, MOVE_THUNDER),
     LEVEL_UP_MOVE(65, MOVE_DRAGON_PULSE),
+    LEVEL_UP_MOVE(65, MOVE_ZAP_CANNON),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_MAREEP
@@ -5690,12 +5603,10 @@ static const struct LevelUpMove sBonslyLevelUpLearnset[] = {
 };
 #endif //P_GEN_4_CROSS_EVOS
 
-static const struct LevelUpMove sSudowoodoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WOOD_HAMMER),
+static const struct LevelUpMove sSudowoodoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_FLAIL),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 5, MOVE_FLAIL),
     LEVEL_UP_MOVE( 8, MOVE_LOW_KICK),
     LEVEL_UP_MOVE(12, MOVE_ROCK_THROW),
@@ -5708,6 +5619,7 @@ static const struct LevelUpMove sSudowoodoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_COUNTER),
     LEVEL_UP_MOVE(36, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(40, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(40, MOVE_WOOD_HAMMER),
     LEVEL_UP_MOVE(43, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(47, MOVE_HAMMER_ARM),
     LEVEL_UP_END
@@ -5738,9 +5650,8 @@ static const struct LevelUpMove sHoppipLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSkiploomLevelUpLearnset[] = {
+static const struct LevelUpMove sSkiploomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 4, MOVE_SYNTHESIS),
@@ -5764,9 +5675,8 @@ static const struct LevelUpMove sSkiploomLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sJumpluffLevelUpLearnset[] = {
+static const struct LevelUpMove sJumpluffLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 4, MOVE_SYNTHESIS),
@@ -5834,14 +5744,14 @@ static const struct LevelUpMove sAmbipomLevelUpLearnset[] = {
 #endif //P_FAMILY_AIPOM
 
 #if P_FAMILY_SUNKERN
-static const struct LevelUpMove sSunkernLevelUpLearnset[] = {
+static const struct LevelUpMove sSunkernLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 4, MOVE_INGRAIN),
     LEVEL_UP_MOVE( 7, MOVE_GRASS_WHISTLE),
     LEVEL_UP_MOVE(10, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(13, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(16, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(16, MOVE_GROWTH),
     LEVEL_UP_MOVE(19, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(22, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(25, MOVE_ENDEAVOR),
@@ -5854,16 +5764,16 @@ static const struct LevelUpMove sSunkernLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSunfloraLevelUpLearnset[] = {
+static const struct LevelUpMove sSunfloraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FLOWER_SHIELD),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 4, MOVE_INGRAIN),
     LEVEL_UP_MOVE( 7, MOVE_GRASS_WHISTLE),
     LEVEL_UP_MOVE(10, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(13, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(16, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(16, MOVE_GROWTH),
     LEVEL_UP_MOVE(19, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(22, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(25, MOVE_BULLET_SEED),
@@ -5902,10 +5812,6 @@ static const struct LevelUpMove sYanmaLevelUpLearnset[] = { // Project Jade (G6)
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sYanmegaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BUZZ),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
@@ -5916,6 +5822,8 @@ static const struct LevelUpMove sYanmegaLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(17, MOVE_DETECT),
     LEVEL_UP_MOVE(22, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(27, MOVE_UPROAR),
+    LEVEL_UP_MOVE(27, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(27, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(30, MOVE_PURSUIT),
     LEVEL_UP_MOVE(33, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(36, MOVE_ELECTROWEB),
@@ -5968,13 +5876,13 @@ static const struct LevelUpMove sQuagsireLevelUpLearnset[] = {
 };
 
 #if P_PALDEAN_FORMS
-static const struct LevelUpMove sWooperPaldeaLevelUpLearnset[] = {
+static const struct LevelUpMove sWooperPaldeaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE( 4, MOVE_TACKLE),
     LEVEL_UP_MOVE( 8, MOVE_POISON_TAIL),
     LEVEL_UP_MOVE(12, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE(16, MOVE_SLAM),
+    LEVEL_UP_MOVE(16, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(21, MOVE_YAWN),
     LEVEL_UP_MOVE(24, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(28, MOVE_SLUDGE_WAVE),
@@ -6025,16 +5933,15 @@ static const struct LevelUpMove sMurkrowLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sHonchkrowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_PURSUIT),
     LEVEL_UP_MOVE( 1, MOVE_HAZE),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(25, MOVE_SWAGGER),
     LEVEL_UP_MOVE(35, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(45, MOVE_FOUL_PLAY),
+    LEVEL_UP_MOVE(45, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(45, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(45, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(55, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(65, MOVE_QUASH),
     LEVEL_UP_MOVE(75, MOVE_DARK_PULSE),
@@ -6109,21 +6016,21 @@ static const struct LevelUpMove sWobbuffetLevelUpLearnset[] = {
 #endif //P_FAMILY_WOBBUFFET
 
 #if P_FAMILY_GIRAFARIG
-static const struct LevelUpMove sGirafarigLevelUpLearnset[] = {
+static const struct LevelUpMove sGirafarigLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE( 1, MOVE_GUARD_SWAP),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 5, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(10, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(10, MOVE_CONFUSION),
     LEVEL_UP_MOVE(14, MOVE_STOMP),
     LEVEL_UP_MOVE(19, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(23, MOVE_AGILITY),
     LEVEL_UP_MOVE(28, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
-    LEVEL_UP_MOVE(32, MOVE_TWIN_BEAM), // Project Jade (G3-d): Scarlet/Violet's level, so Girafarig can evolve into Farigiraf
+    LEVEL_UP_MOVE(32, MOVE_TWIN_BEAM),
     LEVEL_UP_MOVE(37, MOVE_CRUNCH),
     LEVEL_UP_MOVE(41, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT),
@@ -6173,16 +6080,14 @@ static const struct LevelUpMove sPinecoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sForretressLevelUpLearnset[] = {
+static const struct LevelUpMove sForretressLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE( 1, MOVE_MAGNET_RISE),
     LEVEL_UP_MOVE( 1, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_PROTECT),
-    LEVEL_UP_MOVE( 1, MOVE_SELF_DESTRUCT),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(12, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(12, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(17, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(20, MOVE_BIDE),
     LEVEL_UP_MOVE(23, MOVE_NATURAL_GIFT),
@@ -6191,6 +6096,7 @@ static const struct LevelUpMove sForretressLevelUpLearnset[] = {
     LEVEL_UP_MOVE(32, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(36, MOVE_PAYBACK),
     LEVEL_UP_MOVE(42, MOVE_EXPLOSION),
+    LEVEL_UP_MOVE(42, MOVE_SELF_DESTRUCT),
     LEVEL_UP_MOVE(46, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(50, MOVE_GYRO_BALL),
     LEVEL_UP_MOVE(56, MOVE_DOUBLE_EDGE),
@@ -6270,18 +6176,16 @@ static const struct LevelUpMove sGligarLevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sGliscorLevelUpLearnset[] = {
+static const struct LevelUpMove sGliscorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GUILLOTINE),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_JAB),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_HARDEN),
     LEVEL_UP_MOVE(10, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE(10, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(10, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(10, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(13, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(16, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(19, MOVE_FEINT_ATTACK),
@@ -6290,6 +6194,7 @@ static const struct LevelUpMove sGliscorLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_U_TURN),
     LEVEL_UP_MOVE(35, MOVE_SCREECH),
     LEVEL_UP_MOVE(40, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(40, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(45, MOVE_SKY_UPPERCUT),
     LEVEL_UP_MOVE(50, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(55, MOVE_GUILLOTINE),
@@ -6299,10 +6204,7 @@ static const struct LevelUpMove sGliscorLevelUpLearnset[] = {
 #endif //P_FAMILY_GLIGAR
 
 #if P_FAMILY_SNUBBULL
-static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sSnubbullLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
@@ -6310,6 +6212,9 @@ static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_LICK),
     LEVEL_UP_MOVE(19, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(19, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(25, MOVE_ROAR),
     LEVEL_UP_MOVE(31, MOVE_RAGE),
     LEVEL_UP_MOVE(37, MOVE_PLAY_ROUGH),
@@ -6318,11 +6223,7 @@ static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sGranbullLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
@@ -6330,6 +6231,9 @@ static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_LICK),
     LEVEL_UP_MOVE(19, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(19, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(27, MOVE_ROAR),
     LEVEL_UP_MOVE(35, MOVE_RAGE),
     LEVEL_UP_MOVE(43, MOVE_PLAY_ROUGH),
@@ -6341,9 +6245,7 @@ static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
 #endif //P_FAMILY_SNUBBULL
 
 #if P_FAMILY_QWILFISH
-static const struct LevelUpMove sQwilfishLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
+static const struct LevelUpMove sQwilfishLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DESTINY_BOND),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_SPIKES),
@@ -6426,17 +6328,17 @@ static const struct LevelUpMove sShuckleLevelUpLearnset[] = {
 #endif //P_FAMILY_SHUCKLE
 
 #if P_FAMILY_HERACROSS
-static const struct LevelUpMove sHeracrossLevelUpLearnset[] = {
+static const struct LevelUpMove sHeracrossLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ARM_THRUST),
     LEVEL_UP_MOVE( 1, MOVE_BULLET_SEED),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_ENDURE),
     LEVEL_UP_MOVE( 7, MOVE_FEINT),
     LEVEL_UP_MOVE(10, MOVE_AERIAL_ACE),
     LEVEL_UP_MOVE(16, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(16, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(16, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(19, MOVE_COUNTER),
     LEVEL_UP_MOVE(25, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(28, MOVE_BRICK_BREAK),
@@ -6475,14 +6377,14 @@ static const struct LevelUpMove sSneaselLevelUpLearnset[] = { // Project Jade (G
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sWeavileLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_EMBARGO),
-    LEVEL_UP_MOVE( 1, MOVE_REVENGE),
-    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 8, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(10, MOVE_REVENGE),
+    LEVEL_UP_MOVE(10, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(14, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(16, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(18, MOVE_KNOCK_OFF),
@@ -6527,15 +6429,15 @@ static const struct LevelUpMove sSneaslerLevelUpLearnset[] = {
 #endif //P_FAMILY_SNEASEL
 
 #if P_FAMILY_TEDDIURSA
-static const struct LevelUpMove sTeddiursaLevelUpLearnset[] = {
+static const struct LevelUpMove sTeddiursaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FLING),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE( 8, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(15, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(15, MOVE_COVET),
     LEVEL_UP_MOVE(22, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(25, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE(29, MOVE_SLASH),
@@ -6547,15 +6449,14 @@ static const struct LevelUpMove sTeddiursaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sUrsaringLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
+static const struct LevelUpMove sUrsaringLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE( 8, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(15, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(15, MOVE_COVET),
     LEVEL_UP_MOVE(22, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(25, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE(29, MOVE_SLASH),
@@ -6580,11 +6481,10 @@ static const struct LevelUpMove sUrsalunaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sUrsalunaBloodmoonLevelUpLearnset[] = {
+static const struct LevelUpMove sUrsalunaBloodmoonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
-    LEVEL_UP_MOVE( 1, MOVE_HEADLONG_RUSH),
     LEVEL_UP_MOVE( 8, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(13, MOVE_PAYBACK),
     LEVEL_UP_MOVE(17, MOVE_HARDEN),
@@ -6597,6 +6497,7 @@ static const struct LevelUpMove sUrsalunaBloodmoonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(56, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(64, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(70, MOVE_BLOOD_MOON),
+    LEVEL_UP_MOVE(70, MOVE_HEADLONG_RUSH),
     LEVEL_UP_END
 };
 #endif //P_GEN_8_CROSS_EVOS
@@ -6624,11 +6525,9 @@ static const struct LevelUpMove sSlugmaLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sMagcargoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_EARTH_POWER),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_SMOG),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 6, MOVE_EMBER),
     LEVEL_UP_MOVE( 8, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(13, MOVE_HARDEN),
@@ -6669,8 +6568,7 @@ static const struct LevelUpMove sSwinubLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPiloswineLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
+static const struct LevelUpMove sPiloswineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
@@ -6680,6 +6578,7 @@ static const struct LevelUpMove sPiloswineLevelUpLearnset[] = {
     LEVEL_UP_MOVE(11, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(14, MOVE_ENDURE),
     LEVEL_UP_MOVE(18, MOVE_MUD_BOMB),
+    LEVEL_UP_MOVE(18, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(21, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(24, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(28, MOVE_TAKE_DOWN),
@@ -6693,9 +6592,8 @@ static const struct LevelUpMove sPiloswineLevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sMamoswineLevelUpLearnset[] = {
+static const struct LevelUpMove sMamoswineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
@@ -6705,6 +6603,7 @@ static const struct LevelUpMove sMamoswineLevelUpLearnset[] = {
     LEVEL_UP_MOVE(11, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(14, MOVE_ENDURE),
     LEVEL_UP_MOVE(18, MOVE_MUD_BOMB),
+    LEVEL_UP_MOVE(18, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(21, MOVE_HAIL),
     LEVEL_UP_MOVE(24, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(28, MOVE_TAKE_DOWN),
@@ -6800,12 +6699,9 @@ static const struct LevelUpMove sRemoraidLevelUpLearnset[] = { // Project Jade (
 };
 
 static const struct LevelUpMove sOctilleryLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_GUNK_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_BLAST),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
-    LEVEL_UP_MOVE( 1, MOVE_PSYBEAM),
-    LEVEL_UP_MOVE( 1, MOVE_AURORA_BEAM),
     LEVEL_UP_MOVE( 6, MOVE_CONSTRICT),
     LEVEL_UP_MOVE(10, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(14, MOVE_AURORA_BEAM),
@@ -6813,6 +6709,7 @@ static const struct LevelUpMove sOctilleryLevelUpLearnset[] = { // Project Jade 
     LEVEL_UP_MOVE(22, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(25, MOVE_OCTAZOOKA),
     LEVEL_UP_MOVE(28, MOVE_WRING_OUT),
+    LEVEL_UP_MOVE(28, MOVE_GUNK_SHOT),
     LEVEL_UP_MOVE(31, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(34, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE(40, MOVE_ICE_BEAM),
@@ -6862,21 +6759,20 @@ static const struct LevelUpMove sMantykeLevelUpLearnset[] = {
 #endif //P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sMantineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_PSYBEAM),
     LEVEL_UP_MOVE( 1, MOVE_BULLET_SEED),
-    LEVEL_UP_MOVE( 1, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
-    LEVEL_UP_MOVE( 1, MOVE_BUBBLE_BEAM),
     LEVEL_UP_MOVE( 3, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 7, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE( 7, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(11, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(14, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(16, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(19, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(23, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(27, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(27, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE(32, MOVE_AGILITY),
     LEVEL_UP_MOVE(34, MOVE_CAMOUFLAGE),
     LEVEL_UP_MOVE(36, MOVE_AIR_SLASH),
@@ -6916,7 +6812,6 @@ static const struct LevelUpMove sSkarmoryLevelUpLearnset[] = { // Project Jade (
 static const struct LevelUpMove sHoundourLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
     LEVEL_UP_MOVE( 4, MOVE_HOWL),
     LEVEL_UP_MOVE( 8, MOVE_SMOG),
     LEVEL_UP_MOVE(13, MOVE_ROAR),
@@ -6927,6 +6822,7 @@ static const struct LevelUpMove sHoundourLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(32, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(37, MOVE_EMBARGO),
     LEVEL_UP_MOVE(40, MOVE_FOUL_PLAY),
+    LEVEL_UP_MOVE(40, MOVE_CRUNCH),
     LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(52, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(56, MOVE_INFERNO),
@@ -6934,14 +6830,10 @@ static const struct LevelUpMove sHoundourLevelUpLearnset[] = { // Project Jade (
 };
 
 static const struct LevelUpMove sHoundoomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_INFERNO),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_HOWL),
     LEVEL_UP_MOVE( 1, MOVE_SMOG),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE( 4, MOVE_HOWL),
     LEVEL_UP_MOVE( 8, MOVE_SMOG),
     LEVEL_UP_MOVE(13, MOVE_ROAR),
@@ -6949,9 +6841,11 @@ static const struct LevelUpMove sHoundoomLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(20, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(26, MOVE_BEAT_UP),
     LEVEL_UP_MOVE(30, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(30, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(35, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(41, MOVE_EMBARGO),
     LEVEL_UP_MOVE(45, MOVE_FOUL_PLAY),
+    LEVEL_UP_MOVE(45, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(50, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(56, MOVE_CRUNCH),
     LEVEL_UP_MOVE(60, MOVE_NASTY_PLOT),
@@ -6979,16 +6873,16 @@ static const struct LevelUpMove sPhanpyLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sDonphanLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
     LEVEL_UP_MOVE( 6, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(10, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(15, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(15, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(19, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE(19, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(19, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(24, MOVE_SLAM),
     LEVEL_UP_MOVE(25, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(30, MOVE_MAGNITUDE),
@@ -7074,9 +6968,6 @@ static const struct LevelUpMove sMiltankLevelUpLearnset[] = {
 
 #if P_FAMILY_RAIKOU
 static const struct LevelUpMove sRaikouLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_EXTRASENSORY),
-    LEVEL_UP_MOVE( 1, MOVE_DISCHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 8, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(15, MOVE_ROAR),
@@ -7084,6 +6975,8 @@ static const struct LevelUpMove sRaikouLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(28, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(36, MOVE_REFLECT),
     LEVEL_UP_MOVE(43, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(43, MOVE_EXTRASENSORY),
+    LEVEL_UP_MOVE(43, MOVE_BITE),
     LEVEL_UP_MOVE(47, MOVE_RISING_VOLTAGE),
     LEVEL_UP_MOVE(50, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(57, MOVE_DISCHARGE),
@@ -7097,21 +6990,18 @@ static const struct LevelUpMove sRaikouLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_FAMILY_ENTEI
 static const struct LevelUpMove sEnteiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_SACRED_FIRE),
-    LEVEL_UP_MOVE( 1, MOVE_ERUPTION),
-    LEVEL_UP_MOVE( 1, MOVE_EXTRASENSORY),
-    LEVEL_UP_MOVE( 1, MOVE_LAVA_PLUME),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 8, MOVE_EMBER),
     LEVEL_UP_MOVE(12, MOVE_HYPER_FANG),
+    LEVEL_UP_MOVE(12, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(12, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(12, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_ROAR),
     LEVEL_UP_MOVE(22, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(29, MOVE_STOMP),
     LEVEL_UP_MOVE(36, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(43, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(43, MOVE_SACRED_FIRE),
     LEVEL_UP_MOVE(50, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(57, MOVE_LAVA_PLUME),
     LEVEL_UP_MOVE(64, MOVE_EXTRASENSORY),
@@ -7124,12 +7014,10 @@ static const struct LevelUpMove sEnteiLevelUpLearnset[] = { // Project Jade (G6)
 
 #if P_FAMILY_SUICUNE
 static const struct LevelUpMove sSuicuneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
-    LEVEL_UP_MOVE( 1, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE( 1, MOVE_TAILWIND),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 8, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE( 8, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(22, MOVE_GUST),
     LEVEL_UP_MOVE(29, MOVE_AURORA_BEAM),
@@ -7150,11 +7038,11 @@ static const struct LevelUpMove sSuicuneLevelUpLearnset[] = { // Project Jade (G
 
 #if P_FAMILY_LARVITAR
 static const struct LevelUpMove sLarvitarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_SANDSTORM),
     LEVEL_UP_MOVE(10, MOVE_SCREECH),
     LEVEL_UP_MOVE(14, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
     LEVEL_UP_MOVE(19, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(23, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(28, MOVE_THRASH),
@@ -7168,13 +7056,13 @@ static const struct LevelUpMove sLarvitarLevelUpLearnset[] = { // Project Jade (
 };
 
 static const struct LevelUpMove sPupitarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_SANDSTORM),
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
     LEVEL_UP_MOVE( 5, MOVE_SANDSTORM),
     LEVEL_UP_MOVE(10, MOVE_SCREECH),
     LEVEL_UP_MOVE(14, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
     LEVEL_UP_MOVE(19, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(23, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(28, MOVE_THRASH),
@@ -7191,16 +7079,16 @@ static const struct LevelUpMove sPupitarLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sTyranitarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_SANDSTORM),
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
     LEVEL_UP_MOVE( 5, MOVE_SANDSTORM),
     LEVEL_UP_MOVE(10, MOVE_SCREECH),
     LEVEL_UP_MOVE(14, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(14, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(14, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(14, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
     LEVEL_UP_MOVE(19, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(23, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(28, MOVE_THRASH),
@@ -7220,33 +7108,33 @@ static const struct LevelUpMove sTyranitarLevelUpLearnset[] = { // Project Jade 
 
 #if P_FAMILY_LUGIA
 static const struct LevelUpMove sLugiaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 9, MOVE_GUST),
     LEVEL_UP_MOVE(15, MOVE_DRAGON_RUSH),
+    LEVEL_UP_MOVE(15, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(23, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE(29, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(37, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(37, MOVE_HURRICANE),
     LEVEL_UP_MOVE(43, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(50, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(57, MOVE_AEROBLAST),
     LEVEL_UP_MOVE(63, MOVE_RECOVER),
     LEVEL_UP_MOVE(69, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(74, MOVE_NATURAL_GIFT),
+    LEVEL_UP_MOVE(74, MOVE_FUTURE_SIGHT),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_LUGIA
 
 #if P_FAMILY_HO_OH
 static const struct LevelUpMove sHoOhLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 9, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE( 9, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(15, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(15, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(15, MOVE_FLARE_BLITZ),
     LEVEL_UP_MOVE(23, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE(29, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(37, MOVE_HEAT_CRASH),
@@ -7263,19 +7151,19 @@ static const struct LevelUpMove sHoOhLevelUpLearnset[] = { // Project Jade (G6):
 #if P_FAMILY_CELEBI
 static const struct LevelUpMove sCelebiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_RECOVER),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BELL),
     LEVEL_UP_MOVE( 6, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE( 8, MOVE_CHARM),
     LEVEL_UP_MOVE(10, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(15, MOVE_LEAF_TORNADO),
+    LEVEL_UP_MOVE(15, MOVE_CONFUSION),
     LEVEL_UP_MOVE(19, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(24, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(28, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(33, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(33, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(35, MOVE_ENERGY_BALL),
+    LEVEL_UP_MOVE(35, MOVE_RECOVER),
     LEVEL_UP_MOVE(37, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(42, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(46, MOVE_NATURAL_GIFT),
@@ -7292,7 +7180,6 @@ static const struct LevelUpMove sCelebiLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_FAMILY_TREECKO
 static const struct LevelUpMove sTreeckoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_ABSORB),
@@ -7302,6 +7189,7 @@ static const struct LevelUpMove sTreeckoLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(21, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(25, MOVE_AGILITY),
     LEVEL_UP_MOVE(29, MOVE_SLAM),
+    LEVEL_UP_MOVE(29, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(33, MOVE_DETECT),
     LEVEL_UP_MOVE(37, MOVE_ENERGY_BALL),
     LEVEL_UP_MOVE(39, MOVE_SHED_TAIL),
@@ -7312,7 +7200,6 @@ static const struct LevelUpMove sTreeckoLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sGrovyleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
@@ -7323,6 +7210,7 @@ static const struct LevelUpMove sGrovyleLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(16, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(18, MOVE_PURSUIT),
     LEVEL_UP_MOVE(23, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(23, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(27, MOVE_STRENGTH_SAP),
     LEVEL_UP_MOVE(33, MOVE_SLAM),
     LEVEL_UP_MOVE(38, MOVE_DETECT),
@@ -7334,9 +7222,6 @@ static const struct LevelUpMove sGrovyleLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sSceptileLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_RUSH),
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
@@ -7347,6 +7232,8 @@ static const struct LevelUpMove sSceptileLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(16, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(18, MOVE_PURSUIT),
     LEVEL_UP_MOVE(23, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(23, MOVE_SYNTHESIS),
+    LEVEL_UP_MOVE(23, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(28, MOVE_STRENGTH_SAP),
     LEVEL_UP_MOVE(33, MOVE_SLAM),
     LEVEL_UP_MOVE(36, MOVE_DUAL_CHOP),
@@ -7356,6 +7243,7 @@ static const struct LevelUpMove sSceptileLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(51, MOVE_CLANGOROUS_SOUL),
     LEVEL_UP_MOVE(60, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(65, MOVE_SOLAR_BLADE),
+    LEVEL_UP_MOVE(65, MOVE_DRAGON_RUSH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TREECKO
@@ -7398,9 +7286,6 @@ static const struct LevelUpMove sCombuskenLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sBlazikenLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_HIGH_JUMP_KICK),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -7413,11 +7298,13 @@ static const struct LevelUpMove sBlazikenLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(25, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(31, MOVE_BULK_UP),
     LEVEL_UP_MOVE(36, MOVE_BLAZE_KICK),
+    LEVEL_UP_MOVE(36, MOVE_FIRE_PUNCH),
     LEVEL_UP_MOVE(39, MOVE_SCORCHING_SANDS),
     LEVEL_UP_MOVE(44, MOVE_SLASH),
     LEVEL_UP_MOVE(50, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(57, MOVE_SKY_UPPERCUT),
     LEVEL_UP_MOVE(63, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(63, MOVE_HIGH_JUMP_KICK),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TORCHIC
@@ -7461,7 +7348,6 @@ static const struct LevelUpMove sMarshtompLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sSwampertLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
@@ -7503,25 +7389,23 @@ static const struct LevelUpMove sPoochyenaLevelUpLearnset[] = { // Project Jade 
 };
 
 static const struct LevelUpMove sMightyenaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THIEF),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HOWL),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_HOWL),
     LEVEL_UP_MOVE( 7, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_POISON_FANG),
+    LEVEL_UP_MOVE(10, MOVE_THIEF),
     LEVEL_UP_MOVE(13, MOVE_SNARL),
     LEVEL_UP_MOVE(16, MOVE_ROAR),
     LEVEL_UP_MOVE(20, MOVE_SWAGGER),
     LEVEL_UP_MOVE(24, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(28, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(32, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(32, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(32, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(32, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(36, MOVE_TAUNT),
     LEVEL_UP_MOVE(42, MOVE_JAW_LOCK),
     LEVEL_UP_MOVE(43, MOVE_GUNK_SHOT),
@@ -7552,8 +7436,7 @@ static const struct LevelUpMove sZigzagoonLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLinooneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_PLAY_ROUGH),
+static const struct LevelUpMove sLinooneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
@@ -7570,6 +7453,7 @@ static const struct LevelUpMove sLinooneLevelUpLearnset[] = {
     LEVEL_UP_MOVE(27, MOVE_BESTOW),
     LEVEL_UP_MOVE(32, MOVE_SLASH),
     LEVEL_UP_MOVE(35, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(35, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(40, MOVE_REST),
     LEVEL_UP_MOVE(43, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE(48, MOVE_FLING),
@@ -7595,9 +7479,8 @@ static const struct LevelUpMove sZigzagoonGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLinooneGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sLinooneGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_NIGHT_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE( 1, MOVE_BABY_DOLL_EYES),
@@ -7607,6 +7490,7 @@ static const struct LevelUpMove sLinooneGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 9, MOVE_SNARL),
     LEVEL_UP_MOVE(12, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(12, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(15, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(18, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(23, MOVE_REST),
@@ -7618,12 +7502,9 @@ static const struct LevelUpMove sLinooneGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sObstagoonLevelUpLearnset[] = {
+static const struct LevelUpMove sObstagoonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_OBSTRUCT),
     LEVEL_UP_MOVE( 1, MOVE_OBSTRUCT),
-    LEVEL_UP_MOVE( 1, MOVE_CROSS_CHOP),
-    LEVEL_UP_MOVE( 1, MOVE_SUBMISSION),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE( 1, MOVE_BABY_DOLL_EYES),
@@ -7633,14 +7514,17 @@ static const struct LevelUpMove sObstagoonLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 9, MOVE_SNARL),
     LEVEL_UP_MOVE(12, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(12, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(15, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(18, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(23, MOVE_REST),
     LEVEL_UP_MOVE(28, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(28, MOVE_SUBMISSION),
     LEVEL_UP_MOVE(35, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(42, MOVE_COUNTER),
     LEVEL_UP_MOVE(49, MOVE_TAUNT),
     LEVEL_UP_MOVE(56, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(56, MOVE_CROSS_CHOP),
     LEVEL_UP_END
 };
 #endif //P_GALARIAN_FORMS
@@ -7721,7 +7605,6 @@ static const struct LevelUpMove sDustoxLevelUpLearnset[] = { // Project Jade (G6
 
 #if P_FAMILY_LOTAD
 static const struct LevelUpMove sLotadLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 3, MOVE_GROWL),
     LEVEL_UP_MOVE( 6, MOVE_ABSORB),
@@ -7730,6 +7613,7 @@ static const struct LevelUpMove sLotadLevelUpLearnset[] = { // Project Jade (G6)
     LEVEL_UP_MOVE(15, MOVE_MIST),
     LEVEL_UP_MOVE(18, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(21, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(21, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(24, MOVE_NATURE_POWER),
     LEVEL_UP_MOVE(27, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(30, MOVE_GIGA_DRAIN),
@@ -7739,7 +7623,6 @@ static const struct LevelUpMove sLotadLevelUpLearnset[] = { // Project Jade (G6)
 };
 
 static const struct LevelUpMove sLombreLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 3, MOVE_GROWL),
     LEVEL_UP_MOVE( 6, MOVE_ABSORB),
@@ -7748,6 +7631,7 @@ static const struct LevelUpMove sLombreLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(16, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(18, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(22, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(22, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(26, MOVE_GROWTH),
     LEVEL_UP_MOVE(29, MOVE_NATURE_POWER),
     LEVEL_UP_MOVE(31, MOVE_LIFE_DEW),
@@ -7762,12 +7646,12 @@ static const struct LevelUpMove sLombreLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sLudicoloLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_BUBBLE_BEAM),
     LEVEL_UP_MOVE( 6, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE( 7, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE( 7, MOVE_WEATHER_BALL),
+    LEVEL_UP_MOVE( 7, MOVE_BUBBLE_BEAM),
     LEVEL_UP_MOVE( 9, MOVE_BUBBLE),
     LEVEL_UP_MOVE(21, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(30, MOVE_GROWTH),
@@ -7814,19 +7698,19 @@ static const struct LevelUpMove sNuzleafLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sShiftryLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_TORNADO),
     LEVEL_UP_MOVE( 3, MOVE_GRASS_KNOT),
     LEVEL_UP_MOVE( 3, MOVE_SNARL),
     LEVEL_UP_MOVE( 5, MOVE_VACUUM_WAVE),
     LEVEL_UP_MOVE( 9, MOVE_OMINOUS_WIND),
+    LEVEL_UP_MOVE( 9, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_TAILWIND),
     LEVEL_UP_MOVE(19, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(19, MOVE_LEAF_TORNADO),
     LEVEL_UP_MOVE(23, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(26, MOVE_TAUNT),
     LEVEL_UP_MOVE(32, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(32, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(35, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(38, MOVE_SOLAR_BEAM),
     LEVEL_UP_MOVE(44, MOVE_LEAF_STORM),
@@ -7851,10 +7735,7 @@ static const struct LevelUpMove sTaillowLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSwellowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
-    LEVEL_UP_MOVE( 1, MOVE_PLUCK),
+static const struct LevelUpMove sSwellowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
@@ -7862,6 +7743,7 @@ static const struct LevelUpMove sSwellowLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 5, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 9, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(13, MOVE_PLUCK),
     LEVEL_UP_MOVE(17, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(21, MOVE_AERIAL_ACE),
     LEVEL_UP_MOVE(27, MOVE_QUICK_GUARD),
@@ -7893,17 +7775,14 @@ static const struct LevelUpMove sWingullLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sPelipperLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
     LEVEL_UP_MOVE( 1, MOVE_TAILWIND),
     LEVEL_UP_MOVE( 1, MOVE_SOAK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 8, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE( 8, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(12, MOVE_MIST),
     LEVEL_UP_MOVE(15, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(19, MOVE_PAYBACK),
@@ -7946,7 +7825,6 @@ static const struct LevelUpMove sRaltsLevelUpLearnset[] = { // Project Jade (G6)
 
 static const struct LevelUpMove sKirliaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
@@ -7970,12 +7848,10 @@ static const struct LevelUpMove sKirliaLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sGardevoirLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
     LEVEL_UP_MOVE( 1, MOVE_STORED_POWER),
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
@@ -8002,11 +7878,7 @@ static const struct LevelUpMove sGardevoirLevelUpLearnset[] = { // Project Jade 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sGalladeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_STORED_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_BLADE),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
@@ -8015,6 +7887,7 @@ static const struct LevelUpMove sGalladeLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(11, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(14, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(17, MOVE_SLASH),
+    LEVEL_UP_MOVE(17, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(19, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(23, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(26, MOVE_SWORDS_DANCE),
@@ -8022,6 +7895,7 @@ static const struct LevelUpMove sGalladeLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(35, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(40, MOVE_FEINT),
     LEVEL_UP_MOVE(44, MOVE_BITTER_BLADE),
+    LEVEL_UP_MOVE(44, MOVE_LEAF_BLADE),
     LEVEL_UP_MOVE(49, MOVE_PROTECT),
     LEVEL_UP_MOVE(53, MOVE_CLOSE_COMBAT),
     LEVEL_UP_MOVE(58, MOVE_STORED_POWER),
@@ -8048,19 +7922,17 @@ static const struct LevelUpMove sSurskitLevelUpLearnset[] = { // Project Jade (G
 };
 
 static const struct LevelUpMove sMasquerainLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
-    LEVEL_UP_MOVE( 1, MOVE_QUIVER_DANCE),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BUZZ),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
-    LEVEL_UP_MOVE( 1, MOVE_OMINOUS_WIND),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 6, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(15, MOVE_STRUGGLE_BUG),
+    LEVEL_UP_MOVE(15, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(17, MOVE_GUST),
     LEVEL_UP_MOVE(22, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(22, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(22, MOVE_OMINOUS_WIND),
     LEVEL_UP_MOVE(25, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(32, MOVE_SILVER_WIND),
     LEVEL_UP_MOVE(34, MOVE_QUIVER_DANCE),
@@ -8090,10 +7962,9 @@ static const struct LevelUpMove sShroomishLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBreloomLevelUpLearnset[] = {
+static const struct LevelUpMove sBreloomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 5, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 8, MOVE_LEECH_SEED),
@@ -8132,10 +8003,9 @@ static const struct LevelUpMove sVigorothLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 1, MOVE_ENCORE),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
     LEVEL_UP_MOVE( 6, MOVE_ENCORE),
     LEVEL_UP_MOVE( 9, MOVE_UPROAR),
+    LEVEL_UP_MOVE( 9, MOVE_BULK_UP),
     LEVEL_UP_MOVE(14, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(17, MOVE_ENDURE),
     LEVEL_UP_MOVE(23, MOVE_SLASH),
@@ -8146,14 +8016,11 @@ static const struct LevelUpMove sVigorothLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSlakingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_PUNISHMENT),
+static const struct LevelUpMove sSlakingLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FLING),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_ENCORE),
-    LEVEL_UP_MOVE( 1, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE( 6, MOVE_ENCORE),
     LEVEL_UP_MOVE( 9, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE(14, MOVE_FEINT_ATTACK),
@@ -8186,13 +8053,12 @@ static const struct LevelUpMove sNincadaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sNinjaskLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
+static const struct LevelUpMove sNinjaskLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 5, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE( 5, MOVE_BUG_BITE),
     LEVEL_UP_MOVE( 9, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(17, MOVE_AGILITY),
@@ -8264,11 +8130,7 @@ static const struct LevelUpMove sLoudredLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sExploudLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BOOMBURST),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sExploudLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
@@ -8280,6 +8142,9 @@ static const struct LevelUpMove sExploudLevelUpLearnset[] = {
     LEVEL_UP_MOVE(18, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(20, MOVE_BITE),
     LEVEL_UP_MOVE(23, MOVE_STOMP),
+    LEVEL_UP_MOVE(23, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(23, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(23, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(27, MOVE_UPROAR),
     LEVEL_UP_MOVE(32, MOVE_ROAR),
     LEVEL_UP_MOVE(36, MOVE_REST),
@@ -8316,19 +8181,17 @@ static const struct LevelUpMove sMakuhitaLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sHariyamaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_BRINE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_ARM_THRUST),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
-    LEVEL_UP_MOVE( 1, MOVE_HEADLONG_RUSH),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_ARM_THRUST),
     LEVEL_UP_MOVE(10, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(13, MOVE_FORCE_PALM),
     LEVEL_UP_MOVE(16, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE(19, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE(19, MOVE_BRINE),
     LEVEL_UP_MOVE(22, MOVE_VITAL_THROW),
     LEVEL_UP_MOVE(26, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE(30, MOVE_SMELLING_SALTS),
@@ -8336,6 +8199,8 @@ static const struct LevelUpMove sHariyamaLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(38, MOVE_WAKE_UP_SLAP),
     LEVEL_UP_MOVE(42, MOVE_ENDURE),
     LEVEL_UP_MOVE(46, MOVE_CLOSE_COMBAT),
+    LEVEL_UP_MOVE(46, MOVE_BULK_UP),
+    LEVEL_UP_MOVE(46, MOVE_HEADLONG_RUSH),
     LEVEL_UP_MOVE(50, MOVE_REVERSAL),
     LEVEL_UP_MOVE(54, MOVE_HEAVY_SLAM),
     LEVEL_UP_END
@@ -8364,14 +8229,12 @@ static const struct LevelUpMove sNosepassLevelUpLearnset[] = {
 };
 
 #if P_GEN_4_CROSS_EVOS
-static const struct LevelUpMove sProbopassLevelUpLearnset[] = {
+static const struct LevelUpMove sProbopassLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNET_RISE),
     LEVEL_UP_MOVE( 1, MOVE_GRAVITY),
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE( 1, MOVE_BLOCK),
-    LEVEL_UP_MOVE( 1, MOVE_MAGNET_BOMB),
     LEVEL_UP_MOVE( 4, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE( 7, MOVE_BLOCK),
     LEVEL_UP_MOVE(10, MOVE_MAGNET_BOMB),
@@ -8452,9 +8315,7 @@ static const struct LevelUpMove sSableyeLevelUpLearnset[] = {
 #endif //P_FAMILY_SABLEYE
 
 #if P_FAMILY_MAWILE
-static const struct LevelUpMove sMawileLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_PLAY_ROUGH),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
+static const struct LevelUpMove sMawileLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_FAIRY_WIND),
@@ -8500,11 +8361,10 @@ static const struct LevelUpMove sAronLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLaironLevelUpLearnset[] = {
+static const struct LevelUpMove sLaironLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 4, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 7, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(10, MOVE_METAL_CLAW),
@@ -8524,11 +8384,10 @@ static const struct LevelUpMove sLaironLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAggronLevelUpLearnset[] = {
+static const struct LevelUpMove sAggronLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 4, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 7, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(10, MOVE_METAL_CLAW),
@@ -8571,14 +8430,9 @@ static const struct LevelUpMove sMedititeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMedichamLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ZEN_HEADBUTT),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
+static const struct LevelUpMove sMedichamLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
     LEVEL_UP_MOVE( 1, MOVE_MEDITATE),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DETECT),
     LEVEL_UP_MOVE( 4, MOVE_MEDITATE),
     LEVEL_UP_MOVE( 7, MOVE_CONFUSION),
@@ -8590,6 +8444,10 @@ static const struct LevelUpMove sMedichamLevelUpLearnset[] = {
     LEVEL_UP_MOVE(23, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(25, MOVE_MIND_READER),
     LEVEL_UP_MOVE(28, MOVE_HIGH_JUMP_KICK),
+    LEVEL_UP_MOVE(28, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(28, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(28, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(28, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(31, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(33, MOVE_ACUPRESSURE),
     LEVEL_UP_MOVE(36, MOVE_POWER_TRICK),
@@ -8601,13 +8459,13 @@ static const struct LevelUpMove sMedichamLevelUpLearnset[] = {
 #endif //P_FAMILY_MEDITITE
 
 #if P_FAMILY_ELECTRIKE
-static const struct LevelUpMove sElectrikeLevelUpLearnset[] = {
+static const struct LevelUpMove sElectrikeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_HOWL),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_SPARK),
+    LEVEL_UP_MOVE(13, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(16, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(24, MOVE_BITE),
@@ -8621,16 +8479,16 @@ static const struct LevelUpMove sElectrikeLevelUpLearnset[] = {
 
 static const struct LevelUpMove sManectricLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_HOWL),
-    LEVEL_UP_MOVE( 1, MOVE_ELECTROWEB),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_HOWL),
     LEVEL_UP_MOVE(10, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_SPARK),
+    LEVEL_UP_MOVE(13, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(13, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(13, MOVE_ELECTROWEB),
     LEVEL_UP_MOVE(16, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(24, MOVE_BITE),
@@ -8645,14 +8503,14 @@ static const struct LevelUpMove sManectricLevelUpLearnset[] = { // Project Jade 
 #endif //P_FAMILY_ELECTRIKE
 
 #if P_FAMILY_PLUSLE
-static const struct LevelUpMove sPlusleLevelUpLearnset[] = {
+static const struct LevelUpMove sPlusleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 7, MOVE_SPARK),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(10, MOVE_ENCORE),
     LEVEL_UP_MOVE(13, MOVE_BESTOW),
     LEVEL_UP_MOVE(16, MOVE_SWIFT),
@@ -8672,14 +8530,14 @@ static const struct LevelUpMove sPlusleLevelUpLearnset[] = {
 #endif //P_FAMILY_PLUSLE
 
 #if P_FAMILY_MINUN
-static const struct LevelUpMove sMinunLevelUpLearnset[] = {
+static const struct LevelUpMove sMinunLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 7, MOVE_SPARK),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(10, MOVE_ENCORE),
     LEVEL_UP_MOVE(13, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE(16, MOVE_SWIFT),
@@ -8807,13 +8665,10 @@ static const struct LevelUpMove sGulpinLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSwalotLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_GUNK_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_WRING_OUT),
+static const struct LevelUpMove sSwalotLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
-    LEVEL_UP_MOVE( 1, MOVE_SLUDGE),
     LEVEL_UP_MOVE( 5, MOVE_YAWN),
     LEVEL_UP_MOVE( 8, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(10, MOVE_SLUDGE),
@@ -8835,13 +8690,13 @@ static const struct LevelUpMove sSwalotLevelUpLearnset[] = {
 #endif //P_FAMILY_GULPIN
 
 #if P_FAMILY_CARVANHA
-static const struct LevelUpMove sCarvanhaLevelUpLearnset[] = {
+static const struct LevelUpMove sCarvanhaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_RAGE),
     LEVEL_UP_MOVE( 8, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(11, MOVE_AQUA_JET),
     LEVEL_UP_MOVE(15, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_SCREECH),
     LEVEL_UP_MOVE(22, MOVE_SWAGGER),
     LEVEL_UP_MOVE(25, MOVE_ICE_FANG),
@@ -8853,17 +8708,16 @@ static const struct LevelUpMove sCarvanhaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSharpedoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
+static const struct LevelUpMove sSharpedoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 4, MOVE_RAGE),
     LEVEL_UP_MOVE( 8, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(11, MOVE_AQUA_JET),
     LEVEL_UP_MOVE(15, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_SCREECH),
     LEVEL_UP_MOVE(22, MOVE_SWAGGER),
     LEVEL_UP_MOVE(25, MOVE_ICE_FANG),
@@ -8945,9 +8799,8 @@ static const struct LevelUpMove sNumelLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCameruptLevelUpLearnset[] = {
+static const struct LevelUpMove sCameruptLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FISSURE),
-    LEVEL_UP_MOVE( 1, MOVE_ERUPTION),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -9014,11 +8867,10 @@ static const struct LevelUpMove sSpoinkLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGrumpigLevelUpLearnset[] = {
+static const struct LevelUpMove sGrumpigLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_PSYWAVE),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
-    LEVEL_UP_MOVE( 1, MOVE_PSYBEAM),
     LEVEL_UP_MOVE( 7, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(10, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(14, MOVE_PSYBEAM),
@@ -9041,7 +8893,6 @@ static const struct LevelUpMove sGrumpigLevelUpLearnset[] = {
 #if P_FAMILY_SPINDA
 static const struct LevelUpMove sSpindaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE( 5, MOVE_COPYCAT),
     LEVEL_UP_MOVE(10, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(14, MOVE_PSYBEAM),
@@ -9052,6 +8903,7 @@ static const struct LevelUpMove sSpindaLevelUpLearnset[] = { // Project Jade (G6
     LEVEL_UP_MOVE(37, MOVE_UPROAR),
     LEVEL_UP_MOVE(41, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(46, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(46, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(50, MOVE_FLAIL),
     LEVEL_UP_MOVE(55, MOVE_THRASH),
     LEVEL_UP_END
@@ -9059,13 +8911,13 @@ static const struct LevelUpMove sSpindaLevelUpLearnset[] = { // Project Jade (G6
 #endif //P_FAMILY_SPINDA
 
 #if P_FAMILY_TRAPINCH
-static const struct LevelUpMove sTrapinchLevelUpLearnset[] = {
+static const struct LevelUpMove sTrapinchLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
-    LEVEL_UP_MOVE( 1, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
     LEVEL_UP_MOVE( 5, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 8, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE( 8, MOVE_BITE),
+    LEVEL_UP_MOVE( 8, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE(15, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(19, MOVE_DIG),
@@ -9080,13 +8932,13 @@ static const struct LevelUpMove sTrapinchLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVibravaLevelUpLearnset[] = {
+static const struct LevelUpMove sVibravaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
     LEVEL_UP_MOVE( 5, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 8, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE( 8, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE(15, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(19, MOVE_SUPERSONIC),
@@ -9105,16 +8957,16 @@ static const struct LevelUpMove sVibravaLevelUpLearnset[] = {
 static const struct LevelUpMove sFlygonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE( 5, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 8, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE( 8, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE(15, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(19, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(22, MOVE_SCREECH),
     LEVEL_UP_MOVE(26, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(26, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(33, MOVE_EARTHQUAKE),
     LEVEL_UP_MOVE(35, MOVE_DRAGON_BREATH),
@@ -9150,18 +9002,17 @@ static const struct LevelUpMove sCacneaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCacturneLevelUpLearnset[] = {
+static const struct LevelUpMove sCacturneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DESTINY_BOND),
-    LEVEL_UP_MOVE( 1, MOVE_REVENGE),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 4, MOVE_ABSORB),
     LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE(10, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(13, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(16, MOVE_NEEDLE_ARM),
+    LEVEL_UP_MOVE(16, MOVE_REVENGE),
     LEVEL_UP_MOVE(19, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(22, MOVE_INGRAIN),
     LEVEL_UP_MOVE(26, MOVE_PAYBACK),
@@ -9200,12 +9051,9 @@ static const struct LevelUpMove sSwabluLevelUpLearnset[] = { // Project Jade (G6
 };
 
 static const struct LevelUpMove sAltariaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_SKY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_PLUCK),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 3, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 5, MOVE_SING),
     LEVEL_UP_MOVE( 7, MOVE_FURY_ATTACK),
@@ -9213,6 +9061,7 @@ static const struct LevelUpMove sAltariaLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(11, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(14, MOVE_MIST),
     LEVEL_UP_MOVE(17, MOVE_ROUND),
+    LEVEL_UP_MOVE(17, MOVE_PLUCK),
     LEVEL_UP_MOVE(20, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE(23, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(26, MOVE_DAZZLING_GLEAM),
@@ -9277,21 +9126,21 @@ static const struct LevelUpMove sSeviperLevelUpLearnset[] = { // Project Jade (G
 #endif //P_FAMILY_SEVIPER
 
 #if P_FAMILY_LUNATONE
-static const struct LevelUpMove sLunatoneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
+static const struct LevelUpMove sLunatoneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 5, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 9, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(13, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(17, MOVE_EMBARGO),
     LEVEL_UP_MOVE(21, MOVE_ROCK_SLIDE),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(21, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(25, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(29, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(33, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE(37, MOVE_STONE_EDGE),
+    LEVEL_UP_MOVE(37, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(41, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(45, MOVE_EXPLOSION),
     LEVEL_UP_MOVE(49, MOVE_MAGIC_ROOM),
@@ -9303,17 +9152,17 @@ static const struct LevelUpMove sLunatoneLevelUpLearnset[] = {
 static const struct LevelUpMove sSolrockLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 1, MOVE_TRICK_ROOM),
-    LEVEL_UP_MOVE( 1, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE( 5, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE( 9, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(13, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(17, MOVE_EMBARGO),
     LEVEL_UP_MOVE(21, MOVE_ROCK_SLIDE),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(21, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(25, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(29, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(29, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(33, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE(37, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(41, MOVE_SOLAR_BEAM),
@@ -9388,10 +9237,9 @@ static const struct LevelUpMove sCorphishLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCrawdauntLevelUpLearnset[] = {
+static const struct LevelUpMove sCrawdauntLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_VISE_GRIP),
@@ -9413,10 +9261,10 @@ static const struct LevelUpMove sCrawdauntLevelUpLearnset[] = {
 #endif //P_FAMILY_CORPHISH
 
 #if P_FAMILY_BALTOY
-static const struct LevelUpMove sBaltoyLevelUpLearnset[] = {
+static const struct LevelUpMove sBaltoyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 4, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 7, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(10, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE(13, MOVE_ROCK_TOMB),
@@ -9438,10 +9286,9 @@ static const struct LevelUpMove sBaltoyLevelUpLearnset[] = {
 static const struct LevelUpMove sClaydolLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_TRICK_ROOM),
     LEVEL_UP_MOVE( 4, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE( 4, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 7, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(10, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE(13, MOVE_ROCK_TOMB),
@@ -9482,8 +9329,7 @@ static const struct LevelUpMove sLileepLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCradilyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WRING_OUT),
+static const struct LevelUpMove sCradilyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
     LEVEL_UP_MOVE( 1, MOVE_ACID),
@@ -9557,7 +9403,6 @@ static const struct LevelUpMove sFeebasLevelUpLearnset[] = {
 static const struct LevelUpMove sMiloticLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_MUDDY_WATER),
     LEVEL_UP_MOVE( 4, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 7, MOVE_REFRESH),
     LEVEL_UP_MOVE(11, MOVE_DISARMING_VOICE),
@@ -9568,6 +9413,7 @@ static const struct LevelUpMove sMiloticLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(27, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(31, MOVE_RECOVER),
     LEVEL_UP_MOVE(34, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(34, MOVE_MUDDY_WATER),
     LEVEL_UP_MOVE(37, MOVE_ATTRACT),
     LEVEL_UP_MOVE(41, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(44, MOVE_COIL),
@@ -9597,8 +9443,7 @@ static const struct LevelUpMove sCastformLevelUpLearnset[] = {
 #endif //P_FAMILY_CASTFORM
 
 #if P_FAMILY_KECLEON
-static const struct LevelUpMove sKecleonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THIEF),
+static const struct LevelUpMove sKecleonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
@@ -9608,6 +9453,7 @@ static const struct LevelUpMove sKecleonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(10, MOVE_FEINT),
     LEVEL_UP_MOVE(13, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(16, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(16, MOVE_THIEF),
     LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(21, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(25, MOVE_SLASH),
@@ -9643,12 +9489,9 @@ static const struct LevelUpMove sShuppetLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBanetteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_PHANTOM_FORCE),
-    LEVEL_UP_MOVE( 1, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
     LEVEL_UP_MOVE( 1, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE( 1, MOVE_SPITE),
-    LEVEL_UP_MOVE( 1, MOVE_POLTERGEIST),
     LEVEL_UP_MOVE( 4, MOVE_SCREECH),
     LEVEL_UP_MOVE( 7, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(10, MOVE_SPITE),
@@ -9656,6 +9499,7 @@ static const struct LevelUpMove sBanetteLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(16, MOVE_WILL_O_WISP),
     LEVEL_UP_MOVE(19, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(22, MOVE_HEX),
+    LEVEL_UP_MOVE(22, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE(26, MOVE_CURSE),
     LEVEL_UP_MOVE(30, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE(34, MOVE_EMBARGO),
@@ -9664,6 +9508,7 @@ static const struct LevelUpMove sBanetteLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(52, MOVE_GRUDGE),
     LEVEL_UP_MOVE(58, MOVE_TRICK),
     LEVEL_UP_MOVE(64, MOVE_PHANTOM_FORCE),
+    LEVEL_UP_MOVE(64, MOVE_POLTERGEIST),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SHUPPET
@@ -9688,11 +9533,7 @@ static const struct LevelUpMove sDuskullLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDusclopsLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
+static const struct LevelUpMove sDusclopsLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GRAVITY),
     LEVEL_UP_MOVE( 1, MOVE_BIND),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -9710,6 +9551,9 @@ static const struct LevelUpMove sDusclopsLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(40, MOVE_HEX),
     LEVEL_UP_MOVE(45, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(45, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(45, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(45, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE(52, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(57, MOVE_PAYBACK),
     LEVEL_UP_MOVE(64, MOVE_FUTURE_SIGHT),
@@ -9718,17 +9562,12 @@ static const struct LevelUpMove sDusclopsLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sDusknoirLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_GRAVITY),
     LEVEL_UP_MOVE( 1, MOVE_BIND),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_POLTERGEIST),
     LEVEL_UP_MOVE( 6, MOVE_DISABLE),
     LEVEL_UP_MOVE( 9, MOVE_ASTONISH),
     LEVEL_UP_MOVE(14, MOVE_FORESIGHT),
@@ -9740,9 +9579,13 @@ static const struct LevelUpMove sDusknoirLevelUpLearnset[] = { // Project Jade (
     LEVEL_UP_MOVE(37, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(40, MOVE_HEX),
     LEVEL_UP_MOVE(45, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(45, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(45, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(45, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE(52, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(57, MOVE_PAYBACK),
     LEVEL_UP_MOVE(64, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(64, MOVE_POLTERGEIST),
     LEVEL_UP_END
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -9750,18 +9593,17 @@ static const struct LevelUpMove sDusknoirLevelUpLearnset[] = { // Project Jade (
 
 #if P_FAMILY_TROPIUS
 static const struct LevelUpMove sTropiusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_STORM),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 6, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(10, MOVE_STOMP),
+    LEVEL_UP_MOVE(10, MOVE_GROWTH),
+    LEVEL_UP_MOVE(10, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(16, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(21, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE(26, MOVE_LEAF_TORNADO),
     LEVEL_UP_MOVE(28, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(28, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(30, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE(36, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(38, MOVE_BODY_SLAM),
@@ -9789,13 +9631,11 @@ static const struct LevelUpMove sChinglingLevelUpLearnset[] = {
 };
 #endif //P_GEN_4_CROSS_EVOS
 
-static const struct LevelUpMove sChimechoLevelUpLearnset[] = {
+static const struct LevelUpMove sChimechoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
-    LEVEL_UP_MOVE( 1, MOVE_SYNCHRONOISE),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 4, MOVE_GROWL),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_CONFUSION),
@@ -9817,7 +9657,6 @@ static const struct LevelUpMove sChimechoLevelUpLearnset[] = {
 #if P_FAMILY_ABSOL
 static const struct LevelUpMove sAbsolLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PERISH_SONG),
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -9950,7 +9789,6 @@ static const struct LevelUpMove sSealeoLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sWalreinLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -9962,6 +9800,7 @@ static const struct LevelUpMove sWalreinLevelUpLearnset[] = { // Project Jade (G
     LEVEL_UP_MOVE(19, MOVE_BRINE),
     LEVEL_UP_MOVE(19, MOVE_AURORA_BEAM),
     LEVEL_UP_MOVE(25, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(25, MOVE_CRUNCH),
     LEVEL_UP_MOVE(31, MOVE_REST),
     LEVEL_UP_MOVE(31, MOVE_SNORE),
     LEVEL_UP_MOVE(32, MOVE_SWAGGER),
@@ -9974,21 +9813,21 @@ static const struct LevelUpMove sWalreinLevelUpLearnset[] = { // Project Jade (G
 #endif //P_FAMILY_SPHEAL
 
 #if P_FAMILY_CLAMPERL
-static const struct LevelUpMove sClamperlLevelUpLearnset[] = {
+static const struct LevelUpMove sClamperlLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CLAMP),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLPOOL),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(50, MOVE_SHELL_SMASH),
+    LEVEL_UP_MOVE(50, MOVE_IRON_DEFENSE),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHuntailLevelUpLearnset[] = {
+static const struct LevelUpMove sHuntailLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WHIRLPOOL),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_SCREECH),
     LEVEL_UP_MOVE( 9, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(11, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(11, MOVE_BITE),
     LEVEL_UP_MOVE(14, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(16, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(19, MOVE_BRINE),
@@ -10002,12 +9841,12 @@ static const struct LevelUpMove sHuntailLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGorebyssLevelUpLearnset[] = {
+static const struct LevelUpMove sGorebyssLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WHIRLPOOL),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 5, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 9, MOVE_AGILITY),
     LEVEL_UP_MOVE(11, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE(11, MOVE_CONFUSION),
     LEVEL_UP_MOVE(14, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(16, MOVE_AMNESIA),
     LEVEL_UP_MOVE(19, MOVE_AQUA_RING),
@@ -10023,8 +9862,7 @@ static const struct LevelUpMove sGorebyssLevelUpLearnset[] = {
 #endif //P_FAMILY_CLAMPERL
 
 #if P_FAMILY_RELICANTH
-static const struct LevelUpMove sRelicanthLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HEAD_SMASH),
+static const struct LevelUpMove sRelicanthLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
@@ -10083,11 +9921,10 @@ static const struct LevelUpMove sBagonLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sShelgonLevelUpLearnset[] = {
+static const struct LevelUpMove sShelgonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_EMBER),
     LEVEL_UP_MOVE( 7, MOVE_LEER),
     LEVEL_UP_MOVE(10, MOVE_BITE),
@@ -10105,19 +9942,18 @@ static const struct LevelUpMove sShelgonLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sSalamenceLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_DUAL_WINGBEAT),
     LEVEL_UP_MOVE( 4, MOVE_EMBER),
     LEVEL_UP_MOVE( 7, MOVE_LEER),
     LEVEL_UP_MOVE(10, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(13, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(17, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(17, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(17, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(21, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(25, MOVE_CRUNCH),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_CLAW),
@@ -10137,11 +9973,8 @@ static const struct LevelUpMove sBeldumLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMetangLevelUpLearnset[] = {
+static const struct LevelUpMove sMetangLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNET_RISE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(20, MOVE_CONFUSION),
     LEVEL_UP_MOVE(20, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(23, MOVE_PURSUIT),
@@ -10150,6 +9983,7 @@ static const struct LevelUpMove sMetangLevelUpLearnset[] = {
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(35, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(38, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(38, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(41, MOVE_AGILITY),
     LEVEL_UP_MOVE(44, MOVE_METEOR_MASH),
     LEVEL_UP_MOVE(47, MOVE_IRON_DEFENSE),
@@ -10157,11 +9991,8 @@ static const struct LevelUpMove sMetangLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMetagrossLevelUpLearnset[] = {
+static const struct LevelUpMove sMetagrossLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNET_RISE),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(20, MOVE_CONFUSION),
     LEVEL_UP_MOVE(20, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(23, MOVE_PURSUIT),
@@ -10170,6 +10001,7 @@ static const struct LevelUpMove sMetagrossLevelUpLearnset[] = {
     LEVEL_UP_MOVE(32, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(35, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(38, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(38, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(41, MOVE_AGILITY),
     LEVEL_UP_MOVE(44, MOVE_METEOR_MASH),
     LEVEL_UP_MOVE(45, MOVE_HAMMER_ARM),
@@ -10180,12 +10012,8 @@ static const struct LevelUpMove sMetagrossLevelUpLearnset[] = {
 #endif //P_FAMILY_BELDUM
 
 #if P_FAMILY_REGIROCK
-static const struct LevelUpMove sRegirockLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_EXPLOSION),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
+static const struct LevelUpMove sRegirockLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
-    LEVEL_UP_MOVE( 1, MOVE_CHARGE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
     LEVEL_UP_MOVE( 7, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(13, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(19, MOVE_BULLDOZE),
@@ -10193,22 +10021,20 @@ static const struct LevelUpMove sRegirockLevelUpLearnset[] = {
     LEVEL_UP_MOVE(31, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(37, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(43, MOVE_STONE_EDGE),
+    LEVEL_UP_MOVE(43, MOVE_STOMP),
     LEVEL_UP_MOVE(49, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(55, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(55, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE(61, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(67, MOVE_HYPER_BEAM),
+    LEVEL_UP_MOVE(67, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_REGIROCK
 
 #if P_FAMILY_REGICE
-static const struct LevelUpMove sRegiceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_EXPLOSION),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
+static const struct LevelUpMove sRegiceLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
     LEVEL_UP_MOVE( 7, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(13, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(19, MOVE_BULLDOZE),
@@ -10216,22 +10042,20 @@ static const struct LevelUpMove sRegiceLevelUpLearnset[] = {
     LEVEL_UP_MOVE(31, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(37, MOVE_AMNESIA),
     LEVEL_UP_MOVE(43, MOVE_ICE_BEAM),
+    LEVEL_UP_MOVE(43, MOVE_STOMP),
     LEVEL_UP_MOVE(49, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(55, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(55, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE(61, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(67, MOVE_HYPER_BEAM),
+    LEVEL_UP_MOVE(67, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_REGICE
 
 #if P_FAMILY_REGISTEEL
-static const struct LevelUpMove sRegisteelLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_EXPLOSION),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
+static const struct LevelUpMove sRegisteelLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_CHARGE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
     LEVEL_UP_MOVE( 7, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(13, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(19, MOVE_BULLDOZE),
@@ -10241,11 +10065,13 @@ static const struct LevelUpMove sRegisteelLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_AMNESIA),
     LEVEL_UP_MOVE(43, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(43, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(43, MOVE_STOMP),
     LEVEL_UP_MOVE(49, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(55, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(55, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE(61, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(67, MOVE_HYPER_BEAM),
+    LEVEL_UP_MOVE(67, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_REGISTEEL
@@ -10303,11 +10129,11 @@ static const struct LevelUpMove sLatiosLevelUpLearnset[] = { // Project Jade (G6
 #endif //P_FAMILY_LATIOS
 
 #if P_FAMILY_KYOGRE
-static const struct LevelUpMove sKyogreLevelUpLearnset[] = {
+static const struct LevelUpMove sKyogreLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE( 5, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(15, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(15, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(20, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(30, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(35, MOVE_ICE_BEAM),
@@ -10323,11 +10149,11 @@ static const struct LevelUpMove sKyogreLevelUpLearnset[] = {
 #endif //P_FAMILY_KYOGRE
 
 #if P_FAMILY_GROUDON
-static const struct LevelUpMove sGroudonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
+static const struct LevelUpMove sGroudonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE( 5, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(15, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(20, MOVE_LAVA_PLUME),
     LEVEL_UP_MOVE(30, MOVE_REST),
     LEVEL_UP_MOVE(35, MOVE_EARTHQUAKE),
@@ -10365,9 +10191,9 @@ static const struct LevelUpMove sRayquazaLevelUpLearnset[] = {
 static const struct LevelUpMove sJirachiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_WISH),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(10, MOVE_SWIFT),
+    LEVEL_UP_MOVE(10, MOVE_CONFUSION),
     LEVEL_UP_MOVE(15, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(17, MOVE_REST),
     LEVEL_UP_MOVE(17, MOVE_SLEEP_TALK),
@@ -10500,12 +10326,10 @@ static const struct LevelUpMove sGrotleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTorterraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WOOD_HAMMER),
+static const struct LevelUpMove sTorterraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 5, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 9, MOVE_ABSORB),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
@@ -10518,6 +10342,7 @@ static const struct LevelUpMove sTorterraLevelUpLearnset[] = {
     LEVEL_UP_MOVE(45, MOVE_CRUNCH),
     LEVEL_UP_MOVE(51, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(57, MOVE_LEAF_STORM),
+    LEVEL_UP_MOVE(57, MOVE_WOOD_HAMMER),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TURTWIG
@@ -10559,8 +10384,7 @@ static const struct LevelUpMove sMonfernoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sInfernapeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
+static const struct LevelUpMove sInfernapeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -10674,11 +10498,10 @@ static const struct LevelUpMove sStaraviaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sStaraptorLevelUpLearnset[] = {
+static const struct LevelUpMove sStaraptorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 5, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 9, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_DOUBLE_TEAM),
@@ -10817,12 +10640,12 @@ static const struct LevelUpMove sLuxrayLevelUpLearnset[] = {
 #endif //P_FAMILY_SHINX
 
 #if P_FAMILY_CRANIDOS
-static const struct LevelUpMove sCranidosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
+static const struct LevelUpMove sCranidosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 6, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(10, MOVE_PURSUIT),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(19, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(24, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(28, MOVE_CHIP_AWAY),
@@ -10833,12 +10656,12 @@ static const struct LevelUpMove sCranidosLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRampardosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
+static const struct LevelUpMove sRampardosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 6, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(10, MOVE_PURSUIT),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(19, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(24, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(28, MOVE_CHIP_AWAY),
@@ -10976,8 +10799,7 @@ static const struct LevelUpMove sCombeeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVespiquenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
+static const struct LevelUpMove sVespiquenLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DESTINY_BOND),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
@@ -11041,9 +10863,7 @@ static const struct LevelUpMove sBuizelLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFloatzelLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
+static const struct LevelUpMove sFloatzelLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
@@ -11058,6 +10878,8 @@ static const struct LevelUpMove sFloatzelLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(35, MOVE_WHIRLPOOL),
     LEVEL_UP_MOVE(41, MOVE_RAZOR_WIND),
+    LEVEL_UP_MOVE(41, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(41, MOVE_CRUNCH),
     LEVEL_UP_MOVE(46, MOVE_AQUA_TAIL),
     LEVEL_UP_MOVE(51, MOVE_AGILITY),
     LEVEL_UP_MOVE(57, MOVE_HYDRO_PUMP),
@@ -11066,8 +10888,7 @@ static const struct LevelUpMove sFloatzelLevelUpLearnset[] = {
 #endif //P_FAMILY_BUIZEL
 
 #if P_FAMILY_CHERUBI
-static const struct LevelUpMove sCherubiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MORNING_SUN),
+static const struct LevelUpMove sCherubiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE(10, MOVE_LEECH_SEED),
@@ -11076,22 +10897,22 @@ static const struct LevelUpMove sCherubiLevelUpLearnset[] = {
     LEVEL_UP_MOVE(22, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(28, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(31, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(31, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(37, MOVE_SOLAR_BEAM),
     LEVEL_UP_MOVE(40, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(47, MOVE_PETAL_BLIZZARD),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCherrimLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MORNING_SUN),
+static const struct LevelUpMove sCherrimLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE(10, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(13, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(19, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(22, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(25, MOVE_PETAL_DANCE),
+    LEVEL_UP_MOVE(25, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(30, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(35, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(43, MOVE_SOLAR_BEAM),
@@ -11116,11 +10937,10 @@ static const struct LevelUpMove sShellosLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGastrodonLevelUpLearnset[] = {
+static const struct LevelUpMove sGastrodonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE( 2, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_WATER_PULSE),
@@ -11154,8 +10974,7 @@ static const struct LevelUpMove sDrifloonLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDrifblimLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_PHANTOM_FORCE),
+static const struct LevelUpMove sDrifblimLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
     LEVEL_UP_MOVE( 1, MOVE_MINIMIZE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
@@ -11200,9 +11019,8 @@ static const struct LevelUpMove sBunearyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLopunnyLevelUpLearnset[] = {
+static const struct LevelUpMove sLopunnyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
-    LEVEL_UP_MOVE( 1, MOVE_BOUNCE),
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
     LEVEL_UP_MOVE( 1, MOVE_MIRROR_COAT),
     LEVEL_UP_MOVE( 1, MOVE_MAGIC_COAT),
@@ -11308,15 +11126,15 @@ static const struct LevelUpMove sSkuntankLevelUpLearnset[] = {
 #endif //P_FAMILY_STUNKY
 
 #if P_FAMILY_BRONZOR
-static const struct LevelUpMove sBronzorLevelUpLearnset[] = {
+static const struct LevelUpMove sBronzorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 5, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 9, MOVE_IMPRISON),
     LEVEL_UP_MOVE(11, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(15, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(19, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(21, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(29, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(31, MOVE_METAL_SOUND),
@@ -11328,12 +11146,10 @@ static const struct LevelUpMove sBronzorLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBronzongLevelUpLearnset[] = {
+static const struct LevelUpMove sBronzongLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE( 1, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 1, MOVE_IMPRISON),
     LEVEL_UP_MOVE( 5, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 9, MOVE_IMPRISON),
@@ -11341,6 +11157,7 @@ static const struct LevelUpMove sBronzongLevelUpLearnset[] = {
     LEVEL_UP_MOVE(15, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(19, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(21, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(29, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(31, MOVE_METAL_SOUND),
@@ -11355,9 +11172,7 @@ static const struct LevelUpMove sBronzongLevelUpLearnset[] = {
 #endif //P_FAMILY_BRONZOR
 
 #if P_FAMILY_CHATOT
-static const struct LevelUpMove sChatotLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
-    LEVEL_UP_MOVE( 1, MOVE_CHATTER),
+static const struct LevelUpMove sChatotLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CONFIDE),
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
@@ -11380,8 +11195,7 @@ static const struct LevelUpMove sChatotLevelUpLearnset[] = {
 #endif //P_FAMILY_CHATOT
 
 #if P_FAMILY_SPIRITOMB
-static const struct LevelUpMove sSpiritombLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
+static const struct LevelUpMove sSpiritombLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PURSUIT),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 1, MOVE_SPITE),
@@ -11389,6 +11203,7 @@ static const struct LevelUpMove sSpiritombLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(19, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(19, MOVE_CURSE),
     LEVEL_UP_MOVE(25, MOVE_OMINOUS_WIND),
     LEVEL_UP_MOVE(31, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(37, MOVE_NASTY_PLOT),
@@ -11429,8 +11244,7 @@ static const struct LevelUpMove sGabiteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGarchompLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
+static const struct LevelUpMove sGarchompLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
@@ -11439,6 +11253,7 @@ static const struct LevelUpMove sGarchompLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(13, MOVE_SANDSTORM),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(19, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE(24, MOVE_DUAL_CHOP),
     LEVEL_UP_MOVE(28, MOVE_SLASH),
@@ -11466,15 +11281,10 @@ static const struct LevelUpMove sRioluLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLucarioLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_EXTREME_SPEED),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_AURA_SPHERE),
+static const struct LevelUpMove sLucarioLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_DETECT),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 6, MOVE_COUNTER),
     LEVEL_UP_MOVE(11, MOVE_FEINT),
     LEVEL_UP_MOVE(15, MOVE_POWER_UP_PUNCH),
@@ -11484,6 +11294,7 @@ static const struct LevelUpMove sLucarioLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(37, MOVE_ME_FIRST),
     LEVEL_UP_MOVE(42, MOVE_AURA_SPHERE),
+    LEVEL_UP_MOVE(42, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(47, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(51, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(55, MOVE_CLOSE_COMBAT),
@@ -11509,18 +11320,17 @@ static const struct LevelUpMove sHippopotasLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHippowdonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sHippowdonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_YAWN),
     LEVEL_UP_MOVE(19, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(19, MOVE_DIG),
+    LEVEL_UP_MOVE(19, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(19, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(25, MOVE_SAND_TOMB),
     LEVEL_UP_MOVE(31, MOVE_CRUNCH),
     LEVEL_UP_MOVE(40, MOVE_EARTHQUAKE),
@@ -11531,11 +11341,11 @@ static const struct LevelUpMove sHippowdonLevelUpLearnset[] = {
 #endif //P_FAMILY_HIPPOPOTAS
 
 #if P_FAMILY_SKORUPI
-static const struct LevelUpMove sSkorupiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
+static const struct LevelUpMove sSkorupiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE( 5, MOVE_BITE),
     LEVEL_UP_MOVE( 9, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(13, MOVE_ACUPRESSURE),
     LEVEL_UP_MOVE(16, MOVE_PURSUIT),
@@ -11552,15 +11362,14 @@ static const struct LevelUpMove sSkorupiLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDrapionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
+static const struct LevelUpMove sDrapionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE( 5, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE( 5, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE( 5, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE( 5, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE( 5, MOVE_BITE),
     LEVEL_UP_MOVE( 9, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(13, MOVE_ACUPRESSURE),
     LEVEL_UP_MOVE(16, MOVE_PURSUIT),
@@ -11623,10 +11432,10 @@ static const struct LevelUpMove sToxicroakLevelUpLearnset[] = {
 #endif //P_FAMILY_CROAGUNK
 
 #if P_FAMILY_CARNIVINE
-static const struct LevelUpMove sCarnivineLevelUpLearnset[] = {
+static const struct LevelUpMove sCarnivineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BIND),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
+    LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE(11, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(17, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(21, MOVE_INGRAIN),
@@ -11701,12 +11510,9 @@ static const struct LevelUpMove sSnoverLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
+static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
     LEVEL_UP_MOVE( 5, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 9, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(13, MOVE_GRASS_WHISTLE),
@@ -11715,6 +11521,7 @@ static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = {
     LEVEL_UP_MOVE(26, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(31, MOVE_INGRAIN),
     LEVEL_UP_MOVE(36, MOVE_WOOD_HAMMER),
+    LEVEL_UP_MOVE(36, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(47, MOVE_BLIZZARD),
     LEVEL_UP_MOVE(58, MOVE_SHEER_COLD),
     LEVEL_UP_END
@@ -11722,15 +11529,14 @@ static const struct LevelUpMove sAbomasnowLevelUpLearnset[] = {
 #endif //P_FAMILY_SNOVER
 
 #if P_FAMILY_ROTOM
-static const struct LevelUpMove sRotomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DISCHARGE),
+static const struct LevelUpMove sRotomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_TRICK),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 8, MOVE_UPROAR),
+    LEVEL_UP_MOVE( 8, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(15, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(22, MOVE_SHOCK_WAVE),
     LEVEL_UP_MOVE(29, MOVE_OMINOUS_WIND),
@@ -11744,15 +11550,15 @@ static const struct LevelUpMove sRotomLevelUpLearnset[] = {
 #endif //P_FAMILY_ROTOM
 
 #if P_FAMILY_UXIE
-static const struct LevelUpMove sUxieLevelUpLearnset[] = {
+static const struct LevelUpMove sUxieLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MEMENTO),
     LEVEL_UP_MOVE( 1, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE( 1, MOVE_FLAIL),
     LEVEL_UP_MOVE( 1, MOVE_REST),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_IMPRISON),
     LEVEL_UP_MOVE(16, MOVE_ENDURE),
     LEVEL_UP_MOVE(21, MOVE_SWIFT),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
     LEVEL_UP_MOVE(31, MOVE_YAWN),
     LEVEL_UP_MOVE(36, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(46, MOVE_AMNESIA),
@@ -11765,15 +11571,15 @@ static const struct LevelUpMove sUxieLevelUpLearnset[] = {
 #endif //P_FAMILY_UXIE
 
 #if P_FAMILY_MESPRIT
-static const struct LevelUpMove sMespritLevelUpLearnset[] = {
+static const struct LevelUpMove sMespritLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
     LEVEL_UP_MOVE( 1, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
     LEVEL_UP_MOVE( 1, MOVE_REST),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_IMPRISON),
     LEVEL_UP_MOVE(16, MOVE_PROTECT),
     LEVEL_UP_MOVE(21, MOVE_SWIFT),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
     LEVEL_UP_MOVE(31, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(36, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(46, MOVE_CHARM),
@@ -11786,14 +11592,13 @@ static const struct LevelUpMove sMespritLevelUpLearnset[] = {
 #endif //P_FAMILY_MESPRIT
 
 #if P_FAMILY_AZELF
-static const struct LevelUpMove sAzelfLevelUpLearnset[] = {
+static const struct LevelUpMove sAzelfLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_NATURAL_GIFT),
-    LEVEL_UP_MOVE( 1, MOVE_LAST_RESORT),
     LEVEL_UP_MOVE( 1, MOVE_REST),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_IMPRISON),
     LEVEL_UP_MOVE(16, MOVE_DETECT),
     LEVEL_UP_MOVE(21, MOVE_SWIFT),
+    LEVEL_UP_MOVE(21, MOVE_CONFUSION),
     LEVEL_UP_MOVE(31, MOVE_UPROAR),
     LEVEL_UP_MOVE(36, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT),
@@ -11806,11 +11611,11 @@ static const struct LevelUpMove sAzelfLevelUpLearnset[] = {
 #endif //P_FAMILY_AZELF
 
 #if P_FAMILY_DIALGA
-static const struct LevelUpMove sDialgaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
+static const struct LevelUpMove sDialgaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 6, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(10, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(10, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(15, MOVE_SLASH),
     LEVEL_UP_MOVE(19, MOVE_POWER_GEM),
     LEVEL_UP_MOVE(24, MOVE_METAL_BURST),
@@ -11825,10 +11630,10 @@ static const struct LevelUpMove sDialgaLevelUpLearnset[] = {
 #endif //P_FAMILY_DIALGA
 
 #if P_FAMILY_PALKIA
-static const struct LevelUpMove sPalkiaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
+static const struct LevelUpMove sPalkiaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 6, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE( 6, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(10, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(15, MOVE_SLASH),
     LEVEL_UP_MOVE(19, MOVE_POWER_GEM),
@@ -11843,15 +11648,11 @@ static const struct LevelUpMove sPalkiaLevelUpLearnset[] = {
 #endif //P_FAMILY_PALKIA
 
 #if P_FAMILY_HEATRAN
-static const struct LevelUpMove sHeatranLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MAGMA_STORM),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_EARTH_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
+static const struct LevelUpMove sHeatranLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FIRE_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE( 9, MOVE_LEER),
     LEVEL_UP_MOVE(17, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(17, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(25, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(33, MOVE_CRUNCH),
     LEVEL_UP_MOVE(41, MOVE_SCARY_FACE),
@@ -11867,19 +11668,18 @@ static const struct LevelUpMove sHeatranLevelUpLearnset[] = {
 #endif //P_FAMILY_HEATRAN
 
 #if P_FAMILY_REGIGIGAS
-static const struct LevelUpMove sRegigigasLevelUpLearnset[] = {
+static const struct LevelUpMove sRegigigasLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAVY_SLAM),
-    LEVEL_UP_MOVE( 1, MOVE_CRUSH_GRIP),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_DIZZY_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(25, MOVE_REVENGE),
     LEVEL_UP_MOVE(40, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(50, MOVE_ZEN_HEADBUTT),
+    LEVEL_UP_MOVE(50, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(50, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(50, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(50, MOVE_DIZZY_PUNCH),
+    LEVEL_UP_MOVE(50, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE(65, MOVE_PAYBACK),
     LEVEL_UP_MOVE(75, MOVE_CRUSH_GRIP),
     LEVEL_UP_MOVE(90, MOVE_HEAVY_SLAM),
@@ -11889,10 +11689,10 @@ static const struct LevelUpMove sRegigigasLevelUpLearnset[] = {
 #endif //P_FAMILY_REGIGIGAS
 
 #if P_FAMILY_GIRATINA
-static const struct LevelUpMove sGiratinaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
+static const struct LevelUpMove sGiratinaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 6, MOVE_OMINOUS_WIND),
+    LEVEL_UP_MOVE( 6, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(10, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(15, MOVE_SLASH),
     LEVEL_UP_MOVE(19, MOVE_SHADOW_SNEAK),
@@ -11908,16 +11708,14 @@ static const struct LevelUpMove sGiratinaLevelUpLearnset[] = {
 #endif //P_FAMILY_GIRATINA
 
 #if P_FAMILY_CRESSELIA
-static const struct LevelUpMove sCresseliaLevelUpLearnset[] = {
+static const struct LevelUpMove sCresseliaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LUNAR_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_PSYCHO_SHIFT),
-    LEVEL_UP_MOVE( 1, MOVE_PSYCHO_CUT),
-    LEVEL_UP_MOVE( 1, MOVE_MOONLIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(11, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(20, MOVE_MIST),
     LEVEL_UP_MOVE(29, MOVE_AURORA_BEAM),
+    LEVEL_UP_MOVE(29, MOVE_CONFUSION),
     LEVEL_UP_MOVE(38, MOVE_FUTURE_SIGHT),
     LEVEL_UP_MOVE(47, MOVE_SLASH),
     LEVEL_UP_MOVE(57, MOVE_MOONLIGHT),
@@ -11946,8 +11744,7 @@ static const struct LevelUpMove sPhioneLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sManaphyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TAIL_GLOW),
+static const struct LevelUpMove sManaphyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 9, MOVE_CHARM),
@@ -11958,6 +11755,7 @@ static const struct LevelUpMove sManaphyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(46, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(54, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(61, MOVE_DIVE),
+    LEVEL_UP_MOVE(61, MOVE_TAIL_GLOW),
     LEVEL_UP_MOVE(69, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(76, MOVE_HEART_SWAP),
     LEVEL_UP_END
@@ -11965,12 +11763,12 @@ static const struct LevelUpMove sManaphyLevelUpLearnset[] = {
 #endif //P_FAMILY_MANAPHY
 
 #if P_FAMILY_DARKRAI
-static const struct LevelUpMove sDarkraiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OMINOUS_WIND),
+static const struct LevelUpMove sDarkraiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE(11, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(20, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(29, MOVE_FEINT_ATTACK),
+    LEVEL_UP_MOVE(29, MOVE_OMINOUS_WIND),
     LEVEL_UP_MOVE(38, MOVE_NIGHTMARE),
     LEVEL_UP_MOVE(47, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(57, MOVE_HAZE),
@@ -12017,13 +11815,13 @@ static const struct LevelUpMove sShayminSkyLevelUpLearnset[] = {
 #endif //P_FAMILY_SHAYMIN
 
 #if P_FAMILY_ARCEUS
-static const struct LevelUpMove sArceusLevelUpLearnset[] = {
+static const struct LevelUpMove sArceusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SEISMIC_TOSS),
-    LEVEL_UP_MOVE( 1, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE( 1, MOVE_NATURAL_GIFT),
-    LEVEL_UP_MOVE( 1, MOVE_PUNISHMENT),
     LEVEL_UP_MOVE(10, MOVE_GRAVITY),
     LEVEL_UP_MOVE(20, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(20, MOVE_COSMIC_POWER),
+    LEVEL_UP_MOVE(20, MOVE_PUNISHMENT),
     LEVEL_UP_MOVE(30, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(40, MOVE_EXTREME_SPEED),
     LEVEL_UP_MOVE(50, MOVE_REFRESH),
@@ -12037,19 +11835,19 @@ static const struct LevelUpMove sArceusLevelUpLearnset[] = {
 #endif //P_FAMILY_ARCEUS
 
 #if P_FAMILY_VICTINI
-static const struct LevelUpMove sVictiniLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SEARING_SHOT),
+static const struct LevelUpMove sVictiniLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_INCINERATE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 9, MOVE_ENDURE),
     LEVEL_UP_MOVE(17, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(17, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(17, MOVE_INCINERATE),
     LEVEL_UP_MOVE(25, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(33, MOVE_REVERSAL),
     LEVEL_UP_MOVE(41, MOVE_FLAME_BURST),
     LEVEL_UP_MOVE(49, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(57, MOVE_INFERNO),
+    LEVEL_UP_MOVE(57, MOVE_SEARING_SHOT),
     LEVEL_UP_MOVE(65, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(73, MOVE_FLARE_BLITZ),
     LEVEL_UP_MOVE(81, MOVE_FINAL_GAMBIT),
@@ -12079,10 +11877,9 @@ static const struct LevelUpMove sSnivyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sServineLevelUpLearnset[] = {
+static const struct LevelUpMove sServineLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_VINE_WHIP),
@@ -12101,10 +11898,9 @@ static const struct LevelUpMove sServineLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSerperiorLevelUpLearnset[] = {
+static const struct LevelUpMove sSerperiorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_VINE_WHIP),
@@ -12167,8 +11963,7 @@ static const struct LevelUpMove sPigniteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sEmboarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
+static const struct LevelUpMove sEmboarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
@@ -12186,6 +11981,7 @@ static const struct LevelUpMove sEmboarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(38, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(43, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(50, MOVE_HEAD_SMASH),
+    LEVEL_UP_MOVE(50, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(55, MOVE_ROAR),
     LEVEL_UP_MOVE(62, MOVE_FLARE_BLITZ),
     LEVEL_UP_END
@@ -12234,8 +12030,7 @@ static const struct LevelUpMove sDewottLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSamurottLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
+static const struct LevelUpMove sSamurottLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
@@ -12255,6 +12050,7 @@ static const struct LevelUpMove sSamurottLevelUpLearnset[] = {
     LEVEL_UP_MOVE(50, MOVE_RETALIATE),
     LEVEL_UP_MOVE(57, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(62, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(62, MOVE_MEGAHORN),
     LEVEL_UP_END
 };
 
@@ -12295,11 +12091,10 @@ static const struct LevelUpMove sPatratLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sWatchogLevelUpLearnset[] = {
+static const struct LevelUpMove sWatchogLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 3, MOVE_LEER),
     LEVEL_UP_MOVE( 6, MOVE_BITE),
@@ -12340,11 +12135,10 @@ static const struct LevelUpMove sLillipupLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHerdierLevelUpLearnset[] = {
+static const struct LevelUpMove sHerdierLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 8, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HELPING_HAND),
@@ -12360,18 +12154,17 @@ static const struct LevelUpMove sHerdierLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sStoutlandLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sStoutlandLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 8, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(15, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(15, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(20, MOVE_WORK_UP),
     LEVEL_UP_MOVE(24, MOVE_CRUNCH),
     LEVEL_UP_MOVE(29, MOVE_ROAR),
@@ -12635,12 +12428,11 @@ static const struct LevelUpMove sBlitzleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sZebstrikaLevelUpLearnset[] = {
+static const struct LevelUpMove sZebstrikaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ION_DELUGE),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 4, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 8, MOVE_CHARGE),
     LEVEL_UP_MOVE(11, MOVE_SHOCK_WAVE),
@@ -12676,11 +12468,10 @@ static const struct LevelUpMove sRoggenrolaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBoldoreLevelUpLearnset[] = {
+static const struct LevelUpMove sBoldoreLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_HEADBUTT),
@@ -12697,11 +12488,10 @@ static const struct LevelUpMove sBoldoreLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGigalithLevelUpLearnset[] = {
+static const struct LevelUpMove sGigalithLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_HEADBUTT),
@@ -12738,14 +12528,13 @@ static const struct LevelUpMove sWoobatLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSwoobatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+static const struct LevelUpMove sSwoobatLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
-    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE),
     LEVEL_UP_MOVE( 4, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE( 8, MOVE_GUST),
     LEVEL_UP_MOVE(12, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(12, MOVE_CONFUSION),
     LEVEL_UP_MOVE(15, MOVE_HEART_STAMP),
     LEVEL_UP_MOVE(19, MOVE_IMPRISON),
     LEVEL_UP_MOVE(21, MOVE_AIR_CUTTER),
@@ -12780,11 +12569,10 @@ static const struct LevelUpMove sDrilburLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sExcadrillLevelUpLearnset[] = {
+static const struct LevelUpMove sExcadrillLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 5, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 8, MOVE_MUD_SLAP),
@@ -12805,8 +12593,7 @@ static const struct LevelUpMove sExcadrillLevelUpLearnset[] = {
 #endif //P_FAMILY_DRILBUR
 
 #if P_FAMILY_AUDINO
-static const struct LevelUpMove sAudinoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_LAST_RESORT),
+static const struct LevelUpMove sAudinoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
@@ -12914,11 +12701,10 @@ static const struct LevelUpMove sTympoleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPalpitoadLevelUpLearnset[] = {
+static const struct LevelUpMove sPalpitoadLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
-    LEVEL_UP_MOVE( 1, MOVE_ROUND),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 9, MOVE_ROUND),
     LEVEL_UP_MOVE(12, MOVE_BUBBLE_BEAM),
@@ -12934,11 +12720,10 @@ static const struct LevelUpMove sPalpitoadLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSeismitoadLevelUpLearnset[] = {
+static const struct LevelUpMove sSeismitoadLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
-    LEVEL_UP_MOVE( 1, MOVE_ROUND),
     LEVEL_UP_MOVE( 5, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 9, MOVE_ROUND),
     LEVEL_UP_MOVE(12, MOVE_BUBBLE_BEAM),
@@ -13013,22 +12798,20 @@ static const struct LevelUpMove sSewaddleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSwadloonLevelUpLearnset[] = {
+static const struct LevelUpMove sSwadloonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GRASS_WHISTLE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(20, MOVE_PROTECT),
+    LEVEL_UP_MOVE(20, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE(20, MOVE_RAZOR_LEAF),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLeavannyLevelUpLearnset[] = {
+static const struct LevelUpMove sLeavannyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FALSE_SWIPE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 8, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(15, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(22, MOVE_STRUGGLE_BUG),
@@ -13085,8 +12868,7 @@ static const struct LevelUpMove sWhirlipedeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sScolipedeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
+static const struct LevelUpMove sScolipedeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_ROLLOUT),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
@@ -13132,14 +12914,14 @@ static const struct LevelUpMove sCottoneeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sWhimsicottLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
+static const struct LevelUpMove sWhimsicottLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE( 1, MOVE_COTTON_SPORE),
     LEVEL_UP_MOVE(10, MOVE_GUST),
     LEVEL_UP_MOVE(28, MOVE_TAILWIND),
     LEVEL_UP_MOVE(46, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(46, MOVE_GROWTH),
     LEVEL_UP_MOVE(50, MOVE_MOONBLAST),
     LEVEL_UP_END
 };
@@ -13166,14 +12948,14 @@ static const struct LevelUpMove sPetililLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLilligantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
+static const struct LevelUpMove sLilligantLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(10, MOVE_TEETER_DANCE),
     LEVEL_UP_MOVE(28, MOVE_QUIVER_DANCE),
     LEVEL_UP_MOVE(46, MOVE_PETAL_DANCE),
+    LEVEL_UP_MOVE(46, MOVE_GROWTH),
+    LEVEL_UP_MOVE(46, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(50, MOVE_PETAL_BLIZZARD),
     LEVEL_UP_END
 };
@@ -13200,11 +12982,10 @@ static const struct LevelUpMove sLilligantHisuiLevelUpLearnset[] = {
 #endif //P_FAMILY_PETILIL
 
 #if P_FAMILY_BASCULIN
-static const struct LevelUpMove sBasculinLevelUpLearnset[] = {
+static const struct LevelUpMove sBasculinLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FLAIL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 4, MOVE_UPROAR),
     LEVEL_UP_MOVE( 7, MOVE_HEADBUTT),
@@ -13272,10 +13053,9 @@ static const struct LevelUpMove sSandileLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKrokorokLevelUpLearnset[] = {
+static const struct LevelUpMove sKrokorokLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_BITE),
     LEVEL_UP_MOVE( 7, MOVE_SAND_ATTACK),
@@ -13295,11 +13075,9 @@ static const struct LevelUpMove sKrokorokLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKrookodileLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
+static const struct LevelUpMove sKrookodileLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_BITE),
     LEVEL_UP_MOVE( 7, MOVE_SAND_ATTACK),
@@ -13341,10 +13119,9 @@ static const struct LevelUpMove sDarumakaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDarmanitanLevelUpLearnset[] = {
+static const struct LevelUpMove sDarmanitanLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_ROLLOUT),
-    LEVEL_UP_MOVE( 1, MOVE_INCINERATE),
     LEVEL_UP_MOVE( 1, MOVE_RAGE),
     LEVEL_UP_MOVE( 3, MOVE_ROLLOUT),
     LEVEL_UP_MOVE( 6, MOVE_INCINERATE),
@@ -13384,19 +13161,19 @@ static const struct LevelUpMove sDarumakaGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDarmanitanGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sDarmanitanGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ICICLE_CRASH),
-    LEVEL_UP_MOVE( 1, MOVE_ICICLE_CRASH),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_AVALANCHE),
+    LEVEL_UP_MOVE(12, MOVE_BITE),
     LEVEL_UP_MOVE(16, MOVE_WORK_UP),
     LEVEL_UP_MOVE(20, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(24, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(28, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(32, MOVE_UPROAR),
+    LEVEL_UP_MOVE(32, MOVE_ICICLE_CRASH),
     LEVEL_UP_MOVE(38, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE(44, MOVE_BLIZZARD),
     LEVEL_UP_MOVE(50, MOVE_THRASH),
@@ -13407,9 +13184,8 @@ static const struct LevelUpMove sDarmanitanGalarLevelUpLearnset[] = {
 #endif //P_FAMILY_DARUMAKA
 
 #if P_FAMILY_MARACTUS
-static const struct LevelUpMove sMaractusLevelUpLearnset[] = {
+static const struct LevelUpMove sMaractusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SPIKY_SHIELD),
-    LEVEL_UP_MOVE( 1, MOVE_COTTON_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_AFTER_YOU),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
@@ -13454,8 +13230,7 @@ static const struct LevelUpMove sDwebbleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCrustleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SHELL_SMASH),
+static const struct LevelUpMove sCrustleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROCK_BLAST),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
@@ -13498,11 +13273,10 @@ static const struct LevelUpMove sScraggyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sScraftyLevelUpLearnset[] = {
+static const struct LevelUpMove sScraftyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE( 5, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 9, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_HEADBUTT),
@@ -13607,9 +13381,8 @@ static const struct LevelUpMove sYamaskGalarLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRunerigusLevelUpLearnset[] = {
+static const struct LevelUpMove sRunerigusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SHADOW_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_SHADOW_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_PROTECT),
@@ -13621,6 +13394,7 @@ static const struct LevelUpMove sRunerigusLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_HEX),
     LEVEL_UP_MOVE(28, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(32, MOVE_SLAM),
+    LEVEL_UP_MOVE(32, MOVE_SHADOW_CLAW),
     LEVEL_UP_MOVE(38, MOVE_CURSE),
     LEVEL_UP_MOVE(44, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE(50, MOVE_EARTHQUAKE),
@@ -13680,14 +13454,14 @@ static const struct LevelUpMove sCarracostaLevelUpLearnset[] = {
 #endif //P_FAMILY_TIRTOUGA
 
 #if P_FAMILY_ARCHEN
-static const struct LevelUpMove sArchenLevelUpLearnset[] = {
+static const struct LevelUpMove sArchenLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 5, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 8, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(11, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(15, MOVE_PLUCK),
+    LEVEL_UP_MOVE(15, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(18, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(21, MOVE_AGILITY),
     LEVEL_UP_MOVE(25, MOVE_QUICK_GUARD),
@@ -13702,15 +13476,14 @@ static const struct LevelUpMove sArchenLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sArcheopsLevelUpLearnset[] = {
+static const struct LevelUpMove sArcheopsLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 5, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 8, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(11, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(15, MOVE_PLUCK),
+    LEVEL_UP_MOVE(15, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(18, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(21, MOVE_AGILITY),
     LEVEL_UP_MOVE(25, MOVE_QUICK_GUARD),
@@ -13796,19 +13569,17 @@ static const struct LevelUpMove sZoruaLevelUpLearnset[] = { // Project Jade (G6)
 };
 
 static const struct LevelUpMove sZoroarkLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_DAZE),
     LEVEL_UP_MOVE( 1, MOVE_IMPRISON),
-    LEVEL_UP_MOVE( 1, MOVE_U_TURN),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_PURSUIT),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 5, MOVE_PURSUIT),
     LEVEL_UP_MOVE( 9, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(11, MOVE_MIMIC),
     LEVEL_UP_MOVE(13, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(17, MOVE_FEINT_ATTACK),
     LEVEL_UP_MOVE(23, MOVE_MYSTICAL_FIRE),
+    LEVEL_UP_MOVE(23, MOVE_U_TURN),
     LEVEL_UP_MOVE(25, MOVE_TAUNT),
     LEVEL_UP_MOVE(27, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(30, MOVE_NIGHT_SLASH),
@@ -13837,7 +13608,6 @@ static const struct LevelUpMove sZoruaHisuiLevelUpLearnset[] = {
 
 static const struct LevelUpMove sZoroarkHisuiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SHADOW_SNEAK),
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE( 6, MOVE_SNARL),
     LEVEL_UP_MOVE(11, MOVE_SWIFT),
     LEVEL_UP_MOVE(18, MOVE_BITTER_MALICE),
@@ -13846,6 +13616,7 @@ static const struct LevelUpMove sZoroarkHisuiLevelUpLearnset[] = { // Project Ja
     LEVEL_UP_MOVE(40, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE(43, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(52, MOVE_EXTRASENSORY),
+    LEVEL_UP_MOVE(52, MOVE_HYPER_VOICE),
     LEVEL_UP_END
 };
 #endif //P_HISUIAN_FORMS
@@ -13906,9 +13677,8 @@ static const struct LevelUpMove sGothitaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGothoritaLevelUpLearnset[] = {
+static const struct LevelUpMove sGothoritaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_TICKLE),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 3, MOVE_CONFUSION),
@@ -13929,9 +13699,8 @@ static const struct LevelUpMove sGothoritaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGothitelleLevelUpLearnset[] = {
+static const struct LevelUpMove sGothitelleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_TICKLE),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 3, MOVE_CONFUSION),
@@ -14042,11 +13811,10 @@ static const struct LevelUpMove sDucklettLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSwannaLevelUpLearnset[] = {
+static const struct LevelUpMove sSwannaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_DEFOG),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 3, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 6, MOVE_DEFOG),
     LEVEL_UP_MOVE( 9, MOVE_WING_ATTACK),
@@ -14085,11 +13853,10 @@ static const struct LevelUpMove sVanilliteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVanillishLevelUpLearnset[] = {
+static const struct LevelUpMove sVanillishLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ICICLE_SPEAR),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_UPROAR),
@@ -14107,17 +13874,16 @@ static const struct LevelUpMove sVanillishLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVanilluxeLevelUpLearnset[] = {
+static const struct LevelUpMove sVanilluxeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SHEER_COLD),
-    LEVEL_UP_MOVE( 1, MOVE_FREEZE_DRY),
-    LEVEL_UP_MOVE( 1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE( 1, MOVE_ICICLE_SPEAR),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_UPROAR),
+    LEVEL_UP_MOVE(10, MOVE_FREEZE_DRY),
+    LEVEL_UP_MOVE(10, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(13, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(16, MOVE_MIST),
     LEVEL_UP_MOVE(19, MOVE_AVALANCHE),
@@ -14153,8 +13919,7 @@ static const struct LevelUpMove sDeerlingLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSawsbuckLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MEGAHORN),
+static const struct LevelUpMove sSawsbuckLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_CAMOUFLAGE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -14172,6 +13937,7 @@ static const struct LevelUpMove sSawsbuckLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_HORN_LEECH),
     LEVEL_UP_MOVE(44, MOVE_NATURE_POWER),
     LEVEL_UP_MOVE(52, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(52, MOVE_MEGAHORN),
     LEVEL_UP_MOVE(60, MOVE_SOLAR_BEAM),
     LEVEL_UP_END
 };
@@ -14219,9 +13985,7 @@ static const struct LevelUpMove sKarrablastLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sEscavalierLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
+static const struct LevelUpMove sEscavalierLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
@@ -14240,6 +14004,7 @@ static const struct LevelUpMove sEscavalierLevelUpLearnset[] = {
     LEVEL_UP_MOVE(49, MOVE_REVERSAL),
     LEVEL_UP_MOVE(52, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(56, MOVE_GIGA_IMPACT),
+    LEVEL_UP_MOVE(56, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(60, MOVE_FELL_STINGER),
     LEVEL_UP_END
 };
@@ -14265,9 +14030,8 @@ static const struct LevelUpMove sFoongusLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAmoongussLevelUpLearnset[] = {
+static const struct LevelUpMove sAmoongussLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
     LEVEL_UP_MOVE( 6, MOVE_GROWTH),
@@ -14307,9 +14071,7 @@ static const struct LevelUpMove sFrillishLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sJellicentLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WATER_SPOUT),
-    LEVEL_UP_MOVE( 1, MOVE_WRING_OUT),
+static const struct LevelUpMove sJellicentLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
@@ -14331,8 +14093,7 @@ static const struct LevelUpMove sJellicentLevelUpLearnset[] = {
 #endif //P_FAMILY_FRILLISH
 
 #if P_FAMILY_ALOMOMOLA
-static const struct LevelUpMove sAlomomolaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYDRO_PUMP),
+static const struct LevelUpMove sAlomomolaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_HEALING_WISH),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
@@ -14357,9 +14118,8 @@ static const struct LevelUpMove sAlomomolaLevelUpLearnset[] = {
 #endif //P_FAMILY_ALOMOMOLA
 
 #if P_FAMILY_JOLTIK
-static const struct LevelUpMove sJoltikLevelUpLearnset[] = {
+static const struct LevelUpMove sJoltikLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_SPIDER_WEB),
     LEVEL_UP_MOVE( 4, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 7, MOVE_SCREECH),
@@ -14373,15 +14133,14 @@ static const struct LevelUpMove sJoltikLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_AGILITY),
     LEVEL_UP_MOVE(40, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(45, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(45, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE(48, MOVE_BUG_BUZZ),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGalvantulaLevelUpLearnset[] = {
+static const struct LevelUpMove sGalvantulaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_SPIDER_WEB),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_STICKY_WEB),
     LEVEL_UP_MOVE( 4, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 7, MOVE_SCREECH),
@@ -14395,6 +14154,7 @@ static const struct LevelUpMove sGalvantulaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_AGILITY),
     LEVEL_UP_MOVE(46, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(54, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(54, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE(60, MOVE_BUG_BUZZ),
     LEVEL_UP_MOVE(65, MOVE_STICKY_WEB),
     LEVEL_UP_END
@@ -14421,12 +14181,10 @@ static const struct LevelUpMove sFerroseedLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFerrothornLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_CLIMB),
+static const struct LevelUpMove sFerrothornLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_ROLLOUT),
-    LEVEL_UP_MOVE( 1, MOVE_CURSE),
     LEVEL_UP_MOVE( 6, MOVE_ROLLOUT),
     LEVEL_UP_MOVE( 9, MOVE_CURSE),
     LEVEL_UP_MOVE(14, MOVE_METAL_CLAW),
@@ -14436,6 +14194,7 @@ static const struct LevelUpMove sFerrothornLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_MIRROR_SHOT),
     LEVEL_UP_MOVE(35, MOVE_INGRAIN),
     LEVEL_UP_MOVE(38, MOVE_SELF_DESTRUCT),
+    LEVEL_UP_MOVE(38, MOVE_ROCK_CLIMB),
     LEVEL_UP_MOVE(40, MOVE_POWER_WHIP),
     LEVEL_UP_MOVE(46, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(53, MOVE_PAYBACK),
@@ -14465,11 +14224,9 @@ static const struct LevelUpMove sKlinkLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKlangLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
+static const struct LevelUpMove sKlangLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE( 1, MOVE_GEAR_GRIND),
     LEVEL_UP_MOVE( 6, MOVE_CHARGE),
     LEVEL_UP_MOVE(11, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(16, MOVE_GEAR_GRIND),
@@ -14477,6 +14234,7 @@ static const struct LevelUpMove sKlangLevelUpLearnset[] = {
     LEVEL_UP_MOVE(26, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(31, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(36, MOVE_MIRROR_SHOT),
+    LEVEL_UP_MOVE(36, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(40, MOVE_SCREECH),
     LEVEL_UP_MOVE(44, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(48, MOVE_METAL_SOUND),
@@ -14487,13 +14245,10 @@ static const struct LevelUpMove sKlangLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKlinklangLevelUpLearnset[] = {
+static const struct LevelUpMove sKlinklangLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MAGNETIC_FLUX),
-    LEVEL_UP_MOVE( 1, MOVE_ZAP_CANNON),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE( 1, MOVE_GEAR_GRIND),
     LEVEL_UP_MOVE( 6, MOVE_CHARGE),
     LEVEL_UP_MOVE(11, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(16, MOVE_GEAR_GRIND),
@@ -14501,6 +14256,7 @@ static const struct LevelUpMove sKlinklangLevelUpLearnset[] = {
     LEVEL_UP_MOVE(25, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(31, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(36, MOVE_MIRROR_SHOT),
+    LEVEL_UP_MOVE(36, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(40, MOVE_SCREECH),
     LEVEL_UP_MOVE(44, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(48, MOVE_METAL_SOUND),
@@ -14522,14 +14278,14 @@ static const struct LevelUpMove sTynamoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sEelektrikLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
+static const struct LevelUpMove sEelektrikLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
-    LEVEL_UP_MOVE( 1, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE( 9, MOVE_BIND),
     LEVEL_UP_MOVE(19, MOVE_ACID),
     LEVEL_UP_MOVE(29, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(29, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(29, MOVE_SPARK),
+    LEVEL_UP_MOVE(29, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(39, MOVE_CRUNCH),
     LEVEL_UP_MOVE(44, MOVE_THUNDERBOLT),
     LEVEL_UP_MOVE(49, MOVE_ACID_SPRAY),
@@ -14579,10 +14335,8 @@ static const struct LevelUpMove sElgyemLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBeheeyemLevelUpLearnset[] = {
+static const struct LevelUpMove sBeheeyemLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WONDER_ROOM),
-    LEVEL_UP_MOVE( 1, MOVE_SYNCHRONOISE),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_MIRACLE_EYE),
@@ -14590,6 +14344,7 @@ static const struct LevelUpMove sBeheeyemLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 8, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE(11, MOVE_MIRACLE_EYE),
     LEVEL_UP_MOVE(15, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(15, MOVE_CONFUSION),
     LEVEL_UP_MOVE(18, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(22, MOVE_HIDDEN_POWER),
     LEVEL_UP_MOVE(25, MOVE_IMPRISON),
@@ -14683,10 +14438,9 @@ static const struct LevelUpMove sAxewLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFraxureLevelUpLearnset[] = {
+static const struct LevelUpMove sFraxureLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE),
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_ASSURANCE),
@@ -14706,11 +14460,9 @@ static const struct LevelUpMove sFraxureLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHaxorusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
+static const struct LevelUpMove sHaxorusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE),
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE( 4, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_ASSURANCE),
@@ -14752,15 +14504,12 @@ static const struct LevelUpMove sCubchooLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBearticLevelUpLearnset[] = {
+static const struct LevelUpMove sBearticLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SHEER_COLD),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE( 1, MOVE_AQUA_JET),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
     LEVEL_UP_MOVE( 9, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE(13, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(17, MOVE_FURY_SWIPES),
@@ -14774,15 +14523,15 @@ static const struct LevelUpMove sBearticLevelUpLearnset[] = {
     LEVEL_UP_MOVE(45, MOVE_BLIZZARD),
     LEVEL_UP_MOVE(53, MOVE_HAIL),
     LEVEL_UP_MOVE(59, MOVE_THRASH),
+    LEVEL_UP_MOVE(59, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(66, MOVE_SHEER_COLD),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_CUBCHOO
 
 #if P_FAMILY_CRYOGONAL
-static const struct LevelUpMove sCryogonalLevelUpLearnset[] = {
+static const struct LevelUpMove sCryogonalLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SHEER_COLD),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE( 1, MOVE_MIST),
     LEVEL_UP_MOVE( 1, MOVE_HAZE),
@@ -14829,11 +14578,10 @@ static const struct LevelUpMove sShelmetLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAccelgorLevelUpLearnset[] = {
+static const struct LevelUpMove sAccelgorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WATER_SHURIKEN),
     LEVEL_UP_MOVE( 1, MOVE_FINAL_GAMBIT),
     LEVEL_UP_MOVE( 1, MOVE_POWER_SWAP),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
@@ -14848,6 +14596,7 @@ static const struct LevelUpMove sAccelgorLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(40, MOVE_U_TURN),
     LEVEL_UP_MOVE(44, MOVE_BUG_BUZZ),
+    LEVEL_UP_MOVE(44, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE(49, MOVE_RECOVER),
     LEVEL_UP_MOVE(52, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE(56, MOVE_FINAL_GAMBIT),
@@ -14880,13 +14629,13 @@ static const struct LevelUpMove sStunfiskLevelUpLearnset[] = {
 };
 
 #if P_GALARIAN_FORMS
-static const struct LevelUpMove sStunfiskGalarLevelUpLearnset[] = {
+static const struct LevelUpMove sStunfiskGalarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 5, MOVE_ENDURE),
     LEVEL_UP_MOVE(10, MOVE_MUD_SHOT),
+    LEVEL_UP_MOVE(10, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(15, MOVE_REVENGE),
     LEVEL_UP_MOVE(20, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(25, MOVE_SUCKER_PUNCH),
@@ -14922,8 +14671,7 @@ static const struct LevelUpMove sMienfooLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMienshaoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_AURA_SPHERE),
+static const struct LevelUpMove sMienshaoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REVERSAL),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_MEDITATE),
@@ -14990,9 +14738,7 @@ static const struct LevelUpMove sGolettLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGolurkLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_PHANTOM_FORCE),
-    LEVEL_UP_MOVE( 1, MOVE_FOCUS_PUNCH),
+static const struct LevelUpMove sGolurkLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
@@ -15036,9 +14782,8 @@ static const struct LevelUpMove sPawniardLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBisharpLevelUpLearnset[] = {
+static const struct LevelUpMove sBisharpLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GUILLOTINE),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE( 1, MOVE_METAL_BURST),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -15063,16 +14808,16 @@ static const struct LevelUpMove sBisharpLevelUpLearnset[] = {
 };
 
 #if P_GEN_9_CROSS_EVOS
-static const struct LevelUpMove sKingambitLevelUpLearnset[] = {
+static const struct LevelUpMove sKingambitLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_KOWTOW_CLEAVE),
     LEVEL_UP_MOVE( 1, MOVE_METAL_BURST),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE(15, MOVE_TORMENT),
     LEVEL_UP_MOVE(20, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(25, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(25, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(30, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(35, MOVE_SLASH),
     LEVEL_UP_MOVE(40, MOVE_NIGHT_SLASH),
@@ -15127,15 +14872,11 @@ static const struct LevelUpMove sRuffletLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBraviaryLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
+static const struct LevelUpMove sBraviaryLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 5, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(14, MOVE_HONE_CLAWS),
@@ -15192,15 +14933,13 @@ static const struct LevelUpMove sVullabyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMandibuzzLevelUpLearnset[] = {
+static const struct LevelUpMove sMandibuzzLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MIRROR_MOVE),
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE( 1, MOVE_BONE_RUSH),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_PLUCK),
     LEVEL_UP_MOVE( 5, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_PLUCK),
     LEVEL_UP_MOVE(14, MOVE_NASTY_PLOT),
@@ -15221,11 +14960,8 @@ static const struct LevelUpMove sMandibuzzLevelUpLearnset[] = {
 #endif //P_FAMILY_VULLABY
 
 #if P_FAMILY_HEATMOR
-static const struct LevelUpMove sHeatmorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_INFERNO),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
+static const struct LevelUpMove sHeatmorLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_INCINERATE),
     LEVEL_UP_MOVE( 1, MOVE_LICK),
     LEVEL_UP_MOVE( 6, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(11, MOVE_BIND),
@@ -15233,6 +14969,8 @@ static const struct LevelUpMove sHeatmorLevelUpLearnset[] = {
     LEVEL_UP_MOVE(21, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(26, MOVE_SNATCH),
     LEVEL_UP_MOVE(31, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(31, MOVE_HONE_CLAWS),
+    LEVEL_UP_MOVE(31, MOVE_INCINERATE),
     LEVEL_UP_MOVE(36, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(41, MOVE_SLASH),
     LEVEL_UP_MOVE(44, MOVE_AMNESIA),
@@ -15246,14 +14984,13 @@ static const struct LevelUpMove sHeatmorLevelUpLearnset[] = {
 #endif //P_FAMILY_HEATMOR
 
 #if P_FAMILY_DURANT
-static const struct LevelUpMove sDurantLevelUpLearnset[] = {
+static const struct LevelUpMove sDurantLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GUILLOTINE),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE( 1, MOVE_METAL_SOUND),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 6, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(11, MOVE_BITE),
+    LEVEL_UP_MOVE(11, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(16, MOVE_AGILITY),
     LEVEL_UP_MOVE(21, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(26, MOVE_BUG_BITE),
@@ -15290,11 +15027,10 @@ static const struct LevelUpMove sDeinoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sZweilousLevelUpLearnset[] = {
+static const struct LevelUpMove sZweilousLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 9, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HEADBUTT),
@@ -15312,19 +15048,16 @@ static const struct LevelUpMove sZweilousLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHydreigonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_VOICE),
-    LEVEL_UP_MOVE( 1, MOVE_TRI_ATTACK),
+static const struct LevelUpMove sHydreigonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 9, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(17, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(20, MOVE_ROAR),
     LEVEL_UP_MOVE(25, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(25, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(28, MOVE_SLAM),
     LEVEL_UP_MOVE(32, MOVE_DRAGON_PULSE),
     LEVEL_UP_MOVE(38, MOVE_WORK_UP),
@@ -15354,22 +15087,14 @@ static const struct LevelUpMove sLarvestaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVolcaronaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FIERY_DANCE),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
+static const struct LevelUpMove sVolcaronaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_RAGE_POWDER),
-    LEVEL_UP_MOVE( 1, MOVE_HEAT_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_QUIVER_DANCE),
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_AMNESIA),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BUZZ),
-    LEVEL_UP_MOVE( 1, MOVE_FLAME_WHEEL),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_LEECH_LIFE),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE(10, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(10, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(10, MOVE_FLAME_WHEEL),
     LEVEL_UP_MOVE(20, MOVE_GUST),
     LEVEL_UP_MOVE(30, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(40, MOVE_WHIRLWIND),
@@ -15380,15 +15105,15 @@ static const struct LevelUpMove sVolcaronaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(80, MOVE_RAGE_POWDER),
     LEVEL_UP_MOVE(90, MOVE_HURRICANE),
     LEVEL_UP_MOVE(100, MOVE_FIERY_DANCE),
+    LEVEL_UP_MOVE(100, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(100, MOVE_THRASH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_LARVESTA
 
 #if P_FAMILY_COBALION
-static const struct LevelUpMove sCobalionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
+static const struct LevelUpMove sCobalionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_METAL_BURST),
-    LEVEL_UP_MOVE( 1, MOVE_WORK_UP),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -15409,9 +15134,7 @@ static const struct LevelUpMove sCobalionLevelUpLearnset[] = {
 #endif //P_FAMILY_COBALION
 
 #if P_FAMILY_TERRAKION
-static const struct LevelUpMove sTerrakionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_WORK_UP),
+static const struct LevelUpMove sTerrakionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -15432,10 +15155,7 @@ static const struct LevelUpMove sTerrakionLevelUpLearnset[] = {
 #endif //P_FAMILY_TERRAKION
 
 #if P_FAMILY_VIRIZION
-static const struct LevelUpMove sVirizionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CLOSE_COMBAT),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_BLADE),
-    LEVEL_UP_MOVE( 1, MOVE_WORK_UP),
+static const struct LevelUpMove sVirizionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -15456,12 +15176,8 @@ static const struct LevelUpMove sVirizionLevelUpLearnset[] = {
 #endif //P_FAMILY_VIRIZION
 
 #if P_FAMILY_TORNADUS
-static const struct LevelUpMove sTornadusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
+static const struct LevelUpMove sTornadusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAILWIND),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE( 7, MOVE_SWAGGER),
@@ -15475,6 +15191,7 @@ static const struct LevelUpMove sTornadusLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_TAILWIND),
     LEVEL_UP_MOVE(61, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(67, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(67, MOVE_UPROAR),
     LEVEL_UP_MOVE(73, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(79, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(85, MOVE_THRASH),
@@ -15483,12 +15200,8 @@ static const struct LevelUpMove sTornadusLevelUpLearnset[] = {
 #endif //P_FAMILY_TORNADUS
 
 #if P_FAMILY_THUNDURUS
-static const struct LevelUpMove sThundurusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
+static const struct LevelUpMove sThundurusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_UPROAR),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 7, MOVE_SWAGGER),
@@ -15502,6 +15215,7 @@ static const struct LevelUpMove sThundurusLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_CHARGE),
     LEVEL_UP_MOVE(61, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(67, MOVE_THUNDER),
+    LEVEL_UP_MOVE(67, MOVE_UPROAR),
     LEVEL_UP_MOVE(73, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(79, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(85, MOVE_THRASH),
@@ -15510,11 +15224,11 @@ static const struct LevelUpMove sThundurusLevelUpLearnset[] = {
 #endif //P_FAMILY_THUNDURUS
 
 #if P_FAMILY_RESHIRAM
-static const struct LevelUpMove sReshiramLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
+static const struct LevelUpMove sReshiramLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(22, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(22, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(36, MOVE_IMPRISON),
     LEVEL_UP_MOVE(36, MOVE_SLASH),
@@ -15531,11 +15245,11 @@ static const struct LevelUpMove sReshiramLevelUpLearnset[] = {
 #endif //P_FAMILY_RESHIRAM
 
 #if P_FAMILY_ZEKROM
-static const struct LevelUpMove sZekromLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
+static const struct LevelUpMove sZekromLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(22, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE(22, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(36, MOVE_IMPRISON),
     LEVEL_UP_MOVE(36, MOVE_SLASH),
@@ -15552,15 +15266,13 @@ static const struct LevelUpMove sZekromLevelUpLearnset[] = {
 #endif //P_FAMILY_ZEKROM
 
 #if P_FAMILY_LANDORUS
-static const struct LevelUpMove sLandorusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
+static const struct LevelUpMove sLandorusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FISSURE),
     LEVEL_UP_MOVE( 1, MOVE_BLOCK),
-    LEVEL_UP_MOVE( 1, MOVE_MUD_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_TOMB),
     LEVEL_UP_MOVE( 7, MOVE_IMPRISON),
     LEVEL_UP_MOVE(13, MOVE_PUNISHMENT),
+    LEVEL_UP_MOVE(13, MOVE_MUD_SHOT),
+    LEVEL_UP_MOVE(13, MOVE_ROCK_TOMB),
     LEVEL_UP_MOVE(19, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(25, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(31, MOVE_EXTRASENSORY),
@@ -15578,10 +15290,10 @@ static const struct LevelUpMove sLandorusLevelUpLearnset[] = {
 #endif //P_FAMILY_LANDORUS
 
 #if P_FAMILY_KYUREM
-static const struct LevelUpMove sKyuremLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
+static const struct LevelUpMove sKyuremLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(15, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(22, MOVE_ICE_BEAM),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(36, MOVE_IMPRISON),
@@ -15597,10 +15309,10 @@ static const struct LevelUpMove sKyuremLevelUpLearnset[] = {
 };
 
 #if P_FUSION_FORMS
-static const struct LevelUpMove sKyuremWhiteLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
+static const struct LevelUpMove sKyuremWhiteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(15, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(22, MOVE_ICE_BEAM),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(36, MOVE_IMPRISON),
@@ -15617,10 +15329,10 @@ static const struct LevelUpMove sKyuremWhiteLevelUpLearnset[] = {
 #endif //P_FUSION_FORMS
 
 #if P_FUSION_FORMS
-static const struct LevelUpMove sKyuremBlackLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
+static const struct LevelUpMove sKyuremBlackLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
     LEVEL_UP_MOVE(15, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(15, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(22, MOVE_ICE_BEAM),
     LEVEL_UP_MOVE(29, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(36, MOVE_IMPRISON),
@@ -15679,16 +15391,15 @@ static const struct LevelUpMove sMeloettaLevelUpLearnset[] = {
 #endif //P_FAMILY_MELOETTA
 
 #if P_FAMILY_GENESECT
-static const struct LevelUpMove sGenesectLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
-    LEVEL_UP_MOVE( 1, MOVE_TECHNO_BLAST),
+static const struct LevelUpMove sGenesectLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_MAGNET_RISE),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
     LEVEL_UP_MOVE( 7, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(11, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(18, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(18, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(18, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(22, MOVE_MAGNET_BOMB),
     LEVEL_UP_MOVE(29, MOVE_SLASH),
     LEVEL_UP_MOVE(33, MOVE_METAL_SOUND),
@@ -15698,6 +15409,7 @@ static const struct LevelUpMove sGenesectLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_BUG_BUZZ),
     LEVEL_UP_MOVE(62, MOVE_SIMPLE_BEAM),
     LEVEL_UP_MOVE(66, MOVE_ZAP_CANNON),
+    LEVEL_UP_MOVE(66, MOVE_TECHNO_BLAST),
     LEVEL_UP_MOVE(73, MOVE_HYPER_BEAM),
     LEVEL_UP_MOVE(77, MOVE_SELF_DESTRUCT),
     LEVEL_UP_END
@@ -15742,10 +15454,8 @@ static const struct LevelUpMove sQuilladinLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sChesnaughtLevelUpLearnset[] = {
+static const struct LevelUpMove sChesnaughtLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
-    LEVEL_UP_MOVE( 1, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 5, MOVE_VINE_WHIP),
@@ -15755,6 +15465,7 @@ static const struct LevelUpMove sChesnaughtLevelUpLearnset[] = {
     LEVEL_UP_MOVE(20, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(26, MOVE_NEEDLE_ARM),
     LEVEL_UP_MOVE(30, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(30, MOVE_BELLY_DRUM),
     LEVEL_UP_MOVE(35, MOVE_SEED_BOMB),
     LEVEL_UP_MOVE(41, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(44, MOVE_BULK_UP),
@@ -15809,11 +15520,9 @@ static const struct LevelUpMove sBraixenLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDelphoxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FUTURE_SIGHT),
+static const struct LevelUpMove sDelphoxLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
-    LEVEL_UP_MOVE( 1, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 5, MOVE_EMBER),
@@ -15824,6 +15533,7 @@ static const struct LevelUpMove sDelphoxLevelUpLearnset[] = {
     LEVEL_UP_MOVE(27, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(30, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(34, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE(34, MOVE_SHADOW_BALL),
     LEVEL_UP_MOVE(42, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(47, MOVE_WILL_O_WISP),
     LEVEL_UP_MOVE(51, MOVE_PSYCHIC),
@@ -15873,8 +15583,7 @@ static const struct LevelUpMove sFrogadierLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGreninjaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
+static const struct LevelUpMove sGreninjaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE( 1, MOVE_MAT_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
@@ -15899,14 +15608,14 @@ static const struct LevelUpMove sGreninjaLevelUpLearnset[] = {
 #endif //P_FAMILY_FROAKIE
 
 #if P_FAMILY_BUNNELBY
-static const struct LevelUpMove sBunnelbyLevelUpLearnset[] = {
+static const struct LevelUpMove sBunnelbyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(10, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE(13, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_AGILITY),
     LEVEL_UP_MOVE(18, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(20, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(25, MOVE_ODOR_SLEUTH),
@@ -15919,17 +15628,16 @@ static const struct LevelUpMove sBunnelbyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDiggersbyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
+static const struct LevelUpMove sDiggersbyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(15, MOVE_SWORDS_DANCE),
+    LEVEL_UP_MOVE(15, MOVE_AGILITY),
     LEVEL_UP_MOVE(18, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(20, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(26, MOVE_ODOR_SLEUTH),
@@ -15982,9 +15690,7 @@ static const struct LevelUpMove sFletchinderLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTalonflameLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
+static const struct LevelUpMove sTalonflameLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 6, MOVE_QUICK_ATTACK),
@@ -16001,6 +15707,7 @@ static const struct LevelUpMove sTalonflameLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_TAILWIND),
     LEVEL_UP_MOVE(60, MOVE_STEEL_WING),
     LEVEL_UP_MOVE(64, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(64, MOVE_FLARE_BLITZ),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_FLETCHLING
@@ -16020,14 +15727,14 @@ static const struct LevelUpMove sSpewpaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVivillonLevelUpLearnset[] = {
+static const struct LevelUpMove sVivillonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POISON_POWDER),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE( 1, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE( 1, MOVE_POWDER),
-    LEVEL_UP_MOVE( 1, MOVE_SLEEP_POWDER),
     LEVEL_UP_MOVE(12, MOVE_STRUGGLE_BUG),
+    LEVEL_UP_MOVE(12, MOVE_STUN_SPORE),
+    LEVEL_UP_MOVE(12, MOVE_SLEEP_POWDER),
     LEVEL_UP_MOVE(17, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(21, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(25, MOVE_DRAINING_KISS),
@@ -16061,8 +15768,7 @@ static const struct LevelUpMove sLitleoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPyroarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPER_BEAM),
+static const struct LevelUpMove sPyroarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_EMBER),
@@ -16078,17 +15784,18 @@ static const struct LevelUpMove sPyroarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(48, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(51, MOVE_INCINERATE),
     LEVEL_UP_MOVE(57, MOVE_OVERHEAT),
+    LEVEL_UP_MOVE(57, MOVE_HYPER_BEAM),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_LITLEO
 
 #if P_FAMILY_FLABEBE
-static const struct LevelUpMove sFlabebeLevelUpLearnset[] = {
+static const struct LevelUpMove sFlabebeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 6, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE(10, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(15, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(15, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(20, MOVE_WISH),
     LEVEL_UP_MOVE(22, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(24, MOVE_GRASSY_TERRAIN),
@@ -16101,12 +15808,12 @@ static const struct LevelUpMove sFlabebeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFloetteLevelUpLearnset[] = {
+static const struct LevelUpMove sFloetteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 6, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE(10, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(15, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(15, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(20, MOVE_WISH),
     LEVEL_UP_MOVE(25, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(27, MOVE_GRASSY_TERRAIN),
@@ -16119,12 +15826,12 @@ static const struct LevelUpMove sFloetteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFloetteEternalLevelUpLearnset[] = {
+static const struct LevelUpMove sFloetteEternalLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 6, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE(10, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(15, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(15, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(20, MOVE_WISH),
     LEVEL_UP_MOVE(25, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(27, MOVE_GRASSY_TERRAIN),
@@ -16155,10 +15862,10 @@ static const struct LevelUpMove sFlorgesLevelUpLearnset[] = {
 #endif //P_FAMILY_FLABEBE
 
 #if P_FAMILY_SKIDDO
-static const struct LevelUpMove sSkiddoLevelUpLearnset[] = {
+static const struct LevelUpMove sSkiddoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 7, MOVE_VINE_WHIP),
+    LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE( 9, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(12, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
@@ -16175,11 +15882,10 @@ static const struct LevelUpMove sSkiddoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGogoatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_AERIAL_ACE),
+static const struct LevelUpMove sGogoatLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 7, MOVE_VINE_WHIP),
+    LEVEL_UP_MOVE( 7, MOVE_GROWTH),
     LEVEL_UP_MOVE( 9, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(12, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
@@ -16218,9 +15924,8 @@ static const struct LevelUpMove sPanchamLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPangoroLevelUpLearnset[] = {
+static const struct LevelUpMove sPangoroLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ENTRAINMENT),
-    LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_ARM_THRUST),
@@ -16300,13 +16005,13 @@ static const struct LevelUpMove sMeowsticMLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMeowsticFLevelUpLearnset[] = {
+static const struct LevelUpMove sMeowsticFLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_STORED_POWER),
     LEVEL_UP_MOVE( 1, MOVE_ME_FIRST),
-    LEVEL_UP_MOVE( 1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 5, MOVE_COVET),
+    LEVEL_UP_MOVE( 5, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE( 9, MOVE_CONFUSION),
     LEVEL_UP_MOVE(13, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(17, MOVE_PSYBEAM),
@@ -16327,9 +16032,8 @@ static const struct LevelUpMove sMeowsticFLevelUpLearnset[] = {
 #endif //P_FAMILY_ESPURR
 
 #if P_FAMILY_HONEDGE
-static const struct LevelUpMove sHonedgeLevelUpLearnset[] = {
+static const struct LevelUpMove sHonedgeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 5, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 8, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(13, MOVE_PURSUIT),
@@ -16342,13 +16046,13 @@ static const struct LevelUpMove sHonedgeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(35, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(39, MOVE_POWER_TRICK),
     LEVEL_UP_MOVE(42, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(42, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(47, MOVE_SACRED_SWORD),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDoubladeLevelUpLearnset[] = {
+static const struct LevelUpMove sDoubladeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 5, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 8, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(13, MOVE_PURSUIT),
@@ -16361,6 +16065,7 @@ static const struct LevelUpMove sDoubladeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(41, MOVE_POWER_TRICK),
     LEVEL_UP_MOVE(45, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(45, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(51, MOVE_SACRED_SWORD),
     LEVEL_UP_END
 };
@@ -16495,8 +16200,7 @@ static const struct LevelUpMove sInkayLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMalamarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
+static const struct LevelUpMove sMalamarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REVERSAL),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
@@ -16521,8 +16225,7 @@ static const struct LevelUpMove sMalamarLevelUpLearnset[] = {
 #endif //P_FAMILY_INKAY
 
 #if P_FAMILY_BINACLE
-static const struct LevelUpMove sBinacleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SHELL_SMASH),
+static const struct LevelUpMove sBinacleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_WATER_GUN),
@@ -16538,13 +16241,11 @@ static const struct LevelUpMove sBinacleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(41, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(45, MOVE_RAZOR_SHELL),
     LEVEL_UP_MOVE(49, MOVE_CROSS_CHOP),
+    LEVEL_UP_MOVE(49, MOVE_SHELL_SMASH),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBarbaracleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SKULL_BASH),
-    LEVEL_UP_MOVE( 1, MOVE_STONE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_SHELL_SMASH),
+static const struct LevelUpMove sBarbaracleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 4, MOVE_WATER_GUN),
@@ -16560,6 +16261,7 @@ static const struct LevelUpMove sBarbaracleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(44, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(48, MOVE_RAZOR_SHELL),
     LEVEL_UP_MOVE(55, MOVE_CROSS_CHOP),
+    LEVEL_UP_MOVE(55, MOVE_SHELL_SMASH),
     LEVEL_UP_MOVE(60, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(65, MOVE_SKULL_BASH),
     LEVEL_UP_END
@@ -16587,8 +16289,7 @@ static const struct LevelUpMove sSkrelpLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDragalgeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
+static const struct LevelUpMove sDragalgeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
@@ -16630,11 +16331,8 @@ static const struct LevelUpMove sClauncherLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sClawitzerLevelUpLearnset[] = {
+static const struct LevelUpMove sClawitzerLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAL_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_DARK_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_AURA_SPHERE),
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 7, MOVE_WATER_SPORT),
@@ -16705,8 +16403,7 @@ static const struct LevelUpMove sTyruntLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTyrantrumLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HEAD_SMASH),
+static const struct LevelUpMove sTyrantrumLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 6, MOVE_ROAR),
@@ -16752,8 +16449,7 @@ static const struct LevelUpMove sAmauraLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAurorusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FREEZE_DRY),
+static const struct LevelUpMove sAurorusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 5, MOVE_THUNDER_WAVE),
@@ -16778,11 +16474,11 @@ static const struct LevelUpMove sAurorusLevelUpLearnset[] = {
 #endif //P_FAMILY_AMAURA
 
 #if P_FAMILY_HAWLUCHA
-static const struct LevelUpMove sHawluchaLevelUpLearnset[] = {
+static const struct LevelUpMove sHawluchaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DETECT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 4, MOVE_KARATE_CHOP),
+    LEVEL_UP_MOVE( 4, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 8, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_ROOST),
     LEVEL_UP_MOVE(16, MOVE_AERIAL_ACE),
@@ -16875,8 +16571,7 @@ static const struct LevelUpMove sSliggooLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGoodraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
+static const struct LevelUpMove sGoodraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
@@ -16963,8 +16658,7 @@ static const struct LevelUpMove sPhantumpLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTrevenantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HORN_LEECH),
+static const struct LevelUpMove sTrevenantLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 5, MOVE_ASTONISH),
@@ -17002,9 +16696,7 @@ static const struct LevelUpMove sPumpkabooLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGourgeistLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_EXPLOSION),
-    LEVEL_UP_MOVE( 1, MOVE_PHANTOM_FORCE),
+static const struct LevelUpMove sGourgeistLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TRICK),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
@@ -17025,13 +16717,13 @@ static const struct LevelUpMove sGourgeistLevelUpLearnset[] = {
 #endif //P_FAMILY_PUMPKABOO
 
 #if P_FAMILY_BERGMITE
-static const struct LevelUpMove sBergmiteLevelUpLearnset[] = {
+static const struct LevelUpMove sBergmiteLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 5, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(10, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(20, MOVE_SHARPEN),
     LEVEL_UP_MOVE(22, MOVE_CURSE),
     LEVEL_UP_MOVE(26, MOVE_ICE_FANG),
@@ -17044,16 +16736,14 @@ static const struct LevelUpMove sBergmiteLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAvaluggLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE( 1, MOVE_SKULL_BASH),
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
+static const struct LevelUpMove sAvaluggLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 5, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(10, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(15, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(15, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(20, MOVE_SHARPEN),
     LEVEL_UP_MOVE(22, MOVE_CURSE),
     LEVEL_UP_MOVE(26, MOVE_ICE_FANG),
@@ -17107,15 +16797,12 @@ static const struct LevelUpMove sNoibatLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sNoivernLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MOONLIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_BOOMBURST),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
+static const struct LevelUpMove sNoivernLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCREECH),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 5, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE( 5, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(11, MOVE_GUST),
     LEVEL_UP_MOVE(13, MOVE_BITE),
     LEVEL_UP_MOVE(16, MOVE_WING_ATTACK),
@@ -17135,16 +16822,16 @@ static const struct LevelUpMove sNoivernLevelUpLearnset[] = {
 #endif //P_FAMILY_NOIBAT
 
 #if P_FAMILY_XERNEAS
-static const struct LevelUpMove sXerneasLevelUpLearnset[] = {
+static const struct LevelUpMove sXerneasLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE( 1, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE( 1, MOVE_INGRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE( 5, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(10, MOVE_AURORA_BEAM),
     LEVEL_UP_MOVE(18, MOVE_GRAVITY),
     LEVEL_UP_MOVE(26, MOVE_GEOMANCY),
     LEVEL_UP_MOVE(35, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(35, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(44, MOVE_MEGAHORN),
     LEVEL_UP_MOVE(51, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(55, MOVE_HORN_LEECH),
@@ -17159,15 +16846,14 @@ static const struct LevelUpMove sXerneasLevelUpLearnset[] = {
 #endif //P_FAMILY_XERNEAS
 
 #if P_FAMILY_YVELTAL
-static const struct LevelUpMove sYveltalLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HURRICANE),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_WIND),
+static const struct LevelUpMove sYveltalLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
-    LEVEL_UP_MOVE( 1, MOVE_ROOST),
     LEVEL_UP_MOVE( 5, MOVE_DOUBLE_TEAM),
     LEVEL_UP_MOVE(10, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(18, MOVE_SNARL),
     LEVEL_UP_MOVE(26, MOVE_OBLIVION_WING),
+    LEVEL_UP_MOVE(26, MOVE_RAZOR_WIND),
+    LEVEL_UP_MOVE(26, MOVE_ROOST),
     LEVEL_UP_MOVE(35, MOVE_DISABLE),
     LEVEL_UP_MOVE(44, MOVE_DARK_PULSE),
     LEVEL_UP_MOVE(51, MOVE_FOUL_PLAY),
@@ -17175,6 +16861,7 @@ static const struct LevelUpMove sYveltalLevelUpLearnset[] = {
     LEVEL_UP_MOVE(59, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(63, MOVE_DRAGON_RUSH),
     LEVEL_UP_MOVE(72, MOVE_FOCUS_BLAST),
+    LEVEL_UP_MOVE(72, MOVE_HURRICANE),
     LEVEL_UP_MOVE(80, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(88, MOVE_HYPER_BEAM),
     LEVEL_UP_MOVE(93, MOVE_SKY_ATTACK),
@@ -17183,13 +16870,13 @@ static const struct LevelUpMove sYveltalLevelUpLearnset[] = {
 #endif //P_FAMILY_YVELTAL
 
 #if P_FAMILY_ZYGARDE
-static const struct LevelUpMove sZygardeLevelUpLearnset[] = {
+static const struct LevelUpMove sZygardeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GLARE),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 5, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE(10, MOVE_DIG),
+    LEVEL_UP_MOVE(10, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(10, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(10, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_BIND),
     LEVEL_UP_MOVE(26, MOVE_LANDS_WRATH),
     LEVEL_UP_MOVE(35, MOVE_SANDSTORM),
@@ -17230,16 +16917,15 @@ static const struct LevelUpMove sDiancieLevelUpLearnset[] = {
 #endif //P_FAMILY_DIANCIE
 
 #if P_FAMILY_HOOPA
-static const struct LevelUpMove sHoopaConfinedLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPERSPACE_HOLE),
+static const struct LevelUpMove sHoopaConfinedLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TRICK),
     LEVEL_UP_MOVE( 1, MOVE_DESTINY_BOND),
     LEVEL_UP_MOVE( 1, MOVE_ALLY_SWITCH),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE(15, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(19, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(19, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_SKILL_SWAP),
     LEVEL_UP_MOVE(29, MOVE_POWER_SPLIT),
     LEVEL_UP_MOVE(29, MOVE_GUARD_SPLIT),
@@ -17254,16 +16940,15 @@ static const struct LevelUpMove sHoopaConfinedLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHoopaUnboundLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HYPERSPACE_FURY),
+static const struct LevelUpMove sHoopaUnboundLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TRICK),
     LEVEL_UP_MOVE( 1, MOVE_DESTINY_BOND),
     LEVEL_UP_MOVE( 1, MOVE_ALLY_SWITCH),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 6, MOVE_ASTONISH),
     LEVEL_UP_MOVE(10, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE(15, MOVE_LIGHT_SCREEN),
     LEVEL_UP_MOVE(19, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(19, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_SKILL_SWAP),
     LEVEL_UP_MOVE(29, MOVE_POWER_SPLIT),
     LEVEL_UP_MOVE(29, MOVE_GUARD_SPLIT),
@@ -17278,9 +16963,7 @@ static const struct LevelUpMove sHoopaUnboundLevelUpLearnset[] = {
 #endif //P_FAMILY_HOOPA
 
 #if P_FAMILY_VOLCANION
-static const struct LevelUpMove sVolcanionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_STEAM_ERUPTION),
-    LEVEL_UP_MOVE( 1, MOVE_FLARE_BLITZ),
+static const struct LevelUpMove sVolcanionLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE( 8, MOVE_MIST),
     LEVEL_UP_MOVE(11, MOVE_HAZE),
@@ -17342,12 +17025,8 @@ static const struct LevelUpMove sDartrixLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDecidueyeLevelUpLearnset[] = {
+static const struct LevelUpMove sDecidueyeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPIRIT_SHACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_SPIRIT_SHACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_PHANTOM_FORCE),
-    LEVEL_UP_MOVE( 1, MOVE_LEAF_STORM),
-    LEVEL_UP_MOVE( 1, MOVE_U_TURN),
     LEVEL_UP_MOVE( 1, MOVE_SHADOW_SNEAK),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
@@ -17363,10 +17042,14 @@ static const struct LevelUpMove sDecidueyeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(28, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(33, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(38, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(38, MOVE_U_TURN),
     LEVEL_UP_MOVE(44, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(44, MOVE_SPIRIT_SHACKLE),
+    LEVEL_UP_MOVE(44, MOVE_PHANTOM_FORCE),
     LEVEL_UP_MOVE(49, MOVE_FEATHER_DANCE),
     LEVEL_UP_MOVE(55, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(60, MOVE_NASTY_PLOT),
+    LEVEL_UP_MOVE(60, MOVE_LEAF_STORM),
     LEVEL_UP_END
 };
 
@@ -17432,11 +17115,8 @@ static const struct LevelUpMove sTorracatLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sIncineroarLevelUpLearnset[] = {
+static const struct LevelUpMove sIncineroarLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DARKEST_LARIAT),
-    LEVEL_UP_MOVE( 1, MOVE_DARKEST_LARIAT),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
-    LEVEL_UP_MOVE( 1, MOVE_THROAT_CHOP),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -17451,6 +17131,9 @@ static const struct LevelUpMove sIncineroarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(28, MOVE_SWAGGER),
     LEVEL_UP_MOVE(33, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(38, MOVE_THRASH),
+    LEVEL_UP_MOVE(38, MOVE_DARKEST_LARIAT),
+    LEVEL_UP_MOVE(38, MOVE_BULK_UP),
+    LEVEL_UP_MOVE(38, MOVE_THROAT_CHOP),
     LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(49, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(55, MOVE_FLARE_BLITZ),
@@ -17503,9 +17186,8 @@ static const struct LevelUpMove sBrionneLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPrimarinaLevelUpLearnset[] = {
+static const struct LevelUpMove sPrimarinaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPARKLING_ARIA),
-    LEVEL_UP_MOVE( 1, MOVE_SPARKLING_ARIA),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -17520,6 +17202,7 @@ static const struct LevelUpMove sPrimarinaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(28, MOVE_SING),
     LEVEL_UP_MOVE(33, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE(38, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE(38, MOVE_SPARKLING_ARIA),
     LEVEL_UP_MOVE(44, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(49, MOVE_CAPTIVATE),
     LEVEL_UP_MOVE(55, MOVE_HYDRO_PUMP),
@@ -17567,9 +17250,8 @@ static const struct LevelUpMove sTrumbeakLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sToucannonLevelUpLearnset[] = {
+static const struct LevelUpMove sToucannonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_BEAK_BLAST),
-    LEVEL_UP_MOVE( 1, MOVE_BEAK_BLAST),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_BLAST),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -17587,6 +17269,7 @@ static const struct LevelUpMove sToucannonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_BULLET_SEED),
     LEVEL_UP_MOVE(44, MOVE_FEATHER_DANCE),
     LEVEL_UP_MOVE(50, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE(50, MOVE_BEAK_BLAST),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_PIKIPEK
@@ -17651,16 +17334,15 @@ static const struct LevelUpMove sGrubbinLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCharjabugLevelUpLearnset[] = {
+static const struct LevelUpMove sCharjabugLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 7, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(10, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(13, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(16, MOVE_SPARK),
     LEVEL_UP_MOVE(19, MOVE_ACROBATICS),
@@ -17672,23 +17354,22 @@ static const struct LevelUpMove sCharjabugLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sVikavoltLevelUpLearnset[] = {
+static const struct LevelUpMove sVikavoltLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_THUNDERBOLT),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDERBOLT),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 1, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_STRING_SHOT),
     LEVEL_UP_MOVE( 7, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(10, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(13, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(16, MOVE_SPARK),
     LEVEL_UP_MOVE(19, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(25, MOVE_GUILLOTINE),
     LEVEL_UP_MOVE(31, MOVE_BUG_BUZZ),
+    LEVEL_UP_MOVE(31, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE(31, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(37, MOVE_DIG),
     LEVEL_UP_MOVE(41, MOVE_ZAP_CANNON),
     LEVEL_UP_MOVE(49, MOVE_AGILITY),
@@ -17714,9 +17395,8 @@ static const struct LevelUpMove sCrabrawlerLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCrabominableLevelUpLearnset[] = {
+static const struct LevelUpMove sCrabominableLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -17730,6 +17410,7 @@ static const struct LevelUpMove sCrabominableLevelUpLearnset[] = {
     LEVEL_UP_MOVE(29, MOVE_AVALANCHE),
     LEVEL_UP_MOVE(33, MOVE_REVERSAL),
     LEVEL_UP_MOVE(37, MOVE_ICE_HAMMER),
+    LEVEL_UP_MOVE(37, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(42, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(45, MOVE_DYNAMIC_PUNCH),
     LEVEL_UP_MOVE(49, MOVE_CLOSE_COMBAT),
@@ -17775,13 +17456,10 @@ static const struct LevelUpMove sCutieflyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRibombeeLevelUpLearnset[] = {
+static const struct LevelUpMove sRibombeeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_POLLEN_PUFF),
-    LEVEL_UP_MOVE( 1, MOVE_POLLEN_PUFF),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_FAIRY_WIND),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 4, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE( 7, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(10, MOVE_STRUGGLE_BUG),
@@ -17789,6 +17467,7 @@ static const struct LevelUpMove sRibombeeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(16, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE(21, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(28, MOVE_BUG_BUZZ),
+    LEVEL_UP_MOVE(28, MOVE_POLLEN_PUFF),
     LEVEL_UP_MOVE(35, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(42, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(49, MOVE_QUIVER_DANCE),
@@ -17816,7 +17495,7 @@ static const struct LevelUpMove sRockruffLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLycanrocMiddayLevelUpLearnset[] = {
+static const struct LevelUpMove sLycanrocMiddayLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ACCELEROCK),
     LEVEL_UP_MOVE( 1, MOVE_ACCELEROCK),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
@@ -17824,7 +17503,6 @@ static const struct LevelUpMove sLycanrocMiddayLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HOWL),
@@ -17841,7 +17519,7 @@ static const struct LevelUpMove sLycanrocMiddayLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLycanrocMidnightLevelUpLearnset[] = {
+static const struct LevelUpMove sLycanrocMidnightLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_COUNTER),
     LEVEL_UP_MOVE( 1, MOVE_COUNTER),
     LEVEL_UP_MOVE( 1, MOVE_REVERSAL),
@@ -17849,7 +17527,6 @@ static const struct LevelUpMove sLycanrocMidnightLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HOWL),
@@ -17866,15 +17543,13 @@ static const struct LevelUpMove sLycanrocMidnightLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLycanrocDuskLevelUpLearnset[] = {
+static const struct LevelUpMove sLycanrocDuskLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_THRASH),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
     LEVEL_UP_MOVE( 1, MOVE_ACCELEROCK),
     LEVEL_UP_MOVE( 1, MOVE_COUNTER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(12, MOVE_HOWL),
@@ -17888,6 +17563,7 @@ static const struct LevelUpMove sLycanrocDuskLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_CRUNCH),
     LEVEL_UP_MOVE(45, MOVE_ROCK_CLIMB),
     LEVEL_UP_MOVE(48, MOVE_STONE_EDGE),
+    LEVEL_UP_MOVE(48, MOVE_THRASH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_ROCKRUFF
@@ -17931,12 +17607,11 @@ static const struct LevelUpMove sMareanieLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sToxapexLevelUpLearnset[] = {
+static const struct LevelUpMove sToxapexLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_BANEFUL_BUNKER),
     LEVEL_UP_MOVE( 1, MOVE_BANEFUL_BUNKER),
     LEVEL_UP_MOVE( 1, MOVE_POISON_STING),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE( 5, MOVE_PECK),
     LEVEL_UP_MOVE( 9, MOVE_BITE),
@@ -17973,11 +17648,10 @@ static const struct LevelUpMove sMudbrayLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMudsdaleLevelUpLearnset[] = {
+static const struct LevelUpMove sMudsdaleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 1, MOVE_ROTOTILLER),
-    LEVEL_UP_MOVE( 1, MOVE_BULLDOZE),
     LEVEL_UP_MOVE( 3, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE( 8, MOVE_ROTOTILLER),
     LEVEL_UP_MOVE(10, MOVE_BULLDOZE),
@@ -18014,13 +17688,12 @@ static const struct LevelUpMove sDewpiderLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAraquanidLevelUpLearnset[] = {
+static const struct LevelUpMove sAraquanidLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_SOAK),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 1, MOVE_INFESTATION),
     LEVEL_UP_MOVE( 1, MOVE_SPIDER_WEB),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
     LEVEL_UP_MOVE( 5, MOVE_INFESTATION),
     LEVEL_UP_MOVE( 8, MOVE_SPIDER_WEB),
     LEVEL_UP_MOVE(13, MOVE_BUG_BITE),
@@ -18053,20 +17726,18 @@ static const struct LevelUpMove sFomantisLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLurantisLevelUpLearnset[] = {
+static const struct LevelUpMove sLurantisLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PETAL_BLIZZARD),
-    LEVEL_UP_MOVE( 1, MOVE_PETAL_BLIZZARD),
-    LEVEL_UP_MOVE( 1, MOVE_X_SCISSOR),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 5, MOVE_LEAFAGE),
     LEVEL_UP_MOVE(10, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(14, MOVE_GROWTH),
     LEVEL_UP_MOVE(19, MOVE_INGRAIN),
     LEVEL_UP_MOVE(23, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(23, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(23, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(23, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(28, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(32, MOVE_SLASH),
     LEVEL_UP_MOVE(40, MOVE_SWEET_SCENT),
@@ -18215,13 +17886,11 @@ static const struct LevelUpMove sBounsweetLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSteeneeLevelUpLearnset[] = {
+static const struct LevelUpMove sSteeneeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 5, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 9, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
@@ -18236,26 +17905,24 @@ static const struct LevelUpMove sSteeneeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sTsareenaLevelUpLearnset[] = {
+static const struct LevelUpMove sTsareenaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_TROP_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_TROP_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_PUNISHMENT),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_SWAGGER),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE( 5, MOVE_SWAGGER),
     LEVEL_UP_MOVE( 9, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(17, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(21, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(21, MOVE_PUNISHMENT),
     LEVEL_UP_MOVE(25, MOVE_TEETER_DANCE),
     LEVEL_UP_MOVE(29, MOVE_STOMP),
     LEVEL_UP_MOVE(33, MOVE_AROMATIC_MIST),
     LEVEL_UP_MOVE(37, MOVE_CAPTIVATE),
     LEVEL_UP_MOVE(41, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(45, MOVE_LEAF_STORM),
+    LEVEL_UP_MOVE(45, MOVE_TROP_KICK),
     LEVEL_UP_MOVE(49, MOVE_HIGH_JUMP_KICK),
     LEVEL_UP_MOVE(53, MOVE_POWER_WHIP),
     LEVEL_UP_END
@@ -18263,12 +17930,12 @@ static const struct LevelUpMove sTsareenaLevelUpLearnset[] = {
 #endif //P_FAMILY_BOUNSWEET
 
 #if P_FAMILY_COMFEY
-static const struct LevelUpMove sComfeyLevelUpLearnset[] = {
+static const struct LevelUpMove sComfeyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_FLOWER_SHIELD),
     LEVEL_UP_MOVE( 4, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 7, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE( 7, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(10, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(13, MOVE_GROWTH),
     LEVEL_UP_MOVE(16, MOVE_WRAP),
@@ -18336,16 +18003,15 @@ static const struct LevelUpMove sWimpodLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGolisopodLevelUpLearnset[] = {
+static const struct LevelUpMove sGolisopodLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_FIRST_IMPRESSION),
-    LEVEL_UP_MOVE( 1, MOVE_FIRST_IMPRESSION),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE( 4, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE( 7, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(10, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE(10, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(13, MOVE_SPITE),
     LEVEL_UP_MOVE(16, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(21, MOVE_SLASH),
@@ -18354,6 +18020,7 @@ static const struct LevelUpMove sGolisopodLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(41, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(48, MOVE_LIQUIDATION),
+    LEVEL_UP_MOVE(48, MOVE_FIRST_IMPRESSION),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_WIMPOD
@@ -18444,24 +18111,23 @@ static const struct LevelUpMove sTypeNullLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSilvallyLevelUpLearnset[] = {
+static const struct LevelUpMove sSilvallyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_MULTI_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_MULTI_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_IMPRISON),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 5, MOVE_RAGE),
     LEVEL_UP_MOVE(10, MOVE_PURSUIT),
     LEVEL_UP_MOVE(15, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_POISON_FANG),
     LEVEL_UP_MOVE(20, MOVE_AERIAL_ACE),
     LEVEL_UP_MOVE(25, MOVE_CRUSH_CLAW),
+    LEVEL_UP_MOVE(25, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(25, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(25, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(30, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(35, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(35, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(40, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(45, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(50, MOVE_CRUNCH),
@@ -18471,6 +18137,7 @@ static const struct LevelUpMove sSilvallyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(70, MOVE_RAZOR_WIND),
     LEVEL_UP_MOVE(75, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(80, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(80, MOVE_MULTI_ATTACK),
     LEVEL_UP_MOVE(85, MOVE_PARTING_SHOT),
     LEVEL_UP_END
 };
@@ -18559,8 +18226,7 @@ static const struct LevelUpMove sTogedemaruLevelUpLearnset[] = {
 #endif //P_FAMILY_TOGEDEMARU
 
 #if P_FAMILY_MIMIKYU
-static const struct LevelUpMove sMimikyuLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WOOD_HAMMER),
+static const struct LevelUpMove sMimikyuLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SPLASH),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
@@ -18576,6 +18242,7 @@ static const struct LevelUpMove sMimikyuLevelUpLearnset[] = {
     LEVEL_UP_MOVE(41, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(46, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(50, MOVE_PAIN_SPLIT),
+    LEVEL_UP_MOVE(50, MOVE_WOOD_HAMMER),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_MIMIKYU
@@ -18620,17 +18287,17 @@ static const struct LevelUpMove sDrampaLevelUpLearnset[] = {
 #endif //P_FAMILY_DRAMPA
 
 #if P_FAMILY_DHELMISE
-static const struct LevelUpMove sDhelmiseLevelUpLearnset[] = {
+static const struct LevelUpMove sDhelmiseLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 5, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE( 9, MOVE_WRAP),
     LEVEL_UP_MOVE(14, MOVE_GYRO_BALL),
     LEVEL_UP_MOVE(18, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(23, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE(23, MOVE_GROWTH),
+    LEVEL_UP_MOVE(23, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(27, MOVE_WHIRLPOOL),
     LEVEL_UP_MOVE(32, MOVE_ANCHOR_SHOT),
     LEVEL_UP_MOVE(36, MOVE_SHADOW_BALL),
@@ -18662,10 +18329,8 @@ static const struct LevelUpMove sJangmoOLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHakamoOLevelUpLearnset[] = {
+static const struct LevelUpMove sHakamoOLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SKY_UPPERCUT),
-    LEVEL_UP_MOVE( 1, MOVE_SKY_UPPERCUT),
-    LEVEL_UP_MOVE( 1, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
@@ -18680,19 +18345,17 @@ static const struct LevelUpMove sHakamoOLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_SCREECH),
     LEVEL_UP_MOVE(38, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(43, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(43, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(48, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(53, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(58, MOVE_OUTRAGE),
+    LEVEL_UP_MOVE(58, MOVE_SKY_UPPERCUT),
     LEVEL_UP_MOVE(63, MOVE_CLOSE_COMBAT),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sKommoOLevelUpLearnset[] = {
+static const struct LevelUpMove sKommoOLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_CLANGING_SCALES),
-    LEVEL_UP_MOVE( 1, MOVE_CLANGING_SCALES),
-    LEVEL_UP_MOVE( 1, MOVE_SKY_UPPERCUT),
-    LEVEL_UP_MOVE( 1, MOVE_BELLY_DRUM),
-    LEVEL_UP_MOVE( 1, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_BIDE),
@@ -18707,18 +18370,21 @@ static const struct LevelUpMove sKommoOLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_SCREECH),
     LEVEL_UP_MOVE(38, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(43, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(43, MOVE_BELLY_DRUM),
+    LEVEL_UP_MOVE(43, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(51, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(59, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(67, MOVE_OUTRAGE),
+    LEVEL_UP_MOVE(67, MOVE_CLANGING_SCALES),
+    LEVEL_UP_MOVE(67, MOVE_SKY_UPPERCUT),
     LEVEL_UP_MOVE(75, MOVE_CLOSE_COMBAT),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_JANGMO_O
 
 #if P_FAMILY_TAPU_KOKO
-static const struct LevelUpMove sTapuKokoLevelUpLearnset[] = {
+static const struct LevelUpMove sTapuKokoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE( 1, MOVE_POWER_SWAP),
     LEVEL_UP_MOVE( 1, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
@@ -18735,22 +18401,23 @@ static const struct LevelUpMove sTapuKokoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(48, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(53, MOVE_AGILITY),
     LEVEL_UP_MOVE(58, MOVE_ELECTRO_BALL),
+    LEVEL_UP_MOVE(58, MOVE_BRAVE_BIRD),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TAPU_KOKO
 
 #if P_FAMILY_TAPU_LELE
-static const struct LevelUpMove sTapuLeleLevelUpLearnset[] = {
+static const struct LevelUpMove sTapuLeleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PSYCHIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_AROMATIC_MIST),
     LEVEL_UP_MOVE( 1, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE( 1, MOVE_MEAN_LOOK),
-    LEVEL_UP_MOVE( 1, MOVE_DRAINING_KISS),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 8, MOVE_PSYWAVE),
     LEVEL_UP_MOVE(14, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(14, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE(14, MOVE_CONFUSION),
     LEVEL_UP_MOVE(20, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(26, MOVE_SKILL_SWAP),
     LEVEL_UP_MOVE(32, MOVE_PSYSHOCK),
@@ -18764,10 +18431,8 @@ static const struct LevelUpMove sTapuLeleLevelUpLearnset[] = {
 #endif //P_FAMILY_TAPU_LELE
 
 #if P_FAMILY_TAPU_BULU
-static const struct LevelUpMove sTapuBuluLevelUpLearnset[] = {
+static const struct LevelUpMove sTapuBuluLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_GRASSY_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_WOOD_HAMMER),
-    LEVEL_UP_MOVE( 1, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE( 1, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
@@ -18782,15 +18447,16 @@ static const struct LevelUpMove sTapuBuluLevelUpLearnset[] = {
     LEVEL_UP_MOVE(43, MOVE_NATURES_MADNESS),
     LEVEL_UP_MOVE(48, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(53, MOVE_MEGAHORN),
+    LEVEL_UP_MOVE(53, MOVE_WOOD_HAMMER),
+    LEVEL_UP_MOVE(53, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(58, MOVE_SKULL_BASH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TAPU_BULU
 
 #if P_FAMILY_TAPU_FINI
-static const struct LevelUpMove sTapuFiniLevelUpLearnset[] = {
+static const struct LevelUpMove sTapuFiniLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_MISTY_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE( 1, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE( 1, MOVE_HAZE),
@@ -18807,6 +18473,7 @@ static const struct LevelUpMove sTapuFiniLevelUpLearnset[] = {
     LEVEL_UP_MOVE(48, MOVE_MUDDY_WATER),
     LEVEL_UP_MOVE(53, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(58, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(58, MOVE_MOONBLAST),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_TAPU_FINI
@@ -18825,14 +18492,13 @@ static const struct LevelUpMove sCosmoemLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSolgaleoLevelUpLearnset[] = {
+static const struct LevelUpMove sSolgaleoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SUNSTEEL_STRIKE),
-    LEVEL_UP_MOVE( 1, MOVE_SUNSTEEL_STRIKE),
-    LEVEL_UP_MOVE( 1, MOVE_COSMIC_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_WAKE_UP_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 7, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE( 7, MOVE_COSMIC_POWER),
+    LEVEL_UP_MOVE( 7, MOVE_WAKE_UP_SLAP),
+    LEVEL_UP_MOVE( 7, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(13, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(19, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(23, MOVE_FLASH_CANNON),
@@ -18840,6 +18506,7 @@ static const struct LevelUpMove sSolgaleoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_CRUNCH),
     LEVEL_UP_MOVE(43, MOVE_METAL_BURST),
     LEVEL_UP_MOVE(47, MOVE_SOLAR_BEAM),
+    LEVEL_UP_MOVE(47, MOVE_SUNSTEEL_STRIKE),
     LEVEL_UP_MOVE(59, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(61, MOVE_FLARE_BLITZ),
     LEVEL_UP_MOVE(67, MOVE_WIDE_GUARD),
@@ -18847,22 +18514,22 @@ static const struct LevelUpMove sSolgaleoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sLunalaLevelUpLearnset[] = {
+static const struct LevelUpMove sLunalaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_MOONGEIST_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_MOONGEIST_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_COSMIC_POWER),
-    LEVEL_UP_MOVE( 1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 7, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(13, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(19, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(19, MOVE_HYPNOSIS),
+    LEVEL_UP_MOVE(19, MOVE_CONFUSION),
     LEVEL_UP_MOVE(23, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(23, MOVE_COSMIC_POWER),
     LEVEL_UP_MOVE(31, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(37, MOVE_NIGHT_DAZE),
     LEVEL_UP_MOVE(43, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE(47, MOVE_MOONBLAST),
     LEVEL_UP_MOVE(59, MOVE_DREAM_EATER),
+    LEVEL_UP_MOVE(59, MOVE_MOONGEIST_BEAM),
     LEVEL_UP_MOVE(61, MOVE_PHANTOM_FORCE),
     LEVEL_UP_MOVE(67, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(73, MOVE_HYPER_BEAM),
@@ -18896,10 +18563,7 @@ static const struct LevelUpMove sNihilegoLevelUpLearnset[] = {
 #endif //P_FAMILY_NIHILEGO
 
 #if P_FAMILY_BUZZWOLE
-static const struct LevelUpMove sBuzzwoleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_FELL_STINGER),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
+static const struct LevelUpMove sBuzzwoleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REVERSAL),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_POWER_UP_PUNCH),
@@ -18907,8 +18571,11 @@ static const struct LevelUpMove sBuzzwoleLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 7, MOVE_COMET_PUNCH),
     LEVEL_UP_MOVE(13, MOVE_BULK_UP),
     LEVEL_UP_MOVE(19, MOVE_VITAL_THROW),
+    LEVEL_UP_MOVE(19, MOVE_FELL_STINGER),
     LEVEL_UP_MOVE(23, MOVE_ENDURE),
     LEVEL_UP_MOVE(29, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(29, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(29, MOVE_ICE_PUNCH),
     LEVEL_UP_MOVE(31, MOVE_TAUNT),
     LEVEL_UP_MOVE(37, MOVE_MEGA_PUNCH),
     LEVEL_UP_MOVE(43, MOVE_COUNTER),
@@ -18922,18 +18589,18 @@ static const struct LevelUpMove sBuzzwoleLevelUpLearnset[] = {
 #endif //P_FAMILY_BUZZWOLE
 
 #if P_FAMILY_PHEROMOSA
-static const struct LevelUpMove sPheromosaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_QUIVER_DANCE),
+static const struct LevelUpMove sPheromosaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE( 7, MOVE_SWIFT),
+    LEVEL_UP_MOVE( 7, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(13, MOVE_STOMP),
     LEVEL_UP_MOVE(19, MOVE_FEINT),
     LEVEL_UP_MOVE(23, MOVE_SILVER_WIND),
     LEVEL_UP_MOVE(29, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(29, MOVE_QUIVER_DANCE),
     LEVEL_UP_MOVE(31, MOVE_JUMP_KICK),
     LEVEL_UP_MOVE(37, MOVE_AGILITY),
     LEVEL_UP_MOVE(43, MOVE_TRIPLE_KICK),
@@ -18947,9 +18614,7 @@ static const struct LevelUpMove sPheromosaLevelUpLearnset[] = {
 #endif //P_FAMILY_PHEROMOSA
 
 #if P_FAMILY_XURKITREE
-static const struct LevelUpMove sXurkitreeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TAIL_GLOW),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
+static const struct LevelUpMove sXurkitreeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
@@ -18957,9 +18622,11 @@ static const struct LevelUpMove sXurkitreeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(13, MOVE_SHOCK_WAVE),
     LEVEL_UP_MOVE(19, MOVE_INGRAIN),
     LEVEL_UP_MOVE(23, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(23, MOVE_SPARK),
     LEVEL_UP_MOVE(29, MOVE_EERIE_IMPULSE),
     LEVEL_UP_MOVE(31, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE(37, MOVE_THUNDERBOLT),
+    LEVEL_UP_MOVE(37, MOVE_TAIL_GLOW),
     LEVEL_UP_MOVE(43, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(47, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(53, MOVE_ELECTRIC_TERRAIN),
@@ -18971,9 +18638,8 @@ static const struct LevelUpMove sXurkitreeLevelUpLearnset[] = {
 #endif //P_FAMILY_XURKITREE
 
 #if P_FAMILY_CELESTEELA
-static const struct LevelUpMove sCelesteelaLevelUpLearnset[] = {
+static const struct LevelUpMove sCelesteelaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_INGRAIN),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
@@ -18983,6 +18649,7 @@ static const struct LevelUpMove sCelesteelaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(19, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(23, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(29, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(29, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(31, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(37, MOVE_FLASH_CANNON),
     LEVEL_UP_MOVE(43, MOVE_AUTOTOMIZE),
@@ -18996,21 +18663,21 @@ static const struct LevelUpMove sCelesteelaLevelUpLearnset[] = {
 #endif //P_FAMILY_CELESTEELA
 
 #if P_FAMILY_KARTANA
-static const struct LevelUpMove sKartanaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SACRED_SWORD),
+static const struct LevelUpMove sKartanaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DEFOG),
     LEVEL_UP_MOVE( 1, MOVE_VACUUM_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE( 1, MOVE_FURY_CUTTER),
-    LEVEL_UP_MOVE( 1, MOVE_CUT),
     LEVEL_UP_MOVE( 7, MOVE_FALSE_SWIPE),
     LEVEL_UP_MOVE(13, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(13, MOVE_CUT),
     LEVEL_UP_MOVE(19, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(23, MOVE_AERIAL_ACE),
+    LEVEL_UP_MOVE(23, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE(29, MOVE_LASER_FOCUS),
     LEVEL_UP_MOVE(31, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(37, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(43, MOVE_LEAF_BLADE),
+    LEVEL_UP_MOVE(43, MOVE_SACRED_SWORD),
     LEVEL_UP_MOVE(47, MOVE_X_SCISSOR),
     LEVEL_UP_MOVE(53, MOVE_DETECT),
     LEVEL_UP_MOVE(59, MOVE_AIR_SLASH),
@@ -19021,14 +18688,13 @@ static const struct LevelUpMove sKartanaLevelUpLearnset[] = {
 #endif //P_FAMILY_KARTANA
 
 #if P_FAMILY_GUZZLORD
-static const struct LevelUpMove sGuzzlordLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BELCH),
+static const struct LevelUpMove sGuzzlordLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_SWALLOW),
     LEVEL_UP_MOVE( 1, MOVE_STOCKPILE),
     LEVEL_UP_MOVE( 1, MOVE_DRAGON_RAGE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 7, MOVE_STOMP),
+    LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(13, MOVE_BRUTAL_SWING),
     LEVEL_UP_MOVE(19, MOVE_STEAMROLLER),
     LEVEL_UP_MOVE(23, MOVE_DRAGON_TAIL),
@@ -19037,6 +18703,7 @@ static const struct LevelUpMove sGuzzlordLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_CRUNCH),
     LEVEL_UP_MOVE(43, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(47, MOVE_THRASH),
+    LEVEL_UP_MOVE(47, MOVE_BELCH),
     LEVEL_UP_MOVE(53, MOVE_GASTRO_ACID),
     LEVEL_UP_MOVE(59, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE(67, MOVE_WRING_OUT),
@@ -19046,20 +18713,20 @@ static const struct LevelUpMove sGuzzlordLevelUpLearnset[] = {
 #endif //P_FAMILY_GUZZLORD
 
 #if P_FAMILY_NECROZMA
-static const struct LevelUpMove sNecrozmaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_MOONLIGHT),
-    LEVEL_UP_MOVE( 1, MOVE_MORNING_SUN),
+static const struct LevelUpMove sNecrozmaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CHARGE_BEAM),
-    LEVEL_UP_MOVE( 1, MOVE_MIRROR_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 7, MOVE_SLASH),
+    LEVEL_UP_MOVE( 7, MOVE_MIRROR_SHOT),
+    LEVEL_UP_MOVE( 7, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE( 7, MOVE_CONFUSION),
     LEVEL_UP_MOVE(13, MOVE_STORED_POWER),
     LEVEL_UP_MOVE(19, MOVE_ROCK_BLAST),
     LEVEL_UP_MOVE(23, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(31, MOVE_GRAVITY),
     LEVEL_UP_MOVE(37, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(43, MOVE_POWER_GEM),
+    LEVEL_UP_MOVE(43, MOVE_MOONLIGHT),
+    LEVEL_UP_MOVE(43, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(47, MOVE_AUTOTOMIZE),
     LEVEL_UP_MOVE(50, MOVE_PHOTON_GEYSER),
     LEVEL_UP_MOVE(53, MOVE_STEALTH_ROCK),
@@ -19071,20 +18738,20 @@ static const struct LevelUpMove sNecrozmaLevelUpLearnset[] = {
 #endif //P_FAMILY_NECROZMA
 
 #if P_FAMILY_MAGEARNA
-static const struct LevelUpMove sMagearnaLevelUpLearnset[] = {
+static const struct LevelUpMove sMagearnaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CRAFTY_SHIELD),
     LEVEL_UP_MOVE( 1, MOVE_GEAR_UP),
-    LEVEL_UP_MOVE( 1, MOVE_SHIFT_GEAR),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
-    LEVEL_UP_MOVE( 1, MOVE_PSYBEAM),
     LEVEL_UP_MOVE( 9, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(17, MOVE_AURORA_BEAM),
+    LEVEL_UP_MOVE(17, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(25, MOVE_MIRROR_SHOT),
     LEVEL_UP_MOVE(33, MOVE_MIND_READER),
     LEVEL_UP_MOVE(41, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(41, MOVE_SHIFT_GEAR),
+    LEVEL_UP_MOVE(41, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(49, MOVE_FLEUR_CANNON),
     LEVEL_UP_MOVE(57, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(65, MOVE_PAIN_SPLIT),
@@ -19097,23 +18764,23 @@ static const struct LevelUpMove sMagearnaLevelUpLearnset[] = {
 #endif //P_FAMILY_MAGEARNA
 
 #if P_FAMILY_MARSHADOW
-static const struct LevelUpMove sMarshadowLevelUpLearnset[] = {
+static const struct LevelUpMove sMarshadowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LASER_FOCUS),
-    LEVEL_UP_MOVE( 1, MOVE_ASSURANCE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_DRAIN_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_COUNTER),
     LEVEL_UP_MOVE( 1, MOVE_PURSUIT),
     LEVEL_UP_MOVE( 1, MOVE_SHADOW_SNEAK),
     LEVEL_UP_MOVE( 5, MOVE_FORCE_PALM),
+    LEVEL_UP_MOVE( 5, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(11, MOVE_FEINT),
     LEVEL_UP_MOVE(15, MOVE_ROLLING_KICK),
     LEVEL_UP_MOVE(20, MOVE_COPYCAT),
     LEVEL_UP_MOVE(26, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(30, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE(35, MOVE_JUMP_KICK),
+    LEVEL_UP_MOVE(35, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(35, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(35, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(35, MOVE_DRAIN_PUNCH),
     LEVEL_UP_MOVE(41, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE(45, MOVE_SPECTRAL_THIEF),
     LEVEL_UP_MOVE(50, MOVE_CLOSE_COMBAT),
@@ -19124,8 +18791,7 @@ static const struct LevelUpMove sMarshadowLevelUpLearnset[] = {
 #endif //P_FAMILY_MARSHADOW
 
 #if P_FAMILY_POIPOLE
-static const struct LevelUpMove sPoipoleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
+static const struct LevelUpMove sPoipoleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
@@ -19138,19 +18804,19 @@ static const struct LevelUpMove sPoipoleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(37, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(41, MOVE_TOXIC),
     LEVEL_UP_MOVE(47, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(47, MOVE_DRAGON_PULSE),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sNaganadelLevelUpLearnset[] = {
+static const struct LevelUpMove sNaganadelLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_AIR_CUTTER),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_CUTTER),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_ACID),
     LEVEL_UP_MOVE( 7, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_VENOSHOCK),
+    LEVEL_UP_MOVE(13, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE(19, MOVE_CHARM),
     LEVEL_UP_MOVE(23, MOVE_VENOM_DRENCH),
     LEVEL_UP_MOVE(31, MOVE_NASTY_PLOT),
@@ -19201,13 +18867,13 @@ static const struct LevelUpMove sBlacephalonLevelUpLearnset[] = {
 #endif //P_FAMILY_BLACEPHALON
 
 #if P_FAMILY_ZERAORA
-static const struct LevelUpMove sZeraoraLevelUpLearnset[] = {
+static const struct LevelUpMove sZeraoraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
     LEVEL_UP_MOVE( 5, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 8, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(15, MOVE_VOLT_SWITCH),
+    LEVEL_UP_MOVE(15, MOVE_SPARK),
     LEVEL_UP_MOVE(19, MOVE_SNARL),
     LEVEL_UP_MOVE(22, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(26, MOVE_CHARGE),
@@ -19234,16 +18900,16 @@ static const struct LevelUpMove sMeltanLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMelmetalLevelUpLearnset[] = {
+static const struct LevelUpMove sMelmetalLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_THUNDER_PUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(24, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(32, MOVE_ACID_ARMOR),
     LEVEL_UP_MOVE(40, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(40, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(40, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(48, MOVE_MEGA_PUNCH),
     LEVEL_UP_MOVE(56, MOVE_PROTECT),
     LEVEL_UP_MOVE(64, MOVE_DISCHARGE),
@@ -19288,9 +18954,8 @@ static const struct LevelUpMove sThwackeyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRillaboomLevelUpLearnset[] = {
+static const struct LevelUpMove sRillaboomLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DRUM_BEATING),
-    LEVEL_UP_MOVE( 1, MOVE_DRUM_BEATING),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE( 1, MOVE_GRASSY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_NOBLE_ROAR),
@@ -19302,6 +18967,7 @@ static const struct LevelUpMove sRillaboomLevelUpLearnset[] = {
     LEVEL_UP_MOVE(19, MOVE_SCREECH),
     LEVEL_UP_MOVE(24, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE(30, MOVE_SLAM),
+    LEVEL_UP_MOVE(30, MOVE_DRUM_BEATING),
     LEVEL_UP_MOVE(38, MOVE_UPROAR),
     LEVEL_UP_MOVE(46, MOVE_WOOD_HAMMER),
     LEVEL_UP_MOVE(54, MOVE_ENDEAVOR),
@@ -19341,9 +19007,8 @@ static const struct LevelUpMove sRabootLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCinderaceLevelUpLearnset[] = {
+static const struct LevelUpMove sCinderaceLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PYRO_BALL),
-    LEVEL_UP_MOVE( 1, MOVE_PYRO_BALL),
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -19356,6 +19021,7 @@ static const struct LevelUpMove sCinderaceLevelUpLearnset[] = {
     LEVEL_UP_MOVE(38, MOVE_COUNTER),
     LEVEL_UP_MOVE(46, MOVE_BOUNCE),
     LEVEL_UP_MOVE(54, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(54, MOVE_PYRO_BALL),
     LEVEL_UP_MOVE(62, MOVE_COURT_CHANGE),
     LEVEL_UP_END
 };
@@ -19392,19 +19058,19 @@ static const struct LevelUpMove sDrizzileLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sInteleonLevelUpLearnset[] = {
+static const struct LevelUpMove sInteleonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SNIPE_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_SNIPE_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_ACROBATICS),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_BIND),
     LEVEL_UP_MOVE(12, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(12, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(19, MOVE_TEARFUL_LOOK),
     LEVEL_UP_MOVE(24, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(30, MOVE_U_TURN),
     LEVEL_UP_MOVE(38, MOVE_LIQUIDATION),
+    LEVEL_UP_MOVE(38, MOVE_SNIPE_SHOT),
     LEVEL_UP_MOVE(46, MOVE_SOAK),
     LEVEL_UP_MOVE(54, MOVE_RAIN_DANCE),
     LEVEL_UP_MOVE(62, MOVE_HYDRO_PUMP),
@@ -19430,17 +19096,17 @@ static const struct LevelUpMove sSkwovetLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGreedentLevelUpLearnset[] = {
+static const struct LevelUpMove sGreedentLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_COVET),
-    LEVEL_UP_MOVE( 1, MOVE_COVET),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_STUFF_CHEEKS),
     LEVEL_UP_MOVE(15, MOVE_STOCKPILE),
     LEVEL_UP_MOVE(15, MOVE_SWALLOW),
     LEVEL_UP_MOVE(15, MOVE_SPIT_UP),
     LEVEL_UP_MOVE(20, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(20, MOVE_COVET),
+    LEVEL_UP_MOVE(20, MOVE_BITE),
     LEVEL_UP_MOVE(27, MOVE_REST),
     LEVEL_UP_MOVE(34, MOVE_COUNTER),
     LEVEL_UP_MOVE(41, MOVE_BULLET_SEED),
@@ -19466,13 +19132,13 @@ static const struct LevelUpMove sRookideeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
+static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_POWER_TRIP),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(12, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(16, MOVE_PLUCK),
+    LEVEL_UP_MOVE(16, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(22, MOVE_TAUNT),
     LEVEL_UP_MOVE(28, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(34, MOVE_DRILL_PECK),
@@ -19481,20 +19147,20 @@ static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCorviknightLevelUpLearnset[] = {
+static const struct LevelUpMove sCorviknightLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_STEEL_WING),
-    LEVEL_UP_MOVE( 1, MOVE_STEEL_WING),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE( 1, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_POWER_TRIP),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(12, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(16, MOVE_PLUCK),
+    LEVEL_UP_MOVE(16, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(22, MOVE_TAUNT),
     LEVEL_UP_MOVE(28, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(34, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(34, MOVE_STEEL_WING),
+    LEVEL_UP_MOVE(34, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(42, MOVE_SWAGGER),
     LEVEL_UP_MOVE(50, MOVE_BRAVE_BIRD),
     LEVEL_UP_END
@@ -19518,15 +19184,15 @@ static const struct LevelUpMove sDottlerLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sOrbeetleLevelUpLearnset[] = {
+static const struct LevelUpMove sOrbeetleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_REFLECT),
     LEVEL_UP_MOVE( 1, MOVE_LIGHT_SCREEN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 4, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 8, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
     LEVEL_UP_MOVE(16, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(16, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(16, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(20, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(24, MOVE_ALLY_SWITCH),
     LEVEL_UP_MOVE(28, MOVE_BUG_BUZZ),
@@ -19555,15 +19221,15 @@ static const struct LevelUpMove sNickitLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sThievulLevelUpLearnset[] = {
+static const struct LevelUpMove sThievulLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_THIEF),
-    LEVEL_UP_MOVE( 1, MOVE_THIEF),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_BEAT_UP),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(12, MOVE_SNARL),
+    LEVEL_UP_MOVE(12, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(16, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(16, MOVE_THIEF),
     LEVEL_UP_MOVE(22, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(28, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(34, MOVE_NIGHT_SLASH),
@@ -19575,10 +19241,10 @@ static const struct LevelUpMove sThievulLevelUpLearnset[] = {
 #endif //P_FAMILY_NICKIT
 
 #if P_FAMILY_GOSSIFLEUR
-static const struct LevelUpMove sGossifleurLevelUpLearnset[] = {
+static const struct LevelUpMove sGossifleurLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 4, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE( 4, MOVE_SING),
     LEVEL_UP_MOVE( 8, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(12, MOVE_RAZOR_LEAF),
     LEVEL_UP_MOVE(16, MOVE_ROUND),
@@ -19590,14 +19256,14 @@ static const struct LevelUpMove sGossifleurLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sEldegossLevelUpLearnset[] = {
+static const struct LevelUpMove sEldegossLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_COTTON_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_COTTON_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(12, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE(12, MOVE_SING),
+    LEVEL_UP_MOVE(12, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(16, MOVE_ROUND),
     LEVEL_UP_MOVE(23, MOVE_LEAF_TORNADO),
     LEVEL_UP_MOVE(28, MOVE_SYNTHESIS),
@@ -19658,19 +19324,19 @@ static const struct LevelUpMove sChewtleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDrednawLevelUpLearnset[] = {
+static const struct LevelUpMove sDrednawLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ROCK_TOMB),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_TOMB),
-    LEVEL_UP_MOVE( 1, MOVE_RAZOR_SHELL),
-    LEVEL_UP_MOVE( 1, MOVE_CRUNCH),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_PROTECT),
     LEVEL_UP_MOVE(21, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(21, MOVE_ROCK_TOMB),
+    LEVEL_UP_MOVE(21, MOVE_BITE),
     LEVEL_UP_MOVE(30, MOVE_COUNTER),
     LEVEL_UP_MOVE(39, MOVE_JAW_LOCK),
+    LEVEL_UP_MOVE(39, MOVE_RAZOR_SHELL),
+    LEVEL_UP_MOVE(39, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(39, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(48, MOVE_LIQUIDATION),
     LEVEL_UP_MOVE(57, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(66, MOVE_HEAD_SMASH),
@@ -19694,14 +19360,14 @@ static const struct LevelUpMove sYamperLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBoltundLevelUpLearnset[] = {
+static const struct LevelUpMove sBoltundLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIFY),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_ROAR),
     LEVEL_UP_MOVE(20, MOVE_SPARK),
+    LEVEL_UP_MOVE(20, MOVE_BITE),
     LEVEL_UP_MOVE(28, MOVE_CHARM),
     LEVEL_UP_MOVE(34, MOVE_CRUNCH),
     LEVEL_UP_MOVE(41, MOVE_CHARGE),
@@ -19727,15 +19393,15 @@ static const struct LevelUpMove sRolycolyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCarkolLevelUpLearnset[] = {
+static const struct LevelUpMove sCarkolLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_FLAME_CHARGE),
-    LEVEL_UP_MOVE( 1, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(15, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(20, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(20, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(20, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE(20, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(27, MOVE_INCINERATE),
     LEVEL_UP_MOVE(35, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(41, MOVE_HEAT_CRASH),
@@ -19744,16 +19410,16 @@ static const struct LevelUpMove sCarkolLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCoalossalLevelUpLearnset[] = {
+static const struct LevelUpMove sCoalossalLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_TAR_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_TAR_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(15, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(20, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(20, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(20, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE(20, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(27, MOVE_INCINERATE),
     LEVEL_UP_MOVE(37, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(45, MOVE_HEAT_CRASH),
@@ -19770,19 +19436,19 @@ static const struct LevelUpMove sApplinLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFlappleLevelUpLearnset[] = {
+static const struct LevelUpMove sFlappleLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_WING_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_RECYCLE),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
     LEVEL_UP_MOVE( 4, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE( 8, MOVE_ACROBATICS),
+    LEVEL_UP_MOVE( 8, MOVE_GROWTH),
     LEVEL_UP_MOVE(12, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(16, MOVE_PROTECT),
     LEVEL_UP_MOVE(20, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(20, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(24, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(28, MOVE_DRAGON_PULSE),
     LEVEL_UP_MOVE(32, MOVE_GRAV_APPLE),
@@ -19792,21 +19458,21 @@ static const struct LevelUpMove sFlappleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sAppletunLevelUpLearnset[] = {
+static const struct LevelUpMove sAppletunLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_HEADBUTT),
-    LEVEL_UP_MOVE( 1, MOVE_HEADBUTT),
     LEVEL_UP_MOVE( 1, MOVE_RECYCLE),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE( 4, MOVE_CURSE),
     LEVEL_UP_MOVE( 8, MOVE_STOMP),
+    LEVEL_UP_MOVE( 8, MOVE_GROWTH),
     LEVEL_UP_MOVE(12, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(16, MOVE_PROTECT),
     LEVEL_UP_MOVE(20, MOVE_BULLET_SEED),
     LEVEL_UP_MOVE(24, MOVE_RECOVER),
     LEVEL_UP_MOVE(28, MOVE_APPLE_ACID),
+    LEVEL_UP_MOVE(28, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(32, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(36, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(40, MOVE_DRAGON_PULSE),
@@ -19873,13 +19539,12 @@ static const struct LevelUpMove sSilicobraLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSandacondaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SKULL_BASH),
+static const struct LevelUpMove sSandacondaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
     LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_MINIMIZE),
-    LEVEL_UP_MOVE( 1, MOVE_BRUTAL_SWING),
     LEVEL_UP_MOVE(15, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(15, MOVE_BRUTAL_SWING),
     LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(25, MOVE_GLARE),
     LEVEL_UP_MOVE(30, MOVE_DIG),
@@ -19887,13 +19552,13 @@ static const struct LevelUpMove sSandacondaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(42, MOVE_SLAM),
     LEVEL_UP_MOVE(49, MOVE_COIL),
     LEVEL_UP_MOVE(51, MOVE_SAND_TOMB),
+    LEVEL_UP_MOVE(51, MOVE_SKULL_BASH),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SILICOBRA
 
 #if P_FAMILY_CRAMORANT
-static const struct LevelUpMove sCramorantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BELCH),
+static const struct LevelUpMove sCramorantLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_STOCKPILE),
     LEVEL_UP_MOVE( 1, MOVE_SWALLOW),
@@ -19905,6 +19570,7 @@ static const struct LevelUpMove sCramorantLevelUpLearnset[] = {
     LEVEL_UP_MOVE(35, MOVE_DRILL_PECK),
     LEVEL_UP_MOVE(42, MOVE_AMNESIA),
     LEVEL_UP_MOVE(49, MOVE_THRASH),
+    LEVEL_UP_MOVE(49, MOVE_BELCH),
     LEVEL_UP_MOVE(56, MOVE_HYDRO_PUMP),
     LEVEL_UP_END
 };
@@ -19925,14 +19591,14 @@ static const struct LevelUpMove sArrokudaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBarraskewdaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_THROAT_CHOP),
+static const struct LevelUpMove sBarraskewdaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_AQUA_JET),
     LEVEL_UP_MOVE( 1, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_AGILITY),
     LEVEL_UP_MOVE(24, MOVE_DIVE),
+    LEVEL_UP_MOVE(24, MOVE_THROAT_CHOP),
+    LEVEL_UP_MOVE(24, MOVE_BITE),
     LEVEL_UP_MOVE(32, MOVE_LASER_FOCUS),
     LEVEL_UP_MOVE(40, MOVE_CRUNCH),
     LEVEL_UP_MOVE(48, MOVE_LIQUIDATION),
@@ -19952,11 +19618,9 @@ static const struct LevelUpMove sToxelLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sToxtricityAmpedLevelUpLearnset[] = {
+static const struct LevelUpMove sToxtricityAmpedLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPARK),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
     LEVEL_UP_MOVE( 1, MOVE_EERIE_IMPULSE),
-    LEVEL_UP_MOVE( 1, MOVE_BELCH),
     LEVEL_UP_MOVE( 1, MOVE_TEARFUL_LOOK),
     LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -19971,6 +19635,7 @@ static const struct LevelUpMove sToxtricityAmpedLevelUpLearnset[] = {
     LEVEL_UP_MOVE(12, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(16, MOVE_TAUNT),
     LEVEL_UP_MOVE(20, MOVE_VENOSHOCK),
+    LEVEL_UP_MOVE(20, MOVE_SPARK),
     LEVEL_UP_MOVE(24, MOVE_SCREECH),
     LEVEL_UP_MOVE(28, MOVE_SWAGGER),
     LEVEL_UP_MOVE(32, MOVE_TOXIC),
@@ -19978,15 +19643,14 @@ static const struct LevelUpMove sToxtricityAmpedLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(44, MOVE_OVERDRIVE),
     LEVEL_UP_MOVE(48, MOVE_BOOMBURST),
+    LEVEL_UP_MOVE(48, MOVE_BELCH),
     LEVEL_UP_MOVE(52, MOVE_SHIFT_GEAR),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sToxtricityLowKeyLevelUpLearnset[] = {
+static const struct LevelUpMove sToxtricityLowKeyLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPARK),
-    LEVEL_UP_MOVE( 1, MOVE_SPARK),
     LEVEL_UP_MOVE( 1, MOVE_EERIE_IMPULSE),
-    LEVEL_UP_MOVE( 1, MOVE_BELCH),
     LEVEL_UP_MOVE( 1, MOVE_TEARFUL_LOOK),
     LEVEL_UP_MOVE( 1, MOVE_NUZZLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -20005,9 +19669,11 @@ static const struct LevelUpMove sToxtricityLowKeyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(28, MOVE_SWAGGER),
     LEVEL_UP_MOVE(32, MOVE_TOXIC),
     LEVEL_UP_MOVE(36, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(36, MOVE_SPARK),
     LEVEL_UP_MOVE(40, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(44, MOVE_OVERDRIVE),
     LEVEL_UP_MOVE(48, MOVE_BOOMBURST),
+    LEVEL_UP_MOVE(48, MOVE_BELCH),
     LEVEL_UP_MOVE(52, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_END
 };
@@ -20031,13 +19697,12 @@ static const struct LevelUpMove sSizzlipedeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCentiskorchLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_INFERNO),
+static const struct LevelUpMove sCentiskorchLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_FLAME_WHEEL),
+    LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(20, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(25, MOVE_COIL),
     LEVEL_UP_MOVE(32, MOVE_SLAM),
@@ -20046,6 +19711,7 @@ static const struct LevelUpMove sCentiskorchLevelUpLearnset[] = {
     LEVEL_UP_MOVE(53, MOVE_FIRE_LASH),
     LEVEL_UP_MOVE(60, MOVE_LUNGE),
     LEVEL_UP_MOVE(67, MOVE_BURN_UP),
+    LEVEL_UP_MOVE(67, MOVE_INFERNO),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SIZZLIPEDE
@@ -20066,16 +19732,16 @@ static const struct LevelUpMove sClobbopusLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGrapploctLevelUpLearnset[] = {
+static const struct LevelUpMove sGrapploctLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_OCTOLOCK),
     LEVEL_UP_MOVE( 1, MOVE_OCTOLOCK),
-    LEVEL_UP_MOVE( 1, MOVE_OCTAZOOKA),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_FEINT),
     LEVEL_UP_MOVE( 1, MOVE_BIND),
     LEVEL_UP_MOVE(15, MOVE_DETECT),
     LEVEL_UP_MOVE(20, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(20, MOVE_OCTAZOOKA),
     LEVEL_UP_MOVE(25, MOVE_BULK_UP),
     LEVEL_UP_MOVE(30, MOVE_SUBMISSION),
     LEVEL_UP_MOVE(35, MOVE_TAUNT),
@@ -20103,10 +19769,9 @@ static const struct LevelUpMove sSinisteaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPolteageistLevelUpLearnset[] = {
+static const struct LevelUpMove sPolteageistLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_TEATIME),
     LEVEL_UP_MOVE( 1, MOVE_TEATIME),
-    LEVEL_UP_MOVE( 1, MOVE_STRENGTH_SAP),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_AROMATIC_MIST),
@@ -20117,6 +19782,7 @@ static const struct LevelUpMove sPolteageistLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_GIGA_DRAIN),
     LEVEL_UP_MOVE(42, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(48, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(48, MOVE_STRENGTH_SAP),
     LEVEL_UP_MOVE(54, MOVE_MEMENTO),
     LEVEL_UP_MOVE(60, MOVE_SHELL_SMASH),
     LEVEL_UP_MOVE(66, MOVE_CURSE),
@@ -20125,13 +19791,13 @@ static const struct LevelUpMove sPolteageistLevelUpLearnset[] = {
 #endif //P_FAMILY_SINISTEA
 
 #if P_FAMILY_HATENNA
-static const struct LevelUpMove sHatennaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+static const struct LevelUpMove sHatennaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 5, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(10, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(15, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(20, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(20, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(30, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(35, MOVE_CALM_MIND),
@@ -20140,15 +19806,15 @@ static const struct LevelUpMove sHatennaLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHattremLevelUpLearnset[] = {
+static const struct LevelUpMove sHattremLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_BRUTAL_SWING),
-    LEVEL_UP_MOVE( 1, MOVE_BRUTAL_SWING),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 1, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(15, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(20, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(20, MOVE_BRUTAL_SWING),
+    LEVEL_UP_MOVE(20, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(30, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(37, MOVE_CALM_MIND),
@@ -20157,18 +19823,18 @@ static const struct LevelUpMove sHattremLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sHattereneLevelUpLearnset[] = {
+static const struct LevelUpMove sHattereneLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PSYCHO_CUT),
-    LEVEL_UP_MOVE( 1, MOVE_PSYCHO_CUT),
-    LEVEL_UP_MOVE( 1, MOVE_BRUTAL_SWING),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
     LEVEL_UP_MOVE( 1, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(15, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(20, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(20, MOVE_BRUTAL_SWING),
+    LEVEL_UP_MOVE(20, MOVE_CONFUSION),
     LEVEL_UP_MOVE(25, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(30, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(30, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(37, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(46, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(55, MOVE_HEALING_WISH),
@@ -20195,41 +19861,41 @@ static const struct LevelUpMove sImpidimpLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMorgremLevelUpLearnset[] = {
+static const struct LevelUpMove sMorgremLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_FALSE_SURRENDER),
-    LEVEL_UP_MOVE( 1, MOVE_FALSE_SURRENDER),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 1, MOVE_CONFIDE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_FLATTER),
     LEVEL_UP_MOVE(12, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE(16, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(16, MOVE_BITE),
     LEVEL_UP_MOVE(20, MOVE_SWAGGER),
     LEVEL_UP_MOVE(24, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(28, MOVE_TORMENT),
     LEVEL_UP_MOVE(35, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(35, MOVE_FALSE_SURRENDER),
     LEVEL_UP_MOVE(40, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(46, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(52, MOVE_FOUL_PLAY),
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGrimmsnarlLevelUpLearnset[] = {
+static const struct LevelUpMove sGrimmsnarlLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPIRIT_BREAK),
-    LEVEL_UP_MOVE( 1, MOVE_SPIRIT_BREAK),
-    LEVEL_UP_MOVE( 1, MOVE_FALSE_SURRENDER),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
     LEVEL_UP_MOVE( 1, MOVE_POWER_UP_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 1, MOVE_CONFIDE),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_FLATTER),
     LEVEL_UP_MOVE(12, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE(16, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(16, MOVE_BITE),
     LEVEL_UP_MOVE(20, MOVE_SWAGGER),
     LEVEL_UP_MOVE(24, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(28, MOVE_TORMENT),
     LEVEL_UP_MOVE(35, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(35, MOVE_SPIRIT_BREAK),
+    LEVEL_UP_MOVE(35, MOVE_FALSE_SURRENDER),
+    LEVEL_UP_MOVE(35, MOVE_BULK_UP),
     LEVEL_UP_MOVE(40, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(48, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(56, MOVE_FOUL_PLAY),
@@ -20321,11 +19987,9 @@ static const struct LevelUpMove sSnomLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sFrosmothLevelUpLearnset[] = {
+static const struct LevelUpMove sFrosmothLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ICY_WIND),
-    LEVEL_UP_MOVE( 1, MOVE_ICY_WIND),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
-    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE( 1, MOVE_ATTRACT),
     LEVEL_UP_MOVE( 4, MOVE_STUN_SPORE),
@@ -20334,6 +19998,8 @@ static const struct LevelUpMove sFrosmothLevelUpLearnset[] = {
     LEVEL_UP_MOVE(16, MOVE_DEFOG),
     LEVEL_UP_MOVE(21, MOVE_FEATHER_DANCE),
     LEVEL_UP_MOVE(24, MOVE_AURORA_BEAM),
+    LEVEL_UP_MOVE(24, MOVE_ICY_WIND),
+    LEVEL_UP_MOVE(24, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(28, MOVE_HAIL),
     LEVEL_UP_MOVE(32, MOVE_BUG_BUZZ),
     LEVEL_UP_MOVE(36, MOVE_AURORA_VEIL),
@@ -20346,11 +20012,11 @@ static const struct LevelUpMove sFrosmothLevelUpLearnset[] = {
 #endif //P_FAMILY_SNOM
 
 #if P_FAMILY_STONJOURNER
-static const struct LevelUpMove sStonjournerLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
+static const struct LevelUpMove sStonjournerLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_BLOCK),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(12, MOVE_ROCK_TOMB),
+    LEVEL_UP_MOVE(12, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(18, MOVE_GRAVITY),
     LEVEL_UP_MOVE(24, MOVE_STOMP),
     LEVEL_UP_MOVE(30, MOVE_STEALTH_ROCK),
@@ -20553,13 +20219,13 @@ static const struct LevelUpMove sArctovishLevelUpLearnset[] = {
 #endif //P_FAMILY_ARCTOVISH
 
 #if P_FAMILY_DURALUDON
-static const struct LevelUpMove sDuraludonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
+static const struct LevelUpMove sDuraludonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(12, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(18, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(24, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(24, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(30, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(36, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(42, MOVE_LASER_FOCUS),
@@ -20571,14 +20237,14 @@ static const struct LevelUpMove sDuraludonLevelUpLearnset[] = {
 };
 
 #if P_GEN_9_CROSS_EVOS
-static const struct LevelUpMove sArchaludonLevelUpLearnset[] = {
+static const struct LevelUpMove sArchaludonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_ELECTRO_SHOT),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 6, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(12, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(18, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(24, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(24, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(30, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(36, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(42, MOVE_FOCUS_ENERGY),
@@ -20600,21 +20266,21 @@ static const struct LevelUpMove sDreepyLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDrakloakLevelUpLearnset[] = {
+static const struct LevelUpMove sDrakloakLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DRAGON_PULSE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_PULSE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_INFESTATION),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 6, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(12, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(12, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_HEX),
     LEVEL_UP_MOVE(24, MOVE_AGILITY),
     LEVEL_UP_MOVE(30, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(36, MOVE_U_TURN),
     LEVEL_UP_MOVE(42, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(48, MOVE_PHANTOM_FORCE),
+    LEVEL_UP_MOVE(48, MOVE_DRAGON_PULSE),
     LEVEL_UP_MOVE(54, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(61, MOVE_DRAGON_RUSH),
     LEVEL_UP_MOVE(66, MOVE_DOUBLE_EDGE),
@@ -20622,21 +20288,21 @@ static const struct LevelUpMove sDrakloakLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sDragapultLevelUpLearnset[] = {
+static const struct LevelUpMove sDragapultLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_DRAGON_DARTS),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_DARTS),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
-    LEVEL_UP_MOVE( 1, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_INFESTATION),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 6, MOVE_LOCK_ON),
     LEVEL_UP_MOVE(12, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(12, MOVE_DRAGON_DARTS),
+    LEVEL_UP_MOVE(12, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(12, MOVE_BITE),
     LEVEL_UP_MOVE(18, MOVE_HEX),
     LEVEL_UP_MOVE(24, MOVE_AGILITY),
     LEVEL_UP_MOVE(30, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(36, MOVE_U_TURN),
+    LEVEL_UP_MOVE(36, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(42, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(48, MOVE_PHANTOM_FORCE),
     LEVEL_UP_MOVE(54, MOVE_TAKE_DOWN),
@@ -20648,19 +20314,19 @@ static const struct LevelUpMove sDragapultLevelUpLearnset[] = {
 #endif //P_FAMILY_DREEPY
 
 #if P_FAMILY_ZACIAN
-static const struct LevelUpMove sZacianLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SACRED_SWORD),
+static const struct LevelUpMove sZacianLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_HOWL),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(11, MOVE_SLASH),
+    LEVEL_UP_MOVE(11, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(11, MOVE_BITE),
     LEVEL_UP_MOVE(22, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(33, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(44, MOVE_LASER_FOCUS),
     LEVEL_UP_MOVE(55, MOVE_CRUNCH),
     LEVEL_UP_MOVE(66, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE(66, MOVE_SACRED_SWORD),
     LEVEL_UP_MOVE(77, MOVE_CLOSE_COMBAT),
     LEVEL_UP_MOVE(88, MOVE_GIGA_IMPACT),
     LEVEL_UP_END
@@ -20668,14 +20334,14 @@ static const struct LevelUpMove sZacianLevelUpLearnset[] = {
 #endif //P_FAMILY_ZACIAN
 
 #if P_FAMILY_ZAMAZENTA
-static const struct LevelUpMove sZamazentaLevelUpLearnset[] = {
+static const struct LevelUpMove sZamazentaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_METAL_BURST),
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_HOWL),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE(11, MOVE_SLASH),
+    LEVEL_UP_MOVE(11, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(11, MOVE_BITE),
     LEVEL_UP_MOVE(22, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(33, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE(44, MOVE_LASER_FOCUS),
@@ -20688,16 +20354,16 @@ static const struct LevelUpMove sZamazentaLevelUpLearnset[] = {
 #endif //P_FAMILY_ZAMAZENTA
 
 #if P_FAMILY_ETERNATUS
-static const struct LevelUpMove sEternatusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_POISON_TAIL),
+static const struct LevelUpMove sEternatusLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
     LEVEL_UP_MOVE( 8, MOVE_TOXIC),
     LEVEL_UP_MOVE(16, MOVE_VENOSHOCK),
+    LEVEL_UP_MOVE(16, MOVE_POISON_TAIL),
+    LEVEL_UP_MOVE(16, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(24, MOVE_DRAGON_DANCE),
     LEVEL_UP_MOVE(32, MOVE_CROSS_POISON),
     LEVEL_UP_MOVE(40, MOVE_DRAGON_PULSE),
+    LEVEL_UP_MOVE(40, MOVE_AGILITY),
     LEVEL_UP_MOVE(48, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(56, MOVE_DYNAMAX_CANNON),
     LEVEL_UP_MOVE(64, MOVE_COSMIC_POWER),
@@ -20728,10 +20394,8 @@ static const struct LevelUpMove sKubfuLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sUrshifuSingleStrikeLevelUpLearnset[] = {
+static const struct LevelUpMove sUrshifuSingleStrikeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_WICKED_BLOW),
-    LEVEL_UP_MOVE( 1, MOVE_WICKED_BLOW),
-    LEVEL_UP_MOVE( 1, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ENDURE),
@@ -20739,7 +20403,9 @@ static const struct LevelUpMove sUrshifuSingleStrikeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(12, MOVE_AERIAL_ACE),
     LEVEL_UP_MOVE(16, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(20, MOVE_SUCKER_PUNCH),
     LEVEL_UP_MOVE(24, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(24, MOVE_WICKED_BLOW),
     LEVEL_UP_MOVE(28, MOVE_DETECT),
     LEVEL_UP_MOVE(32, MOVE_BULK_UP),
     LEVEL_UP_MOVE(36, MOVE_IRON_HEAD),
@@ -20797,10 +20463,10 @@ static const struct LevelUpMove sZarudeLevelUpLearnset[] = {
 #endif //P_FAMILY_ZARUDE
 
 #if P_FAMILY_REGIELEKI
-static const struct LevelUpMove sRegielekiLevelUpLearnset[] = {
+static const struct LevelUpMove sRegielekiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE( 6, MOVE_ELECTROWEB),
+    LEVEL_UP_MOVE( 6, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(12, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(18, MOVE_SHOCK_WAVE),
     LEVEL_UP_MOVE(24, MOVE_THUNDER_WAVE),
@@ -20818,10 +20484,10 @@ static const struct LevelUpMove sRegielekiLevelUpLearnset[] = {
 #endif //P_FAMILY_REGIELEKI
 
 #if P_FAMILY_REGIDRAGO
-static const struct LevelUpMove sRegidragoLevelUpLearnset[] = {
+static const struct LevelUpMove sRegidragoLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE( 6, MOVE_BITE),
+    LEVEL_UP_MOVE( 6, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(12, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE(18, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(24, MOVE_FOCUS_ENERGY),
@@ -20879,13 +20545,13 @@ static const struct LevelUpMove sSpectrierLevelUpLearnset[] = {
 #endif //P_FAMILY_SPECTRIER
 
 #if P_FAMILY_CALYREX
-static const struct LevelUpMove sCalyrexLevelUpLearnset[] = {
+static const struct LevelUpMove sCalyrexLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 8, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(16, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE(16, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(16, MOVE_GROWTH),
     LEVEL_UP_MOVE(24, MOVE_PSYSHOCK),
     LEVEL_UP_MOVE(32, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(40, MOVE_AROMATHERAPY),
@@ -20899,72 +20565,72 @@ static const struct LevelUpMove sCalyrexLevelUpLearnset[] = {
 };
 
 #if P_FUSION_FORMS
-static const struct LevelUpMove sCalyrexIceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_GLACIAL_LANCE),
+static const struct LevelUpMove sCalyrexIceLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_AVALANCHE),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
     LEVEL_UP_MOVE( 1, MOVE_TORMENT),
     LEVEL_UP_MOVE( 1, MOVE_MIST),
-    LEVEL_UP_MOVE( 1, MOVE_ICICLE_CRASH),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
     LEVEL_UP_MOVE( 1, MOVE_TAUNT),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 8, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(16, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE(16, MOVE_AVALANCHE),
+    LEVEL_UP_MOVE(16, MOVE_STOMP),
+    LEVEL_UP_MOVE(16, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(16, MOVE_GROWTH),
     LEVEL_UP_MOVE(24, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE(24, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(24, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(32, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(40, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(48, MOVE_ENERGY_BALL),
+    LEVEL_UP_MOVE(48, MOVE_ICICLE_CRASH),
+    LEVEL_UP_MOVE(48, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(56, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(64, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(72, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(80, MOVE_SOLAR_BEAM),
+    LEVEL_UP_MOVE(80, MOVE_GLACIAL_LANCE),
+    LEVEL_UP_MOVE(80, MOVE_THRASH),
+    LEVEL_UP_MOVE(80, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(88, MOVE_FUTURE_SIGHT),
     LEVEL_UP_END
 };
 #endif //P_FUSION_FORMS
 
 #if P_FUSION_FORMS
-static const struct LevelUpMove sCalyrexShadowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ASTRAL_BARRAGE),
+static const struct LevelUpMove sCalyrexShadowLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_HEX),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE( 1, MOVE_HAZE),
-    LEVEL_UP_MOVE( 1, MOVE_SHADOW_BALL),
-    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE( 1, MOVE_AGILITY),
-    LEVEL_UP_MOVE( 1, MOVE_THRASH),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
-    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE( 1, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 8, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(16, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE(16, MOVE_HEX),
+    LEVEL_UP_MOVE(16, MOVE_STOMP),
+    LEVEL_UP_MOVE(16, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(16, MOVE_GROWTH),
     LEVEL_UP_MOVE(24, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE(24, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(24, MOVE_AGILITY),
+    LEVEL_UP_MOVE(24, MOVE_NASTY_PLOT),
     LEVEL_UP_MOVE(32, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(40, MOVE_AROMATHERAPY),
     LEVEL_UP_MOVE(48, MOVE_ENERGY_BALL),
+    LEVEL_UP_MOVE(48, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(56, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(64, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(72, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(80, MOVE_SOLAR_BEAM),
+    LEVEL_UP_MOVE(80, MOVE_ASTRAL_BARRAGE),
+    LEVEL_UP_MOVE(80, MOVE_THRASH),
+    LEVEL_UP_MOVE(80, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(88, MOVE_FUTURE_SIGHT),
     LEVEL_UP_END
 };
@@ -21082,15 +20748,15 @@ static const struct LevelUpMove sCrocalorLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSkeledirgeLevelUpLearnset[] = {
+static const struct LevelUpMove sSkeledirgeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_TORCH_SONG),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 7, MOVE_LICK),
     LEVEL_UP_MOVE(10, MOVE_ROUND),
+    LEVEL_UP_MOVE(10, MOVE_SING),
     LEVEL_UP_MOVE(12, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(15, MOVE_BITE),
     LEVEL_UP_MOVE(17, MOVE_INCINERATE),
@@ -21346,11 +21012,10 @@ static const struct LevelUpMove sPawmoLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPawmotLevelUpLearnset[] = {
+static const struct LevelUpMove sPawmotLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_REVIVAL_BLESSING),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_WILD_CHARGE),
     LEVEL_UP_MOVE( 3, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 6, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 8, MOVE_CHARGE),
@@ -21363,6 +21028,7 @@ static const struct LevelUpMove sPawmotLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_SLAM),
     LEVEL_UP_MOVE(39, MOVE_ENTRAINMENT),
     LEVEL_UP_MOVE(44, MOVE_CLOSE_COMBAT),
+    LEVEL_UP_MOVE(44, MOVE_WILD_CHARGE),
     LEVEL_UP_MOVE(49, MOVE_DISCHARGE),
     LEVEL_UP_MOVE(54, MOVE_AGILITY),
     LEVEL_UP_MOVE(60, MOVE_DOUBLE_SHOCK),
@@ -21389,11 +21055,10 @@ static const struct LevelUpMove sTandemausLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sMausholdLevelUpLearnset[] = {
+static const struct LevelUpMove sMausholdLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_POUND),
     LEVEL_UP_MOVE( 1, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE( 1, MOVE_BABY_DOLL_EYES),
-    LEVEL_UP_MOVE( 1, MOVE_TIDY_UP),
     LEVEL_UP_MOVE( 5, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE( 8, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(11, MOVE_SUPER_FANG),
@@ -21401,6 +21066,7 @@ static const struct LevelUpMove sMausholdLevelUpLearnset[] = {
     LEVEL_UP_MOVE(18, MOVE_BULLET_SEED),
     LEVEL_UP_MOVE(22, MOVE_ENCORE),
     LEVEL_UP_MOVE(29, MOVE_PLAY_ROUGH),
+    LEVEL_UP_MOVE(29, MOVE_TIDY_UP),
     LEVEL_UP_MOVE(33, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(37, MOVE_CHARM),
     LEVEL_UP_MOVE(41, MOVE_BEAT_UP),
@@ -21606,11 +21272,10 @@ static const struct LevelUpMove sCharcadetLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sArmarougeLevelUpLearnset[] = {
+static const struct LevelUpMove sArmarougeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_PSYSHOCK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
-    LEVEL_UP_MOVE( 1, MOVE_MYSTICAL_FIRE),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 8, MOVE_CLEAR_SMOG),
@@ -21620,6 +21285,7 @@ static const struct LevelUpMove sArmarougeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(28, MOVE_INCINERATE),
     LEVEL_UP_MOVE(32, MOVE_LAVA_PLUME),
+    LEVEL_UP_MOVE(32, MOVE_MYSTICAL_FIRE),
     LEVEL_UP_MOVE(37, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(42, MOVE_ALLY_SWITCH),
     LEVEL_UP_MOVE(48, MOVE_FLAMETHROWER),
@@ -21628,12 +21294,10 @@ static const struct LevelUpMove sArmarougeLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sCeruledgeLevelUpLearnset[] = {
+static const struct LevelUpMove sCeruledgeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SHADOW_CLAW),
-    LEVEL_UP_MOVE( 1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE( 1, MOVE_SHADOW_SNEAK),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
-    LEVEL_UP_MOVE( 1, MOVE_SOLAR_BLADE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
@@ -21644,11 +21308,13 @@ static const struct LevelUpMove sCeruledgeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(28, MOVE_INCINERATE),
     LEVEL_UP_MOVE(32, MOVE_LAVA_PLUME),
+    LEVEL_UP_MOVE(32, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(37, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(42, MOVE_ALLY_SWITCH),
     LEVEL_UP_MOVE(48, MOVE_BITTER_BLADE),
     LEVEL_UP_MOVE(56, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(62, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(62, MOVE_SOLAR_BLADE),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_CHARCADET
@@ -21671,10 +21337,9 @@ static const struct LevelUpMove sTadbulbLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBelliboltLevelUpLearnset[] = {
+static const struct LevelUpMove sBelliboltLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
-    LEVEL_UP_MOVE( 1, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE( 7, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(11, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(17, MOVE_CHARGE),
@@ -21682,6 +21347,7 @@ static const struct LevelUpMove sBelliboltLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(25, MOVE_FLAIL),
     LEVEL_UP_MOVE(32, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(32, MOVE_SLACK_OFF),
     LEVEL_UP_MOVE(36, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(40, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE(45, MOVE_SUCKER_PUNCH),
@@ -21894,12 +21560,12 @@ static const struct LevelUpMove sToedscruelLevelUpLearnset[] = {
 #endif //P_FAMILY_TOEDSCOOL
 
 #if P_FAMILY_KLAWF
-static const struct LevelUpMove sKlawfLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_VISE_GRIP),
+static const struct LevelUpMove sKlawfLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 6, MOVE_HARDEN),
     LEVEL_UP_MOVE( 9, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(13, MOVE_ROCK_TOMB),
+    LEVEL_UP_MOVE(13, MOVE_VISE_GRIP),
     LEVEL_UP_MOVE(17, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(21, MOVE_PROTECT),
     LEVEL_UP_MOVE(24, MOVE_ROCK_BLAST),
@@ -21931,11 +21597,10 @@ static const struct LevelUpMove sCapsakidLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sScovillainLevelUpLearnset[] = {
+static const struct LevelUpMove sScovillainLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_SPICY_EXTRACT),
     LEVEL_UP_MOVE( 0, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
     LEVEL_UP_MOVE( 4, MOVE_BITE),
     LEVEL_UP_MOVE(10, MOVE_GROWTH),
@@ -21943,6 +21608,7 @@ static const struct LevelUpMove sScovillainLevelUpLearnset[] = {
     LEVEL_UP_MOVE(17, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(21, MOVE_BULLET_SEED),
     LEVEL_UP_MOVE(24, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(24, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(28, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(33, MOVE_WORRY_SEED),
     LEVEL_UP_MOVE(38, MOVE_CRUNCH),
@@ -21968,15 +21634,15 @@ static const struct LevelUpMove sRellorLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sRabscaLevelUpLearnset[] = {
+static const struct LevelUpMove sRabscaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_REVIVAL_BLESSING),
     LEVEL_UP_MOVE( 1, MOVE_SAFEGUARD),
     LEVEL_UP_MOVE( 1, MOVE_PSYCH_UP),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE( 7, MOVE_STRUGGLE_BUG),
+    LEVEL_UP_MOVE( 7, MOVE_CONFUSION),
     LEVEL_UP_MOVE(11, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(15, MOVE_PSYBEAM),
     LEVEL_UP_MOVE(20, MOVE_BUG_BITE),
@@ -22007,11 +21673,10 @@ static const struct LevelUpMove sFlittleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sEspathraLevelUpLearnset[] = {
+static const struct LevelUpMove sEspathraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_LUMINA_CRASH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
-    LEVEL_UP_MOVE( 1, MOVE_DRILL_PECK),
     LEVEL_UP_MOVE( 1, MOVE_FEATHER_DANCE),
     LEVEL_UP_MOVE( 5, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 8, MOVE_BABY_DOLL_EYES),
@@ -22021,6 +21686,7 @@ static const struct LevelUpMove sEspathraLevelUpLearnset[] = {
     LEVEL_UP_MOVE(24, MOVE_PLUCK),
     LEVEL_UP_MOVE(29, MOVE_AGILITY),
     LEVEL_UP_MOVE(34, MOVE_UPROAR),
+    LEVEL_UP_MOVE(34, MOVE_DRILL_PECK),
     LEVEL_UP_MOVE(43, MOVE_DAZZLING_GLEAM),
     LEVEL_UP_MOVE(49, MOVE_PSYCHIC),
     LEVEL_UP_MOVE(54, MOVE_LAST_RESORT),
@@ -22127,13 +21793,13 @@ static const struct LevelUpMove sWugtrioLevelUpLearnset[] = {
 #endif //P_FAMILY_WIGLETT
 
 #if P_FAMILY_BOMBIRDIER
-static const struct LevelUpMove sBombirdierLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_WING_ATTACK),
+static const struct LevelUpMove sBombirdierLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 1, MOVE_MEMENTO),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 7, MOVE_THIEF),
+    LEVEL_UP_MOVE( 7, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE( 7, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(11, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(16, MOVE_WHIRLWIND),
     LEVEL_UP_MOVE(20, MOVE_PLUCK),
@@ -22166,9 +21832,8 @@ static const struct LevelUpMove sFinizenLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPalafinLevelUpLearnset[] = {
+static const struct LevelUpMove sPalafinLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_FLIP_TURN),
-    LEVEL_UP_MOVE( 1, MOVE_JET_PUNCH),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
@@ -22176,6 +21841,7 @@ static const struct LevelUpMove sPalafinLevelUpLearnset[] = {
     LEVEL_UP_MOVE(13, MOVE_AQUA_JET),
     LEVEL_UP_MOVE(17, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(21, MOVE_DIVE),
+    LEVEL_UP_MOVE(21, MOVE_JET_PUNCH),
     LEVEL_UP_MOVE(25, MOVE_CHARM),
     LEVEL_UP_MOVE(29, MOVE_ACROBATICS),
     LEVEL_UP_MOVE(34, MOVE_ENCORE),
@@ -22271,12 +21937,12 @@ static const struct LevelUpMove sOrthwormLevelUpLearnset[] = {
 #endif //P_FAMILY_ORTHWORM
 
 #if P_FAMILY_GLIMMET
-static const struct LevelUpMove sGlimmetLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
+static const struct LevelUpMove sGlimmetLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
-    LEVEL_UP_MOVE( 1, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE( 7, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE(11, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(11, MOVE_ROCK_THROW),
+    LEVEL_UP_MOVE(11, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE(15, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(18, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(22, MOVE_VENOSHOCK),
@@ -22289,15 +21955,15 @@ static const struct LevelUpMove sGlimmetLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sGlimmoraLevelUpLearnset[] = {
+static const struct LevelUpMove sGlimmoraLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_MORTAL_SPIN),
-    LEVEL_UP_MOVE( 1, MOVE_SMACK_DOWN),
     LEVEL_UP_MOVE( 1, MOVE_SPIKY_SHIELD),
     LEVEL_UP_MOVE( 1, MOVE_TOXIC_SPIKES),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE(11, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(11, MOVE_SMACK_DOWN),
+    LEVEL_UP_MOVE(11, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(15, MOVE_ROCK_POLISH),
     LEVEL_UP_MOVE(18, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(22, MOVE_VENOSHOCK),
@@ -22474,8 +22140,7 @@ static const struct LevelUpMove sTatsugiriLevelUpLearnset[] = {
 #endif //P_FAMILY_TATSUGIRI
 
 #if P_FAMILY_GREAT_TUSK
-static const struct LevelUpMove sGreatTuskLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
+static const struct LevelUpMove sGreatTuskLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_ROLLOUT),
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
@@ -22483,6 +22148,7 @@ static const struct LevelUpMove sGreatTuskLevelUpLearnset[] = {
     LEVEL_UP_MOVE(14, MOVE_TAUNT),
     LEVEL_UP_MOVE(21, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(28, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(28, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(35, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE(42, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE(49, MOVE_EARTHQUAKE),
@@ -22497,14 +22163,14 @@ static const struct LevelUpMove sGreatTuskLevelUpLearnset[] = {
 #endif //P_FAMILY_GREAT_TUSK
 
 #if P_FAMILY_SCREAM_TAIL
-static const struct LevelUpMove sScreamTailLevelUpLearnset[] = {
+static const struct LevelUpMove sScreamTailLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_SING),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE( 7, MOVE_HOWL),
     LEVEL_UP_MOVE(14, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(21, MOVE_BITE),
+    LEVEL_UP_MOVE(21, MOVE_SING),
     LEVEL_UP_MOVE(28, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(35, MOVE_REST),
     LEVEL_UP_MOVE(42, MOVE_PLAY_ROUGH),
@@ -22520,15 +22186,15 @@ static const struct LevelUpMove sScreamTailLevelUpLearnset[] = {
 #endif //P_FAMILY_SCREAM_TAIL
 
 #if P_FAMILY_BRUTE_BONNET
-static const struct LevelUpMove sBruteBonnetLevelUpLearnset[] = {
+static const struct LevelUpMove sBruteBonnetLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
-    LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 7, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(14, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(21, MOVE_SYNTHESIS),
     LEVEL_UP_MOVE(28, MOVE_CLEAR_SMOG),
+    LEVEL_UP_MOVE(28, MOVE_GROWTH),
     LEVEL_UP_MOVE(35, MOVE_PAYBACK),
     LEVEL_UP_MOVE(42, MOVE_THRASH),
     LEVEL_UP_MOVE(49, MOVE_GIGA_DRAIN),
@@ -22565,15 +22231,15 @@ static const struct LevelUpMove sFlutterManeLevelUpLearnset[] = {
 #endif //P_FAMILY_FLUTTER_MANE
 
 #if P_FAMILY_SLITHER_WING
-static const struct LevelUpMove sSlitherWingLevelUpLearnset[] = {
+static const struct LevelUpMove sSlitherWingLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
-    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
     LEVEL_UP_MOVE( 7, MOVE_POISON_POWDER),
     LEVEL_UP_MOVE( 7, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(14, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(21, MOVE_STOMP),
+    LEVEL_UP_MOVE(21, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(28, MOVE_LOW_SWEEP),
     LEVEL_UP_MOVE(35, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(42, MOVE_LUNGE),
@@ -22589,13 +22255,13 @@ static const struct LevelUpMove sSlitherWingLevelUpLearnset[] = {
 #endif //P_FAMILY_SLITHER_WING
 
 #if P_FAMILY_SANDY_SHOCKS
-static const struct LevelUpMove sSandyShocksLevelUpLearnset[] = {
+static const struct LevelUpMove sSandyShocksLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 7, MOVE_SPARK),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(14, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(21, MOVE_CHARGE_BEAM),
     LEVEL_UP_MOVE(28, MOVE_TRI_ATTACK),
@@ -22613,14 +22279,14 @@ static const struct LevelUpMove sSandyShocksLevelUpLearnset[] = {
 #endif //P_FAMILY_SANDY_SHOCKS
 
 #if P_FAMILY_IRON_TREADS
-static const struct LevelUpMove sIronTreadsLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
+static const struct LevelUpMove sIronTreadsLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE( 1, MOVE_ROLLOUT),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 7, MOVE_BULLDOZE),
     LEVEL_UP_MOVE(21, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(28, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(28, MOVE_HORN_ATTACK),
     LEVEL_UP_MOVE(35, MOVE_STOMPING_TANTRUM),
     LEVEL_UP_MOVE(42, MOVE_KNOCK_OFF),
     LEVEL_UP_MOVE(49, MOVE_EARTHQUAKE),
@@ -22680,17 +22346,17 @@ static const struct LevelUpMove sIronHandsLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_HANDS
 
 #if P_FAMILY_IRON_JUGULIS
-static const struct LevelUpMove sIronJugulisLevelUpLearnset[] = {
+static const struct LevelUpMove sIronJugulisLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_WORK_UP),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE( 1, MOVE_TRI_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE( 7, MOVE_ROAR),
     LEVEL_UP_MOVE(14, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(14, MOVE_WORK_UP),
+    LEVEL_UP_MOVE(14, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE(21, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(28, MOVE_SNARL),
     LEVEL_UP_MOVE(35, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(35, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(42, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(56, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(63, MOVE_KNOCK_OFF),
@@ -22727,20 +22393,20 @@ static const struct LevelUpMove sIronMothLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_MOTH
 
 #if P_FAMILY_IRON_THORNS
-static const struct LevelUpMove sIronThornsLevelUpLearnset[] = {
+static const struct LevelUpMove sIronThornsLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_ICE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE( 1, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE( 7, MOVE_SCREECH),
     LEVEL_UP_MOVE(21, MOVE_ROCK_TOMB),
+    LEVEL_UP_MOVE(21, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(28, MOVE_BITE),
     LEVEL_UP_MOVE(35, MOVE_CHARGE),
     LEVEL_UP_MOVE(42, MOVE_ROCK_SLIDE),
+    LEVEL_UP_MOVE(42, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(42, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(42, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(49, MOVE_SANDSTORM),
     LEVEL_UP_MOVE(56, MOVE_WILD_CHARGE),
+    LEVEL_UP_MOVE(56, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(63, MOVE_PIN_MISSILE),
     LEVEL_UP_MOVE(70, MOVE_EARTHQUAKE),
     LEVEL_UP_MOVE(77, MOVE_STEALTH_ROCK),
@@ -22751,12 +22417,12 @@ static const struct LevelUpMove sIronThornsLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_THORNS
 
 #if P_FAMILY_FRIGIBAX
-static const struct LevelUpMove sFrigibaxLevelUpLearnset[] = {
+static const struct LevelUpMove sFrigibaxLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE( 6, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(12, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(12, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(18, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(24, MOVE_BITE),
     LEVEL_UP_MOVE(29, MOVE_ICE_FANG),
@@ -22768,12 +22434,12 @@ static const struct LevelUpMove sFrigibaxLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sArctibaxLevelUpLearnset[] = {
+static const struct LevelUpMove sArctibaxLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE( 6, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(12, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(12, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(18, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(24, MOVE_BITE),
     LEVEL_UP_MOVE(29, MOVE_ICE_FANG),
@@ -22784,16 +22450,16 @@ static const struct LevelUpMove sArctibaxLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sBaxcaliburLevelUpLearnset[] = {
+static const struct LevelUpMove sBaxcaliburLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_GLAIVE_RUSH),
     LEVEL_UP_MOVE( 1, MOVE_SNOWSCAPE),
-    LEVEL_UP_MOVE( 1, MOVE_BREAKING_SWIPE),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 6, MOVE_ICY_WIND),
     LEVEL_UP_MOVE(12, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(12, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(12, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(18, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(24, MOVE_BITE),
     LEVEL_UP_MOVE(29, MOVE_ICE_FANG),
@@ -22929,19 +22595,19 @@ static const struct LevelUpMove sChiYuLevelUpLearnset[] = {
 #endif //P_FAMILY_CHI_YU
 
 #if P_FAMILY_ROARING_MOON
-static const struct LevelUpMove sRoaringMoonLevelUpLearnset[] = {
+static const struct LevelUpMove sRoaringMoonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
-    LEVEL_UP_MOVE( 1, MOVE_JAW_LOCK),
-    LEVEL_UP_MOVE( 1, MOVE_BREAKING_SWIPE),
     LEVEL_UP_MOVE( 1, MOVE_SCALE_SHOT),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE( 7, MOVE_INCINERATE),
+    LEVEL_UP_MOVE( 7, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE( 7, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE( 7, MOVE_BITE),
     LEVEL_UP_MOVE(14, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(21, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(28, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(28, MOVE_JAW_LOCK),
     LEVEL_UP_MOVE(35, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(42, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(49, MOVE_NIGHT_SLASH),
@@ -22981,11 +22647,11 @@ static const struct LevelUpMove sIronValiantLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_VALIANT
 
 #if P_FAMILY_KORAIDON
-static const struct LevelUpMove sKoraidonLevelUpLearnset[] = {
+static const struct LevelUpMove sKoraidonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
-    LEVEL_UP_MOVE( 1, MOVE_BREAKING_SWIPE),
     LEVEL_UP_MOVE( 7, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(14, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(14, MOVE_BREAKING_SWIPE),
     LEVEL_UP_MOVE(21, MOVE_DRAIN_PUNCH),
     LEVEL_UP_MOVE(28, MOVE_BRICK_BREAK),
     LEVEL_UP_MOVE(35, MOVE_AGILITY),
@@ -23003,11 +22669,11 @@ static const struct LevelUpMove sKoraidonLevelUpLearnset[] = {
 #endif //P_FAMILY_KORAIDON
 
 #if P_FAMILY_MIRAIDON
-static const struct LevelUpMove sMiraidonLevelUpLearnset[] = {
+static const struct LevelUpMove sMiraidonLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE( 1, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 7, MOVE_SHOCK_WAVE),
+    LEVEL_UP_MOVE( 7, MOVE_DRAGON_BREATH),
     LEVEL_UP_MOVE(14, MOVE_CHARGE),
     LEVEL_UP_MOVE(21, MOVE_PARABOLIC_CHARGE),
     LEVEL_UP_MOVE(28, MOVE_DISCHARGE),
@@ -23025,14 +22691,14 @@ static const struct LevelUpMove sMiraidonLevelUpLearnset[] = {
 #endif //P_FAMILY_MIRAIDON
 
 #if P_FAMILY_WALKING_WAKE
-static const struct LevelUpMove sWalkingWakeLevelUpLearnset[] = {
+static const struct LevelUpMove sWalkingWakeLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
-    LEVEL_UP_MOVE( 1, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ROAR),
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
     LEVEL_UP_MOVE( 1, MOVE_AQUA_JET),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
+    LEVEL_UP_MOVE( 7, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(14, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(21, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(28, MOVE_DRAGON_BREATH),
@@ -23048,14 +22714,14 @@ static const struct LevelUpMove sWalkingWakeLevelUpLearnset[] = {
 #endif //P_FAMILY_WALKING_WAKE
 
 #if P_FAMILY_IRON_LEAVES
-static const struct LevelUpMove sIronLeavesLevelUpLearnset[] = {
+static const struct LevelUpMove sIronLeavesLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_QUASH),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_HELPING_HAND),
-    LEVEL_UP_MOVE( 1, MOVE_WORK_UP),
     LEVEL_UP_MOVE( 7, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE( 7, MOVE_WORK_UP),
     LEVEL_UP_MOVE(14, MOVE_RETALIATE),
     LEVEL_UP_MOVE(21, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(28, MOVE_NIGHT_SLASH),
@@ -23073,13 +22739,13 @@ static const struct LevelUpMove sIronLeavesLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_LEAVES
 
 #if P_FAMILY_POLTCHAGEIST
-static const struct LevelUpMove sPoltchageistLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
+static const struct LevelUpMove sPoltchageistLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 6, MOVE_ABSORB),
     LEVEL_UP_MOVE(12, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(18, MOVE_FOUL_PLAY),
+    LEVEL_UP_MOVE(18, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(24, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(30, MOVE_HEX),
     LEVEL_UP_MOVE(36, MOVE_RAGE_POWDER),
@@ -23090,14 +22756,14 @@ static const struct LevelUpMove sPoltchageistLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sSinistchaLevelUpLearnset[] = {
+static const struct LevelUpMove sSinistchaLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 0, MOVE_MATCHA_GOTCHA),
-    LEVEL_UP_MOVE( 1, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 6, MOVE_ABSORB),
     LEVEL_UP_MOVE(12, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(18, MOVE_FOUL_PLAY),
+    LEVEL_UP_MOVE(18, MOVE_STUN_SPORE),
     LEVEL_UP_MOVE(24, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(30, MOVE_HEX),
     LEVEL_UP_MOVE(36, MOVE_RAGE_POWDER),
@@ -23110,15 +22776,15 @@ static const struct LevelUpMove sSinistchaLevelUpLearnset[] = {
 #endif //P_FAMILY_POLTCHAGEIST
 
 #if P_FAMILY_OKIDOGI
-static const struct LevelUpMove sOkidogiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_BITE),
+static const struct LevelUpMove sOkidogiLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_BULK_UP),
     LEVEL_UP_MOVE( 8, MOVE_HOWL),
     LEVEL_UP_MOVE(16, MOVE_POISON_FANG),
     LEVEL_UP_MOVE(24, MOVE_FORCE_PALM),
+    LEVEL_UP_MOVE(24, MOVE_BITE),
     LEVEL_UP_MOVE(32, MOVE_COUNTER),
     LEVEL_UP_MOVE(40, MOVE_POISON_JAB),
+    LEVEL_UP_MOVE(40, MOVE_BULK_UP),
     LEVEL_UP_MOVE(48, MOVE_BRUTAL_SWING),
     LEVEL_UP_MOVE(56, MOVE_CRUNCH),
     LEVEL_UP_MOVE(64, MOVE_SUPERPOWER),
@@ -23128,13 +22794,13 @@ static const struct LevelUpMove sOkidogiLevelUpLearnset[] = {
 #endif //P_FAMILY_OKIDOGI
 
 #if P_FAMILY_MUNKIDORI
-static const struct LevelUpMove sMunkidoriLevelUpLearnset[] = {
+static const struct LevelUpMove sMunkidoriLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE( 1, MOVE_FLATTER),
     LEVEL_UP_MOVE( 8, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(16, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(16, MOVE_CONFUSION),
     LEVEL_UP_MOVE(24, MOVE_CLEAR_SMOG),
     LEVEL_UP_MOVE(32, MOVE_POISON_JAB),
     LEVEL_UP_MOVE(40, MOVE_PSYCHIC),
@@ -23167,18 +22833,18 @@ static const struct LevelUpMove sFezandipitiLevelUpLearnset[] = {
 #endif //P_FAMILY_FEZANDIPITI
 
 #if P_FAMILY_OGERPON
-static const struct LevelUpMove sOgerponLevelUpLearnset[] = {
+static const struct LevelUpMove sOgerponLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE( 1, MOVE_COUNTER),
-    LEVEL_UP_MOVE( 1, MOVE_RETALIATE),
-    LEVEL_UP_MOVE( 1, MOVE_HORN_LEECH),
-    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE( 6, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(12, MOVE_GROWTH),
     LEVEL_UP_MOVE(18, MOVE_SLAM),
+    LEVEL_UP_MOVE(18, MOVE_RETALIATE),
+    LEVEL_UP_MOVE(18, MOVE_HORN_LEECH),
+    LEVEL_UP_MOVE(18, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(24, MOVE_LOW_SWEEP),
     LEVEL_UP_MOVE(30, MOVE_IVY_CUDGEL),
     LEVEL_UP_MOVE(36, MOVE_THROAT_CHOP),
@@ -23192,15 +22858,15 @@ static const struct LevelUpMove sOgerponLevelUpLearnset[] = {
 #endif
 
 #if P_FAMILY_GOUGING_FIRE
-static const struct LevelUpMove sGougingFireLevelUpLearnset[] = {
+static const struct LevelUpMove sGougingFireLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_KICK),
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
     LEVEL_UP_MOVE( 1, MOVE_NOBLE_ROAR),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_INCINERATE),
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE( 7, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE( 7, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE( 7, MOVE_STOMP),
+    LEVEL_UP_MOVE( 7, MOVE_INCINERATE),
     LEVEL_UP_MOVE(14, MOVE_HOWL),
     LEVEL_UP_MOVE(21, MOVE_BITE),
     LEVEL_UP_MOVE(28, MOVE_DRAGON_CLAW),
@@ -23218,16 +22884,16 @@ static const struct LevelUpMove sGougingFireLevelUpLearnset[] = {
 #endif //P_FAMILY_GOUGING_FIRE
 
 #if P_FAMILY_RAGING_BOLT
-static const struct LevelUpMove sRagingBoltLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ANCIENT_POWER),
+static const struct LevelUpMove sRagingBoltLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TWISTER),
     LEVEL_UP_MOVE( 1, MOVE_SUNNY_DAY),
-    LEVEL_UP_MOVE( 1, MOVE_SHOCK_WAVE),
-    LEVEL_UP_MOVE( 1, MOVE_STOMP),
     LEVEL_UP_MOVE( 7, MOVE_CHARGE),
     LEVEL_UP_MOVE(14, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(14, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(14, MOVE_SHOCK_WAVE),
     LEVEL_UP_MOVE(21, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE(28, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(28, MOVE_STOMP),
     LEVEL_UP_MOVE(35, MOVE_DRAGON_TAIL),
     LEVEL_UP_MOVE(42, MOVE_CALM_MIND),
     LEVEL_UP_MOVE(49, MOVE_THUNDERCLAP),
@@ -23242,13 +22908,13 @@ static const struct LevelUpMove sRagingBoltLevelUpLearnset[] = {
 #endif //P_FAMILY_RAGING_BOLT
 
 #if P_FAMILY_IRON_BOULDER
-static const struct LevelUpMove sIronBoulderLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_HORN_ATTACK),
+static const struct LevelUpMove sIronBoulderLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE( 7, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(14, MOVE_SLASH),
+    LEVEL_UP_MOVE(14, MOVE_HORN_ATTACK),
+    LEVEL_UP_MOVE(14, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE(21, MOVE_AGILITY),
     LEVEL_UP_MOVE(28, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(35, MOVE_COUNTER),
@@ -23265,12 +22931,12 @@ static const struct LevelUpMove sIronBoulderLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_BOULDER
 
 #if P_FAMILY_IRON_CROWN
-static const struct LevelUpMove sIronCrownLevelUpLearnset[] = {
+static const struct LevelUpMove sIronCrownLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_ELECTRIC_TERRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 7, MOVE_SMART_STRIKE),
+    LEVEL_UP_MOVE( 7, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 7, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(14, MOVE_SLASH),
     LEVEL_UP_MOVE(21, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(28, MOVE_PSYSHOCK),
@@ -23288,14 +22954,14 @@ static const struct LevelUpMove sIronCrownLevelUpLearnset[] = {
 #endif //P_FAMILY_IRON_CROWN
 
 #if P_FAMILY_TERAPAGOS
-static const struct LevelUpMove sTerapagosLevelUpLearnset[] = {
+static const struct LevelUpMove sTerapagosLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_WITHDRAW),
-    LEVEL_UP_MOVE( 1, MOVE_TRI_ATTACK),
-    LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(10, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(10, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
     LEVEL_UP_MOVE(30, MOVE_PROTECT),
     LEVEL_UP_MOVE(40, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(40, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(50, MOVE_HEAVY_SLAM),
     LEVEL_UP_MOVE(60, MOVE_TERA_STARSTORM),
     LEVEL_UP_MOVE(70, MOVE_DOUBLE_EDGE),
