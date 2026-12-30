@@ -56,6 +56,7 @@
 #define OWE_SPAWN_HEIGHT_RADIUS         (OWE_SPAWN_HEIGHT_TOTAL - 1) / 2    // Distance from center to top/bottom edge (not including center).
 
 #define OWE_SPAWN_TIME_REPLACEMENT      240 // The number of frames before an existing spawn will be replaced with a new one (requires WE_OWE_SPAWN_REPLACEMENT).
+#define JADE_OWE_SPAWN_TIME_REPLACEMENT 600 // Project Jade (S-7): outside the Littleroot park the oldest spawn is replaced after 10 s
 #define OWE_SPAWN_TIME_LURE             0
 #define OWE_SPAWN_TIME_MINIMUM          30  // The minimum value the spawn wait time can be reset to. Prevents spawn attempts every frame.
 #define OWE_SPAWN_TIME_PER_ACTIVE       30  // The number of frames that will be added to the countdown per currently active spawn.
@@ -1245,7 +1246,7 @@ static void SetNewOWESpawnCountdown(void)
     u32 numActive = GetNumberOfActiveOWEs(OWE_GENERATED);
 
     if (UseSpawnReplacementOWE() && numActive >= OWE_SPAWNS_MAX)
-        sOWESpawnCountdown = OWE_SPAWN_TIME_REPLACEMENT;
+        sOWESpawnCountdown = JadePark_IsParkMap() ? OWE_SPAWN_TIME_REPLACEMENT : JADE_OWE_SPAWN_TIME_REPLACEMENT;
     else if (LURE_STEP_COUNT && numActive < OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
     else
