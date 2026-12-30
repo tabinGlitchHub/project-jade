@@ -592,6 +592,12 @@ def cmd_build(a):
         wsl(f"cd {WSL_SRC} && make -j{jobs} {flags}")
         OUT_DIR.mkdir(exist_ok=True)
         out_win = win_to_wsl(OUT_DIR)
+        if a.release:
+            # Project Jade (user 2026-12-31): the ROM to play has no debug menus (DISABLED_ON_RELEASE in
+            # include/config/debug.h); out/project-jade.gba stays the dev build that the play/shot boots use.
+            wsl(f"cp {WSL_SRC}/pokeemerald-release.gba {out_win}/project-jade-release.gba")
+            print(f"ROM: {OUT_DIR / 'project-jade-release.gba'} (release: no debug menus)")
+            return
         wsl(f"cp {WSL_SRC}/pokeemerald.gba {out_win}/project-jade.gba && "
             f"cp {WSL_SRC}/pokeemerald.elf {out_win}/project-jade.elf && "
             f"(cp {WSL_SRC}/pokeemerald.map {out_win}/project-jade.map 2>/dev/null || true)")
@@ -1384,7 +1390,7 @@ def main():
 
     p = sub.add_parser("build", help="build the ROM in WSL")
     p.add_argument("--clean", action="store_true")
-    p.add_argument("--release", action="store_true", help="optimized release build (LTO)")
+    p.add_argument("--release", action="store_true", help="the ROM to play: release build (LTO), no debug menus -> out/project-jade-release.gba")
     p.add_argument("--no-dump", action="store_true", help="skip refreshing gamedata.json")
     p.add_argument("-j", "--jobs", type=int)
     p.set_defaults(fn=cmd_build)
