@@ -11,7 +11,10 @@
 #include "safari_zone.h"
 #include "script_pokemon_util.h"
 #include "wild_encounter_ow.h"
+#include "event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/map_event_ids.h"
+#include "constants/vars.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/region_map_sections.h"
@@ -355,8 +358,9 @@ static const struct WarpEvent *FindWarpTo(const struct MapHeader *header, u32 ma
 }
 
 // The entrance (user, 2026-12-14): a house the user painted west of Littleroot, on its own 6x20 map joined to
-// Littleroot's west edge. Its door (3,12) leads into the park beside the gate, on (14,6); walking right into the
-// park's open gate (15,6) leads back out of the house door. Littleroot has no gate or warp to the park any more.
+// Littleroot's west edge. Its door (3,12) leads into the park, out of the park's own red-roofed house door (18,6)
+// (user, 2026-12-30: the old gate hut didn't look like a house); walking into that door leads back out of the
+// entrance's. Littleroot has no gate or warp to the park any more.
 TEST("Park entrance: Littleroot's west edge joins the entrance map, with no gate of its own")
 {
     const struct MapHeader *town = GetHeader(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN));
@@ -382,46 +386,142 @@ TEST("Park entrance: Littleroot's west edge joins the entrance map, with no gate
             EXPECT_EQ(UNPACK_COLLISION(GetBlock(town, x, y)), 0);
 }
 
-TEST("Park entrance: the house door and the park's gate lead to each other")
+TEST("Park entrance: the house door and the park's house door lead to each other")
 {
     const struct MapHeader *entrance = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE));
     const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
-    const struct WarpEvent *door, *arrive, *gate;
+    const struct WarpEvent *door, *arrive, *exit;
 
     door = FindWarpTo(entrance, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), 3, 12);
     ASSUME(door != NULL);
     EXPECT_EQ(GetBehavior(entrance, 3, 12), MB_ANIMATED_DOOR);
     EXPECT_EQ(UNPACK_COLLISION(GetBlock(entrance, 3, 13)), 0);   // the step out of the door
 
-    // Arriving through the house door, the player appears on (14,6) and doesn't move: a door tile there would
-    // walk them on, up into the gate building.
+    // Arriving through the entrance's door, the player comes out of the park house's door and steps down.
     ASSUME(door->warpId < park->events->warpCount);
     arrive = &park->events->warps[door->warpId];
-    EXPECT_EQ(arrive->x, 14);
+    EXPECT_EQ(arrive->x, 18);
     EXPECT_EQ(arrive->y, 6);
-    EXPECT_EQ(GetBehavior(park, 14, 6), MB_NORMAL);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 14, 6)), 0);
-    EXPECT(!IsObjectAt(park, 14, 6));
+    EXPECT_EQ(GetBehavior(park, 18, 6), MB_ANIMATED_DOOR);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 18, 7)), 0);
+    EXPECT(!IsObjectAt(park, 18, 7));
 
-    gate = FindWarpTo(park, MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE), 15, 6);
-    ASSUME(gate != NULL);
-    EXPECT_EQ(GetBehavior(park, 15, 6), MB_NON_ANIMATED_DOOR);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(park, 15, 6)), 0);
-    ASSUME(gate->warpId < entrance->events->warpCount);
-    EXPECT(&entrance->events->warps[gate->warpId] == door);
+    exit = FindWarpTo(park, MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE), 18, 6);
+    ASSUME(exit != NULL);
+    ASSUME(exit->warpId < entrance->events->warpCount);
+    EXPECT(&entrance->events->warps[exit->warpId] == door);
 }
 
-TEST("Park gate: the rest of the park's gate building is solid")
+TEST("Park house: the rest of the park's house is solid, the attendant beside its path")
 {
     const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
     s32 x, y;
 
     for (y = 3; y <= 6; y++)
     {
-        for (x = 15; x <= 17; x++)
+        for (x = 16; x <= 20; x++)
         {
-            if (x != 15 || y != 6)
+            if (x != 18 || y != 6)
                 EXPECT_NE(UNPACK_COLLISION(GetBlock(park, x, y)), 0);
         }
     }
+    EXPECT(IsObjectAt(park, 19, 7));
+}
+
+// Outside a Nuzlocke run the park is where the party comes out to play (N-12, user 2026-12-30).
+static void MakePlayParty(void)
+{
+    u32 isEgg = TRUE, hp = 0;
+
+    FlagClear(FLAG_JADE_NUZLOCKE); // other tests of this file leave it set
+    ClearParty();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_TREECKO, 10, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_ZIGZAGOON, 10, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    CreateMon(&gParties[B_TRAINER_PLAYER][2], SPECIES_WURMPLE, 10, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    CreateMon(&gParties[B_TRAINER_PLAYER][3], SPECIES_PIKACHU, 5, 0, OTID_STRUCT_RANDOM_NO_SHINY);
+    SetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_IS_EGG, &isEgg);
+    for (u32 slot = 0; slot < 4; slot++) // CreateMon leaves the stats, and so the HP, at 0
+        CalculateMonStats(&gParties[B_TRAINER_PLAYER][slot]);
+    SetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_HP, &hp);      // fainted: stays in its ball
+    CalculatePlayerPartyCount();
+}
+
+TEST("Park play: outside a Nuzlocke run the party's Pokémon come out, once a day +10 friendship")
+{
+    u32 friendship = 100;
+
+    MakePlayParty();
+    for (u32 slot = 0; slot < 4; slot++)
+        SetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_FRIENDSHIP, &friendship);
+    FlagClear(FLAG_DAILY_JADE_PARK_PLAY);
+    EXPECT(JadePark_IsPlayPark());
+    EXPECT(!FlagGet(FLAG_DAILY_JADE_PARK_PLAY));
+
+    JadePark_SetupPlay();
+    EXPECT(!FlagGet(FLAG_TEMP_11));
+    EXPECT(FlagGet(FLAG_DAILY_JADE_PARK_PLAY));
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT(FlagGet(FLAG_TEMP_HIDE_FOLLOWER));
+    EXPECT(!FlagGet(FLAG_TEMP_11));
+    EXPECT(!FlagGet(FLAG_TEMP_12));
+    EXPECT(FlagGet(FLAG_TEMP_13)); // fainted
+    EXPECT(FlagGet(FLAG_TEMP_14)); // egg
+    EXPECT(FlagGet(FLAG_TEMP_15)); // empty
+    EXPECT(FlagGet(FLAG_TEMP_16));
+    EXPECT_EQ(VarGet(VAR_OBJ_GFX_ID_0), GetGraphicsIdForMon(SPECIES_TREECKO, FALSE, GetMonGender(&gParties[B_TRAINER_PLAYER][0]) == MON_FEMALE));
+    EXPECT_EQ(VarGet(VAR_OBJ_GFX_ID_1), GetGraphicsIdForMon(SPECIES_ZIGZAGOON, FALSE, GetMonGender(&gParties[B_TRAINER_PLAYER][1]) == MON_FEMALE));
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP), 110);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_FRIENDSHIP), 110);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_FRIENDSHIP), 100);
+
+    // the same day again: they come out, no more friendship
+    JadePark_SetupPlay();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT(!FlagGet(FLAG_TEMP_11));
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP), 110);
+}
+
+TEST("Park play: in a Nuzlocke run the party stays in its balls")
+{
+    u32 friendship = 100;
+
+    MakePlayParty();
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP, &friendship);
+    FlagClear(FLAG_DAILY_JADE_PARK_PLAY);
+    FlagSet(FLAG_JADE_NUZLOCKE);
+    EXPECT(!JadePark_IsPlayPark());
+
+    JadePark_SetupPlay();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT(!FlagGet(FLAG_TEMP_HIDE_FOLLOWER));
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        EXPECT(FlagGet(FLAG_TEMP_11 + slot));
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP), 100);
+}
+
+TEST("Park play: talking to a party Pokémon gives it +2 friendship, up to the most")
+{
+    u32 friendship = 254;
+
+    MakePlayParty();
+    SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_FRIENDSHIP, &friendship);
+    gSpecialVar_LastTalked = LOCALID_LITTLEROOT_PARK_MON_1;
+    JadePark_PrepareTalk(NULL);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_FRIENDSHIP), MAX_FRIENDSHIP);
+    EXPECT_EQ(gSpecialVar_0x8005, SPECIES_ZIGZAGOON);
+    EXPECT(JadePark_GetTalkMon() == &gParties[B_TRAINER_PLAYER][1]);
+    EXPECT(JadePark_GetTalkEndScript() == LittlerootPark_EventScript_PartyMonEnd);
+    JadePark_EndTalk();
+    EXPECT(JadePark_GetTalkMon() == NULL);
+    EXPECT(JadePark_GetTalkEndScript() == NULL);
+
+    friendship = 50;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP, &friendship);
+    gSpecialVar_LastTalked = LOCALID_LITTLEROOT_PARK_MON_0;
+    JadePark_PrepareTalk(NULL);
+    JadePark_EndTalk();
+    JadePark_PrepareTalk(NULL);
+    JadePark_EndTalk();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP), 54);
+    EXPECT_EQ(JadePark_GetPlaySlot(LOCALID_LITTLEROOT_PARK_ATTENDANT), PARTY_SIZE);
 }

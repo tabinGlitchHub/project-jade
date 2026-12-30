@@ -639,6 +639,9 @@ gSpecials::
 	@ Project Jade, goal 5b: the Littleroot park (src/jade_park.c)
 	def_special JadePark_IsOpen
 	def_special JadePark_ClearSpawns
+	def_special JadePark_IsPlayPark
+	def_special JadePark_SetupPlay
+	def_special JadePark_EndTalk
 	@ Project Jade (G10-d): the rogue Zorua arc, meeting 2 (src/jade_rogue.c)
 	def_special JadeRogue_SetCatchHeldItem
 	def_special JadeRogue_ClearCatchHeldItem

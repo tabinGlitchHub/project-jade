@@ -14,6 +14,12 @@
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "jade_size.h"
+#include "script.h"
+#include "string_util.h"
+#include "constants/map_event_ids.h"
+#include "constants/vars.h"
+
+void GetFollowerAction(struct ScriptContext *ctx); // event_object_movement.c, the getfolloweraction command
 
 // Project Jade, goal 5b: the Littleroot park (jade/docs/design/NUZLOCKE.md §5, flows/20-run-lifecycle.md C).
 //
@@ -31,6 +37,9 @@
 EWRAM_DATA static bool8 sParkBattle = FALSE;
 EWRAM_DATA static u8 sParkBattleEntry = 0; // read only while sParkBattle
 EWRAM_DATA static u8 sSpawnEntry[OWE_SPAWNS_MAX] = {0}; // the park entry each generated OWE slot shows
+EWRAM_DATA static u8 sTalkSlot = 0;     // the party slot of the park Pokémon being talked to + 1, 0 = none
+EWRAM_DATA static u8 sTalkObject = 0;   // its object event
+EWRAM_DATA static u8 sTalkLocalId = 0;  // its own local id, given back by JadePark_EndTalk
 
 bool32 JadePark_IsOpen(void)
 {
@@ -193,6 +202,122 @@ void JadePark_EndBattle(void)
     }
     sParkBattle = FALSE;
     sParkBattleEntry = JADE_PARK_NO_ENTRY;
+}
+
+// --- Outside a Nuzlocke run: the party comes out to play (N-12) ---
+
+bool32 JadePark_IsPlayPark(void)
+{
+    return !JadeRun_IsNuzlocke();
+}
+
+u32 JadePark_GetPlaySlot(u32 localId)
+{
+    if (localId >= LOCALID_LITTLEROOT_PARK_MON_0 && localId < LOCALID_LITTLEROOT_PARK_MON_0 + PARTY_SIZE)
+        return localId - LOCALID_LITTLEROOT_PARK_MON_0;
+    return PARTY_SIZE;
+}
+
+// A Pokémon that would come out of its ball: no egg, not fainted.
+static bool32 ComesOut(struct Pokemon *mon)
+{
+    return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
+        && GetMonData(mon, MON_DATA_HP) != 0;
+}
+
+static void AddFriendship(struct Pokemon *mon, u32 amount)
+{
+    u32 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP) + amount;
+
+    if (friendship > MAX_FRIENDSHIP)
+        friendship = MAX_FRIENDSHIP;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+}
+
+void JadePark_SetupPlay(void)
+{
+    bool32 play = JadePark_IsPlayPark();
+    u32 shown = 0;
+
+    sTalkSlot = 0;
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+
+        if (play && ComesOut(mon))
+        {
+            u32 species = GetMonData(mon, MON_DATA_SPECIES);
+            VarSet(VAR_OBJ_GFX_ID_0 + slot, GetGraphicsIdForMon(species, IsMonShiny(mon), GetMonGender(mon) == MON_FEMALE));
+            FlagClear(FLAG_TEMP_11 + slot);
+            shown++;
+        }
+        else
+        {
+            FlagSet(FLAG_TEMP_11 + slot);
+        }
+    }
+    gSpecialVar_Result = FALSE;
+    if (!play)
+        return;
+    FlagSet(FLAG_TEMP_HIDE_FOLLOWER); // the lead is out with the others
+    if (shown != 0 && !FlagGet(FLAG_DAILY_JADE_PARK_PLAY))
+    {
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            if (ComesOut(&gParties[B_TRAINER_PLAYER][slot]))
+                AddFriendship(&gParties[B_TRAINER_PLAYER][slot], JADE_PARK_PLAY_FRIENDSHIP);
+        }
+        FlagSet(FLAG_DAILY_JADE_PARK_PLAY);
+        gSpecialVar_Result = TRUE;
+    }
+}
+
+void JadePark_PrepareTalk(struct ScriptContext *ctx)
+{
+    u32 slot = JadePark_GetPlaySlot(gSpecialVar_LastTalked);
+    struct Pokemon *mon;
+
+    sTalkSlot = 0;
+    if (slot >= PARTY_SIZE)
+        return;
+    mon = &gParties[B_TRAINER_PLAYER][slot];
+    AddFriendship(mon, JADE_PARK_TALK_FRIENDSHIP);
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    gSpecialVar_0x8005 = GetMonData(mon, MON_DATA_SPECIES);
+    sTalkSlot = slot + 1;
+}
+
+void JadePark_TalkAction(struct ScriptContext *ctx)
+{
+    u32 objectId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (sTalkSlot == 0 || objectId >= OBJECT_EVENTS_COUNT || GetFollowerObject() != NULL)
+    {
+        sTalkSlot = 0;
+        return;
+    }
+    sTalkObject = objectId;
+    sTalkLocalId = gObjectEvents[objectId].localId;
+    gObjectEvents[objectId].localId = OBJ_EVENT_ID_FOLLOWER;
+    GetFollowerAction(ctx);
+}
+
+void JadePark_EndTalk(void)
+{
+    if (sTalkSlot != 0 && gObjectEvents[sTalkObject].localId == OBJ_EVENT_ID_FOLLOWER)
+        gObjectEvents[sTalkObject].localId = sTalkLocalId;
+    sTalkSlot = 0;
+}
+
+struct Pokemon *JadePark_GetTalkMon(void)
+{
+    return sTalkSlot != 0 ? &gParties[B_TRAINER_PLAYER][sTalkSlot - 1] : NULL;
+}
+
+const u8 *JadePark_GetTalkEndScript(void)
+{
+    return sTalkSlot != 0 ? LittlerootPark_EventScript_PartyMonEnd : NULL;
 }
 
 // CB2_GiveStarter, after the starter joined the party. A park Pokémon taken before the starter is in slot 0,

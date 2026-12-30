@@ -1,0 +1,25 @@
+# Park outside a Nuzlocke run (N-12): the party out in the park, the day's message, talking to two of them. Boot: quests.
+60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void ScriptContext_SetupScript(const u8 *); extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); extern u8 gSelectedObjectEvent; extern u16 gSpecialVar_LastTalked; extern const u8 LittlerootPark_EventScript_PartyMon[]; gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; static const u16 sp[] = {SPECIES_TREECKO, SPECIES_ZIGZAGOON, SPECIES_RALTS, SPECIES_WINGULL, SPECIES_MUDKIP, SPECIES_PIKACHU}; ZeroPlayerPartyMons(); for (u32 i = 0; i < 6; i++) { u16 hp; CreateMon(&gParties[B_TRAINER_PLAYER][i], sp[i], 20, 0, OTID_STRUCT_RANDOM_NO_SHINY); CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]); (void)hp; } CalculatePlayerPartyCount(); SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), WARP_ID_NONE, 12, 9); DoWarp(); }
+420 dump a0_bonus
+430 key A
+470 dump a1_out
+800 dump a2_wander
+820 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void ScriptContext_SetupScript(const u8 *); extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); extern u8 gSelectedObjectEvent; extern u16 gSpecialVar_LastTalked; extern const u8 LittlerootPark_EventScript_PartyMon[]; gSpecialVar_LastTalked = 3; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(3, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(LittlerootPark_EventScript_PartyMon); }
+880 dump t0_talk
+960 dump t1_talk
+980 key A
+1000 key A
+1040 dump t2_after
+1060 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void ScriptContext_SetupScript(const u8 *); extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); extern u8 gSelectedObjectEvent; extern u16 gSpecialVar_LastTalked; extern const u8 LittlerootPark_EventScript_PartyMon[]; gSpecialVar_LastTalked = 4; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(4, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(LittlerootPark_EventScript_PartyMon); }
+1120 dump t3_talk
+1200 dump t4_talk
+1220 key A
+1240 key A
+1300 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void ScriptContext_SetupScript(const u8 *); extern u8 GetObjectEventIdByLocalIdAndMap(u8, u8, u8); extern u8 gSelectedObjectEvent; extern u16 gSpecialVar_LastTalked; extern const u8 LittlerootPark_EventScript_PartyMon[]; gSpecialVar_LastTalked = 2; gSelectedObjectEvent = GetObjectEventIdByLocalIdAndMap(2, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup); ScriptContext_SetupScript(LittlerootPark_EventScript_PartyMon); }
+1360 dump t5_talk
+1440 dump t6_talk
+1460 key A
+1480 key A
+1520 dump t7_end
+1530 exit

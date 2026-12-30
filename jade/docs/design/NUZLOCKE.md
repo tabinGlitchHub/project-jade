@@ -94,7 +94,7 @@ placeholder map holds the mechanism.
   Pokémon in that run (run flag `PARK_PICKED`). A non-Nuzlocke run sees an empty park (Q-c). So does a
   Nuzlocke run started from a fresh New Game, because the park list starts empty.
 - **Entrance (N-8, now):** a house west of Littleroot, drawn by the user (2026-12-14), on a small map joined
-  to Littleroot's west edge. Its door leads into the park; the park's open gate leads back out of it.
+  to Littleroot's west edge. Its door leads into the park, out of a red-roofed house's door there (2026-12-30; it was an open-sided gate), and back.
 - **Entrance (N-8, first design):** a gatehouse on Littleroot's west side. Its door leads into a gate building with an
   attendant, and the gate's other door leads into the park. The park is its own map, joined by warps
   only, so it can be any size.
@@ -103,7 +103,14 @@ placeholder map holds the mechanism.
   route. Each is a random entry of the whole park list, so any number of park species can turn up over
   time without leaving the map. Up to 4 are out at once (the expansion's limit, `OWE_SPAWNS_MAX`); in
   the park the oldest is replaced every 4 seconds. They all wander calmly: none runs away or hides.
-  Otherwise none appear, and the gate's attendant says the park is quiet.
+  Otherwise none appear, and the attendant says the park is quiet.
+- **Outside a Nuzlocke run (N-12, 2026-12-30):** the park is where the party comes out to play. Every Pokémon
+  of the party that can battle (no eggs, none fainted) walks about the park as an object
+  (`LOCALID_LITTLEROOT_PARK_MON_0`–`5`, graphics `OBJ_EVENT_GFX_VAR_0`–`5`, hidden by `FLAG_TEMP_11`–`16`, set up by
+  `JadePark_SetupPlay` on the map's ON_TRANSITION), the follower stays in its ball. They can't be battled and
+  bumping into them does nothing. Talking to one gives it +2 friendship, plays its cry and then the follower's
+  lines for it (`JadePark_TalkAction`: the object stands in for the follower while `GetFollowerAction` runs). The
+  day's first visit gives each of them +10 friendship (`FLAG_DAILY_JADE_PARK_PLAY`) and says so.
 - **Battle:** talking to or touching one starts a Safari-style battle with no player Pokémon on the field.
   Menu: Ball / Run. The Park Ball catches at 100%. Run returns to the map; the Pokémon run from leaves,
   as overworld encounters do, and others keep appearing.
@@ -120,7 +127,7 @@ How it is built (2026-12-08, `src/jade_park.c`):
 
 | Part | Where and how |
 |---|---|
-| Map | `data/maps/LittlerootPark` (layout `data/layouts/LittlerootPark`), 20×20 placeholder: a tree border, four tall-grass patches where the Pokémon appear (no encounter table), the park side of the gate with its walk-in tile at (15,6), the only warp. No map connection. Map section `MAPSEC_LITTLEROOT_TOWN`, no name popup, Littleroot's music. Appended last to `gMapGroup_TownsAndRoutes` and to `layouts.json`, so no existing map or layout number moves. |
+| Map | `data/maps/LittlerootPark` (layout `data/layouts/LittlerootPark`), 24×22 (redrawn 2026-12-30): a tree border, five tall-grass patches where the Pokémon appear (no encounter table), a sand path, a flower bed, a pond, and a red-roofed house whose door (18,6) is the only warp. No map connection. Map section `MAPSEC_LITTLEROOT_TOWN`, no name popup, Littleroot's music. Appended last to `gMapGroup_TownsAndRoutes` and to `layouts.json`, so no existing map or layout number moves. |
 | Gate (N-8, open-sided since 2026-12-09) | No inside map. Littleroot: a lab-style 3×4 gate at x 0–2, y 15–18, open on its right side; the walk-in tile (2,18) = warp 3 → park warp 0, a "LITTLEROOT PARK" sign at (3,17). Park: the mirrored gate at x 15–17, y 3–6, walk-in tile (15,6) → Littleroot warp 3. The walk-in tiles are new `gTileset_Petalburg` metatiles 657/659 with `MB_NON_ANIMATED_DOOR`, so the warp fires on stepping in and the arrival steps the player one tile on (`Task_ExitNonAnimDoor`); 656/658 are the open side's upper half. A Camper at (14,5) in the park says whether the park is open, quiet or already picked from. The old gatehouse map `LittlerootTown_ParkGate` was removed; it was last in `gMapGroup_IndoorLittleroot`, so no map number moved. Tests: "Park gate" in `test/jade_park.c`. |
 | Spawns (N-9) | The expansion's generated overworld encounters (`wild_encounter_ow.c`), with Jade hooks for the park map (`JadePark_IsParkMap`): the map counts as having land encounters; `CreateEnemyPartyOWE` calls `JadePark_CreateSpawnMon`, which picks a random park-list entry (trying 8 times for a species that isn't out already), makes the Lv5 from it (`JadePark_CreateMon`: the entry's nature, IVs and shininess, the player's OT) and remembers which entry each of the 4 spawn slots shows, so a shiny entry looks shiny on the map; Repel and lead abilities don't block it; the movement is always `MOVEMENT_TYPE_WANDER_AROUND_OWE`; spawn replacement is on (`UseSpawnReplacementOWE`). When the park closes, the update loop removes them all. Spawns need a tall-grass tile within the 15×9 tiles around the player. |
 | Touching one | Talking to it or bumping into it runs `LittlerootPark_EventScript_ParkMon` instead of the expansion's `InteractWithOverworldWildEncounter` (`GetGeneratedOWEScript`): it walks up, a cry, then `tryoverworldwildencounter`. In `StartWildBattleWithOWE` the park branch calls `JadePark_StartBattle`, which finds the entry the Pokémon shows (`JadePark_GetEntryForOWE`: the one its spawn slot remembers, else, after loading a save made in the park, the first entry of that species with the same shininess), makes the Lv5 from it with the gender shown on the map, and starts `battle_setup.c: BattleSetup_StartJadeParkBattle`, a `BATTLE_TYPE_SAFARI` battle whose end (`CB2_EndJadeParkBattle`) returns to the waiting script. |

@@ -1,10 +1,10 @@
 # Redrawing the Littleroot park in Porymap
 
-The park works today, but its map is a placeholder (decisions N-7, N-8). The park is a 20×20 square:
-a tree border, four patches of tall grass and the park side of the gate. The way in is a red-roofed house
-the user painted west of Littleroot (2026-12-14), on its own small map joined to Littleroot's west edge:
-its door leads into the park, beside the gate. The player leaves the park by walking right into the gate's
-open side and comes out of the house door. This page explains how to redraw them and how to make your
+The park is a 24×22 square (redrawn 2026-12-30, user: the old gate hut didn't look like a house): a tree
+border, a red-roofed house in the top right, a sand path from its door, five patches of tall grass, a
+flower bed and a pond. The way in is a red-roofed house the user painted west of Littleroot (2026-12-14),
+on its own small map joined to Littleroot's west edge: its door leads out of the park house's door. The
+player leaves the park through that door and comes out of the entrance's. This page explains how to redraw them and how to make your
 own tiles. The mechanics are in [design/NUZLOCKE.md](design/NUZLOCKE.md) §5.
 
 ## What is there now
@@ -14,11 +14,11 @@ own tiles. The mechanics are in [design/NUZLOCKE.md](design/NUZLOCKE.md) §5.
 | Park map | `MAP_LITTLEROOT_PARK`, folder `data/maps/LittlerootPark/` (`map.json`, `scripts.inc`) |
 | Park layout (the tiles) | `LAYOUT_LITTLEROOT_PARK`, `data/layouts/LittlerootPark/` (`map.bin`, `border.bin`) |
 | Tilesets | Littleroot's: primary `gTileset_General`, secondary `gTileset_Petalburg` |
-| Gate tiles | Four new blocks appended to `gTileset_Petalburg` (secondary metatiles 656–659, 12 new tiles at the end of `tiles.png`): the open side of a lab-style building, upper and lower, facing right (656, 657) and facing left (658, 659). The lower ones have the behaviour `MB_NON_ANIMATED_DOOR`, so stepping onto them warps. Nothing existing was drawn over. |
-| Entrance | `MAP_LITTLEROOT_PARK_ENTRANCE` (`data/maps/LittlerootParkEntrance/`, layout 6×20, Littleroot's tilesets), joined to Littleroot's west edge with offset 0, same map section (no name pop-up). The house door (3, 12) is warp 0, to the park's warp 1. A "LITTLEROOT PARK" sign at (5, 12). Drawn by the user in the soaring painter and copied over by `jade/tools/paint_to_map.py`. Littleroot's old gate (x 0–2, y 15–18) is grass now. |
-| Park side | The gate at x 15–17, y 3–6, open on the left. Its walk-in tile (15, 6) is warp 0, to the entrance's door. Warp 1 on (14, 6) is where the player arrives from the door: a plain tile, so they don't walk on into the gate. |
-| Attendant | A Camper in the park at (14, 5), beside the gate. He tells the player whether the park is open, quiet or already picked from (`LittlerootPark_EventScript_Attendant`). |
-| Park Pokémon | No objects: they appear by themselves in the park's **tall grass** (below) |
+| Gate tiles (unused since 2026-12-30) | Four new blocks appended to `gTileset_Petalburg` (secondary metatiles 656–659, 12 new tiles at the end of `tiles.png`): the open side of a lab-style building, upper and lower, facing right (656, 657) and facing left (658, 659). The lower ones have the behaviour `MB_NON_ANIMATED_DOOR`, so stepping onto them warps. Nothing existing was drawn over. |
+| Entrance | `MAP_LITTLEROOT_PARK_ENTRANCE` (`data/maps/LittlerootParkEntrance/`, layout 6×20, Littleroot's tilesets), joined to Littleroot's west edge with offset 0, same map section (no name pop-up). The house door (3, 12) is warp 0, to the park's warp 0. A "LITTLEROOT PARK" sign at (5, 12). Drawn by the user in the soaring painter and copied over by `jade/tools/paint_to_map.py`. Littleroot's old gate (x 0–2, y 15–18) is grass now. |
+| Park side | Petalburg's 5-wide red-roofed house at x 16–20, y 3–6, the General tileset's animated door (block 33) at (18, 6): warp 0, to the entrance's door, and where the player arrives (they step down out of it onto the path). Drawn by `layout_check`-clean pieces of vanilla Petalburg: path, pond, flowers, tall grass. |
+| Attendant | A Camper in the park at (19, 7), right of the path below the door, facing it. He tells the player whether the park is open, quiet or already picked from (`LittlerootPark_EventScript_Attendant`). |
+| Park Pokémon | Nuzlocke: no objects, they appear by themselves in the park's **tall grass** (below). Otherwise the party's Pokémon: six objects `LOCALID_LITTLEROOT_PARK_MON_0`–`5` that wander on the lawn, shown or hidden by the map script (N-12). Keep them on open ground if you move them. |
 
 The park is joined to Littleroot only by warps, with no map connection, so it can be any size and shape.
 
@@ -60,10 +60,10 @@ painted separately. Use the same values as Littleroot:
 Trees are made of several blocks: top, middle and the base that meets the grass. Copy an existing tree
 edge from Littleroot (right-click it in that map) to get the right block for each position.
 
-**Events tab.** The park has two events: the warp on the gate's walk-in tile and the attendant. If you
-move the gate, move the warp with it, onto the walk-in block (659, the one with the door behaviour).
-Keep its destination: `MAP_LITTLEROOT_TOWN`, warp 3. The tile on the open side of the walk-in tile must
-be walkable and free of objects: arriving players take one step out onto it.
+**Events tab.** The park has two events: the warp on the house's door and the attendant. If you
+move the house, move the warp with it, onto the door block (33). Keep its destination:
+`MAP_LITTLEROOT_PARK_ENTRANCE`, warp 0. The tile below the door must be walkable and free of objects:
+arriving players step down onto it.
 
 **Header tab.** Leave the map section as Littleroot Town. A "LITTLEROOT PARK" name popup would need a
 new map section; ask me for it.
@@ -72,8 +72,8 @@ Save with `Ctrl+S`.
 
 ## 3. The gate
 
-Littleroot's gate is gone (2026-12-14); the table's Littleroot column is how it was built, kept in case it
-comes back. Only the park's gate is still on a map.
+Both gates are gone: Littleroot's on 2026-12-14, the park's on 2026-12-30 (a house door now). The table is
+how they were built, kept in case one comes back.
 
 You can restyle or move both gates. Each is the lab's roof and wall blocks with one of the new
 open-side blocks in the column facing the town (or the park):
@@ -91,7 +91,7 @@ open-side blocks in the column facing the town (or the park):
   ground to its left. Keep the attendant next to the gate but off that tile.
 - Every other gate block is impassable in the Collision tab; the walk-in block is passable.
 
-`test/jade_park.c` checks these positions ("Park gate" tests); tell me if you move a gate and I'll update them.
+`test/jade_park.c` checks the park house's door, its warp and the attendant ("Park entrance", "Park house" tests); tell me if you move the house and I'll update them.
 
 Porymap shows a warp's number in the Events tab. Changing the order of warps changes their numbers, so
 tell me if you add or remove one.

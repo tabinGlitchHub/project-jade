@@ -60,11 +60,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    GATE["House west of Littleroot (entrance map, user-painted):<br/>door (3,12) → park (14,6);<br/>park gate (15,6) → back out the door<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
+    GATE["House west of Littleroot (entrance map, user-painted):<br/>door (3,12) ↔ park house door (18,6)<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
     EN --> RUNTYPE{"This run's mode"}
-    RUNTYPE -->|"not Nuzlocke (Q-c)"| QUIET["Nothing appears<br/>attendant: 'quiet'"]
+    RUNTYPE -->|"not Nuzlocke (Q-c)"| PLAY["The party comes out to play (N-12)<br/>JadePark_SetupPlay: each Pokémon that can battle<br/>walks about, the follower stays in its ball<br/>first visit of the day: +10 friendship each"]
+    PLAY --> PTALK["Talk to one: +2 friendship,<br/>its cry, the follower's lines for it<br/>bumping into one does nothing"]
     RUNTYPE -->|"Nuzlocke"| EMP{"Park list empty?<br/>(fresh New Game, or the<br/>lost run caught nothing)"}
-    EMP -->|"yes"| QUIET
+    EMP -->|"yes"| QUIET["Nothing appears<br/>attendant: 'quiet'"]
     EMP -->|"no"| ONE{"Already picked<br/>one this run?"}
     ONE -->|"yes"| QUIET
     ONE -->|"no"| SPAWN["Park Pokémon keep appearing in tall grass (N-9)<br/>wild_encounter_ow.c → JadePark_CreateSpawnMon:<br/>random entry of the whole list, Lv5<br/>with the entry's nature, IVs, shininess,<br/>up to 4 out, oldest replaced every 4 s,<br/>all wander calmly"]
@@ -81,7 +82,7 @@ flowchart TD
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class GATE,EN,EMP,QUIET,RUNTYPE,ONE,SPAWN,TOUCH,SAF,BALL,MK,GIVE,RM done
+    class GATE,EN,EMP,QUIET,RUNTYPE,ONE,SPAWN,TOUCH,SAF,BALL,MK,GIVE,RM,PLAY,PTALK done
     class RISK2 risk
 ```
 

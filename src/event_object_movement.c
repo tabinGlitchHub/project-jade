@@ -23,6 +23,7 @@
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "jade_game_options.h"
+#include "jade_park.h"
 #include "jade_surf.h"
 #include "jade_surf_race.h"
 #include "item.h"
@@ -2613,7 +2614,7 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     u32 condCount = 0;
     u32 emotion;
     struct ObjectEvent *objEvent = GetFollowerObject();
-    struct Pokemon *mon = GetFirstLiveMon();
+    struct Pokemon *mon = JadePark_GetTalkMon() ? JadePark_GetTalkMon() : GetFirstLiveMon(); // Project Jade (N-12): a park Pokémon
     u8 emotion_weight[FOLLOWER_EMOTION_LENGTH] =
     {
         [FOLLOWER_EMOTION_HAPPY] = 10,
@@ -2636,7 +2637,7 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
         return;
     }
     // Set the script to the very end; we'll be calling another script dynamically
-    ScriptJump(ctx, EventScript_FollowerEnd);
+    ScriptJump(ctx, JadePark_GetTalkEndScript() ? JadePark_GetTalkEndScript() : EventScript_FollowerEnd); // Project Jade (N-12)
     species = GetMonData(mon, MON_DATA_SPECIES);
     multi = GetMonData(mon, MON_DATA_FRIENDSHIP);
     if (multi > 80)
