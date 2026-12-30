@@ -170,6 +170,7 @@ static u32 GetOldestActiveOWESlot(bool32 forceRemove);
 static u32 GetNextOWESpawnSlot(void);
 static enum Species GetSpeciesByOWESpawnSlot(u32 spawnSlot);
 static bool32 TrySelectTileForOWE(s32* outX, s32* outY);
+static bool32 TrySelectOneTileForOWE(s32* outX, s32* outY);
 static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y);
 static u32 GetGraphicsIdForOWE(const struct InfoOWE *info);
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y);
@@ -832,7 +833,22 @@ static enum Species GetSpeciesByOWESpawnSlot(u32 spawnSlot)
     return OW_SPECIES(owe);
 }
 
+// Project Jade (user 2026-12-30, "the encounter rate in 101 seems too low"): a spawn attempt tries up to this many
+// random tiles, not one, so a route with small grass patches (Route 101's redraw) spawns about as often as one with
+// big fields. OWE_SPAWNS_MAX still caps how many are out.
+#define JADE_OWE_TILE_TRIES 6
+
 static bool32 TrySelectTileForOWE(s32* outX, s32* outY)
+{
+    for (u32 i = 0; i < JADE_OWE_TILE_TRIES; i++)
+    {
+        if (TrySelectOneTileForOWE(outX, outY))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 TrySelectOneTileForOWE(s32* outX, s32* outY)
 {
     u32 elevation;
     u32 tileBehavior;
