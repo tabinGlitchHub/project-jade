@@ -175,6 +175,22 @@ static const struct {
     {FLAG_IS_CHAMPION, TRAINER_WALLACE,         58},
 };
 
+u32 JadeTier_GetNextBadgeCap(void)
+{
+    u32 i, ace;
+
+    for (i = 0; i < ARRAY_COUNT(sLevelCaps); i++)
+    {
+        if (FlagGet(sLevelCaps[i].flag))
+            continue;
+        if (GetCurrentDifficultyLevel() != DIFFICULTY_HARD)
+            return sLevelCaps[i].vanillaCap;
+        ace = JadeTier_GetTrainerAceLevel(sLevelCaps[i].trainerId);
+        return ace ? ace : sLevelCaps[i].vanillaCap;
+    }
+    return sLevelCaps[ARRAY_COUNT(sLevelCaps) - 1].vanillaCap;
+}
+
 bool32 JadeTier_HasLevelCap(void)
 {
     return IsHardOrRadical() || FlagGet(FLAG_JADE_LEVEL_CAP);

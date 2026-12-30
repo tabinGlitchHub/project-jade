@@ -24,6 +24,7 @@
 #include "constants/weather.h"
 #include "config/general.h"
 #include "config/overworld.h"
+#include "jade_surf_race.h"
 
 // enums
 enum MapPopUp_Themes
@@ -407,7 +408,8 @@ enum {
 
 void ShowMapNamePopup(void)
 {
-    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE)
+    // Jade: no pop-up in a surf race, its corner is the race's HUD (G30)
+    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && !JadeSurfRace_IsActive())
     {
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {

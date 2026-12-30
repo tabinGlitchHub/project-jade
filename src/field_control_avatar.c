@@ -55,6 +55,7 @@
 #include "jade_quests.h"
 #include "jade_quest_npcs.h"
 #include "jade_theta.h"
+#include "jade_surf_race.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
@@ -182,6 +183,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     playerDirection = GetPlayerFacingDirection();
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
+
+    if (JadeSurfRace_IsActive()) // Project Jade G30: the surf race takes every button but the direction pad (START: give up)
+        return JadeSurfRace_HandleInput(input->pressedStartButton);
 
     if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;

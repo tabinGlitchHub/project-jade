@@ -150,6 +150,52 @@ static s32 MountYAdjust(const struct JadeSurfMount *mount)
     return mount->size / 5 + (mount->size - 32) / 2 - 8;
 }
 
+s32 JadeSurf_GetMountYAdjust(const struct JadeSurfMount *mount)
+{
+    return MountYAdjust(mount);
+}
+
+// G30: a mount for someone else (the surf race's rivals): the caller keeps the pictures and the template, the palette gets its own
+// tag. The sprite has no callback; the caller places it every frame. MAX_SPRITES when the species has no mount or nothing is free.
+u32 JadeSurf_CreateOtherMount(enum Species species, struct SpriteFrameImage *images, struct SpriteTemplate *template, u16 paletteTag,
+                              s16 x, s16 y, u8 subpriority)
+{
+    const struct JadeSurfMount *mount = JadeSurf_Find(species);
+    u16 palette[16];
+    u32 frameBytes, paletteNum;
+
+    if (mount == NULL || gSpeciesInfo[species].overworldPalette == NULL)
+        return MAX_SPRITES;
+    if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)
+    {
+        CpuCopy16(gSpeciesInfo[species].overworldPalette, palette, sizeof(palette));
+        if (mount->foamOver & 1)
+            palette[mount->foamIdx[0]] = RGB(31, 31, 31);
+        if (mount->foamOver & 2)
+            palette[mount->foamIdx[1]] = RGB(21, 26, 31);
+        paletteNum = LoadSpritePalette(&(struct SpritePalette){ .data = palette, .tag = paletteTag });
+        if (paletteNum >= 16)
+            return MAX_SPRITES;
+        UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    }
+    frameBytes = mount->size * mount->size / 2;
+    for (u32 i = 0; i < mount->frames * 2; i++)
+    {
+        images[i].data = (const u8 *)mount->gfx + i * frameBytes;
+        images[i].size = frameBytes;
+    }
+    *template = (struct SpriteTemplate){
+        .tileTag = TAG_NONE,
+        .paletteTag = paletteTag,
+        .oam = mount->size == 64 ? &gObjectEventBaseOam_64x64 : &gObjectEventBaseOam_32x32,
+        .anims = mount->frames == 4 ? sAnimsOwnEast : sAnimsFlipped,
+        .images = images,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    };
+    return CreateSprite(template, x, y + MountYAdjust(mount), subpriority);
+}
+
 // Sprite palettes are only 16 slots and a crowded map (Route 119) fills them. When the player is already surfing as the map
 // loads, the mount is made before the weather takes its slot; if the mount took the last one the weather had none and every
 // shadow was drawn with a stray palette (bright blue outlines under the player and the objects). So the mount waits, hidden,

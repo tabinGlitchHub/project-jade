@@ -36,6 +36,7 @@
 #include "constants/vars.h"
 #include "constants/wild_encounter.h"
 #include "jade_size.h"
+#include "jade_surf_race.h"
 
 
 #define sOverworldEncounterLevel        trainerRange_berryTreeId
@@ -259,6 +260,7 @@ void UpdateOverworldWildEncounter(void)
         return;
 
     if (!WE_OW_ENCOUNTERS
+     || JadeSurfRace_IsActive() // Project Jade G30: none during the surf race
      || FlagGet(WE_OWE_FLAG_DISABLED)
      || FlagGet(WE_FLAG_NO_ENCOUNTER)
      || FlagGet(DN_FLAG_SEARCHING)

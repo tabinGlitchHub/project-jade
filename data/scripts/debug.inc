@@ -1529,6 +1529,40 @@ Debug_EventScript_JadeGiversTest::
 	release
 	end
 
+@ Project Jade (G30): `jade.py play --surfrace`, set up in src/jade_dev.c (JADE_DEV_BOOT_SURFRACE). The surf race organiser
+@ stands right below the player. Starmie (fast, about 1.6x), Sharpedo (about 1.14x) and Lapras (slow, about 0.89x) can ride;
+@ Swellow can't Surf.
+Debug_EventScript_JadeSurfRaceTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	givemon SPECIES_STARMIE, 60, move1=MOVE_SURF, move2=MOVE_PSYCHIC, move3=MOVE_THUNDERBOLT, move4=MOVE_RECOVER
+	givemon SPECIES_SHARPEDO, 45, move1=MOVE_SURF, move2=MOVE_CRUNCH, move3=MOVE_ICE_FANG, move4=MOVE_AQUA_JET
+	givemon SPECIES_LAPRAS, 35, move1=MOVE_SURF, move2=MOVE_ICE_BEAM, move3=MOVE_BODY_SLAM, move4=MOVE_SING
+	givemon SPECIES_SWELLOW, 40, move1=MOVE_FLY, move2=MOVE_FACADE, move3=MOVE_AERIAL_ACE, move4=MOVE_QUICK_ATTACK
+	addmoney 10000
+	callnative Debug_JadeSetFastOptions
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	release
+	end
+
 @ Project Jade (G19-t): `jade.py play --rainbow`, set up in src/jade_dev.c (JADE_DEV_BOOT_RAINBOW). The fan stands right
 @ above the player; talk to him for The Rainbow Wing, then go to Mt. Chimney (Fly to Lavaridge, Route 112's cable car).
 Debug_EventScript_JadeRainbowTest::

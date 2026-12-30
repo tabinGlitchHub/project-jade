@@ -26,6 +26,7 @@ flowchart LR
     G21["G21 Menu and UI QoL<br/>TM + Berries panels, EVOLVE + banner,<br/>start grid, FIELD MOVES, own item icons<br/>built and playtested"]
     G22["G22 Mail delivery + holiday gifts<br/>deliveries, senders, gifts and holiday gifts built;<br/>to playtest (flow 98)"]
     G23["G23 Pokémon sizes<br/>S/M/L/XL by scaling the sprite,<br/>battle + field, shadows, L lock, Options<br/>built, playtested (flow 99)"]
+    G30["G30 Surf race<br/>Slateport beach, 5 rivals, there and back<br/>via Route 108; prizes, 3 win quests<br/>built, to playtest (flow 100)"]
     G19["G19 Quests<br/>engine, pop-ups, PokéNav QUESTS log,<br/>vanilla chores + the user's first two<br/>built, to playtest (flow 85)"]
     CHK["In-game check<br/>by the user in mGBA"]
 
@@ -50,6 +51,7 @@ flowchart LR
     G0 --> G22
     G0 --> G23
     G0 --> G19
+    G19 --> G30
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -67,6 +69,7 @@ flowchart LR
     class G22 todo
     class G23 done
     class G19 todo
+    class G30 todo
     class G3 done
     class G5 done
     class G1 done
@@ -92,6 +95,7 @@ flowchart LR
 | G21 | Menu and UI quality of life (flow 95). TM pocket party panel (G21-a) built and playtested OK 2026-12-24; Berries pocket (G21-b), EVOLVE in the party menu and the after-battle banner (G21-d), the start menu grid (G21-c) and the FIELD MOVES sub-menu (G21-e) built and playtested OK 2026-12-24. Every Jade item has its own icon (G21-f, `jade/tools/item_icon.py`). |
 | G19 | Quests (flow 85), built 2026-12-27, not playtested: the engine reading `jade/input/quests.json` (`jade.py quests apply`), pop-ups, PokéNav > QUESTS with MAIN/SIDE/REQUESTS, details and tracking, the tracked objective in the start menu; the 48 quests (the vanilla chores of G19-g plus the user's first two, G19-i: the Dewford Magikarp fisherman and A Hot Delivery with the Incubator). Next: the user's playtest (`play --quests`, `--karp`, `--daycare`), more of the user's quests, the anime quests (G19-b, e, f) and rogue reports (G19-c). |
 | G23 | Pokémon sizes (flow 99), built 2026-12-27, playtested in two rounds: S/M/L/XL stored in 2 free bits of each Pokémon (old saves read M), the normal sprite drawn at 0.8/1/1.1/1.15 in battle and on the map through an OAM matrix (and on the background when a move animation puts it there), the feet and shadows kept in place, big legendaries locked at L, Options > POKéMON SIZES. `jade.py play --sizes`. |
+| G30 | Surf race (flow 100), built 2026-12-29, not playtested: an organiser on Slateport's beach (Route 109), ¥500 to enter, the player's chosen surfer against five rivals (1.6x with 2 mistakes, 1.33x with 3, three at 1x with 3 each) there and back along Route 108 through 7 buoys; no objects, wild Pokémon or landing while it runs; prizes for 1st-3rd and quests for 1, 3 and 10 wins. `play --surfrace`. |
 | G1 | Done. Instant text, Battle Scene x1/x2/x4/x8 (OFF = x8); checked in game 2026-12-07. |
 | G6b | Fairy TMs TM51-54 (G6-b; TM51 from Lisia's Slateport show, goal 7, built 2026-12-21). Movepool page built (G6-a): `jade.py movepool` → `jade/input/movepools.json` → `jade.py movepools apply`. Types of 24 species hardcoded; abilities and base stats edited on the same page (G6-c). Dunsparce can't evolve (Hyper Drill is Gen 9 only); fix offered. **Theta Deoxys** (new forme, reverts with the new held item Cosmic Rune like Primal Kyogre; rune given on catching Deoxys) and its ability **Cosmic Reversion**, which shifts it into its own marked Attack/Defense/Speed Forme (new species Theta-Attack/-Defense/-Speed) with each move (G6-f, built 2026-12-23, not playtested; KNOWLEDGE "Theta Deoxys and Cosmic Reversion"). Theta's stats are placeholders; its front/back/icon files and those of its three shifted formes (all with the user's Theta markings) are edited with `jade.py surfedit --battle` (battle sprite editor, 2026-12-23). |
 | G6a | ORAS (`GEN_6`) level-up learnsets replace Emerald's and the Fairy pass (D6). Trainers that used default moves now list their Emerald moves, so Normal is unchanged. |

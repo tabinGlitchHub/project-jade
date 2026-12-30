@@ -195,6 +195,7 @@ extern const u8 Debug_EventScript_JadeOmenTest[];
 extern const u8 Debug_EventScript_JadeWeatherTailTest[];
 extern const u8 Debug_EventScript_JadeGiversTest[];
 extern const u8 Debug_EventScript_JadeRainbowTest[];
+extern const u8 Debug_EventScript_JadeSurfRaceTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -583,6 +584,13 @@ static void FieldCB_BootGivers(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootSurfRace(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSurfRaceTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootRainbow(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeRainbowTest);
@@ -797,6 +805,14 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 7, 24);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootGivers;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SURFRACE)
+    {
+        // the beach's southern tip, one tile above the organiser (18,23), facing him
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE109), MAP_NUM(MAP_ROUTE109), WARP_ID_NONE, 18, 22);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSurfRace;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_RAINBOW)

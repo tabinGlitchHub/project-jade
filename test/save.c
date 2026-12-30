@@ -15,8 +15,9 @@
 // from older saves. Then 1532 = G3-l's extra flags (64 bytes, ahead of the mail gifts), loaded as zero (unset).
 // Then 1564 = G22's delivered mail gifts (32 bytes), loaded as zero.
 // Then 1584 = G22-e's holiday gifts (20 bytes, the year each was last taken), loaded as zero.
+// Then 1600 = G30-k's surf race records (14 bytes, padded to 16: 5 best, the last race, the race count), loaded as zero.
 // The cap is 1624 (save.c).
-#define T_SAVEBLOCK3_SIZE 1584
+#define T_SAVEBLOCK3_SIZE 1600
 #define T_POKEMONSTORAGE_SIZE 34472
 
 TEST("SaveBlock1 is backwards compatible")

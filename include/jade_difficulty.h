@@ -28,5 +28,7 @@ bool32 JadeTier_ForcesSetStyle(void);
 bool32 JadeTier_BlocksBagVsTrainers(void);
 bool32 JadeTier_HasLevelCap(void);
 u32 JadeTier_GetLevelCap(void);
+// The cap for the next badge even when caps are off (Hard: the leader's ace; else the vanilla cap); the last one after them all.
+u32 JadeTier_GetNextBadgeCap(void);
 
 #endif // GUARD_JADE_DIFFICULTY_H

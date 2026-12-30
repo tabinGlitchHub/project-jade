@@ -23,6 +23,7 @@ renders Mermaid in Markdown.
 | [90-surf-mounts.md](90-surf-mounts.md) | Goal 16: the Pokémon that used Surf carries the player, half submerged, instead of the blue blob |
 | [95-menu-ui.md](95-menu-ui.md) | Goal 21: menu and UI quality of life: party icons in the TM and Berries pockets, start menu grid, evolving from the party menu, item icons, the battle info menu, the move info panel; the Options menu (goal 24); the HP boxes (goal 26); weather on screen in battle; the Sword/Shield-style battle menus (goal 29) |
 | [45-seasons.md](45-seasons.md) | Goal 27: seasons: when they change, colours, tiles, frozen ponds, weather, wild Pokémon, Berries (built) |
+| [100-surf-race.md](100-surf-race.md) | Goal 30: the surf race from Slateport's beach: the organiser, the course and buoys, the five rivals and their mistakes, prizes and the win quests |
 | [96-map-editor.md](96-map-editor.md) | Goal 25: the map editor page: redraw, lengthen and add overworld maps, what moves along, what to check by hand |
 | [98-mail-delivery.md](98-mail-delivery.md) | Goal 22: the Mail Box, Delibird's deliveries and the gift page (built), holiday gifts from the nurse (built) |
 | [99-pokemon-sizes.md](99-pokemon-sizes.md) | Goal 23: Pokémon sizes S/M/L/XL, drawn by scaling the normal sprite in battle and on the map; the L lock for big legendaries; the Options switch; battle pictures baked clean at their size (G23-f) |

@@ -301,6 +301,15 @@ struct __attribute__((packed, aligned(2))) JadeParkMon
     u16 hasStats:1; // FALSE: converted from a save that kept only the species; the park gives it random ones
 };
 
+// Project Jade (G30-k): a surf race's time and place packed in 16 bits: frames (13 bits, at most 8191) and place << 13
+// (1-6; 7 = out; 0 = none).
+struct JadeSurfRaceRecords
+{
+    u16 best[5];            // the fastest finishes, fastest first
+    u16 last;               // the last race
+    u16 attempts;           // races entered
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -352,6 +361,8 @@ struct SaveBlock3
     // Project Jade (G22-e): the year (2000 + n) each holiday's gift was last taken. Zero (never) in older saves;
     // ClearSav3 clears it for a new game, so a new run gets this year's gifts again.
     u8 jadeHolidayYear[JADE_HOLIDAY_SLOTS];
+    // Project Jade (G30-k): the surf race's records (src/jade_surf_race.c). Zero (no races) in older saves.
+    struct JadeSurfRaceRecords jadeSurfRace;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

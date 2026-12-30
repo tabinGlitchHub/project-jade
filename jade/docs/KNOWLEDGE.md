@@ -1153,6 +1153,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   and Suicune caught, Mt. Chimney and Mt. Pyre's story done, Blaziken, Gardevoir and Swellow with Fly (`Debug_EventScript_JadeRainbowTest`).
   Talk to him to start The Rainbow Wing, then Mt. Chimney (he waits by the rocks south of the cable car), its summit, Mt. Pyre's summit and 2F.
   Captures: `jade/tools/shot/rainbow.txt`.
+- `jade play --surfrace` (mode 52, `out/project-jade-surfrace.gba`, goal 30): Route 109's beach one step above the surf race
+  organiser, 5 badges, Starmie 60, Sharpedo 45, Lapras 35 and Swellow 40, ¥10000 (`Debug_EventScript_JadeSurfRaceTest`). Talk to him,
+  pay and pick a surfer; START in the race asks to give up. Captures: `jade/tools/shot/surf_race.txt` (Starmie at Speed 200 on the
+  autopilot, `JadeSurfRace_DebugAutopilot`). The course is planned by `jade/tools/surf_race.py` (`--png` draws it, `--apply` writes
+  `src/data/jade_surf_race.h`); flow 100.
 - `jade play --lugia` (mode 48, `out/project-jade-lugia.gba`, G19-s): underwater on Route 126 north of the seaweed trench, the champion boot's
   save outside a Nuzlocke run, the three soaring birds caught, Swampert with Surf and Dive, 30 Ultra Balls (`Debug_EventScript_JadeLugiaTest`).
   Lugia's shadow passes as the map opens; swim 4 right and 6 down into the trench for the battle. Captures: `jade/tools/shot/lugia.txt`.

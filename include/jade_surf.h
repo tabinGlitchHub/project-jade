@@ -52,6 +52,11 @@ u32 JadeSurf_GetStepFrames(void);
 // The pixels a step of `frames` frames moves on frame `i`: the tile's 16 spread evenly.
 u32 JadeSurf_StepPixels(u32 frames, u32 i);
 
+// G30 (the surf race's rivals): a mount sprite for another rider, and how far below the blob's place a mount hangs.
+u32 JadeSurf_CreateOtherMount(enum Species species, struct SpriteFrameImage *images, struct SpriteTemplate *template, u16 paletteTag,
+                              s16 x, s16 y, u8 subpriority);
+s32 JadeSurf_GetMountYAdjust(const struct JadeSurfMount *mount);
+
 // For the tests: the table's size and its entries.
 u32 JadeSurf_GetMountCount(void);
 const struct JadeSurfMount *JadeSurf_GetMountAt(u32 index);

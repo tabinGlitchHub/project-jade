@@ -24,6 +24,7 @@
 #include "graphics.h"
 #include "jade_game_options.h"
 #include "jade_surf.h"
+#include "jade_surf_race.h"
 #include "item.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
@@ -2926,7 +2927,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
     u8 i;
     u8 objectCount;
 
-    if (gMapHeader.events != NULL)
+    if (gMapHeader.events != NULL && !JadeSurfRace_IsActive()) // Project Jade G30: the race's course is cleared of people
     {
         s16 left = gSaveBlock1Ptr->pos.x - 2;
         s16 right = gSaveBlock1Ptr->pos.x + MAP_OFFSET_W + 2;

@@ -10,6 +10,7 @@
 #include "field_screen_effect.h"
 #include "field_player_avatar.h"
 #include "jade_hm.h"
+#include "jade_surf_race.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "menu.h"
@@ -1012,6 +1013,8 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *obj
 
 static bool8 CanStopSurfing(s16 x, s16 y, enum Direction direction)
 {
+    if (JadeSurfRace_IsActive()) // Project Jade G30: no landing during the surf race
+        return FALSE;
     if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
      && MapGridGetElevationAt(x, y) == ELEVATION_DEFAULT
      && (GetObjectEventIdByPosition(x, y, ELEVATION_DEFAULT) == OBJECT_EVENTS_COUNT

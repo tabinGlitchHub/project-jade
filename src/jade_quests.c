@@ -35,6 +35,7 @@
 
 // Project Jade (G19-a, flow 85): the quest engine. See include/jade_quests.h.
 
+#include "jade_surf_race.h"
 #include "data/jade_quests.h"
 
 STATIC_ASSERT(JADE_QUEST_COUNT <= JADE_QUEST_CAPACITY, JadeQuestsFitTheSave);
@@ -1010,7 +1011,8 @@ static void TryShowPopup(void)
 {
     struct Popup popup;
 
-    if (sPopupCount == 0 || IsPopupShown() || IsMapNamePopupActive())
+    // (in a surf race the pop-ups wait: they slide bg0, where its HUD is)
+    if (sPopupCount == 0 || IsPopupShown() || IsMapNamePopupActive() || JadeSurfRace_IsActive())
         return;
     popup = sPopups[0];
     sPopupCount--;

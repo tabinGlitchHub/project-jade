@@ -902,6 +902,30 @@ static const struct JadeQuestStage sQ97_Stages[] =
     {COMPOUND_STRING("Find the wishing star in METEOR FALLS"), {sQ97_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_METEOR_FALLS},
 };
 
+static const struct JadeQuestCond sQ98_Unlock[] = {{JQC_FLAG, 0, FLAG_JADE_SURF_RACE_TRIED, 1}};
+static const struct JadeQuestCond sQ98_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_SURF_RACE_WINS, 1}};
+static const struct JadeQuestStage sQ98_Stages[] =
+{
+    {COMPOUND_STRING("Win the SURF RACE once"), {sQ98_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+};
+static const struct JadeQuestReward sQ98_Items[] = {{ITEM_MYSTIC_WATER, 1}};
+
+static const struct JadeQuestCond sQ99_Unlock[] = {{JQC_QUEST, 2, QUEST_SURF_RACE_1, 0}};
+static const struct JadeQuestCond sQ99_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_SURF_RACE_WINS, 3}};
+static const struct JadeQuestStage sQ99_Stages[] =
+{
+    {COMPOUND_STRING("Win the SURF RACE 3 times"), {sQ99_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+};
+static const struct JadeQuestReward sQ99_Items[] = {{ITEM_CHOICE_SCARF, 1}};
+
+static const struct JadeQuestCond sQ100_Unlock[] = {{JQC_QUEST, 2, QUEST_SURF_RACE_3, 0}};
+static const struct JadeQuestCond sQ100_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_SURF_RACE_WINS, 10}};
+static const struct JadeQuestStage sQ100_Stages[] =
+{
+    {COMPOUND_STRING("Win the SURF RACE 10 times"), {sQ100_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+};
+static const struct JadeQuestReward sQ100_Items[] = {{ITEM_LUCKY_EGG, 3}};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2756,6 +2780,63 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .numStages = 1,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_SCRIPT,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SURF_RACE_1] =
+    {
+        .title = COMPOUND_STRING("Riding the waves"),
+        .summary = COMPOUND_STRING("Win a SURF RACE."),
+        .description = COMPOUND_STRING("The SURF RACE runs from SLATEPORT's beach to the far end of ROUTE 108 and back. Come in first!"),
+        .stages = sQ98_Stages,
+        .unlock = {sQ98_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ98_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SURF_RACE_3] =
+    {
+        .title = COMPOUND_STRING("Making waves"),
+        .summary = COMPOUND_STRING("Win three SURF RACES."),
+        .description = COMPOUND_STRING("One win could be luck. The organiser on SLATEPORT's beach has a prize for three."),
+        .stages = sQ99_Stages,
+        .unlock = {sQ99_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ99_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_SURF_RACE_10] =
+    {
+        .title = COMPOUND_STRING("Master of the waves"),
+        .summary = COMPOUND_STRING("Win ten SURF RACES."),
+        .description = COMPOUND_STRING("Ten wins would make you the champion of SLATEPORT's waters."),
+        .stages = sQ100_Stages,
+        .unlock = {sQ100_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .rewardItems = sQ100_Items,
+        .numRewardItems = 1,
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,

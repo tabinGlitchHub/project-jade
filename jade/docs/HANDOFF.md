@@ -19,7 +19,27 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-29 (latest): The Rainbow Wing and the Celebi and Jirachi hints (G19-t, flow 85); committed and pushed 2026-12-29, not playtested by the user
+## Session 2026-12-29 (latest): surf speed (G18-d, pushed e76d44b234) and the surf race (goal 30, flow 100); the race is uncommitted, not playtested
+
+- **Surf speed G18-d:** committed and pushed (e76d44b234). Not playtested.
+- **Surf race (goal 30):** built, uncommitted (waits for the user's word). Decisions G30-a to G30-m; flow 100 says how it works. After the user's first try (G30-g): buoys count on reaching their line, and quest pop-ups wait for the race to end (they garbled the HUD).
+  After the second (G30-h to m): rivals at the next badge's cap with real Speed stats, swimmer riders with coloured tops
+  (two shared palettes: one per rival used up the 16 sprite palettes and hung the game after the countdown), rules once then
+  a menu (Participate / How it works? / Attempts / Exit), prizes on the beach after the warp back, six start slots a tile
+  apart picked by the last race's place, records in a 14-byte struct appended to SaveBlock3 (tell the user; no SaveBlock1/2 change).
+  New flag FLAG_JADE_SURF_RACE_RULES 0xB2A (next free going down: 0xB29); riders `graphics/jade/surf_race/riders_m.png`/`riders_f.png` from `surf_race.py --apply`.
+  New files: `src/jade_surf_race.c`, `include/jade_surf_race.h`, `src/data/jade_surf_race.h` (from `jade/tools/surf_race.py --apply`),
+  `data/scripts/jade_surf_race.inc`, `graphics/jade/surf_race/buoy.png`, `test/jade_surf_race.c` (10 pass),
+  `jade/tools/shot/surf_race.txt`. Hooks in event_object_movement.c, field_player_avatar.c, field_control_avatar.c,
+  wild_encounter_ow.c, map_name_popup.c. Organiser object in Route109/map.json; 3 quests in quests.json (applied).
+  New ids: `VAR_JADE_SURF_RACE_WINS` (was VAR_UNUSED_0x40E5), `FLAG_JADE_SURF_RACE_TRIED` 0xB2B,
+  boot mode 52 `play --surfrace`.
+- **Bugs met:** the race state on the heap was garbage after the warp (the map load starts the heap afresh): it is a static
+  EWRAM struct now. The map name pop-up blanked the HUD (same corner of bg0): off during the race.
+- **Tests:** full check 2026-12-29 after G30-h to m: 6137 passed, 1 failed (test/save.c pins SaveBlock3 at 1584; now 1600, the pin updated and save.c passes).
+- **Next:** the user's playtest (`play --surfrace`): the rivals at the cap, the riders' look, the menu and records, the start slots.
+
+## Session 2026-12-29: The Rainbow Wing and the Celebi and Jirachi hints (G19-t, flow 85); committed and pushed 2026-12-29, not playtested by the user
 
 The user's Ho-Oh story (QUEST_DRAFTS §9a, ROADMAP G19-t). Other sessions share the tree: commit only your own hunks and
 message the "Soaring map redesign handoff" session first. The placements-apply map.json edits (rogue reports ahead of item

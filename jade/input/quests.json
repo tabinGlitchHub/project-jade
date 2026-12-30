@@ -12144,6 +12144,272 @@
    },
    "notes": "QUEST_DRAFTS.md §9a (G19-t), the user's story. Scenes: data/scripts/jade_rainbow_wing.inc; maps LavaridgeTown, MtChimney, MtChimney_Summit, MtPyre_Summit, MtPyre_2F.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_SURF_RACE_1",
+   "category": "side",
+   "title": "Riding the waves",
+   "summary": "Win a SURF RACE.",
+   "description": "The SURF RACE runs from SLATEPORT's beach to the far end of ROUTE 108 and back. Come in first!",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_JADE_SURF_RACE_TRIED",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Win the SURF RACE once",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         18,
+         23
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SURF RACE organiser"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_SURF_RACE_WINS",
+        "op": ">=",
+        "value": 1
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the finish script gives the reward on that win"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_MYSTIC_WATER",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SURF_RACE_3",
+   "category": "side",
+   "title": "Making waves",
+   "summary": "Win three SURF RACES.",
+   "description": "One win could be luck. The organiser on SLATEPORT's beach has a prize for three.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_SURF_RACE_1",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Win the SURF RACE 3 times",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         18,
+         23
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SURF RACE organiser"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_SURF_RACE_WINS",
+        "op": ">=",
+        "value": 3
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the finish script gives the reward on that win"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_CHOICE_SCARF",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SURF_RACE_10",
+   "category": "side",
+   "title": "Master of the waves",
+   "summary": "Win ten SURF RACES.",
+   "description": "Ten wins would make you the champion of SLATEPORT's waters.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_SURF_RACE_3",
+      "state": "done",
+      "stage": 0
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Win the SURF RACE 10 times",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         18,
+         23
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SURF RACE organiser"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "varCmp",
+        "var": "VAR_JADE_SURF_RACE_WINS",
+        "op": ">=",
+        "value": 10
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the finish script gives the reward on that win"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_LUCKY_EGG",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
+   "origin": "jade"
   }
  ],
  "encounters": []
