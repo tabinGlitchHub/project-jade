@@ -589,6 +589,10 @@ def cmd_build(a):
         sync()
         if a.clean and attempt == 1:
             wsl(f"cd {WSL_SRC} && make clean", check=False)
+        # Project Jade: the options screen shows the build's commit (src/option_menu.c); rewritten only when it changes.
+        bid = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip() or "dev"
+        line = f'#define JADE_BUILD_ID "{bid}"'
+        wsl(f"cd {WSL_SRC} && (grep -qxF '{line}' include/jade_build_id.h 2>/dev/null || echo '{line}' > include/jade_build_id.h)")
         wsl(f"cd {WSL_SRC} && make -j{jobs} {flags}")
         OUT_DIR.mkdir(exist_ok=True)
         out_win = win_to_wsl(OUT_DIR)
