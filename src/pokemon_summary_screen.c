@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_dev.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1833,7 +1834,7 @@ static void Task_HandleInput(u8 taskId)
             VarSet(VAR_BXPY_MON_INDEX,sMonSummaryScreen->curMonIndex);
             BeginCloseSummaryScreen(taskId);
         }
-        else if (DEBUG_POKEMON_SPRITE_VISUALIZER && JOY_NEW(SELECT_BUTTON) && !gMain.inBattle)
+        else if (DEBUG_POKEMON_SPRITE_VISUALIZER && JadeDev_IsBootRom() && JOY_NEW(SELECT_BUTTON) && !gMain.inBattle) // Project Jade: only in test boots
         {
             sMonSummaryScreen->callback = CB2_Pokemon_Sprite_Visualizer;
             StopPokemonAnimations();

@@ -1,0 +1,7 @@
+# Freeze check (2026-12-31): a plain wild battle, past the send-out to the action menu. Boot: holiday.
+150 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CreateWildMon(SPECIES_ZIGZAGOON, 5); BattleSetup_StartWildBattle();
+900 key A
+1100 dump f1
+1300 dump f2
+1500 dump f3
+1510 exit

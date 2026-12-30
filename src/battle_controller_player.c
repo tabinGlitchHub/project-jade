@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_dev.h"
 #include "jade_space_terrain.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -422,7 +423,7 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         SwapHpBarsWithHpText();
     }
-    else if (DEBUG_BATTLE_MENU == TRUE && JOY_NEW(SELECT_BUTTON))
+    else if (DEBUG_BATTLE_MENU == TRUE && JadeDev_IsBootRom() && JOY_NEW(SELECT_BUTTON)) // Project Jade: only in test boots
     {
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
         BtlController_Complete(battler);

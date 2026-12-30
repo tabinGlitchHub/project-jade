@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_dev.h"
 #include "jade_rogue_reports.h"
 #include "jade_sky_isle.h"
 #include "jade_weather_tail.h"
@@ -261,7 +262,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->pressedRButton && TryStartDexNavSearch())
         return TRUE;
 
-    if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
+    if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU && JadeDev_IsBootRom()) // Project Jade: only in test boots
     {
         PlaySE(SE_WIN_OPEN);
         FreezeObjectEvents();

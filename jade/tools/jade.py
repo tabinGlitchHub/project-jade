@@ -1394,7 +1394,7 @@ def main():
 
     p = sub.add_parser("build", help="build the ROM in WSL")
     p.add_argument("--clean", action="store_true")
-    p.add_argument("--release", action="store_true", help="the ROM to play: release build (LTO), no debug menus -> out/project-jade-release.gba")
+    p.add_argument("--release", action="store_true", help="release build (LTO) -> out/project-jade-release.gba. Froze at every battle start (2026-12-31): do not send it; the plain build has no debug menus outside test boots")
     p.add_argument("--no-dump", action="store_true", help="skip refreshing gamedata.json")
     p.add_argument("-j", "--jobs", type=int)
     p.set_defaults(fn=cmd_build)
