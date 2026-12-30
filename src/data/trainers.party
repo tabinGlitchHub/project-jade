@@ -38641,12 +38641,11 @@ AI: Basic Trainer
     - Leer
 */
 
-Treecko @ Oran Berry
+Treecko
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: BRENDAN
@@ -38662,12 +38661,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Torchic @ Oran Berry
+Torchic
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: BRENDAN
@@ -39245,12 +39243,11 @@ AI: Check Bad Move / Try To Faint / Force Setup First Turn
     - Growl
 */
 
-Torchic @ Oran Berry
+Torchic
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
 Name: BRENDAN
@@ -39266,12 +39263,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Zuzu (Mudkip) @ Oran Berry
+Zuzu (Mudkip)
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
-- Water Gun
 
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
 Name: BRENDAN
@@ -39295,7 +39291,6 @@ Naive Nature
 - Scratch
 - Ember
 - Growl
-- Sand Attack
 
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
 Name: BRENDAN
@@ -39850,7 +39845,7 @@ AI: Basic Trainer
     - Growl
 */
 
-Zuzu (Mudkip) @ Oran Berry
+Zuzu (Mudkip)
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Tackle
@@ -39870,12 +39865,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Treecko @ Oran Berry
+Treecko
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
 Name: BRENDAN
@@ -40453,12 +40447,11 @@ AI: Basic Trainer
     - Leer
 */
 
-Treecko @ Oran Berry
+Treecko
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
 Name: MAY
@@ -40474,12 +40467,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Chaka (Torchic) @ Oran Berry
+Chaka (Torchic)
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
 Name: MAY
@@ -41056,12 +41048,11 @@ AI: Basic Trainer
     - Growl
 */
 
-Chaka (Torchic) @ Oran Berry
+Chaka (Torchic)
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Scratch
 - Growl
-- Ember
 
 === TRAINER_MAY_ROUTE_103_TREECKO ===
 Name: MAY
@@ -41077,12 +41068,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Mudkip @ Oran Berry
+Mudkip
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
-- Water Gun
 
 === TRAINER_MAY_ROUTE_103_TREECKO ===
 Name: MAY
@@ -41660,7 +41650,7 @@ AI: Basic Trainer
     - Growl
 */
 
-Mudkip @ Oran Berry
+Mudkip
 Level: 5
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Tackle
@@ -41680,12 +41670,11 @@ Difficulty: Easy
    Before: automatic (the Normal team with the tier's boost)
 */
 
-Treecko @ Oran Berry
+Treecko
 Level: 4
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pound
 - Leer
-- Absorb
 
 === TRAINER_MAY_ROUTE_103_TORCHIC ===
 Name: MAY
