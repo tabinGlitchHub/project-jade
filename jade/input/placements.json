@@ -12464,8 +12464,7 @@
       },
       "MAP_ROUTE102": {
         "land_mons": {
-          "SPECIES_WURMPLE": "SPECIES_SNORUNT",
-          "SPECIES_POOCHYENA": "SPECIES_SMOOCHUM"
+          "SPECIES_WURMPLE": "SPECIES_SWINUB"
         }
       },
       "MAP_ROUTE103": {
@@ -12478,12 +12477,7 @@
       },
       "MAP_ROUTE104": {
         "land_mons": {
-          "SPECIES_HOPPIP": "SPECIES_SNORUNT"
-        }
-      },
-      "MAP_PETALBURG_WOODS": {
-        "land_mons": {
-          "SPECIES_SHROOMISH": "SPECIES_SNEASEL"
+          "SPECIES_HOPPIP": "SPECIES_DELIBIRD"
         }
       },
       "MAP_ROUTE110": {
@@ -12501,7 +12495,7 @@
       },
       "MAP_ROUTE114": {
         "land_mons": {
-          "SPECIES_SWABLU": "SPECIES_SNORUNT"
+          "SPECIES_SWABLU": "SPECIES_SWINUB"
         }
       },
       "MAP_ROUTE115": {
@@ -12519,13 +12513,10 @@
       },
       "MAP_ROUTE117": {
         "land_mons": {
-          "SPECIES_GRIMER": "SPECIES_SMOOCHUM"
+          "SPECIES_GRIMER": "SPECIES_DELIBIRD"
         }
       },
       "MAP_ROUTE118": {
-        "land_mons": {
-          "SPECIES_TANGELA": "SPECIES_SNEASEL"
-        },
         "water_mons": {
           "SPECIES_WINGULL": "SPECIES_SPHEAL"
         }
@@ -12542,7 +12533,7 @@
       },
       "MAP_ROUTE123": {
         "land_mons": {
-          "SPECIES_TEDDIURSA": "SPECIES_SWINUB",
+          "SPECIES_TEDDIURSA": "SPECIES_SNORUNT",
           "SPECIES_URSARING": "SPECIES_PILOSWINE"
         },
         "water_mons": {

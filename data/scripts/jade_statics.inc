@@ -137,7 +137,7 @@ JadeStatic_EventScript_2::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_RHYPERIOR, 44
-	createmon 1, 0, SPECIES_RHYPERIOR, 44, move1=MOVE_DRILL_RUN, move2=MOVE_TAKE_DOWN, move3=MOVE_STONE_EDGE, move4=MOVE_HAMMER_ARM
+	createmon 1, 0, SPECIES_RHYPERIOR, 44, move1=MOVE_POISON_JAB, move2=MOVE_TAKE_DOWN, move3=MOVE_STONE_EDGE, move4=MOVE_HAMMER_ARM
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_2_Caught
@@ -436,7 +436,7 @@ JadeStatic_EventScript_13::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_ENTEI, 50
-	createmon 1, 0, SPECIES_ENTEI, 50, move1=MOVE_FLAMETHROWER, move2=MOVE_FLARE_BLITZ, move3=MOVE_FIRE_FANG, move4=MOVE_THUNDER_FANG
+	createmon 1, 0, SPECIES_ENTEI, 50, move1=MOVE_FLARE_BLITZ, move2=MOVE_SACRED_FIRE, move3=MOVE_FIRE_FANG, move4=MOVE_THUNDER_FANG
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_13_Caught
@@ -464,7 +464,7 @@ JadeStatic_EventScript_14::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_RAIKOU, 50
-	createmon 1, 0, SPECIES_RAIKOU, 50, move1=MOVE_CRUNCH, move2=MOVE_RISING_VOLTAGE, move3=MOVE_THUNDER_FANG, move4=MOVE_CHARGE_BEAM
+	createmon 1, 0, SPECIES_RAIKOU, 50, move1=MOVE_BITE, move2=MOVE_RISING_VOLTAGE, move3=MOVE_THUNDER_FANG, move4=MOVE_CHARGE_BEAM
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_14_Caught
@@ -548,7 +548,7 @@ JadeStatic_EventScript_19::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_CELEBI, 24
-	createmon 1, 0, SPECIES_CELEBI, 24, move1=MOVE_LEAF_TORNADO, move2=MOVE_MAGICAL_LEAF, move3=MOVE_DRAINING_KISS, move4=MOVE_GEOMANCY
+	createmon 1, 0, SPECIES_CELEBI, 24, move1=MOVE_CONFUSION, move2=MOVE_MAGICAL_LEAF, move3=MOVE_DRAINING_KISS, move4=MOVE_GEOMANCY
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_19_Caught
