@@ -1262,6 +1262,12 @@ Status 2026-12-29: built (G30-a to G30-n; G30-g to G30-m after the user's first 
 rivals, 1st place, the warp back, the prize and the first-win item on the beach, the menu and the Attempts window. Tests
 `test/jade_surf_race.c` (10). G30-h to G30-m not playtested by the user.
 
+### 32. Friendship heart meter (asked 2026-12-31; todo)
+
+User, 2026-12-31: "add a friendship indicator (not now, add as a goal), its a heart meter that fills with increase
+friendship and turns yellow when at max." Open: where it shows (summary screen first page, party menu, both) and how
+many steps the fill has. (Goal 31 is the lived-in world, G31-a/b.)
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
