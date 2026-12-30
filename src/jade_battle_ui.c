@@ -392,6 +392,7 @@ bool32 JadeBattleUi_ActionDpad(u8 *cursor)
 #define MOVE_WIN_X      136
 #define MOVE_PILL_X     142
 #define MOVE_BAR_TILES  (17 * 7)
+#define MOVE_BAR_TRIPLE_TOP 8 // jade_move_bar.png's picture for a triple battle's top row
 #define TIP_X           136   // the first column of the move window: the tail's point meets the chosen button there
 #define COL_GOOD        8     // palette 0's unused colour 8: "Super effective" (set here)
 
@@ -429,7 +430,10 @@ static void DrawMoveInfo(const struct JadeMoveButton *chosen, u32 screenRow, u32
     u16 good = Rgb8(255, 236, 96);
 
     LoadPalette(&good, BG_PLTT_ID(0) + COL_GOOD, PLTT_SIZEOF(1));
-    memcpy(buf, (const u8 *)gJadeMoveBarGfx + screenRow * MOVE_BAR_TILES * TILE_SIZE_4BPP, MOVE_BAR_TILES * TILE_SIZE_4BPP);
+    // Picture 8: a triple battle's top row has a shorter tail, which hides less of the player's right Pokemon
+    // (goal 29 step 4, user 2026-12-30).
+    memcpy(buf, (const u8 *)gJadeMoveBarGfx + (screenRow == 0 && IsTripleBattle() ? MOVE_BAR_TRIPLE_TOP : screenRow)
+                                              * MOVE_BAR_TILES * TILE_SIZE_4BPP, MOVE_BAR_TILES * TILE_SIZE_4BPP);
 
     switch (GetMoveCategory(move))
     {

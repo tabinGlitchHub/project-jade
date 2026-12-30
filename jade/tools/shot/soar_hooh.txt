@@ -1,0 +1,42 @@
+# Ho-Oh after rain (G13-m): the boot's rain on Route 120, a step in it, then the flight from Route 122 below Mt. Pyre: the cry,
+# "After the rain, a rainbow arcs over MT. PYRE...", the rainbow and Ho-Oh's loop; then the flag is used up. Boot: hooh.
+wait none
+1000 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+1100 dump a0_boot
+1110 key A
+1150 c { extern u8 GetCurrentWeather(void); DebugPrintf("JHO rain before step %d weather %d", FlagGet(FLAG_JADE_SOAR_AFTER_RAIN), GetCurrentWeather()); }
+1160 hold DPAD_LEFT
+1161 hold DPAD_LEFT
+1162 hold DPAD_LEFT
+1163 hold DPAD_LEFT
+1164 hold DPAD_LEFT
+1165 hold DPAD_LEFT
+1166 hold DPAD_LEFT
+1167 hold DPAD_LEFT
+1168 hold DPAD_LEFT
+1169 hold DPAD_LEFT
+1170 hold DPAD_LEFT
+1171 hold DPAD_LEFT
+1172 hold DPAD_LEFT
+1173 hold DPAD_LEFT
+1174 hold DPAD_LEFT
+1175 hold DPAD_LEFT
+1176 hold DPAD_LEFT
+1177 hold DPAD_LEFT
+1200 dump a1_rain
+1201 c DebugPrintf("JHO rain after step %d", FlagGet(FLAG_JADE_SOAR_AFTER_RAIN));
+1210 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE122), MAP_NUM(MAP_ROUTE122), WARP_ID_NONE, 27, 36); DoWarp(); }
+1500 c { extern void JadeSoar_DebugPartnerInParty(void); extern void JadeSoar_StartFromField(void); JadeSoar_DebugPartnerInParty(); JadeSoar_StartFromField(); }
+1501 c { extern s32 JadeSoar_GetBirdOut(void); DebugPrintf("JHO out %d", JadeSoar_GetBirdOut()); }
+1541 dump b00
+1580 dump b01
+1620 dump b02
+1900 c DebugPrintf("JHO flag after take-off %d", FlagGet(FLAG_JADE_SOAR_AFTER_RAIN));
+1680 key A
+1720 dump b03
+1780 dump b04
+1840 dump b05
+1900 dump b06
+1920 key A
+1960 dump b07
+1970 exit

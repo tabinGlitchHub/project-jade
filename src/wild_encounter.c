@@ -1,6 +1,7 @@
 #include "global.h"
 #include "jade_season.h"
 #include "jade_mirage.h"
+#include "jade_soar.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -520,7 +521,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     u16 mirageSpecies;
 
     // Project Jade (G13-f): a Mirage map's Pokémon come from its own pool, at levels by the Badges (src/jade_mirage.c)
-    if ((area == WILD_AREA_LAND || area == WILD_AREA_WATER) && JadeMirage_PickWildMon(&mirageSpecies, &level))
+    if ((area == WILD_AREA_LAND || area == WILD_AREA_WATER) && JadeMirage_PickWildMon(&mirageSpecies, &level, area == WILD_AREA_WATER))
     {
         if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
             return FALSE;
@@ -573,7 +574,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         break;
     }
 
-    level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
+    level = JadeSoar_GetHiddenPlaceLevel(ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area)); // Project Jade (G25-m)
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
@@ -587,7 +588,7 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
 {
     u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
     enum Species wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
-    u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
+    u8 level = JadeSoar_GetHiddenPlaceLevel(ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING)); // Project Jade (G25-m)
 
     UpdateChainFishingStreak();
     CreateWildMon(wildMonSpecies, level);

@@ -12,7 +12,8 @@ every other row keep the vanilla map.
 
 jade_move_bar.png is the move page's bar as pictures of 136x56 (x 0-135, y 104-159), one for each stack row the
 chosen move can sit on: the bar with a speech-bubble tail out of its right edge to that move's button (0-3), and the
-tail alone for the open bar, the move info (4-7: only the rows round the tail, from x 118). The game copies
+tail alone for the open bar, the move info (4-7: only the rows round the tail, from x 118); 8 is a triple battle's
+top row with a shorter tail. The game copies
 one into a window that covers columns 0-16 of rows 53-59 and prints the move's info on it (src/jade_battle_ui.c).
 Never hand-edit the outputs: change this script and run it.
 """
@@ -107,17 +108,21 @@ OPEN_TOP = 98              # the open bar (the move info, L): its top, as src/ja
 OPEN_W = 124               # x 0-123, the frame's dark edge at x 123
 
 
-def tail(row, bar_w=BAR_W, top=FRAME_TOP):
+def tail(row, bar_w=BAR_W, top=FRAME_TOP, short=False):
     """The tail's outline from the bar's right edge to the button's middle (screen coordinates). Buttons above or
-    level with the bar's top corner get a tail that leans up out of the bar's top edge."""
+    level with the bar's top corner get a tail that leans up out of the bar's top edge. short (picture 8, triple
+    battles, user 2026-12-30): the top move's tail rises less and from nearer the corner, so it hides less of the
+    player's right Pokémon, and points at the button's lower half."""
     yc = STACK_TOP + row * PILL_H + PILL_H // 2
+    if yc < top and short:
+        return [(bar_w - 6, top), (bar_w - 1, top), (bar_w - 1, top + 16), (TIP_X, yc + 2)]
     if yc < top:
         return [(bar_w - 30, top), (bar_w - 1, top), (bar_w - 1, top + 16), (TIP_X, yc)]
     y0 = min(max(top, yc - 8), 159 - 16)
     return [(bar_w - 1, y0), (bar_w - 1, y0 + 16), (TIP_X, yc)]
 
 
-def move_bar(row, bar_w=BAR_W, top=FRAME_TOP):
+def move_bar(row, bar_w=BAR_W, top=FRAME_TOP, short=False):
     """One picture: a mask of bar + tail, then each pixel coloured by how deep it is inside (the distance to the
     nearest pixel outside, as the old box's frame: dark, red, red, grey, then teal). Off the left and bottom screen
     edges counts as inside: the bar runs off them."""
@@ -126,7 +131,7 @@ def move_bar(row, bar_w=BAR_W, top=FRAME_TOP):
     d = ImageDraw.Draw(m)
     ox, oy = 8 - WIN_X, 8 - WIN_Y
     d.rectangle((0, top + oy, bar_w - 1 + ox, m.height - 1), fill=255)
-    d.polygon([(x + ox, y + oy) for x, y in tail(row, bar_w, top)], fill=255)
+    d.polygon([(x + ox, y + oy) for x, y in tail(row, bar_w, top, short)], fill=255)
     px = m.load()
     inside = lambda x, y: px[x, y] or (x < 8 and px[8, y]) or (y >= 8 + WIN_H and px[x, 8 + WIN_H - 1])
     out = Image.new("P", (WIN_W, WIN_H), 0)
@@ -147,7 +152,7 @@ def move_bar(row, bar_w=BAR_W, top=FRAME_TOP):
 
 def write_move_bars():
     pal = Image.open(TILES).getpalette()[:48]
-    sheet = Image.new("P", (WIN_W, WIN_H * 8), 0)
+    sheet = Image.new("P", (WIN_W, WIN_H * 9), 0)
     sheet.putpalette(pal)
     for row in range(4):
         sheet.paste(move_bar(row), (0, row * WIN_H))
@@ -162,6 +167,8 @@ def write_move_bars():
                 if x < OPEN_W - 6 or not (y0 - 6 <= sy <= y0 + 22):
                     px[x, y] = 0
         sheet.paste(pic, (0, (4 + row) * WIN_H))
+    # 8: a triple battle's top row, the short tail (the closed bar; the open bar's tail is level with its top already)
+    sheet.paste(move_bar(0, short=True), (0, 8 * WIN_H))
     sheet.save(GFX / "jade_move_bar.png")
 
 

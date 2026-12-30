@@ -1,0 +1,15 @@
+# G25-m: the hidden places' wild Pokemon. The hooh boot (champion, 8 badges): warp into the Glade, then the Meadow;
+# the walking spawns are captured and ten rolls of each land table are printed with their levels (55-60 after the
+# Hall of Fame). Boot: hooh.
+wait none
+1000 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+1110 key A
+1210 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_VERDANTURF_PETALBURG_GLADE), MAP_NUM(MAP_VERDANTURF_PETALBURG_GLADE), WARP_ID_NONE, 30, 27); DoWarp(); }
+1700 dump g0
+1702 c { extern u16 GetCurrentMapWildMonHeaderId(void); u16 h = GetCurrentMapWildMonHeaderId(); for (u32 i = 0; i < 10; i++) { TryGenerateWildMon(gWildMonHeaders[h].encounterTypes[0].landMonsInfo, WILD_AREA_LAND, 0); DebugPrintf("JHP glade %d lv %d", GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL)); } }
+2000 dump g1
+2010 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_VERDANTURF_MAUVILLE_MEADOW), MAP_NUM(MAP_VERDANTURF_MAUVILLE_MEADOW), WARP_ID_NONE, 20, 6); DoWarp(); }
+2500 dump m0
+2502 c { extern u16 GetCurrentMapWildMonHeaderId(void); u16 h = GetCurrentMapWildMonHeaderId(); for (u32 i = 0; i < 10; i++) { TryGenerateWildMon(gWildMonHeaders[h].encounterTypes[0].landMonsInfo, WILD_AREA_LAND, 0); DebugPrintf("JHP meadow %d lv %d", GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL)); } }
+2800 dump m1
+2810 exit

@@ -317,6 +317,8 @@ static bool32 RunCheck(u32 check)
         return JadeSoar_IsBirdDone(SPECIES_ARTICUNO) && JadeSoar_IsBirdDone(SPECIES_ZAPDOS) && JadeSoar_IsBirdDone(SPECIES_MOLTRES);
     case JQCHECK_THREE_BEASTS:
         return JadeRainbowWing_HasCaughtBeasts();
+    case JQCHECK_HO_OH:
+        return JadeSoar_IsBirdDone(SPECIES_HO_OH);
     }
     return FALSE;
 }

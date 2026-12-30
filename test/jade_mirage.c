@@ -5,9 +5,12 @@
 #include "jade_season.h"
 #include "jade_soar.h"
 #include "overworld.h"
+#include "rtc.h"
 #include "pokemon.h"
+#include "wild_encounter.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
+#include "constants/rtc.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
 
@@ -118,7 +121,7 @@ TEST("Mirage spots: on a Mirage map the wild Pokemon come from its pool, at the 
 
     gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE101);
     gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE101);
-    EXPECT(!JadeMirage_PickWildMon(&species, &level));
+    EXPECT(!JadeMirage_PickWildMon(&species, &level, FALSE));
     gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_MIRAGE_MOUNTAIN);
     gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_MIRAGE_MOUNTAIN);
     EXPECT_EQ(JadeMirage_GetMapType(), JADE_MIRAGE_MOUNTAIN);
@@ -126,7 +129,7 @@ TEST("Mirage spots: on a Mirage map the wild Pokemon come from its pool, at the 
     for (u32 i = 0; i < 50; i++)
     {
         bool32 found = FALSE;
-        EXPECT(JadeMirage_PickWildMon(&species, &level));
+        EXPECT(JadeMirage_PickWildMon(&species, &level, FALSE));
         EXPECT_GE(level, 55);
         EXPECT_LE(level, 60);
         for (u32 roll = 0; roll < 100; roll++)
@@ -135,4 +138,80 @@ TEST("Mirage spots: on a Mirage map the wild Pokemon come from its pool, at the 
         EXPECT(found);
     }
     FlagClear(FLAG_SYS_GAME_CLEAR);
+}
+
+TEST("Mirage spots: the starter island's grass has Kanto's starters in the morning, Johto's at evening, Hoenn's at night, all at midday")
+{
+    static const u16 sMorning[] = {SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE};
+    static const u16 sEvening[] = {SPECIES_CHIKORITA, SPECIES_CYNDAQUIL, SPECIES_TOTODILE};
+    static const u16 sNight[] = {SPECIES_TREECKO, SPECIES_TORCHIC, SPECIES_MUDKIP};
+    u32 seenDay = 0;
+    u16 species;
+    u8 level;
+
+    EXPECT_EQ(JadeMirage_GetType(JADE_MIRAGE_STARTER_SPOT), JADE_MIRAGE_ISLAND);
+    for (u32 i = 0; i < 3; i++)
+    {
+        bool32 m = FALSE, e = FALSE, n = FALSE;
+        for (u32 roll = 0; roll < 100; roll++)
+        {
+            m |= JadeMirage_GetStarter(TIME_MORNING, roll, 5) == sMorning[i];
+            e |= JadeMirage_GetStarter(TIME_EVENING, roll, 5) == sEvening[i];
+            n |= JadeMirage_GetStarter(TIME_NIGHT, roll, 5) == sNight[i];
+        }
+        EXPECT(m && e && n);
+    }
+    for (u32 roll = 0; roll < 100; roll++)
+    {
+        u16 s = JadeMirage_GetStarter(TIME_DAY, roll, 5);
+        for (u32 i = 0; i < 3; i++)
+            seenDay |= (s == sMorning[i]) << i | (s == sEvening[i]) << (i + 3) | (s == sNight[i]) << (i + 6);
+    }
+    EXPECT_EQ(seenDay, 0x1FF);
+    EXPECT_EQ(JadeMirage_GetStarter(TIME_NIGHT, 0, 60), SPECIES_TREECKO); // always the first stage, whatever the level
+
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_MIRAGE_ISLAND);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_MIRAGE_ISLAND);
+    JadeMirage_DebugSetSpot(JADE_MIRAGE_STARTER_SPOT);
+    EXPECT(JadeMirage_IsStarterIsland());
+    for (u32 i = 0; i < 30; i++)
+    {
+        bool32 sea = FALSE;
+        EXPECT(JadeMirage_PickWildMon(&species, &level, TRUE)); // the water keeps the sea's Pokemon
+        for (u32 roll = 0; roll < 100; roll++)
+            sea |= JadeMirage_GetSpecies(JADE_MIRAGE_ISLAND, roll, level) == species;
+        EXPECT(sea);
+    }
+    JadeMirage_DebugSetSpot((JADE_MIRAGE_STARTER_SPOT + 1) % JadeSoar_CountMirages());
+    EXPECT(!JadeMirage_IsStarterIsland());
+    JadeMirage_DebugSetSpot(-1);
+}
+
+TEST("Mirage spots: on the starter island's day the DexNav lists its starters in the grass, in the table's levels (G13-l)")
+{
+    struct WildPokemon slots[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    struct WildPokemonInfo info = {20, slots};
+    const struct WildPokemonInfo *shown;
+
+    for (u32 i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+        slots[i] = (struct WildPokemon){30 + i, 35 + i, SPECIES_BINACLE};
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_MIRAGE_ISLAND);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_MIRAGE_ISLAND);
+    JadeMirage_DebugSetSpot((JADE_MIRAGE_STARTER_SPOT + 1) % JadeSoar_CountMirages());
+    EXPECT(JadeMirage_GetLandInfo(&info) == &info);
+    JadeMirage_DebugSetSpot(JADE_MIRAGE_STARTER_SPOT);
+    shown = JadeMirage_GetLandInfo(&info);
+    EXPECT_EQ(shown->encounterRate, 20);
+    for (u32 i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        u16 species = shown->wildPokemon[i].species;
+        bool32 starter = FALSE;
+        for (u32 roll = 0; roll < 100; roll++)
+            starter |= JadeMirage_GetStarter(GetTimeOfDay(), roll, 5) == species;
+        EXPECT(starter);
+        EXPECT_EQ(shown->wildPokemon[i].minLevel, 30 + i);
+        EXPECT_EQ(shown->wildPokemon[i].maxLevel, 35 + i);
+    }
+    EXPECT(JadeMirage_GetLandInfo(NULL) == NULL);
+    JadeMirage_DebugSetSpot(-1);
 }

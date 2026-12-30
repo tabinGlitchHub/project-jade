@@ -6,6 +6,7 @@ JadeTypeAnalysis_EventScript_BirchCall::
 	waitmessage
 	closemessage
 	setflag FLAG_JADE_TYPE_ANALYSIS
+	callnative JadeTypeAnalysis_DefaultTypeIcons
 	playfanfare MUS_OBTAIN_ITEM
 	message JadeTypeAnalysis_Text_Updated
 	waitmessage

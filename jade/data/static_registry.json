@@ -663,6 +663,138 @@
     "MAP_CAVE_OF_ORIGIN_1F|ITEM_GALLADITE": {
       "id": 138,
       "flag": 2429
+    },
+    "MAP_VERDANTURF_PETALBURG_GLADE|ITEM_ROCKY_HELMET": {
+      "id": 139,
+      "flag": 2430
+    },
+    "MAP_VERDANTURF_PETALBURG_GLADE|ITEM_BOTTLE_CAP": {
+      "id": 140,
+      "flag": 2431
+    },
+    "MAP_RUSTBORO_PETALBURG_LAKE|ITEM_PP_MAX": {
+      "id": 141,
+      "flag": 2432
+    },
+    "MAP_RUSTBORO_PETALBURG_LAKE|ITEM_CHOICE_SPECS": {
+      "id": 142,
+      "flag": 2433
+    },
+    "MAP_OLDALE_VERDANTURF_SPRING|ITEM_ABILITY_CAPSULE": {
+      "id": 143,
+      "flag": 2434
+    },
+    "MAP_OLDALE_VERDANTURF_SPRING|ITEM_LEFTOVERS": {
+      "id": 144,
+      "flag": 2435
+    },
+    "MAP_VERDANTURF_RUSTBORO_HOLLOW|ITEM_BLACK_SLUDGE": {
+      "id": 145,
+      "flag": 2436
+    },
+    "MAP_VERDANTURF_RUSTBORO_HOLLOW|ITEM_TOXIC_ORB": {
+      "id": 146,
+      "flag": 2437
+    },
+    "MAP_VERDANTURF_MAUVILLE_MEADOW|ITEM_LUCKY_EGG": {
+      "id": 147,
+      "flag": 2438
+    },
+    "MAP_PETALBURG_RUSTBORO_CLEARING|ITEM_MUSCLE_BAND": {
+      "id": 148,
+      "flag": 2439
+    },
+    "MAP_LAVARIDGE_VERDANTURF_TRAIL|ITEM_HEAT_ROCK": {
+      "id": 149,
+      "flag": 2440
+    },
+    "MAP_LAVARIDGE_VERDANTURF_TRAIL|ITEM_RARE_CANDY": {
+      "id": 150,
+      "flag": 2441
+    },
+    "MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH|ITEM_ABILITY_PATCH": {
+      "id": 151,
+      "flag": 2442
+    },
+    "MAP_LAVARIDGE_VERDANTURF_TRAIL_NORTH|ITEM_EXPERT_BELT": {
+      "id": 152,
+      "flag": 2443
+    },
+    "MAP_MAUVILLE_FORTREE_GORGE|ITEM_ABILITY_PATCH": {
+      "id": 153,
+      "flag": 2444
+    },
+    "MAP_MAUVILLE_FORTREE_GORGE|ITEM_CHOICE_SCARF": {
+      "id": 154,
+      "flag": 2445
+    },
+    "MAP_FORTREE_LILYCOVE_JUNGLE|ITEM_FOCUS_SASH": {
+      "id": 155,
+      "flag": 2446
+    },
+    "MAP_FORTREE_LILYCOVE_JUNGLE|ITEM_LIFE_ORB": {
+      "id": 156,
+      "flag": 2447
+    },
+    "MAP_FORTREE_LILYCOVE_JUNGLE_NORTH|ITEM_BOTTLE_CAP": {
+      "id": 157,
+      "flag": 2448
+    },
+    "MAP_LITTLEROOT_SLATEPORT_COAST|ITEM_EVIOLITE": {
+      "id": 158,
+      "flag": 2449
+    },
+    "MAP_LITTLEROOT_SLATEPORT_COAST|ITEM_LIGHT_CLAY": {
+      "id": 159,
+      "flag": 2450
+    },
+    "MAP_LITTLEROOT_SLATEPORT_COAST_NORTH|ITEM_CHOICE_BAND": {
+      "id": 160,
+      "flag": 2451
+    },
+    "MAP_LITTLEROOT_SLATEPORT_COAST_NORTH|ITEM_BOTTLE_CAP": {
+      "id": 161,
+      "flag": 2452
+    },
+    "MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND|ITEM_ABILITY_CAPSULE": {
+      "id": 162,
+      "flag": 2453
+    },
+    "MAP_LITTLEROOT_SLATEPORT_SKY_ISLAND|ITEM_GOLD_BOTTLE_CAP": {
+      "id": 163,
+      "flag": 2454
+    },
+    "MAP_MAUVILLE_SLATEPORT_DUNES|ITEM_SMOOTH_ROCK": {
+      "id": 164,
+      "flag": 2455
+    },
+    "MAP_MAUVILLE_SLATEPORT_DUNES|ITEM_AIR_BALLOON": {
+      "id": 165,
+      "flag": 2456
+    },
+    "MAP_MAUVILLE_SLATEPORT_LAGOON|ITEM_SHELL_BELL": {
+      "id": 166,
+      "flag": 2457
+    },
+    "MAP_MAUVILLE_SLATEPORT_LAGOON|ITEM_EJECT_BUTTON": {
+      "id": 167,
+      "flag": 2458
+    },
+    "MAP_PACIFIDLOG_LILYCOVE_ROCK|ITEM_WEAKNESS_POLICY": {
+      "id": 168,
+      "flag": 2459
+    },
+    "MAP_PACIFIDLOG_LILYCOVE_ROCK|ITEM_FLAME_ORB": {
+      "id": 169,
+      "flag": 2460
+    },
+    "MAP_PACIFIDLOG_LILYCOVE_SANDBANKS|ITEM_SAFETY_GOGGLES": {
+      "id": 170,
+      "flag": 2461
+    },
+    "MAP_PACIFIDLOG_LILYCOVE_SANDBANKS|ITEM_ASSAULT_VEST": {
+      "id": 171,
+      "flag": 2462
     }
   }
 }

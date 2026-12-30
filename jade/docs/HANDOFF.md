@@ -1,4 +1,4 @@
-# Session handoff (2026-12-29)
+# Session handoff (2026-12-30)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -19,7 +19,62 @@ flight. Replace it at the end of each session.
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
 
-## Session 2026-12-30 (latest): the user's first looks at `--soar` and `--battle`, and the surf race's wall; uncommitted, waiting for the user's word
+## Session 2026-12-30 (later): Wally's VR_2 levels, Ho-Oh after the rain, the triples layout, hidden-place Pokémon; uncommitted
+
+- **Wally VR_2** (G5-r): levels on all tiers from TRAINER_JADE_CHAMP_WALLY's curve (`trainers.json`, `trainers apply`). Steven's
+  Latios already had IVs 20 on Normal. `team_draft_grunts.py` drafts VR_2: re-running it would undo these levels.
+- **Ho-Oh after the rain** (G13-m, flow 60, `play --hooh`, quest `QUEST_HO_OH_SKY` id 101): built and captured
+  (`jade/tools/shot/soar_hooh.txt`: rain flag set by a step, Ho-Oh out, cry + rainbow text, rainbow over Mt. Pyre, flag used
+  up). Not playtested. `VAR_JADE_BIRD_RETURN`'s step count moved up one bit (4 birds).
+- **Docs:** goal entries brought up to date (13, 26, 28 with G28-k: the Nuzleaf gang stays a double; G15-a Mulch), flows 00, 25,
+  60, 80, 85, 96, 97 and README statuses fixed, re-rendered.
+- **Goal 29 step 4, triples (G29-j):** the user picked C with changes; built: the player's cards in a column at the right,
+  the foes and their platform a tile higher, a shorter tail to the top move (triples only). Capture `ui_triple.txt`. Not playtested.
+- **Hidden places' wild Pokémon (G25-m):** tables for 18 places and the two caves in `placements.json` (applied; the 24 map.json
+  object reorders the apply makes were restored, as before), 10 new families (D2), levels by the Badges
+  (`JadeSoar_GetHiddenPlaceLevel`), species never change with the level. `test/jade_hidden_places.c`, capture
+  `hidden_spawns.txt` (boot `hooh`). The shot patch now includes `wild_encounter.h`. Not playtested.
+- **Second look (G25-m, G13-n):** every family in one hidden place only (105); Mewtwo on the Route 114 Mirage island (1%, Lv70; ran: stays, beaten: leaves with a message), quest
+  QUEST_MEWTWO from Lilycove harbor's sailor once Mew is caught (island out 1 day in 3 while open); Mt. Pyre's Mewtwo removed. Built; **tests not run** (the user's token budget): run the full `check` first next session.
+- **Lived-in world (G31-a):** 12 townsfolk with new lines on Theta, seasons, battle weather and soaring
+  (`data/scripts/jade_folk.inc`). Batch 2 (G31-b): 7 more on Mewtwo's rumour, hidden places, surf race, mail, quests,
+  triples and sizes (flow 85).
+- **Wally at Mossdeep (G5-s):** an extra rival battle at the beach stairs from Badge 6, Gallade Lv39 (trainer 871,
+  flag 0xB26). Open: Victory Road's Normal Wally still has vanilla's Gardevoir.
+- **Hidden-place items (G25-n):** 33 item balls, mostly battle items (flow 60). **Route trainers (G25-o):** 4 new
+  trainers, ids 867-870, on Route 102's and 117's added parts. Built 2026-12-30; tests not run.
+- **Desk list:** play `--hooh`; `--triple` for the new triple layout; soar to a hidden place; reload the trainers, quests
+  and placer pages if they are open.
+
+## Session 2026-12-30: title screen says JADE VERSION (TS-a) and has the "Jade halo" background (TS-b); uncommitted, not seen in mGBA by the user
+
+- TS-b: `title_screen.py apply ~/Downloads/jade_halo_final.zip` wrote `graphics/title_screen/jade/` and
+  `src/data/jade_title_screen.h`; `src/title_screen.c` loads them, runs the gradient as a scanline effect on BG colour 0,
+  cycles the halo and stars, and moves 5 sparkles. Headless capture: `jade/tools/shot/title.txt` (boot mode 0, run by hand).
+
+- `graphics/title_screen/emerald_version.png` now reads JADE VERSION in the same silver style (A, D, E moved from
+  EMERALD, a new J). New `jade/tools/title_screen.py sheet` renders every title screen part and a mock of the screen to
+  `out/title_screen/` (KNOWLEDGE.md "Title screen"). The user may swap other parts next (logo, Rayquaza, clouds).
+
+## Session 2026-12-30: the user's first looks at `--soar` and `--battle`, and the surf race's wall; pushed 729d12fc00
+
+- **Second look (uncommitted, waiting for the user's word):** move info's slide down now ends in steps (`closeStep`, the
+  icon sprite lingered a frame over the closed bar; capture `ui_close.txt`), and a turn during Lati's boost clears the old
+  way's wind lines (they crossed in a +; capture `soar_turn.txt`). Both in the G29-h / G13-k rows.
+- **Third look (uncommitted):** HP-box types were hidden because TYPE ICONS stayed OFF after Birch's call (now ALWAYS, the
+  user's choice, and in the `--battle` boot; G24-h); the battle weather keeps its pace at x2-x8 (G26-e); the starter island (G13-l, Route
+  124's Mirage island, by time of day; `play --mirage` asks for it first). Wild Pokémon in the hidden places were tried and
+  undone on the user's word (they stay empty for now). The user may report again if the lengthened Routes 101/102/117 have no
+  spawns in their new parts (their grass is the vanilla tile; not looked into further).
+- **Then (uncommitted):** starters on the island always the first stage and listed by the DexNav (3 new DexNav slots:
+  Squirtle, Totodile, Mudkip); TYPE ICONS goes to ALWAYS at Birch's call; the new-game steps got a SPEED step (G24-m).
+  `struct JadeRunSettings` is 10 bytes now and padded to 12 by the compiler: compare it field by field, not with memcmp.
+  Move info's close now fades the closed bar in over the details (the user still saw the one-frame swap).
+  Then the user's GIF of a trainer battle showed a frame each way (BG2 is on there): BG2 now goes off while its map changes.
+  Move info's damage rows have the range under the bar (G29-i).
+  The user's Route 103 rival edits are in (G5-q: Water Gun off Normal's Mudkip too, Rest on a Radical Wurmple), and Mudkip's
+  Water Gun moved from Lv4 to Lv7; the Easy Lv4 and Radical Lv6 Mudkips keep it (user's word). Hard and Radical in this
+  fight: no held items, IVs 20; Hard has no EVs either (G5-q).
 
 - **Surf race wall (G30-n):** past the turn buoy the player can't step off Route 108 into Route 107 (which put them out);
   a rope of floats marks the edge (`barrier.png`). Full check passed (6139).
@@ -80,7 +135,7 @@ balls, 23 maps incl. MtPyre_Summit) are not this session's and stay uncommitted 
   `STATIC_DONE`), so no BEATEN flag was needed. Capture `jade.py shot rainbow jade/tools/shot/legend_hints.txt`; test in
   `test/jade_quests.c` (21 pass).
 - **Checks:** full `check` 2026-12-29 with everything: 6121 passed, 0 failed (18 known-failing upstream).
-- **Next:** the Ho-Oh sky meeting with the wing after rain is the soaring session's code, not built.
+- **Sky meeting:** built 2026-12-30 (G13-m, `play --hooh`, flow 60), not playtested.
 - **Desk list:** play `--rainbow` (music silence at the grave and the faint Skitty cry need sound); reload the quests page
   (quests.json changed).
 
@@ -1298,7 +1353,7 @@ tab still holds my suggestions (the file has no `gifts` key until the user edits
 **Not done:**
 - Lisia's TM (Dazzling Gleam) and Moonblast's Meteor Falls ball; 76 TMs have no source (the user places them in the placer).
 - Tutor moves are **not** in the relearner (tutors sell them); say so if the user wants them.
-- Mulch has no source yet: the Wailmer Pail girl is meant to sell the 8 mulches (not built).
+- Mulch: the Wailmer Pail girl in Route 104's flower shop sells all 8 (built in the G3-j follow-up, G16-b).
 - Mail and TV shows stay (not dropped).
 - The auto-use and tutors are untested in game: Flash on the first step in a dark cave, the party menu entries, the tutor menu and prices,
   NPC gift hooks, the PC release limits for Surf (`pokemon_storage_system.c` still refuses to release the last Pokémon that knows Surf).

@@ -56,6 +56,7 @@ DewfordTown_EventScript_SailBackToPetalburg::
 	end
 
 DewfordTown_EventScript_Woman::
+	call JadeFolk_EventScript_DewfordWoman @ Project Jade (G31-b)
 	msgbox DewfordTown_Text_TinyIslandCommunity, MSGBOX_NPC
 	end
 

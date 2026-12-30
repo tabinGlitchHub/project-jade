@@ -18,8 +18,12 @@ enum JadeRunSettingsRow
     JADE_RUN_ROW_BATTLE_ITEMS,  // Hard and Radical never allow them in trainer battles
     JADE_RUN_ROW_SLEEP_CLAUSE,
     JADE_RUN_ROW_INVERSE_TYPES,
+    JADE_RUN_ROW_TEXT_SPEED,    // (G24-m) the SPEED step: Options that can change later, so not on the RUN page
+    JADE_RUN_ROW_ANIMATIONS,
     JADE_RUN_ROW_COUNT,
 };
+
+#define JADE_RUN_RULE_ROWS JADE_RUN_ROW_TEXT_SPEED // the rows that are the run's rules (the Options menu's RUN page)
 
 enum JadeRunStep
 {
@@ -27,6 +31,7 @@ enum JadeRunStep
     JADE_RUN_STEP_NUZLOCKE,
     JADE_RUN_STEP_LEVELING,
     JADE_RUN_STEP_BATTLE_RULES,
+    JADE_RUN_STEP_SPEED,
     JADE_RUN_STEP_READY,
     JADE_RUN_STEP_COUNT,
 };
@@ -43,6 +48,8 @@ struct JadeRunSettings
     bool8 noBattleItems;
     bool8 sleepClause;
     bool8 inverseTypes;
+    u8 textSpeed;   // OPTIONS_TEXT_SPEED_* + 1; 0: left as the new game sets it (MID)
+    u8 animations;  // OPTIONS_ANIM_SPEED_* + 1, or BATTLE_SCENE_CHOICE_OFF + 1; 0: left as it is (x1)
 };
 
 void CB2_JadeRunSettings(void);

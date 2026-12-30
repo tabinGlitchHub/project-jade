@@ -69,8 +69,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    REGI["jade/tools/dexnav_registry.py<br/>(run by jade.py placements apply)"] --> H["src/data/jade_dexnav_slots.h (committed)<br/>gJadeDexNavSlotBySpecies, append-only:<br/>a species keeps its slot"]
-    H --> SAVE["SaveBlock3 jadeDexNavLevels: 448 slots x 4 bits = 224 B<br/>(359 used 2026-12-15); old saves load as 0"]
+    REGI["jade/tools/dexnav_registry.py<br/>(run by jade.py placements apply;<br/>the wild tables + the starter island's pools)"] --> H["src/data/jade_dexnav_slots.h (committed)<br/>gJadeDexNavSlotBySpecies, append-only:<br/>a species keeps its slot"]
+    H --> SAVE["SaveBlock3 jadeDexNavLevels: 448 slots x 4 bits = 224 B<br/>(394 used 2026-12-30); old saves load as 0"]
     SAVE --> LVL["Count 0-15 → search level<br/>0,1,2,3,5,7,10,13,17,21,25,32,40,50,70,100"]
     LVL --> BON["config/dexnav.h tables: egg move, Hidden Ability<br/>(caught before), held item, 1-3 perfect IVs"]
     RESET["New game / next Nuzlocke run: all 0 (ResetDexNav)"] --> SAVE

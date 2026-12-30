@@ -1393,15 +1393,15 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_TREECKO", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_SHED_SKIN", "nature": "Hasty", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_POUND", "MOVE_ABSORB", "MOVE_LEER", "MOVE_QUICK_ATTACK"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_TREECKO", "level": 6, "item": "", "ability": "ABILITY_SHED_SKIN", "nature": "Hasty", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_POUND", "MOVE_ABSORB", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
-          {"species": "SPECIES_TREECKO", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNBURDEN", "nature": "Hasty", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_ABSORB", "MOVE_QUICK_ATTACK", "MOVE_POUND", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
+          {"species": "SPECIES_TREECKO", "level": 6, "item": "", "ability": "ABILITY_UNBURDEN", "nature": "Hasty", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_ABSORB", "MOVE_QUICK_ATTACK", "MOVE_POUND", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
         ]
       }
     },
@@ -1417,22 +1417,22 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_MUDKIP", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL", "MOVE_WATER_GUN"], "gender": "", "nickname": "Zuzu", "shiny": false}
+          {"species": "SPECIES_MUDKIP", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL"], "gender": "", "nickname": "Zuzu", "shiny": false}
         ]
       },
       "Hard": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_MUDKIP", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_TACKLE", "MOVE_WATER_GUN", "MOVE_GROWL", "MOVE_MUD_SLAP"], "gender": "", "nickname": "Zuzu", "shiny": false}
+          {"species": "SPECIES_MUDKIP", "level": 6, "item": "", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL", "MOVE_MUD_SLAP"], "gender": "", "nickname": "Zuzu", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
-          {"species": "SPECIES_MUDKIP", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_WATER_GUN", "MOVE_MUD_SLAP", "MOVE_TACKLE", "MOVE_PROTECT"], "gender": "", "nickname": "Zuzu", "shiny": false}
+          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
+          {"species": "SPECIES_MUDKIP", "level": 6, "item": "", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [20, 20, 20, 20, 20, 20], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_WATER_GUN", "MOVE_MUD_SLAP", "MOVE_TACKLE", "MOVE_PROTECT"], "gender": "", "nickname": "Zuzu", "shiny": false}
         ]
       }
     },
@@ -1455,15 +1455,15 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_TORCHIC", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_QUICK_FEET", "nature": "Naive", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_SCRATCH", "MOVE_EMBER", "MOVE_GROWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_TORCHIC", "level": 6, "item": "", "ability": "ABILITY_QUICK_FEET", "nature": "Naive", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SCRATCH", "MOVE_EMBER", "MOVE_GROWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
-          {"species": "SPECIES_TORCHIC", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_SPEED_BOOST", "nature": "Naive", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_EMBER", "MOVE_SCRATCH", "MOVE_DETECT", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_POOCHYENA", "level": 5, "item": "", "ability": "ABILITY_QUICK_FEET", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_BITE", "MOVE_HOWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Nana", "shiny": false},
+          {"species": "SPECIES_TORCHIC", "level": 6, "item": "", "ability": "ABILITY_SPEED_BOOST", "nature": "Naive", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_EMBER", "MOVE_SCRATCH", "MOVE_DETECT", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "", "shiny": false}
         ]
       }
     },
@@ -10322,15 +10322,15 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_TREECKO", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_SHED_SKIN", "nature": "Hasty", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_POUND", "MOVE_ABSORB", "MOVE_LEER", "MOVE_QUICK_ATTACK"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_TREECKO", "level": 6, "item": "", "ability": "ABILITY_SHED_SKIN", "nature": "Hasty", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_POUND", "MOVE_ABSORB", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_WURMPLE", "level": 5, "item": "ITEM_FOCUS_SASH", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_POISON_STING", "MOVE_STRING_SHOT", "MOVE_BUG_BITE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_TREECKO", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNBURDEN", "nature": "Hasty", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_ABSORB", "MOVE_QUICK_ATTACK", "MOVE_POUND", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_WURMPLE", "level": 5, "item": "", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_POISON_STING", "MOVE_STRING_SHOT"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_TREECKO", "level": 6, "item": "", "ability": "ABILITY_UNBURDEN", "nature": "Hasty", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_ABSORB", "MOVE_QUICK_ATTACK", "MOVE_POUND", "MOVE_LEER"], "gender": "", "nickname": "", "shiny": false}
         ]
       }
     },
@@ -10346,22 +10346,22 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_MUDKIP", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL", "MOVE_WATER_GUN"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_MUDKIP", "level": 5, "item": "ITEM_ORAN_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Hard": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_MUDKIP", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_TACKLE", "MOVE_WATER_GUN", "MOVE_GROWL", "MOVE_MUD_SLAP"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_MUDKIP", "level": 6, "item": "", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_TACKLE", "MOVE_GROWL", "MOVE_MUD_SLAP"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_WURMPLE", "level": 5, "item": "ITEM_FOCUS_SASH", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_POISON_STING", "MOVE_STRING_SHOT", "MOVE_BUG_BITE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_MUDKIP", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_WATER_GUN", "MOVE_MUD_SLAP", "MOVE_TACKLE", "MOVE_PROTECT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_WURMPLE", "level": 5, "item": "", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_POISON_STING", "MOVE_STRING_SHOT"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_MUDKIP", "level": 6, "item": "", "ability": "ABILITY_UNAWARE", "nature": "Relaxed", "ivs": [20, 20, 20, 20, 20, 20], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_WATER_GUN", "MOVE_MUD_SLAP", "MOVE_TACKLE", "MOVE_PROTECT"], "gender": "", "nickname": "", "shiny": false}
         ]
       }
     },
@@ -10384,15 +10384,15 @@
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_TORCHIC", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_QUICK_FEET", "nature": "Naive", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_SCRATCH", "MOVE_EMBER", "MOVE_GROWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Chaka", "shiny": false}
+          {"species": "SPECIES_TORCHIC", "level": 6, "item": "", "ability": "ABILITY_QUICK_FEET", "nature": "Naive", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SCRATCH", "MOVE_EMBER", "MOVE_GROWL", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Chaka", "shiny": false}
         ]
       },
       "Radical": {
         "items": [],
         "double": false,
         "mons": [
-          {"species": "SPECIES_WURMPLE", "level": 5, "item": "ITEM_FOCUS_SASH", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_POISON_STING", "MOVE_STRING_SHOT", "MOVE_BUG_BITE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_TORCHIC", "level": 6, "item": "ITEM_ORAN_BERRY", "ability": "ABILITY_SPEED_BOOST", "nature": "Naive", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_EMBER", "MOVE_SCRATCH", "MOVE_DETECT", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Chaka", "shiny": false}
+          {"species": "SPECIES_WURMPLE", "level": 5, "item": "", "ability": "ABILITY_SHIELD_DUST", "nature": "Jolly", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_TACKLE", "MOVE_REST", "MOVE_STRING_SHOT"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_TORCHIC", "level": 6, "item": "", "ability": "ABILITY_SPEED_BOOST", "nature": "Naive", "ivs": [20, 20, 20, 20, 20, 20], "evs": [0, 252, 0, 4, 0, 252], "moves": ["MOVE_EMBER", "MOVE_SCRATCH", "MOVE_DETECT", "MOVE_SAND_ATTACK"], "gender": "", "nickname": "Chaka", "shiny": false}
         ]
       }
     },
@@ -14434,11 +14434,11 @@
         ],
         "double": false,
         "mons": [
-          {"species": "SPECIES_ALTARIA", "level": 47, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_AERIAL_ACE", "MOVE_SAFEGUARD", "MOVE_DRAGON_BREATH", "MOVE_DRAGON_DANCE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_DELCATTY", "level": 46, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SING", "MOVE_ASSIST", "MOVE_CHARM", "MOVE_FEINT_ATTACK"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_ROSELIA", "level": 47, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_MAGICAL_LEAF", "MOVE_LEECH_SEED", "MOVE_GIGA_DRAIN", "MOVE_TOXIC"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_MAGNETON", "level": 44, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SUPERSONIC", "MOVE_THUNDERBOLT", "MOVE_TRI_ATTACK", "MOVE_SCREECH"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_GARDEVOIR", "level": 48, "item": "ITEM_SITRUS_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_DOUBLE_TEAM", "MOVE_CALM_MIND", "MOVE_PSYCHIC", "MOVE_FUTURE_SIGHT"], "gender": "", "nickname": "", "shiny": false}
+          {"species": "SPECIES_ALTARIA", "level": 57, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_AERIAL_ACE", "MOVE_SAFEGUARD", "MOVE_DRAGON_BREATH", "MOVE_DRAGON_DANCE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_DELCATTY", "level": 56, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SING", "MOVE_ASSIST", "MOVE_CHARM", "MOVE_FEINT_ATTACK"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_ROSELIA", "level": 57, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_MAGICAL_LEAF", "MOVE_LEECH_SEED", "MOVE_GIGA_DRAIN", "MOVE_TOXIC"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_MAGNETON", "level": 56, "item": "", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_SUPERSONIC", "MOVE_THUNDERBOLT", "MOVE_TRI_ATTACK", "MOVE_SCREECH"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GARDEVOIR", "level": 58, "item": "ITEM_SITRUS_BERRY", "ability": "", "nature": "", "ivs": [20, 20, 20, 20, 20, 20], "evs": null, "moves": ["MOVE_DOUBLE_TEAM", "MOVE_CALM_MIND", "MOVE_PSYCHIC", "MOVE_FUTURE_SIGHT"], "gender": "", "nickname": "", "shiny": false}
         ]
       },
       "Hard": {
@@ -14448,12 +14448,12 @@
         ],
         "double": false,
         "mons": [
-          {"species": "SPECIES_ALTARIA", "level": 64, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_NATURAL_CURE", "nature": "Bold", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_DRAGON_PULSE", "MOVE_MOONBLAST", "MOVE_ROOST", "MOVE_COTTON_GUARD"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_DELCATTY", "level": 63, "item": "ITEM_SILK_SCARF", "ability": "ABILITY_NORMALIZE", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_FAKE_OUT", "MOVE_DOUBLE_EDGE", "MOVE_SUCKER_PUNCH", "MOVE_WISH"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_ROSERADE", "level": 64, "item": "ITEM_BLACK_SLUDGE", "ability": "ABILITY_NATURAL_CURE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_GIGA_DRAIN", "MOVE_SLUDGE_BOMB", "MOVE_SPIKES", "MOVE_SYNTHESIS"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_FLYGON", "level": 64, "item": "ITEM_SOFT_SAND", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW", "MOVE_U_TURN", "MOVE_ROCK_SLIDE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_GALLADE", "level": 65, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_SHARPNESS", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_PSYCHO_CUT", "MOVE_SACRED_SWORD", "MOVE_LEAF_BLADE", "MOVE_SHADOW_SNEAK"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_GARDEVOIR", "level": 66, "item": "ITEM_TWISTED_SPOON", "ability": "ABILITY_TRACE", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_PSYCHIC", "MOVE_MOONBLAST", "MOVE_CALM_MIND", "MOVE_SHADOW_BALL"], "gender": "", "nickname": "", "shiny": true}
+          {"species": "SPECIES_ALTARIA", "level": 62, "item": "ITEM_LEFTOVERS", "ability": "ABILITY_NATURAL_CURE", "nature": "Bold", "ivs": [31, 31, 31, 31, 31, 31], "evs": [252, 0, 252, 4, 0, 0], "moves": ["MOVE_DRAGON_PULSE", "MOVE_MOONBLAST", "MOVE_ROOST", "MOVE_COTTON_GUARD"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_DELCATTY", "level": 61, "item": "ITEM_SILK_SCARF", "ability": "ABILITY_NORMALIZE", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_FAKE_OUT", "MOVE_DOUBLE_EDGE", "MOVE_SUCKER_PUNCH", "MOVE_WISH"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_ROSERADE", "level": 62, "item": "ITEM_BLACK_SLUDGE", "ability": "ABILITY_NATURAL_CURE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_GIGA_DRAIN", "MOVE_SLUDGE_BOMB", "MOVE_SPIKES", "MOVE_SYNTHESIS"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_FLYGON", "level": 63, "item": "ITEM_SOFT_SAND", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW", "MOVE_U_TURN", "MOVE_ROCK_SLIDE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GALLADE", "level": 63, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_SHARPNESS", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_PSYCHO_CUT", "MOVE_SACRED_SWORD", "MOVE_LEAF_BLADE", "MOVE_SHADOW_SNEAK"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GARDEVOIR", "level": 64, "item": "ITEM_TWISTED_SPOON", "ability": "ABILITY_TRACE", "nature": "Modest", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_PSYCHIC", "MOVE_MOONBLAST", "MOVE_CALM_MIND", "MOVE_SHADOW_BALL"], "gender": "", "nickname": "", "shiny": true}
         ]
       },
       "Radical": {
@@ -14463,12 +14463,12 @@
         ],
         "double": false,
         "mons": [
-          {"species": "SPECIES_ALTARIA", "level": 68, "item": "ITEM_LUM_BERRY", "ability": "ABILITY_CLOUD_NINE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DRAGON_CLAW", "MOVE_EARTHQUAKE", "MOVE_ROOST"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_ROSERADE", "level": 67, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_TECHNICIAN", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_LEAF_STORM", "MOVE_SLUDGE_BOMB", "MOVE_MEGA_DRAIN", "MOVE_SPIKES"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_FLYGON", "level": 67, "item": "ITEM_CHOICE_SCARF", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_OUTRAGE", "MOVE_U_TURN", "MOVE_STONE_EDGE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_GALLADE", "level": 68, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_SHARPNESS", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_SWORDS_DANCE", "MOVE_PSYCHO_CUT", "MOVE_SACRED_SWORD", "MOVE_LEAF_BLADE"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_LATIOS", "level": 70, "item": "ITEM_SOUL_DEW", "ability": "ABILITY_LEVITATE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_DRACO_METEOR", "MOVE_PSYCHIC", "MOVE_LUSTER_PURGE", "MOVE_CALM_MIND"], "gender": "", "nickname": "", "shiny": false},
-          {"species": "SPECIES_GARDEVOIR", "level": 69, "item": "ITEM_CHOICE_SPECS", "ability": "ABILITY_TRACE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_PSYCHIC", "MOVE_MOONBLAST", "MOVE_SHADOW_BALL", "MOVE_FOCUS_BLAST"], "gender": "", "nickname": "", "shiny": true}
+          {"species": "SPECIES_ALTARIA", "level": 63, "item": "ITEM_LUM_BERRY", "ability": "ABILITY_CLOUD_NINE", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_DRAGON_DANCE", "MOVE_DRAGON_CLAW", "MOVE_EARTHQUAKE", "MOVE_ROOST"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_ROSERADE", "level": 62, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_TECHNICIAN", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_LEAF_STORM", "MOVE_SLUDGE_BOMB", "MOVE_MEGA_DRAIN", "MOVE_SPIKES"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_FLYGON", "level": 62, "item": "ITEM_CHOICE_SCARF", "ability": "ABILITY_SAND_VEIL", "nature": "Jolly", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_EARTHQUAKE", "MOVE_OUTRAGE", "MOVE_U_TURN", "MOVE_STONE_EDGE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GALLADE", "level": 63, "item": "ITEM_LIFE_ORB", "ability": "ABILITY_SHARPNESS", "nature": "Adamant", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 252, 0, 0, 4, 252], "moves": ["MOVE_SWORDS_DANCE", "MOVE_PSYCHO_CUT", "MOVE_SACRED_SWORD", "MOVE_LEAF_BLADE"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_LATIOS", "level": 65, "item": "ITEM_SOUL_DEW", "ability": "ABILITY_LEVITATE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_DRACO_METEOR", "MOVE_PSYCHIC", "MOVE_LUSTER_PURGE", "MOVE_CALM_MIND"], "gender": "", "nickname": "", "shiny": false},
+          {"species": "SPECIES_GARDEVOIR", "level": 64, "item": "ITEM_CHOICE_SPECS", "ability": "ABILITY_TRACE", "nature": "Timid", "ivs": [31, 31, 31, 31, 31, 31], "evs": [0, 0, 0, 252, 4, 252], "moves": ["MOVE_PSYCHIC", "MOVE_MOONBLAST", "MOVE_SHADOW_BALL", "MOVE_FOCUS_BLAST"], "gender": "", "nickname": "", "shiny": true}
         ]
       }
     },

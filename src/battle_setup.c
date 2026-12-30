@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_mirage.h"
 #include "jade_rogue_reports.h"
 #include "data.h"
 #include "main.h"
@@ -83,6 +84,7 @@ static void DoSafariBattle(void);
 static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
+extern const u8 JadeMirage_EventScript_MewtwoLeft[];
 static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndJadeParkBattle(void);
 static void CB2_EndMarowakBattle(void);
@@ -813,6 +815,12 @@ static void CB2_EndWildBattle(void)
     if (IsPlayerDefeated(gBattleOutcome) == TRUE && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InBattlePike())
     {
         SetMainCallback2(CB2_WhiteOut);
+    }
+    else if (JadeMirage_EndWildBattle()) // Project Jade (G13-n): Mewtwo was beaten and leaves the region
+    {
+        DowngradeBadPoison();
+        ScriptContext_SetupScript(JadeMirage_EventScript_MewtwoLeft);
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
     else
     {

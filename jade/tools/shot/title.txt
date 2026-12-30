@@ -1,0 +1,19 @@
+# Jade's title screen (TS-b): `jade.py shot bag jade/tools/shot/title.txt` (any boot works: frame 30 jumps to the title).
+# The shot renderer skips the affine logo and the per-row backdrop, so its PNGs show neither: check the JB (backdrop rows) and JDMA lines in shot.log.
+# Jump from the copyright screen to the title, skip the logo phases with B, then dump phase 3 over time,
+# then A: the fade to white, and the main menu (the backdrop's scanline effect must have stopped there).
+wait none
+30 c { extern void CB2_InitTitleScreen(void); SetMainCallback2(CB2_InitTitleScreen); }
+120 key B
+130 key B
+200 c { extern u16 gScanlineEffectRegBuffers[2][0x3C0]; int i; for (i = 0; i < 160; i += 8) DebugPrintf("JB t1 %d %d %d %d %d %d %d %d %d", i, gScanlineEffectRegBuffers[0][i], gScanlineEffectRegBuffers[0][i+1], gScanlineEffectRegBuffers[0][i+2], gScanlineEffectRegBuffers[0][i+3], gScanlineEffectRegBuffers[0][i+4], gScanlineEffectRegBuffers[0][i+5], gScanlineEffectRegBuffers[0][i+6], gScanlineEffectRegBuffers[0][i+7]); DebugPrintf("JDMA t1 %d", REG_DMA0CNT_H); }
+200 dump t1
+216 dump t2
+248 dump t3
+320 dump t4
+400 key A
+406 c { extern u16 gScanlineEffectRegBuffers[2][0x3C0]; int i, b; for (b = 0; b < 2; b++) for (i = 0; i < 160; i += 8) DebugPrintf("JB f%d %d %d %d %d %d %d %d %d %d", b, i, gScanlineEffectRegBuffers[b][i], gScanlineEffectRegBuffers[b][i+1], gScanlineEffectRegBuffers[b][i+2], gScanlineEffectRegBuffers[b][i+3], gScanlineEffectRegBuffers[b][i+4], gScanlineEffectRegBuffers[b][i+5], gScanlineEffectRegBuffers[b][i+6], gScanlineEffectRegBuffers[b][i+7]); DebugPrintf("JDMA fade %d y %d", REG_DMA0CNT_H, gPaletteFade.y); }
+406 dump fade
+520 c DebugPrintf("JDMA menu %d pltt0 %d", REG_DMA0CNT_H, *(vu16 *)PLTT);
+520 dump menu
+530 exit

@@ -70,6 +70,8 @@ STATIC_ASSERT(DN_VAR_SPECIES != 0, DNVarSpecies_Must_Not_Be_Zero);
 #endif
 
 #include "data/jade_dexnav_slots.h" // Project Jade (G14): gJadeDexNavSlotBySpecies
+#include "jade_mirage.h" // Project Jade (G13-l): the starter island's grass
+#include "jade_soar.h" // Project Jade (G25-m): the hidden places' levels
 
 // Defines
 enum WindowIds
@@ -875,7 +877,7 @@ void DexNav_DebugPrepareArea(struct ScriptContext *ctx)
     {
         const struct WildEncounterTypes *types = &gWildMonHeaders[headerId].encounterTypes[time];
 
-        DebugPrepareAreaSpecies(types->landMonsInfo, NUM_LAND_MONS_ENCOUNTER_SLOTS, done, &doneCount);
+        DebugPrepareAreaSpecies(JadeMirage_GetLandInfo(types->landMonsInfo), NUM_LAND_MONS_ENCOUNTER_SLOTS, done, &doneCount);
         DebugPrepareAreaSpecies(types->waterMonsInfo, NUM_WATER_MONS_ENCOUNTER_SLOTS, done, &doneCount);
         DebugPrepareAreaSpecies(types->hiddenMonsInfo, NUM_HIDDEN_MONS_ENCOUNTER_SLOTS, done, &doneCount);
     }
@@ -1332,6 +1334,7 @@ static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType env
 
     if (levelBase == MON_LEVEL_NONEXISTENT)
         return MON_LEVEL_NONEXISTENT;   //species not found in the area
+    levelBase = JadeSoar_GetHiddenPlaceLevel(levelBase); // Project Jade (G25-m): a hidden place's levels follow the Badges
 
     if (Random() % 100 < 4)
         levelBonus += 10; //4% chance of having a +10 level
@@ -1613,7 +1616,7 @@ static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType 
     {
     case ENCOUNTER_TYPE_LAND:    // grass
         timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-        const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+        const struct WildPokemonInfo *landMonsInfo = JadeMirage_GetLandInfo(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo);
 
         if (landMonsInfo == NULL)
             return MON_LEVEL_NONEXISTENT; //Hidden Pokémon should only appear on walkable tiles or surf tiles
@@ -1826,7 +1829,7 @@ static bool8 CapturedAllLandMons(u32 headerId)
     int count = 0;
     enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
-    const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    const struct WildPokemonInfo *landMonsInfo = JadeMirage_GetLandInfo(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo);
 
     if (landMonsInfo != NULL)
     {
@@ -2038,7 +2041,7 @@ static void DexNavLoadEncounterData(void)
         return;
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-    const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    const struct WildPokemonInfo *landMonsInfo = JadeMirage_GetLandInfo(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo);
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
     const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
@@ -2653,7 +2656,7 @@ bool32 TryFindHiddenPokemon(void)
             }
             else
             {
-                species = JadeSeason_GetWildSpeciesHere(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species, WILD_AREA_LAND);
+                species = JadeSeason_GetWildSpeciesHere(JadeMirage_GetLandInfo(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo)->wildPokemon[ChooseWildMonIndex_Land()].species, WILD_AREA_LAND);
                 environment = ENCOUNTER_TYPE_LAND;
             }
             break;

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_anim_speed.h"
 #include "palette.h"
 #include "sprite.h"
 #include "trig.h"
@@ -196,8 +197,18 @@ static void SetPosition(struct Sprite *sprite)
     sprite->y = sprite->sY >> 4;
 }
 
+// A sped-up animation runs the sprites several times a frame (flow 30); the weather keeps its own pace, so the
+// extra passes leave it alone, its sprite animation (the rain's splash) as well (user, 2026-12-30).
+static bool32 IsExtraPass(struct Sprite *sprite)
+{
+    sprite->animPaused = gBattleAnimSpeedInExtraPass;
+    return gBattleAnimSpeedInExtraPass;
+}
+
 static void SpriteCB_Rain(struct Sprite *sprite)
 {
+    if (IsExtraPass(sprite))
+        return;
     if (sprite->sState == 0)
     {
         sprite->sX += sprite->sDX;
@@ -218,6 +229,8 @@ static void SpriteCB_Rain(struct Sprite *sprite)
 // snow, hail, sand and wind: straight on, snow and sand with a little sway
 static void SpriteCB_Drift(struct Sprite *sprite)
 {
+    if (IsExtraPass(sprite))
+        return;
     sprite->sX += sprite->sDX;
     sprite->sY += sprite->sDY;
     SetPosition(sprite);
@@ -430,7 +443,7 @@ void JadeBattleWeather_Update(void)
 {
     u32 kind, free, particles;
 
-    if (TESTING)
+    if (TESTING || gBattleAnimSpeedInExtraPass)
         return;
     kind = GetKind();
     if (kind != sKind)

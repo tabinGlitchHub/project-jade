@@ -1,0 +1,8 @@
+# Move info's damage row in a single Trainer battle (one row). Boot: holiday.
+150 c extern void BattleSetup_StartTrainerBattle(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = 0; gTrainerBattleParameter.params.opponentA = TRAINER_WINONA_1; BattleSetup_StartTrainerBattle();
+700 key A
+900 key A
+1100 key A
+1200 key L_BUTTON
+1240 dump d_single
+1245 exit

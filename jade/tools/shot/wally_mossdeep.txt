@@ -1,0 +1,36 @@
+# G5-s: Wally's extra battle at Mossdeep's beach stairs. Boot: hooh (8 badges). Warp one step below the trigger, step
+# up: "Wait up!", Wally appears four tiles below, walks up three, his speech, the battle starts.
+wait none
+1000 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+1110 key A
+1210 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY), MAP_NUM(MAP_MOSSDEEP_CITY), WARP_ID_NONE, 25, 27); DoWarp(); }
+1700 dump w0_beach
+1710 hold DPAD_UP
+1711 hold DPAD_UP
+1712 hold DPAD_UP
+1713 hold DPAD_UP
+1714 hold DPAD_UP
+1715 hold DPAD_UP
+1716 hold DPAD_UP
+1717 hold DPAD_UP
+1718 hold DPAD_UP
+1719 hold DPAD_UP
+1720 hold DPAD_UP
+1721 hold DPAD_UP
+1722 hold DPAD_UP
+1723 hold DPAD_UP
+1724 hold DPAD_UP
+1725 hold DPAD_UP
+1800 dump w1_call
+1830 key A
+1900 dump w2_spawn
+2000 dump w3_walked
+2010 key A
+2060 dump w4_intro
+2070 key A
+2120 key A
+2170 key A
+2220 key A
+2270 key A
+2400 dump w5_battle
+2410 exit

@@ -56,6 +56,7 @@
 #include "pokemon_summary_screen.h"
 #include "wild_encounter.h"
 #include "jade_size.h"
+#include "jade_game_options.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_frontier.h"
@@ -1874,6 +1875,7 @@ void Debug_JadeSetFastOptions(struct ScriptContext *ctx)
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8;
+    gSaveBlock2Ptr->optionsTypeIcons = JADE_TYPE_ICONS_ALWAYS; // the HP boxes' types, the foe's too (its new save has met nobody)
 }
 
 // Project Jade (G10-h): the Hideout test boot (data/scripts/debug.inc) raises the boot story's party to the next

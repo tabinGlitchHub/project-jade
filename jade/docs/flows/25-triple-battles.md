@@ -143,6 +143,8 @@ flowchart TD
   name, level, gender, types in the notch, bar, status plate. A long name drops "Lv", then the gender sign. Art:
   `hpbox_art.py` writes `healthbox_triple.png` (64x40: a 64x32 sprite, then the 16x32 sprite's 8 tiles in the last row).
   Status plates use their own colours in triples (`sTripleStatusColor`); battlers 4 and 5 ran past the palette.
+- Since goal 29 step 4 (G29-j, flow 95 §12) the player's cards stand in a column at the right, above the stacks, and the
+  foes and their platform a tile higher.
 - Targets (G28-g, `battle_controller_player.c`): `DimTripleOutOfReach` blends a Pokémon's palette toward grey; the
   cursor starts on the default target and skips the dimmed. Spread moves show each target they hit.
 - Sprite memory: object tiles are 1024. Six Pokémon (64 each), six cards, six bars, type sprites and the hints left

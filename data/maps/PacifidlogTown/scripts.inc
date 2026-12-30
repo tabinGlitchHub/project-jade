@@ -17,10 +17,12 @@ PacifidlogTown_EventScript_NinjaBoy::
 	end
 
 PacifidlogTown_EventScript_Girl::
+	call JadeFolk_EventScript_PacifidlogGirl @ Project Jade (G31-a)
 	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_NPC
 	end
 
 PacifidlogTown_EventScript_Fisherman::
+	call JadeFolk_EventScript_PacifidlogFisherman @ Project Jade (G31-a)
 	msgbox PacifidlogTown_Text_SkyPillarTooScary, MSGBOX_NPC
 	end
 

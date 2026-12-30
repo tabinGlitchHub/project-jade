@@ -71,6 +71,7 @@ code = r'''
 #include "gpu_regs.h"
 #include "item_menu.h"
 #include "overworld.h"
+#include "wild_encounter.h"
 static const char sHex[] = "0123456789abcdef";
 static void JadeShot_Region(const char *tag, char kind, const u8 *src, u32 size)
 {

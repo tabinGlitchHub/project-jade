@@ -1,0 +1,7 @@
+# Move info's damage rows: the range under the bar (user, 2026-12-30), in a double battle (two rows) and, from ui_trainer.txt's start, one. Boot: holiday.
+150 c extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); extern void CreateScriptedDoubleWildMon(enum Species, u8, enum Item, enum Species, u8, enum Item); extern void BattleSetup_StartScriptedDoubleWildBattle(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsFoeHpPercent = 1; u32 st = STATUS1_BURN, psn = STATUS1_POISON, hp = 9; SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_STATUS, &psn); SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP, &hp); CreateScriptedDoubleWildMon(SPECIES_SKARMORY, 40, ITEM_NONE, SPECIES_MASQUERAIN, 100, ITEM_NONE); SetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_STATUS, &st); { u32 fr = STATUS1_FROSTBITE; SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_STATUS, &fr); } BattleSetup_StartScriptedDoubleWildBattle();
+750 key A
+1120 key A
+1240 key L_BUTTON
+1280 dump d_double
+1290 exit

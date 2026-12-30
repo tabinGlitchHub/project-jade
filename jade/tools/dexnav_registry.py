@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WILD_JSON = ROOT / "src" / "data" / "wild_encounters.json"
 HEADER = ROOT / "src" / "data" / "jade_dexnav_slots.h"
 CONSTANTS_H = ROOT / "include" / "constants" / "jade_dexnav.h"
+MIRAGE_C = ROOT / "src" / "jade_mirage.c"  # the starter island's pools (G13-l) are in code, not in a table
 DEXNAV_FIELDS = ("land_mons", "water_mons", "hidden_mons")
 SLOT_LINE = re.compile(r"^\s*\[(SPECIES_\w+)\] = (\d+),", re.M)
 
@@ -51,6 +52,17 @@ def dexnav_species(wild_json_text: str) -> set[str]:
     return out
 
 
+def mirage_starters() -> set[str]:
+    """The species of the starter island's pools (sStartersMorning/Day/Evening/Night in src/jade_mirage.c, G13-l)."""
+    text = MIRAGE_C.read_text(encoding="utf-8")
+    out = set()
+    for m in re.finditer(r"static const struct JadeMirageMon sStarters\w+\[\] =\s*\{(.*?)\n\};", text, re.S):
+        out |= set(re.findall(r"SPECIES_\w+", m.group(1)))
+    if not out:
+        raise RegistryError(f"{MIRAGE_C}: the starter island's pools (sStarters...) not found")
+    return out
+
+
 def existing_slots() -> list[str]:
     """The slots in the committed header, in slot order."""
     if not HEADER.exists():
@@ -65,7 +77,7 @@ def updated_slots(wild_json_text: str, extra: set[str] = frozenset()) -> tuple[l
     """(all slots, the ones added now). Existing slots keep their place; new species are appended in name order.
     extra: species that only appear in some seasons (G27-g)."""
     old = existing_slots()
-    new = sorted((dexnav_species(wild_json_text) | set(extra)) - set(old))
+    new = sorted((dexnav_species(wild_json_text) | mirage_starters() | set(extra)) - set(old))
     slots = old + new
     if len(slots) > capacity():
         raise RegistryError(f"{len(slots)} DexNav slots needed, JADE_DEXNAV_SLOTS is {capacity()}: raising it grows "

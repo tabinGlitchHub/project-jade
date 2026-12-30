@@ -48,6 +48,7 @@
 #define JADE_DEV_BOOT_TRIPLE 42 // `jade.py play --triple`: Route 121 beside the dark triple grass, four Pokemon at 32 (goal 28, G28-i)
 #define JADE_DEV_BOOT_WEATHERTAIL 43 // `jade.py play --weathertail`: below Treecko Village's square, 5 badges, the Weather Institute freed: The Weather Tail (G25-j)
 #define JADE_DEV_BOOT_SURFRACE 52 // `jade.py play --surfrace`: Route 109's beach above the surf race organiser, 5 badges, money, Surfers of three speeds (G30)
+#define JADE_DEV_BOOT_HOOH 53 // `jade.py play --hooh`: Route 120 in the rain as champion with the Eon Flute and the Rainbow Wing: soar for Ho-Oh over Mt. Pyre (G13-m)
 #define JADE_DEV_BOOT_RAINBOW 50 // `jade.py play --rainbow`: Lavaridge below the Pokéfan, 8 badges, the three beasts caught: The Rainbow Wing (G19-t)
 #define JADE_DEV_BOOT_GIVERS 44 // `jade.py play --givers`: Route 101 beside the hiding boy, 6 badges, Fly: the quest givers' quests (G25-d/e)
 #define JADE_DEV_BOOT_OMEN   41 // `jade.py play --omen`: Fortree below the treehouse couple, 5 badges, The Bad Omen (G19-e)

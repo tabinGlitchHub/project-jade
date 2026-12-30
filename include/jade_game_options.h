@@ -26,6 +26,8 @@ enum JadeTypeIcons
 // EFFECTIVENESS and TYPE ICONS are off and locked. The call comes a few steps after the player is outdoors.
 bool32 JadeBattle_HasTypeAnalysis(void);
 const u8 *JadeTypeAnalysis_GetStepScript(void);
+struct ScriptContext;
+void JadeTypeAnalysis_DefaultTypeIcons(struct ScriptContext *ctx);
 
 // DISPLAY page (G24-j)
 enum JadeDayTint

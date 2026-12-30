@@ -33,6 +33,13 @@ struct JadeOption
     u8 message;                   // A shows this JadeRunSettingsRow's text, or JADE_OPTION_NO_MESSAGE
 };
 
+// BATTLE's ANIMATIONS and DISPLAY's TEXT SPEED, also asked in the new-game steps (G24-m)
+#define BATTLE_SCENE_CHOICE_OFF (OPTIONS_ANIM_SPEED_X8 + 1) // ANIMATIONS: OFF after the four speeds
+extern const u8 *const gJadeChoices_Animations[BATTLE_SCENE_CHOICE_OFF + 1];
+extern const u8 *const gJadeHelp_Animations[BATTLE_SCENE_CHOICE_OFF + 1][2];
+extern const u8 *const gJadeChoices_TextSpeed[OPTIONS_TEXT_SPEED_INSTANT + 1];
+extern const u8 *const gJadeHelp_TextSpeed[OPTIONS_TEXT_SPEED_INSTANT + 1][2];
+
 // Pixel limits of the layout (test/jade_options.c checks every string).
 #define JADE_OPTION_LABEL_WIDTH 110
 #define JADE_OPTION_VALUE_WIDTH 74

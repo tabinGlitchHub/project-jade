@@ -13,6 +13,7 @@ FortreeCity_OnResume:
 	end
 
 FortreeCity_EventScript_Man::
+	call JadeFolk_EventScript_FortreeMan @ Project Jade (G31-a)
 	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
 	end
 
@@ -34,6 +35,7 @@ FortreeCity_EventScript_Girl::
 	end
 
 FortreeCity_EventScript_OldMan::
+	call JadeFolk_EventScript_FortreeOldMan @ Project Jade (G31-a)
 	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
 	end
 

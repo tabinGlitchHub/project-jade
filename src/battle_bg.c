@@ -896,7 +896,8 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
 
 // Project Jade (goal 28, user 2026-12-28): in a triple battle the foes' platform (map rows 6-9, columns 14-29) is 4 tiles
 // wider to the left, so all three stand on it: its left part moves out and the flat centre, columns 20-23, repeats (the
-// columns nearer the ends carry the curved rim). Backgrounds without that platform (space) are left alone.
+// columns nearer the ends carry the curved rim). Backgrounds without that platform (space) are left alone. Then it moves
+// up a tile with the foes (goal 29 step 4, user 2026-12-30): rows 6-9 to 5-8, row 9 takes row 10's ground.
 #define TRIPLE_PLATFORM_WIDEN 4
 static void WidenTriplePlatform(void)
 {
@@ -917,6 +918,11 @@ static void WidenTriplePlatform(void)
     {
         for (col = 14 - TRIPLE_PLATFORM_WIDEN; col < 24 - TRIPLE_PLATFORM_WIDEN; col++)
             map[row * 32 + col] = map[row * 32 + col + TRIPLE_PLATFORM_WIDEN];
+    }
+    for (row = 5; row <= 9; row++)
+    {
+        for (col = 14 - TRIPLE_PLATFORM_WIDEN; col < 30; col++)
+            map[row * 32 + col] = map[(row + 1) * 32 + col];
     }
 }
 

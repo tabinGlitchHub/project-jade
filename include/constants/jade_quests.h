@@ -104,8 +104,10 @@
 #define QUEST_SURF_RACE_1                     98
 #define QUEST_SURF_RACE_3                     99
 #define QUEST_SURF_RACE_10                    100
+#define QUEST_HO_OH_SKY                       101
+#define QUEST_MEWTWO                          102
 
-#define JADE_QUEST_COUNT 101
+#define JADE_QUEST_COUNT 103
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

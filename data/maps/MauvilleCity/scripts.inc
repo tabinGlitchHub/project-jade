@@ -23,10 +23,12 @@ MauvilleCity_EventScript_Boy::
 	end
 
 MauvilleCity_EventScript_Maniac::
+	call JadeFolk_EventScript_MauvilleManiac @ Project Jade (G31-b)
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Woman::
+	call JadeFolk_EventScript_MauvilleWoman @ Project Jade (G31-b)
 	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
 	end
 

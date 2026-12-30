@@ -763,16 +763,18 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
     },
 };
 
-// Project Jade (goal 28, G28-f): the short cards in rails, each in its Pokémon's third of the screen; the foes' along the
-// top, the player's above the text box (card top left + (32, 15)).
+// Project Jade (goal 28, G28-f): the short cards in rails, the foes' along the top, each in its Pokémon's third of the
+// screen (card top left + (32, 15)). The player's stand in a column at the right, above the command and move stacks
+// (goal 29 step 4, layout C, user 2026-12-30: in a row they hid the player's Pokémon and ran into the stacks), left
+// Pokémon at the top.
 static const s16 sTripleHealthboxCoords[MAX_BATTLERS_COUNT][2] =
 {
     [B_POSITION_OPPONENT_RIGHT]  = { 0 + 32,   0 + 15 },
     [B_POSITION_OPPONENT_MIDDLE] = { 80 + 32,  0 + 15 },
     [B_POSITION_OPPONENT_LEFT]   = { 160 + 32, 0 + 15 },
-    [B_POSITION_PLAYER_LEFT]     = { 0 + 32,   91 + 15 },
-    [B_POSITION_PLAYER_MIDDLE]   = { 80 + 32,  91 + 15 },
-    [B_POSITION_PLAYER_RIGHT]    = { 160 + 32, 91 + 15 },
+    [B_POSITION_PLAYER_LEFT]     = { 160 + 32, 47 + 15 },
+    [B_POSITION_PLAYER_MIDDLE]   = { 160 + 32, 67 + 15 },
+    [B_POSITION_PLAYER_RIGHT]    = { 160 + 32, 87 + 15 },
 };
 
 void GetBattlerHealthboxCoords(enum BattlerId battler, s16 *x, s16 *y)

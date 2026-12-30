@@ -70,7 +70,6 @@ enum
 
 #define TAG_ICON 0x7A50 // + page
 
-#define BATTLE_SCENE_CHOICE_OFF (OPTIONS_ANIM_SPEED_X8 + 1)
 
 static EWRAM_DATA u8 sPage = 0;
 static EWRAM_DATA u8 sRow = 0;
@@ -225,7 +224,7 @@ static const struct JadeOption sOptions_Game[] =
 
 // BATTLE
 
-static const u8 *const sChoices_Animations[] =
+const u8 *const gJadeChoices_Animations[BATTLE_SCENE_CHOICE_OFF + 1] =
 {
     [OPTIONS_ANIM_SPEED_X1]   = COMPOUND_STRING("x1"),
     [OPTIONS_ANIM_SPEED_X2]   = COMPOUND_STRING("x2"),
@@ -234,7 +233,7 @@ static const u8 *const sChoices_Animations[] =
     [BATTLE_SCENE_CHOICE_OFF] = sText_Off,
 };
 
-static const u8 *const sHelp_Animations[][2] =
+const u8 *const gJadeHelp_Animations[BATTLE_SCENE_CHOICE_OFF + 1][2] =
 {
     [OPTIONS_ANIM_SPEED_X1]   = HELP("Battle animations play at their", "normal speed."),
     [OPTIONS_ANIM_SPEED_X2]   = HELP("Battle animations play twice", "as fast, without sound effects."),
@@ -380,11 +379,11 @@ static const struct JadeOption sOptions_Battle[] =
 {
     {
         .label = COMPOUND_STRING("ANIMATIONS"),
-        .choices = sChoices_Animations,
-        .help = sHelp_Animations,
+        .choices = gJadeChoices_Animations,
+        .help = gJadeHelp_Animations,
         .get = GetAnimations,
         .set = SetAnimations,
-        .count = ARRAY_COUNT(sChoices_Animations),
+        .count = ARRAY_COUNT(gJadeChoices_Animations),
         .message = JADE_OPTION_NO_MESSAGE,
     },
     {
@@ -601,7 +600,7 @@ static const struct JadeOption sOptions_Controls[] =
 
 // DISPLAY
 
-static const u8 *const sChoices_TextSpeed[] =
+const u8 *const gJadeChoices_TextSpeed[OPTIONS_TEXT_SPEED_INSTANT + 1] =
 {
     [OPTIONS_TEXT_SPEED_SLOW]    = COMPOUND_STRING("SLOW"),
     [OPTIONS_TEXT_SPEED_MID]     = COMPOUND_STRING("MID"),
@@ -609,7 +608,7 @@ static const u8 *const sChoices_TextSpeed[] =
     [OPTIONS_TEXT_SPEED_INSTANT] = COMPOUND_STRING("INSTANT"),
 };
 
-static const u8 *const sHelp_TextSpeed[][2] =
+const u8 *const gJadeHelp_TextSpeed[OPTIONS_TEXT_SPEED_INSTANT + 1][2] =
 {
     [OPTIONS_TEXT_SPEED_SLOW]    = HELP("Messages print slowly.", ""),
     [OPTIONS_TEXT_SPEED_MID]     = HELP("Messages print at a medium speed.", ""),
@@ -704,11 +703,11 @@ static const struct JadeOption sOptions_Display[] =
 {
     {
         .label = COMPOUND_STRING("TEXT SPEED"),
-        .choices = sChoices_TextSpeed,
-        .help = sHelp_TextSpeed,
+        .choices = gJadeChoices_TextSpeed,
+        .help = gJadeHelp_TextSpeed,
         .get = GetTextSpeed,
         .set = SetTextSpeed,
-        .count = ARRAY_COUNT(sChoices_TextSpeed),
+        .count = ARRAY_COUNT(gJadeChoices_TextSpeed),
         .message = JADE_OPTION_NO_MESSAGE,
     },
     {

@@ -1,8 +1,8 @@
-# 97 The Theta chapter (planned)
+# 97 The Theta chapter (built: T0-T12)
 
 Decision G10-k in [ROADMAP.md](../ROADMAP.md). The storyboard is the user's (2026-12-24). The plan, open questions
 O1–O20 (most answered 2026-12-24), build chunks T0–T12 and art register A1–A20 are in [THETA_CHAPTER.md](../design/THETA_CHAPTER.md). Quest
-blocks: [QUEST_DRAFTS.md §5](../design/QUEST_DRAFTS.md). **T0–T5, T5b, T9 and T10 are built** (T5 and T5b 2026-12-25: Rayquaza joins and takes off into the meteor run, `--ride`; a stand-in brings the player back to the summit until T7) (2026-12-24: foundations, Meteor Falls `--cozmo`, the Space Center hand-over `--spacecenter`, the briefing `--briefing`, Zinnia on Sky Pillar `--zinnia`, the roar and quest 4's Rayquaza `--roar`, Birth Island's gate); **T5b, the meteor run, built 2026-12-25** (`--meteorrun`; T5's take-off calls it); T5 and T5b playtested OK; **T6, the space cutscene, built 2026-12-25** (draft B from the user's Mega art, `--space`; the take-off runs the meteor run and then it); **T7, the Theta-Deoxys battle, built 2026-12-25** (`--theta`; a loss replays the cutscene, a Nuzlocke loss whites out; a suited back pic and Space Terrain, a reusable rule set for space battles); **T8, the way home, built 2026-12-25** (`--home`; story pages on black, then the summit scene). T11, T12 later. Story var: `VAR_JADE_THETA`
+blocks: [QUEST_DRAFTS.md §5](../design/QUEST_DRAFTS.md). **T0–T5, T5b, T9 and T10 are built** (T5 and T5b 2026-12-25: Rayquaza joins and takes off into the meteor run, `--ride`; a stand-in brings the player back to the summit until T7) (2026-12-24: foundations, Meteor Falls `--cozmo`, the Space Center hand-over `--spacecenter`, the briefing `--briefing`, Zinnia on Sky Pillar `--zinnia`, the roar and quest 4's Rayquaza `--roar`, Birth Island's gate); **T5b, the meteor run, built 2026-12-25** (`--meteorrun`; T5's take-off calls it); T5 and T5b playtested OK; **T6, the space cutscene, built 2026-12-25** (draft B from the user's Mega art, `--space`; the take-off runs the meteor run and then it); **T7, the Theta-Deoxys battle, built 2026-12-25** (`--theta`; a loss replays the cutscene, a Nuzlocke loss whites out; a suited back pic and Space Terrain, a reusable rule set for space battles); **T8, the way home, built 2026-12-25** (`--home`; story pages on black, then the summit scene). T11 (the quest entries QUEST_JADE_THETA_1-4, G19-g) and T12 (Mega Stones placed by the user, G3-l, and the 14 Mega Stone quests, G19-j) are built too. Story var: `VAR_JADE_THETA`
 (stage names in THETA_CHAPTER §6).
 
 ## A. The story, quest by quest
@@ -36,8 +36,7 @@ flowchart TD
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
     classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
-    class JOIN,SPACE,TB,HOME todo
-    class RUN,PROVEN proposed
+    class JOIN,SPACE,TB,HOME,RUN,PROVEN done
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class HOF,CALL1,MF,DEN,BACK,SC1,WAIT,CALL2,BRIEF,SP,ZB,KEY,KG,ROAR,RQ,BI done
 ```
@@ -62,6 +61,5 @@ flowchart LR
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class T0,T1,T2,T3,T4,T5,T5b,T6,T7,T8,T9,T10 done
-    class T11,T12 todo
+    class T0,T1,T2,T3,T4,T5,T5b,T6,T7,T8,T9,T10,T11,T12 done
 ```

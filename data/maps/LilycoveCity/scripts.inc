@@ -96,6 +96,7 @@ LilycoveCity_EventScript_Woman2AquaGone::
 	end
 
 LilycoveCity_EventScript_Man2::
+	call JadeFolk_EventScript_LilycoveDealer @ Project Jade (G31-a)
 	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
 	end
 
@@ -121,6 +122,7 @@ LilycoveCity_EventScript_ExpertM2AquaGone::
 	end
 
 LilycoveCity_EventScript_Sailor1::
+	call JadeFolk_EventScript_LilycoveSailor @ Project Jade (G31-a)
 	msgbox LilycoveCity_Text_HeardTowerCalledSkyPillar, MSGBOX_NPC
 	end
 

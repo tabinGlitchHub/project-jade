@@ -34,6 +34,7 @@ wait none
 790 key START
 800 dump n11_ready_normal
 810 key B
+815 key B
 820 key DPAD_RIGHT
 830 dump n12_rules_normal
 840 key START

@@ -12410,6 +12410,156 @@
    },
    "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_HO_OH_SKY",
+   "category": "side",
+   "title": "After the Rain",
+   "summary": "The RAINBOW WING stirs when the rain stops.",
+   "description": "The POKéFAN left you the RAINBOW WING. It brought him to HO-OH; maybe it will take you somewhere too. Some say HO-OH flies where a rainbow follows the rain.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "none"
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_RAINBOW_WING",
+      "qty": 1,
+      "where": "bag"
+     }
+    ],
+    "note": "the Pokéfan gives the wing at Skitty's grave (QUEST_HO_OH, G19-t)"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Walk in the rain, then soar over MT. PYRE",
+     "pointers": [
+      {
+       "map": "MAP_MT_PYRE_SUMMIT",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "The sky over MT. PYRE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "HO-OH of the skies done"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "on the first flight after rain with the wing, HO-OH circles MT. PYRE under a rainbow (G13-m); caught, or defeated in a Nuzlocke run"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "HO-OH, if caught"
+   },
+   "notes": "G13-m (Claude's title and lines, open to change): the meeting in the sky the Rainbow Wing opens. src/jade_soar.c, play --hooh, flow 60.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_MEWTWO",
+   "category": "side",
+   "title": "A Strong Presence",
+   "summary": "Something strong rests on a far island.",
+   "description": "A SAILOR in LILYCOVE saw your MEW and told of an island far out at sea that shows itself only on some days. Something strong rests there, far from people.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the SAILOR at LILYCOVE's harbor"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_CAUGHT_MEW",
+      "set": "set"
+     }
+    ],
+    "note": "the sailor gives the hint once MEW is caught"
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Soar to a far island and find the strong presence",
+     "pointers": [],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_MIRAGE_MEWTWO_MET",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the island by Route 114 (a Mirage spot): Mewtwo 1 in 100 in the grass; done when it is caught or beaten"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "MEWTWO, if caught"
+   },
+   "notes": "G13-n (Claude's title and lines, open to change): Mewtwo's retreat on the Route 114 Mirage island, 1% in its grass; running keeps it there, beaten or caught it is gone. While open, the island is out one day in three. src/jade_mirage.c, data/scripts/jade_mewtwo.inc, flow 60.",
+   "origin": "jade"
   }
  ],
  "encounters": []

@@ -25,10 +25,12 @@ VerdanturfTown_EventScript_TwinTunnelOpen::
 	end
 
 VerdanturfTown_EventScript_Man::
+	call JadeFolk_EventScript_VerdanturfMan @ Project Jade (G31-b)
 	msgbox VerdanturfTown_Text_AirCleanHere, MSGBOX_NPC
 	end
 
 VerdanturfTown_EventScript_Camper::
+	call JadeFolk_EventScript_VerdanturfCamper @ Project Jade (G31-b)
 	msgbox VerdanturfTown_Text_MakeBattleTentDebut, MSGBOX_NPC
 	end
 

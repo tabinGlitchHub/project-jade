@@ -2,11 +2,16 @@
 // (src/jade_soar.c); TryGenerateWildMon asks here for the Mirage maps' wild Pokémon (src/wild_encounter.c).
 #include "global.h"
 #include "event_data.h"
+#include "battle.h"
+#include "constants/jade_quests.h"
+#include "jade_quests.h"
 #include "jade_mirage.h"
 #include "jade_season.h"
 #include "jade_soar.h"
 #include "random.h"
 #include "rtc.h"
+#include "wild_encounter.h"
+#include "constants/rtc.h"
 #include "constants/maps.h"
 #include "constants/species.h"
 
@@ -62,6 +67,55 @@ static const struct JadeMirageMon sMountainMons[] =
     { 8, {SPECIES_LARVESTA, SPECIES_VOLCARONA}, {59}},
 };
 
+// The starter island (user, 2026-12-30): one island spot, JADE_MIRAGE_STARTER_SPOT, has the starters in its grass instead,
+// by the time of day: morning Kanto's, evening Johto's, night Hoenn's, and at midday all nine, always the first stage
+// (user, 2026-12-30). Its water keeps the sea's.
+static const struct JadeMirageMon sStartersMorning[] =
+{
+    {34, {SPECIES_BULBASAUR}},
+    {33, {SPECIES_CHARMANDER}},
+    {33, {SPECIES_SQUIRTLE}},
+};
+
+static const struct JadeMirageMon sStartersEvening[] =
+{
+    {34, {SPECIES_CHIKORITA}},
+    {33, {SPECIES_CYNDAQUIL}},
+    {33, {SPECIES_TOTODILE}},
+};
+
+static const struct JadeMirageMon sStartersNight[] =
+{
+    {34, {SPECIES_TREECKO}},
+    {33, {SPECIES_TORCHIC}},
+    {33, {SPECIES_MUDKIP}},
+};
+
+static const struct JadeMirageMon sStartersDay[] =
+{
+    {11, {SPECIES_BULBASAUR}},
+    {11, {SPECIES_CHARMANDER}},
+    {11, {SPECIES_SQUIRTLE}},
+    {11, {SPECIES_CHIKORITA}},
+    {11, {SPECIES_CYNDAQUIL}},
+    {11, {SPECIES_TOTODILE}},
+    {11, {SPECIES_TREECKO}},
+    {11, {SPECIES_TORCHIC}},
+    {12, {SPECIES_MUDKIP}},
+};
+
+static const struct
+{
+    const struct JadeMirageMon *mons;
+    u8 count;
+} sStarters[] =
+{
+    [TIME_MORNING] = {sStartersMorning, ARRAY_COUNT(sStartersMorning)},
+    [TIME_DAY]     = {sStartersDay, ARRAY_COUNT(sStartersDay)},
+    [TIME_EVENING] = {sStartersEvening, ARRAY_COUNT(sStartersEvening)},
+    [TIME_NIGHT]   = {sStartersNight, ARRAY_COUNT(sStartersNight)},
+};
+
 static const struct
 {
     const struct JadeMirageMon *mons;
@@ -92,6 +146,9 @@ s32 JadeMirage_GetTodaysSpot(void)
     if (sDebugSpot > 0)
         return sDebugSpot - 1;
     RtcCalcLocalTime();
+    // G13-n: while the Mewtwo quest is open, Mewtwo's island is out one day in three
+    if (JadeQuests_IsInLog(QUEST_MEWTWO) && !FlagGet(FLAG_JADE_MIRAGE_MEWTWO_MET) && gLocalTime.days % 3 == 0)
+        return JADE_MIRAGE_MEWTWO_SPOT;
     return JadeMirage_GetSpotOnDay(gLocalTime.days < 0 ? 0 : gLocalTime.days);
 }
 
@@ -144,14 +201,14 @@ u32 JadeMirage_GetWeight(u32 type, u32 i)
 }
 
 // roll: 0-99. The family by its weight, then the stage the level has reached.
-u16 JadeMirage_GetSpecies(u32 type, u32 roll, u32 level)
+static u16 PickFromPool(const struct JadeMirageMon *mons, u32 count, u32 roll, u32 level)
 {
-    const struct JadeMirageMon *mon = &sMirageTypes[type].mons[0];
+    const struct JadeMirageMon *mon = &mons[0];
     u32 i, stage = 0;
 
-    for (i = 0; i < sMirageTypes[type].count; i++)
+    for (i = 0; i < count; i++)
     {
-        mon = &sMirageTypes[type].mons[i];
+        mon = &mons[i];
         if (roll < mon->weight)
             break;
         roll -= mon->weight;
@@ -159,6 +216,47 @@ u16 JadeMirage_GetSpecies(u32 type, u32 roll, u32 level)
     while (stage < 2 && mon->species[stage + 1] != SPECIES_NONE && level >= mon->evoLevel[stage])
         stage++;
     return mon->species[stage];
+}
+
+u16 JadeMirage_GetSpecies(u32 type, u32 roll, u32 level)
+{
+    return PickFromPool(sMirageTypes[type].mons, sMirageTypes[type].count, roll, level);
+}
+
+u16 JadeMirage_GetStarter(u32 timeOfDay, u32 roll, u32 level)
+{
+    if (timeOfDay >= ARRAY_COUNT(sStarters))
+        timeOfDay = TIME_DAY;
+    return PickFromPool(sStarters[timeOfDay].mons, sStarters[timeOfDay].count, roll, level);
+}
+
+bool32 JadeMirage_IsStarterIsland(void)
+{
+    return JadeMirage_GetMapType() == JADE_MIRAGE_ISLAND && JadeMirage_GetTodaysSpot() == JADE_MIRAGE_STARTER_SPOT;
+}
+
+// The DexNav reads the map's land table, which on every island day lists the sea's Pokémon (the real pick is
+// PickWildMon). On the starter island's day it gets the time of day's starters instead, in the table's slots and levels.
+static EWRAM_DATA struct WildPokemon sStarterSlots[NUM_LAND_MONS_ENCOUNTER_SLOTS] = {0};
+static EWRAM_DATA struct WildPokemonInfo sStarterInfo = {0};
+
+const struct WildPokemonInfo *JadeMirage_GetLandInfo(const struct WildPokemonInfo *info)
+{
+    u32 time;
+
+    if (info == NULL || !JadeMirage_IsStarterIsland())
+        return info;
+    time = GetTimeOfDay();
+    if (time >= ARRAY_COUNT(sStarters))
+        time = TIME_DAY;
+    for (u32 i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        sStarterSlots[i] = info->wildPokemon[i];
+        sStarterSlots[i].species = sStarters[time].mons[i % sStarters[time].count].species[0];
+    }
+    sStarterInfo.encounterRate = info->encounterRate;
+    sStarterInfo.wildPokemon = sStarterSlots;
+    return &sStarterInfo;
 }
 
 // The forms the pool's base species stand for: Deerling and Sawsbuck in the season's coat (spring is the base form),
@@ -190,7 +288,31 @@ u16 JadeMirage_GetForm(u16 species, u32 roll)
     return species;
 }
 
-bool32 JadeMirage_PickWildMon(u16 *species, u8 *level)
+static EWRAM_DATA bool8 sMewtwoBattle = FALSE;
+
+// On the island map while Mewtwo's spot is today's and Mewtwo hasn't left
+bool32 JadeMirage_IsMewtwoIslandToday(void)
+{
+    return JadeMirage_GetMapType() == JADE_MIRAGE_ISLAND && JadeMirage_GetTodaysSpot() == JADE_MIRAGE_MEWTWO_SPOT
+        && !FlagGet(FLAG_JADE_MIRAGE_MEWTWO_MET);
+}
+
+// From CB2_EndWildBattle: after Mewtwo's battle, TRUE when it was beaten (it leaves the region: the caller shows
+// JadeMirage_EventScript_MewtwoLeft). Caught: gone too, no message. Ran: it stays.
+bool32 JadeMirage_EndWildBattle(void)
+{
+    if (!sMewtwoBattle)
+        return FALSE;
+    sMewtwoBattle = FALSE;
+    if (gBattleOutcome == B_OUTCOME_CAUGHT)
+        FlagSet(FLAG_JADE_MIRAGE_MEWTWO_MET);
+    if (gBattleOutcome != B_OUTCOME_WON)
+        return FALSE;
+    FlagSet(FLAG_JADE_MIRAGE_MEWTWO_MET);
+    return TRUE;
+}
+
+bool32 JadeMirage_PickWildMon(u16 *species, u8 *level, bool32 onWater)
 {
     s32 type = JadeMirage_GetMapType();
     u32 min, max;
@@ -199,6 +321,20 @@ bool32 JadeMirage_PickWildMon(u16 *species, u8 *level)
         return FALSE;
     JadeSoar_GetCloudLevels(&min, &max); // the clouds' levels, by the Badges
     *level = min + Random() % (max - min + 1);
+    // Mewtwo's retreat (G13-n, user 2026-12-30, after the first movie): 1 in 100 in the grass of one island spot. Run
+    // from it and it stays; beaten or caught, it is gone for good (JadeMirage_EndWildBattle).
+    if (!onWater && JadeMirage_IsMewtwoIslandToday() && Random() % 100 == 0)
+    {
+        sMewtwoBattle = TRUE;
+        *species = SPECIES_MEWTWO;
+        *level = JADE_MIRAGE_MEWTWO_LEVEL;
+        return TRUE;
+    }
+    if (!onWater && JadeMirage_IsStarterIsland())
+    {
+        *species = JadeMirage_GetStarter(GetTimeOfDay(), Random() % 100, *level);
+        return TRUE;
+    }
     *species = JadeMirage_GetForm(JadeMirage_GetSpecies(type, Random() % 100, *level), Random());
     return TRUE;
 }

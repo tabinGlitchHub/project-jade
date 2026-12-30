@@ -66,6 +66,14 @@ const u8 *JadeTypeAnalysis_GetStepScript(void)
     }
 }
 
+// The call's script (callnative): TYPE ICONS was locked at OFF until now, so nobody chose it; it starts at ALWAYS,
+// or the HP boxes would stay without types (user, 2026-12-30: "Change the type info to ALWAYS").
+void JadeTypeAnalysis_DefaultTypeIcons(struct ScriptContext *ctx)
+{
+    if (gSaveBlock2Ptr->optionsTypeIcons == JADE_TYPE_ICONS_OFF)
+        gSaveBlock2Ptr->optionsTypeIcons = JADE_TYPE_ICONS_ALWAYS;
+}
+
 bool32 JadeBattle_ShowsEffectiveness(enum Species species)
 {
     if (!JadeBattle_HasTypeAnalysis())

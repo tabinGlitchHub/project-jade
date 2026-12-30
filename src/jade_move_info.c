@@ -58,15 +58,21 @@
 #define BAR_BG2_TILE        0xF0   // BG2 tiles 0xF0-0x16F = VRAM 0x5E00-0x6DFF: BG0's tiles 0x2F0-0x36F, the move names'
                                    // and the old description box's, which the move stack's battles never show
 #define BAR_BLANK_TILE      0x1F0  // a blank BG2 tile (the panel's 9-slice place, unused in bar mode) for the rest of BG2
+#define CLOSE_FADE_STEPS    6      // frames the closed bar takes to fade in over the details when it closes
 #define BAR_PAD_Y           5      // the details start under the frame (4 px) and a pixel of teal
 #define IsBarMode()         JadeBattleUi_IsOn()
 
 #define RIGHT_EDGE          (IsBarMode() ? 117 : 125) // the details' right edge in the window
 #define ROW_Y(i)            (29 + (i) * 12)
+// A damage row is two lines (user, 2026-12-30: "the x hits and A-B (hp range) are too close together and hard to read,
+// can you move the hp range below the damage bar?"): the bar, the range under it; the name and the hits beside, centred.
+// A row is 13 px: the bar (4 px), a pixel, the range (7 px and its shadow). Two rows at most (doubles), from under the
+// Power row's shadow to the screen's bottom (window y 30-56); the Arena's old panel has one row (singles only).
+#define DMG_ROW_Y(i)        (30 + (i) * 14)
+#define DMG_BAR_H           4
 #define ROW_NAME_W          40
-#define BAR_X               47
-#define HPBAR_W             22
-#define PCT_X               71
+#define BAR_X               50     // 3 px after the name column (6-46): a long name ran into the range under the bar
+#define HPBAR_W             30
 #define CATEGORY_ICON_X     (RIGHT_EDGE - 16)
 
 enum
@@ -165,7 +171,21 @@ struct MoveInfoPanel
     bool8 promptHidden;
     s16 barTop;     // bar mode: where the bar's top is now, and where it slides to
     s16 barTarget;
-    bool8 barPending; // bar mode: opened, BG2 not shown yet (EnableBar, once its first picture is in VRAM)
+    u8 barPending;    // bar mode: BAR_WAIT_* while BG2 is being switched over to the bar (EnableBar, Task_SlideBar)
+    u8 closeStep;     // bar mode: frames since it reached the closed bar's place (Task_SlideBar)
+    u32 waitFrame;    // bar mode: gMain.vblankCounter1 when BG2 was switched off
+};
+
+// Bar mode's way onto BG2. The battle keeps BG2 on in trainer battles (its VS and level-up banners, 512 px wide), and
+// its map is written straight to VRAM while BG2CNT and the scroll change only at the next vblank: written while BG2
+// showed, one frame drew the new map with the old BG2CNT (the user's GIF, 2026-12-30: a pink band on opening, the
+// battle background dotted with teal on closing). So BG2 is always off while its map changes.
+enum
+{
+    BAR_SHOWN,      // BG2 shows the bar
+    BAR_WAIT_DRAW,  // opened: the first picture is not in VRAM yet
+    BAR_WAIT_OFF,   // BG2 goes off at this frame's vblank
+    BAR_WAIT_ON,    // BG2's map, BG2CNT and scroll are the bar's: BG2 comes on at this frame's vblank
 };
 
 static void Task_SlideBar(u8 taskId);
@@ -286,19 +306,33 @@ static bool32 OpenBar(void)
     LoadPalette(sBarPalette, BG_PLTT_ID(PANEL_PAL), PLTT_SIZE_4BPP);
     sPanel->barTop = BAR_CLOSED_TOP;     // the category icon is drawn here; EnableBar starts the slide up
     sPanel->barTarget = BAR_OPEN_TOP;
-    sPanel->barPending = TRUE;
+    sPanel->barPending = BAR_WAIT_DRAW;
     return TRUE;
 }
 
 // Shows BG2 once the bar's tiles are drawn (DrawPanel). The user, 2026-12-30: "there is a frame of glitchiness while
 // the battle info section slides open". BG2 used to be switched on as L was pressed, before the details were drawn;
 // the damage rows can take more than a frame, and that frame showed BG2 over tiles still holding the move names.
+// Three frames from here (see BAR_WAIT_*): BG2 off; its map, BG2CNT and scroll set (Task_SlideBar); BG2 on.
 static void EnableBar(void)
+{
+    sPanel->barPending = BAR_WAIT_OFF;
+    sPanel->waitFrame = gMain.vblankCounter1;
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+    SetBarTop(BAR_CLOSED_TOP);
+    if (gCategoryIconSpriteId != 0xFF) // made by DrawPanel; it comes with BG2
+        gSprites[gCategoryIconSpriteId].invisible = TRUE;
+    sPanel->barTarget = BAR_OPEN_TOP;
+    if (!FuncIsActiveTask(Task_SlideBar))
+        CreateTask(Task_SlideBar, 4);
+}
+
+// BG2 is off now: the bar's map, BG2CNT and scroll go in
+static void WriteBarMap(void)
 {
     u16 *map = (u16 *)BG_SCREEN_ADDR(PANEL_BG2_MAP);
     u32 row, col;
 
-    sPanel->barPending = FALSE;
     CpuFill32(0, (void *)(BG_CHAR_ADDR(1) + BAR_BLANK_TILE * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
     for (row = 0; row < 32; row++)
     {
@@ -312,14 +346,8 @@ static void EnableBar(void)
         }
     }
     gBattle_BG2_X = 0;
-    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(PANEL_BG2_MAP) | BGCNT_16COLOR | BGCNT_TXT256x256);
-    SetBarTop(BAR_CLOSED_TOP);
     gBattle_BG2_Y = BAR_MAP_ROW * 8 - BAR_CLOSED_TOP;
-    sPanel->barTarget = BAR_OPEN_TOP;
-    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
-    JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN); // the closed bar goes; this one rises out of its place
-    if (!FuncIsActiveTask(Task_SlideBar))
-        CreateTask(Task_SlideBar, 4);
+    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(PANEL_BG2_MAP) | BGCNT_16COLOR | BGCNT_TXT256x256);
 }
 
 // Moves the bar a part of the way each frame (halving the rest, at least 2 px), then shows the tail or closes it
@@ -332,7 +360,28 @@ static void Task_SlideBar(u8 taskId)
         DestroyTask(taskId);
         return;
     }
-    gBattle_BG2_Y = BAR_MAP_ROW * 8 - sPanel->barTop; // where the icon went last frame
+    if (sPanel->barPending == BAR_WAIT_DRAW)
+        return;
+    if (sPanel->barPending == BAR_WAIT_OFF)
+    {
+        if (gMain.vblankCounter1 == sPanel->waitFrame) // made this frame (the controllers run before the tasks)
+            return;
+        WriteBarMap();
+        // a sprite changed by a task shows a frame late (BuildOamBuffer ran before the tasks): next frame, with BG2
+        if (gCategoryIconSpriteId != 0xFF)
+            gSprites[gCategoryIconSpriteId].invisible = FALSE;
+        sPanel->barPending = BAR_WAIT_ON;
+        return;
+    }
+    if (sPanel->barPending == BAR_WAIT_ON)
+    {
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+        JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN); // the closed bar goes; this one rises out of its place
+        sPanel->barPending = BAR_SHOWN;
+        return;
+    }
+    if (sPanel->closeStep <= CLOSE_FADE_STEPS)
+        gBattle_BG2_Y = BAR_MAP_ROW * 8 - sPanel->barTop; // where the icon went last frame
     d = sPanel->barTarget - sPanel->barTop;
     if (d != 0)
     {
@@ -342,11 +391,54 @@ static void Task_SlideBar(u8 taskId)
         SetBarTop(sPanel->barTop + step);
         return;
     }
-    DestroyTask(taskId);
     if (sPanel->barTarget == BAR_OPEN_TOP)
+    {
+        DestroyTask(taskId);
         JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_OPEN);
-    else
-        JadeMoveInfo_Hide();
+        return;
+    }
+    // Down at the closed bar's place, the closed bar fades in over it (user, 2026-12-30: "the L move info glitch is still
+    // present ... add an effect": the details swapped for the closed bar's in one frame). The closed bar is on BG0, above
+    // BG2, so BG0 blends onto BG2 only (the move stack beside it is over the battle background and stays as it is), its
+    // weight rising each frame. Sprites show a frame later than BG changes: the category icon goes halfway, the L prompt
+    // comes back at the end. Then BG2 goes off; its map, BG2CNT and scroll are put back a frame later (JadeMoveInfo_Hide),
+    // once it is off, and it comes back on with them if the battle had it on (see BAR_WAIT_*).
+    if (sPanel->closeStep == 0)
+    {
+        JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_CLOSED);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG2);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
+        sPanel->closeStep++;
+        return;
+    }
+    if (sPanel->closeStep < CLOSE_FADE_STEPS)
+    {
+        u32 weight = sPanel->closeStep * 16 / CLOSE_FADE_STEPS;
+
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(weight, 16 - weight));
+        if (sPanel->closeStep == CLOSE_FADE_STEPS / 2 && gCategoryIconSpriteId != 0xFF)
+        {
+            DestroySprite(&gSprites[gCategoryIconSpriteId]);
+            gCategoryIconSpriteId = 0xFF;
+        }
+        if (sPanel->closeStep == CLOSE_FADE_STEPS - 1 && sPanel->promptHidden && gBattleStruct->moveInfoSpriteId != MAX_SPRITES)
+        {
+            gSprites[gBattleStruct->moveInfoSpriteId].invisible = FALSE;
+            sPanel->promptHidden = FALSE;
+        }
+        sPanel->closeStep++;
+        return;
+    }
+    if (sPanel->closeStep == CLOSE_FADE_STEPS) // the closed bar whole: BG2 off
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, sPanel->bldcnt);
+        SetGpuReg(REG_OFFSET_BLDALPHA, sPanel->bldalpha);
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+        sPanel->closeStep++;
+        return;
+    }
+    DestroyTask(taskId);
+    JadeMoveInfo_Hide();
 }
 
 static bool32 OpenPanel(void)
@@ -420,7 +512,9 @@ void JadeMoveInfo_Hide(void)
     SetGpuReg(REG_OFFSET_WININ, sPanel->winin);
     SetGpuReg(REG_OFFSET_WINOUT, sPanel->winout);
     SetGpuReg(REG_OFFSET_BG2CNT, sPanel->bg2cnt);
-    if (!(sPanel->dispcnt & DISPCNT_BG2_ON))
+    if (sPanel->dispcnt & DISPCNT_BG2_ON) // with its BG2CNT and scroll, at the same vblank (bar mode: it was off)
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
+    else
         ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
     gBattle_BG2_X = sPanel->bg2x;
     gBattle_BG2_Y = sPanel->bg2y;
@@ -721,51 +815,51 @@ static void DrawDamageBar(u32 y, u32 hp, u32 maxHp, u32 low, u32 high)
     u32 leftHigh = (high >= hp) ? 0 : (hp - high) * inner / maxHp;
     u32 leftLow = (low >= hp) ? 0 : (hp - low) * inner / maxHp;
 
-    FillRect(COL_BLACK, BAR_X, y, HPBAR_W, 5);
-    FillRect(COL_BAR_EMPTY, BAR_X + 1, y + 1, inner, 3);
-    FillRect(COL_HP_GREEN, BAR_X + 1, y + 1, leftHigh, 3);
-    FillRect(COL_HP_YELLOW, BAR_X + 1 + leftHigh, y + 1, leftLow - leftHigh, 3);
-    FillRect(COL_HP_RED, BAR_X + 1 + leftLow, y + 1, hpPx - leftLow, 3);
+    FillRect(COL_BLACK, BAR_X, y, HPBAR_W, DMG_BAR_H);
+    FillRect(COL_BAR_EMPTY, BAR_X + 1, y + 1, inner, DMG_BAR_H - 2);
+    FillRect(COL_HP_GREEN, BAR_X + 1, y + 1, leftHigh, DMG_BAR_H - 2);
+    FillRect(COL_HP_YELLOW, BAR_X + 1 + leftHigh, y + 1, leftLow - leftHigh, DMG_BAR_H - 2);
+    FillRect(COL_HP_RED, BAR_X + 1 + leftLow, y + 1, hpPx - leftLow, DMG_BAR_H - 2);
 }
 
 static void DrawDamageRow(u32 row, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum Gimmick gimmick)
 {
-    u32 y = ROW_Y(row);
+    u32 y = DMG_ROW_Y(row);
     u32 hp = gBattleMons[battlerDef].hp, maxHp = max(gBattleMons[battlerDef].maxHP, 1);
     uq4_12_t effectiveness;
     struct SimulatedDamage damage = EstimateDamage(battlerAtk, battlerDef, move, gimmick, &effectiveness);
     u32 low = max(damage.minimum, 0), high = max(damage.maximum, 0);
     u8 text[24], *end;
 
-    DrawRowName(battlerDef, y, IsFoeInfoHidden(battlerDef));
+    DrawRowName(battlerDef, y - 1, IsFoeInfoHidden(battlerDef));
     if (high == 0)
     {
-        Print(gText_BattleSwitchWhich5, FONT_SMALL_NARROW, PCT_X, y, sColor_Dim);
-        PrintRight(effectiveness == UQ_4_12(0.0) ? COMPOUND_STRING("Immune") : COMPOUND_STRING("No effect"), FONT_SMALL_NARROWER, RIGHT_EDGE, y + 1, sColor_Dim);
+        Print(gText_BattleSwitchWhich5, FONT_SMALL_NARROW, BAR_X, y - 1, sColor_Dim);
+        PrintRight(effectiveness == UQ_4_12(0.0) ? COMPOUND_STRING("Immune") : COMPOUND_STRING("No effect"), FONT_SMALL_NARROWER, RIGHT_EDGE, y, sColor_Dim);
         return;
     }
 
-    DrawDamageBar(y + 5, hp, maxHp, low, high);
+    DrawDamageBar(y, hp, maxHp, low, high);
     end = ConvertIntToDecimalStringN(text, min(low * 100 / maxHp, 999), STR_CONV_MODE_LEFT_ALIGN, 3);
     end = StringCopy(end, COMPOUND_STRING("-"));
     end = ConvertIntToDecimalStringN(end, min(high * 100 / maxHp, 999), STR_CONV_MODE_LEFT_ALIGN, 3);
     StringCopy(end, COMPOUND_STRING("%"));
-    Print(text, FONT_SMALL_NARROW, PCT_X, y, sColor_White);
+    Print(text, FONT_SMALL_NARROW, BAR_X, y + 1, sColor_White);
 
     if (low >= hp)
     {
-        PrintRight(COMPOUND_STRING("KO"), FONT_SMALL_NARROWER, RIGHT_EDGE, y + 1, sColor_Gold);
+        PrintRight(COMPOUND_STRING("KO"), FONT_SMALL_NARROWER, RIGHT_EDGE, y, sColor_Gold);
     }
     else if (high >= hp)
     {
-        PrintRight(COMPOUND_STRING("KO?"), FONT_SMALL_NARROWER, RIGHT_EDGE, y + 1, sColor_Gold);
+        PrintRight(COMPOUND_STRING("KO?"), FONT_SMALL_NARROWER, RIGHT_EDGE, y, sColor_Gold);
     }
     else
     {
         u32 hits = min((hp + low - 1) / max(low, 1), 9);
         end = ConvertIntToDecimalStringN(text, hits, STR_CONV_MODE_LEFT_ALIGN, 1);
         StringCopy(end, (hits >= 9) ? COMPOUND_STRING("+ hits") : COMPOUND_STRING(" hits"));
-        PrintRight(text, FONT_SMALL_NARROWER, RIGHT_EDGE, y + 1, sColor_Label);
+        PrintRight(text, FONT_SMALL_NARROWER, RIGHT_EDGE, y, sColor_Label);
     }
 }
 
@@ -1085,8 +1179,8 @@ static void DrawPanel(enum BattlerId battler)
     if (IsBarMode())
     {
         CopyBarToVram();
-        if (sPanel->barPending)
-            EnableBar(); // writes BG2's map itself
+        if (sPanel->barPending == BAR_WAIT_DRAW)
+            EnableBar(); // BG2 comes on with the bar three frames later
     }
     else
     {
@@ -1104,6 +1198,17 @@ static void DrawPanel(enum BattlerId battler)
 
 void JadeMoveInfo_Show(enum BattlerId battler)
 {
+    if (sPanel != NULL && sPanel->closeStep > CLOSE_FADE_STEPS) // L again with BG2 already off: start afresh
+    {
+        JadeMoveInfo_Hide();
+    }
+    else if (sPanel != NULL && sPanel->closeStep > 0) // L again during the fade: the bar rises again from here
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, sPanel->bldcnt);
+        SetGpuReg(REG_OFFSET_BLDALPHA, sPanel->bldalpha);
+        sPanel->closeStep = 0;
+        JadeBattleUi_SetMoveBarMode(JADE_MOVE_BAR_HIDDEN);
+    }
     if (sPanel == NULL && !OpenPanel())
         return;
     if (IsBarMode() && sPanel->barTarget != BAR_OPEN_TOP) // opened again while it slid down

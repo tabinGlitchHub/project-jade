@@ -1374,6 +1374,9 @@ Debug_EventScript_JadeMirageTest::
 	call Debug_EventScript_JadeSoarTest_Setup
 	clearflag FLAG_JADE_NUZLOCKE
 	additem ITEM_ULTRA_BALL, 30
+	setvar VAR_0x8004, 19 @ the starter island, Route 124 (JADE_MIRAGE_STARTER_SPOT)
+	msgbox Debug_Text_JadeMirageStarters, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
 	setvar VAR_0x8004, 23 @ island, east of Shoal Cave
 	msgbox Debug_Text_JadeMirageIsland, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Debug_EventScript_JadeMirageDone
@@ -1389,8 +1392,11 @@ Debug_EventScript_JadeMirageDone::
 	release
 	end
 
+Debug_Text_JadeMirageStarters:
+	.string "Today's MIRAGE spot: the STARTER\nISLAND, on ROUTE 124?$"
+
 Debug_Text_JadeMirageIsland:
-	.string "Today's MIRAGE spot: the ISLAND,\neast of SHOAL CAVE?$"
+	.string "The ISLAND,\neast of SHOAL CAVE?$"
 
 Debug_Text_JadeMirageForest:
 	.string "The FOREST, east of MOSSDEEP?$"
@@ -1442,6 +1448,24 @@ Debug_Text_JadeBirdsArticuno:
 
 Debug_Text_JadeBirdsZapdos:
 	.string "ZAPDOS: autumn, over NEW MAUVILLE?\n(NO: MOLTRES, summer, MT. CHIMNEY)$"
+
+@ Project Jade (G13-m): `jade.py play --hooh`. Route 120 in the rain as champion with the Eon Flute and the Rainbow Wing,
+@ outside a Nuzlocke run: one step in the rain, then the Eon Flute; Ho-Oh circles Mt. Pyre under a rainbow.
+Debug_EventScript_JadeHoOhTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	additem ITEM_ULTRA_BALL, 30
+	additem ITEM_RAINBOW_WING
+	setweather WEATHER_RAIN
+	doweather
+	msgbox Debug_Text_JadeHoOh, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_JadeHoOh:
+	.string "Take a step in the rain, then use\n"
+	.string "the EON FLUTE: HO-OH over MT. PYRE.$"
 
 @ Project Jade (G19-k): `jade.py play --lair`. Atlas' Lair two steps below the braille wall, with the party it asks for
 @ outside a Nuzlocke run; the Eon Flute for the way home.

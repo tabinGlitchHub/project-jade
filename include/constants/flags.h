@@ -1681,6 +1681,39 @@
 #define FLAG_JADE_ITEM_136 0x97B // Project Jade (G3-i, placements apply): Alakazite on Sootopolis City, found
 #define FLAG_JADE_ITEM_137 0x97C // Project Jade (G3-i, placements apply): Medichamite on Sootopolis City, found
 #define FLAG_JADE_ITEM_138 0x97D // Project Jade (G3-i, placements apply): Galladite on Cave Of Origin 1F, found
+#define FLAG_JADE_ITEM_139 0x97E // Project Jade (G3-i, placements apply): Rocky Helmet on Verdanturf Petalburg Glade, found
+#define FLAG_JADE_ITEM_140 0x97F // Project Jade (G3-i, placements apply): Bottle Cap on Verdanturf Petalburg Glade, found
+#define FLAG_JADE_ITEM_141 0x980 // Project Jade (G3-i, placements apply): PP Max on Rustboro Petalburg Lake, found
+#define FLAG_JADE_ITEM_142 0x981 // Project Jade (G3-i, placements apply): Choice Specs on Rustboro Petalburg Lake, found
+#define FLAG_JADE_ITEM_143 0x982 // Project Jade (G3-i, placements apply): Ability Capsule on Oldale Verdanturf Spring, found
+#define FLAG_JADE_ITEM_144 0x983 // Project Jade (G3-i, placements apply): Leftovers on Oldale Verdanturf Spring, found
+#define FLAG_JADE_ITEM_145 0x984 // Project Jade (G3-i, placements apply): Black Sludge on Verdanturf Rustboro Hollow, found
+#define FLAG_JADE_ITEM_146 0x985 // Project Jade (G3-i, placements apply): Toxic Orb on Verdanturf Rustboro Hollow, found
+#define FLAG_JADE_ITEM_147 0x986 // Project Jade (G3-i, placements apply): Lucky Egg on Verdanturf Mauville Meadow, found
+#define FLAG_JADE_ITEM_148 0x987 // Project Jade (G3-i, placements apply): Muscle Band on Petalburg Rustboro Clearing, found
+#define FLAG_JADE_ITEM_149 0x988 // Project Jade (G3-i, placements apply): Heat Rock on Lavaridge Verdanturf Trail, found
+#define FLAG_JADE_ITEM_150 0x989 // Project Jade (G3-i, placements apply): Rare Candy on Lavaridge Verdanturf Trail, found
+#define FLAG_JADE_ITEM_151 0x98A // Project Jade (G3-i, placements apply): Ability Patch on Lavaridge Verdanturf Trail North, found
+#define FLAG_JADE_ITEM_152 0x98B // Project Jade (G3-i, placements apply): Expert Belt on Lavaridge Verdanturf Trail North, found
+#define FLAG_JADE_ITEM_153 0x98C // Project Jade (G3-i, placements apply): Ability Patch on Mauville Fortree Gorge, found
+#define FLAG_JADE_ITEM_154 0x98D // Project Jade (G3-i, placements apply): Choice Scarf on Mauville Fortree Gorge, found
+#define FLAG_JADE_ITEM_155 0x98E // Project Jade (G3-i, placements apply): Focus Sash on Fortree Lilycove Jungle, found
+#define FLAG_JADE_ITEM_156 0x98F // Project Jade (G3-i, placements apply): Life Orb on Fortree Lilycove Jungle, found
+#define FLAG_JADE_ITEM_157 0x990 // Project Jade (G3-i, placements apply): Bottle Cap on Fortree Lilycove Jungle North, found
+#define FLAG_JADE_ITEM_158 0x991 // Project Jade (G3-i, placements apply): Eviolite on Littleroot Slateport Coast, found
+#define FLAG_JADE_ITEM_159 0x992 // Project Jade (G3-i, placements apply): Light Clay on Littleroot Slateport Coast, found
+#define FLAG_JADE_ITEM_160 0x993 // Project Jade (G3-i, placements apply): Choice Band on Littleroot Slateport Coast North, found
+#define FLAG_JADE_ITEM_161 0x994 // Project Jade (G3-i, placements apply): Bottle Cap on Littleroot Slateport Coast North, found
+#define FLAG_JADE_ITEM_162 0x995 // Project Jade (G3-i, placements apply): Ability Capsule on Littleroot Slateport Sky Island, found
+#define FLAG_JADE_ITEM_163 0x996 // Project Jade (G3-i, placements apply): Gold Bottle Cap on Littleroot Slateport Sky Island, found
+#define FLAG_JADE_ITEM_164 0x997 // Project Jade (G3-i, placements apply): Smooth Rock on Mauville Slateport Dunes, found
+#define FLAG_JADE_ITEM_165 0x998 // Project Jade (G3-i, placements apply): Air Balloon on Mauville Slateport Dunes, found
+#define FLAG_JADE_ITEM_166 0x999 // Project Jade (G3-i, placements apply): Shell Bell on Mauville Slateport Lagoon, found
+#define FLAG_JADE_ITEM_167 0x99A // Project Jade (G3-i, placements apply): Eject Button on Mauville Slateport Lagoon, found
+#define FLAG_JADE_ITEM_168 0x99B // Project Jade (G3-i, placements apply): Weakness Policy on Pacifidlog Lilycove Rock, found
+#define FLAG_JADE_ITEM_169 0x99C // Project Jade (G3-i, placements apply): Flame Orb on Pacifidlog Lilycove Rock, found
+#define FLAG_JADE_ITEM_170 0x99D // Project Jade (G3-i, placements apply): Safety Goggles on Pacifidlog Lilycove Sandbanks, found
+#define FLAG_JADE_ITEM_171 0x99E // Project Jade (G3-i, placements apply): Assault Vest on Pacifidlog Lilycove Sandbanks, found
 // placements apply: extra flags end
 // Hand-given extra flags, from the top of the range down (placements apply leaves any number defined here alone).
 #define FLAG_JADE_KARP_TRADED                       0xB5F // Project Jade (G19-i): the Dewford fisherman traded his shiny Feebas for a shiny XL Magikarp and retired
@@ -1727,7 +1760,11 @@
 #define FLAG_JADE_DEFEATED_LUGIA                    0xB2D // Project Jade (G19-s): Lugia was caught, or defeated and not back yet
 #define FLAG_JADE_HOOH_FAN_AHEAD                    0xB2C // Project Jade (G19-t): The Rainbow Wing's Pokéfan has run into Mt. Chimney's hidden cave
 #define FLAG_JADE_SURF_RACE_TRIED                   0xB2B // Project Jade (G30): the surf race at Slateport's beach has been run once (its quests show)
-#define FLAG_JADE_SURF_RACE_RULES                   0xB2A // Project Jade (G30-j): the surf race organiser has explained the rules once (next free going down: 0xB29)
+#define FLAG_JADE_SURF_RACE_RULES                   0xB2A // Project Jade (G30-j): the surf race organiser has explained the rules once (next free going down: 0xB25)
+#define FLAG_JADE_DEFEATED_HO_OH                    0xB29 // Project Jade (G13-m): the soaring Ho-Oh over Mt. Pyre was caught, or defeated and not back yet
+#define FLAG_JADE_SOAR_AFTER_RAIN                   0xB28 // Project Jade (G13-m): the player has walked in rain since the last flight; the next flight brings Ho-Oh's rainbow
+#define FLAG_JADE_MIRAGE_MEWTWO_MET                 0xB27 // Project Jade (G13-n): Mewtwo has appeared on its Mirage island once (caught, beaten or fled: never again)
+#define FLAG_JADE_WALLY_MOSSDEEP                    0xB26 // Project Jade (G5-s): Wally has battled the player at Mossdeep's beach stairs (next free going down: 0xB25)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 #define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
 #define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone

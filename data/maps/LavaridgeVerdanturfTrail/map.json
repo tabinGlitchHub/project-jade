@@ -20,7 +20,36 @@
       "direction": "up"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_JADE_ITEM_149",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 41,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_HEAT_ROCK",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_149"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_150",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 84,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_RARE_CANDY",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_150"
+    }
+  ],
   "warp_events": [],
   "coord_events": [],
   "bg_events": []

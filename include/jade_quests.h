@@ -90,6 +90,7 @@ enum JadeQuestCheck
     JQCHECK_FORGOTTEN_REGIS, // the storm cave's hunt is over: Regieleki and Regidrago both done (G19-k §7b)
     JQCHECK_THREE_BIRDS,     // the soaring Articuno, Zapdos and Moltres all done for good (G19-k §7c; Galarian forms don't count)
     JQCHECK_THREE_BEASTS,    // Entei, Raikou and Suicune caught (Pokédex), for The Rainbow Wing (G19-t)
+    JQCHECK_HO_OH,           // the soaring Ho-Oh over Mt. Pyre done for good (G13-m)
 };
 
 enum JadeQuestOp

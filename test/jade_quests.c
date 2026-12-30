@@ -6,6 +6,8 @@
 #include "pokemon.h"
 #include "jade_quests.h"
 #include "jade_rainbow_wing.h"
+#include "jade_soar.h"
+#include "constants/battle.h"
 #include "jade_givers.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
@@ -675,4 +677,33 @@ TEST("Quests: Voice of the Forest and The Wishing Star end when their static is 
     JadeQuests_Update(FALSE);
     EXPECT_EQ(JadeQuests_GetStatus(QUEST_JIRACHI), JQS_DONE);
     FlagClear(FLAG_SYS_GAME_CLEAR);
+}
+
+TEST("Quests: After the Rain starts with the Rainbow Wing and ends when the soaring Ho-Oh is done for good (G13-m)")
+{
+    ResetQuests(TRUE);
+    FlagClear(FLAG_JADE_NUZLOCKE);
+    FlagClear(FLAG_JADE_DEFEATED_HO_OH);
+    VarSet(VAR_JADE_BIRD_RETURN, 0);
+    if (CheckBagHasItem(ITEM_RAINBOW_WING, 1))
+        RemoveBagItem(ITEM_RAINBOW_WING, 1);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH_SKY), JQS_NONE);
+
+    AddBagItem(ITEM_RAINBOW_WING, 1);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH_SKY), JQS_ACTIVE);
+
+    // defeated outside a Nuzlocke run: it waits to come back, so the quest goes on
+    JadeSoar_OnBirdBattleEnd(JADE_SOAR_BIRD_HO_OH, B_OUTCOME_WON);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH_SKY), JQS_ACTIVE);
+
+    VarSet(VAR_JADE_BIRD_RETURN, 0);
+    JadeSoar_OnBirdBattleEnd(JADE_SOAR_BIRD_HO_OH, B_OUTCOME_CAUGHT);
+    JadeQuests_Update(FALSE);
+    EXPECT_EQ(JadeQuests_GetStatus(QUEST_HO_OH_SKY), JQS_DONE);
+
+    RemoveBagItem(ITEM_RAINBOW_WING, 1);
+    FlagClear(FLAG_JADE_DEFEATED_HO_OH);
 }

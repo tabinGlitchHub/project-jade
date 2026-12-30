@@ -1,0 +1,17 @@
+# The new-game steps' SPEED step (G24-m): TEXT SPEED and ANIMATIONS, then the summary. Boot: newgame.
+wait none
+500 key A
+520 key A
+540 key A
+560 key A
+580 dump s1_speed
+590 key DPAD_RIGHT
+600 key DPAD_RIGHT
+610 key DPAD_DOWN
+620 key DPAD_RIGHT
+630 key DPAD_RIGHT
+640 key DPAD_RIGHT
+650 dump s2_speed_set
+660 key A
+680 dump s3_ready
+690 exit

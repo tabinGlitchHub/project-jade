@@ -38,8 +38,14 @@ u16 JadeSoar_GetPartnerSpecies(void);
 // Flying into one starts its battle (Lv60); after it the rider is back in the air where they were. Caught, it is gone;
 // defeated, it is back JADE_SOAR_BIRD_RETURN_STEPS later (never in a Nuzlocke run, where the sky over each landmark
 // is its own area, MAPSEC_*_SKY). The first flight in its season: its cry and "A cry rang out across the sky...".
-#define JADE_SOAR_BIRD_COUNT 3
+// G13-m: Ho-Oh is the fourth (JADE_SOAR_BIRD_HO_OH): it circles Mt. Pyre under a rainbow, in any season, on the first flight
+// after the player walked in rain (FLAG_JADE_SOAR_AFTER_RAIN, used up at take-off) while holding the Rainbow Wing (G19-t);
+// its cry and "After the rain, a rainbow arcs over MT. PYRE..." on that take-off. Lv70; caught, defeated and run from as
+// the birds; the sky over Mt. Pyre is its Nuzlocke area (MAPSEC_MT_PYRE_SKY). On its flight the season's bird stays away.
+#define JADE_SOAR_BIRD_COUNT 4
+#define JADE_SOAR_BIRD_HO_OH 3
 #define JADE_SOAR_BIRD_LEVEL 60
+#define JADE_SOAR_HO_OH_LEVEL 70
 #define JADE_SOAR_BIRD_RETURN_STEPS 500
 s32 JadeSoar_GetBirdOut(void);                        // the bird flying this season, or -1
 u16 JadeSoar_GetBirdSpecies(u32 bird);
@@ -49,7 +55,8 @@ bool32 JadeSoar_IsBirdBattle(void);                   // in one of their battles
 u32 JadeSoar_GetBattleBirdMapsec(void);               // that battle's Nuzlocke area (a cloud's: the place under it)
 void JadeSoar_SetBirdBattle(s32 bird);                // for tests: -1 = none
 void JadeSoar_OnBirdBattleEnd(u32 bird, u32 outcome); // B_OUTCOME_*
-void JadeSoar_StepBirdReturns(void);                  // every step
+void JadeSoar_StepBirdReturns(void);                  // every step (also JadeSoar_StepRain)
+void JadeSoar_StepRain(void);                         // rain on the player readies Ho-Oh's rainbow (G13-m)
 bool32 JadeSoar_IsBirdDone(u16 species);              // caught, or defeated in a Nuzlocke run (the quest log)
 void JadeSoar_OnSeasonChange(void);                   // the cries can be heard again
 
@@ -60,6 +67,10 @@ void JadeSoar_OnSeasonChange(void);                   // the cries can be heard 
 u32 JadeSoar_CountCloudMons(void);
 u32 JadeSoar_GetCloudWeight(u32 i);                   // out of 100
 void JadeSoar_GetCloudLevels(u32 *min, u32 *max);
+// G25-m: the hidden places (and their caves) have the clouds' levels, by the Badges; their tables' species stay as they
+// are (no stage by level). Called with the table's level; gives it back anywhere else.
+bool32 JadeSoar_IsHiddenPlaceMap(u32 mapGroup, u32 mapNum);
+u32 JadeSoar_GetHiddenPlaceLevel(u32 tableLevel);
 u16 JadeSoar_GetCloudSpecies(u32 roll, u32 level);    // roll 0-99
 struct Pokemon;
 void JadeSoar_CreateCloudMon(struct Pokemon *mon, u32 species, u32 level);

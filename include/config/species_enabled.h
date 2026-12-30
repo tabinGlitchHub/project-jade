@@ -334,7 +334,7 @@
 #define P_FAMILY_MARACTUS                P_GEN_5_POKEMON
 #define P_FAMILY_DWEBBLE                 P_GEN_5_POKEMON
 #define P_FAMILY_SCRAGGY                 P_GEN_5_POKEMON
-#define P_FAMILY_SIGILYPH                P_GEN_5_POKEMON
+#define P_FAMILY_SIGILYPH                TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_YAMASK                  P_GEN_5_POKEMON
 #define P_FAMILY_TIRTOUGA                P_GEN_5_POKEMON
 #define P_FAMILY_ARCHEN                  P_GEN_5_POKEMON
@@ -343,7 +343,7 @@
 #define P_FAMILY_MINCCINO                P_GEN_5_POKEMON
 #define P_FAMILY_GOTHITA                 P_GEN_5_POKEMON
 #define P_FAMILY_SOLOSIS                 P_GEN_5_POKEMON
-#define P_FAMILY_DUCKLETT                P_GEN_5_POKEMON
+#define P_FAMILY_DUCKLETT                TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_VANILLITE               P_GEN_5_POKEMON
 #define P_FAMILY_DEERLING                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_EMOLGA                  P_GEN_5_POKEMON
@@ -394,7 +394,7 @@
 #define P_FAMILY_SCATTERBUG              P_GEN_6_POKEMON
 #define P_FAMILY_LITLEO                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_FLABEBE                 P_GEN_6_POKEMON
-#define P_FAMILY_SKIDDO                  P_GEN_6_POKEMON
+#define P_FAMILY_SKIDDO                  TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_PANCHAM                 P_GEN_6_POKEMON
 #define P_FAMILY_FURFROU                 P_GEN_6_POKEMON
 #define P_FAMILY_ESPURR                  P_GEN_6_POKEMON
@@ -427,7 +427,7 @@
 #define P_FAMILY_ROWLET                  P_GEN_7_POKEMON
 #define P_FAMILY_LITTEN                  P_GEN_7_POKEMON
 #define P_FAMILY_POPPLIO                 P_GEN_7_POKEMON
-#define P_FAMILY_PIKIPEK                 P_GEN_7_POKEMON
+#define P_FAMILY_PIKIPEK                 TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_YUNGOOS                 P_GEN_7_POKEMON
 #define P_FAMILY_GRUBBIN                 P_GEN_7_POKEMON
 #define P_FAMILY_CRABRAWLER              P_GEN_7_POKEMON
@@ -439,16 +439,16 @@
 #define P_FAMILY_MUDBRAY                 P_GEN_7_POKEMON
 #define P_FAMILY_DEWPIDER                P_GEN_7_POKEMON
 #define P_FAMILY_FOMANTIS                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
-#define P_FAMILY_MORELULL                P_GEN_7_POKEMON
+#define P_FAMILY_MORELULL                TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_SALANDIT                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_STUFFUL                 P_GEN_7_POKEMON
 #define P_FAMILY_BOUNSWEET               P_GEN_7_POKEMON
-#define P_FAMILY_COMFEY                  P_GEN_7_POKEMON
+#define P_FAMILY_COMFEY                  TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_ORANGURU                P_GEN_7_POKEMON
 #define P_FAMILY_PASSIMIAN               P_GEN_7_POKEMON
 #define P_FAMILY_WIMPOD                  TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
-#define P_FAMILY_SANDYGAST               P_GEN_7_POKEMON
-#define P_FAMILY_PYUKUMUKU               P_GEN_7_POKEMON
+#define P_FAMILY_SANDYGAST               TRUE // Project Jade (G25-m): a hidden place's Pokémon
+#define P_FAMILY_PYUKUMUKU               TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_TYPE_NULL               P_GEN_7_POKEMON
 #define P_FAMILY_MINIOR                  P_GEN_7_POKEMON
 #define P_FAMILY_KOMALA                  P_GEN_7_POKEMON
@@ -489,9 +489,9 @@
 #define P_FAMILY_NICKIT                  P_GEN_8_POKEMON
 #define P_FAMILY_GOSSIFLEUR              P_GEN_8_POKEMON
 #define P_FAMILY_WOOLOO                  P_GEN_8_POKEMON
-#define P_FAMILY_CHEWTLE                 P_GEN_8_POKEMON
+#define P_FAMILY_CHEWTLE                 TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_YAMPER                  P_GEN_8_POKEMON
-#define P_FAMILY_ROLYCOLY                P_GEN_8_POKEMON
+#define P_FAMILY_ROLYCOLY                TRUE // Project Jade (G25-m): a hidden place's Pokémon
 #define P_FAMILY_APPLIN                  P_GEN_8_POKEMON
 #define P_FAMILY_SILICOBRA               P_GEN_8_POKEMON
 #define P_FAMILY_CRAMORANT               P_GEN_8_POKEMON

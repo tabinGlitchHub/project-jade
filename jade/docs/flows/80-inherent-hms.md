@@ -34,8 +34,8 @@ flowchart TD
     USE --> F["Flash: lights the cave"]
     CAN -->|"yes"| MENU["Party menu: the move is listed for that Pokémon<br/>as if it knew it (SetPartyMonFieldSelectionActions)"]
 
-    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class BADGE,LEADER,CAN,USE,S,W,D,C,F,MENU todo
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class BADGE,LEADER,CAN,USE,S,W,D,C,F,MENU done
 ```
 
 ## B. Where the code changes (found 2026-12-15)
@@ -63,8 +63,8 @@ flowchart TD
     R -.->|"no"| TM["TM relearner stays off"]
     TU --> LIST["The tutor's move list: the extra moves, for example the elemental punches.<br/>Edited on a page, like the movepool page"]
 
-    classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class R,LV,EG,TU,LIST,TM todo
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class R,LV,EG,TU,LIST,TM done
 ```
 
 **Tutors (user, 2026-12-15):** at most 3, spread across the region, each teaching moves for money, the moves split evenly

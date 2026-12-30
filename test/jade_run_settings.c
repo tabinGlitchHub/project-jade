@@ -118,14 +118,25 @@ TEST("New-game steps: each run setting reaches the save, reads back, and shows o
         chosen.noBattleItems = (which == 2);
         chosen.sleepClause = (which == 3);
         chosen.inverseTypes = (which == 4);
+        chosen.textSpeed = which % 4 + 1;  // the SPEED step (G24-m): these two always read back from the save
+        chosen.animations = which + 1;
         JadeRunSettings_SetPending(&chosen);
         JadeRunSettings_ApplyPending();
         JadeRunSettings_GetCurrent(&current);
-        EXPECT_EQ(memcmp(&current, &chosen, sizeof(current)), 0);
+        EXPECT_EQ(current.difficulty, chosen.difficulty);
+        EXPECT_EQ(current.nuzlocke, chosen.nuzlocke);
+        EXPECT_EQ(current.dexNavOff, chosen.dexNavOff);
+        EXPECT_EQ(current.levelCap, chosen.levelCap);
+        EXPECT_EQ(current.partyExp, chosen.partyExp);
+        EXPECT_EQ(current.noBattleItems, chosen.noBattleItems);
+        EXPECT_EQ(current.sleepClause, chosen.sleepClause);
+        EXPECT_EQ(current.inverseTypes, chosen.inverseTypes);
+        EXPECT_EQ(current.textSpeed, chosen.textSpeed);
+        EXPECT_EQ(current.animations, chosen.animations);
 
         // The RUN page: DIFFICULTY, NUZLOCKE, DEXNAV, then these five in the same order.
-        EXPECT_EQ(JadeOptions_GetCount(JADE_OPTIONS_PAGE_RUN), JADE_RUN_ROW_COUNT);
-        for (n = 0; n < JADE_RUN_ROW_COUNT; n++)
+        EXPECT_EQ(JadeOptions_GetCount(JADE_OPTIONS_PAGE_RUN), JADE_RUN_RULE_ROWS);
+        for (n = 0; n < JADE_RUN_RULE_ROWS; n++)
         {
             const struct JadeOption *option = JadeOptions_Get(JADE_OPTIONS_PAGE_RUN, n);
 
@@ -140,7 +151,9 @@ TEST("New-game steps: each run setting reaches the save, reads back, and shows o
 
         JadeRunSettings_SetPending(&sNormal);
         JadeRunSettings_ApplyPending();
+        memset(&current, 0, sizeof(current)); // the struct's padding too
         JadeRunSettings_GetCurrent(&current);
+        current.textSpeed = current.animations = 0; // untouched speeds stay as they are (the next test)
         EXPECT_EQ(memcmp(&current, &sNormal, sizeof(current)), 0);
     }
 }
@@ -281,4 +294,37 @@ SINGLE_BATTLE_TEST("INVERSE TYPES lets Ground moves hit Flying types (G24-c)")
     } SCENE {
         HP_BAR(opponent);
     }
+}
+
+TEST("New-game steps: the SPEED step sets TEXT SPEED and ANIMATIONS, and leaves them as they were when untouched (G24-m)")
+{
+    struct JadeRunSettings *choices = JadeRunSettings_GetChoices();
+    const struct JadeOption *text = JadeRunSettings_GetOption(JADE_RUN_ROW_TEXT_SPEED);
+    const struct JadeOption *anim = JadeRunSettings_GetOption(JADE_RUN_ROW_ANIMATIONS);
+
+    *choices = sNormal;
+    EXPECT_EQ(text->get(), OPTIONS_TEXT_SPEED_MID); // the new game's own defaults
+    EXPECT_EQ(anim->get(), OPTIONS_ANIM_SPEED_X1);
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_SLOW;
+    gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X2;
+    gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+    JadeRunSettings_SetPending(choices);
+    JadeRunSettings_ApplyPending();
+    EXPECT_EQ((u32)gSaveBlock2Ptr->optionsTextSpeed, (u32)OPTIONS_TEXT_SPEED_SLOW);
+    EXPECT_EQ((u32)gSaveBlock2Ptr->optionsAnimSpeed, (u32)OPTIONS_ANIM_SPEED_X2);
+
+    text->set(OPTIONS_TEXT_SPEED_INSTANT);
+    anim->set(OPTIONS_ANIM_SPEED_X8);
+    JadeRunSettings_SetPending(choices);
+    JadeRunSettings_ApplyPending();
+    EXPECT_EQ((u32)gSaveBlock2Ptr->optionsTextSpeed, (u32)OPTIONS_TEXT_SPEED_INSTANT);
+    EXPECT_EQ((u32)gSaveBlock2Ptr->optionsAnimSpeed, (u32)OPTIONS_ANIM_SPEED_X8);
+    EXPECT(!gSaveBlock2Ptr->optionsBattleSceneOff);
+
+    anim->set(BATTLE_SCENE_CHOICE_OFF); // OFF keeps the last speed for when it's turned back on
+    JadeRunSettings_SetPending(choices);
+    JadeRunSettings_ApplyPending();
+    EXPECT(gSaveBlock2Ptr->optionsBattleSceneOff);
+    EXPECT_EQ((u32)gSaveBlock2Ptr->optionsAnimSpeed, (u32)OPTIONS_ANIM_SPEED_X8);
+    gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
 }

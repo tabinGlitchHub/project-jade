@@ -17,6 +17,7 @@ enum JadeSeason
 
 enum JadeSeason JadeSeason_FromMonth(u32 month);
 enum JadeSeason JadeSeason_GetCurrent(void); // by Badges and steps
+void JadeSeason_GetCurrentForScript(void);    // special: VAR_RESULT = the current season
 enum JadeSeason JadeSeason_GetShown(void);   // the one the loaded map is drawn in; changes when a map loads
 void JadeSeason_OnStep(void);
 void JadeSeason_FieldUpdate(void);

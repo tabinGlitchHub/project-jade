@@ -1728,6 +1728,7 @@ Settled (user, 2026-12-29):
   ("It brought me here. Maybe it'll take you somewhere too"). Holding it, the player can meet Ho-Oh on the soaring map
   after rain (mechanic B1, like the birds; that code belongs to the soaring session). The spot, a rainbow over Mt. Pyre, and
   Lv70 like Lugia are *Claude*. The quest ends at the grave; the meeting in the sky is an added stage or a second quest *Claude*.
+  **Built 2026-12-30** (not playtested) as a second quest, `QUEST_HO_OH_SKY` "After the Rain": ROADMAP G13-m, flow 60.
 - **Giver and title:** he waits outside Lavaridge's Pokémon Center; the title is "The Rainbow Wing".
 
 ### 9b. Voice of the Forest (Celebi hint) *title Claude*

@@ -1822,6 +1822,14 @@
       "y": 3,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_MT_PYRE_SKY",
+      "name": "MT. PYRE SKY",
+      "x": 16,
+      "y": 3,
+      "width": 1,
+      "height": 1
     }
   ]
 }

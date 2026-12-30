@@ -887,6 +887,11 @@
 #define TRAINER_JADE_CHAMP_DRAKE_ORANGE     864 // Project Jade (G20-b): Drake of the Orange Islands, a champion
 #define TRAINER_JADE_ZINNIA                 865 // Project Jade (G10-k): Zinnia, the Lorekeeper, on Sky Pillar's summit
 #define TRAINER_JADE_POKEFAN_MILES          866 // Project Jade (G19-t): the grieving Pokéfan on Mt. Chimney's summit (The Rainbow Wing)
+#define TRAINER_JADE_YOUNGSTER_OWEN         867 // Project Jade (G25-o): a trainer on Route 102's added part
+#define TRAINER_JADE_LASS_NADIA             868 // Project Jade (G25-o): a trainer on Route 102's added part
+#define TRAINER_JADE_BUG_MANIAC_TOBIAS      869 // Project Jade (G25-o): a trainer on Route 117's added part
+#define TRAINER_JADE_BREEDER_ROSA           870 // Project Jade (G25-o): a trainer on Route 117's added part
+#define TRAINER_JADE_WALLY_MOSSDEEP         871 // Project Jade (G5-s): Wally at Mossdeep's beach, between Mauville and Victory Road
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

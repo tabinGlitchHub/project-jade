@@ -8,6 +8,7 @@ MossdeepCity_OnTransition:
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_4
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	setflag FLAG_TEMP_11 @ Project Jade (G5-s): Wally stays hidden until his scene
 	end
 
 MossdeepCity_EventScript_PokefanF::
@@ -41,10 +42,12 @@ MossdeepCity_EventScript_NinjaBoy::
 	end
 
 MossdeepCity_EventScript_ExpertM::
+	call JadeFolk_EventScript_MossdeepExpert @ Project Jade (G31-a)
 	msgbox MossdeepCity_Text_LifeNeedsSeaToLive, MSGBOX_NPC
 	end
 
 MossdeepCity_EventScript_Girl::
+	call JadeFolk_EventScript_MossdeepGirl @ Project Jade (G31-a)
 	msgbox MossdeepCity_Text_NiceIfWorldCoveredByFlowers, MSGBOX_NPC
 	end
 
@@ -426,3 +429,74 @@ MossdeepCity_Text_SootopolisNewGymLeader:
 	.string "People tell me the new LEADER once\n"
 	.string "mentored WALLACE.$"
 
+@ Project Jade (G5-s, user 2026-12-30): Wally catches the player off guard at the foot of the beach stairs: he has
+@ learnt to travel by himself and surfed all the way here. Once, from Badge 6; a loss brings the scene back.
+MossdeepCity_EventScript_JadeWally::
+	goto_if_set FLAG_JADE_WALLY_MOSSDEEP, MossdeepCity_EventScript_JadeWallyNone
+	goto_if_unset FLAG_BADGE06_GET, MossdeepCity_EventScript_JadeWallyNone
+	lockall
+	msgbox MossdeepCity_Text_JadeWallyCall, MSGBOX_DEFAULT
+	getplayerxy VAR_0x8004, VAR_0x8005
+	addvar VAR_0x8005, 4
+	setobjectxyperm LOCALID_MOSSDEEP_WALLY, VAR_0x8004, VAR_0x8005
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_MOSSDEEP_WALLY
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	applymovement LOCALID_MOSSDEEP_WALLY, MossdeepCity_Movement_JadeWallyApproach
+	waitmovement 0
+	msgbox MossdeepCity_Text_JadeWallyIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_JADE_WALLY_MOSSDEEP, MossdeepCity_Text_JadeWallyDefeat
+	msgbox MossdeepCity_Text_JadeWallyAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MOSSDEEP_WALLY, MossdeepCity_Movement_JadeWallyLeave
+	waitmovement 0
+	removeobject LOCALID_MOSSDEEP_WALLY
+	setflag FLAG_JADE_WALLY_MOSSDEEP
+	releaseall
+	end
+
+MossdeepCity_EventScript_JadeWallyNone::
+	end
+
+MossdeepCity_Movement_JadeWallyApproach:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+MossdeepCity_Movement_JadeWallyLeave:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+MossdeepCity_Text_JadeWallyCall:
+	.string "{PLAYER}!\n"
+	.string "Wait up!$"
+
+MossdeepCity_Text_JadeWallyIntro:
+	.string "WALLY: Ahaha… Did I surprise you?\p"
+	.string "I travel all on my own now.\n"
+	.string "Nobody has to come with me anymore.\p"
+	.string "I surfed all the way here with my\n"
+	.string "POKéMON. Can you believe it?\p"
+	.string "My RALTS became a GALLADE!\n"
+	.string "It protects me, like you did\l"
+	.string "when we first met.\p"
+	.string "{PLAYER}, battle me again, please!\n"
+	.string "I want to show you how far we've come!$"
+
+MossdeepCity_Text_JadeWallyDefeat:
+	.string "I lost again…\n"
+	.string "But we got so much closer!$"
+
+MossdeepCity_Text_JadeWallyAfter:
+	.string "WALLY: You're still ahead of me,\n"
+	.string "{PLAYER}.\p"
+	.string "But I won't stop now. I'll catch up\n"
+	.string "to you at the POKéMON LEAGUE!\p"
+	.string "See you there!$"

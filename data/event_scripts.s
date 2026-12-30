@@ -1814,6 +1814,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_absol_omen.inc" @ Project Jade (G19-e): The Bad Omen
 	.include "data/scripts/jade_givers.inc" @ Project Jade (G25-d/e): the quest givers' quests
 	.include "data/scripts/jade_rainbow_wing.inc" @ Project Jade (G19-t): The Rainbow Wing (Ho-Oh)
+	.include "data/scripts/jade_folk.inc" @ Project Jade (G31-a): townsfolk on Jade's additions
+	.include "data/scripts/jade_mewtwo.inc" @ Project Jade (G13-n): Mewtwo's retreat on a Mirage island
 	.include "data/scripts/jade_surf_race.inc" @ Project Jade (G30): the surf race off Slateport's beach
 	.include "data/scripts/jade_legend_hints.inc" @ Project Jade (G19-t): Voice of the Forest, The Wishing Star
 	.include "data/scripts/jade_weather_tail.inc" @ Project Jade (G25-j): Treecko Village's story

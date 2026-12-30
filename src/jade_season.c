@@ -1105,3 +1105,9 @@ const u8 *JadeSeason_GetName(enum JadeSeason season)
         return COMPOUND_STRING("Winter");
     }
 }
+
+// G31-a: the current season for scripts (VAR_RESULT: JADE_SPRING..JADE_WINTER)
+void JadeSeason_GetCurrentForScript(void)
+{
+    gSpecialVar_Result = JadeSeason_GetCurrent();
+}

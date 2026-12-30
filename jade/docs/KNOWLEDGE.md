@@ -1019,6 +1019,32 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   `play --megastones` (boot 37) starts on Route 120 below the Absolite with the ring; the captures
   `jade/tools/shot/megastones.txt`, `megagivers.txt` (warps to the traveller by a `c` line) and `megaelder.txt` use it.
 
+### Title screen
+- `src/title_screen.c` builds it from six images in `graphics/title_screen/`; a change to any one is a straight PNG swap
+  as long as size and colour count stay. `jade/tools/title_screen.py sheet` renders `out/title_screen/sheet.png` (every
+  part, labelled) and `screen.png` (the parts put together as the game places them; logo shine, blinking and
+  Rayquaza's pulse frozen). `--src DIR` renders a folder of replacement PNGs instead, to preview before copying in.
+- BG2 `pokemon_logo.png` (256x64, 256 colours from `pokemon_logo.pal`, only its first 224 are loaded; tiles placed by
+  `pokemon_logo.bin`, affine, drawn 29 px right). BG0 `rayquaza.png` and BG1 `clouds.png` are **tile sheets** arranged by
+  their `.bin` tilemaps, coloured by `rayquaza_and_clouds.pal` (BG palette 14; colour 15 pulses green in code,
+  `UpdateLegendaryMarkingColor`); the clouds blend 6/16 over Rayquaza. Redrawing those two means new tiles **and** a new
+  tilemap.
+- Sprites: `emerald_version.png` (128x32, 16 colours, 8bpp: two 64x32 halves at x 66 and 130, y 50; Jade's says JADE
+  VERSION, TS-a), `press_start.png` (PRESS START row and the copyright row, cut into 32x8 pieces starting one tile in),
+  `logo_shine.png` (an OBJ window for the sweeping flash, never drawn itself). Colour 0 is see-through in each.
+- **Jade's background (TS-b, Claude Design's "Jade halo").** Rayquaza and the clouds are replaced; the vanilla files
+  stay in `graphics/title_screen/` unused. `title_screen.py apply ZIP` checks a delivery (globe and stars layers 240x160
+  indexed <= 16 colours, sparkle 8x8, backdrop 1x160, notes.md), cuts the layers into tiles (flipped copies once) and
+  writes `graphics/title_screen/jade/` and `src/data/jade_title_screen.h` (the gradient as RGB15, and the halo, star,
+  ring and sparkle numbers it reads from notes.md). `title_screen.py mock` draws a still from those files.
+  In the game: BG0 is the globe (palette 14, priority 2), BG1 the stars (palette 15, priority 3, no scroll, no blend,
+  the old cloud wobble is gone); the logo keeps palettes 0-13. The gradient is a scanline effect writing BG colour 0
+  (`PLTT`) each HBlank, started when the background appears (end of phase 2). Palette fades don't reach it, so
+  `UpdateJadeBackdrop` (VBlank) fades it with `gPaletteFade.y`, and it stops itself once the title's callback is gone
+  and no fade runs (every way off the title screen). Halo: globe colours 12-15 step every 16 frames; stars: colours 1-3
+  rotate every 24; the ring pulse writes globe colour 2. Sparkles are 5 OBJs with a palette each (fade into their row's
+  sky colour over 240 frames while rising 6 px/s, then start again; ages staggered; priority 2, behind the logo).
+
 ### New items
 - Jade items take the ids after TM150 (goal 15 moved TM101-TM150 to 875-924); `ITEMS_COUNT` is the last Jade
   item + 1 and must stay at or below 1023 (`heldItem:10` in the box data). The Eon Flute (874) predates that.
@@ -1165,6 +1191,9 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
   Eon Flute and 30 Ultra Balls (`Debug_EventScript_JadeBirdsTest`). It asks which bird: YES stays for Articuno over Shoal Cave, then Zapdos
   (Route 110 in autumn) or Moltres (Lavaridge in summer). Use the Eon Flute: the cry, then the bird circles its landmark. Captures:
   `jade/tools/shot/soar_birds.txt`.
+- `jade play --hooh` (mode 53, `out/project-jade-hooh.gba`, G13-m): Route 120 in rain, the champion boot's save outside a Nuzlocke run, the
+  Eon Flute, the Rainbow Wing and 30 Ultra Balls (`Debug_EventScript_JadeHoOhTest`). Take one step in the rain, then use the Eon Flute:
+  Ho-Oh's cry and a rainbow over Mt. Pyre, Ho-Oh looping below it (Lv70). Captures: `jade/tools/shot/soar_hooh.txt`.
 - `jade play --lair` (mode 45, `out/project-jade-lair.gba`, G19-k): Atlas' Lair two steps below the braille wall, the champion boot's
   save outside a Nuzlocke run with Regirock, Regice and Registeel (Lv70) and three fainted Pokémon, 30 Ultra Balls and the Eon Flute
   (`Debug_EventScript_JadeLairTest`, `Debug_JadeLairSetParty`): read the wall, go through, Regigigas waits in the second room.

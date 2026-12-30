@@ -25,7 +25,7 @@
 #include "constants/songs.h"
 
 // Project Jade, goals 5, 5b and 24 (G24-c, flow 95 §9): the new-game settings, asked in steps so nobody scrolls.
-// Difficulty, Nuzlocke (DexNav only when it's on), Leveling, Battle Rules, then a summary. A goes on, B goes back,
+// Difficulty, Nuzlocke (DexNav only when it's on), Leveling, Battle Rules, Speed (text and animations, G24-m), then a summary. A goes on, B goes back,
 // START skips to the summary. Birch's speech hands over to it; it hands over to CB2_NewGame.
 // After a lost Nuzlocke run (CB2_JadeRunLost) it first shows the "journey ends" text on a black screen,
 // then the same steps pick the next run's settings; NewGameInitData then keeps what a run carries over.
@@ -63,7 +63,8 @@ enum
 #define SUMMARY_LEFT   4
 #define SUMMARY_WIDTH  232
 #define SUMMARY_COLUMN 116
-#define SUMMARY_ROWS   4
+#define SUMMARY_ROWS   5
+#define SUMMARY_LINE   14 // px a row
 
 #define TAG_ICON 0x7A60
 
@@ -238,6 +239,26 @@ static void SetInverseTypes(u32 value)
     sChoices.inverseTypes = value;
 }
 
+static u32 GetTextSpeed(void)
+{
+    return sChoices.textSpeed != 0 ? sChoices.textSpeed - 1u : OPTIONS_TEXT_SPEED_MID;
+}
+
+static void SetTextSpeed(u32 value)
+{
+    sChoices.textSpeed = value + 1;
+}
+
+static u32 GetAnimations(void)
+{
+    return sChoices.animations != 0 ? sChoices.animations - 1u : OPTIONS_ANIM_SPEED_X1;
+}
+
+static void SetAnimations(u32 value)
+{
+    sChoices.animations = value + 1;
+}
+
 #define SETTING(label_, choices_, help_, get_, set_, ...) {.label = COMPOUND_STRING(label_), .choices = choices_, .help = help_, .get = get_, .set = set_, .count = ARRAY_COUNT(choices_), .message = JADE_OPTION_NO_MESSAGE, __VA_ARGS__}
 
 static const struct JadeOption sRunOptions[JADE_RUN_ROW_COUNT] =
@@ -250,6 +271,8 @@ static const struct JadeOption sRunOptions[JADE_RUN_ROW_COUNT] =
     [JADE_RUN_ROW_BATTLE_ITEMS]  = SETTING("BATTLE ITEMS", sChoices_OnOff, gJadeRunHelp_BattleItems, GetNoBattleItems, SetNoBattleItems, .isLocked = IsStrictTier),
     [JADE_RUN_ROW_SLEEP_CLAUSE]  = SETTING("SLEEP CLAUSE", sChoices_OffOn, gJadeRunHelp_SleepClause, GetSleepClause, SetSleepClause),
     [JADE_RUN_ROW_INVERSE_TYPES] = SETTING("INVERSE TYPES", sChoices_OffOn, gJadeRunHelp_InverseTypes, GetInverseTypes, SetInverseTypes),
+    [JADE_RUN_ROW_TEXT_SPEED]    = SETTING("TEXT SPEED", gJadeChoices_TextSpeed, gJadeHelp_TextSpeed, GetTextSpeed, SetTextSpeed),
+    [JADE_RUN_ROW_ANIMATIONS]    = SETTING("ANIMATIONS", gJadeChoices_Animations, gJadeHelp_Animations, GetAnimations, SetAnimations),
 };
 
 // --- the steps ---------------------------------------------------------------------------------------------
@@ -260,6 +283,7 @@ static const u8 *const sStepNames[JADE_RUN_STEP_COUNT] =
     [JADE_RUN_STEP_NUZLOCKE]     = COMPOUND_STRING("NUZLOCKE"),
     [JADE_RUN_STEP_LEVELING]     = COMPOUND_STRING("LEVELING"),
     [JADE_RUN_STEP_BATTLE_RULES] = COMPOUND_STRING("BATTLE RULES"),
+    [JADE_RUN_STEP_SPEED]        = COMPOUND_STRING("SPEED"),
     [JADE_RUN_STEP_READY]        = COMPOUND_STRING("READY?"),
 };
 
@@ -270,6 +294,7 @@ static const u8 sStepRows[JADE_RUN_STEP_COUNT] =
     [JADE_RUN_STEP_NUZLOCKE]     = JADE_RUN_ROW_NUZLOCKE,
     [JADE_RUN_STEP_LEVELING]     = JADE_RUN_ROW_LEVEL_CAP,
     [JADE_RUN_STEP_BATTLE_RULES] = JADE_RUN_ROW_BATTLE_ITEMS,
+    [JADE_RUN_STEP_SPEED]        = JADE_RUN_ROW_TEXT_SPEED,
     [JADE_RUN_STEP_READY]        = JADE_RUN_ROW_COUNT,
 };
 
@@ -279,8 +304,8 @@ static const u8 sHints_Ready[] = _("{A_BUTTON} START THE GAME   {B_BUTTON} BACK"
 
 static const u8 *const sHelp_Ready[2][2] =
 {
-    HELP("Begin with these settings? They", "can't be changed during the run."),
-    HELP("Begin the next run like this? It", "can't be changed during the run."),
+    HELP("Begin with these settings? The rules", "stay; the speeds are in OPTIONS."),
+    HELP("Begin the next run like this? The", "rules stay; the speeds are in OPTIONS."),
 };
 
 // Shown on a black screen after a lost Nuzlocke run, one page per A press.
@@ -465,6 +490,16 @@ void JadeRunSettings_ApplyPending(void)
     SetFlagTo(FLAG_JADE_INVERSE_RUN, sPending.inverseTypes);
     if (JadeTier_ForcesSetStyle())
         gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+    if (sPending.textSpeed != 0)
+        gSaveBlock2Ptr->optionsTextSpeed = sPending.textSpeed - 1;
+    if (sPending.animations != 0)
+    {
+        u32 animations = sPending.animations - 1;
+
+        gSaveBlock2Ptr->optionsBattleSceneOff = (animations == BATTLE_SCENE_CHOICE_OFF);
+        if (animations != BATTLE_SCENE_CHOICE_OFF)
+            gSaveBlock2Ptr->optionsAnimSpeed = animations;
+    }
 }
 
 void JadeRunSettings_GetCurrent(struct JadeRunSettings *dst)
@@ -479,6 +514,8 @@ void JadeRunSettings_GetCurrent(struct JadeRunSettings *dst)
     dst->noBattleItems = FlagGet(FLAG_JADE_NO_BATTLE_ITEMS);
     dst->sleepClause = FlagGet(FLAG_JADE_SLEEP_CLAUSE);
     dst->inverseTypes = FlagGet(FLAG_JADE_INVERSE_RUN);
+    dst->textSpeed = gSaveBlock2Ptr->optionsTextSpeed + 1;
+    dst->animations = (gSaveBlock2Ptr->optionsBattleSceneOff ? BATTLE_SCENE_CHOICE_OFF : gSaveBlock2Ptr->optionsAnimSpeed) + 1;
 }
 
 bool32 JadeRun_IsNuzlocke(void)
@@ -592,7 +629,7 @@ static void DrawHeader(void)
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(COL_BAR));
     AddTextPrinterParameterized3(WIN_HEADER, FONT_NORMAL, 27, 4, sColors_Bar, TEXT_SKIP_DRAW, sStepNames[sStep]);
     for (i = 0; i < JADE_RUN_STEP_COUNT; i++) // done, now, to come
-        JadeSettingsUi_FillRounded(WIN_HEADER, i == sStep ? COL_ORANGE : i < sStep ? COL_CARD : COL_BORDER, 172 + i * 13, 8, 10, 6, 2);
+        JadeSettingsUi_FillRounded(WIN_HEADER, i == sStep ? COL_ORANGE : i < sStep ? COL_CARD : COL_BORDER, 234 - (JADE_RUN_STEP_COUNT - 1 - i) * 13 - 10, 8, 10, 6, 2);
     FillWindowPixelRect(WIN_HEADER, PIXEL_FILL(COL_BAR_LINE), 0, 22, DISPLAY_WIDTH, 1);
     FillWindowPixelRect(WIN_HEADER, PIXEL_FILL(0), 0, 23, DISPLAY_WIDTH, 1); // stripes
     CopyWindowToVram(WIN_HEADER, COPYWIN_GFX);
@@ -646,14 +683,14 @@ static void DrawSummary(void)
 {
     u32 i;
 
-    JadeSettingsUi_DrawBox(WIN_BODY, ROW_CARD, ROW_BORDER, SUMMARY_LEFT, 6, SUMMARY_WIDTH, SUMMARY_ROWS * 16 + 6, 4);
-    FillWindowPixelRect(WIN_BODY, PIXEL_FILL(ROW_LABEL_SH), 119, 10, 1, SUMMARY_ROWS * 16 - 2);
+    JadeSettingsUi_DrawBox(WIN_BODY, ROW_CARD, ROW_BORDER, SUMMARY_LEFT, 4, SUMMARY_WIDTH, SUMMARY_ROWS * SUMMARY_LINE + 6, 4);
+    FillWindowPixelRect(WIN_BODY, PIXEL_FILL(ROW_LABEL_SH), 119, 8, 1, SUMMARY_ROWS * SUMMARY_LINE - 2);
     for (i = 0; i < JADE_RUN_ROW_COUNT; i++)
     {
         u8 text[32];
         const struct JadeOption *option = &sRunOptions[i];
         u32 x = SUMMARY_LEFT + 6 + (i / SUMMARY_ROWS) * SUMMARY_COLUMN;
-        u32 y = 10 + (i % SUMMARY_ROWS) * 16;
+        u32 y = 7 + (i % SUMMARY_ROWS) * SUMMARY_LINE;
 
         JadeOptions_GetValueText(option, option->get(), text);
         AddTextPrinterParameterized3(WIN_BODY, FONT_SMALL, x, y, gJadeSettingsColors_Row, TEXT_SKIP_DRAW, option->label);

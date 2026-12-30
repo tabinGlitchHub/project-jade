@@ -347,7 +347,7 @@ JadeRogueStory_Text_StillAsleep:
 @ into the bush at the trunk's foot (8,76): a door into MAP_ROUTE120_GREAT_TREE, open during stages 2-4 only.
 @ Inside the tree (a room drawn with secret base tiles): Joy asleep in the middle, Nuzleaf and Seedot along the
 @ walls, three Nuzleaf in front of the Rogue Shiftry at the far end. Two of them fight the player in a wild double
-@ battle (a triple once goal 28's triple battles exist; the third stays put), then the Shiftry.
+@ battle (stays a double, G28-k: the third stays put), then the Shiftry.
 
 JadeRogueStory_EventScript_ShiftryCall::
 	lockall

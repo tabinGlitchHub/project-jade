@@ -73,7 +73,7 @@ or the PC.
 Route 122 is the sea round Mt. Pyre and has no other clear land, so the Mt. Pyre marker stands for it: a route
 marker within two marker radii of an off-grid place's marker is dropped. That leaves 54 spots, plus the hidden places.
 
-### Hidden places (G25-g to G25-l)
+### Hidden places (G25-g to G25-m)
 
 Places inside the region that no road leads to. They are listed in `jade/input/hidden_places.json`: the map, its top-left cell on
 the soaring map, the landing tile and the "visited" flag. Fifteen are in the game. Six lie between Verdanturf and Petalburg (area B):
@@ -87,6 +87,50 @@ The tenth (area C) is the **Littleroot-Slateport Coast**: high woods, beaches, a
 the shadow of the eleventh: the **Sky Island**, with a pond, a waterfall off its edge and a small cave on its hill.
 The last four are small and lie in the sea south of Routes 118 and 123 (area F): the **Mauville-Slateport Dunes** in a ring of reefs, the **Mauville-Slateport Lagoon** inside a
 wooded ring of cliffs, the **Pacifidlog-Lilycove Rock** with six tinted rocks spread over it in the colours and places of the dots on Regigigas's face, and the **Pacifidlog-Lilycove Sandbar**.
+
+**Their wild Pokémon** (G25-m, built 2026-12-30, not playtested): 105 families, many rare elsewhere, 10 of them new, one table per place in `jade/input/placements.json` (grass or sand, Surf,
+the rods; the two caves' floors). Atlas' Lair and Treecko Village have none. Levels are the clouds' by the Badges
+(`JadeSoar_GetHiddenPlaceLevel` in `src/jade_soar.c`, for land, water, fishing and DexNav; the tables' 28-32 are only shown
+in the tools), and the species stay the table's: nothing comes evolved. `test/jade_hidden_places.c`, capture
+`jade/tools/shot/hidden_spawns.txt` (boot `hooh`).
+
+**Their items** (G25-n, built 2026-12-30, not playtested): 33 item balls, 1 or 2 per place, mostly battle items
+(Rocky Helmet, Ability Patch/Capsule, Bottle Caps and a Gold Bottle Cap, Choice items, Life Orb, Leftovers, Focus Sash,
+Weakness Policy, Assault Vest, weather rocks, Light Clay, Eviolite...), plus PP Max, Lucky Egg and a Rare Candy. In
+`placements.json` (note "hidden place reward (G25-n)").
+
+```mermaid
+flowchart TD
+    STEP["A step in a hidden place's grass, sand or cave,<br/>Surf, a rod, a walking spawn or DexNav"] --> TBL["Its own table (placements.json):<br/>rare families, new ones"]
+    TBL --> LV["Level: the clouds' by the Badges<br/>28-32 to 5 Badges ... 55-60 after the Hall of Fame"]
+    LV --> MON["The table's species as it is<br/>(a Lv60 Ralts stays a Ralts)"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class STEP,TBL,LV,MON done
+```
+
+Every family lives in one place only (user, 2026-12-30: exploring the sky should find something no other place has).
+In order of their odds (land: grass, sand or cave floor; then Surf; then the rods):
+
+| Place | Its families |
+|---|---|
+| Glade | Comfey, Ralts, Snubbull, Eevee; Azurill; Goldeen |
+| Lake | Ducklett, Surskit, Wooper; Ducklett, Lapras; Magikarp, Dratini |
+| Spring | Ledyba, Yanma, Volbeat, Illumise (the fireflies most at night); Psyduck; Poliwag |
+| Hollow, its cave | Morelull, Shroomish, Gulpin, Paras; cave: Nosepass, Mawile, Dunsparce, Sableye |
+| Meadow | Skiddo, Tauros, Miltank, Plusle, Minun, Farfetch'd |
+| Clearing | Heracross, Pinsir, Seedot, Slakoth |
+| Trail | Rolycoly, Spoink, Spinda, Zangoose, Seviper; Slowpoke; Barboach |
+| Trail North | Swablu, Natu, Gligar, Skarmory; Seel; Corphish |
+| Gorge | Chewtle, Kecleon, Larvitar, Absol; Chewtle; Horsea |
+| Jungle | Pikipek, Aipom, Scyther, Treecko; Lotad; Carvanha |
+| Jungle North | Oddish, Bellsprout, Venonat, Tropius |
+| Coast | Krabby, Pyukumuku, Anorith, Lileep; Tentacool, Mantyke; Relicanth |
+| Coast North | Cubone, Shuckle, Kabuto, Omanyte; Shellder; Clamperl |
+| Sky Island, its cave | Chimecho, Togepi, Sigilyph, Castform; Wingull; cave: Woobat, Sigilyph, Bagon |
+| Dunes | Sandygast, Trapinch, Cacnea, Sandile; Wailmer; Luvdisc |
+| Lagoon | Exeggcute, Wimpod; Corsola; Chinchou |
+| Rock | Baltoy, Lunatone, Solrock, Carbink; Staryu; Qwilfish |
+| Sandbanks | Sandshrew, Binacle; Clauncher, Skrelp; Remoraid |
 
 **The cave on the Rock** (`AtlasLair`, checks in `src/jade_atlas_lair.c`), two rooms like the caves of the three Regis:
 
@@ -170,6 +214,7 @@ flowchart TD
     SCR --> MIR["Mirage spots (G13-f): one of 32 out a day,<br/>13 down the list a day from a start the Trainer ID gives;<br/>its island a 128x128 sprite in the season's colours"]
     MIR -->|"over it: plate + 'A Land'"| MLAND["The type's map: MIRAGE CAVE, FOREST,<br/>ISLAND or MOUNTAIN (vanilla copies),<br/>each its own Nuzlocke area; left by the Eon Flute"]
     MLAND --> MMON["Wild Pokémon from the type's pool of later<br/>generations (28 families), the clouds' levels,<br/>the stage by level (src/jade_mirage.c)"]
+    MLAND -->|"the Route 124 island's day<br/>(JADE_MIRAGE_STARTER_SPOT)"| MSTART["Its grass: starters by the time of day,<br/>morning Kanto, midday all nine, evening Johto,<br/>night Hoenn, always the first stage;<br/>its water keeps the sea's; the DexNav lists them"]
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
@@ -178,8 +223,25 @@ flowchart TD
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
     class FLUTE,USE,NO,OUT,SCR,SPOT,VIS,GREY,A,LAND,MUS done
     class STORY,PICK,ROAM,SOUL done
-    class MIR,MLAND,MMON done
+    class MIR,MLAND,MMON,MSTART done
 ```
+
+**Mewtwo's retreat** (G13-n, `data/scripts/jade_mewtwo.inc`, quest `QUEST_MEWTWO` "A Strong Presence"):
+
+```mermaid
+flowchart TD
+    MEW["MEW caught"] --> SAIL["Lilycove harbor's SAILOR: a far island that shows itself<br/>only on some days, something strong resting there; quest starts"]
+    SAIL --> DAYS["While the quest is open: the island by Route 114<br/>is today's Mirage spot one day in three"]
+    DAYS --> LAND["Landing there: 'A mysterious, strong presence<br/>fills this island...' (every time, while Mewtwo is there)"]
+    LAND --> GRASS["Its grass: Mewtwo Lv70, 1 in 100"]
+    GRASS -->|"ran"| LAND
+    GRASS -->|"caught"| DONE["Quest done, gone for good"]
+    GRASS -->|"beaten"| LEFT["'MEWTWO has left this region to escape<br/>the humans once again...' gone for good, quest done"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class MEW,SAIL,DAYS,LAND,GRASS,DONE,LEFT done
+```
+
+The Mt. Pyre 6F Mewtwo static is gone (user, 2026-12-30).
 
 **The legendary birds** (G19-r, G19-k §7c): `src/jade_soar.c`, `test/jade_soar_birds.c`, `play --birds`.
 
@@ -209,7 +271,7 @@ flowchart TD
 
 **Boost** (G13-k): R held while flying doubles the speed (L halves it); as a boost starts the Fly move's whoosh plays
 (not again within 40 frames), and thin white wind lines stream past the rider while it lasts (`UpdateStreaks`, capture
-`jade/tools/shot/soar_boost.txt`, boot `soar`).
+`jade/tools/shot/soar_boost.txt`, boot `soar`). Turning during a boost clears the old way's lines (`soar_turn.txt`).
 
 **Rustling clouds** (G13-j): `src/jade_soar.c`, `test/jade_soar_clouds.c`, `play --clouds`.
 
@@ -244,6 +306,25 @@ flowchart TD
     RAN --> TR
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class B3,SKY,DIVE,SH,TR,BT,GONE,RET,RAN done
+```
+
+**Ho-Oh after the rain** (G13-m, QUEST_DRAFTS §9a): `src/jade_soar.c` (bird 3 of `sJadeSoarBirds`), `test/jade_soar_birds.c`,
+quest `QUEST_HO_OH_SKY` "After the Rain", `play --hooh`, capture `jade/tools/shot/soar_hooh.txt`.
+
+```mermaid
+flowchart TD
+    WING["The Rainbow Wing in the bag<br/>(the Pokéfan's gift at the grave, G19-t)"] --> Q["Quest 'After the Rain' starts"]
+    RAIN["A step in rain, thunderstorm or downpour<br/>(JadeSoar_StepRain sets FLAG_JADE_SOAR_AFTER_RAIN)"] --> UP
+    WING --> UP{"Next soaring flight:<br/>wing + rain since the last flight,<br/>Ho-Oh not done?"}
+    UP -->|"yes, any season, before the season's bird"| CS["Ho-Oh's cry, 'After the rain, a rainbow arcs over MT. PYRE...'<br/>the flight uses the rain up"]
+    UP -->|"no"| SB["The season's bird, or an empty sky"]
+    CS --> FLY["A rainbow over Mt. Pyre's island;<br/>Ho-Oh (64x64) loops below it"]
+    FLY -->|"the rider flies into it"| BT["Its cry, fade, wild battle Lv70: Sacred Fire, Brave Bird,<br/>Recover, Calm Mind (Nuzlocke: MT. PYRE SKY is its own area)"]
+    BT -->|"caught"| GONE["Gone for good, the quest is done"]
+    BT -->|"defeated"| RET["Gone; back after 500 steps and new rain<br/>(never in a Nuzlocke run)"]
+    BT -->|"ran"| AIR["Back in the air, Ho-Oh still flying"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class WING,Q,RAIN,UP,CS,SB,FLY,BT,GONE,RET,AIR done
 ```
 
 **Built:**

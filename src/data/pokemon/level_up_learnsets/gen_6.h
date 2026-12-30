@@ -7426,7 +7426,7 @@ static const struct LevelUpMove sBlazikenLevelUpLearnset[] = { // Project Jade (
 static const struct LevelUpMove sMudkipLevelUpLearnset[] = { // Project Jade (G6): jade/input/movepools.json
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 4, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 7, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 9, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(12, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(17, MOVE_BIDE),

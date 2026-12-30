@@ -756,6 +756,8 @@ gSpecials::
 	def_special JadeAtlasLair_HasCaughtRegis
 	def_special JadeAtlasLair_IsPartyRight
 	def_special JadeRainbowWing_HasCaughtBeasts
+	def_special JadeMirage_IsMewtwoIslandToday
+	def_special JadeSeason_GetCurrentForScript
 	def_special JadeSurfRace_CanEnter
 	def_special JadeSurfRace_CheckChosenMon
 	def_special JadeSurfRace_Prepare

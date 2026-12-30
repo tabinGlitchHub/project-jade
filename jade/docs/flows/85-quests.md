@@ -200,7 +200,7 @@ flowchart TD
     T3 --> TB["the bush opens (stages 2-4): a door into the great tree"]
     T3b --> TB
     TB --> TR["inside (secret base tiles): the guide drops its illusion or hides;<br/>camera up the room: Joy asleep, Nuzleaf and Seedot on the walls,<br/>3 Nuzleaf before the Shiftry"]
-    TR -->|"2 tiles from the gang"| TN["wild double battle: 2 Nuzleaf Lv54<br/>(triple with all 3 once goal 28 exists)"]
+    TR -->|"2 tiles from the gang"| TN["wild double battle: 2 Nuzleaf Lv54<br/>(stays a double, G28-k)"]
     TN -->|"won"| T4["two flee up the trunk, the third steps aside;<br/>Rogue Shiftry Lv60 leaps down (+SpA +SpD)"]
     T4 -->|"beaten or caught"| T5["Joy gets up; Leaf Stone from the Zorua or a Seedot;<br/>warp to Fortree PC: 3 Lum Berries, Chansey stays beside Joy"]
     TN -->|"whited out"| T6["Chansey heals; the bush stays open, the gang or the Shiftry waits"]
@@ -326,12 +326,11 @@ flowchart TD
     H5 --> H6["he calls Ho-Oh with the wing; it cannot bring back the dead,<br/>it leaves Sacred Ash and flies away"]
     H6 --> H7["Mt. Pyre 2F, no music: the ash on his Skitty's grave,<br/>a faint cry, he smiles and walks away"]
     H7 --> H8["he leaves the Rainbow Wing to the player;<br/>his mother on 2F has new words"]
-    H8 -.-> H9["later: the wing opens Ho-Oh's meeting<br/>in the sky after rain (soaring, not built)"]
+    H8 -.-> H9["later: the wing opens Ho-Oh's meeting<br/>in the sky after rain (G13-m, flow 60;<br/>quest QUEST_HO_OH_SKY)"]
 
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class H0,H1,H2,H3,H4,H5,H6,H7,H8 done
-    class H9 todo
 ```
 
 **The Celebi and Jirachi hints** (QUEST_DRAFTS §9b/9c, built 2026-12-29, not playtested): one new line each from someone who
@@ -348,3 +347,27 @@ flowchart TD
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class C0,C1,C2,J0,J1,J2 done
 ```
+
+## Lived-in world (G31-a, G31-b)
+
+Built 2026-12-30, not playtested. `data/scripts/jade_folk.inc`: a vanilla townsperson's script first calls
+`JadeFolk_EventScript_X`; when its condition holds it says Jade's line and ends, else it returns to the vanilla line.
+
+```mermaid
+flowchart LR
+    TALK["Talk to a townsperson"] --> CALL["call JadeFolk_EventScript_X"]
+    CALL -->|"condition holds"| NEW["Jade's line, end"]
+    CALL -->|"else: return"| OLD["the vanilla line"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class TALK,CALL,NEW,OLD done
+```
+
+- Batch 1 (G31-a, 12 people): Theta during/after (Fallarbor, Mossdeep x2, Lavaridge during only), seasons (Fortree,
+  Slateport, Pacifidlog), battle weather (Slateport), soaring (Lilycove sailor after the Hall of Fame; Fortree man and
+  Lilycove art dealer with the Eon Flute; Pacifidlog girl with the Rainbow Wing).
+- Batch 2 (G31-b, 7 people): Verdanturf man (Mewtwo's rumour after the Hall of Fame, "it moved on" once met), Rustboro
+  woman (hidden places, with the Eon Flute), Dewford woman (surf race), Mauville maniac (Delibird's mail), Mauville woman
+  (the QUESTS log, once the player has a Bike), Rustboro boy (Route 121's triple grass, from Badge 6), Verdanturf camper
+  (Pokémon sizes).
+- Wally's extra battle (G5-s): at the foot of Mossdeep's beach stairs from Badge 6, once; he travels alone now and
+  surfed there, his Ralts is a Gallade (`MossdeepCity_EventScript_JadeWally`).

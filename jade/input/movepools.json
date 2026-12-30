@@ -725,7 +725,7 @@
     "sMudkipLevelUpLearnset": [
       [1, "MOVE_TACKLE"],
       [1, "MOVE_GROWL"],
-      [4, "MOVE_WATER_GUN"],
+      [7, "MOVE_WATER_GUN"],
       [9, "MOVE_MUD_SLAP"],
       [12, "MOVE_FORESIGHT"],
       [17, "MOVE_BIDE"],

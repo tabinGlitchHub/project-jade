@@ -18,13 +18,13 @@ flowchart TD
     AUTO & HAND --> APPLY["Apply: old files kept in out/map_backups/<br/>(taken back with one button while unchanged)"]
     APPLY --> BUILD["jade.py build, check"]
     APPLY --> SOAR["Added parts never show on the soaring map (G25-b):<br/>map_stretch.json records them; soarmap.py draws the map without them<br/>(--spots refreshes landing tiles, by itself); take-off counts back<br/>(JadeSoar_GetDrawnPos). From the air previews it"]
-    LAND["Hidden maps reached only by soaring:<br/>a landing spot in the soaring screen"]
+    LAND["Hidden maps reached only by soaring:<br/>a landing spot in the soaring screen<br/>(16 spots, kind HIDDEN, flow 60)"]
     APPLY -.-> LAND
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
     class OPEN,EDIT,LEN,LIM,NO,DRAFT,PLAN,AUTO,HAND,APPLY,BUILD,SOAR done
-    class LAND todo
+    class LAND done
 ```
 
 - **Loops:** Hoenn's maps join up in loops, but lengthening one map shows nothing on foot (the game only loads the

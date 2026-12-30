@@ -122,3 +122,39 @@ Route102_Text_SketchGirl:
 	.string "But they hear my pencil and dive!\n"
 	.string "My book is nothing but ripples…$"
 
+@ Project Jade (G25-o): a trainer on the route's added part.
+Route102_EventScript_JadeOwen::
+	trainerbattle_single TRAINER_JADE_YOUNGSTER_OWEN, Route102_Text_JadeOwenIntro, Route102_Text_JadeOwenDefeat
+	msgbox Route102_Text_JadeOwenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route102_Text_JadeOwenIntro:
+	.string "This path used to be all bushes.\n"
+	.string "Now it winds on and on!\p"
+	.string "Perfect for an ambush!$"
+
+Route102_Text_JadeOwenDefeat:
+	.string "The long way round\n"
+	.string "was the losing way…$"
+
+Route102_Text_JadeOwenPostBattle:
+	.string "Since the route got longer, I meet\n"
+	.string "more TRAINERS than ever.$"
+
+@ Project Jade (G25-o): a trainer on the route's added part.
+Route102_EventScript_JadeNadia::
+	trainerbattle_single TRAINER_JADE_LASS_NADIA, Route102_Text_JadeNadiaIntro, Route102_Text_JadeNadiaDefeat
+	msgbox Route102_Text_JadeNadiaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route102_Text_JadeNadiaIntro:
+	.string "Aren't they cute? Cute POKéMON\n"
+	.string "are strong too, you know!$"
+
+Route102_Text_JadeNadiaDefeat:
+	.string "Cute AND strong…\n"
+	.string "That's you, isn't it?$"
+
+Route102_Text_JadeNadiaPostBattle:
+	.string "I found my MARILL by the pond up\n"
+	.string "there. It loves the rain.$"

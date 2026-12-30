@@ -330,6 +330,7 @@ SlateportCity_EventScript_Woman2::
 	end
 
 SlateportCity_EventScript_Sailor1::
+	call JadeFolk_EventScript_SlateportSailor @ Project Jade (G31-a)
 	msgbox SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
 	end
 
@@ -338,6 +339,7 @@ SlateportCity_EventScript_Sailor2::
 	end
 
 SlateportCity_EventScript_PokefanF::
+	call JadeFolk_EventScript_SlateportPokefan @ Project Jade (G31-a)
 	msgbox SlateportCity_Text_BuyTooMuch, MSGBOX_NPC
 	end
 

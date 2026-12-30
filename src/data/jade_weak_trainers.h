@@ -606,4 +606,5 @@ static const u16 sJadeWeakTrainers[] =
     TRAINER_ALVARO,
     TRAINER_EVERETT,
     TRAINER_JADE_RIKI,
+    TRAINER_JADE_POKEFAN_MILES,
 };

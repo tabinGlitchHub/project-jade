@@ -66,6 +66,7 @@ CUSTOM = [
     ("REGIELEKI and REGIDRAGO both done", ("JQC_CHECK", 0, "JQCHECK_FORGOTTEN_REGIS", 0)),
     ("ARTICUNO, ZAPDOS and MOLTRES of the skies done", ("JQC_CHECK", 0, "JQCHECK_THREE_BIRDS", 0)),
     ("Pokédex caught ENTEI, RAIKOU and SUICUNE", ("JQC_CHECK", 0, "JQCHECK_THREE_BEASTS", 0)),
+    ("HO-OH of the skies done", ("JQC_CHECK", 0, "JQCHECK_HO_OH", 0)),
 ]
 
 # "the static CELEBI caught or beaten": a placed static's HIDE flag. `placements apply` numbers the statics, so the flag

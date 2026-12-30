@@ -9,7 +9,6 @@ JadeStatics_EventScript_OnNewGame::
 	setflag FLAG_JADE_STATIC_13_HIDE
 	setflag FLAG_JADE_STATIC_14_HIDE
 	setflag FLAG_JADE_STATIC_15_HIDE
-	setflag FLAG_JADE_STATIC_17_HIDE
 	setflag FLAG_JADE_STATIC_19_HIDE
 	@ Mega Stones wait for the Mega Ring (its flag set = the twinkle is gone).
 	setflag FLAG_JADE_ITEM_111
@@ -90,7 +89,6 @@ JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_13_CAUGHT, JadeStatic_EventScript_13_Show
 	call_if_unset FLAG_JADE_STATIC_14_CAUGHT, JadeStatic_EventScript_14_Show
 	call_if_unset FLAG_JADE_STATIC_15_CAUGHT, JadeStatic_EventScript_15_Show
-	call_if_unset FLAG_JADE_STATIC_17_CAUGHT, JadeStatic_EventScript_17_Show
 	call_if_unset FLAG_JADE_STATIC_18_CAUGHT, JadeStatic_EventScript_18_Show
 	call_if_unset FLAG_JADE_STATIC_19_CAUGHT, JadeStatic_EventScript_19_Show
 	call_if_unset FLAG_JADE_STATIC_20_CAUGHT, JadeStatic_EventScript_20_Show
@@ -506,34 +504,6 @@ JadeStatic_EventScript_15_Caught::
 	setflag FLAG_JADE_STATIC_15_CAUGHT
 JadeStatic_EventScript_15_Gone::
 	setflag FLAG_JADE_STATIC_15_HIDE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
-
-@ Mewtwo Lv70, Mt Pyre 6F tile 3,10: battle, after the Elite Four.
-JadeStatic_EventScript_17_Show::
-	clearflag FLAG_JADE_STATIC_17_HIDE
-	return
-
-JadeStatic_EventScript_17::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_MEWTWO, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setwildbattle SPECIES_MEWTWO, 70
-	createmon 1, 0, SPECIES_MEWTWO, 70, move1=MOVE_PSYCHIC, move2=MOVE_BARRIER, move3=MOVE_AURA_SPHERE, move4=MOVE_PSYSTRIKE
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_17_Caught
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_17_Gone
-	release
-	end
-
-JadeStatic_EventScript_17_Caught::
-	setflag FLAG_JADE_STATIC_17_CAUGHT
-JadeStatic_EventScript_17_Gone::
-	setflag FLAG_JADE_STATIC_17_HIDE
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

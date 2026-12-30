@@ -926,6 +926,20 @@ static const struct JadeQuestStage sQ100_Stages[] =
 };
 static const struct JadeQuestReward sQ100_Items[] = {{ITEM_LUCKY_EGG, 3}};
 
+static const struct JadeQuestCond sQ101_Unlock[] = {{JQC_HAS_ITEM, 0, ITEM_RAINBOW_WING, 1}};
+static const struct JadeQuestCond sQ101_S0_Ok[] = {{JQC_CHECK, 0, JQCHECK_HO_OH, 0}};
+static const struct JadeQuestStage sQ101_Stages[] =
+{
+    {COMPOUND_STRING("Walk in the rain, then soar over MT. PYRE"), {sQ101_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_MT_PYRE},
+};
+
+static const struct JadeQuestCond sQ102_Unlock[] = {{JQC_FLAG, 0, FLAG_CAUGHT_MEW, 1}};
+static const struct JadeQuestCond sQ102_S0_Ok[] = {{JQC_FLAG, 0, FLAG_JADE_MIRAGE_MEWTWO_MET, 1}};
+static const struct JadeQuestStage sQ102_Stages[] =
+{
+    {COMPOUND_STRING("Soar to a far island and find the strong presence"), {sQ102_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_NONE},
+};
+
 static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
 {
     [QUEST_MAIN_01_NEW_HOME] =
@@ -2837,6 +2851,42 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .numStages = 1,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_HO_OH_SKY] =
+    {
+        .title = COMPOUND_STRING("After the Rain"),
+        .summary = COMPOUND_STRING("The RAINBOW WING stirs when the rain stops."),
+        .description = COMPOUND_STRING("The POKéFAN left you the RAINBOW WING. It brought him to HO-OH; maybe it will take you somewhere too. Some say HO-OH flies where a rainbow follows the rain."),
+        .rewardNote = COMPOUND_STRING("HO-OH, if caught"),
+        .stages = sQ101_Stages,
+        .unlock = {sQ101_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_NONE,
+        .repeat = JADE_REPEAT_NONE,
+        .onFail = JADE_ONFAIL_RESTART_STAGE,
+        .failable = FALSE,
+        .redo = TRUE,
+        .cooldownDays = 0,
+    },
+    [QUEST_MEWTWO] =
+    {
+        .title = COMPOUND_STRING("A Strong Presence"),
+        .summary = COMPOUND_STRING("Something strong rests on a far island."),
+        .description = COMPOUND_STRING("A SAILOR in LILYCOVE saw your MEW and told of an island far out at sea that shows itself only on some days. Something strong rests there, far from people."),
+        .rewardNote = COMPOUND_STRING("MEWTWO, if caught"),
+        .stages = sQ102_Stages,
+        .unlock = {sQ102_Unlock, 1, FALSE},
+        .pause = {NULL, 0, FALSE},
+        .numStages = 1,
+        .category = JADE_QUEST_SIDE,
+        .giver = JADE_GIVER_SCRIPT,
         .repeat = JADE_REPEAT_NONE,
         .onFail = JADE_ONFAIL_RESTART_STAGE,
         .failable = FALSE,

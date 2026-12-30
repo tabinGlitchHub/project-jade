@@ -148,6 +148,7 @@ RustboroCity_EventScript_DevonEmployee2::
 	end
 
 RustboroCity_EventScript_Woman::
+	call JadeFolk_EventScript_RustboroWoman @ Project Jade (G31-b)
 	msgbox RustboroCity_Text_GymLeaderIsntEasyWithFire, MSGBOX_NPC
 	end
 
@@ -1009,6 +1010,7 @@ RustboroCity_Movement_RivalApproachPlayer7:
 	step_end
 
 RustboroCity_EventScript_Boy1::
+	call JadeFolk_EventScript_RustboroBoy @ Project Jade (G31-b)
 	msgbox RustboroCity_Text_YouCanHave2On2Battle, MSGBOX_NPC
 	end
 

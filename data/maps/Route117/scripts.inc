@@ -244,3 +244,37 @@ Route117_Text_RouteSignMauville:
 Route117_Text_DayCareSign:
 	.string "POKéMON DAY CARE\n"
 	.string "“Let us raise your POKéMON.”$"
+
+@ Project Jade (G25-o): a trainer on the route's added part.
+Route117_EventScript_JadeTobias::
+	trainerbattle_single TRAINER_JADE_BUG_MANIAC_TOBIAS, Route117_Text_JadeTobiasIntro, Route117_Text_JadeTobiasDefeat
+	msgbox Route117_Text_JadeTobiasPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Text_JadeTobiasIntro:
+	.string "Shh! The VOLBEAT here dance at\n"
+	.string "night… and you're in the way!$"
+
+Route117_Text_JadeTobiasDefeat:
+	.string "My bugs lost their glow…$"
+
+Route117_Text_JadeTobiasPostBattle:
+	.string "VOLBEAT and ILLUMISE come out at\n"
+	.string "night. Come back after dark!$"
+
+@ Project Jade (G25-o): a trainer on the route's added part.
+Route117_EventScript_JadeRosa::
+	trainerbattle_single TRAINER_JADE_BREEDER_ROSA, Route117_Text_JadeRosaIntro, Route117_Text_JadeRosaDefeat
+	msgbox Route117_Text_JadeRosaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Text_JadeRosaIntro:
+	.string "I raised these three by the\n"
+	.string "DAY CARE. Let's see yours!$"
+
+Route117_Text_JadeRosaDefeat:
+	.string "Oh my, you raise them well!$"
+
+Route117_Text_JadeRosaPostBattle:
+	.string "The DAY CARE couple taught me\n"
+	.string "everything. They're very wise.$"

@@ -56,15 +56,16 @@ const struct UCoords8 sBattlerCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT] =
 
 // Project Jade (goal 28, flow 25 §7): a triple battle. Screen order: the player's left, middle, right at the bottom; the
 // foes' right, middle, left at the top, on a platform 4 tiles wider (battle_bg.c). The middles stand on the sides' line
-// and are drawn in front of them (GetBattlerSpriteSubpriority; user, 2026-12-28).
+// and are drawn in front of them (GetBattlerSpriteSubpriority; user, 2026-12-28). The foes and their platform stand a
+// tile higher (goal 29 step 4, user 2026-12-30), clear of the player's cards in the right column.
 static const struct UCoords8 sTripleBattlerCoords[MAX_BATTLERS_COUNT] =
 {
     [B_POSITION_PLAYER_LEFT]     = { 36, 82 },
     [B_POSITION_PLAYER_MIDDLE]   = { 84, 84 },
     [B_POSITION_PLAYER_RIGHT]    = { 132, 82 },
-    [B_POSITION_OPPONENT_RIGHT]  = { 112, 42 },
-    [B_POSITION_OPPONENT_MIDDLE] = { 160, 44 },
-    [B_POSITION_OPPONENT_LEFT]   = { 208, 42 },
+    [B_POSITION_OPPONENT_RIGHT]  = { 112, 34 },
+    [B_POSITION_OPPONENT_MIDDLE] = { 160, 36 },
+    [B_POSITION_OPPONENT_LEFT]   = { 208, 34 },
 };
 
 static const struct UCoords8 *GetBattlerCoords(enum BattlerId battler)

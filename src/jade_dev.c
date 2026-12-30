@@ -117,6 +117,9 @@
 //   then Chansey is at the counter. Debug_EventScript_JadeTreeEdge (for captures) warps onto Route 120 two steps above the forest's edge.
 // - JADE_DEV_BOOT_GIVERS: on Route 101, five steps right of the hiding boy (G25-d/e, Debug_EventScript_JadeGiversTest):
 //   6 badges, every town to Fly to, a party for Surf, Strength and Fly and a Lotad for the artist's first page.
+// - JADE_DEV_BOOT_HOOH: the birds boot's save (champion, the Eon Flute, Ultra Balls, outside a Nuzlocke run) plus the
+//   Rainbow Wing, on Route 120 in its rain (G13-m, Debug_EventScript_JadeHoOhTest): one step in the rain, then the
+//   Eon Flute: Ho-Oh circles Mt. Pyre under a rainbow.
 // - JADE_DEV_BOOT_RAINBOW: in Lavaridge right below the Pokéfan outside the Pokémon Center (G19-t,
 //   Debug_EventScript_JadeRainbowTest): 8 badges, Entei, Raikou and Suicune caught in the Pokédex, Mt. Chimney and Mt. Pyre
 //   after their story (the teams gone, the orbs back), a party at 50-55 with Fly: talk to him for The Rainbow Wing.
@@ -183,6 +186,7 @@ extern const u8 Debug_EventScript_JadeDaycareTest[];
 extern const u8 Debug_EventScript_JadeLairTest[];
 extern const u8 Debug_EventScript_JadeStormTest[];
 extern const u8 Debug_EventScript_JadeBirdsTest[];
+extern const u8 Debug_EventScript_JadeHoOhTest[];
 extern const u8 Debug_EventScript_JadeLugiaTest[];
 extern const u8 Debug_EventScript_JadeCloudsTest[];
 extern const u8 Debug_EventScript_JadeMirageTest[];
@@ -486,6 +490,13 @@ static void FieldCB_BootLugia(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootHoOh(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeHoOhTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootBirds(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeBirdsTest);
@@ -711,6 +722,18 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_UNDERWATER_ROUTE126), MAP_NUM(MAP_UNDERWATER_ROUTE126), WARP_ID_NONE, 34, 10);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootLugia;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_HOOH)
+    {
+        // before the warp: champion, so Route 120's weather and the soaring map are the post-game's
+        for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+            FlagSet(flag);
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagClear(FLAG_JADE_SOAR_AFTER_RAIN);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 38, 65);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootHoOh;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_BIRDS)

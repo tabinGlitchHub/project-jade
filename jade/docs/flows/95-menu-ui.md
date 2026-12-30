@@ -200,7 +200,7 @@ flowchart TD
     P --> H["header band in the move type's colour: name, Contact / target / Priority +N, category icon"]
     H --> N["Power base → after your boosts (base power modifiers × STAB/Tera × weather, vs the first foe), Acc."]
     N --> K{"category"}
-    K -->|"damaging"| D["a row per foe: name (dim + ? = its ability or item not shown yet, left out),<br/>HP bar with the hit taken off (red certain, yellow the roll, green left),<br/>min-max % of its max HP, KO / KO? / N hits at its HP now; Immune / No effect"]
+    K -->|"damaging"| D["a row per foe: name (dim + ? = its ability or item not shown yet, left out),<br/>HP bar with the hit taken off (red certain, yellow the roll, green left),<br/>min-max % of its max HP under the bar (G29-i), KO / KO? / N hits at its HP now; Immune / No effect"]
     K -->|"stat-change status"| S["stat multipliers now → after (×0.4 → ×0.5), Contrary/Simple when known;<br/>foes: a row each with the first stat"]
     K -->|"Skill Swap"| W["the ability each foe would give, ??? until shown"]
     K -->|"other status"| X["the description's first two lines, rewrapped"]
@@ -323,7 +323,7 @@ flowchart LR
     B1 --> O{"third step in a town,<br/>city or route?"}
     O -->|"no"| O
     O -->|"yes"| CALL["the POKéDEX rings: PROF. BIRCH<br/>has updated it"]
-    CALL --> U["FLAG_JADE_TYPE_ANALYSIS<br/>both rows unlocked<br/>(SEEN and OFF unless chosen before)"]
+    CALL --> U["FLAG_JADE_TYPE_ANALYSIS<br/>both rows unlocked<br/>(TYPE ICONS OFF becomes ALWAYS, 2026-12-30)"]
     OLD["older save with the badge"] --> O
     U -->|"a lost run starts over"| S0
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
@@ -370,11 +370,12 @@ flowchart LR
     OPT --> S["SOUND<br/>built: output, music, sound effects,<br/>low HP alarm"]
     OPT --> R["RUN (read-only)<br/>difficulty, Nuzlocke, DexNav, level cap,<br/>party EXP., battle items, sleep clause, inverse types"]
     READY -->|"locked for the run"| R
-    NEW["new-game settings (also after a lost run)"] --> S1["1 Difficulty"] -->|"A"| S2["2 Nuzlocke<br/>+ DexNav only when it is on"] -->|"A"| S3["3 Leveling<br/>level cap, party EXP."] -->|"A"| S4["4 Battle rules<br/>battle items, sleep clause, inverse types"] -->|"A"| READY["5 Ready? summary"]
+    S5 -->|"set at the start"| D
+    NEW["new-game settings (also after a lost run)"] --> S1["1 Difficulty"] -->|"A"| S2["2 Nuzlocke<br/>+ DexNav only when it is on"] -->|"A"| S3["3 Leveling<br/>level cap, party EXP."] -->|"A"| S4["4 Battle rules<br/>battle items, sleep clause, inverse types"] -->|"A"| S5["5 Speed (G24-m)<br/>text speed, animations:<br/>DISPLAY's and BATTLE's Options, changeable later"] -->|"A"| READY["6 Ready? summary"]
     S1 -.->|"START skips; B goes back a step"| READY
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     classDef todo fill:#f1f3f5,stroke:#868e96,color:#000
-    class OPT,G,B,C,D,S,R,NEW,S1,S2,S3,S4,READY done
+    class OPT,G,B,C,D,S,R,NEW,S1,S2,S3,S4,S5,READY done
 ```
 
 ## 10. HP boxes (goal 26, G26-a to d; built 2026-12-27, not playtested)
@@ -430,11 +431,13 @@ flowchart TD
   a particle held was given up, and the game did not crash.
 - The tint changes palettes 2 to 4 (the battle background) only while no fade or animation runs. A redrawn background (after the Bag,
   or a move that restores it) gets the tint again.
+- At x2-x8 the particles keep their pace: the extra passes skip `JadeBattleWeather_Update` and the particles' callbacks, and pause
+  their sprite animation (2026-12-30).
 - They use their own random numbers, so battles play out as before. Off in the test runner (`TESTING`), which still checks the old animations.
 - Captures (boot `holiday`): `battle_weather.txt` (every kind), `battle_weather2.txt` (Blizzard in heavy rain), `battle_weather3.txt`
   (a full sprite table, the Bag and back).
 
-## 12. Sword/Shield-style battle menus (goal 29, G29-a to g; steps 1-3, 5 and the move info bar built 2026-12-29 on branch `battle-ui`, not playtested)
+## 12. Sword/Shield-style battle menus (goal 29, G29-a to j; steps 1-5 and the move info bar built 2026-12-29/30, not playtested)
 
 ```mermaid
 flowchart TD
@@ -447,7 +450,7 @@ flowchart TD
     INFO -->|"L"| OPEN["the bar slides up (BG2) with the move info panel's details (§7);<br/>the tail comes back when it is up"]
     OPEN -->|"L or B"| INFO
     MOV -->|B| ACT
-    TODO["todo: triples (on hold, user), Z-move view"]:::todo
+    TODO["todo: Z-move view"]:::todo
     classDef todo fill:#553,stroke:#aa6
 ```
 
@@ -473,9 +476,20 @@ flowchart TD
   closed bar's place (y 124). While it moves the BG0 bar is empty; once up it shows only the tail (`jade_move_bar.png` 4-7).
   `JadeMoveInfo_Close` slides it down (L or B); `JadeMoveInfo_Hide` closes it at once (a move picked). Arena: the old panel.
   BG2 comes on only once the bar's first picture is in VRAM (`EnableBar`, G29-h): drawing it takes about 4 frames.
+  Closing ends with a fade (`closeStep`, `CLOSE_FADE_STEPS` 6): at the bottom the closed bar comes back on BG0 and fades
+  in over the details (BLDCNT BG0 onto BG2 only), the icon goes halfway, the L chip returns at the end; then BG2 goes off,
+  and a frame later its map, BG2CNT and scroll go back and it comes on again if the battle had it on.
+- BG2's map is only ever written while BG2 is off (`BAR_WAIT_*`, G29-h fourth look): trainer battles keep BG2 on (the VS and
+  level-up banners, 512 px wide), and a map written straight to VRAM while it showed was drawn for a frame with the old
+  BG2CNT (a pink band on opening, the background dotted with teal on closing). Opening: BG2 off, next frame the bar's map,
+  BG2CNT and scroll (and the icon, which as a task's sprite shows a frame later), next frame BG2 on. L again during the fade
+  turns the fade back and the bar rises from there. Capture: `ui_trainer.txt`, boot `holiday` (a trainer battle).
 - BG0 tile 0xFF stays blank (G29-h): a move animation's monbg fills BG1's empty cells with it. The message window is
   0x8F-0xFE for that. While a move shows its own background the live weather's particles hide (`gJadeMoveBgShown`).
 - Gimmicks: the expansion's trigger icon (Mega etc.) stays left of the player's HP box, START toggles it (G29-g); capture `ui_mega.txt`.
-- Doubles: the player's HP boxes are 4 px higher (y 71 and 97), clear of the stack's top button. Triples (step 4): on hold.
+- Doubles: the player's HP boxes are 4 px higher (y 71 and 97), clear of the stack's top button. Triples (step 4, G29-j, built 2026-12-30): the player's three cards
+  stand in a column at the right above the stacks (left Pokémon on top, y 48-108), the foes and their platform a tile higher
+  (`sTripleBattlerCoords`, `WidenTriplePlatform`), and the top move's tail is shorter (`jade_move_bar.png` picture 8,
+  `MOVE_BAR_TRIPLE_TOP`). Captures `ui_triple.txt`; the three mock-ups `ui_triple_cards_mock.txt`.
 - Captures (boot `holiday`): `ui_bar.txt`, `ui_stack.txt`, `ui_moves.txt`, `ui_slide.txt`, `ui_info.txt`, `ui_triple.txt`,
   `ui_triple_mock.txt`. Mock-ups: `jade/tools/battleui_mock.py`, `battleui_info_mock.py`, `battleui_cmd_mock.py`. Tests: `test/jade_battle_ui.c`.

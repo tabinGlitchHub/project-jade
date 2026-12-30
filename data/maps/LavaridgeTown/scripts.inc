@@ -207,6 +207,7 @@ LavaridgeTown_EventScript_EnteredHotSprings::
 	end
 
 LavaridgeTown_EventScript_ExpertM::
+	call JadeFolk_EventScript_LavaridgeExpert @ Project Jade (G31-a)
 	msgbox LavaridgeTown_Text_HotSpringsNeverRunDry, MSGBOX_NPC
 	end
 

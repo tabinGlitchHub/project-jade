@@ -26,6 +26,7 @@ FallarborTown_EventScript_Girl::
 	end
 
 FallarborTown_EventScript_Gentleman::
+	call JadeFolk_EventScript_FallarborGentleman @ Project Jade (G31-a)
 	msgbox FallarborTown_Text_HaveYouChallengedFlannery, MSGBOX_NPC
 	end
 
