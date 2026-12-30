@@ -11,7 +11,7 @@ and, on a holiday, `shot mail jade/tools/shot/holiday_today.txt`. Background: [M
 ```mermaid
 flowchart TD
     MOM["Mom in Littleroot after the Pokédex, or at home in an older save:<br/>gives the MAIL BOX (key item 929), FLAG_JADE_MAIL_BOX"] --> STEP["every step counts, anywhere<br/>VAR_JADE_MAIL_STEPS"]
-    STEP -->|"1500 steps"| ROLL{"10%?"}
+    STEP -->|"7500 steps (was 1500 until 2026-12-31)"| ROLL{"10%?"}
     ROLL -->|"no"| STEP
     ROLL -->|"yes"| WHO["the sender, by the fixed odds: only those met,<br/>with a gift that can come; the rest leave<br/>their share to the others"]
     WHO --> PICK["one of the sender's gifts, by its odds;<br/>conditions and once-only as set on the page<br/>(SaveBlock3 jadeMailGiven)"]

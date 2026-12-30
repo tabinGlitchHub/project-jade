@@ -4,7 +4,7 @@
 #include "constants/jade_champion.h"
 
 // Project Jade (G22): Mail delivery's numbers (user, 2026-12-26).
-#define JADE_MAIL_ROLL_STEPS   1500 // steps between two rolls
+#define JADE_MAIL_ROLL_STEPS   7500 // steps between two rolls (user 2026-12-31: 5 times the old 1500)
 #define JADE_MAIL_ROLL_CHANCE  10   // %
 #define JADE_MAIL_RETRY_STEPS  250  // steps until Delibird comes back when the Bag was full
 #define JADE_MAIL_MAX_GIFTS    256  // slots (a bit each in SaveBlock3); jade/tools/mail.py has the same number
