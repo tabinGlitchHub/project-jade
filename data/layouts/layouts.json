@@ -9338,7 +9338,7 @@
     {
       "id": "LAYOUT_LITTLEROOT_PARK_ENTRANCE",
       "name": "LittlerootParkEntrance_Layout",
-      "width": 6,
+      "width": 8,
       "height": 20,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",

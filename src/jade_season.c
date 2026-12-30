@@ -860,7 +860,13 @@ bool32 JadeSeason_CanMapHaveWeather(const struct MapHeader *header, u32 mapId) /
 
 static u32 GetCurrentMapId(void)
 {
-    return gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum;
+    u32 mapId = gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    // The park entrance west of Littleroot and the park are part of the town: they share its weather, so it doesn't
+    // change over the entrance's edge (user's report, 2026-12-30)
+    if (mapId == MAP_LITTLEROOT_PARK_ENTRANCE || mapId == MAP_LITTLEROOT_PARK)
+        return MAP_LITTLEROOT_TOWN;
+    return mapId;
 }
 
 static bool32 CanHaveSeasonWeather(void)

@@ -184,6 +184,39 @@ TEST("Seasons: each season has its own weather, about one time in three")
     EXPECT_EQ(clear, 120);
 }
 
+// The park entrance west of Littleroot and the park are part of the town (user's report, 2026-12-30: the weather
+// changed over the entrance's edge).
+TEST("Seasons: the park entrance and the park share Littleroot's weather")
+{
+    struct MapHeader header = gMapHeader;
+    u32 town[40], shared = 0, changed = 0;
+
+    LoadMapInSeason(MAP_LITTLEROOT_TOWN, JADE_AUTUMN, 0, 0);
+    for (u32 i = 0; i < 40; i++)
+    {
+        gSaveBlock2Ptr->playTimeHours = i;
+        town[i] = JadeSeason_GetMapWeather(gMapHeader.weather, TRUE);
+        changed += town[i] != gMapHeader.weather;
+    }
+    LoadMapInSeason(MAP_LITTLEROOT_PARK_ENTRANCE, JADE_AUTUMN, 0, 0);
+    for (u32 i = 0; i < 40; i++)
+    {
+        gSaveBlock2Ptr->playTimeHours = i;
+        shared += JadeSeason_GetMapWeather(gMapHeader.weather, TRUE) == town[i];
+    }
+    LoadMapInSeason(MAP_LITTLEROOT_PARK, JADE_AUTUMN, 0, 0);
+    for (u32 i = 0; i < 40; i++)
+    {
+        gSaveBlock2Ptr->playTimeHours = i;
+        shared += JadeSeason_GetMapWeather(gMapHeader.weather, TRUE) == town[i];
+    }
+    EXPECT_NE(changed, 0);
+    EXPECT_EQ(shared, 80);
+    gSaveBlock2Ptr->playTimeHours = 0;
+    LoadMapInSeason(MAP_ROUTE102, JADE_SUMMER, 0, 0);
+    gMapHeader = header;
+}
+
 TEST("Seasons: places with a weather of their own keep it")
 {
     struct MapHeader header = gMapHeader;

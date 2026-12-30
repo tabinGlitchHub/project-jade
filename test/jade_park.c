@@ -357,8 +357,8 @@ static const struct WarpEvent *FindWarpTo(const struct MapHeader *header, u32 ma
     return NULL;
 }
 
-// The entrance (user, 2026-12-14): a house the user painted west of Littleroot, on its own 6x20 map joined to
-// Littleroot's west edge. Its door (3,12) leads into the park, out of the park's own red-roofed house door (18,6)
+// The entrance (user, 2026-12-14): a house the user painted west of Littleroot, on its own 8x20 map joined to
+// Littleroot's west edge (at least MAP_OFFSET wide: a west connection copies 7 columns). Its door (5,12) leads into the park, out of the park's own red-roofed house door (18,6)
 // (user, 2026-12-30: the old gate hut didn't look like a house); walking into that door leads back out of the
 // entrance's. Littleroot has no gate or warp to the park any more.
 TEST("Park entrance: Littleroot's west edge joins the entrance map, with no gate of its own")
@@ -379,6 +379,7 @@ TEST("Park entrance: Littleroot's west edge joins the entrance map, with no gate
     EXPECT(joined);
     EXPECT_EQ(entrance->regionMapSectionId, MAPSEC_LITTLEROOT_TOWN);
     EXPECT_EQ(entrance->mapLayout->height, town->mapLayout->height);
+    EXPECT_GE(entrance->mapLayout->width, MAP_OFFSET); // narrower, Littleroot's west edge shows tiles of the row above
     EXPECT(FindWarpTo(town, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), -1, -1) == NULL);
     // where the gate stood is open ground now
     for (y = 15; y <= 18; y++)
@@ -392,10 +393,10 @@ TEST("Park entrance: the house door and the park's house door lead to each other
     const struct MapHeader *park = GetHeader(MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK));
     const struct WarpEvent *door, *arrive, *exit;
 
-    door = FindWarpTo(entrance, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), 3, 12);
+    door = FindWarpTo(entrance, MAP_GROUP(MAP_LITTLEROOT_PARK), MAP_NUM(MAP_LITTLEROOT_PARK), 5, 12);
     ASSUME(door != NULL);
-    EXPECT_EQ(GetBehavior(entrance, 3, 12), MB_ANIMATED_DOOR);
-    EXPECT_EQ(UNPACK_COLLISION(GetBlock(entrance, 3, 13)), 0);   // the step out of the door
+    EXPECT_EQ(GetBehavior(entrance, 5, 12), MB_ANIMATED_DOOR);
+    EXPECT_EQ(UNPACK_COLLISION(GetBlock(entrance, 5, 13)), 0);   // the step out of the door
 
     // Arriving through the entrance's door, the player comes out of the park house's door and steps down.
     ASSUME(door->warpId < park->events->warpCount);

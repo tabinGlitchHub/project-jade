@@ -60,7 +60,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    GATE["House west of Littleroot (entrance map, user-painted):<br/>door (3,12) ↔ park house door (18,6)<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
+    GATE["House west of Littleroot (entrance map, user-painted):<br/>door (5,12) ↔ park house door (18,6)<br/>attendant inside the park:<br/>open / quiet / picked (N-8)"] --> EN["Park map, every run<br/>overworld-encounter update<br/>runs each frame"]
     EN --> RUNTYPE{"This run's mode"}
     RUNTYPE -->|"not Nuzlocke (Q-c)"| PLAY["The party comes out to play (N-12)<br/>JadePark_SetupPlay: each Pokémon that can battle<br/>walks about, the follower stays in its ball<br/>first visit of the day: +10 friendship each"]
     PLAY --> PTALK["Talk to one: +2 friendship,<br/>its cry, the follower's lines for it<br/>bumping into one does nothing"]

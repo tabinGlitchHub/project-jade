@@ -1,6 +1,6 @@
 # Littleroot park redraw (2026-12-30): the entrance door into the park house, a walk round the park, and back out. Boot: quests.
 60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
-150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE), WARP_ID_NONE, 3, 13); DoWarp(); }
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_PARK_ENTRANCE), MAP_NUM(MAP_LITTLEROOT_PARK_ENTRANCE), WARP_ID_NONE, 5, 13); DoWarp(); }
 400 dump e0_entrance
 410 hold DPAD_UP
 411 hold DPAD_UP

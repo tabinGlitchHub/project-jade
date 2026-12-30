@@ -88,6 +88,8 @@ flowchart TD
 - The roll is not random at the door: going into a house and back, or loading a save, keeps the weather for that half hour.
 - Places that keep their own weather: Routes 111, 113, 119, 120 and 123, Sootopolis, every map whose header is not sunny (Mt. Pyre and
   so on), and any map while Kyogre's or Groudon's weather is out there (`CanHaveSeasonWeather`).
+- **The park entrance and the park share Littleroot's weather** (2026-12-30): `GetCurrentMapId` gives them Littleroot's id, so the
+  weather doesn't change over the entrance's edge.
 - **A forecast comes first** (G19-n): after The Weather Tail, the old Treecko foretells the weather of one town or route for the next
   clock day, and `JadeSeason_GetMapWeather` gives that place that weather all day (`JadeForecast_GetWeatherOn`, `src/jade_weather_tail.c`).
 - Seasonal storms and fog bring no terrain. So fog changes nothing in battle: under the current rules its only effect was Misty Terrain.
