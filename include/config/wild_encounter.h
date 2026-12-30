@@ -26,7 +26,7 @@
 #define WE_OWE_RESTRICT_METATILE                TRUE    // If TRUE, OWEs will stay within tiles with the same encounter metatile behavior as the one it is currently on, if any.
 #define WE_OWE_RESTRICT_MAP                     TRUE    // If TRUE, OWEs will stay within their current map bounds.
 #define WE_OWE_UNRESTRICT_SIGHT                 FALSE   // If TRUE, OWEs with movement behaviors that respond to the player, will ignore all movement restrictions when they can see the player.
-#define WE_OWE_SPAWN_REPLACEMENT                TRUE    // Project Jade (S-7, user 2026-12-31: spawns stayed forever; every 10 s the oldest of 4 makes way). If TRUE, the oldest OWE objects will despawn after a short time and be replaced with a new spawn if possible.
+#define WE_OWE_SPAWN_REPLACEMENT                TRUE    // Project Jade (S-7, user 2026-12-31: spawns stayed forever; every 8 s the oldest of 4 makes way). If TRUE, the oldest OWE objects will despawn after a short time and be replaced with a new spawn if possible.
 #define WE_OWE_FLEE_DESPAWN                     TRUE    // If TRUE, a fleeing OWE will despawn if it is unable to take a step for a short time.
 #define WE_OWE_SHINY_SPARKLE                    TRUE    // Project Jade (S-3). If TRUE, shiny OWEs will spawn with a sparkle animation and play the shiny sound effect.
 #define WE_OWE_FEEBAS_SPOTS                     FALSE   // If TRUE, any spot that could result in a Feebas fishing encounter can spawn a Feebas OWE.
