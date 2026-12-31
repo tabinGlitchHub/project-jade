@@ -82,3 +82,36 @@ SINGLE_BATTLE_TEST("Move info: a foe's held item counts in the estimate only onc
         EXPECT_GT(hiddenHigh, shownHigh);
     }
 }
+
+// The accuracy in the panel (user 2026-12-31): the hit check's number, not the move's base accuracy.
+SINGLE_BATTLE_TEST("Move info: the accuracy shown counts the user's accuracy stages")
+{
+    GIVEN {
+        ASSUME(GetMoveAccuracy(MOVE_TACKLE) == 100);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SAND_ATTACK); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SAND_ATTACK, opponent);
+    } THEN {
+        enum BattlerId atk = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT), def = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        EXPECT_EQ(gBattleMons[atk].statStages[STAT_ACC], DEFAULT_STAT_STAGE - 1);
+        EXPECT_EQ(JadeMoveInfo_GetAccuracy(atk, def, MOVE_TACKLE), 75);
+    }
+}
+
+SINGLE_BATTLE_TEST("Move info: No Guard shows a sure hit, a move without an accuracy check shows none")
+{
+    GIVEN {
+        ASSUME(GetMoveAccuracy(MOVE_SWIFT) == 0);
+        PLAYER(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        enum BattlerId atk = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT), def = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        EXPECT_EQ(JadeMoveInfo_GetAccuracy(atk, def, MOVE_TACKLE), JADE_ACC_SURE_HIT);
+        EXPECT_EQ(JadeMoveInfo_GetAccuracy(atk, def, MOVE_SWIFT), 0);
+    }
+}

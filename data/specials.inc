@@ -772,3 +772,4 @@ gSpecials::
 	def_special JadeStormCave_IsMouthOpen
 	def_special JadeStormCave_IsLightningDue
 	def_special JadeStormCave_CameraStep
+	def_special JadeJourney_ItemFound @ Project Jade (goal 33)

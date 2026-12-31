@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -200,6 +201,7 @@ void NewGameInitData(void)
     SetCoins(0);
     ResetLinkContestBoolean();
     ResetGameStats();
+    JadeJourney_NewGame(); // Project Jade (goal 33)
     ClearAllContestWinnerPics();
     ClearPlayerLinkBattleRecords();
     InitSeedotSizeRecord();

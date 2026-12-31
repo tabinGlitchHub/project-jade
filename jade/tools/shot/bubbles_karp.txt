@@ -1,0 +1,3 @@
+# Bubbles over quest and gift givers (user 2026-12-31). Boot: karp (Dewford, the Magikarp fisherman's quest, the Old Rod fisherman).
+60 dump b1
+70 exit

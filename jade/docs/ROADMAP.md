@@ -1262,11 +1262,33 @@ Status 2026-12-29: built (G30-a to G30-n; G30-g to G30-m after the user's first 
 rivals, 1st place, the warp back, the prize and the first-win item on the beach, the menu and the Attempts window. Tests
 `test/jade_surf_race.c` (10). G30-h to G30-m not playtested by the user.
 
-### 32. Friendship heart meter (asked 2026-12-31; todo)
+### 32. Friendship heart meter (asked 2026-12-31; built 2026-12-31, not playtested)
 
 User, 2026-12-31: "add a friendship indicator (not now, add as a goal), its a heart meter that fills with increase
-friendship and turns yellow when at max." Open: where it shows (summary screen first page, party menu, both) and how
-many steps the fill has. (Goal 31 is the lived-in world, G31-a/b.)
+friendship and turns yellow when at max." Then, same day: "begin the friendship tracker heart" (G32-a: summary screen,
+smooth fill). Built in `src/pokemon_summary_screen.c` (`CreateJadeHeartSprite`): a 9x8 heart at the end of the nickname
+row on the POKéMON INFO page, filling from the bottom a pixel row per 1/6 of 255, yellow at 255; hidden on the other
+pages and for eggs. Capture `jade/tools/shot/summary_heart.txt` (boot `bag`). (Goal 31 is the lived-in world, G31-a/b.)
+
+### 33. Hall of Fame journey record (asked 2026-12-31; built 2026-12-31, not playtested)
+
+User, 2026-12-31: a new Hall of Fame screen that sums up the journey, shown after the Hall of Fame has featured every
+Pokémon and the trainer, before the game saves. Mock `jade/tools/hof_stats_mock.py` (out/hof_stats_mock/). On the mock
+(same day): drop Super effective, Ran away, Critical hits, Leaders beaten, Ledges jumped, Berries picked, Splash used and
+Rained on; then no MOST USED and no MVP page ("not worth the cost"); "move on with the rest".
+
+Built (G33-a): `src/jade_journey.c` (flow 95 §14). Four pages, JOURNEY, BATTLES, POKéMON, FUN FACTS; L/R or the D-pad turn
+them, A goes on, B back; A on the last page saves and the credits start. The Hall of Fame keeps its team record but no
+longer saves before showing the team (`Task_Hof_TrySaveData` removed); the save (`SAVE_HALL_OF_FAME`) is the record's
+last step, and a continue still replays the Hall of Fame unsaved. Counters: game stats 53-63 (wins, losses, knockouts,
+own fainted, money earned, eggs bred, shinies, first-ball catches, rematches won, close calls, one-hit KOs) and
+`SaveBlock1.jadeJourney` (44 B: start day, win streaks, Rare Candies, Mega Evolutions, items found, Repels, soars, surf
+races, Delibird mail, longest session, Nuzlocke deaths, seasons seen, 16 town visits). Measured: EWRAM +52 B. Older saves:
+`JadeJourney_UpgradeSave` clears stats 53-63 once (raw zeros there read as the encryption key) and starts the counters at
+0. Worked out on the screen: win rate, best friend (party's highest friendship), top ball and biggest Pokémon (party and
+boxes), quests done, first champion (play time). Background `jade/tools/journey_gfx.py` → `src/data/jade_journey_gfx.h`.
+Also fixed: an Egg in the party stopped the Hall of Fame (its front animation never ended), which would now have lost the
+save. Tests `test/jade_journey.c`. Captures `journey_record.txt`, `journey_hof.txt`, `journey_hof_end.txt` (boot `bag`).
 
 ## Decisions
 
@@ -1499,6 +1521,16 @@ many steps the fill has. (Goal 31 is the lived-in world, G31-a/b.)
 | G30-f | Win quests | User, 2026-12-29: quests appear after the first race (FLAG_JADE_SURF_RACE_TRIED): "Riding the waves" (1 win), "Making waves" (3, after the first), "Master of the waves" (10, after the second), counted in VAR_JADE_SURF_RACE_WINS (was VAR_UNUSED_0x40E5). No save layout change. |
 | TS-a | Title screen banner | User, 2026-12-30: the title screen keeps the Pokémon logo; the banner under it says "JADE VERSION" instead of "EMERALD VERSION" in the same format and shape. Built: `graphics/title_screen/emerald_version.png` redrawn (file name, size, 16 greys kept, so no code change): A, D and E are EMERALD's own letters moved, the J is new in their shading; JADE sits centred over VERSION, flatter than EMERALD's arch since it has 4 letters. Parts sheet: `jade/tools/title_screen.py sheet` (KNOWLEDGE.md "Title screen"). Not seen in mGBA by the user yet. |
 | TS-b | Title background | User, 2026-12-30: Rayquaza resting coiled on a Pokémon globe, gradients and an effect in place of the clouds, drawn by Claude Design from `title_screen.py kit`; the user picked "Jade halo" (`jade_halo_final.zip`) and asked for it wired in with exactly its effects. Built: its backdrop gradient (one colour per row), globe layer with the halo pulse (4 steps, 16 frames), stars behind it rotating colours 1-3 every 24 frames, no scroll, the ring pulse on its ring colour, 5 sparkles rising 6 px/s and fading out at its positions. Claude's details (the notes don't say): a sparkle lives 240 frames (24 px), fades into the sky colour of its row, ages staggered, starts again at full strength; sparkles go behind the logo. KNOWLEDGE.md "Title screen". Not seen in mGBA by the user yet. |
+| V-a | Versioning | User, 2026-12-31: "start updating versions for each change and follow the versioning conventions"; the version text drops "PROJECT JADE" so the commit fits. Semantic versioning in `include/jade_version.h`: PATCH for a fix, MINOR for a new feature or gameplay change (PATCH back to 0), MAJOR stays 0 until the first full release; every change is listed in `jade/CHANGELOG.md`. Claude's reading, open to change: one version per batch of changes sent together, MINOR when the batch adds a feature. 0.2.0 is the first (the 2026-12-31 feedback batch). |
+| G27-j | Petalburg's pond in winter | User, 2026-12-31: the frozen pond let the player walk round the gym triggers before meeting Dad; "block off the water body in petalburg in winter". Claude's reading: it stays water (needs Surf) until `VAR_PETALBURG_CITY_STATE` leaves 0 (the gym visit), then freezes as before, so its Revive, Ether and hidden Rare Candy stay reachable on ice later (`HasFreezingPonds`, `src/jade_season.c`). |
+| G5-t | Wally's catching tutorial | User, 2026-12-31: skip the scene; when Wally meets the Ralts only two lines: "WALLY weakened the RALTS with ZIGZAGOON's TACKLES!" and "WALLY caught the RALTS!". The walk, the tutorial battle and Wally's lines are gone (`PetalburgCity_EventScript_WallyTutorial`); the gym scene before and after is unchanged. |
+| G29-k | Move info accuracy | User, 2026-12-31: the details' accuracy is the real one ("per true calculation": stages, abilities, items, weather, against the focused foe, `GetTotalAccuracy`), under 100 in yellow, over 100 in green; the closed bar's text ("pre move info text") is unchanged. Claude's choices, open to change: "-" in green when a move that checks accuracy cannot miss now (No Guard, Lock-On), white "-" for moves that never check; a foe's ability or item counts only once shown, as for the damage estimate. |
+| G21-j | Battle hint tabs | User, 2026-12-31: "speed up battle info, ball, move info sliders by 50%": the three tabs at the left (Battle Info, last-used Ball, Move Info) slide 1.5 px a frame instead of 1 (`JadeHintSlide`, `src/battle_interface.c`). The move info bar's own slide is unchanged. |
+| G19-u | Bubbles over quest and gift givers | User, 2026-12-31: a yellow floating speech bubble over people who give quests until the player talks to them; for people who give items and gifts, a Poké Ball in the bubble. Built: "!" in a yellow bubble while talking would give a quest (the engine's NPC givers, and people whose script runs `quest_start`); a Poké Ball while a gift is left (giveitem/givemon/giveegg/jade_gift behind a flag). `jade/tools/npc_markers.py` finds them in the maps and scripts and writes `src/data/jade_npc_markers.h` (re-run after adding people or gifts; `--check`); `src/jade_npc_markers.c` shows them. Claude's choices, open to change: the "!" and the art (`npc_markers_gfx.py`); trainers, Mystery Gift and event tickets left out; a quest wins over a gift. |
+| G32-a | Friendship heart: where and how | User, 2026-12-31, asked: the summary screen (not the party menu), a smooth fill. Claude's details: the end of the nickname row (the level row's end holds the gender symbol), 6 fill rows, POKéMON INFO page only. |
+| G21-k | RELEARN in the party menu | User, 2026-12-31: "move 'relearn' option inside the pokemon party menu options alongside evolve and summary". A RELEARN entry after SUMMARY (and EVOLVE) when the Pokémon has a move to relearn in any list (level-up, egg, TM, tutor: `JadeParty_GetRelearnState`), not for eggs, the Battle Factory or the Slateport Battle Tent; it opens the expansion's relearner on the first list with moves (SELECT still switches lists), which returns to the party menu (`RELEARN_MODE_PARTY_MENU`). The summary's START RELEARN prompt is off (`P_SUMMARY_SCREEN_MOVE_RELEARNER` FALSE). The entry counts toward the 7-entry limit that folds field moves into FIELD MOVES. |
+| G23-h | Size on the summary screen | User, 2026-12-31: "look for a spot somewhere in pokemon summary screens to show the size". Claude's spot, open to change: "SIZE/XL" at the end of the INFO page's TYPE row (the room after two type icons), in the TYPE/ label style; the drawn size (`JadeSize_Shown`); not for eggs or with POKéMON SIZES off. |
+| BF-a | Plain-build crash at the Petalburg Woods Aqua ambush | User, 2026-12-31: "SRC/SCRCMD.C:1291 ... local id 0". Expansion 1.18's dynamic trainerbattle snippets always reveal the talked-to trainer; a battle started from a step trigger (`trainerbattle_no_intro`) has none, which asserts in the plain (non-release) build. Fixed in `BattleSetup_ConfigureTrainerBattle`: the reveal is skipped when that object isn't on the map (`EventSnippet_ClearSafeFollowerMovement` instead). Every scripted no-intro battle had the same crash. |
 | G11-b | Champion team moves | User, 2026-12-17: every move in a goal-11 team (champions and the leaders as Elite Four) that the species can't learn at that level is added to its level-1 moves (36 moves, 33 species; `jade/tools/champ_lv1_moves.py`, then `movepools apply`). A move it learned later moves to level 1. |
 | G17-f | Last Surf user | User, 2026-12-17: the PC refuses to release the last Pokémon (party or boxes) that can use Surf, knowing it or able to learn it (`pokemon_storage_system.c`, vanilla's "came back" sequence). Surf only. |
 | G15-c | Mulch shop | User, 2026-12-17: the Wailmer Pail girl (Route 104 flower shop) sells all eight mulches at the Gen 6 price, ¥200 (what `items.h` already held), offered after the pail on every visit. |

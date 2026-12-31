@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# Stand-in for `objcopy -O binary IN OUT` (mgba-rom-test-hydra runs it): the ELF's loadable bytes by load address.
+import struct, sys
+args = [a for a in sys.argv[1:] if a not in ("-O", "binary")]
+src, dst = args[0], args[1]
+data = open(src, "rb").read()
+assert data[:4] == b"\x7fELF" and data[4] == 1
+phoff, = struct.unpack_from("<I", data, 28); phentsize, phnum = struct.unpack_from("<HH", data, 42)
+segs = []
+for i in range(phnum):
+    p_type, p_offset, p_vaddr, p_paddr, p_filesz, p_memsz, p_flags, p_align = struct.unpack_from("<8I", data, phoff + i * phentsize)
+    if p_type == 1 and p_filesz and p_paddr >= 0x08000000:  # ROM only (an IWRAM segment would start the file at 0x03000000)
+        segs.append((p_paddr, data[p_offset:p_offset + p_filesz]))
+base = min(a for a, _ in segs); end = max(a + len(b) for a, b in segs)
+out = bytearray(end - base)
+for a, b in segs:
+    out[a - base:a - base + len(b)] = b
+open(dst, "wb").write(out)

@@ -4,6 +4,7 @@ Goal 23. **Built 2026-12-27, playtested by the user in two rounds.** Every Poké
 drawn scaled: no extra sprites, nothing else changes (purely visual, G23-d). Decisions G23-a to G23-e in ROADMAP.md.
 Code: `src/jade_size.c` (the rules), `src/sprite.c` (`SetSpriteJadeScale`, `AddScaledSpriteToOamBuffer`: the
 drawing), `include/constants/jade_size.h` (the numbers); tests `test/jade_size.c`.
+The summary screen's INFO page shows it: "SIZE/XL" at the end of the TYPE row (G23-h, flow 95 §13).
 Try it: `jade.py play --sizes` (a party of fixed sizes, a double battle against an XL Aggron and an S Natu, then the
 XL Aggron follows). Captures: `jade.py shot sizes jade/tools/shot/sizes_battle.txt` and `sizes_field.txt`.
 Approval mocks: `out/shots/size_mock2/` (scripts outside the repo).

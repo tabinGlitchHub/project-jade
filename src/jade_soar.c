@@ -7,6 +7,7 @@
 // tile is copied in when it scrolls into view.
 
 #include "global.h"
+#include "jade_journey.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "bg.h"
@@ -926,6 +927,7 @@ static void Task_JadeSoarTakeOff(u8 taskId)
 
 void JadeSoar_StartFromField(void)
 {
+    JadeJourney_OnSoar(); // Project Jade (goal 33)
     LockPlayerFieldControls();
     FreezeObjectEvents();
     CreateTask(Task_JadeSoarTakeOff, 0);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "hall_of_fame.h"
 #include "task.h"
 #include "palette.h"
@@ -57,12 +58,10 @@ static void ClearVramOamPltt_LoadHofPal(void);
 static void LoadHofGfx(void);
 static void InitHofBgs(void);
 static bool8 CreateHofConfettiSprite(void);
-static void StartCredits(void);
 static bool8 LoadHofBgs(void);
 static void Task_Hof_InitMonData(u8 taskId);
 static void Task_Hof_InitTeamSaveData(u8 taskId);
 static void Task_Hof_SetMonDisplayTask(u8 taskId);
-static void Task_Hof_TrySaveData(u8 taskId);
 static void Task_Hof_WaitToDisplayMon(u8 taskId);
 static void Task_Hof_DisplayMon(u8 taskId);
 static void Task_Hof_PrintMonInfoAfterAnimating(u8 taskId);
@@ -506,10 +505,9 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
     }
     *lastSavedTeam = *sHofMonPtr;
 
-    DrawDialogueFrame(0, FALSE);
-    AddTextPrinterParameterized2(0, FONT_NORMAL, gText_SavingDontTurnOffPower, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    CopyWindowToVram(0, COPYWIN_FULL);
-    gTasks[taskId].func = Task_Hof_TrySaveData;
+    // Project Jade (goal 33, user 2026-12-31): the game saves after the journey record (src/jade_journey.c), not here
+    gTasks[taskId].func = Task_Hof_WaitToDisplayMon;
+    gTasks[taskId].tFrameCount = 32;
 }
 
 static void FreeAllHoFMem(void)
@@ -517,27 +515,6 @@ static void FreeAllHoFMem(void)
     TRY_FREE_AND_SET_NULL(sHofGfxPtr);
     TRY_FREE_AND_SET_NULL(sHofMonPtr);
     TRY_FREE_AND_SET_NULL(gHoFSaveBuffer);
-}
-
-static void Task_Hof_TrySaveData(u8 taskId)
-{
-    gGameContinueCallback = CB2_DoHallOfFameScreenDontSaveData;
-    if (TrySavingData(SAVE_HALL_OF_FAME) == SAVE_STATUS_ERROR && gDamagedSaveSectors != 0)
-    {
-        UnsetBgTilemapBuffer(1);
-        UnsetBgTilemapBuffer(3);
-        FreeAllWindowBuffers();
-
-        FreeAllHoFMem();
-
-        DestroyTask(taskId);
-    }
-    else
-    {
-        PlaySE(SE_SAVE);
-        gTasks[taskId].func = Task_Hof_WaitToDisplayMon;
-        gTasks[taskId].tFrameCount = 32;
-    }
 }
 
 static void Task_Hof_WaitToDisplayMon(u8 taskId)
@@ -731,7 +708,7 @@ static void Task_Hof_ExitOnKeyPressed(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
     {
-        FadeOutBGM(4);
+        // Project Jade (goal 33): the music plays on into the journey record, which fades it
         gTasks[taskId].func = Task_Hof_HandlePaletteOnExit;
     }
 }
@@ -767,15 +744,12 @@ static void Task_Hof_HandleExit(u8 taskId)
         UnsetBgTilemapBuffer(1);
         UnsetBgTilemapBuffer(3);
         ResetBgsAndClearDma3BusyFlags(0);
+        // Project Jade (goal 33): the journey record next; it saves (with gHoFSaveBuffer) and starts the credits
+        TRY_FREE_AND_SET_NULL(sHofGfxPtr);
+        TRY_FREE_AND_SET_NULL(sHofMonPtr);
+        JadeJourney_ShowRecord(!gTasks[taskId].tDontSaveData);
         DestroyTask(taskId);
-        FreeAllHoFMem();
-        StartCredits();
     }
-}
-
-static void StartCredits(void)
-{
-    SetMainCallback2(CB2_StartCreditsSequence);
 }
 
 #undef tDontSaveData
@@ -1337,8 +1311,10 @@ static void SpriteCB_GetOnScreenAndAnimate(struct Sprite *sprite)
     {
         s16 species = sprite->tSpecies;
 
+        // Project Jade (goal 33): an Egg's front animation never ended, so the Hall of Fame stopped at the Egg; with the
+        // save now after the journey record, that would lose the save. It stands still instead.
         if (species == SPECIES_EGG)
-            DoMonFrontSpriteAnimation(sprite, species, TRUE, 3);
+            sprite->callback = SpriteCallbackDummy;
         else
             DoMonFrontSpriteAnimation(sprite, species, FALSE, 3);
     }

@@ -1221,6 +1221,27 @@ struct JadeQuestSave
     struct JadeQuestTimer timers[JADE_QUEST_TIMERS];
 };
 
+// Project Jade (goal 33): src/jade_journey.c. 44 bytes.
+struct JadeJourneySave
+{
+    u16 magic;           // JADE_JOURNEY_MAGIC once set up
+    u16 startDay;        // the RTC day the journey began (days on the road)
+    u16 bestStreak;      // trainer battles won in a row
+    u16 curStreak;
+    u16 rareCandies;
+    u16 megaEvolutions;
+    u16 itemsFound;
+    u16 repels;
+    u16 soared;
+    u16 surfRacesWon;
+    u16 mailDelivered;
+    u16 longestSession;  // minutes
+    u16 fallen;          // Nuzlocke deaths
+    u8 seasonsSeen;      // a bit per season
+    u8 padding;
+    u8 townVisits[16];   // MAPSEC_LITTLEROOT_TOWN to MAPSEC_EVER_GRANDE_CITY
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1342,6 +1363,9 @@ struct SaveBlock1
     // Project Jade (G19-a): quest progress. Kept last: saves from before it load it as zero (the save code clears a
     // sector before writing it), and the quest engine then catches up silently from the flags.
     struct JadeQuestSave jadeQuests;
+    // Project Jade (goal 33): the Hall of Fame journey record's small counters (the rest are game stats 53-63). After
+    // jadeQuests, so older saves load it as zero; JadeJourney_UpgradeSave then sets it up (magic).
+    struct JadeJourneySave jadeJourney;
     // sizeof: 0x3???
 };
 

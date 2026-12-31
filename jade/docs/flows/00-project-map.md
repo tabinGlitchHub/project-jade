@@ -37,6 +37,8 @@ flowchart LR
     G28["G28 Triple battles<br/>engine, screen, AI, content built<br/>(flow 25); nothing open (G28-k)"]
     G29["G29 Sword/Shield battle menus<br/>steps 1-5 built, triples too<br/>(flow 95 §12)"]
     G30["G30 Surf race<br/>Slateport beach, 5 rivals<br/>built (flow 100)"]
+    G32["G32 Friendship heart<br/>summary screen<br/>built (flow 95 §13)"]
+    G33["G33 Hall of Fame journey record<br/>4 pages, then the save<br/>built (flow 95 §14)"]
     TS["TS Title screen<br/>JADE VERSION banner, Rayquaza on<br/>a globe, gradient, halo, stars, sparkles"]
     CHK["In-game check<br/>by the user in mGBA<br/>(most goals since G11 still wait for it)"]
 
@@ -64,6 +66,8 @@ flowchart LR
     G0 --> G22
     G0 --> G23
     G0 --> G19 --> G30
+    G21 --> G32
+    G21 --> G33
     G0 --> G20 --> G7
     G13 --> G25
     G0 --> G27
@@ -76,7 +80,7 @@ flowchart LR
     classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
     classDef question fill:#ffe3e3,stroke:#c92a2a,color:#000
     classDef risk fill:#e7f5ff,stroke:#1971c2,color:#000
-    class G0,D,G8,G9,G4,G6a,G6b,G1,G5,G5b,G2,G3,G7,G10,G11,G12,G14,G15,G16,G19,G20,G21,G22,G23,G24,G26,G27,G28,G30,TS,G13,G25,G29 done
+    class G0,D,G8,G9,G4,G6a,G6b,G1,G5,G5b,G2,G3,G7,G10,G11,G12,G14,G15,G16,G19,G20,G21,G22,G23,G24,G26,G27,G28,G30,TS,G13,G25,G29,G32,G33 done
     class CHK risk
 ```
 
@@ -109,5 +113,7 @@ flowchart LR
 | G25 | Map editor page built 2026-12-27; hidden places areas A-F (16 maps, reached by soaring) built 2026-12-28. Their wild Pokémon built 2026-12-30 (G25-m: rare families and 10 new ones, levels by the Badges), not playtested; no people or items yet. |
 | G26 | D2 (the page, types in the notch, calmed type colours) built 2026-12-27; only the user's playtest is left. |
 | G28 | Built and merged 2026-12-28 (flow 25). The Nuzleaf gang stays a double (G28-k), so nothing is open. |
+| G33 | Hall of Fame journey record (flow 95 §14), built 2026-12-31, not playtested: 4 pages after the team and the trainer, then the save; 11 game-stat counters + 44 B in SaveBlock1. |
+| G32 | Friendship heart (flow 95 §13), built 2026-12-31, not playtested: summary screen INFO page, fills with friendship, yellow at 255 (G32-a). |
 | G29 | Steps 1-3 and 5 built 2026-12-29; step 4, the triples layout, built 2026-12-30 (G29-j), not playtested. Z-move view still open. |
 | TS | Title screen (TS-a, TS-b) built 2026-12-30, checked in a headless capture. |

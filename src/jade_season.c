@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "battle_setup.h"
@@ -173,6 +174,11 @@ static bool32 HasFreezingPonds(void)
     case MAP_SAFARI_ZONE_NORTHEAST:
     case MAP_SAFARI_ZONE_SOUTHEAST:
         return FALSE;
+    case MAP_PETALBURG_CITY:
+        // user 2026-12-31: the pond walked round the gym triggers before the player met Dad; it stays water until then
+        if (VarGet(VAR_PETALBURG_CITY_STATE) == 0)
+            return FALSE;
+        break;
     }
     return gMapHeader.mapLayout->primaryTileset == &gTileset_General;
 }
@@ -227,6 +233,8 @@ void JadeSeason_OnMapLoad(void)
             sShownSeason = JADE_AUTUMN;
         break;
     }
+    if (HasSeason())
+        JadeJourney_OnSeasonShown(sShownSeason); // Project Jade (goal 33)
 }
 
 u32 JadeSeason_GetColor(enum JadeSeason season, u32 color)

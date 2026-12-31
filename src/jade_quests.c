@@ -409,6 +409,32 @@ static bool32 EvalBlock(u32 quest, const struct JadeQuestCondBlock *block, bool3
     return !block->any;
 }
 
+bool32 JadeQuests_IsOffered(u32 quest)
+{
+    const struct JadeQuestInfo *info;
+    enum JadeQuestStatus status = JadeQuests_GetStatus(quest);
+
+    if (quest >= JADE_QUEST_COUNT)
+        return FALSE;
+    info = &sJadeQuests[quest];
+    if (status != JQS_NONE && !(status == JQS_FAILED && info->redo))
+        return FALSE;
+    return EvalBlock(quest, &info->unlock, TRUE);
+}
+
+bool32 JadeQuests_IsOfferedByNpc(u16 map, u8 localId)
+{
+    for (u32 quest = 0; quest < JADE_QUEST_COUNT; quest++)
+    {
+        const struct JadeQuestInfo *info = &sJadeQuests[quest];
+
+        if (info->giver == JADE_GIVER_NPC && info->giverLocalId == localId && info->giverMap == map
+         && JadeQuests_IsOffered(quest))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 JadeQuests_IsStageDone(u32 quest, u32 stage)
 {
     const struct JadeQuestInfo *info = &sJadeQuests[quest];

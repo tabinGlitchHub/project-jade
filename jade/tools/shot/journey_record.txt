@@ -1,0 +1,12 @@
+# Goal 33: the Hall of Fame journey record's four pages, opened from the field without saving (sample counters). Boot: bag.
+100 c { extern void JadeJourney_ShowRecord(bool32); SetGameStat(GAME_STAT_JADE_WINS, 205); SetGameStat(GAME_STAT_JADE_LOSSES, 9); SetGameStat(GAME_STAT_JADE_KNOCKOUTS, 1138); SetGameStat(GAME_STAT_JADE_OWN_FAINTED, 87); SetGameStat(GAME_STAT_JADE_MONEY_EARNED, 318450); SetGameStat(GAME_STAT_JADE_EGGS_BRED, 23); SetGameStat(GAME_STAT_JADE_SHINIES, 2); SetGameStat(GAME_STAT_JADE_FIRST_BALL, 97); SetGameStat(GAME_STAT_JADE_REMATCHES_WON, 23); SetGameStat(GAME_STAT_JADE_CLOSE_CALLS, 31); SetGameStat(GAME_STAT_JADE_ONE_HIT_KOS, 402); SetGameStat(GAME_STAT_TOTAL_BATTLES, 612); SetGameStat(GAME_STAT_TRAINER_BATTLES, 214); SetGameStat(GAME_STAT_WILD_BATTLES, 398); SetGameStat(GAME_STAT_POKEMON_CAPTURES, 168); SetGameStat(GAME_STAT_STEPS, 61284); SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (12 << 16) | (5 << 8)); gSaveBlock1Ptr->jadeJourney.bestStreak = 48; gSaveBlock1Ptr->jadeJourney.soared = 196; gSaveBlock1Ptr->jadeJourney.townVisits[12] = 9; gSaveBlock1Ptr->jadeJourney.seasonsSeen = 0xF; gSaveBlock1Ptr->jadeJourney.longestSession = 192; CleanupOverworldWindowsAndTilemaps(); JadeJourney_ShowRecord(FALSE); }
+180 dump j1_journey
+190 key A
+220 dump j2_battles
+230 key A
+260 dump j3_pokemon
+270 key A
+300 dump j4_fun
+310 key B
+340 dump j5_back
+350 exit

@@ -1,0 +1,26 @@
+# BF-a (user 2026-12-31): the Petalburg Woods Aqua ambush (a step trigger, trainerbattle_no_intro) used to stop the plain build
+# with "applymovement for local id 0"; now the battle starts. Boot: woods (Route 104 by the woods).
+10 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_PETALBURG_WOODS_STATE, 0); FlagClear(FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT); FlagClear(FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_WOODS), MAP_NUM(MAP_PETALBURG_WOODS), WARP_ID_NONE, 26, 24); DoWarp(); }
+250 hold DPAD_UP
+251 hold DPAD_UP
+252 hold DPAD_UP
+253 hold DPAD_UP
+254 hold DPAD_UP
+255 hold DPAD_UP
+256 hold DPAD_UP
+257 hold DPAD_UP
+258 hold DPAD_UP
+259 hold DPAD_UP
+260 hold DPAD_UP
+261 hold DPAD_UP
+262 hold DPAD_UP
+263 hold DPAD_UP
+264 hold DPAD_UP
+265 hold DPAD_UP
+300 repeat 15 40 A
+520 dump w1_scene
+760 dump w2_battle
+1000 dump w3_transition
+1300 dump w4_battle
+1600 dump w5_battle
+1610 exit

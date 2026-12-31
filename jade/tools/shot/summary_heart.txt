@@ -1,0 +1,11 @@
+# Goal 32: the friendship heart on the summary screen's INFO page. Party 1 at 128 (half full, red), party 2 at 255 (full,
+# yellow, size XL for the SIZE/ row), party 3 at 0 (empty); the SKILLS page hides it. Boot: bag (a varied party).
+100 c u8 f = 128; u8 sz = 3; SetMonData(&gPlayerParty[1], MON_DATA_JADE_SIZE, &sz); SetMonData(&gPlayerParty[0], MON_DATA_FRIENDSHIP, &f); f = 255; SetMonData(&gPlayerParty[1], MON_DATA_FRIENDSHIP, &f); f = 0; SetMonData(&gPlayerParty[2], MON_DATA_FRIENDSHIP, &f); { extern void ShowPokemonSummaryScreen(u8, void *, u8, u8, void (*)(void)); CleanupOverworldWindowsAndTilemaps(); ShowPokemonSummaryScreen(0, gPlayerParty, 0, CalculatePlayerPartyCount() - 1, CB2_ReturnToField); }
+200 dump h1_half
+210 key DPAD_DOWN
+280 dump h2_full
+290 key DPAD_DOWN
+360 dump h3_empty
+370 key DPAD_RIGHT
+430 dump h4_skills
+440 exit

@@ -1,0 +1,21 @@
+# Goal 33: the whole Hall of Fame (the boot party has an Egg, which used to stop it): the team, the trainer, then the journey record, A to the save and the credits. Boot: bag.
+100 c { extern void CB2_DoHallOfFameScreen(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CleanupOverworldWindowsAndTilemaps(); SetMainCallback2(CB2_DoHallOfFameScreen); }
+3000 dump h3000
+3250 dump h3250
+3500 dump h3500
+3750 dump h3750
+4000 dump h4000
+4250 dump h4250
+4500 dump h4500
+4750 dump h4750
+5000 dump h5000
+5250 dump h5250
+5500 dump h5500
+5750 dump h5750
+6000 dump h6000
+6250 dump h6250
+6500 dump h6500
+6750 dump h6750
+7000 dump h7000
+300 repeat 60 120 A
+7010 exit

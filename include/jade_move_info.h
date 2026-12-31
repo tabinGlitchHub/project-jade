@@ -11,6 +11,10 @@ void JadeMoveInfo_Close(void);
 void JadeMoveInfo_ShowTarget(enum BattlerId battler, enum BattlerId target);
 bool32 JadeMoveInfo_IsOpen(void);
 // The damage the panel shows: the lowest and highest roll, a foe's unrevealed ability and item left out
+// The accuracy the panel shows (user 2026-12-31): the hit check's own number against that target, with what the player
+// knows of abilities and items; 0 when the move never checks accuracy, JADE_ACC_SURE_HIT when it cannot miss now.
+#define JADE_ACC_SURE_HIT 0xFFFF
+u32 JadeMoveInfo_GetAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 void JadeMoveInfo_EstimateDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *low, s32 *high);
 
 #endif // GUARD_JADE_MOVE_INFO_H

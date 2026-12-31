@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_statics.h"
 #include "malloc.h"
 #include "battle.h"
@@ -45,6 +46,8 @@
 #include "menu_specialized.h"
 #include "metatile_behavior.h"
 #include "move_relearner.h"
+#include "battle_factory.h"
+#include "battle_tent.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -115,6 +118,7 @@ enum {
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_EVOLVE, // Project Jade (G21-d)
+    MENU_RELEARN, // Project Jade (G21-k)
     MENU_FIELD_MOVES_SUB, // Project Jade: the field moves of a long list, in a sub-list
     MENU_FIELD_MOVES
 };
@@ -464,6 +468,7 @@ static void CursorCb_Summary(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Evolve(u8);
+static void CursorCb_Relearn(u8);
 static void CursorCb_FieldMovesSub(u8);
 static void CursorCb_Item(u8);
 static void CursorCb_Give(u8);
@@ -3006,7 +3011,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     u8 fieldMoves[MAX_MON_MOVES + FIELD_MOVES_COUNT];
     u32 i, numFieldMoves = CollectFieldMoveActions(&mons[slotId], fieldMoves);
     bool32 canEvolve = JadeEvolve_CanEvolve(&mons[slotId]);
-    u32 total = 1 + canEvolve + numFieldMoves + 1;
+    bool32 canRelearn = (JadeParty_GetRelearnState(&mons[slotId]) != MOVE_RELEARNER_COUNT);
+    u32 total = 1 + canEvolve + canRelearn + numFieldMoves + 1;
 
     if (!InBattlePike())
         total += 1 + (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE);
@@ -3016,6 +3022,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     // Project Jade (G21-d): evolving is the player's choice
     if (canEvolve)
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_EVOLVE);
+    // Project Jade (G21-k, user 2026-12-31): the move relearner, moved here from the summary screen's START prompt
+    if (canRelearn)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_RELEARN);
 
     if (total > JADE_PARTY_ACTIONS_MAX)
     {
@@ -3206,10 +3215,38 @@ static void CursorCb_Summary(u8 taskId)
     Task_ClosePartyMenu(taskId);
 }
 
-// Project Jade (G21-d): the party menu's EVOLVE. Back to the party menu afterwards.
-static void CB2_ReturnToPartyMenuAfterEvolve(void)
+// Project Jade (G21-d, G21-k): the party menu's EVOLVE and RELEARN. Back to the party menu afterwards.
+void CB2_JadeReturnToPartyMenu(void)
 {
     InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, gPartyMenu.exitCallback);
+}
+
+// The first relearner list (level-up, egg, TM, tutor) with a move for this Pokémon, or MOVE_RELEARNER_COUNT for none.
+// The same places as the summary screen's old prompt: not in the Battle Factory or the Slateport Battle Tent.
+enum MoveRelearnerStates JadeParty_GetRelearnState(struct Pokemon *mon)
+{
+    if (GetMonData(mon, MON_DATA_IS_EGG) || InBattleFactory() || InSlateportBattleTent())
+        return MOVE_RELEARNER_COUNT;
+    for (enum MoveRelearnerStates state = 0; state < MOVE_RELEARNER_COUNT; state++)
+    {
+        if (CanBoxMonRelearnMoves(&mon->box, state))
+            return state;
+    }
+    return MOVE_RELEARNER_COUNT;
+}
+
+static void CursorCb_Relearn(u8 taskId)
+{
+    enum MoveRelearnerStates state = JadeParty_GetRelearnState(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]);
+
+    PlaySE(SE_SELECT);
+    if (state == MOVE_RELEARNER_COUNT)
+        return;
+    gMoveRelearnerState = state;
+    gRelearnMode = RELEARN_MODE_PARTY_MENU;
+    gSpecialVar_0x8004 = gPartyMenu.slotId;
+    sPartyMenuInternal->exitCallback = CB2_InitLearnMove;
+    Task_ClosePartyMenu(taskId);
 }
 
 static void CursorCb_Evolve(u8 taskId)
@@ -3223,7 +3260,7 @@ static void CursorCb_Evolve(u8 taskId)
         return;
     GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, DO_EVO);
     FreePartyPointers();
-    gCB2_AfterEvolution = CB2_ReturnToPartyMenuAfterEvolve;
+    gCB2_AfterEvolution = CB2_JadeReturnToPartyMenu;
     BeginEvolutionScene(mon, targetSpecies, canStopEvo, (enum PartySlot)gPartyMenu.slotId);
     DestroyTask(taskId);
 }
@@ -5982,6 +6019,8 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     {
         sFinalLevel = GetMonData(mon, MON_DATA_LEVEL);
         gPartyMenuUseExitCallback = TRUE;
+        if (holdEffectParam == 0)
+            JadeJourney_OnRareCandy(); // Project Jade (goal 33)
         UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, mon);
         RemoveBagItem(gSpecialVar_ItemId, 1);
         GetMonNickname(mon, gStringVar1);

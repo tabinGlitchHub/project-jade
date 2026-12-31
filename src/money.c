@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "money.h"
 #include "graphics.h"
 #include "event_data.h"
@@ -101,6 +102,8 @@ void AddMoney(u32 *moneyPtr, u32 toAdd)
             toSet = MAX_MONEY;
     }
 
+    if (moneyPtr == &gSaveBlock1Ptr->money && toSet > GetMoney(moneyPtr))
+        JadeJourney_AddMoneyEarned(toSet - GetMoney(moneyPtr)); // Project Jade (goal 33)
     SetMoney(moneyPtr, toSet);
 }
 

@@ -1,4 +1,4 @@
-# Session handoff (2026-12-30)
+# Session handoff (2026-12-31)
 
 This is where the last session stopped. Read [flows/README.md](flows/README.md) first, then this page.
 Decisions live in [ROADMAP.md](ROADMAP.md), which is the source of truth; this page only says what is in
@@ -18,6 +18,35 @@ flight. Replace it at the end of each session.
   abilities were re-picked (G6-e); Steven's Lati (G5-o).
 - **Backups:** `jade/input/soar_paint.before-design-*.json` is kept (region 5 is still to come); the other backups and the
   older soar import reports were removed 2026-12-20 (they stay in git history). Boot ROM copies in out/ are made by `play`.
+
+## Session 2026-12-31: feedback batch, v0.2.0; on the Mac (Docker), uncommitted
+
+Worked on a Mac without the ARM toolchain or WSL: `jade/tools/docker/jade-docker.sh` (image / build / check / shot) does what
+`jade.py build/check/shot` do on the PC (Docker volume `jade-build`, the repo's `mgba-rom-test-mac`). The user can't run mGBA
+here; everything below was checked with headless captures.
+
+- **BF-a** crash fixed: `trainerbattle_no_intro` from a step trigger (Petalburg Woods' Aqua grunt) asserted in the plain build
+  ("applymovement for local id 0"): the reveal is skipped when no talked-to object is on the map (`battle_setup.c`). Capture
+  `woods_ambush.txt` (boot `woods`): the scene runs into the battle.
+- **V-a** versioning: `JADE_VERSION` 0.2.0, the text "v0.2.0 (commit)"; `jade/CHANGELOG.md`. Raise it with every change.
+- **G27-j** Petalburg's pond stays water in winter until Dad is met. **G5-t** Wally's tutorial is two lines.
+- **G29-k** move info accuracy: `JadeMoveInfo_GetAccuracy`, yellow < 100, green > 100 (capture `move_info_acc.txt`).
+  The yellow (the HP bar's) is close to the gold "Acc." label on the teal bar: ask the user if it reads well.
+- **G21-j** the Battle Info / Ball / Move Info tabs slide 1.5 px a frame.
+- **G19-u** bubbles over quest givers ("!") and gift givers (Poké Ball): `jade/tools/npc_markers.py` → `src/data/jade_npc_markers.h`
+  (11 quest rows, 131 gift rows) + the engine's 21 NPC givers at run time; `src/jade_npc_markers.c`. Captures
+  `bubbles_givers.txt`, `bubbles_karp.txt`, `bubbles_gift.txt`. Re-run the generator after adding people or gifts.
+- **Goal 32 / G32-a** friendship heart on the summary INFO page (end of the nickname row), capture `summary_heart.txt`.
+- Tests added: `test/jade_npc_markers.c`, two accuracy tests in `test/battle/jade_move_info.c`.
+- **Build OK; full `check` 2026-12-31 (Mac/Docker):** 6161 passed, 0 failed (18 known-failing, 9 expect-failing, 393 TO_DO,
+  4 assumptions: leek.c as before, plus Kingdra's base stats in `ai_calc_best_move_score.c` and two `P_GEN_7_POKEMON` ones in
+  `terastal.c`, from Jade's data choices, not this batch); 6585 total.
+- **0.3.0, same day:** RELEARN moved into the party menu (G21-k; summary START prompt off; back to the party menu
+  after), size on the summary INFO page's TYPE row (G23-h). Captures `party_relearn.txt`, `summary_heart.txt` (XL).
+- **0.4.0, goal 33 built:** the Hall of Fame JOURNEY RECORD (`src/jade_journey.c`, flow 95 §14): MOST USED and MVP dropped
+  by the user; the save moved after the record; save layout: game stats 53-63 + `SaveBlock1.jadeJourney` (44 B), old saves
+  upgraded once. Fixed an Egg stopping the Hall of Fame. Captures `journey_record.txt`, `journey_hof.txt`, `journey_hof_end.txt`.
+- **Not done / next:** user playtest of all of it; commit when asked (bump to 0.2.1+ for the next change).
 
 ## Session 2026-12-30 (later): Wally's VR_2 levels, Ho-Oh after the rain, the triples layout, hidden-place Pokémon; uncommitted
 

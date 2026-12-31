@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "constants/metatile_behaviors.h"
 #include "jade_season.h"
 #include "item_use.h"
@@ -998,6 +999,7 @@ static void Task_UseRepel(u8 taskId)
     if (!IsSEPlaying())
     {
         VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(gSpecialVar_ItemId));
+        JadeJourney_OnRepel(); // Project Jade (goal 33)
     #if I_VAR_LAST_REPEL_LURE_USED != 0
         VarSet(I_VAR_LAST_REPEL_LURE_USED, gSpecialVar_ItemId);
     #endif

@@ -348,6 +348,33 @@ flowchart TD
     class C0,C1,C2,J0,J1,J2 done
 ```
 
+## Bubbles over quest and gift givers (G19-u): built 2026-12-31, not playtested
+
+```mermaid
+flowchart TD
+    GEN["jade/tools/npc_markers.py: every map's people and the scripts they reach<br/>(own file + data/scripts/jade_*.inc, 6 jumps deep)"] --> HDR["src/data/jade_npc_markers.h<br/>map, local id, QUEST + quest / GIFT + flag"]
+    FRAME["each overworld frame: 2 object slots (all 16 in 8 frames)"] --> KIND{"JadeNpcMarkers_GetKind"}
+    HDR --> KIND
+    ENGINE["the engine's NPC givers (quests.json)"] --> KIND
+    KIND -->|"a quest offered: not taken (or failed + redo), unlock holds"| Q["yellow bubble with !"]
+    KIND -->|"else a gift flag still clear"| G["yellow bubble with a Poké Ball"]
+    KIND -->|"else"| N["no bubble"]
+    Q --> FOLLOW["the bubble follows the person (above the head, bobbing),<br/>hides with them, goes when they do"]
+    G --> FOLLOW
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class GEN,HDR,FRAME,KIND,ENGINE,Q,G,N,FOLLOW done
+```
+
+- A script counts as a gift when it runs giveitem, giveitem_msg, givemon, giveegg, givedecoration or Jade's `jade_gift`
+  and sets a flag within 6 lines before or after it that it also checks with `goto_if_set` (else a RECEIVED/GOT flag it
+  checks and sets elsewhere: Rydel's bike, Castform). A person can hold several gifts (the Trick Master's 7): the bubble
+  stays while any is left. Left out: trainers (trainerbattle), objects whose graphics are stones, balls or rocks, the
+  Mystery Gift man, and event tickets (they would never go).
+- Re-run `npc_markers.py` after adding people, gifts or `quest_start`s; `--check` says whether the header is current.
+  Art: `jade/tools/npc_markers_gfx.py` writes `graphics/jade/npc_markers/bubbles.png` (two 16x16 frames).
+- Sprite palette tag 0x4A4E; no bubble when no sprite palette is free. Test `test/jade_npc_markers.c`. Captures:
+  `bubbles_givers.txt` (boot `givers`), `bubbles_karp.txt` (`karp`), `bubbles_gift.txt` (`givers`, warped to Route 104).
+
 ## Lived-in world (G31-a, G31-b)
 
 Built 2026-12-30, not playtested. `data/scripts/jade_folk.inc`: a vanilla townsperson's script first calls

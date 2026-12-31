@@ -67,9 +67,11 @@ flowchart TD
     BAN -.->|"another screen takes over"| DROP["the queue is dropped"]
     PM["party menu > a Pokémon"] --> EV{"can evolve now?"}
     EV -->|"yes"| OPT["EVOLVE under SUMMARY"] --> SCENE["evolution scene (B still cancels)"] --> BACK["back to the party menu"]
+    PM --> RL{"a move to relearn? (G21-k)"}
+    RL -->|"yes"| RLO["RELEARN after SUMMARY / EVOLVE"] --> RLS["the relearner (SELECT: level-up, egg, TM, tutor)"] --> BACK
     RC["Rare Candy level-up"] --> MSG["'X can evolve!' in the party menu, no evolution"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class LV,END,Q,QUEUE,NONE,OW,BAN,DROP,PM,EV,OPT,SCENE,BACK,RC,MSG done
+    class LV,END,Q,QUEUE,NONE,OW,BAN,DROP,PM,EV,OPT,SCENE,BACK,RC,MSG,RL,RLO,RLS done
 ```
 
 - The banner text is drawn into a window's RAM buffer that is never shown on a BG, then copied into the sprite sheets;
@@ -83,10 +85,13 @@ flowchart TD
   FIELD MOVES (in the field-move colour) opens the moves plus CANCEL in the same window, and CANCEL or B goes back
   to the main list. Shorter lists keep the moves inline as in vanilla. Captures:
   `jade.py shot evolve jade/tools/shot/party_field_moves.txt`.
+- **RELEARN** (G21-k, 2026-12-31): moved here from the summary screen's START prompt (now off). `CursorCb_Relearn` sets
+  `RELEARN_MODE_PARTY_MENU`; `Task_MoveRelearner_Quit` then goes to `CB2_JadeReturnToPartyMenu` (also EVOLVE's way back).
+  Capture `party_relearn.txt` (boot `bag`).
 
 ```mermaid
 flowchart LR
-    SEL["party menu > a Pokémon"] --> CNT{"SUMMARY + EVOLVE? + field moves<br/>+ SWITCH + ITEM + CANCEL > 7?"}
+    SEL["party menu > a Pokémon"] --> CNT{"SUMMARY + EVOLVE? + RELEARN? + field moves<br/>+ SWITCH + ITEM + CANCEL > 7?"}
     CNT -->|"no"| INL["field moves inline (vanilla)"]
     CNT -->|"yes"| SUB["one FIELD MOVES entry"] --> LIST["sub-list: the moves + CANCEL"]
     LIST -->|"CANCEL / B"| SEL
@@ -222,6 +227,12 @@ flowchart TD
   `JadeMoveInfo_EstimateDamage` is what the test checks. The battle's random state (`gRngValue`, `gRng2Value`) is
   saved and put back around every estimate: some moves roll during a dry run (Present), and drawing the panel must
   not change the next real roll.
+- **Accuracy** (G29-k, user 2026-12-31): `JadeMoveInfo_GetAccuracy` runs the hit check's own `GetTotalAccuracy` against the
+  focused foe with the known abilities and items (`CanMoveSkipAccuracyCalc` first): the number is white at 100, yellow
+  under, green over; "-" green for a sure hit now (No Guard, Lock-On), white for moves that never check. The closed
+  bar's text is unchanged. Capture `move_info_acc.txt` (boot `holiday`).
+- **Hint tabs** (G21-j, user 2026-12-31): the Battle Info, last-used Ball and Move Info tabs at the left slide 1.5 px a
+  frame (`JadeHintSlide`, `src/battle_interface.c`; Emerald's were 1 px).
 - **Target selection** (user, 2026-12-25): moves whose numbers depend on the target (Brine, Hex, Low Kick…) update as
   the cursor moves. `JadeMoveInfo_ShowTarget(battler, target)` redraws with that focus; the hooks are in
   `HandleInputChooseMove` (A, entering target selection) and `HandleInputChooseTarget` (D-pad, A, B).
@@ -493,3 +504,46 @@ flowchart TD
   `MOVE_BAR_TRIPLE_TOP`). Captures `ui_triple.txt`; the three mock-ups `ui_triple_cards_mock.txt`.
 - Captures (boot `holiday`): `ui_bar.txt`, `ui_stack.txt`, `ui_moves.txt`, `ui_slide.txt`, `ui_info.txt`, `ui_triple.txt`,
   `ui_triple_mock.txt`. Mock-ups: `jade/tools/battleui_mock.py`, `battleui_info_mock.py`, `battleui_cmd_mock.py`. Tests: `test/jade_battle_ui.c`.
+
+## 13. Friendship heart (goal 32, G32-a; built 2026-12-31, not playtested)
+
+```mermaid
+flowchart LR
+    SUM["summary screen"] --> PAGE{"POKéMON INFO page,<br/>not an egg?"}
+    PAGE -->|"no"| HIDE["heart hidden"]
+    PAGE -->|"yes"| FILL["9x8 heart at the nickname row's end:<br/>friendship x 6 / 255 rows filled red from the bottom"]
+    FILL -->|"255"| GOLD["all yellow"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class SUM,PAGE,HIDE,FILL,GOLD done
+```
+
+- `CreateJadeHeartSprite` (`src/pokemon_summary_screen.c`, made with the status sprite): its callback hides it off the INFO
+  page and redraws its 4 tiles in VRAM whenever the shown Pokémon's friendship differs from what it drew, so switching
+  Pokémon needs no hook. The level row's end holds the gender symbol, so the heart is on the nickname row (the 9 px the
+  nickname leaves free). Capture `summary_heart.txt` (boot `bag`: 128, 255, 0, then SKILLS).
+- **Size** (G23-h, 2026-12-31): "SIZE/XL" right-aligned at the end of the TYPE row (`PrintJadeSize`, redrawn with each
+  Pokémon in `PrintMonInfo`), the font narrowed to fit the 36 px after two type icons; hidden for eggs and with sizes off.
+
+## 14. Hall of Fame journey record (goal 33, G33-a; built 2026-12-31, not playtested)
+
+```mermaid
+flowchart TD
+    HOF["Hall of Fame: the team record kept (no save here now)"] --> TEAM["each Pokémon, welcome, confetti, the trainer"]
+    TEAM -->|"A"| REC["JOURNEY RECORD: JOURNEY / BATTLES / POKéMON / FUN FACTS<br/>L/R or D-pad: page, A: next, B: back"]
+    REC -->|"A on FUN FACTS"| SAVE["SAVING… then THE RECORD IS SAVED. (SAVE_HALL_OF_FAME)"]
+    SAVE --> CRED["credits"]
+    CONT["continue after that save"] --> HOF2["Hall of Fame replayed, then the record, no save"] --> CRED
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class HOF,TEAM,REC,SAVE,CRED,CONT,HOF2 done
+```
+
+- `src/jade_journey.c`: counters + screen. BG3 the background (`journey_gfx.py`: 15 colours, 38 tiles, from the mock), BG0 three
+  text windows (header 30x4, card 28x14, footer 30x2; 572 tiles at charblock 0, the BG reads past 512). Text palette 15:
+  colours 1-3 are the key icons' (white, dark, light).
+- Hooks (one call each): `HandleEndTurn_FinishBattle` (wins, losses, streaks, rematches, close calls, shinies),
+  `SetValuesOnFaint` (knockouts, own fainted, Nuzlocke deaths), the move damage step (one-hit KOs: full HP to 0),
+  `FinalizeCapture` (first ball), `AddMoney` (money earned), `GiveEggFromDaycare`, Rare Candy, Repel, `ActivateMegaEvolution`,
+  item balls and hidden items (`special JadeJourney_ItemFound`), soaring, surf race wins, Delibird mail, map entry (town
+  visits, longest session), the season shown. Link, recorded, Frontier and e-Reader battles don't count.
+- Two-column pages: 12 rows at 16 px, POKéMON's 15-16 at 13 px (FALLEN only in Nuzlocke). A value too wide takes the narrow font;
+  MOST VISITED shows the town's name without CITY/TOWN.

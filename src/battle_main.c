@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_battle_weather.h"
 #include "jade_season.h"
 #include "battle.h"
@@ -5338,6 +5339,7 @@ static void HandleEndTurn_FinishBattle(void)
 {
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
+        JadeJourney_OnBattleEnd(); // Project Jade (goal 33)
         if (!HasAnyBattleFlags(BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_RECORDED_LINK
                                   | BATTLE_TYPE_FIRST_BATTLE

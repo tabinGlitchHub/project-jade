@@ -1,0 +1,30 @@
+# Goal 33: the end of the Hall of Fame: the trainer, the journey record, A through it to the save message. Boot: bag (with its Egg).
+100 c { extern void CB2_DoHallOfFameScreen(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CleanupOverworldWindowsAndTilemaps(); SetMainCallback2(CB2_DoHallOfFameScreen); }
+1300 dump e1300
+1360 dump e1360
+1420 dump e1420
+1480 dump e1480
+1540 dump e1540
+1600 dump e1600
+1660 dump e1660
+1720 dump e1720
+1780 dump e1780
+1840 dump e1840
+1900 dump e1900
+1960 dump e1960
+2020 dump e2020
+2080 dump e2080
+2140 dump e2140
+2200 dump e2200
+2260 dump e2260
+2320 dump e2320
+2380 dump e2380
+2440 dump e2440
+2500 dump e2500
+2560 dump e2560
+2620 dump e2620
+2680 dump e2680
+2740 dump e2740
+2800 dump e2800
+300 repeat 60 45 A
+2810 exit

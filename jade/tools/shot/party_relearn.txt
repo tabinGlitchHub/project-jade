@@ -1,0 +1,14 @@
+# G21-k (user 2026-12-31): RELEARN in the party menu's list beside SUMMARY (and EVOLVE), the relearner, and back to the
+# party menu after giving up. Boot: bag (a varied party at Lv30).
+100 c { extern void CB2_PartyMenuFromStartMenu(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CleanupOverworldWindowsAndTilemaps(); SetMainCallback2(CB2_PartyMenuFromStartMenu); }
+200 key A
+240 dump r1_actions
+250 key DPAD_DOWN
+270 dump r2_cursor
+280 key A
+420 dump r3_relearner
+430 key B
+470 dump r4_giveup
+480 key A
+620 dump r5_party
+630 exit

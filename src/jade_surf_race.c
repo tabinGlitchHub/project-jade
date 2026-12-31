@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -368,6 +369,8 @@ u32 JadeSurfRace_SlotForLastPlace(u32 lastPlace)
 
 void JadeSurfRace_RecordResult(u32 place, u32 frames)
 {
+    if (place == 1)
+        JadeJourney_OnSurfRaceWin(); // Project Jade (goal 33)
     struct JadeSurfRaceRecords *rec = &gSaveBlock3Ptr->jadeSurfRace;
     u32 i, entry;
 

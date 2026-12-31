@@ -1,6 +1,7 @@
 #ifndef GUARD_PARTY_MENU_H
 #define GUARD_PARTY_MENU_H
 
+#include "constants/move_relearner.h"
 #include "main.h"
 #include "task.h"
 
@@ -128,6 +129,8 @@ void ShowPartyMenuToShowcaseMultiBattleParty(void);
 void ChooseMonForDaycare(void);
 bool8 CB2_FadeFromPartyMenu(void);
 void CB2_ReturnToPartyMenuFromSummaryScreen(void);
+void CB2_JadeReturnToPartyMenu(void); // Project Jade: after EVOLVE or RELEARN
+enum MoveRelearnerStates JadeParty_GetRelearnState(struct Pokemon *mon); // Project Jade (G21-k)
 void ChooseContestMon(void);
 void ChoosePartyMon(void);
 void ChooseMonForMoveRelearner(void);

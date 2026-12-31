@@ -57,6 +57,8 @@ those go through Windows' app installer and start an update check on every run (
 ~/AppData/Local/Python/bin/python.exe -X utf8 jade/tools/soar_kit.py pack | check ZIP | apply ZIP | remove   # soaring map redesign with Claude Design: pack in out/soar_kit.zip, a returned delivery checked for seams and applied (flow 60, G13-h)
 ~/AppData/Local/Python/bin/python.exe -I jade/tools/item_icon.py adapt <png> <name> | draw <recipe> | wire ITEM_X <name> | audit   # every Jade item gets its own Emerald-style icon, unasked (KNOWLEDGE.md "New items")
 ~/AppData/Local/Python/bin/python.exe jade/tools/battleinfo_icons.py export   # battle info menu icons/chrome -> graphics/jade/battle_info/ + src/data/jade_battle_info_gfx.h (flow 95 §6)
+~/AppData/Local/Python/bin/python.exe jade/tools/npc_markers.py [--check]   # quest/gift bubbles: re-run after adding people, gifts or quest_start (flow 85, G19-u)
+jade/tools/docker/jade-docker.sh image | build | check [-j 8] | shot BOOT STEPS   # on a Mac without WSL: the same build/test/capture through Docker
 ```
 
 - Always build with `DINFO=1` (jade.py does). It adds DWARF debug info to the ELF only, which

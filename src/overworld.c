@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_rogue_reports.h"
 #include "overworld.h"
 #include "jade_season.h"
@@ -95,6 +96,7 @@
 #include "constants/weather.h"
 #include "jade_size.h"
 #include "jade_quests.h"
+#include "jade_npc_markers.h"
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -928,6 +930,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
+    JadeJourney_OnMapEntered(); // Project Jade (goal 33)
     MoveAllRoamers();
     DoCurrentWeather();
     ResetFieldTasksArgs();
@@ -992,6 +995,7 @@ static void LoadMapFromWarp(bool32 a1)
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
+    JadeJourney_OnMapEntered(); // Project Jade (goal 33)
     MoveAllRoamersToOtherLocationSets();
     gChainFishingDexNavStreak = 0;
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
@@ -1681,6 +1685,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);
     CancelSignPostMessageBox(&inputStruct);
+    JadeNpcMarkers_Update(); // Project Jade (user 2026-12-31): bubbles over quest and gift givers
     if (!ArePlayerFieldControlsLocked())
     {
         JadeQuests_FieldUpdate(); // Project Jade (G19-a): quest progress and its pop-ups

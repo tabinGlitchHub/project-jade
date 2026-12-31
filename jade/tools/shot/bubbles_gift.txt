@@ -1,0 +1,4 @@
+# The Poké Ball bubble (user 2026-12-31): Route 104 by the Bullet Seed boy (5,26) and the White Herb florist (8,19). Boot: givers.
+20 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); FlagClear(FLAG_RECEIVED_TM_BULLET_SEED); FlagClear(FLAG_RECEIVED_WHITE_HERB); SetWarpDestination(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 7, 23); DoWarp(); }
+260 dump b1
+270 exit

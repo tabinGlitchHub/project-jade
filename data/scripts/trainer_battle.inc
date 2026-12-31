@@ -154,6 +154,11 @@ EventSnippet_RevealTrainer::
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
+@ Project Jade: in place of RevealTrainer when no talked-to trainer is on the map (battle_setup.c)
+EventSnippet_ClearSafeFollowerMovement::
+	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	return
+
 EventSnippet_PlayTrainerEncounterMusic::
 	special PlayTrainerEncounterMusic
 	return

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "jade_dev.h"
+#include "jade_size.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -297,6 +298,7 @@ static void CreateMonMarkingsSprite(struct Pokemon *);
 static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *);
 static void CreateCaughtBallSprite(struct Pokemon *);
 static void CreateSetStatusSprite(void);
+static void CreateJadeHeartSprite(void);
 static void CreateMoveSelectorSprites(u8);
 static void SpriteCB_MoveSelector(struct Sprite *);
 static void DestroyMoveSelectorSprites(u8);
@@ -1394,6 +1396,7 @@ static bool8 LoadGraphics(void)
         break;
     case 20:
         CreateSetStatusSprite();
+        CreateJadeHeartSprite(); // Project Jade (goal 32)
         gMain.state++;
         break;
     case 21:
@@ -3203,6 +3206,31 @@ static void PrintTextOnWindowToFit(u8 windowId, const u8 *string, u8 x, u8 y, u8
     PrintTextOnWindowToFitPx(windowId, string, x, y, lineSpacing, colorId, WindowWidthPx(windowId));
 }
 
+// Project Jade (goal 23, user 2026-12-31): the Pokémon's size at the end of the INFO page's TYPE row (the room after the
+// two type icons, x 196-231), as drawn (JadeSize_Shown); not for eggs or with POKéMON SIZES off.
+#define JADE_SIZE_ROW_X  108 // in PSS_LABEL_WINDOW_POKEMON_INFO_TYPE (144 px wide)
+static void PrintJadeSize(void)
+{
+    static const u8 *const sSizeNames[JADE_SIZE_COUNT] =
+    {
+        [JADE_SIZE_S] = COMPOUND_STRING("S"), [JADE_SIZE_M] = COMPOUND_STRING("M"),
+        [JADE_SIZE_L] = COMPOUND_STRING("L"), [JADE_SIZE_XL] = COMPOUND_STRING("XL"),
+    };
+    u32 windowId = PSS_LABEL_WINDOW_POKEMON_INFO_TYPE, width = WindowWidthPx(windowId) - JADE_SIZE_ROW_X, fontId;
+    struct PokeSummary *summary = &sMonSummaryScreen->summary;
+
+    FillWindowPixelRect(windowId, PIXEL_FILL(0), JADE_SIZE_ROW_X, 0, width, 16);
+    if (!summary->isEgg && JadeSize_AreOn() && !BXPY_SummaryScreen_HideSpecies(sMonSummaryScreen->mode))
+    {
+        u32 size = JadeSize_Shown(summary->species2, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_JADE_SIZE));
+
+        StringCopy(StringCopy(gStringVar1, COMPOUND_STRING("SIZE/")), sSizeNames[size < JADE_SIZE_COUNT ? size : JADE_SIZE_M]);
+        fontId = GetFontIdToFit(gStringVar1, FONT_NORMAL, 0, width);
+        PrintTextOnWindowWithFont(windowId, gStringVar1, WindowWidthPx(windowId) - GetStringWidth(fontId, gStringVar1, 0), 1, 0, 0, fontId);
+    }
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+}
+
 static void PrintMonInfo(void)
 {
     FillWindowPixelBuffer(PSS_LABEL_WINDOW_PORTRAIT_DEX_NUMBER, PIXEL_FILL(0));
@@ -3212,6 +3240,7 @@ static void PrintMonInfo(void)
         PrintNotEggInfo();
     else
         PrintEggInfo();
+    PrintJadeSize(); // Project Jade (goal 23)
     ScheduleBgCopyTilemapToVram(0);
 }
 
@@ -4774,6 +4803,131 @@ static void CreateCaughtBallSprite(struct Pokemon *mon)
     sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL] = CreateSprite(&gPokeBalls[ball].spriteTemplate, 16, 136, 0);
     gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL]].callback = SpriteCallbackDummy;
     gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_BALL]].oam.priority = 3;
+}
+
+// Project Jade (goal 32, user 2026-12-31): a heart at the end of the nickname row on the POKéMON INFO page (the 9 px
+// the nickname leaves free; the gender symbol is under it, on the level row) that fills from the bottom with friendship
+// (a pixel row per 1/6 of 255) and turns yellow at 255. The sprite's tiles are drawn here: it
+// redraws itself when the shown Pokémon's friendship changes, and hides on the other pages and for eggs.
+#define TAG_JADE_HEART      30020
+#define HEART_X             75   // the heart's left column at x 70, its top row at y 99
+#define HEART_Y             103
+#define HEART_W             9
+#define HEART_LEFT          3    // where the shape sits in the 16x16 sprite
+#define HEART_TOP           4
+#define HEART_ROWS          6    // inside rows 1-6 of the shape
+#define sHeartShown         data[0] // friendship drawn + 1 (0: nothing drawn yet)
+
+enum { HEART_CLEAR, HEART_OUTLINE, HEART_EMPTY, HEART_RED, HEART_RED_SHINE, HEART_GOLD, HEART_GOLD_SHINE };
+
+static const u16 sHeartPalette[16] =
+{
+    [HEART_CLEAR] = RGB(0, 0, 0),       [HEART_OUTLINE] = RGB(9, 8, 10),   [HEART_EMPTY] = RGB(26, 25, 26),
+    [HEART_RED] = RGB(29, 7, 9),        [HEART_RED_SHINE] = RGB(31, 20, 20),
+    [HEART_GOLD] = RGB(31, 26, 4),      [HEART_GOLD_SHINE] = RGB(31, 31, 22),
+};
+static const struct SpritePalette sSpritePalette_JadeHeart = {sHeartPalette, TAG_JADE_HEART};
+
+// 9x8: O outline, I inside, S inside with a shine when filled
+static const char sHeartShape[8][HEART_W + 1] =
+{
+    ".OO...OO.",
+    "OSIO.OIIO",
+    "OSIIOIIIO",
+    "OIIIIIIIO",
+    ".OIIIIIO.",
+    "..OIIIO..",
+    "...OIO...",
+    "....O....",
+};
+
+static EWRAM_DATA u32 sHeartTiles[4 * TILE_SIZE_4BPP / 4] = {0};
+
+static const struct OamData sOamData_JadeHeart =
+{
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 0,
+};
+
+static void SpriteCB_JadeHeart(struct Sprite *sprite);
+
+static const struct SpriteTemplate sSpriteTemplate_JadeHeart =
+{
+    .tileTag = TAG_JADE_HEART,
+    .paletteTag = TAG_JADE_HEART,
+    .oam = &sOamData_JadeHeart,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_JadeHeart,
+};
+
+static void DrawJadeHeart(u32 friendship)
+{
+    u32 filled = friendship * HEART_ROWS / MAX_FRIENDSHIP; // rows from the bottom; all 6 only at 255
+    bool32 full = (friendship >= MAX_FRIENDSHIP);
+
+    memset(sHeartTiles, 0, sizeof(sHeartTiles));
+    for (u32 row = 0; row < ARRAY_COUNT(sHeartShape); row++)
+    {
+        for (u32 col = 0; col < HEART_W; col++)
+        {
+            u32 color, x = col + HEART_LEFT, y = row + HEART_TOP;
+            char c = sHeartShape[row][col];
+
+            if (c == '.')
+                continue;
+            if (c == 'O')
+                color = HEART_OUTLINE;
+            else if (row + filled < HEART_ROWS + 1)
+                color = HEART_EMPTY;
+            else if (c == 'S')
+                color = full ? HEART_GOLD_SHINE : HEART_RED_SHINE;
+            else
+                color = full ? HEART_GOLD : HEART_RED;
+            u8 *byte = &((u8 *)sHeartTiles)[((y / 8) * 2 + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
+            *byte |= (x & 1) ? (color << 4) : color;
+        }
+    }
+}
+
+static void SpriteCB_JadeHeart(struct Sprite *sprite)
+{
+    u32 friendship;
+
+    if (sMonSummaryScreen == NULL)
+        return;
+    if (sMonSummaryScreen->currPageIndex != PSS_PAGE_INFO || sMonSummaryScreen->summary.isEgg
+     || BXPY_SummaryScreen_HideSpecies(sMonSummaryScreen->mode))
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+    sprite->invisible = FALSE;
+    friendship = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP);
+    if (sprite->sHeartShown != (s16)(friendship + 1))
+    {
+        DrawJadeHeart(friendship);
+        CpuCopy16(sHeartTiles, (void *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), sizeof(sHeartTiles));
+        sprite->sHeartShown = friendship + 1;
+    }
+}
+
+static void CreateJadeHeartSprite(void)
+{
+    struct SpriteSheet sheet = {sHeartTiles, sizeof(sHeartTiles), TAG_JADE_HEART};
+    u8 spriteId;
+
+    memset(sHeartTiles, 0, sizeof(sHeartTiles));
+    if (LoadSpriteSheet(&sheet) == 0 || LoadSpritePalette(&sSpritePalette_JadeHeart) == 0xFF)
+        return;
+    spriteId = CreateSprite(&sSpriteTemplate_JadeHeart, HEART_X, HEART_Y, 0);
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].invisible = TRUE;
+        gSprites[spriteId].sHeartShown = 0;
+    }
 }
 
 static void CreateSetStatusSprite(void)

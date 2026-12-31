@@ -125,6 +125,7 @@ Std_FindItem::
 EventScript_PickUpItem::
 	removeobject VAR_LAST_TALKED
 	additem VAR_0x8004, VAR_0x8005
+	special JadeJourney_ItemFound @ Project Jade (goal 33)
 	copyvar VAR_0x8006 VAR_0x8004
 	specialvar VAR_RESULT, BufferTMHMMoveName
 	copyvar VAR_0x8008, VAR_RESULT
@@ -190,6 +191,7 @@ EventScript_HiddenItemScript::
 	end
 
 EventScript_PickUpHiddenItem::
+	special JadeJourney_ItemFound @ Project Jade (goal 33)
 	copyvar VAR_0x8008, VAR_0x8004
 	copyvar VAR_0x8004, VAR_0x8005
 	specialvar VAR_RESULT, BufferTMHMMoveName

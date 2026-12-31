@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
@@ -897,6 +898,8 @@ u8 LoadGameSave(u8 saveType)
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
             JadeNuzlocke_UpgradeSave(); // Project Jade, goal 5b: saves from before the catch records
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
+            JadeJourney_UpgradeSave(); // Project Jade (goal 33): saves from before the journey record
         CopyPartyAndObjectsFromSave();
         if (status == SAVE_STATUS_OK || status == SAVE_STATUS_CORRUPT)
             JadeBag_UnpackTms(); // Project Jade (goal 15)

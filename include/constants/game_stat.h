@@ -54,8 +54,21 @@
 #define GAME_STAT_NUM_UNION_ROOM_BATTLES      50
 #define GAME_STAT_PLAYED_BERRY_CRUSH          51
 #define GAME_STAT_DEXNAV_SCANNED              52
+// Project Jade (goal 33): the Hall of Fame journey record's counters, in the 11 slots vanilla left free. Older saves
+// hold no encrypted zero there: JadeJourney_UpgradeSave clears them once (src/jade_journey.c).
+#define GAME_STAT_JADE_WINS                   53 // trainer battles won
+#define GAME_STAT_JADE_LOSSES                 54 // battles lost (blacked out)
+#define GAME_STAT_JADE_KNOCKOUTS              55 // foes fainted
+#define GAME_STAT_JADE_OWN_FAINTED            56 // the player's Pokémon fainted
+#define GAME_STAT_JADE_MONEY_EARNED           57 // all money added to the player's
+#define GAME_STAT_JADE_EGGS_BRED              58 // eggs taken from the Day-Care
+#define GAME_STAT_JADE_SHINIES                59 // shiny wild Pokémon met
+#define GAME_STAT_JADE_FIRST_BALL             60 // caught with the battle's first ball
+#define GAME_STAT_JADE_REMATCHES_WON          61
+#define GAME_STAT_JADE_CLOSE_CALLS            62 // trainer battles won with one Pokémon left at a quarter HP or less
+#define GAME_STAT_JADE_ONE_HIT_KOS            63 // foes knocked out from full HP by one hit
 
-#define NUM_USED_GAME_STATS                   53
+#define NUM_USED_GAME_STATS                   64
 #define NUM_GAME_STATS                        64
 
 #endif // GUARD_CONSTANTS_GAME_STAT_H

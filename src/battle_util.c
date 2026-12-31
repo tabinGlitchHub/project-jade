@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_season.h"
 #include "assertf.h"
 #include "battle.h"
@@ -9070,6 +9071,7 @@ bool32 CanUltraBurst(enum BattlerId battler)
 void ActivateMegaEvolution(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
+    JadeJourney_OnMegaEvolution(battler); // Project Jade (goal 33)
     gLastUsedItem = gBattleMons[battler].item;
     SetActiveGimmick(battler, GIMMICK_MEGA);
     SetGimmickAsActivated(battler, GIMMICK_MEGA);
@@ -11857,6 +11859,7 @@ struct PartyState *GetBattlerPartyState(enum BattlerId battler)
 
 void SetValuesOnFaint(enum BattlerId battler)
 {
+    JadeJourney_OnFaint(battler); // Project Jade (goal 33)
     gHitMarker |= HITMARKER_FAINTED(battler);
     gBattleStruct->eventState.faintedAction = 0;
     gBattlerFainted = battler;

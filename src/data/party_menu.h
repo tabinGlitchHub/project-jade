@@ -823,6 +823,7 @@ struct
     [MENU_CHANGE_FORM]     = {COMPOUND_STRING("Change form"),     CursorCb_ChangeForm},
     [MENU_CHANGE_ABILITY]  = {COMPOUND_STRING("Change Ability"),  CursorCb_ChangeAbility},
     [MENU_EVOLVE]          = {COMPOUND_STRING("EVOLVE"),          CursorCb_Evolve}, // Project Jade (G21-d)
+    [MENU_RELEARN]         = {COMPOUND_STRING("RELEARN"),         CursorCb_Relearn}, // Project Jade (G21-k)
     [MENU_FIELD_MOVES_SUB] = {COMPOUND_STRING("FIELD MOVES"),     CursorCb_FieldMovesSub}, // Project Jade
 };
 

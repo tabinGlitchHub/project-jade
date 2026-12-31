@@ -1289,6 +1289,17 @@ if (cond)           \
     PUSH(script)    \
 }
 
+// Project Jade: a battle started by a script with no talked-to trainer (trainerbattle_no_intro from a step trigger,
+// e.g. the Petalburg Woods Aqua ambush) has gSpecialVar_LastTalked 0. Revealing it made applymovement assert
+// ("no object found") in the plain build, so the reveal is skipped when that object is not on the map.
+static bool32 JadeLastTalkedObjectExists(void)
+{
+    u8 objectEventId;
+    if (gSpecialVar_LastTalked == LOCALID_NONE)
+        return FALSE;
+    return !TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
+}
+
 #define PUSH_IF_ELSE(script, alt, cond) \
 if (cond)           \
 {                   \
@@ -1374,7 +1385,7 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 
     PUSH       (EventSnippet_Lock)
     PUSH_IF_SET(EventSnippet_FacePlayer, battleParams->params.facePlayer)
-    PUSH       (EventSnippet_RevealTrainer)
+    PUSH_IF_ELSE(EventSnippet_RevealTrainer, EventSnippet_ClearSafeFollowerMovement, JadeLastTalkedObjectExists())
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 

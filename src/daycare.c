@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_statics.h"
 #include "pokemon.h"
 #include "battle.h"
@@ -1095,6 +1096,7 @@ static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct 
 void GiveEggFromDaycare(void)
 {
     _GiveEggFromDaycare(&gSaveBlock1Ptr->daycare);
+    JadeJourney_OnEggBred(); // Project Jade (goal 33)
 }
 
 static void _IncrementDaycareSteps(struct DayCare *daycare)

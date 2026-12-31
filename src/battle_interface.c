@@ -2383,20 +2383,31 @@ static void DestroyBattleStatusHintGfx(struct Sprite *sprite)
     gBattleStruct->battleStatusHintSpriteId = MAX_SPRITES;
 }
 
+// Project Jade (user 2026-12-31): the Battle Info, last-used Ball and Move Info tabs slide 50% faster:
+// 1.5 px a frame (2 px and 1 px on alternate frames), never past the end.
+static s16 JadeHintSlide(s16 x, s16 target)
+{
+    s32 step = (gMain.vblankCounter1 & 1) ? 2 : 1;
+
+    if (x < target)
+        return min(x + step, target);
+    if (x > target)
+        return max(x - step, target);
+    return x;
+}
+
 static void SpriteCB_LastUsedBallWin(struct Sprite *sprite)
 {
     if (sprite->sHide)
     {
-        if (sprite->x != LAST_BALL_WIN_X_0)
-            sprite->x--;
+        sprite->x = JadeHintSlide(sprite->x, LAST_BALL_WIN_X_0);
 
         if (sprite->x == LAST_BALL_WIN_X_0)
             DestroyLastUsedBallWinGfx(sprite);
     }
     else
     {
-        if (sprite->x != LAST_BALL_WIN_X_F)
-            sprite->x++;
+        sprite->x = JadeHintSlide(sprite->x, LAST_BALL_WIN_X_F);
     }
 }
 
@@ -2407,16 +2418,14 @@ static void SpriteCB_LastUsedBall(struct Sprite *sprite)
         if (sprite->y < LAST_USED_BALL_Y) // Used to recover from an incomplete bounce before hiding the window
             sprite->y++;
 
-        if (sprite->x != LAST_USED_BALL_X_0)
-            sprite->x--;
+        sprite->x = JadeHintSlide(sprite->x, LAST_USED_BALL_X_0);
 
         if (sprite->x == LAST_USED_BALL_X_0)
             DestroyLastUsedBallGfx(sprite);
     }
     else
     {
-        if (sprite->x != LAST_USED_BALL_X_F)
-            sprite->x++;
+        sprite->x = JadeHintSlide(sprite->x, LAST_USED_BALL_X_F);
     }
 }
 
@@ -2424,16 +2433,14 @@ static void SpriteCB_MoveInfoWin(struct Sprite *sprite)
 {
     if (sprite->sHide)
     {
-        if (sprite->x != LAST_BALL_WIN_X_0)
-            sprite->x--;
+        sprite->x = JadeHintSlide(sprite->x, LAST_BALL_WIN_X_0);
 
         if (sprite->x == LAST_BALL_WIN_X_0)
             DestroyMoveInfoWinGfx(sprite);
     }
     else
     {
-        if (sprite->x != LAST_BALL_WIN_X_F)
-            sprite->x++;
+        sprite->x = JadeHintSlide(sprite->x, LAST_BALL_WIN_X_F);
     }
 }
 
@@ -2441,16 +2448,14 @@ static void SpriteCB_BattleStatusHint(struct Sprite *sprite)
 {
     if (sprite->sHide)
     {
-        if (sprite->x != BATTLE_SPRITE_HINT_X_0)
-            sprite->x--;
+        sprite->x = JadeHintSlide(sprite->x, BATTLE_SPRITE_HINT_X_0);
 
         if (sprite->x == BATTLE_SPRITE_HINT_X_0)
             DestroyBattleStatusHintGfx(sprite);
     }
     else
     {
-        if (sprite->x != BATTLE_SPRITE_HINT_X_F)
-            sprite->x++;
+        sprite->x = JadeHintSlide(sprite->x, BATTLE_SPRITE_HINT_X_F);
     }
 }
 

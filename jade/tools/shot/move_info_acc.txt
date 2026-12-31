@@ -1,0 +1,13 @@
+# Move info accuracy (user 2026-12-31): after an accuracy drop the details show the real accuracy in yellow; the closed bar keeps its text. Boot: holiday (as ui_info.txt).
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern s8 GetSetPokedexFlag(enum NationalDexOrder, u8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsAnimSpeed = OPTIONS_ANIM_SPEED_X8; gSaveBlock2Ptr->jadeSeasonBase = 2; FlagSet(FLAG_JADE_TYPE_ANALYSIS); gSaveBlock2Ptr->optionsTypeIcons = 3; gSaveBlock2Ptr->optionsEffectiveness = 1; gSaveBlock2Ptr->optionsFoeHpPercent = 1; GetSetPokedexFlag(NATIONAL_DEX_SKARMORY, 3); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 14, 35); DoWarp(); }
+340 c { extern bool16 SetTimeOfDay(u16); extern void SetWeather(u32); SetTimeOfDay(12); SetWeather(0); }
+360 c extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 40); BattleSetup_StartWildBattle();
+1000 c gBattleMons[0].statStages[STAT_ACC] = DEFAULT_STAT_STAGE - 1;
+1010 key A
+1260 key A
+1300 dump a0_closed
+1310 key L
+1330 dump a1_open
+1340 key DPAD_DOWN
+1360 dump a2_next
+1370 exit

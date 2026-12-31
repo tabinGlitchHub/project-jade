@@ -1,6 +1,7 @@
 // Project Jade (G22): Mail delivery. See include/jade_mail.h and jade/docs/flows/98-mail-delivery.md.
 
 #include "global.h"
+#include "jade_journey.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_effect.h"
@@ -273,6 +274,7 @@ const u8 *JadeMail_GetStepScript(void)
 // about what is really given). VAR_RESULT = the following Pokémon stands where Delibird lands.
 void JadeMail_PrepareDelivery(void)
 {
+    JadeJourney_OnMailDelivered(); // Project Jade (goal 33)
     const struct JadeMailGift *gift = GetPendingGift();
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     struct ObjectEvent *follower = GetFollowerObject();

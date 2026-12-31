@@ -1,0 +1,3 @@
+# Bubbles over quest and gift givers (user 2026-12-31). Boot: givers (Route 101, the hiding boy's quest not taken).
+60 dump b1
+70 exit

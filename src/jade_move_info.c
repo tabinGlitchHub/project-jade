@@ -122,6 +122,8 @@ static const u8 sColor_Dim[] = {COL_CLEAR, COL_DIM, COL_BLACK};
 static const u8 sColor_Label[] = {COL_CLEAR, COL_LABEL, COL_BLACK};
 static const u8 sColor_Up[] = {COL_CLEAR, COL_UP, COL_BLACK};
 static const u8 sColor_Down[] = {COL_CLEAR, COL_DOWN, COL_BLACK};
+static const u8 sColor_AccLow[] = {COL_CLEAR, COL_HP_YELLOW, COL_BLACK};
+static const u8 sColor_AccHigh[] = {COL_CLEAR, COL_HP_GREEN, COL_BLACK};
 
 static const u8 *const sStatNames[NUM_BATTLE_STATS] =
 {
@@ -649,6 +651,21 @@ static struct SimulatedDamage EstimateDamage(enum BattlerId battlerAtk, enum Bat
 }
 
 // The damage the panel shows for battlerAtk's move on battlerDef: the lowest and highest roll
+static u32 GetShownAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
+
+u32 JadeMoveInfo_GetAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    struct TrueBattlerData saved;
+    u32 accuracy;
+
+    if (HasAnyBattleFlags(BATTLE_TYPE_LINK) || gAiLogicData == NULL)
+        return GetMoveAccuracy(move);
+    UseKnownBattlerData(&saved);
+    accuracy = GetShownAccuracy(battlerAtk, battlerDef, move);
+    RestoreTrueBattlerData(&saved);
+    return accuracy;
+}
+
 void JadeMoveInfo_EstimateDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *low, s32 *high)
 {
     struct TrueBattlerData saved;
@@ -759,6 +776,37 @@ static const u8 *GetTargetTag(enum BattlerId battler, enum Move move)
     }
 }
 
+#define ACC_SURE_HIT JADE_ACC_SURE_HIT // a move that needs an accuracy check, but cannot miss now (No Guard, Lock-On...)
+
+// The accuracy the hit check would use against the target (GetTotalAccuracy), with only the abilities and items the
+// player knows (gAiLogicData after UseKnownBattlerData). 0: the move never checks accuracy.
+static u32 GetShownAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    u32 accuracy = GetMoveAccuracy(move), weather;
+    enum BattlerId savedItemBattler = gPotentialItemEffectBattler;
+    struct BattleCalcValues cv = {.battlerAtk = battlerAtk, .battlerDef = battlerDef, .move = move};
+
+    if (accuracy == 0 || battlerDef >= gBattlersCount || battlerDef == battlerAtk)
+        return accuracy;
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (battler == battlerAtk)
+            cv.abilities[battler] = gAiLogicData->abilities[battler];
+        else
+            cv.abilities[battler] = AI_GetMoldBreakerSanitizedAbility(battlerAtk, gAiLogicData->abilities[battlerAtk],
+                                        gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], move);
+        cv.holdEffects[battler] = gAiLogicData->holdEffects[battler];
+    }
+    weather = AI_GetWeather();
+    if (CanMoveSkipAccuracyCalc(&cv, weather, AI_CHECK))
+        accuracy = ACC_SURE_HIT;
+    else
+        accuracy = GetTotalAccuracy(&cv, weather);
+    gPotentialItemEffectBattler = savedItemBattler;
+    return accuracy;
+}
+
 static void DrawNumbers(u32 basePower, u32 power, u32 accuracy, bool32 isStatus)
 {
     u8 text[16];
@@ -782,12 +830,14 @@ static void DrawNumbers(u32 basePower, u32 power, u32 accuracy, bool32 isStatus)
         Print(text, FONT_SMALL, x, 17, (power > basePower) ? sColor_Up : sColor_Down);
     }
 
-    if (accuracy == 0)
+    // user 2026-12-31: the accuracy the hit check would use; under 100 yellow, over 100 green ("-" green: a sure hit)
+    if (accuracy == 0 || accuracy == ACC_SURE_HIT)
         StringCopy(text, gText_BattleSwitchWhich5);
     else
         ConvertIntToDecimalStringN(text, accuracy, STR_CONV_MODE_LEFT_ALIGN, 3);
     x = RIGHT_EDGE - GetStringWidth(FONT_SMALL, text, 0);
-    Print(text, FONT_SMALL, x, 17, sColor_White);
+    Print(text, FONT_SMALL, x, 17, (accuracy == ACC_SURE_HIT || accuracy > 100) ? sColor_AccHigh
+                                  : (accuracy != 0 && accuracy < 100) ? sColor_AccLow : sColor_White);
     PrintRight(COMPOUND_STRING("Acc."), FONT_SMALL, x - 3, 17, sColor_Gold);
 }
 
@@ -1148,6 +1198,9 @@ static void DrawPanel(enum BattlerId battler)
         StringCopy(tag, GetTargetTag(battler, move));
     }
     DrawHeader(shownMove, type, category, tag);
+
+    if (accuracy != 0 && foeCount != 0)
+        accuracy = JadeMoveInfo_GetAccuracy(battler, powerTarget, move);
 
     if (estimate)
     {

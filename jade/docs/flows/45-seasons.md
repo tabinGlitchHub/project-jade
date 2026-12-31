@@ -51,7 +51,7 @@ flowchart TD
 flowchart TD
   A[a map loads outdoors] --> B{winter?}
   B -->|no| W[ponds are water]
-  B -->|yes| C{Sootopolis, Safari Zone or Mt. Pyre summit?}
+  B -->|yes| C{Sootopolis, Safari Zone, Mt. Pyre summit,<br/>or Petalburg before the player met Dad? G27-j}
   C -->|yes| W
   C -->|no| I[every MB_POND_WATER and MB_PUDDLE is MB_FROZEN_POND: walkable, as high as its banks]
   I --> F{rod used facing a pond's ice?}
@@ -65,7 +65,9 @@ flowchart TD
   rivers and currents have other behaviours and never freeze.
 - The ice is the tileset's plain water tile in palette 12, with glints and shade on tiles 490 to 494 (the other seasons' litter uses 490 to
   493). Its colours 5, 9 and 10 are the only ones trees leave free in that palette; `seasons_gfx.py check` watches it.
-- Opened without Surf in winter: Petalburg (Revive, Ether, hidden Rare Candy), Route 104 (PP Up), Route 111 (HP Up), Route 120 (Full Heal,
+- Petalburg's pond stays water until `VAR_PETALBURG_CITY_STATE` leaves 0 (user, 2026-12-31: on ice the player walked round the
+  gym triggers and skipped meeting Dad).
+- Opened without Surf in winter: Petalburg (Revive, Ether, hidden Rare Candy; once Dad is met), Route 104 (PP Up), Route 111 (HP Up), Route 120 (Full Heal,
   hidden Rare Candy, Raikou). Nothing that Surf does not reach; no two main parts of a map are joined (simulated with height levels).
 - The fishing hole lies at the height of the player's feet when they face left or right (user, 2026-12-27), with a line from the rod's tip that
   follows the rod's frames.

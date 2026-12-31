@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_journey.h"
 #include "jade_space_terrain.h"
 #include "battle.h"
 #include "battle_arena.h"
@@ -3299,6 +3300,8 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             }
 
             hpLost = hpBefore - gBattleMons[cv->battlerDef].hp;
+            if (hpBefore == gBattleMons[cv->battlerDef].maxHP && gBattleMons[cv->battlerDef].hp == 0)
+                JadeJourney_NoteOneHit(cv->battlerDef, cv->battlerAtk); // Project Jade (goal 33)
             if (hpLost != 0)
                 gBattleStruct->innardsOutHpLost[cv->battlerDef] += hpLost;
 
