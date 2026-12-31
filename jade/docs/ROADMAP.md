@@ -1290,6 +1290,41 @@ boxes), quests done, first champion (play time). Background `jade/tools/journey_
 Also fixed: an Egg in the party stopped the Hall of Fame (its front animation never ended), which would now have lost the
 save. Tests `test/jade_journey.c`. Captures `journey_record.txt`, `journey_hof.txt`, `journey_hof_end.txt` (boot `bag`).
 
+### 34. The space simulation chamber (asked 2026-12-31; built 2026-12-31, not playtested)
+
+User, 2026-12-31: after the Theta chapter, on the next visit to the Space Center a scientist thanks the player as soon as
+they step in and tells of a **simulation chamber** built to prepare for such days, to train against other **candidate
+trainers**; a doorway with a scientist who lets the player in once they have **chosen 3 Pokémon**; inside, **a white room
+with space colour paint** (matching the space battle background), an opponent already standing in a corner; the player
+walks a few steps and the battle starts after the opponent's line; **5 candidates** with Pokémon and moves that fit Space
+Terrain; a win pays and gives tech/space rewards; candidates use **Brendan's space suit sprite with a black visor**.
+Asked (G34-a): **a gauntlet of 3 of the 5 at random, no healing between, no boss; unlimited; both sides capped at Lv50 as
+in the Battle Frontier; money plus a random space item.** Then (user, same day): the opponents' battle sprite is **the
+user's floating astronaut**, made low-resolution in the game's palette (`jade/art/drafts/space/candidate_pic.py`).
+User, same day, on the room's first draft ("it looks like a front view of a space craft"): **floor tiles, and a wall with
+space as seen from a steep angle, purple for now**; and **the space battle background had a stretch mark above the move
+selection UI** (it was laid out for the old, taller text box): remade from the user's original image.
+
+Built (G34-b, flow 97 §C): `src/jade_sim_chamber.c`, map `MossdeepCity_SpaceCenter_SimChamber` (10x9, tileset
+`gTileset_SimChamber` from `jade/art/drafts/sim_chamber/make_chamber.py`), Space Center 1F's door and scientist
+(`data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc`), trainers 872-876 (class CANDIDATE, pic `TRAINER_PIC_SPACE_CANDIDATE`,
+overworld `OBJ_EVENT_GFX_JADE_SPACE_CANDIDATE` from `candidate.py`), `FLAG_JADE_SIM_THANKED` (0xB25). Tests
+`test/jade_sim_chamber.c`; captures `sim_thanks.txt`, `sim_gauntlet.txt`, `sim_room.txt` (boot `bag`). The room (second
+draft): the Space Center's own floor tiles (its 1F), side edges, its doormat, a black border, and a two-row wall of space
+squashed into purple streaks. The battle background (user, same day): **a new image with more of the Earth, used as it
+is** (`src/space_earth_full.png`, git-ignored; no shift, no backfill, no watermark patch, nothing repeated or cleared:
+user, same day, on a draft that repeated the rows under the bar): only reduced to the three 16-colour palettes; it has
+586 distinct tiles and BG3 holds 512 (filled to the last slot, the battle froze at its start), so
+`theta_battle_bg.py` draws the 86 tiles closest to another with that one, to 500 (758 of 38,400 pixels change
+slightly). User, same day: **no sunlight tint in space battles** (the weather visuals' sun tint, G26-e, washed it
+out yellow; `UpdateTint`, `src/jade_battle_weather.c`); the sun's battle effects stay. Claude's choices, open to change:
+two Pokémon per candidate (ORION sun: Venusaur, Charizard; LUNA ice: Lapras, Cloyster; VEGA psychic: Metagross, Xatu;
+RIGEL meteors: Aerodactyl, Tyranitar; NOVA out of reach: Togekiss, Starmie); the room, the doorway (2F's stair opening
+in 1F's top wall, x 4-6, placed only after the chapter); the texts; the party healed for the run and given back exactly
+as it was; no experience; bag items allowed (Hard/Radical block them anyway); prize money each battle (class CANDIDATE,
+¥5000 at Lv50) and one item at the end, weighted (Stardust, Star Piece, Comet Shard, Moon Stone, Metal Coat, Magnet,
+Light Clay, Cell Battery, Upgrade, Electirizer, Dubious Disc); the chamber's battles don't count in the journey record.
+
 ## Decisions
 
 | ID | Question | Decision (2026-12-07) |
@@ -1520,6 +1555,7 @@ save. Tests `test/jade_journey.c`. Captures `journey_record.txt`, `journey_hof.t
 | G30-n | Wall past the turn buoy | User, 2026-12-30: "at the roundabout, add a temporary wall of some kind, it seems as soon as i go a bit beyond i get disqualified". Built: during the race the player can't step west off Route 108 (into Route 107, which put them out); a rope of red and white floats marks the edge on its water rows. The turn buoy is 2 tiles inside it, so passing it is unchanged. |
 | G30-f | Win quests | User, 2026-12-29: quests appear after the first race (FLAG_JADE_SURF_RACE_TRIED): "Riding the waves" (1 win), "Making waves" (3, after the first), "Master of the waves" (10, after the second), counted in VAR_JADE_SURF_RACE_WINS (was VAR_UNUSED_0x40E5). No save layout change. |
 | TS-a | Title screen banner | User, 2026-12-30: the title screen keeps the Pokémon logo; the banner under it says "JADE VERSION" instead of "EMERALD VERSION" in the same format and shape. Built: `graphics/title_screen/emerald_version.png` redrawn (file name, size, 16 greys kept, so no code change): A, D and E are EMERALD's own letters moved, the J is new in their shading; JADE sits centred over VERSION, flatter than EMERALD's arch since it has 4 letters. Parts sheet: `jade/tools/title_screen.py sheet` (KNOWLEDGE.md "Title screen"). Not seen in mGBA by the user yet. |
+| TS-c | Title screen shortcut | User, 2026-12-31: hide the title screen's new-game shortcut, it was for debugging and starting a quick game. The expansion's Quickstart (SELECT on the title screen, and its corner marker) is off: `ENABLE_QUICKSTART` FALSE in `include/config/quickstart.h` (it was off only in release builds, and the plain build is the one played). |
 | TS-b | Title background | User, 2026-12-30: Rayquaza resting coiled on a Pokémon globe, gradients and an effect in place of the clouds, drawn by Claude Design from `title_screen.py kit`; the user picked "Jade halo" (`jade_halo_final.zip`) and asked for it wired in with exactly its effects. Built: its backdrop gradient (one colour per row), globe layer with the halo pulse (4 steps, 16 frames), stars behind it rotating colours 1-3 every 24 frames, no scroll, the ring pulse on its ring colour, 5 sparkles rising 6 px/s and fading out at its positions. Claude's details (the notes don't say): a sparkle lives 240 frames (24 px), fades into the sky colour of its row, ages staggered, starts again at full strength; sparkles go behind the logo. KNOWLEDGE.md "Title screen". Not seen in mGBA by the user yet. |
 | V-a | Versioning | User, 2026-12-31: "start updating versions for each change and follow the versioning conventions"; the version text drops "PROJECT JADE" so the commit fits. Semantic versioning in `include/jade_version.h`: PATCH for a fix, MINOR for a new feature or gameplay change (PATCH back to 0), MAJOR stays 0 until the first full release; every change is listed in `jade/CHANGELOG.md`. Claude's reading, open to change: one version per batch of changes sent together, MINOR when the batch adds a feature. 0.2.0 is the first (the 2026-12-31 feedback batch). |
 | G27-j | Petalburg's pond in winter | User, 2026-12-31: the frozen pond let the player walk round the gym triggers before meeting Dad; "block off the water body in petalburg in winter". Claude's reading: it stays water (needs Surf) until `VAR_PETALBURG_CITY_STATE` leaves 0 (the gym visit), then freezes as before, so its Revive, Ether and hidden Rare Candy stay reachable on ice later (`HasFreezingPonds`, `src/jade_season.c`). |

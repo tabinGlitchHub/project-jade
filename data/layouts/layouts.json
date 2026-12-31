@@ -9534,6 +9534,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_MOSSDEEP_CITY_SPACE_CENTER_SIM_CHAMBER",
+      "name": "MossdeepCity_SpaceCenter_SimChamber_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SimChamber",
+      "border_filepath": "data/layouts/MossdeepCity_SpaceCenter_SimChamber/border.bin",
+      "blockdata_filepath": "data/layouts/MossdeepCity_SpaceCenter_SimChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_TREECKO_VILLAGE_HOUSE1",
       "name": "TreeckoVillage_House1_Layout",
       "width": 8,

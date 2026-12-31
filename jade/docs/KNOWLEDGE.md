@@ -735,9 +735,15 @@ ROM, never as a ROM.
   run: a normal white-out (the run is lost, O9); otherwise lost: the party is healed and the cutscene plays again
   from black (`CB2_JadeThetaSpace_FromBlack`), then the battle. Zinnia gives a Cherish Ball before the take-off if
   the bag has no balls (`special JadeTheta_GiveCherishBallIfNoBalls`). The battle backdrop
-  (`BATTLE_ENVIRONMENT_SPACE`, A13) is `graphics/battle_environment/jade_space/`, written by
+  (`BATTLE_ENVIRONMENT_SPACE`, A13; also the simulation chamber's battles, G34) is `graphics/battle_environment/jade_space/`, written by
   `py -I jade/tools/theta_battle_bg.py` from `jade/art/drafts/space/battle_space_bg.png` (446 tiles, 3 palettes at
-  BG palette 2-4, an empty entry layer, `PLAIN_BATTLE_INTRO_SLIDE`). Vanilla's background fades cover BG palettes 1-3
+  BG palette 2-4, an empty entry layer, `PLAIN_BATTLE_INTRO_SLIDE`). Since 2026-12-31 `battle_bg.py` reads the user's newer image with more of
+  the Earth (`src/space_earth_full.png`, git-ignored), used exactly as it is (`FULL = True`: no shift, no watermark patch,
+  no rows repeated, no stars cleared; user, 2026-12-31). It has 586 distinct tiles; BG3 holds 512, and a
+  tileset filling all 512 froze the battle at its start (2026-12-31), so `theta_battle_bg.py` keeps it to 500
+  (`MAX_TILES`): `merge_near_duplicates` draws the tiles closest to another (in colour, under their palettes) with that
+  one: no cell moves, 758 of 38,400 pixels change slightly. Stars may show through Mega Rayquaza's frills
+  again (they were cleared before). Vanilla's background fades cover BG palettes 1-3
   only, so in space battles `GetBattlePalettesMask`, `AnimTask_BlendColorCycleExclude` and `LaunchBallFadeMonTask`
   (the send-out flash) add palette 4, or its tiles stayed dark in the flash; the stars behind the player's Pokémon
   (x 36-107, y 36-79) are cleared from the picture, since they showed through Mega Rayquaza's frills. No enemy shadow

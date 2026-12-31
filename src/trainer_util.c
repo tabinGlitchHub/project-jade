@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_sim_chamber.h"
 #include "main.h"
 #include "data.h"
 #include "jade_difficulty.h"
@@ -141,6 +142,8 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
     s32 level = (s32)JadeTier_AdjustLevel(trainerMon->lvl, trainer->jadeBoostTier) + trainer->jadeLevelShift;
+    if (JadeSim_IsActive())
+        level = JADE_SIM_LEVEL; // Project Jade (G34): the simulation chamber, Lv50 on every difficulty
     CreateMon(mon, trainerMon->species, (level < 1) ? 1 : min(level, MAX_LEVEL), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);

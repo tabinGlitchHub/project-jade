@@ -63,3 +63,34 @@ flowchart LR
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class T0,T1,T2,T3,T4,T5,T5b,T6,T7,T8,T9,T10,T11,T12 done
 ```
+
+## C. After the chapter: the simulation chamber (G34, built 2026-12-31, not playtested)
+
+```mermaid
+flowchart TD
+    DONE["VAR_JADE_THETA >= JADE_THETA_DONE"] --> DOOR["Space Center 1F: a doorway in the top wall (x 4-6),<br/>a scientist in front of it"]
+    DONE --> THANK{"first time in from outside?<br/>(FLAG_JADE_SIM_THANKED)"}
+    THANK -->|"yes"| SC["he walks to the doormat: thanks, tells of the chamber<br/>and the candidates, walks back"]
+    DOOR --> TALK["talk to him: go in? (3 in a row, no healing, Lv50)"]
+    TALK -->|"fewer than 3 (eggs don't count)"| NO["come back with three"]
+    TALK -->|"yes"| PICK["party saved and healed; choose 3<br/>(cancel: the party back as it was)"]
+    PICK --> PREP["JadeSim_Prepare: the party is the three, over Lv50 -> 50, healed;<br/>no white-out; he steps aside, the player goes in"]
+    PREP --> ROOM["the chamber (white room, the space backdrop's paint):<br/>three of the five candidates at random"]
+    ROOM --> R["walk in; a candidate in a corner: '!', a line, the battle<br/>in space: Space Terrain, Lv50 foes, no experience"]
+    R -->|"won, more left"| NEXT["fade: the next candidate in the other corner"] --> R
+    R -->|"lost"| END["SIMULATION ENDED"]
+    R -->|"all three"| WIN["SIMULATION COMPLETE: a space item<br/>(¥5000 came with each win)"]
+    END & WIN --> BACK["JadeSim_Restore: the whole party as it was; back on 1F at the door"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class DONE,DOOR,THANK,SC,TALK,NO,PICK,PREP,ROOM,R,NEXT,END,WIN,BACK done
+```
+
+- One locked script from the door to the way back: the game can't be saved while the party is only the three.
+- `JadeSim_IsActive()` (on the chamber map) gives the space backdrop (`BattleSetup_GetEnvironmentId`), pins the candidates
+  to Lv50 after the tier boost (`trainer_util.c`), stops experience (`BattleTypeAllowsExp`) and keeps the journey record out.
+- Candidates: `TRAINER_JADE_SIM_ORION`..`NOVA` (872-876), two Pokémon each built on Space Terrain's rules (ROADMAP goal 34).
+- The room (user, second draft): top-down, the Space Center's floor tiles and doormat, a black border, a purple wall of
+  space seen at a steep angle. Battles use the space backdrop, now the user's image with more of the Earth, as it is (no streaks above the bar).
+- Art: room `jade/art/drafts/sim_chamber/make_chamber.py` (preview/export), overworld `jade/art/drafts/space/candidate.py`
+  (suit.py's suit, black visor), battle `candidate_pic.py` (the user's astronaut, 64x64, 16 colours).
+

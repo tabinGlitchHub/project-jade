@@ -424,6 +424,7 @@ enum
     OBJ_EVENT_GFX_JADE_TREECKO_ELDER, // Project Jade (G25-j): Treecko Village's very old Treecko
     OBJ_EVENT_GFX_JADE_TREECKO_TWIG, // Project Jade (G25-j): his grandchild, a twig in its mouth
     OBJ_EVENT_GFX_JADE_PEBBLE, // Project Jade (G25-d): a small pointed stone on Route 116 (The ball that wouldn't close)
+    OBJ_EVENT_GFX_JADE_SPACE_CANDIDATE, // Project Jade (G34): a simulation chamber candidate, Brendan's space suit with a black visor
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -573,6 +574,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_JADE_MEGA_TWINKLE       0x1176 // Project Jade (G19-j)
 #define OBJ_EVENT_PAL_TAG_JADE_TREECKO_ELDER      0x1177 // Project Jade (G25-j)
 #define OBJ_EVENT_PAL_TAG_JADE_TREECKO_TWIG       0x1178 // Project Jade (G25-j)
+#define OBJ_EVENT_PAL_TAG_JADE_SPACE_CANDIDATE    0x1179 // Project Jade (G34)
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED              0x1125
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION   0x1126

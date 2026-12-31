@@ -773,3 +773,9 @@ gSpecials::
 	def_special JadeStormCave_IsLightningDue
 	def_special JadeStormCave_CameraStep
 	def_special JadeJourney_ItemFound @ Project Jade (goal 33)
+	def_special JadeSim_CanEnter @ Project Jade (G34): the simulation chamber
+	def_special JadeSim_Prepare
+	def_special JadeSim_Restore
+	def_special JadeSim_PickCandidates
+	def_special JadeSim_GetRoundCandidate
+	def_special JadeSim_PickReward

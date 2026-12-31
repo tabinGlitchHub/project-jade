@@ -426,7 +426,7 @@ flowchart TD
     K -->|rain, heavy rain| R["Emerald's raindrops fall and splash on the field, background a little darker"]
     K -->|snow, hail| S["flakes or hailstones drift down to the text box"]
     K -->|sandstorm, strong winds| D["sand grains or wind streaks blow from the right"]
-    K -->|sun, harsh sun, fog| T["the background is tinted; sunlight pulses slowly"]
+    K -->|sun, harsh sun, fog| T["the background is tinted; sunlight pulses slowly<br/>(not in space battles: user, 2026-12-31)"]
     R & S & D --> L{"more than 12 sprite slots free?"}
     L -->|yes| N["a new particle"]
     L -->|no| X["none until slots free up"]

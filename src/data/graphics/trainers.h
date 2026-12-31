@@ -479,6 +479,9 @@ const u16 gTrainerPalette_DrakeOrange[] = INCGFX_U16("graphics/trainers/front_pi
 // Project Jade (G10-k, art A2): Zinnia
 const u32 gTrainerFrontPic_Zinnia[] = INCGFX_U32("graphics/trainers/front_pics/zinnia.png", ".4bpp.smol");
 const u16 gTrainerPalette_Zinnia[] = INCGFX_U16("graphics/trainers/front_pics/zinnia.png", ".gbapal");
+// Project Jade (G34): the simulation chamber's candidates, the user's astronaut
+const u32 gTrainerFrontPic_SpaceCandidate[] = INCGFX_U32("graphics/trainers/front_pics/space_candidate.png", ".4bpp.smol");
+const u16 gTrainerPalette_SpaceCandidate[] = INCGFX_U16("graphics/trainers/front_pics/space_candidate.png", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
@@ -1266,5 +1269,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_MaySpace, gTrainerBackPicPalette_MaySpace, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_SPACE_CANDIDATE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SpaceCandidate, gTrainerPalette_SpaceCandidate),
     },
 };

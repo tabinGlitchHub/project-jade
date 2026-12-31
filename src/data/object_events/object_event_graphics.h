@@ -363,6 +363,9 @@ const u16 gObjectEventPal_JadeRayquazaRide[] = INCGFX_U16("graphics/object_event
 const u16 gObjectEventPal_JadeMegaTwinkle[] = INCGFX_U16("graphics/object_events/palettes/jade_mega_twinkle.pal", ".gbapal");
 const u16 gObjectEventPal_JadeTreeckoElder[] = INCGFX_U16("graphics/object_events/palettes/jade_treecko_elder.pal", ".gbapal"); // Project Jade (G25-j)
 const u16 gObjectEventPal_JadeTreeckoTwig[] = INCGFX_U16("graphics/object_events/palettes/jade_treecko_twig.pal", ".gbapal");
+// Project Jade (G34): the simulation chamber's candidates (jade/art/drafts/space/candidate.py)
+const u32 gObjectEventPic_JadeSpaceCandidate[] = INCGFX_U32("graphics/object_events/pics/people/jade_space_candidate.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_JadeSpaceCandidate[] = INCGFX_U16("graphics/object_events/palettes/jade_space_candidate.pal", ".gbapal");
 const u16 gObjectEventPal_BirthIslandStone[] = INCGFX_U16("graphics/object_events/palettes/birth_island_stone.pal", ".gbapal");
 const u32 gObjectEventPic_BirthIslandStone[] = INCGFX_U32("graphics/object_events/pics/misc/birth_island_stone.png", ".4bpp");
 const u16 gObjectEventPal_Deoxys[] = INCGFX_U16("graphics/object_events/palettes/deoxys.pal", ".gbapal");

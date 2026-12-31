@@ -547,6 +547,17 @@ const struct Tileset gTileset_TreeckoHut =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SimChamber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SimChamber,
+    .palettes = gTilesetPalettes_SimChamber,
+    .metatiles = gMetatiles_SimChamber,
+    .metatileAttributes = gMetatileAttributes_SimChamber,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_SkyIsle =
 {
     .isCompressed = TRUE,

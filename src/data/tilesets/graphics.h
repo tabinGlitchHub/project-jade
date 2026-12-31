@@ -988,6 +988,29 @@ const u16 gTilesetPalettes_TreeckoHut[][16] =
     INCGFX_U16("data/tilesets/secondary/treecko_hut/palettes/15.pal", ".gbapal"),
 };
 
+// Project Jade (G34): the Space Center's simulation chamber, made by jade/art/drafts/sim_chamber/make_chamber.py
+const u32 gTilesetTiles_SimChamber[] = INCGFX_U32("data/tilesets/secondary/sim_chamber/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SimChamber[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sim_chamber/palettes/15.pal", ".gbapal"),
+};
+
 // Project Jade (G25-k): the floating island over the bay west of Slateport, made by jade/art/drafts/sky_isle/make_isle.py
 const u32 gTilesetTiles_SkyIsle[] = INCGFX_U32("data/tilesets/secondary/sky_isle/tiles.png", ".4bpp.fastSmol");
 

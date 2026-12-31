@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_sim_chamber.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "bg.h"
@@ -77,6 +78,8 @@ static bool32 IsCountedBattle(void)
 {
     if (gTestRunnerEnabled)
         return TRUE;
+    if (JadeSim_IsActive())
+        return FALSE; // the simulation chamber (G34) is practice
     return !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER
                             | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_CATCH_TUTORIAL);
 }

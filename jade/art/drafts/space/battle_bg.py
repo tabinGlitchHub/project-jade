@@ -6,9 +6,9 @@ sky as the cutscene backdrop with the Earth's curve along the bottom.
   1. each cell -> the median of its inside;
   2. the watermark (the grey sparkle, right of the Earth's edge) is the same sparkle in the same sky as the cutscene
      image: its cells take that image's cells, patched the way space_bg.py patches them;
-  3. the battle text box covers the bottom 48 rows, and the Earth is in the bottom 31: the screen shows source
-     rows 48-159 above the box (the whole curve stays in view, 48 rows of empty sky leave the top); the rows
-     under the box repeat the last one (never seen);
+  3. the battle UI's bar (goal 29) covers the bottom 36 rows, and the Earth is in the bottom 31: the screen shows
+     source rows 36-159 above the bar (the whole curve stays in view, 36 rows of empty sky leave the top); the rows
+     under the bar repeat the last one (never seen; with the old 48-row text box they showed as streaks);
   4. a battle background has three 16-colour palettes, one per 8x8 tile: the tiles are split into 3 groups and
      each group gets its own 15 colours (k-means), each tile moving to the group that draws it best, 6 rounds;
      colours snapped to the GBA's 5-bit steps.
@@ -26,13 +26,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import space_bg  # noqa: E402
 
 D = Path("jade/art/drafts/space")
-SRC = D / "src" / "space_earth_ai.png"
+# User, 2026-12-31: a version with more of the Earth, to be used as it is (no shift, no backfill, no watermark)
+SRC = D / "src" / "space_earth_full.png"
+FULL = True
 SKY = D / "src" / "space_ai.png"
 OUT = D / "battle_space_bg.png"
 PREVIEW = D / "work" / "battle_bg_preview.png"
 W, H = 240, 160
-SHIFT = 48          # source rows dropped from the top
-BOX = 112           # the text box starts here
+SHIFT = 0 if FULL else 36   # source rows dropped from the top: the Earth's lower edge meets the battle bar (user, 2026-12-31:
+                    # with the old 112 the repeated rows showed as streaks above the new UI's shorter bar)
+BOX = 124           # the battle UI's bar (goal 29) starts here (its frame's top row)
 NPAL, NC = 3, 15
 
 
@@ -66,31 +69,38 @@ def kmeans(px, k, it=40):
 
 def main():
     g = sample(SRC)
-    sky = sample(SKY)
-    # the cutscene image's sky, with its watermark patched like space_bg.py does
-    x0, x1, y0, y1 = space_bg.MARK
-    box = sky[y0:y1, x0:x1]
-    m = (lum(box) > 70) & ((box.max(2) - box.min(2)) < 45)
-    grown = m.copy()
-    grown[1:] |= m[:-1]
-    grown[:-1] |= m[1:]
-    grown[:, 1:] |= m[:, :-1]
-    grown[:, :-1] |= m[:, 1:]
-    for y, x in zip(*np.where(grown)):
-        sky[y + y0, x + x0] = sky[y + y0, x + x0 + space_bg.PATCH_DX]
-    # the same sparkle here: grey cells near it that the Earth image has and the clean sky doesn't
-    b = g[y0:y1, x0:x1]
-    mark = (lum(b) > 70) & ((b.max(2) - b.min(2)) < 45)
-    mg = mark.copy()
-    mg[1:] |= mark[:-1]
-    mg[:-1] |= mark[1:]
-    mg[:, 1:] |= mark[:, :-1]
-    mg[:, :-1] |= mark[:, 1:]
-    n = 0
-    for y, x in zip(*np.where(mg)):
-        g[y + y0, x + x0] = sky[y + y0, x + x0]
-        n += 1
-    print(f"watermark: {n} cells from the cutscene sky")
+    if FULL:
+        sky = None
+    # the cutscene sky patches the watermark; without it (git-ignored, not on every machine) the image's own sky does
+    else:
+        sky = sample(SKY) if SKY.exists() else g.copy()
+    if sky is not None:
+        # the image's own sky: copy from the right, where the limb is lower (from the left came the glow's blue)
+        patch_dx = space_bg.PATCH_DX if SKY.exists() else 12
+        # the cutscene image's sky, with its watermark patched like space_bg.py does
+        x0, x1, y0, y1 = space_bg.MARK
+        box = sky[y0:y1, x0:x1]
+        m = (lum(box) > 70) & ((box.max(2) - box.min(2)) < 45)
+        grown = m.copy()
+        grown[1:] |= m[:-1]
+        grown[:-1] |= m[1:]
+        grown[:, 1:] |= m[:, :-1]
+        grown[:, :-1] |= m[:, 1:]
+        for y, x in zip(*np.where(grown)):
+            sky[y + y0, x + x0] = sky[y + y0, min(W - 1, x + x0 + patch_dx)]
+        # the same sparkle here: grey cells near it that the Earth image has and the clean sky doesn't
+        b = g[y0:y1, x0:x1]
+        mark = (lum(b) > 70) & ((b.max(2) - b.min(2)) < 45)
+        mg = mark.copy()
+        mg[1:] |= mark[:-1]
+        mg[:-1] |= mark[1:]
+        mg[:, 1:] |= mark[:, :-1]
+        mg[:, :-1] |= mark[:, 1:]
+        n = 0
+        for y, x in zip(*np.where(mg)):
+            g[y + y0, x + x0] = sky[y + y0, x + x0]
+            n += 1
+        print(f"watermark: {n} cells from the cutscene sky")
     # layout: source rows SHIFT.. above the box, then the last rows repeated under it
     scr = np.zeros_like(g)
     scr[:H - SHIFT] = g[SHIFT:]

@@ -972,6 +972,10 @@ static const struct SpriteFrameImage sPicTable_JadePebble[] = { // Project Jade 
     overworld_frame(gObjectEventPic_JadePebble, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_JadeSpaceCandidate[] = { // Project Jade (G34)
+    overworld_ascending_frames(gObjectEventPic_JadeSpaceCandidate, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_JadeTreeckoTwig[] = {
     overworld_ascending_frames(gObjectEventPic_JadeTreeckoTwig, 4, 4),
 };

@@ -1,0 +1,15 @@
+# G34: the simulation chamber room (top-down, user 2026-12-31) and the space battle background above the move menu
+# (no streaks). Boot: bag.
+wait none
+720 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); extern void SavePlayerParty(void); extern void JadeSim_Prepare(void); extern u8 gSelectedOrderFromParty[]; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET; VarSet(VAR_JADE_THETA, JADE_THETA_DONE); FlagSet(FLAG_JADE_SIM_THANKED); for (u32 i = 0; i < 3; i++) { u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(&gPlayerParty[i], MON_DATA_SPECIES)].growthRate][100]; SetMonData(&gPlayerParty[i], MON_DATA_EXP, &exp); CalculateMonStats(&gPlayerParty[i]); } SavePlayerParty(); gSelectedOrderFromParty[0] = 1; gSelectedOrderFromParty[1] = 2; gSelectedOrderFromParty[2] = 3; gSelectedOrderFromParty[3] = 0; JadeSim_Prepare(); SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_SIM_CHAMBER), MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_SIM_CHAMBER), WARP_ID_NONE, 5, 8); DoWarp(); }
+900 dump r1_room
+910 key A
+940 key A
+1030 dump r2_walked
+1060 repeat 20 10 A
+1400 dump r3_battle
+1420 repeat 30 6 A
+1600 dump r4_moves
+1610 key A
+1650 dump r5_moves2
+1660 exit

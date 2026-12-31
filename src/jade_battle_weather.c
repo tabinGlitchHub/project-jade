@@ -391,6 +391,10 @@ static void UpdateTint(u32 kind)
         sPulse++;
         amount += (gSineTable[(sPulse / 2) & 0xFF] + 256) / 192; // 0 to 2
     }
+    // No tint in space (user, 2026-12-31): Space Terrain's permanent sun washed the dark backdrop out yellow. The sun's
+    // effects in battle stay; only the colour goes.
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_SPACE)
+        amount = 0;
 
     if (!IsPaletteQuiet())
         return;

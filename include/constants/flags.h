@@ -1764,7 +1764,8 @@
 #define FLAG_JADE_DEFEATED_HO_OH                    0xB29 // Project Jade (G13-m): the soaring Ho-Oh over Mt. Pyre was caught, or defeated and not back yet
 #define FLAG_JADE_SOAR_AFTER_RAIN                   0xB28 // Project Jade (G13-m): the player has walked in rain since the last flight; the next flight brings Ho-Oh's rainbow
 #define FLAG_JADE_MIRAGE_MEWTWO_MET                 0xB27 // Project Jade (G13-n): Mewtwo has appeared on its Mirage island once (caught, beaten or fled: never again)
-#define FLAG_JADE_WALLY_MOSSDEEP                    0xB26 // Project Jade (G5-s): Wally has battled the player at Mossdeep's beach stairs (next free going down: 0xB25)
+#define FLAG_JADE_WALLY_MOSSDEEP                    0xB26 // Project Jade (G5-s): Wally has battled the player at Mossdeep's beach stairs
+#define FLAG_JADE_SIM_THANKED                       0xB25 // Project Jade (G34): the Space Center has thanked the player and told of the simulation chamber (next free going down: 0xB24)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 #define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
 #define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone

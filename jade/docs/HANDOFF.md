@@ -46,6 +46,11 @@ here; everything below was checked with headless captures.
 - **0.4.0, goal 33 built:** the Hall of Fame JOURNEY RECORD (`src/jade_journey.c`, flow 95 §14): MOST USED and MVP dropped
   by the user; the save moved after the record; save layout: game stats 53-63 + `SaveBlock1.jadeJourney` (44 B), old saves
   upgraded once. Fixed an Egg stopping the Hall of Fame. Captures `journey_record.txt`, `journey_hof.txt`, `journey_hof_end.txt`.
+- **0.5.0, goal 34:** the Space Center's simulation chamber (flow 97 §C): thanks scene, door scientist, choose 3, a gauntlet
+  of 3 of 5 candidates at Lv50 in space, rewards, party restored. Art drafts sent to the user (astronaut battle sprite,
+  black-visor overworld suit, the room); not yet approved. Captures `sim_thanks.txt`, `sim_gauntlet.txt`.
+- **0.5.1:** the title screen's Quickstart shortcut (SELECT, corner marker) is off (TS-c). The space battle background
+  is now the user's full-Earth image used as is (tiles merged to 500: 512 froze the battle), no sunlight tint in space.
 - **Not done / next:** user playtest of all of it; commit when asked (bump to 0.2.1+ for the next change).
 
 ## Session 2026-12-30 (later): Wally's VR_2 levels, Ho-Oh after the rain, the triples layout, hidden-place Pokémon; uncommitted

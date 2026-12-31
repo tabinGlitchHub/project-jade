@@ -122,6 +122,8 @@ const u16 gMetatileAttributes_Underwater[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_TreeckoHut[] = INCBIN_U16("data/tilesets/secondary/treecko_hut/metatiles.bin");
 const u16 gMetatileAttributes_TreeckoHut[] = INCBIN_U16("data/tilesets/secondary/treecko_hut/metatile_attributes.bin");
+const u16 gMetatiles_SimChamber[] = INCBIN_U16("data/tilesets/secondary/sim_chamber/metatiles.bin"); // Project Jade (G34)
+const u16 gMetatileAttributes_SimChamber[] = INCBIN_U16("data/tilesets/secondary/sim_chamber/metatile_attributes.bin");
 const u16 gMetatiles_SkyIsle[] = INCBIN_U16("data/tilesets/secondary/sky_isle/metatiles.bin");
 const u16 gMetatileAttributes_SkyIsle[] = INCBIN_U16("data/tilesets/secondary/sky_isle/metatile_attributes.bin");
 const u16 gMetatiles_Dunes[] = INCBIN_U16("data/tilesets/secondary/dunes/metatiles.bin");

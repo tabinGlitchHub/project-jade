@@ -77417,3 +77417,141 @@ Level: 39
 - Leaf Blade
 - Night Slash
 - Swords Dance
+
+=== TRAINER_JADE_SIM_ORION ===
+Name: ORION
+Class: Candidate
+Pic: Space Candidate
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G34): the Space Center's simulation chamber, three of the five candidates in a row. Lv50 on every
+   tier (pinned in trainer_util.c; Hard and Radical: automatic IVs, EVs and AI). Space Terrain's permanent sun:
+   Chlorophyll, Solar Power, Solar Beam without a charge, Synthesis at 2/3. */
+
+Venusaur
+Level: 50
+Ability: Chlorophyll
+- Solar Beam
+- Sludge Bomb
+- Sleep Powder
+- Synthesis
+
+Charizard
+Level: 50
+Ability: Solar Power
+- Flamethrower
+- Solar Beam
+- Dragon Pulse
+- Focus Blast
+
+=== TRAINER_JADE_SIM_LUNA ===
+Name: LUNA
+Class: Candidate
+Pic: Space Candidate
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G34): Space Terrain turns Water moves into Ice (Ice x1.1, and Ice STAB for these two). */
+
+Lapras
+Level: 50
+Ability: Water Absorb
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Cloyster
+Level: 50
+Ability: Skill Link
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Hydro Pump
+
+=== TRAINER_JADE_SIM_VEGA ===
+Name: VEGA
+Class: Candidate
+Pic: Space Candidate
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G34): Psychic types are 5% faster in space; Xatu flies (+1 evasion). */
+
+Metagross
+Level: 50
+Ability: Clear Body
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Ice Punch
+
+Xatu
+Level: 50
+Ability: Synchronize
+- Psychic
+- Shadow Ball
+- Roost
+- Thunder Wave
+
+=== TRAINER_JADE_SIM_RIGEL ===
+Name: RIGEL
+Class: Candidate
+Pic: Space Candidate
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G34): meteors: Rock and Ice moves x1.1 in space; Aerodactyl flies (+1 evasion); Fire in the sun. */
+
+Aerodactyl
+Level: 50
+Ability: Rock Head
+- Rock Slide
+- Ice Fang
+- Fire Fang
+- Crunch
+
+Tyranitar
+Level: 50
+Ability: Unnerve
+- Stone Edge
+- Crunch
+- Ice Punch
+- Fire Punch
+
+=== TRAINER_JADE_SIM_NOVA ===
+Name: NOVA
+Class: Candidate
+Pic: Space Candidate
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G34): out of reach: Togekiss flies (+1 evasion); Starmie is a fast Psychic whose Hydro Pump turns
+   into Ice. */
+
+Togekiss
+Level: 50
+Ability: Serene Grace
+- Dazzling Gleam
+- Aura Sphere
+- Flamethrower
+- Roost
+
+Starmie
+Level: 50
+Ability: Natural Cure
+- Hydro Pump
+- Psychic
+- Thunderbolt
+- Recover

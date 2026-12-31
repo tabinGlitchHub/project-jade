@@ -892,6 +892,12 @@
 #define TRAINER_JADE_BUG_MANIAC_TOBIAS      869 // Project Jade (G25-o): a trainer on Route 117's added part
 #define TRAINER_JADE_BREEDER_ROSA           870 // Project Jade (G25-o): a trainer on Route 117's added part
 #define TRAINER_JADE_WALLY_MOSSDEEP         871 // Project Jade (G5-s): Wally at Mossdeep's beach, between Mauville and Victory Road
+// Project Jade (G34): the Space Center's simulation chamber, three of the five at random each visit
+#define TRAINER_JADE_SIM_ORION              872
+#define TRAINER_JADE_SIM_LUNA               873
+#define TRAINER_JADE_SIM_VEGA               874
+#define TRAINER_JADE_SIM_RIGEL              875
+#define TRAINER_JADE_SIM_NOVA               876
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

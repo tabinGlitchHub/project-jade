@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_sim_chamber.h"
 #include "jade_journey.h"
 #include "jade_battle_weather.h"
 #include "battle.h"
@@ -1644,6 +1645,8 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (JadeSim_IsActive())
+        return FALSE; // Project Jade (G34): the simulation chamber
     if (IsRecordedWildBattle())
         return TRUE;
     else if (HasAnyBattleFlags(BATTLE_TYPE_LINK

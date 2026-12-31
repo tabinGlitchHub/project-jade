@@ -1,9 +1,15 @@
 MossdeepCity_SpaceCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_SpaceCenter_1F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_SpaceCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_SpaceCenter_1F_OnFrame
 	.byte 0
 
+MossdeepCity_SpaceCenter_1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimThanks
+	.2byte 0
+
 MossdeepCity_SpaceCenter_1F_OnTransition:
+	call MossdeepCity_SpaceCenter_1F_EventScript_JadeSimSetup @ Project Jade (G34)
 	goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_MoveObjectsForTeamMagma
 	end
 
@@ -36,6 +42,7 @@ MossdeepCity_SpaceCenter_1F_EventScript_MoveStairGuardRight::
 	end
 
 MossdeepCity_SpaceCenter_1F_OnLoad:
+	call_if_ge VAR_JADE_THETA, JADE_THETA_DONE, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimDoor @ Project Jade (G34)
 	goto_if_le VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_1F_EventScript_SetMagmaNote
 	end
 
@@ -423,3 +430,219 @@ MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice:
 	.string "We will take the fuel no matter what.\p"
 	.string "“Let there be more land!\n"
 	.string "                                          TEAM MAGMA”$"
+
+@ ---------------------------------------------------------------------------------------------------------------
+@ Project Jade (G34, user 2026-12-31): the simulation chamber, after the Theta chapter (flow 97 §C). A doorway in the top
+@ wall (2F's stair opening, x 4-6) with a scientist in front of it (FLAG_TEMP_1 hides him before). The first time the
+@ player comes in from outside after the chapter he comes to thank them and tells of the chamber
+@ (FLAG_JADE_SIM_THANKED); after that, talking to him at the door: choose three POKéMON and go in.
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimSetup::
+	setflag FLAG_TEMP_1
+	setvar VAR_TEMP_1, 0
+	goto_if_lt VAR_JADE_THETA, JADE_THETA_DONE, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_1
+	goto_if_set FLAG_JADE_SIM_THANKED, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 1
+	return
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimDoor::
+	setmetatile 4, 0, 0x2C3, TRUE
+	setmetatile 5, 0, 0x2C4, TRUE
+	setmetatile 6, 0, 0x2C5, TRUE
+	setmetatile 4, 1, 0x2CB, TRUE
+	setmetatile 5, 1, 0x2CC, TRUE
+	setmetatile 6, 1, 0x2CD, TRUE
+	setmetatile 4, 2, 0x36E, FALSE
+	setmetatile 6, 2, 0x36F, FALSE
+	return
+
+@ only when the player walks in from outside (the doormat, y 9)
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimThanks::
+	setvar VAR_TEMP_1, 2
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8005, 9, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimEnd
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, Common_Movement_ExclamationMark
+	waitmovement 0
+	call_if_eq VAR_0x8004, 7, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkToWest
+	call_if_ne VAR_0x8004, 7, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkToEast
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimThanks, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_0x8004, 7, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkBackWest
+	call_if_ne VAR_0x8004, 7, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkBackEast
+	setflag FLAG_JADE_SIM_THANKED
+	releaseall
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimEnd::
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkToWest::
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, MossdeepCity_SpaceCenter_1F_Movement_JadeSimToWest
+	waitmovement 0
+	return
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkToEast::
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, MossdeepCity_SpaceCenter_1F_Movement_JadeSimToEast
+	waitmovement 0
+	return
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkBackWest::
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, MossdeepCity_SpaceCenter_1F_Movement_JadeSimBackWest
+	waitmovement 0
+	return
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimWalkBackEast::
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, MossdeepCity_SpaceCenter_1F_Movement_JadeSimBackEast
+	waitmovement 0
+	return
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimScientist::
+	lock
+	faceplayer
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimDecline
+	specialvar VAR_RESULT, JadeSim_CanEnter
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimTooFew
+	special SavePlayerParty
+	special HealPlayerParty
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimChoose, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	choosepartyforbattle 3
+	goto_if_eq VAR_RESULT, 0, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimCancelled
+	special JadeSim_Prepare
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimGoodLuck, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SPACE_CENTER_1F_SIM_SCIENTIST, MossdeepCity_SpaceCenter_1F_Movement_JadeSimStepAside
+	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 5, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimEnter
+	goto_if_ne VAR_0x8005, 3, MossdeepCity_SpaceCenter_1F_EventScript_JadeSimEnter
+	applymovement LOCALID_PLAYER, MossdeepCity_SpaceCenter_1F_Movement_JadeSimWalkIn
+	waitmovement 0
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimEnter::
+	playse SE_EXIT
+	warp MAP_MOSSDEEP_CITY_SPACE_CENTER_SIM_CHAMBER, 5, 8
+	waitstate
+	release
+	end
+
+@ the party was healed only for the choice: the saved party comes back as it was
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimCancelled::
+	special LoadPlayerParty
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimDecline, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimDecline::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimDecline, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_1F_EventScript_JadeSimTooFew::
+	msgbox MossdeepCity_SpaceCenter_1F_Text_JadeSimTooFew, MSGBOX_DEFAULT
+	release
+	end
+
+@ from the door (5,2) to above the doormat (7,8) or (8,8), around the tables and the sailor
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimToWest:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_down
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimToEast:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_down
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimBackWest:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimBackEast:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimStepAside:
+	walk_left
+	face_right
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Movement_JadeSimWalkIn:
+	walk_up
+	walk_up
+	step_end
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimThanks:
+	.string "There you are! On behalf of the\n"
+	.string "whole SPACE CENTER: thank you!\p"
+	.string "Thanks to you and RAYQUAZA, that\n"
+	.string "meteor never reached HOENN.\p"
+	.string "It also showed us how unready we\n"
+	.string "were. So, to prepare for days like\l"
+	.string "that one, we built something.\p"
+	.string "A SIMULATION CHAMBER! It recreates\n"
+	.string "the conditions of space.\p"
+	.string "Other candidate trainers are already\n"
+	.string "training in it. You're welcome to\l"
+	.string "test yourself against them.\p"
+	.string "I'll be at the door whenever you're\n"
+	.string "ready.$"
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimAsk:
+	.string "The SIMULATION CHAMBER recreates\n"
+	.string "space, sunlight and all.\p"
+	.string "You'll face three candidates in a\n"
+	.string "row, and there's no healing between\l"
+	.string "battles.\p"
+	.string "Every POKéMON is set to Lv. 50 for\n"
+	.string "the simulation, and none of it costs\l"
+	.string "you anything if you lose.\p"
+	.string "Would you like to go in?$"
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimChoose:
+	.string "Choose three POKéMON to take in.$"
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimGoodLuck:
+	.string "The simulation is ready.\n"
+	.string "Good luck in there!$"
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimDecline:
+	.string "Come back whenever you're ready.$"
+
+MossdeepCity_SpaceCenter_1F_Text_JadeSimTooFew:
+	.string "You'll need at least three POKéMON\n"
+	.string "with you, not counting EGGS.$"

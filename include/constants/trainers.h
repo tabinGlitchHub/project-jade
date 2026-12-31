@@ -183,6 +183,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_ZINNIA, // Project Jade (G10-k, art A2): Zinnia, the user's AI art scaled by jade/art/drafts/trainer_pics/zinnia_pic.py
     TRAINER_PIC_BRENDAN_SPACE, // Project Jade (G10-k): Brendan's back pic in the space suit, battles in space (jade/art/drafts/space/suit_back.py)
     TRAINER_PIC_MAY_SPACE, // Project Jade (G10-k): May's back pic in the space suit (same script)
+    TRAINER_PIC_SPACE_CANDIDATE, // Project Jade (G34): the simulation chamber's candidates, the user's astronaut (jade/art/drafts/space/candidate_pic.py)
     TRAINER_PIC_COUNT,
 };
 
@@ -528,6 +529,7 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_LOREKEEPER, // Project Jade (G10-k): Zinnia of the Draconids
+    TRAINER_CLASS_CANDIDATE, // Project Jade (G34): the Space Center's simulation chamber
 
     TRAINER_CLASS_COUNT,
 };

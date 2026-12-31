@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_sim_chamber.h"
 #include "jade_mirage.h"
 #include "jade_rogue_reports.h"
 #include "data.h"
@@ -890,8 +891,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     else
         PlayerGetDestCoords(&x, &y);
 
-    if (JadeTheta_IsDeoxysBattle())
-        return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below
+    if (JadeTheta_IsDeoxysBattle() || JadeSim_IsActive())
+        return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below; G34: the simulation chamber
     if (JadeSoar_IsBirdBattle())
         return BATTLE_ENVIRONMENT_RAYQUAZA; // Project Jade (G19-r): in the open sky (graphics/battle_environment/sky, as for Rayquaza)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE120_GREAT_TREE)

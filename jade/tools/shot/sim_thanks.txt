@@ -1,0 +1,8 @@
+# G34: the Space Center's thanks on the first visit after the Theta chapter (the scientist walks to the doormat). Boot: bag.
+20 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_JADE_THETA, JADE_THETA_DONE); FlagClear(FLAG_JADE_SIM_THANKED); SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F), MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F), WARP_ID_NONE, 8, 9); DoWarp(); }
+200 dump t1_arrive
+260 dump t2_walking
+340 dump t3_thanks
+350 repeat 20 20 A
+800 dump t4_back
+810 exit
