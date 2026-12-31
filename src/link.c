@@ -224,6 +224,10 @@ static const u8 sUnusedData[] = {0x00, 0xFF, 0xFE, 0xFF, 0x00};
 
 bool8 IsWirelessAdapterConnected(void)
 {
+    // Project Jade (S-11): no multiplayer. Asking the adapter (none on an emulator) froze the game for about 31
+    // frames each time: three times on the main menu, and at the Pokémon Center door.
+    if (TRUE)
+        return FALSE;
     SetWirelessCommType1();
     InitRFUAPI();
     if (rfu_LMAN_REQBN_softReset_and_checkID() == RFU_ID)

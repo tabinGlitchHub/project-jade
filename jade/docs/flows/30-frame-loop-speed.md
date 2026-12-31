@@ -47,3 +47,51 @@ Rules for future engine changes:
   "once per VBlank" (counters toggled per update, VBlank-only flags) needs a guard like the fade fix.
 - Battle tests run as recorded battles, so the speed-up is active in tests when the option is set.
   `test/battle/jade_anim_speed.c` covers it.
+
+## Walking over a map's edge (S-9)
+
+The next map loads inside the frame the camera crosses (`fieldmap.c: CameraMove → overworld.c:
+LoadMapFromCameraTransition`), and the frame runs over into the next ones. Measured 2026-12-31 with
+`jade/tools/shot/map_cross_lag.txt` (VBlank count printed every frame; boot `givers`):
+
+| Crossing | Before | After |
+|---|---|---|
+| Petalburg → Route 104 (Petalburg's tileset → Rustboro's) | 6 frames dropped | 4 |
+| Petalburg → Route 102 (the same tilesets) | 5 | 1 |
+
+- **Screen held:** from the crossing until the redrawn map is queued, no palettes (`bufferTransferDisabled`) and no queued
+  VRAM copies (`SetDma3ManagerHeld`) go out; `JadeCrossing_Release` at the end of `OverworldBasic` sends all of them in one
+  VBlank. Before, VBlanks in the long frame showed the new palettes over the old map: trees in the third tree colour went
+  brown for a few frames ("for a split second something flashes").
+- **Same tilesets:** 192 of the 262 connections; the secondary tileset, its palettes and animations are not loaded again.
+- **Next frame:** the ambient cry's species and the map name pop-up (`JadeCrossing_RunDeferred`).
+- **Trees:** when the third tree colour moves to another palette (Petalburg's 11 → Rustboro's 6), only the metatiles in view
+  with a tree changing colour are drawn again (`RedrawTreesInView`, `JadeSeason_TreeColourMovesAt`), not the whole view
+  (~1M cycles). A tree's colour pick uses `Mod10` (no library division in Thumb), equal to `% 10` for all 2^32 values.
+- **Left:** the base game's `InitMap` (~157k cycles) and tileset copy (~121k), the tree redraw (~435k on Petalburg's west
+  edge, mostly trees), the walking-spawn update in the same frame (~145k). The map name pop-up drawing its text costs
+  ~350k in one frame about half a second later, and each walking spawn ~150-265k (one dropped frame each, also standing).
+
+
+## Finding slow-downs elsewhere (S-10)
+
+Shot steps for measuring (`jade/tools/shot/patch_shot.py`): `lag F2 label` prints each frame that ran into the next
+VBlank (and map changes), `load F2 label` the average/peak share of the frame the game was busy, `prof F2 label`
+samples the running function every 8192 cycles (timer 2 interrupt), `hitch F2 label` keeps only the samples of frames
+that overran. `jade/tools/shot/prof_report.py <log lines> out/shot-<steps>.nm` turns samples into functions (the
+caller too for BIOS calls and leaf functions); shot builds save their symbols as `out/shot-<steps>.nm`. Samples in
+`AgbMainLoop`, `AgbRFU_checkID` or `BIOS <- 0xa4` are waiting, not work.
+
+Survey 2026-12-31 (`lag_survey.txt`, boot `givers`: standing, the Start menu twice, Oldale's Pokémon Center door,
+ten map crossings), dropped frames:
+
+| Where | Before | After (v0.7.0) | What it was |
+|---|---|---|---|
+| Entering a Pokémon Center | 36 | 5 | asking the wireless adapter for Union Room trainers (S-11) |
+| Opening the Start menu (each) | 7 | 5 | card labels filled pixel by pixel; the rest is text |
+| Each crossing into a new area | +1 | 0 | the pop-up's background copied pixel by pixel |
+| Whole survey | 146 | 70 | |
+
+A normal route keeps the CPU 32–56% busy per frame (`lag_load.txt`); a hitch is a spike on top. Left: the fade-in
+after a door at night (time-of-day mix of all palettes each frame, ~15 frames at half speed), walking spawns (about
+one frame each), the Start menu's text.

@@ -16,6 +16,7 @@
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
+#include "dma3.h"
 #include "field_camera.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
@@ -892,8 +893,53 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
+// Project Jade: walking over a map's edge loads the next map within one frame that runs over into the next two or
+// three (user 2026-12-31: "very visible slow down and for a split second something flashes"). Meanwhile VBlanks
+// sent out its palettes before the map was redrawn, and trees drawn with the other tree palette showed in the next
+// tileset's colours (brown) for a few frames. Until the redrawn map is queued, the screen keeps its last whole frame:
+// no palettes and no queued VRAM copies go out, then all of them in the same VBlank (released in OverworldBasic).
+static bool8 sJadeCrossingHeld;
+static bool8 sJadeCrossingWasTransferDisabled;
+// Done the frame after the crossing instead, to shorten it: the ambient cry's species and the map name pop-up.
+static bool8 sJadeCrossingDeferred;
+static bool8 sJadeCrossingShowPopup;
+
+static void JadeCrossing_Hold(void)
+{
+    if (sJadeCrossingHeld)
+        return;
+    sJadeCrossingHeld = TRUE;
+    sJadeCrossingWasTransferDisabled = gPaletteFade.bufferTransferDisabled;
+    gPaletteFade.bufferTransferDisabled = TRUE;
+    SetDma3ManagerHeld(TRUE);
+}
+
+static void JadeCrossing_Release(void)
+{
+    if (!sJadeCrossingHeld)
+        return;
+    sJadeCrossingHeld = FALSE;
+    gPaletteFade.bufferTransferDisabled = sJadeCrossingWasTransferDisabled;
+    SetDma3ManagerHeld(FALSE);
+}
+
+static void JadeCrossing_RunDeferred(void)
+{
+    if (!sJadeCrossingDeferred)
+        return;
+    sJadeCrossingDeferred = FALSE;
+    ChooseAmbientCrySpecies();
+    if (sJadeCrossingShowPopup)
+        ShowMapNamePopup();
+}
+
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    // Project Jade: neighbouring maps mostly share their tilesets (192 of 262 connections); then nothing is reloaded
+    const struct MapLayout *oldLayout = gMapHeader.mapLayout;
+    bool32 sameTilesets;
+
+    JadeCrossing_Hold();
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -918,17 +964,22 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     DoTimeBasedEvents();
     SetSavedWeatherFromCurrMapHeader(FALSE);
-    ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
     InitMap();
-    CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
-    LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
+    sameTilesets = oldLayout != NULL
+                && oldLayout->primaryTileset == gMapHeader.mapLayout->primaryTileset
+                && oldLayout->secondaryTileset == gMapHeader.mapLayout->secondaryTileset;
+    if (!sameTilesets)
+    {
+        CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+        LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
 
-    ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
+        ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
 
-    InitSecondaryTilesetAnimation();
+        InitSecondaryTilesetAnimation();
+    }
     UpdateLocationHistoryForRoamer();
     JadeJourney_OnMapEntered(); // Project Jade (goal 33)
     MoveAllRoamers();
@@ -937,16 +988,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnResumeMapScript();
 
     if (OW_HIDE_REPEAT_MAP_POPUP)
-    {
-        if (gMapHeader.regionMapSectionId != sLastMapSectionId)
-            ShowMapNamePopup();
-    }
+        sJadeCrossingShowPopup = (gMapHeader.regionMapSectionId != sLastMapSectionId);
     else
-    {
-        if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
-         || gMapHeader.regionMapSectionId != sLastMapSectionId)
-            ShowMapNamePopup();
-    }
+        sJadeCrossingShowPopup = (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
+                               || gMapHeader.regionMapSectionId != sLastMapSectionId);
+    sJadeCrossingDeferred = TRUE; // the cry's species and the pop-up, next frame (JadeCrossing_RunDeferred)
     SetMinimumOWESpawnTimer();
 }
 
@@ -955,6 +1001,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isOutdoors;
     bool8 isIndoors;
 
+    sJadeCrossingDeferred = FALSE; // Project Jade: a warp before the frame after a crossing chooses its own
     LoadCurrentMapData();
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
@@ -1879,6 +1926,7 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
 
 static void OverworldBasic(void)
 {
+    JadeCrossing_RunDeferred(); // Project Jade: the frame after walking over a map's edge
     ScriptContext_RunScript();
     RunTasks();
     AnimateSprites();
@@ -1890,6 +1938,7 @@ static void OverworldBasic(void)
     UpdatePaletteFade();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();
+    JadeCrossing_Release(); // Project Jade: the redrawn map is queued; it goes out with its palettes and tiles
     // Every minute if no palette fade is active, update TOD blending as needed
     if (!gPaletteFade.active && --gTimeUpdateCounter <= 0)
     {

@@ -1,0 +1,6 @@
+# the fade-in after leaving Oldale's Pokémon Center: only its hitch frames sampled
+0 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 17); DoWarp(); }
+150 holdto 170 DPAD_UP
+330 holdto 350 DPAD_DOWN
+330 hitch 520 door_out
+560 dump end

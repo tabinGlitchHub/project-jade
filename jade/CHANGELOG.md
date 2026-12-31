@@ -4,6 +4,29 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.7.0 (2026-12-31)
+
+- Multiplayer is switched off (user: "We do not need union room, or anything multiplayer related"): the Pokémon
+  Centers' upstairs attendants, the link contest counter, the link Berry Blender and the Battle Tower's link multi
+  battles say they are closed, the first upstairs visit no longer walks you to the Wireless Club, and the main menu
+  never offers MYSTERY GIFT. The game no longer asks for a wireless adapter: that froze it for about half a second
+  when entering a Pokémon Center and three times on the main menu. (S-11)
+- Fixed a crash after some warps (a failed heap check, then garbage): a text printer still listed when a warp
+  started the heap again was freed later from the new one. (S-10)
+- Less slow-down elsewhere (S-10): the area name pop-up no longer drops a frame each time it appears (its background
+  was copied pixel by pixel); the Start menu opens in 5 frames instead of 7 (its card labels are filled 8 pixels at a
+  time); the clock chip is read once a frame instead of by every system that asks; the quest/gift bubbles and the
+  follower's size cost less each frame. Measured over a test walk (idle, Start menu, a Pokémon Center door, ten map
+  crossings): 146 dropped frames before, 70 after.
+
+## 0.6.6 (2026-12-31)
+
+- Walking over a map's edge no longer flashes: trees in the third season colour turned brown for a moment (out of
+  Petalburg to the west). The screen keeps its last frame until the next map is drawn, then shows it whole. (S-9)
+- Less slow-down there: maps sharing their tilesets (most neighbours) don't load them again, the map name pop-up and
+  the ambient cry wait a frame, and only the trees that change colour are drawn again. Petalburg → Route 104 drops
+  4 frames instead of 6, Petalburg → Route 102 1 instead of 5. (S-9)
+
 ## 0.6.5 (2026-12-31)
 
 - Inferno Overdrive's background reaches the bottom of the screen: all 21 backfilled move backgrounds are in. The

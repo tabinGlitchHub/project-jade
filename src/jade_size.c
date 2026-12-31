@@ -778,8 +778,19 @@ void JadeSize_SyncFieldSprites(void)
         species = OW_SPECIES(obj);
         if (obj == follower)
         {
-            struct Pokemon *mon = GetFirstLiveMon();
-            size = JadeSize_Shown(species, mon != NULL ? GetMonData(mon, MON_DATA_JADE_SIZE) : JADE_SIZE_M);
+            // Project Jade (S-10): the lead's size, read from the party (each read decrypts the Pokémon) when the
+            // follower's species changes or every 32 frames, not every frame
+            static u16 sFollowerSpecies;
+            static u8 sFollowerSize, sFollowerAge;
+            if (species != sFollowerSpecies || sFollowerAge == 0)
+            {
+                struct Pokemon *mon = GetFirstLiveMon();
+                sFollowerSpecies = species;
+                sFollowerSize = mon != NULL ? GetMonData(mon, MON_DATA_JADE_SIZE) : JADE_SIZE_M;
+                sFollowerAge = 32;
+            }
+            sFollowerAge--;
+            size = JadeSize_Shown(species, sFollowerSize);
         }
         else if (IsOverworldWildEncounter(obj, OWE_ANY))
         {

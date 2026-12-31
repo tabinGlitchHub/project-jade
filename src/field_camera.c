@@ -121,6 +121,26 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
     }
 }
 
+// Project Jade (goal 27): after walking over a map's edge moved the trees' third colour to another palette, only the
+// metatiles in view that show a tree changing colour are drawn again (the whole view took about 1M cycles, 3.6 frames).
+static void RedrawTreesInView(void)
+{
+    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
+    s32 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+
+    for (u32 i = 0; i < 32; i += 2)
+    {
+        u32 row = (sFieldCameraOffset.yTileOffset + i) % 32 * 32;
+
+        for (u32 j = 0; j < 32; j += 2)
+        {
+            if (JadeSeason_TreeColourMovesAt(MapGridGetMetatileIdAt(x + j / 2, y + i / 2), x + j / 2, y + i / 2))
+                DrawMetatileAt(mapLayout, row + (sFieldCameraOffset.xTileOffset + j) % 32, x + j / 2, y + i / 2);
+        }
+    }
+    sFieldCameraOffset.copyBGToVRAM = TRUE;
+}
+
 static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
@@ -487,10 +507,9 @@ void CameraUpdate(void)
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         if (crossedConnection && JadeSeason_TreesNeedRedraw()) // Project Jade (goal 27)
-            DrawWholeMapView();
-        else
-            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+            RedrawTreesInView();
         if (crossedConnection)
             TryDespawnOWEsCrossingMapConnection();
     }

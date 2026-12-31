@@ -225,6 +225,8 @@ CableClub_EventScript_PlayerExitLinkRoom::
 	return
 
 CableClub_EventScript_Tutorial::
+	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 2 @ Project Jade (S-11): no Wireless Club to show
+	end
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0

@@ -1,0 +1,13 @@
+# S-10/S-11 checks: Start menu cards (word-at-a-time labels), area pop-up (plain copy), closed Cable Club attendant
+30 key START
+80 dump startmenu
+90 key DPAD_RIGHT
+120 dump startmenu_right
+130 key B
+200 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 10, 10); DoWarp(); }
+330 dump popup
+420 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_2F), MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_2F), WARP_ID_NONE, 6, 4); DoWarp(); }
+560 key DPAD_UP
+580 key A
+660 dump attendant
+680 key A

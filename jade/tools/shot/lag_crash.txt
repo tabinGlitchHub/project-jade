@@ -1,0 +1,56 @@
+# reproduces the malloc assert seen around Route 118 -> 119 and a warp to Route 113 (pre-existing, 2026-12-31)
+0 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+140 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+150 holdto 330 DPAD_UP
+340 holdto 520 DPAD_DOWN
+150 lag 540 r118_0
+580 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+730 holdto 910 DPAD_RIGHT
+920 holdto 1100 DPAD_LEFT
+730 lag 1120 r113_0
+1160 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+1300 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+1310 holdto 1490 DPAD_UP
+1500 holdto 1680 DPAD_DOWN
+1310 lag 1700 r118_1
+1740 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+1890 holdto 2070 DPAD_RIGHT
+2080 holdto 2260 DPAD_LEFT
+1890 lag 2280 r113_1
+2320 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+2460 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+2470 holdto 2650 DPAD_UP
+2660 holdto 2840 DPAD_DOWN
+2470 lag 2860 r118_2
+2900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+3050 holdto 3230 DPAD_RIGHT
+3240 holdto 3420 DPAD_LEFT
+3050 lag 3440 r113_2
+3480 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+3620 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+3630 holdto 3810 DPAD_UP
+3820 holdto 4000 DPAD_DOWN
+3630 lag 4020 r118_3
+4060 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+4210 holdto 4390 DPAD_RIGHT
+4400 holdto 4580 DPAD_LEFT
+4210 lag 4600 r113_3
+4640 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+4780 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+4790 holdto 4970 DPAD_UP
+4980 holdto 5160 DPAD_DOWN
+4790 lag 5180 r118_4
+5220 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+5370 holdto 5550 DPAD_RIGHT
+5560 holdto 5740 DPAD_LEFT
+5370 lag 5760 r113_4
+5800 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+5940 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+5950 holdto 6130 DPAD_UP
+6140 holdto 6320 DPAD_DOWN
+5950 lag 6340 r118_5
+6380 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+6530 holdto 6710 DPAD_RIGHT
+6720 holdto 6900 DPAD_LEFT
+6530 lag 6920 r113_5
+6960 dump end

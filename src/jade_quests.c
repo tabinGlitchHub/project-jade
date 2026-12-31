@@ -422,6 +422,17 @@ bool32 JadeQuests_IsOffered(u32 quest)
     return EvalBlock(quest, &info->unlock, TRUE);
 }
 
+// Project Jade (S-10): whether any quest is given by a person on this map (the NPC bubbles ask once per map)
+bool32 JadeQuests_HasNpcGiverOn(u16 map)
+{
+    for (u32 quest = 0; quest < JADE_QUEST_COUNT; quest++)
+    {
+        if (sJadeQuests[quest].giver == JADE_GIVER_NPC && sJadeQuests[quest].giverMap == map)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 JadeQuests_IsOfferedByNpc(u16 map, u8 localId)
 {
     for (u32 quest = 0; quest < JADE_QUEST_COUNT; quest++)

@@ -354,6 +354,7 @@ BattleFrontier_BattleTowerLobby_EventScript_ExplainMultisChallenge::
 	end
 
 BattleFrontier_BattleTowerLobby_EventScript_LinkMultisAttendant::
+	goto Common_EventScript_JadeLinkClosed @ Project Jade (S-11): no multiplayer
 	lock
 	faceplayer
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER

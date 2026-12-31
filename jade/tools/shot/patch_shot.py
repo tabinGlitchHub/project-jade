@@ -8,6 +8,15 @@
 #   c <C code>       run a C statement that frame (battle.h is included: e.g. gBattleMons[1].hp = 1 wins a battle)
 #   exit             stop the emulator
 #   repeat <N> <M> <KEY...>   from this frame, press the keys every N frames, M times
+#   holdto <F2> <KEY...>      hold the keys every frame from this frame through frame F2
+#   lag <F2> [label]          from this frame through F2, print "JLAG <label> <frame> <dropped> <map>" for each frame that
+#                             ran over into the next VBlank(s) (a hitch), and "JLAGEND <label>" at the end
+#   prof <F2> [label]         from this frame through F2, sample the interrupted PC every 8192 cycles (timer 2 IRQ) and
+#                             print it as "JS <hex>" after "JPROF <label>"; prof_report.py turns them into functions
+#   load <F2> [label]         from this frame through F2, how much of each frame the game was busy (scanlines from the
+#                             loop's top to its VBlank wait): "JLOAD <label> avg% max% frames>90% frames>100% frames"
+#   hitch <F2> [label]        as prof, every 4096 cycles, but keeps only the samples of frames that ran over into the
+#                             next VBlank: the hitches themselves (prof_report.py; "JPROF <label>@<frame>/<dropped>")
 # Lines before the first frame line can be:
 #   wait battle      count frames only from the first time the player has control after a battle
 #   wait none        count frames from boot (for screens that take control away at once, as the meteor run)
@@ -63,12 +72,29 @@ for s in steps:
         keys = "|".join(k if k.endswith("_BUTTON") or k.startswith("DPAD_") else k + "_BUTTON" for k in s[4:])
         body.append(f"    if (sF >= sBase + {f} && sF < sBase + {f} + {n * m} && (sF - sBase - {f}) % {n} == 0) "
                     f"{{ gMain.newKeys |= {keys}; gMain.newAndRepeatedKeys |= {keys}; gMain.heldKeys |= {keys}; }}")
+    elif act == "holdto":
+        keys = "|".join(k if k.endswith("_BUTTON") or k.startswith("DPAD_") else k + "_BUTTON" for k in s[3:])
+        body.append(f"    if (sF >= sBase + {f} && sF <= sBase + {int(s[2])}) {{ gMain.heldKeys |= {keys}; }}")
+    elif act == "lag":
+        label = s[3] if len(s) > 3 else "lag"
+        body.append(f'    if (sF >= sBase + {f} && sF <= sBase + {int(s[2])}) JadeShot_Lag("{label}", sF - sBase, sF == sBase + {f}, sF == sBase + {int(s[2])});')
+    elif act == "prof":
+        label = s[3] if len(s) > 3 else "prof"
+        body.append(f'    if (sF == sBase + {f}) JadeShot_Prof("{label}", TRUE);')
+        body.append(f'    if (sF == sBase + {int(s[2])}) JadeShot_Prof("{label}", FALSE);')
+    elif act == "load":
+        label = s[3] if len(s) > 3 else "load"
+        body.append(f'    if (sF >= sBase + {f} && sF <= sBase + {int(s[2])}) JadeShot_Load("{label}", sF == sBase + {f}, sF == sBase + {int(s[2])});')
+    elif act == "hitch":
+        label = s[3] if len(s) > 3 else "hitch"
+        body.append(f'    if (sF >= sBase + {f} && sF <= sBase + {int(s[2])}) JadeShot_Hitch("{label}", sF - sBase, sF == sBase + {f}, sF == sBase + {int(s[2])});')
     elif act == "c":
         body.append(f"    if (sF == sBase + {f}) {{ {' '.join(s[2:])} }}")
 
 code = r'''
 #include "battle.h"
 #include "gpu_regs.h"
+#include "main.h"
 #include "item_menu.h"
 #include "overworld.h"
 #include "wild_encounter.h"
@@ -117,9 +143,139 @@ static void JadeShot_Dump(const char *tag)
     JadeShot_Region(tag, 'O', (const u8 *)OAM, OAM_SIZE);
     JadeShot_Region(tag, 'V', (const u8 *)VRAM, 0x18000);
 }
+void JadeShot_SampleC(u32 lr)
+{
+    // the BIOS IRQ entry pushes r0-r3, r12, lr below sp_irq (IWRAM_END - 0x60): that lr is the interrupted PC + 4.
+    // IntrMain pushed the interrupted code's own lr on its stack before calling us (the stub passes it): the caller
+    // of a leaf function or of a BIOS call (LZ77, CpuSet) that was running
+    static char buf[24];
+    u32 pc = *(vu32 *)(IWRAM_END - 0x64) - 4, i;
+    buf[0] = 'J'; buf[1] = 'S'; buf[2] = ' ';
+    for (i = 0; i < 8; i++) buf[3 + i] = sHex[(pc >> (28 - i * 4)) & 0xF];
+    buf[11] = ' ';
+    for (i = 0; i < 8; i++) buf[12 + i] = sHex[(lr >> (28 - i * 4)) & 0xF];
+    buf[20] = 0;
+    DebugPrintf("%s", buf);
+}
+NAKED static void JadeShot_Sample(void)
+{
+    asm(".thumb\n ldr r0, [sp]\n ldr r1, =JadeShot_SampleC\n bx r1\n .pool");
+}
+static void JadeShot_Prof(const char *label, bool32 on)
+{
+    if (on)
+    {
+        DebugPrintf("JPROF %s", label);
+        gIntrTable[7] = JadeShot_Sample;
+        REG_TM2CNT_H = 0;
+        REG_TM2CNT_L = 0x10000 - 8192;
+        REG_TM2CNT_H = TIMER_ENABLE | TIMER_INTR_ENABLE | TIMER_1CLK;
+        EnableInterrupts(INTR_FLAG_TIMER2);
+    }
+    else
+    {
+        REG_TM2CNT_H = 0;
+        DisableInterrupts(INTR_FLAG_TIMER2);
+        DebugPrintf("JPROFEND %s", label);
+    }
+}
+static u32 sFrameTopVBlank, sFrameTopLine, sFrameBusy;
+void JadeShot_EndFrame(void)
+{
+    // lines since the VBlank (line 160) that the counter last counted, at the top and here
+    u32 vb = gMain.vblankCounter1, line = REG_VCOUNT;
+    sFrameBusy = (vb * 228 + (line + 68) % 228) - (sFrameTopVBlank * 228 + (sFrameTopLine + 68) % 228);
+}
+static void JadeShot_Load(const char *label, bool32 first, bool32 last)
+{
+    static u32 sSum, sMax, sOver90, sOver100, sN;
+    u32 busy = sFrameBusy * 1000 / 228;
+    if (first)
+        sSum = sMax = sOver90 = sOver100 = sN = 0;
+    else
+    {
+        sSum += busy; sN++;
+        if (busy > sMax) sMax = busy;
+        if (busy > 900) sOver90++;
+        if (busy > 1000) sOver100++;
+    }
+    if (last)
+        DebugPrintf("JLOAD %s %d %d %d %d %d", label, sSum / (sN ? sN : 1), sMax, sOver90, sOver100, sN);
+}
+#define HITCH_MAX 600
+static EWRAM_DATA u32 sHitchBuf[HITCH_MAX][2] = {0};
+static EWRAM_DATA u32 sHitchCount = 0;
+void JadeShot_HitchSampleC(u32 lr)
+{
+    if (sHitchCount < HITCH_MAX)
+    {
+        sHitchBuf[sHitchCount][0] = *(vu32 *)(IWRAM_END - 0x64) - 4;
+        sHitchBuf[sHitchCount][1] = lr;
+    }
+    sHitchCount++;
+}
+NAKED static void JadeShot_HitchSample(void)
+{
+    asm(".thumb\n ldr r0, [sp]\n ldr r1, =JadeShot_HitchSampleC\n bx r1\n .pool");
+}
+static void JadeShot_Hitch(const char *label, u32 frame, bool32 first, bool32 last)
+{
+    static u32 sLastVBlank;
+    static bool8 sPrinted;
+    static char buf[24];
+    u32 vb = gMain.vblankCounter1, n, i, j;
+    if (sPrinted) // the frame after one printed runs late through the printing's own time: not a hitch of the game's
+        sPrinted = FALSE;
+    else if (!first && vb - sLastVBlank > 1)
+    {
+        n = sHitchCount < HITCH_MAX ? sHitchCount : HITCH_MAX;
+        DebugPrintf("JPROF %s@%d/%d/%d", label, frame, vb - sLastVBlank - 1, sHitchCount);
+        for (j = 0; j < n; j++)
+        {
+            buf[0] = 'J'; buf[1] = 'S'; buf[2] = ' '; buf[11] = ' '; buf[20] = 0;
+            for (i = 0; i < 8; i++) buf[3 + i] = sHex[(sHitchBuf[j][0] >> (28 - i * 4)) & 0xF];
+            for (i = 0; i < 8; i++) buf[12 + i] = sHex[(sHitchBuf[j][1] >> (28 - i * 4)) & 0xF];
+            DebugPrintf("%s", buf);
+        }
+        DebugPrintf("JPROFEND %s", label);
+        sPrinted = TRUE;
+    }
+    sLastVBlank = vb;
+    sHitchCount = 0;
+    if (first)
+    {
+        gIntrTable[7] = JadeShot_HitchSample;
+        REG_TM2CNT_H = 0;
+        REG_TM2CNT_L = 0x10000 - 4096;
+        REG_TM2CNT_H = TIMER_ENABLE | TIMER_INTR_ENABLE | TIMER_1CLK;
+        EnableInterrupts(INTR_FLAG_TIMER2);
+    }
+    if (last)
+    {
+        REG_TM2CNT_H = 0;
+        DisableInterrupts(INTR_FLAG_TIMER2);
+    }
+}
+static void JadeShot_Lag(const char *label, u32 frame, bool32 first, bool32 last)
+{
+    static u32 sLastVBlank, sLastMap;
+    u32 vb = gMain.vblankCounter1;
+    u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    if (first || map != sLastMap)
+        DebugPrintf("JMAP %s %d %d.%d", label, frame, map >> 8, map & 0xFF);
+    sLastMap = map;
+    if (!first && vb - sLastVBlank > 1)
+        DebugPrintf("JLAG %s %d %d %d.%d", label, frame, vb - sLastVBlank - 1,
+                    gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    sLastVBlank = vb;
+    if (last)
+        DebugPrintf("JLAGEND %s", label);
+}
 void JadeShot_Frame(void)
 {
     static u32 sF, sBase;
+    sFrameTopVBlank = gMain.vblankCounter1;
+    sFrameTopLine = REG_VCOUNT;
     static bool8 sSawBattle;
     sF++;
     if (gMain.inBattle)
@@ -143,6 +299,8 @@ code = code.replace("WAIT_NONE", "TRUE" if wait_none else "FALSE")
 code = code.replace("AUTO_PRESS", f"            if (sF % {auto[0]} == 0) {{ gMain.newKeys |= {auto[1]}; gMain.newAndRepeatedKeys |= {auto[1]}; gMain.heldKeys |= {auto[1]}; }}" if auto else "")
 p = root / "src/jade_dev.c"
 p.write_text(p.read_text(encoding="utf-8") + code, encoding="utf-8", newline=NL)
+rep("src/main.c", "        MapMusicMain();" + NL + "        WaitForVBlank();" + NL,
+    "        MapMusicMain();" + NL + "        { extern void JadeShot_EndFrame(void); JadeShot_EndFrame(); }" + NL + "        WaitForVBlank();" + NL)
 rep("src/main.c", "    if (JOY_NEW(gMain.watchedKeysMask))" + NL,
     "    { extern void JadeShot_Frame(void); JadeShot_Frame(); }" + NL + "    if (JOY_NEW(gMain.watchedKeysMask))" + NL)
 print("patched")

@@ -1638,7 +1638,34 @@ EventScript_CableClub_SetVarResult0::
 	setvar VAR_RESULT, 0
 	return
 
+@ Project Jade (S-11, user 2026-12-31: "We do not need union room, or anything multiplayer related"): every way into
+@ linking with other players (the Pokémon Centers' upper floors, the link contest, the link Berry Blender, the Battle
+@ Tower's link multi battles) says it is closed; the link code itself stays, unused.
+Common_EventScript_JadeLinkClosed::
+	lock
+	faceplayer
+	msgbox gText_JadeLinkClosed, MSGBOX_DEFAULT
+	release
+	end
+
+Common_EventScript_JadeLinkMachineClosed::
+	lockall
+	msgbox gText_JadeLinkMachineClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+gText_JadeLinkClosed::
+	.string "I'm terribly sorry.\n"
+	.string "Linking with other TRAINERS is\l"
+	.string "closed for good.$"
+
+gText_JadeLinkMachineClosed::
+	.string "It's a BERRY BLENDER for linking\n"
+	.string "with other TRAINERS.\p"
+	.string "It's switched off.$"
+
 Common_EventScript_UnionRoomAttendant::
+	goto Common_EventScript_JadeLinkClosed @ Project Jade (S-11): no multiplayer
 #if IS_FRLG
 	call CableClub_EventScript_UnionRoomAttendant_Frlg
 #else
@@ -1647,6 +1674,7 @@ Common_EventScript_UnionRoomAttendant::
 	end
 
 Common_EventScript_WirelessClubAttendant::
+	goto Common_EventScript_JadeLinkClosed @ Project Jade (S-11): no multiplayer
 #if IS_FRLG
 	call CableClub_EventScript_WirelessClubAttendant_Frlg
 #else
@@ -1655,6 +1683,7 @@ Common_EventScript_WirelessClubAttendant::
 	end
 
 Common_EventScript_DirectCornerAttendant::
+	goto Common_EventScript_JadeLinkClosed @ Project Jade (S-11): no multiplayer
 #if IS_FRLG
 	call CableClub_EventScript_DirectCornerAttendant_Frlg
 #else

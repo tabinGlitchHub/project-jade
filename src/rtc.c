@@ -7,6 +7,7 @@
 #include "strings.h"
 #include "text.h"
 #include "fake_rtc.h"
+#include "main.h"
 #include "overworld.h"
 
 // iwram bss
@@ -14,6 +15,12 @@ static u16 sErrorStatus;
 static struct SiiRtcInfo sRtc;
 static u8 sProbeResult;
 static u16 sSavedIme;
+// Project Jade (S-10): the clock as read this frame. Several systems ask for the time every frame (seasons, day
+// tint, quests, the time of day of encounters), and each read is a slow serial exchange with the cartridge's clock
+// chip, interrupts off; the clock counts in seconds, so one read a frame gives the same answers.
+static struct SiiRtcInfo sRtcFrameInfo;
+static u32 sRtcFrameInfoVBlank;
+static bool8 sRtcFrameInfoValid;
 
 // iwram common
 COMMON_DATA struct Time gLocalTime = {0};
@@ -130,6 +137,7 @@ void RtcInit(void)
     else
         sErrorStatus = 0;
 
+    sRtcFrameInfoValid = FALSE;
     RtcGetRawInfo(&sRtc);
     sErrorStatus = RtcCheckInfo(&sRtc);
 }
@@ -146,7 +154,15 @@ void RtcGetInfo(struct SiiRtcInfo *rtc)
     else if (sErrorStatus & RTC_ERR_FLAG_MASK)
         *rtc = sRtcDummy;
     else
-        RtcGetRawInfo(rtc);
+    {
+        if (!sRtcFrameInfoValid || sRtcFrameInfoVBlank != gMain.vblankCounter1)
+        {
+            RtcGetRawInfo(&sRtcFrameInfo);
+            sRtcFrameInfoVBlank = gMain.vblankCounter1;
+            sRtcFrameInfoValid = TRUE;
+        }
+        *rtc = sRtcFrameInfo;
+    }
 }
 
 void RtcGetDateTime(struct SiiRtcInfo *rtc)
@@ -240,6 +256,7 @@ void RtcReset(void)
     RtcDisableInterrupts();
     SiiRtcReset();
     RtcRestoreInterrupts();
+    sRtcFrameInfoValid = FALSE;
 }
 
 static void UNUSED FormatDecimalTime(u8 *dest, s32 hour, s32 minute, s32 second)

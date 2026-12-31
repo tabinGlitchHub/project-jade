@@ -1,0 +1,411 @@
+# Walking over map edges out of Petalburg (user 2026-12-31: "very visible slow down and for a split second something flashes"):
+# west onto Route 104 (other tilesets), then east onto Route 102 (the same ones). Each frame prints the VBlank count
+# (JV): a jump of more than one is a dropped frame. Boot: givers (6 badges).
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 2, 12); DoWarp(); }
+900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 27, 17); DoWarp(); }
+640 hold DPAD_LEFT
+640 c { DebugPrintf("JV %d %d %d", 640, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+641 hold DPAD_LEFT
+641 c { DebugPrintf("JV %d %d %d", 641, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+642 hold DPAD_LEFT
+642 c { DebugPrintf("JV %d %d %d", 642, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+643 hold DPAD_LEFT
+643 c { DebugPrintf("JV %d %d %d", 643, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+644 hold DPAD_LEFT
+644 c { DebugPrintf("JV %d %d %d", 644, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+645 hold DPAD_LEFT
+645 c { DebugPrintf("JV %d %d %d", 645, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+646 hold DPAD_LEFT
+646 c { DebugPrintf("JV %d %d %d", 646, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+647 hold DPAD_LEFT
+647 c { DebugPrintf("JV %d %d %d", 647, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+648 hold DPAD_LEFT
+648 c { DebugPrintf("JV %d %d %d", 648, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+649 hold DPAD_LEFT
+649 c { DebugPrintf("JV %d %d %d", 649, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+650 hold DPAD_LEFT
+650 c { DebugPrintf("JV %d %d %d", 650, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+651 hold DPAD_LEFT
+651 c { DebugPrintf("JV %d %d %d", 651, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+652 hold DPAD_LEFT
+652 c { DebugPrintf("JV %d %d %d", 652, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+653 hold DPAD_LEFT
+653 c { DebugPrintf("JV %d %d %d", 653, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+654 hold DPAD_LEFT
+654 c { DebugPrintf("JV %d %d %d", 654, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+655 hold DPAD_LEFT
+655 c { DebugPrintf("JV %d %d %d", 655, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+656 hold DPAD_LEFT
+656 c { DebugPrintf("JV %d %d %d", 656, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+657 hold DPAD_LEFT
+657 c { DebugPrintf("JV %d %d %d", 657, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+658 hold DPAD_LEFT
+658 c { DebugPrintf("JV %d %d %d", 658, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+659 hold DPAD_LEFT
+659 c { DebugPrintf("JV %d %d %d", 659, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+660 hold DPAD_LEFT
+660 c { DebugPrintf("JV %d %d %d", 660, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+661 hold DPAD_LEFT
+661 c { DebugPrintf("JV %d %d %d", 661, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+662 hold DPAD_LEFT
+662 c { DebugPrintf("JV %d %d %d", 662, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+663 hold DPAD_LEFT
+663 c { DebugPrintf("JV %d %d %d", 663, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+664 hold DPAD_LEFT
+664 c { DebugPrintf("JV %d %d %d", 664, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+665 hold DPAD_LEFT
+665 c { DebugPrintf("JV %d %d %d", 665, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+666 hold DPAD_LEFT
+666 c { DebugPrintf("JV %d %d %d", 666, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+667 hold DPAD_LEFT
+667 c { DebugPrintf("JV %d %d %d", 667, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+668 hold DPAD_LEFT
+668 c { DebugPrintf("JV %d %d %d", 668, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+669 hold DPAD_LEFT
+669 c { DebugPrintf("JV %d %d %d", 669, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+670 hold DPAD_LEFT
+670 c { DebugPrintf("JV %d %d %d", 670, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+671 hold DPAD_LEFT
+671 c { DebugPrintf("JV %d %d %d", 671, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+672 hold DPAD_LEFT
+672 c { DebugPrintf("JV %d %d %d", 672, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+673 hold DPAD_LEFT
+673 c { DebugPrintf("JV %d %d %d", 673, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+674 hold DPAD_LEFT
+674 c { DebugPrintf("JV %d %d %d", 674, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+675 hold DPAD_LEFT
+675 c { DebugPrintf("JV %d %d %d", 675, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+676 hold DPAD_LEFT
+676 c { DebugPrintf("JV %d %d %d", 676, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+677 hold DPAD_LEFT
+677 c { DebugPrintf("JV %d %d %d", 677, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+678 hold DPAD_LEFT
+678 c { DebugPrintf("JV %d %d %d", 678, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+679 hold DPAD_LEFT
+679 c { DebugPrintf("JV %d %d %d", 679, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+680 hold DPAD_LEFT
+680 c { DebugPrintf("JV %d %d %d", 680, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+681 hold DPAD_LEFT
+681 c { DebugPrintf("JV %d %d %d", 681, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+682 hold DPAD_LEFT
+682 c { DebugPrintf("JV %d %d %d", 682, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+683 hold DPAD_LEFT
+683 c { DebugPrintf("JV %d %d %d", 683, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+684 hold DPAD_LEFT
+684 c { DebugPrintf("JV %d %d %d", 684, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+685 hold DPAD_LEFT
+685 c { DebugPrintf("JV %d %d %d", 685, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+686 hold DPAD_LEFT
+686 c { DebugPrintf("JV %d %d %d", 686, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+687 hold DPAD_LEFT
+687 c { DebugPrintf("JV %d %d %d", 687, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+688 hold DPAD_LEFT
+688 c { DebugPrintf("JV %d %d %d", 688, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+689 hold DPAD_LEFT
+689 c { DebugPrintf("JV %d %d %d", 689, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+690 hold DPAD_LEFT
+690 c { DebugPrintf("JV %d %d %d", 690, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+691 hold DPAD_LEFT
+691 c { DebugPrintf("JV %d %d %d", 691, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+692 hold DPAD_LEFT
+692 c { DebugPrintf("JV %d %d %d", 692, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+693 hold DPAD_LEFT
+693 c { DebugPrintf("JV %d %d %d", 693, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+694 hold DPAD_LEFT
+694 c { DebugPrintf("JV %d %d %d", 694, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+695 hold DPAD_LEFT
+695 c { DebugPrintf("JV %d %d %d", 695, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+696 hold DPAD_LEFT
+696 c { DebugPrintf("JV %d %d %d", 696, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+697 hold DPAD_LEFT
+697 c { DebugPrintf("JV %d %d %d", 697, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+698 hold DPAD_LEFT
+698 c { DebugPrintf("JV %d %d %d", 698, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+699 hold DPAD_LEFT
+699 c { DebugPrintf("JV %d %d %d", 699, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+700 hold DPAD_LEFT
+700 c { DebugPrintf("JV %d %d %d", 700, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+701 hold DPAD_LEFT
+701 c { DebugPrintf("JV %d %d %d", 701, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+702 hold DPAD_LEFT
+702 c { DebugPrintf("JV %d %d %d", 702, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+703 hold DPAD_LEFT
+703 c { DebugPrintf("JV %d %d %d", 703, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+704 hold DPAD_LEFT
+704 c { DebugPrintf("JV %d %d %d", 704, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+705 hold DPAD_LEFT
+705 c { DebugPrintf("JV %d %d %d", 705, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+706 hold DPAD_LEFT
+706 c { DebugPrintf("JV %d %d %d", 706, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+707 hold DPAD_LEFT
+707 c { DebugPrintf("JV %d %d %d", 707, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+708 hold DPAD_LEFT
+708 c { DebugPrintf("JV %d %d %d", 708, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+709 hold DPAD_LEFT
+709 c { DebugPrintf("JV %d %d %d", 709, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+710 hold DPAD_LEFT
+710 c { DebugPrintf("JV %d %d %d", 710, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+711 hold DPAD_LEFT
+711 c { DebugPrintf("JV %d %d %d", 711, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+712 hold DPAD_LEFT
+712 c { DebugPrintf("JV %d %d %d", 712, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+713 hold DPAD_LEFT
+713 c { DebugPrintf("JV %d %d %d", 713, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+714 hold DPAD_LEFT
+714 c { DebugPrintf("JV %d %d %d", 714, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+715 hold DPAD_LEFT
+715 c { DebugPrintf("JV %d %d %d", 715, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+716 hold DPAD_LEFT
+716 c { DebugPrintf("JV %d %d %d", 716, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+717 hold DPAD_LEFT
+717 c { DebugPrintf("JV %d %d %d", 717, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+718 hold DPAD_LEFT
+718 c { DebugPrintf("JV %d %d %d", 718, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+719 hold DPAD_LEFT
+719 c { DebugPrintf("JV %d %d %d", 719, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+720 hold DPAD_LEFT
+720 c { DebugPrintf("JV %d %d %d", 720, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+721 c { DebugPrintf("JV %d %d %d", 721, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+722 c { DebugPrintf("JV %d %d %d", 722, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+723 c { DebugPrintf("JV %d %d %d", 723, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+724 c { DebugPrintf("JV %d %d %d", 724, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+725 c { DebugPrintf("JV %d %d %d", 725, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+726 c { DebugPrintf("JV %d %d %d", 726, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+727 c { DebugPrintf("JV %d %d %d", 727, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+728 c { DebugPrintf("JV %d %d %d", 728, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+729 c { DebugPrintf("JV %d %d %d", 729, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+730 c { DebugPrintf("JV %d %d %d", 730, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+731 c { DebugPrintf("JV %d %d %d", 731, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+732 c { DebugPrintf("JV %d %d %d", 732, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+733 c { DebugPrintf("JV %d %d %d", 733, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+734 c { DebugPrintf("JV %d %d %d", 734, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+735 c { DebugPrintf("JV %d %d %d", 735, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+736 c { DebugPrintf("JV %d %d %d", 736, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+737 c { DebugPrintf("JV %d %d %d", 737, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+738 c { DebugPrintf("JV %d %d %d", 738, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+739 c { DebugPrintf("JV %d %d %d", 739, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+740 c { DebugPrintf("JV %d %d %d", 740, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+741 c { DebugPrintf("JV %d %d %d", 741, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+742 c { DebugPrintf("JV %d %d %d", 742, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+743 c { DebugPrintf("JV %d %d %d", 743, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+744 c { DebugPrintf("JV %d %d %d", 744, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+745 c { DebugPrintf("JV %d %d %d", 745, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+746 c { DebugPrintf("JV %d %d %d", 746, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+747 c { DebugPrintf("JV %d %d %d", 747, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+748 c { DebugPrintf("JV %d %d %d", 748, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+749 c { DebugPrintf("JV %d %d %d", 749, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+750 c { DebugPrintf("JV %d %d %d", 750, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+751 c { DebugPrintf("JV %d %d %d", 751, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+752 c { DebugPrintf("JV %d %d %d", 752, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+753 c { DebugPrintf("JV %d %d %d", 753, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+754 c { DebugPrintf("JV %d %d %d", 754, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+755 c { DebugPrintf("JV %d %d %d", 755, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+756 c { DebugPrintf("JV %d %d %d", 756, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+757 c { DebugPrintf("JV %d %d %d", 757, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+758 c { DebugPrintf("JV %d %d %d", 758, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+759 c { DebugPrintf("JV %d %d %d", 759, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+760 c { DebugPrintf("JV %d %d %d", 760, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1000 hold DPAD_RIGHT
+1000 c { DebugPrintf("JV %d %d %d", 1000, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1001 hold DPAD_RIGHT
+1001 c { DebugPrintf("JV %d %d %d", 1001, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1002 hold DPAD_RIGHT
+1002 c { DebugPrintf("JV %d %d %d", 1002, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1003 hold DPAD_RIGHT
+1003 c { DebugPrintf("JV %d %d %d", 1003, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1004 hold DPAD_RIGHT
+1004 c { DebugPrintf("JV %d %d %d", 1004, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1005 hold DPAD_RIGHT
+1005 c { DebugPrintf("JV %d %d %d", 1005, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1006 hold DPAD_RIGHT
+1006 c { DebugPrintf("JV %d %d %d", 1006, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1007 hold DPAD_RIGHT
+1007 c { DebugPrintf("JV %d %d %d", 1007, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1008 hold DPAD_RIGHT
+1008 c { DebugPrintf("JV %d %d %d", 1008, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1009 hold DPAD_RIGHT
+1009 c { DebugPrintf("JV %d %d %d", 1009, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1010 hold DPAD_RIGHT
+1010 c { DebugPrintf("JV %d %d %d", 1010, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1011 hold DPAD_RIGHT
+1011 c { DebugPrintf("JV %d %d %d", 1011, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1012 hold DPAD_RIGHT
+1012 c { DebugPrintf("JV %d %d %d", 1012, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1013 hold DPAD_RIGHT
+1013 c { DebugPrintf("JV %d %d %d", 1013, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1014 hold DPAD_RIGHT
+1014 c { DebugPrintf("JV %d %d %d", 1014, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1015 hold DPAD_RIGHT
+1015 c { DebugPrintf("JV %d %d %d", 1015, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1016 hold DPAD_RIGHT
+1016 c { DebugPrintf("JV %d %d %d", 1016, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1017 hold DPAD_RIGHT
+1017 c { DebugPrintf("JV %d %d %d", 1017, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1018 hold DPAD_RIGHT
+1018 c { DebugPrintf("JV %d %d %d", 1018, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1019 hold DPAD_RIGHT
+1019 c { DebugPrintf("JV %d %d %d", 1019, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1020 hold DPAD_RIGHT
+1020 c { DebugPrintf("JV %d %d %d", 1020, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1021 hold DPAD_RIGHT
+1021 c { DebugPrintf("JV %d %d %d", 1021, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1022 hold DPAD_RIGHT
+1022 c { DebugPrintf("JV %d %d %d", 1022, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1023 hold DPAD_RIGHT
+1023 c { DebugPrintf("JV %d %d %d", 1023, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1024 hold DPAD_RIGHT
+1024 c { DebugPrintf("JV %d %d %d", 1024, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1025 hold DPAD_RIGHT
+1025 c { DebugPrintf("JV %d %d %d", 1025, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1026 hold DPAD_RIGHT
+1026 c { DebugPrintf("JV %d %d %d", 1026, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1027 hold DPAD_RIGHT
+1027 c { DebugPrintf("JV %d %d %d", 1027, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1028 hold DPAD_RIGHT
+1028 c { DebugPrintf("JV %d %d %d", 1028, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1029 hold DPAD_RIGHT
+1029 c { DebugPrintf("JV %d %d %d", 1029, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1030 hold DPAD_RIGHT
+1030 c { DebugPrintf("JV %d %d %d", 1030, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1031 hold DPAD_RIGHT
+1031 c { DebugPrintf("JV %d %d %d", 1031, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1032 hold DPAD_RIGHT
+1032 c { DebugPrintf("JV %d %d %d", 1032, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1033 hold DPAD_RIGHT
+1033 c { DebugPrintf("JV %d %d %d", 1033, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1034 hold DPAD_RIGHT
+1034 c { DebugPrintf("JV %d %d %d", 1034, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1035 hold DPAD_RIGHT
+1035 c { DebugPrintf("JV %d %d %d", 1035, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1036 hold DPAD_RIGHT
+1036 c { DebugPrintf("JV %d %d %d", 1036, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1037 hold DPAD_RIGHT
+1037 c { DebugPrintf("JV %d %d %d", 1037, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1038 hold DPAD_RIGHT
+1038 c { DebugPrintf("JV %d %d %d", 1038, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1039 hold DPAD_RIGHT
+1039 c { DebugPrintf("JV %d %d %d", 1039, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1040 hold DPAD_RIGHT
+1040 c { DebugPrintf("JV %d %d %d", 1040, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1041 hold DPAD_RIGHT
+1041 c { DebugPrintf("JV %d %d %d", 1041, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1042 hold DPAD_RIGHT
+1042 c { DebugPrintf("JV %d %d %d", 1042, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1043 hold DPAD_RIGHT
+1043 c { DebugPrintf("JV %d %d %d", 1043, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1044 hold DPAD_RIGHT
+1044 c { DebugPrintf("JV %d %d %d", 1044, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1045 hold DPAD_RIGHT
+1045 c { DebugPrintf("JV %d %d %d", 1045, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1046 hold DPAD_RIGHT
+1046 c { DebugPrintf("JV %d %d %d", 1046, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1047 hold DPAD_RIGHT
+1047 c { DebugPrintf("JV %d %d %d", 1047, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1048 hold DPAD_RIGHT
+1048 c { DebugPrintf("JV %d %d %d", 1048, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1049 hold DPAD_RIGHT
+1049 c { DebugPrintf("JV %d %d %d", 1049, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1050 hold DPAD_RIGHT
+1050 c { DebugPrintf("JV %d %d %d", 1050, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1051 hold DPAD_RIGHT
+1051 c { DebugPrintf("JV %d %d %d", 1051, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1052 hold DPAD_RIGHT
+1052 c { DebugPrintf("JV %d %d %d", 1052, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1053 hold DPAD_RIGHT
+1053 c { DebugPrintf("JV %d %d %d", 1053, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1054 hold DPAD_RIGHT
+1054 c { DebugPrintf("JV %d %d %d", 1054, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1055 hold DPAD_RIGHT
+1055 c { DebugPrintf("JV %d %d %d", 1055, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1056 hold DPAD_RIGHT
+1056 c { DebugPrintf("JV %d %d %d", 1056, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1057 hold DPAD_RIGHT
+1057 c { DebugPrintf("JV %d %d %d", 1057, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1058 hold DPAD_RIGHT
+1058 c { DebugPrintf("JV %d %d %d", 1058, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1059 hold DPAD_RIGHT
+1059 c { DebugPrintf("JV %d %d %d", 1059, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1060 hold DPAD_RIGHT
+1060 c { DebugPrintf("JV %d %d %d", 1060, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1061 hold DPAD_RIGHT
+1061 c { DebugPrintf("JV %d %d %d", 1061, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1062 hold DPAD_RIGHT
+1062 c { DebugPrintf("JV %d %d %d", 1062, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1063 hold DPAD_RIGHT
+1063 c { DebugPrintf("JV %d %d %d", 1063, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1064 hold DPAD_RIGHT
+1064 c { DebugPrintf("JV %d %d %d", 1064, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1065 hold DPAD_RIGHT
+1065 c { DebugPrintf("JV %d %d %d", 1065, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1066 hold DPAD_RIGHT
+1066 c { DebugPrintf("JV %d %d %d", 1066, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1067 hold DPAD_RIGHT
+1067 c { DebugPrintf("JV %d %d %d", 1067, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1068 hold DPAD_RIGHT
+1068 c { DebugPrintf("JV %d %d %d", 1068, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1069 hold DPAD_RIGHT
+1069 c { DebugPrintf("JV %d %d %d", 1069, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1070 hold DPAD_RIGHT
+1070 c { DebugPrintf("JV %d %d %d", 1070, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1071 hold DPAD_RIGHT
+1071 c { DebugPrintf("JV %d %d %d", 1071, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1072 hold DPAD_RIGHT
+1072 c { DebugPrintf("JV %d %d %d", 1072, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1073 hold DPAD_RIGHT
+1073 c { DebugPrintf("JV %d %d %d", 1073, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1074 hold DPAD_RIGHT
+1074 c { DebugPrintf("JV %d %d %d", 1074, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1075 hold DPAD_RIGHT
+1075 c { DebugPrintf("JV %d %d %d", 1075, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1076 hold DPAD_RIGHT
+1076 c { DebugPrintf("JV %d %d %d", 1076, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1077 hold DPAD_RIGHT
+1077 c { DebugPrintf("JV %d %d %d", 1077, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1078 hold DPAD_RIGHT
+1078 c { DebugPrintf("JV %d %d %d", 1078, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1079 hold DPAD_RIGHT
+1079 c { DebugPrintf("JV %d %d %d", 1079, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1080 hold DPAD_RIGHT
+1080 c { DebugPrintf("JV %d %d %d", 1080, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1081 c { DebugPrintf("JV %d %d %d", 1081, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1082 c { DebugPrintf("JV %d %d %d", 1082, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1083 c { DebugPrintf("JV %d %d %d", 1083, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1084 c { DebugPrintf("JV %d %d %d", 1084, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1085 c { DebugPrintf("JV %d %d %d", 1085, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1086 c { DebugPrintf("JV %d %d %d", 1086, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1087 c { DebugPrintf("JV %d %d %d", 1087, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1088 c { DebugPrintf("JV %d %d %d", 1088, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1089 c { DebugPrintf("JV %d %d %d", 1089, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1090 c { DebugPrintf("JV %d %d %d", 1090, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1091 c { DebugPrintf("JV %d %d %d", 1091, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1092 c { DebugPrintf("JV %d %d %d", 1092, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1093 c { DebugPrintf("JV %d %d %d", 1093, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1094 c { DebugPrintf("JV %d %d %d", 1094, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1095 c { DebugPrintf("JV %d %d %d", 1095, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1096 c { DebugPrintf("JV %d %d %d", 1096, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1097 c { DebugPrintf("JV %d %d %d", 1097, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1098 c { DebugPrintf("JV %d %d %d", 1098, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1099 c { DebugPrintf("JV %d %d %d", 1099, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1100 c { DebugPrintf("JV %d %d %d", 1100, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1101 c { DebugPrintf("JV %d %d %d", 1101, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1102 c { DebugPrintf("JV %d %d %d", 1102, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1103 c { DebugPrintf("JV %d %d %d", 1103, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1104 c { DebugPrintf("JV %d %d %d", 1104, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1105 c { DebugPrintf("JV %d %d %d", 1105, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1106 c { DebugPrintf("JV %d %d %d", 1106, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1107 c { DebugPrintf("JV %d %d %d", 1107, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1108 c { DebugPrintf("JV %d %d %d", 1108, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1109 c { DebugPrintf("JV %d %d %d", 1109, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1110 c { DebugPrintf("JV %d %d %d", 1110, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1111 c { DebugPrintf("JV %d %d %d", 1111, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1112 c { DebugPrintf("JV %d %d %d", 1112, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1113 c { DebugPrintf("JV %d %d %d", 1113, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1114 c { DebugPrintf("JV %d %d %d", 1114, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1115 c { DebugPrintf("JV %d %d %d", 1115, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1116 c { DebugPrintf("JV %d %d %d", 1116, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1117 c { DebugPrintf("JV %d %d %d", 1117, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1118 c { DebugPrintf("JV %d %d %d", 1118, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1119 c { DebugPrintf("JV %d %d %d", 1119, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1120 c { DebugPrintf("JV %d %d %d", 1120, gMain.vblankCounter1, gSaveBlock1Ptr->location.mapNum); }
+1130 dump end

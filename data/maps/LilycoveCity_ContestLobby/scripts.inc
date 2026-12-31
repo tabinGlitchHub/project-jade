@@ -611,6 +611,7 @@ LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection::
 	end
 
 LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist::
+	goto Common_EventScript_JadeLinkClosed @ Project Jade (S-11): no multiplayer
 	special ClearLinkContestFlags
 	lock
 	faceplayer

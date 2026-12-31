@@ -32,6 +32,7 @@ void JadeSeason_LoadTreePalettes(const struct Tileset *secondary, bool32 unfaded
 void JadeSeason_LoadTiles(const struct Tileset *tileset, u32 offset);
 bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId, s32 x, s32 y);
 bool32 JadeSeason_TreesNeedRedraw(void);
+bool32 JadeSeason_TreeColourMovesAt(u32 metatileId, s32 x, s32 y);
 u32 JadeSeason_GetMapWeather(u32 weather, bool32 isWarp); // the map's own, or the season's
 u32 JadeSeason_PickWeather(enum JadeSeason season, u32 roll, bool32 isMorning); // roll: any number
 struct MapHeader;

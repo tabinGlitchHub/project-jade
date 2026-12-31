@@ -356,6 +356,12 @@ bool32 IsPlayerTextSpeedInstant(void)
     return GetPlayerTextSpeed() == OPTIONS_TEXT_SPEED_INSTANT;
 }
 
+// Project Jade (S-10): InitHeap is starting a new heap; the printers went with the old one (no Free)
+void ForgetAllTextPrinters(void)
+{
+    sFirstTextPrinter = NULL;
+}
+
 void DeactivateAllTextPrinters(void)
 {
     struct TextPrinter *currentPrinter = sFirstTextPrinter;

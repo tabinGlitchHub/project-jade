@@ -82,15 +82,50 @@ static const struct SpriteTemplate sBubbleTemplate =
 
 static const s8 sBob[16] = {0, 0, -1, -1, -1, -2, -2, -2, -2, -2, -1, -1, -1, 0, 0, 0};
 
+// Project Jade (S-10): the rows of sJadeNpcMarkers for one map, and whether a quest of the quest engine has its
+// giver there, found once when the map changes instead of scanning everything for each person every frame. A map
+// with more rows than fit is scanned whole.
+#define MAX_MAP_ROWS 16
+#define MAP_ROWS_ALL 0xFF
+static EWRAM_DATA u16 sCachedMap = 0;
+static EWRAM_DATA bool8 sCacheValid = FALSE;
+static EWRAM_DATA bool8 sMapHasQuestGiver = FALSE;
+static EWRAM_DATA u8 sMapRowCount = 0;
+static EWRAM_DATA u8 sMapRows[MAX_MAP_ROWS] = {0};
+
+static void CacheMap(u16 map)
+{
+    if (sCacheValid && sCachedMap == map)
+        return;
+    sCacheValid = TRUE;
+    sCachedMap = map;
+    sMapHasQuestGiver = JadeQuests_HasNpcGiverOn(map);
+    sMapRowCount = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeNpcMarkers); i++)
+    {
+        if (sJadeNpcMarkers[i].map != map)
+            continue;
+        if (sMapRowCount == MAX_MAP_ROWS)
+        {
+            sMapRowCount = MAP_ROWS_ALL;
+            return;
+        }
+        sMapRows[sMapRowCount++] = i;
+    }
+}
+
 enum JadeNpcMarkerKind JadeNpcMarkers_GetKind(u16 map, u8 localId)
 {
     bool32 gift = FALSE;
+    u32 count;
 
-    if (JadeQuests_IsOfferedByNpc(map, localId))
+    CacheMap(map);
+    if (sMapHasQuestGiver && JadeQuests_IsOfferedByNpc(map, localId))
         return JADE_MARKER_QUEST;
-    for (u32 i = 0; i < ARRAY_COUNT(sJadeNpcMarkers); i++)
+    count = (sMapRowCount == MAP_ROWS_ALL) ? ARRAY_COUNT(sJadeNpcMarkers) : sMapRowCount;
+    for (u32 i = 0; i < count; i++)
     {
-        const struct JadeNpcMarker *m = &sJadeNpcMarkers[i];
+        const struct JadeNpcMarker *m = &sJadeNpcMarkers[(sMapRowCount == MAP_ROWS_ALL) ? i : sMapRows[i]];
 
         if (m->map != map || m->localId != localId)
             continue;
@@ -141,15 +176,20 @@ static void SpriteCB_Bubble(struct Sprite *sprite)
     PlaceBubble(sprite, obj);
 }
 
+// Project Jade (S-10): each object's bubble sprite as last made (+1; 0 = none), checked before use, instead of
+// looking through all 64 sprites twice a frame
+static EWRAM_DATA u8 sBubbleSprite[OBJECT_EVENTS_COUNT] = {0};
+
 static struct Sprite *FindBubble(u32 objectId)
 {
-    for (u32 i = 0; i < MAX_SPRITES; i++)
-    {
-        struct Sprite *sprite = &gSprites[i];
+    struct Sprite *sprite;
 
-        if (sprite->inUse && sprite->callback == SpriteCB_Bubble && sprite->sObjectId == objectId)
-            return sprite;
-    }
+    if (sBubbleSprite[objectId] == 0)
+        return NULL;
+    sprite = &gSprites[sBubbleSprite[objectId] - 1];
+    if (sprite->inUse && sprite->callback == SpriteCB_Bubble && sprite->sObjectId == objectId)
+        return sprite;
+    sBubbleSprite[objectId] = 0;
     return NULL;
 }
 
@@ -181,6 +221,7 @@ static void UpdateSlot(u32 objectId)
         return;
     }
     bubble = &gSprites[spriteId];
+    sBubbleSprite[objectId] = spriteId + 1;
     bubble->coordOffsetEnabled = TRUE;
     bubble->sObjectId = objectId;
     bubble->sLocalId = obj->localId;

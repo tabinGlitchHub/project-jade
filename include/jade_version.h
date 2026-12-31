@@ -12,7 +12,7 @@
 // Semantic versioning (user 2026-12-31): MAJOR.MINOR.PATCH. Every change raises it: PATCH for a fix, MINOR for a new
 // feature or a gameplay change (PATCH back to 0), MAJOR stays 0 until the first full release. jade/CHANGELOG.md lists them.
 // "PROJECT JADE" was left out so the commit fits the corner.
-#define JADE_VERSION "0.6.5"
+#define JADE_VERSION "0.7.0"
 #define JADE_VERSION_TEXT "v" JADE_VERSION " (" JADE_BUILD_ID ")"
 
 #endif // GUARD_JADE_VERSION_H

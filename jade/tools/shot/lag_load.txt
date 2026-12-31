@@ -1,0 +1,54 @@
+# frame load per map (standing, then walking)
+0 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 20); DoWarp(); }
+200 load 500 route101_stand
+510 holdto 620 DPAD_UP
+510 load 620 route101_walk
+640 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 10, 10); DoWarp(); }
+840 load 1140 oldale_town_stand
+1150 holdto 1260 DPAD_UP
+1150 load 1260 oldale_town_walk
+1280 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 18, 40); DoWarp(); }
+1480 load 1780 route104_stand
+1790 holdto 1900 DPAD_UP
+1790 load 1900 route104_walk
+1480 prof 1780 route104_stand
+1920 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_PETALBURG_CITY), MAP_NUM(MAP_PETALBURG_CITY), WARP_ID_NONE, 15, 15); DoWarp(); }
+2120 load 2420 petalburg_city_stand
+2430 holdto 2540 DPAD_LEFT
+2430 load 2540 petalburg_city_walk
+2560 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE110), MAP_NUM(MAP_ROUTE110), WARP_ID_NONE, 17, 60); DoWarp(); }
+2760 load 3060 route110_stand
+3070 holdto 3180 DPAD_DOWN
+3070 load 3180 route110_walk
+2760 prof 3060 route110_stand
+3200 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 50, 9); DoWarp(); }
+3400 load 3700 route113_stand
+3710 holdto 3820 DPAD_RIGHT
+3710 load 3820 route113_walk
+3400 prof 3700 route113_stand
+3840 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119), WARP_ID_NONE, 20, 60); DoWarp(); }
+4040 load 4340 route119_stand
+4350 holdto 4460 DPAD_UP
+4350 load 4460 route119_walk
+4040 prof 4340 route119_stand
+4480 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 20, 8); DoWarp(); }
+4680 load 4980 fortree_city_stand
+4990 holdto 5100 DPAD_RIGHT
+4990 load 5100 fortree_city_walk
+5120 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE120), MAP_NUM(MAP_ROUTE120), WARP_ID_NONE, 20, 40); DoWarp(); }
+5320 load 5620 route120_stand
+5630 holdto 5740 DPAD_UP
+5630 load 5740 route120_walk
+5760 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_LILYCOVE_CITY), MAP_NUM(MAP_LILYCOVE_CITY), WARP_ID_NONE, 40, 20); DoWarp(); }
+5960 load 6260 lilycove_city_stand
+6270 holdto 6380 DPAD_RIGHT
+6270 load 6380 lilycove_city_walk
+6400 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_CITY), MAP_NUM(MAP_MAUVILLE_CITY), WARP_ID_NONE, 20, 10); DoWarp(); }
+6600 load 6900 mauville_city_stand
+6910 holdto 7020 DPAD_RIGHT
+6910 load 7020 mauville_city_walk
+7040 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE117), MAP_NUM(MAP_ROUTE117), WARP_ID_NONE, 40, 9); DoWarp(); }
+7240 load 7540 route117_stand
+7550 holdto 7660 DPAD_LEFT
+7550 load 7660 route117_walk
+7680 dump end

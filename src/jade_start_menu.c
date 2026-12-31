@@ -182,24 +182,15 @@ static u32 Phase(u32 col, u32 row)
     return (col + row) % 3;
 }
 
-static u8 StripeColor(u32 x, u32 y)
+// Project Jade (S-10): the stripes along one 8-pixel row of a tile, as a 4bpp word (pixel i in nibble i), for
+// (x + y) % 12 == k at its first pixel: colour A where (x + y) / 6 is odd, B where it is even
+static u32 StripeRow(u32 k)
 {
-    return (((x + y) / 6) & 1) ? COL_STRIPE_A : COL_STRIPE_B;
-}
+    u32 i, word = 0;
 
-static u8 GetPixel4bpp(const u8 *gfx, u32 widthTiles, u32 x, u32 y)
-{
-    u8 b = gfx[((y / 8) * widthTiles + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
-    return (x & 1) ? (b >> 4) : (b & 0xF);
-}
-
-static void SetPixel4bpp(u8 *gfx, u32 widthTiles, u32 x, u32 y, u8 value)
-{
-    u8 *b = &gfx[((y / 8) * widthTiles + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
-    if (x & 1)
-        *b = (*b & 0x0F) | (value << 4);
-    else
-        *b = (*b & 0xF0) | value;
+    for (i = 0; i < 8; i++, k = (k == 11) ? 0 : k + 1)
+        word |= (u32)(k >= 6 ? COL_STRIPE_A : COL_STRIPE_B) << (i * 4);
+    return word;
 }
 
 static void PutTile(u16 *map, u32 col, u32 row, u32 tile, u32 pal)
@@ -249,22 +240,31 @@ static void DrawIcon(u16 *map, u8 index, bool32 selected)
 
 static void DrawLabel(u8 index, bool32 selected)
 {
-    u8 col, row, x, y, fontId;
+    u8 col, row, fontId;
+    u32 x, y, i, stripes[12];
     u8 windowId = sMenu->labelWin[index];
-    u8 *dst = gWindows[windowId].tileData;
-    const u8 *art = (const u8 *)sCardLabel_Gfx;
+    u32 *dst = (u32 *)gWindows[windowId].tileData;
+    const u32 *art = sCardLabel_Gfx;
     const u8 *label = sMenu->labels[index];
     u32 width;
 
     JadeStartMenu_GetCardTile(index, sMenu->count, &col, &row);
+    // Project Jade (S-10): a word (8 pixels) at a time, the art's colour-0 nibbles filled with the stripes at the
+    // card's place on screen. Pixel by pixel, with a division for each stripe, it took about a frame for 10 cards.
+    for (i = 0; i < 12; i++)
+        stripes[i] = StripeRow(i);
     for (y = 0; y < 16; y++)
     {
-        for (x = 0; x < CARD_W * 8; x++)
+        u32 srcY = y + (selected ? 16 : 0);
+        const u32 *srcRow = &art[(srcY / 8) * CARD_W * 8 + srcY % 8];
+        u32 *dstRow = &dst[(y / 8) * CARD_W * 8 + y % 8];
+        u32 k = (col * 8 + (row + 4) * 8 + y) % 12;
+
+        for (x = 0; x < CARD_W; x++, k = (k + 8) % 12)
         {
-            u8 v = GetPixel4bpp(art, CARD_W, x, y + (selected ? 16 : 0));
-            if (v == 0)
-                v = StripeColor(col * 8 + x, (row + 4) * 8 + y);
-            SetPixel4bpp(dst, CARD_W, x, y, v);
+            u32 s = srcRow[x * 8];
+            u32 set = (s | (s >> 1) | (s >> 2) | (s >> 3)) & 0x11111111; // 1 in each nibble that is not colour 0
+            dstRow[x * 8] = s | (stripes[k] & ~(set * 0xF));
         }
     }
     fontId = FONT_SMALL;

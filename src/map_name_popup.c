@@ -804,7 +804,10 @@ static void LoadMapNamePopUpWindowBg(void)
             LoadPalette(&sMapPopUp_Palette_Underwater, BG_PLTT_ID(14), sizeof(sMapPopUp_Palette_Underwater));
         else
             LoadPalette(sMapPopUp_PaletteTable[popUpThemeId], BG_PLTT_ID(14), sizeof(sMapPopUp_PaletteTable[0]));
-        BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
+        // Project Jade (S-10): the window is the bitmap's own 10x3 tiles and the backgrounds have no colour-0
+        // pixels, so a plain copy gives the same pixels as the per-pixel blit (about 210k cycles, one dropped frame
+        // at every pop-up) for under 2k
+        CopyToWindowPixelBuffer(popupWindowId, sMapPopUp_Table[popUpThemeId], sizeof(sMapPopUp_Table[0]), 0);
     }
 }
 

@@ -27,6 +27,14 @@ struct Dma3Request
 static struct Dma3Request sDma3Requests[MAX_DMA_REQUESTS];
 
 static vbool8 sDma3ManagerLocked;
+// Project Jade: held while the next map loads over a map's edge, so its tiles and tilemaps go out in one VBlank
+// with its palettes (overworld.c, JadeCrossing_Hold). Not the lock above, which every request takes and gives back.
+static vbool8 sDma3ManagerHeld;
+
+void SetDma3ManagerHeld(bool32 held)
+{
+    sDma3ManagerHeld = held;
+}
 static u8 sDma3RequestCursor;
 
 void ClearDma3Requests(void)
@@ -52,7 +60,7 @@ void ProcessDma3Requests(void)
 {
     u16 bytesTransferred;
 
-    if (sDma3ManagerLocked)
+    if (sDma3ManagerLocked || sDma3ManagerHeld)
         return;
 
     bytesTransferred = 0;

@@ -170,6 +170,7 @@ bool32 JadeQuests_IsStageDone(u32 quest, u32 stage);
 // The bubbles over quest givers (user 2026-12-31, src/jade_npc_markers.c): TRUE while the quest could be taken now
 // (not taken, or failed and redoable, and its unlock conditions hold); and whether that person gives such a quest.
 bool32 JadeQuests_IsOffered(u32 quest);
+bool32 JadeQuests_HasNpcGiverOn(u16 map);
 bool32 JadeQuests_IsOfferedByNpc(u16 map, u8 localId);
 
 // Changes, also used by the script commands. They announce themselves with a pop-up.

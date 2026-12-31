@@ -673,9 +673,7 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
         switch (gSaveFileStatus)
         {
         case SAVE_STATUS_OK:
-            tMenuType = HAS_SAVED_GAME;
-            if (IsMysteryGiftEnabled())
-                tMenuType++;
+            tMenuType = HAS_SAVED_GAME; // Project Jade (S-11): never MYSTERY GIFT (it needs a link)
             gTasks[taskId].func = Task_MainMenuCheckBattery;
             break;
         case SAVE_STATUS_CORRUPT:
@@ -686,9 +684,7 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
         case SAVE_STATUS_ERROR:
             CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
             gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-            tMenuType = HAS_SAVED_GAME;
-            if (IsMysteryGiftEnabled() == TRUE)
-                tMenuType++;
+            tMenuType = HAS_SAVED_GAME; // Project Jade (S-11): never MYSTERY GIFT (it needs a link)
             break;
         case SAVE_STATUS_EMPTY:
         default:

@@ -535,6 +535,7 @@ BerryBlender_Movement_BlendLeaderWalkInPlace:
 	step_end
 
 BerryBlender_EventScript_BerryBlenderLink::
+	goto Common_EventScript_JadeLinkMachineClosed @ Project Jade (S-11): no multiplayer
 	lockall
 	specialvar VAR_RESULT, PlayerHasBerries
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_LinkBlenderNoBerries

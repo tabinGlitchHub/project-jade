@@ -1,0 +1,62 @@
+# lag survey
+0 lag 599 idle_route101
+600 key START
+660 key B
+720 key START
+780 key B
+600 lag 840 startmenu
+900 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 6, 17); DoWarp(); }
+1050 holdto 1070 DPAD_UP
+1230 holdto 1250 DPAD_DOWN
+1050 lag 1420 door_pc
+1460 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE101), MAP_NUM(MAP_ROUTE101), WARP_ID_NONE, 10, 7); DoWarp(); }
+1600 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+1610 holdto 1790 DPAD_UP
+1800 holdto 1980 DPAD_DOWN
+1610 lag 2000 r101_oldale
+2040 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 10, 7); DoWarp(); }
+2180 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+2190 holdto 2370 DPAD_UP
+2380 holdto 2560 DPAD_DOWN
+2190 lag 2580 oldale_r103
+2620 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE103), MAP_NUM(MAP_ROUTE103), WARP_ID_NONE, 72, 11); DoWarp(); }
+2760 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+2770 holdto 2950 DPAD_RIGHT
+2960 holdto 3140 DPAD_LEFT
+2770 lag 3160 r103_r110_diff
+3200 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE110), MAP_NUM(MAP_ROUTE110), WARP_ID_NONE, 17, 92); DoWarp(); }
+3340 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+3350 holdto 3530 DPAD_DOWN
+3540 holdto 3720 DPAD_UP
+3350 lag 3740 r110_slateport_diff
+3780 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_MAUVILLE_CITY), MAP_NUM(MAP_MAUVILLE_CITY), WARP_ID_NONE, 7, 8); DoWarp(); }
+3920 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+3930 holdto 4110 DPAD_LEFT
+4120 holdto 4300 DPAD_RIGHT
+3930 lag 4320 mauville_r117
+4360 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), WARP_ID_NONE, 32, 8); DoWarp(); }
+4500 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+4510 holdto 4690 DPAD_RIGHT
+4700 holdto 4880 DPAD_LEFT
+4510 lag 4900 fortree_r120
+4940 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WARP_ID_NONE, 88, 7); DoWarp(); }
+5080 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+5090 holdto 5270 DPAD_UP
+5280 holdto 5460 DPAD_DOWN
+5090 lag 5480 r118_r119_diff
+5520 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE113), MAP_NUM(MAP_ROUTE113), WARP_ID_NONE, 92, 9); DoWarp(); }
+5660 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+5670 holdto 5850 DPAD_RIGHT
+5860 holdto 6040 DPAD_LEFT
+5670 lag 6060 r113_r111_diff
+6100 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 18, 7); DoWarp(); }
+6240 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+6250 holdto 6430 DPAD_UP
+6440 holdto 6620 DPAD_DOWN
+6250 lag 6640 r104_rustboro
+6680 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 7, 8); DoWarp(); }
+6820 c { VarSet(VAR_REPEL_STEP_COUNT, 999); }
+6830 holdto 7010 DPAD_LEFT
+7020 holdto 7200 DPAD_RIGHT
+6830 lag 7220 r102_petalburg_diff
+7260 dump end

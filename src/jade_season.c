@@ -218,8 +218,11 @@ static u32 GetPlayerPondState(void)
     return NOT_ON_POND;
 }
 
+static void BuildTreeAnchors(void);
+
 void JadeSeason_OnMapLoad(void)
 {
+    BuildTreeAnchors(); // once, behind the load's fade, not in the first crossing
     sShownSeason = JadeSeason_GetCurrent();
     // A map also loads after a battle or a menu and when a save is continued. The ice cannot melt under the player then, nor
     // the pond freeze around their Pokémon: the season waits for the next map.
@@ -237,15 +240,46 @@ void JadeSeason_OnMapLoad(void)
         JadeJourney_OnSeasonShown(sShownSeason); // Project Jade (goal 33)
 }
 
-u32 JadeSeason_GetColor(enum JadeSeason season, u32 color)
+// The table sorted by its summer colour (stable: the first of equal ones wins, as in the table), built on first use.
+// A map's palettes look up every colour, and walking over a map's edge does so in the middle of the crossing.
+EWRAM_DATA static u8 sSeasonColorOrder[ARRAY_COUNT(sSeasonColors)] = {0};
+EWRAM_DATA static bool8 sSeasonColorOrderReady = FALSE;
+
+static void SortSeasonColors(void)
 {
-    if (season == JADE_SUMMER)
-        return color;
     for (u32 i = 0; i < ARRAY_COUNT(sSeasonColors); i++)
     {
-        if (sSeasonColors[i].summer == color)
-            return sSeasonColors[i].others[GetOtherIndex(season)];
+        u32 j = i;
+
+        while (j > 0 && sSeasonColors[sSeasonColorOrder[j - 1]].summer > sSeasonColors[i].summer)
+        {
+            sSeasonColorOrder[j] = sSeasonColorOrder[j - 1];
+            j--;
+        }
+        sSeasonColorOrder[j] = i;
     }
+    sSeasonColorOrderReady = TRUE;
+}
+
+u32 JadeSeason_GetColor(enum JadeSeason season, u32 color)
+{
+    u32 low = 0, high = ARRAY_COUNT(sSeasonColors);
+
+    if (season == JADE_SUMMER)
+        return color;
+    if (!sSeasonColorOrderReady)
+        SortSeasonColors();
+    while (low < high) // the first entry not below the colour
+    {
+        u32 mid = (low + high) / 2;
+
+        if (sSeasonColors[sSeasonColorOrder[mid]].summer < color)
+            low = mid + 1;
+        else
+            high = mid;
+    }
+    if (low < ARRAY_COUNT(sSeasonColors) && sSeasonColors[sSeasonColorOrder[low]].summer == color)
+        return sSeasonColors[sSeasonColorOrder[low]].others[GetOtherIndex(season)];
     return color;
 }
 
@@ -343,11 +377,10 @@ void JadeSeason_LoadTreePalettes(const struct Tileset *secondary, bool32 unfaded
 {
     u32 second = FindSecondTreePalette(secondary);
 
-    if (second != sSecondTreePalette)
-    {
-        sSecondTreePalette = second;
-        sTreesNeedRedraw = TRUE;
-    }
+    // Only walking over a map's edge (palettes for Unfaded only) leaves trees in view drawn for the old one: a map
+    // loaded by a warp is drawn whole afterwards, and a flag left over from it redrew trees at the next crossing.
+    sTreesNeedRedraw = (second != sSecondTreePalette) && unfadedOnly;
+    sSecondTreePalette = second;
     if (!HasSeason() || secondary == NULL || !secondary->isSecondary
      || secondary == &gTileset_BattleFrontierOutsideWest || secondary == &gTileset_BattleFrontierOutsideEast)
         return;
@@ -444,6 +477,7 @@ static u32 GetTreePart(u32 tile)
     return sTreeParts[number];
 }
 
+
 // A number for a place that is the same seen from its own map and from the maps next to it.
 static u32 HashPlace(s32 x, s32 y)
 {
@@ -486,15 +520,82 @@ static u32 HashPlace(s32 x, s32 y)
     return hash ^ hash >> 13;
 }
 
+// n % 10 without a division: Thumb code has none, and the library's took most of the ~3,200 cycles a tree's metatile
+// cost to draw (user 2026-12-31: slow-down walking over a map's edge, which redraws the trees in view). Checked equal
+// to n % 10 for all 2^32 values (Hacker's Delight, divu10), so every tree keeps its colour.
+static inline u32 Mod10(u32 n)
+{
+    u32 q = (n >> 1) + (n >> 2);
+    u32 r;
+
+    q += q >> 4;
+    q += q >> 8;
+    q += q >> 16;
+    q >>= 3;
+    r = n - q * 10;
+    return r > 9 ? r - 10 : r;
+}
+
 static u32 GetTreePalette(s32 x, s32 y)
 {
-    u32 pick = HashPlace(x, y) % 10;
+    u32 pick = Mod10(HashPlace(x, y));
 
     if (pick < 4)
         return TREE_PALETTE;
     if (pick < 7 || sSecondTreePalette == NO_PALETTE)
         return pick < 8 ? TREE_ALT_PALETTE : TREE_PALETTE;
     return sSecondTreePalette;
+}
+
+// The trees each metatile of the general tileset shows, as a bit per place of the tree (its left crown's metatile) from
+// the metatile: its own (0,0) or (-1,0) or the one above (0,-1) (-1,-1), or the tip of the tree below (0,+1) (-1,+1).
+// Worked out on the first map load, behind its fade.
+static const s8 sTreeAnchorOffsets[][2] = {{0, 0}, {-1, 0}, {0, -1}, {-1, -1}, {0, 1}, {-1, 1}};
+EWRAM_DATA static u8 sTreeAnchors[NUM_METATILES_IN_PRIMARY] = {0};
+EWRAM_DATA static bool8 sTreeAnchorsReady = FALSE;
+
+static void BuildTreeAnchors(void)
+{
+    if (sTreeAnchorsReady)
+        return;
+    for (u32 id = 0; id < NUM_METATILES_IN_PRIMARY; id++)
+    {
+        for (u32 i = 0; i < NUM_TILES_PER_METATILE; i++)
+        {
+            u32 part = GetTreePart(gTileset_General.metatiles[id * NUM_TILES_PER_METATILE + i]);
+            s32 dx, dy;
+
+            if (part == NOT_TREE)
+                continue;
+            dx = -(part == CROWN_RIGHT || part == FOOT_RIGHT || part == TIP_RIGHT);
+            dy = -(part == FOOT_LEFT || part == FOOT_RIGHT) + (part == TIP_LEFT || part == TIP_RIGHT);
+            for (u32 k = 0; k < ARRAY_COUNT(sTreeAnchorOffsets); k++)
+            {
+                if (sTreeAnchorOffsets[k][0] == dx && sTreeAnchorOffsets[k][1] == dy)
+                    sTreeAnchors[id] |= 1 << k;
+            }
+        }
+    }
+    sTreeAnchorsReady = TRUE;
+}
+
+// Whether a tree shown by the metatile at x, y changes colour when the third colour moves to another palette (or comes
+// or goes): those picked 7 to 9 of 10 (GetTreePalette). Only their metatiles are drawn again (field_camera.c); redrawing
+// the whole view took about 1M cycles (user 2026-12-31: slow-down walking over a map's edge).
+bool32 JadeSeason_TreeColourMovesAt(u32 metatileId, s32 x, s32 y)
+{
+    u32 anchors;
+
+    if (metatileId >= NUM_METATILES_IN_PRIMARY || gMapHeader.mapLayout->primaryTileset != &gTileset_General)
+        return FALSE;
+    BuildTreeAnchors();
+    anchors = sTreeAnchors[metatileId];
+    for (u32 k = 0; anchors != 0; k++, anchors >>= 1)
+    {
+        if ((anchors & 1) && Mod10(HashPlace(x + sTreeAnchorOffsets[k][0], y + sTreeAnchorOffsets[k][1])) >= 7)
+            return TRUE;
+    }
+    return FALSE;
 }
 
 #define GROUND_METATILE 1 // plain grass
@@ -530,8 +631,10 @@ bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId,
 {
     bool32 isChanged = FALSE;
 
-    s32 treeX = 0, treeY = 0;
-    u32 treePalette = NO_PALETTE; // of the tree at treeX, treeY: a metatile's tiles mostly show the same one
+    // The palettes of the last two trees met: a metatile's two layers can show two trees (a crown, and the tip of the
+    // tree below), and their tiles alternate.
+    s32 treeX[2] = {0}, treeY[2] = {0};
+    u32 treePalette[2] = {NO_PALETTE, NO_PALETTE};
 
     if (!HasSeason() || gMapHeader.mapLayout->primaryTileset != &gTileset_General)
         return FALSE;
@@ -587,15 +690,33 @@ bool32 JadeSeason_ChangeMetatile(const u16 *tiles, u16 *changed, u32 metatileId,
             continue;
         atX = x - (part == CROWN_RIGHT || part == FOOT_RIGHT || part == TIP_RIGHT);
         atY = y - (part == FOOT_LEFT || part == FOOT_RIGHT) + (part == TIP_LEFT || part == TIP_RIGHT);
-        if (treePalette == NO_PALETTE || atX != treeX || atY != treeY)
+        if (treePalette[0] == NO_PALETTE || atX != treeX[0] || atY != treeY[0])
         {
-            treeX = atX;
-            treeY = atY;
-            treePalette = GetTreePalette(atX, atY);
+            if (treePalette[1] != NO_PALETTE && atX == treeX[1] && atY == treeY[1])
+            {
+                s32 swapX = treeX[0], swapY = treeY[0];
+                u32 swapPalette = treePalette[0];
+
+                treeX[0] = treeX[1];
+                treeY[0] = treeY[1];
+                treePalette[0] = treePalette[1];
+                treeX[1] = swapX;
+                treeY[1] = swapY;
+                treePalette[1] = swapPalette;
+            }
+            else
+            {
+                treeX[1] = treeX[0];
+                treeY[1] = treeY[0];
+                treePalette[1] = treePalette[0];
+                treeX[0] = atX;
+                treeY[0] = atY;
+                treePalette[0] = GetTreePalette(atX, atY);
+            }
         }
-        if (treePalette != TREE_PALETTE)
+        if (treePalette[0] != TREE_PALETTE)
         {
-            changed[i] = (tiles[i] & 0xFFF) | treePalette << 12;
+            changed[i] = (tiles[i] & 0xFFF) | treePalette[0] << 12;
             isChanged = TRUE;
         }
     }

@@ -104,6 +104,60 @@ TEST("Seasons: summer keeps Emerald's colours, and unknown colours never change"
     EXPECT_EQ(JadeSeason_GetColor(JADE_WINTER, RGB_RED), RGB_RED);
 }
 
+#define HEX(c) RGB2GBA((((c) >> 16) & 0xFF), (((c) >> 8) & 0xFF), ((c) & 0xFF))
+
+// Project Jade: the lookup is a binary search over the table sorted by summer colour (walking over a map's edge
+// recolours every palette of the next map). Every summer colour finds its own entry (the first of equal ones), and a
+// colour next to one finds nothing.
+TEST("Seasons: every summer colour of the table finds its autumn colour")
+{
+    static const u16 pairs[][2] =
+    {
+        {HEX(0xB4FF83), HEX(0xFFDE62)},
+        {HEX(0x83C562), HEX(0xF69C39)},
+        {HEX(0x398B31), HEX(0xC55229)},
+        {HEX(0x395200), HEX(0x6A2918)},
+        {HEX(0x4A5A08), HEX(0x7B3920)},
+        {HEX(0x314100), HEX(0x5A2010)},
+        {HEX(0xA4D5C5), HEX(0xE6D58B)},
+        {HEX(0x73C5A4), HEX(0xC5BD73)},
+        {HEX(0x41B483), HEX(0xA49C4A)},
+        {HEX(0x18A46A), HEX(0x8B7B39)},
+        {HEX(0xC5FF9C), HEX(0xFFDE62)},
+        {HEX(0x9CBD62), HEX(0xE69C41)},
+        {HEX(0x738331), HEX(0xB45A29)},
+        {HEX(0x4A5220), HEX(0x6A3120)},
+        {HEX(0xA4FF62), HEX(0xFFDE62)},
+        {HEX(0x4AD54A), HEX(0xF69C39)},
+        {HEX(0x419C31), HEX(0xC55229)},
+        {HEX(0xB4CD31), HEX(0xEEB439)},
+        {HEX(0x5AA431), HEX(0xD57331)},
+        {HEX(0x416210), HEX(0x7B3920)},
+        {HEX(0x62AC94), HEX(0xB4A462)},
+        {HEX(0x31A473), HEX(0x948341)},
+        {HEX(0x9CFFBD), HEX(0xFFEE9C)},
+        {HEX(0x7BDE9C), HEX(0xE6CD73)},
+        {HEX(0x41A473), HEX(0x9C8B41)},
+        {HEX(0x18946A), HEX(0x83733A)},
+        {HEX(0x399C5A), HEX(0xA48B41)},
+        {HEX(0x94D5C5), HEX(0xDECD83)},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(pairs); i++)
+    {
+        bool32 neighbourInTable = FALSE;
+
+        EXPECT_EQ(JadeSeason_GetColor(JADE_AUTUMN, pairs[i][0]), pairs[i][1]);
+        for (u32 j = 0; j < ARRAY_COUNT(pairs); j++)
+        {
+            if (pairs[j][0] == pairs[i][0] + 1)
+                neighbourInTable = TRUE;
+        }
+        if (!neighbourInTable)
+            EXPECT_EQ(JadeSeason_GetColor(JADE_AUTUMN, pairs[i][0] + 1), pairs[i][0] + 1);
+    }
+}
+
 static void LoadMapInSeason(u32 map, enum JadeSeason season, s32 x, s32 y)
 {
     SetBadges(0);

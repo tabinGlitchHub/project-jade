@@ -1,4 +1,5 @@
 #include "global.h"
+#include "text.h"
 #include "malloc.h"
 #if TESTING
 #include "test/test.h"
@@ -149,6 +150,10 @@ static void *AllocZeroedInternal(void *heapStart, u32 size, const char *location
 
 void InitHeap(void *heapStart, u32 heapSize)
 {
+    // Project Jade (S-10): a new heap drops every block of the old one, the text printers' list included (warps
+    // move the save blocks through the heap and start it again). A printer still listed was freed later from the
+    // new heap: "ASSERTION FAILED malloc.c block->allocated" and a corrupted heap after some warps.
+    ForgetAllTextPrinters();
     sHeapStart = heapStart;
     sHeapSize = heapSize;
     PutFirstMemBlockHeader(heapStart, heapSize);
