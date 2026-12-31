@@ -1,0 +1,16 @@
+# Wild spawns with the object slots nearly full (user 2026-12-31: "COULD NOT SPAWN GENERATED OVERWORLD ENCOUNTER. TOO
+# MANY OBJECT EVENTS EXIST" on Route 116 by Rusturf Tunnel). Warps there, fills the free slots with still people until
+# one is left, and lets the spawner run: no crash screen, no wild Pokemon spawns into the last slot. Boot: bag.
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; SetWarpDestination(MAP_GROUP(MAP_ROUTE116), MAP_NUM(MAP_ROUTE116), WARP_ID_NONE, 40, 10); DoWarp(); }
+600 dump a0_arrived
+610 c { u32 n = 0, w = 0; for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) { if (gObjectEvents[i].active) { n++; if (gObjectEvents[i].trainerType == 0xFF) w++; } } DebugPrintf("JOF arrived active %d wild %d", n, w); }
+620 c { extern u8 SpawnSpecialObjectEventParameterized(u16, u8, u8, s16, s16, u8); for (u32 id = 200; id < 216; id++) { u32 free = 0; for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) if (!gObjectEvents[i].active) free++; if (free <= 1) break; SpawnSpecialObjectEventParameterized(gObjectEvents[gPlayerAvatar.objectEventId].graphicsId, 0x8, id, 30 + (id - 200), 3, 3); } }
+630 c { u32 n = 0, w = 0; for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) { if (gObjectEvents[i].active) { n++; if (gObjectEvents[i].trainerType == 0xFF) w++; } } DebugPrintf("JOF filled active %d wild %d", n, w); }
+640 dump a1_filled
+2000 c { u32 n = 0, w = 0; for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) { if (gObjectEvents[i].active) { n++; if (gObjectEvents[i].trainerType == 0xFF) w++; } } DebugPrintf("JOF after active %d wild %d", n, w); }
+2010 dump a2_after
+2020 c { extern void RemoveObjectEvent(struct ObjectEvent *); for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) if (gObjectEvents[i].active && gObjectEvents[i].localId >= 200 && gObjectEvents[i].localId < 216) RemoveObjectEvent(&gObjectEvents[i]); }
+3600 c { u32 n = 0, w = 0; for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++) { if (gObjectEvents[i].active) { n++; if (gObjectEvents[i].trainerType == 0xFF) w++; } } DebugPrintf("JOF freed active %d wild %d", n, w); }
+3610 dump a3_freed
+3620 exit

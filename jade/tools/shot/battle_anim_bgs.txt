@@ -1,0 +1,162 @@
+# Every move-animation / terrain background behind the battle UI (user 2026-12-31: Misty Terrain black below the
+# old text box line). Boot: holiday.
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 30 8 A
+1450 dump base
+1500 c { extern void LoadMoveBg(u16); LoadMoveBg(1); }
+1510 dump bg01
+1514 c { extern void LoadMoveBg(u16); LoadMoveBg(2); }
+1524 dump bg02
+1528 c { extern void LoadMoveBg(u16); LoadMoveBg(3); }
+1538 dump bg03
+1542 c { extern void LoadMoveBg(u16); LoadMoveBg(4); }
+1552 dump bg04
+1556 c { extern void LoadMoveBg(u16); LoadMoveBg(5); }
+1566 dump bg05
+1570 c { extern void LoadMoveBg(u16); LoadMoveBg(7); }
+1580 dump bg07
+1584 c { extern void LoadMoveBg(u16); LoadMoveBg(9); }
+1594 dump bg09
+1598 c { extern void LoadMoveBg(u16); LoadMoveBg(10); }
+1608 dump bg10
+1612 c { extern void LoadMoveBg(u16); LoadMoveBg(11); }
+1622 dump bg11
+1626 c { extern void LoadMoveBg(u16); LoadMoveBg(12); }
+1636 dump bg12
+1640 c { extern void LoadMoveBg(u16); LoadMoveBg(13); }
+1650 dump bg13
+1654 c { extern void LoadMoveBg(u16); LoadMoveBg(15); }
+1664 dump bg15
+1668 c { extern void LoadMoveBg(u16); LoadMoveBg(16); }
+1678 dump bg16
+1682 c { extern void LoadMoveBg(u16); LoadMoveBg(17); }
+1692 dump bg17
+1696 c { extern void LoadMoveBg(u16); LoadMoveBg(18); }
+1706 dump bg18
+1710 c { extern void LoadMoveBg(u16); LoadMoveBg(20); }
+1720 dump bg20
+1724 c { extern void LoadMoveBg(u16); LoadMoveBg(21); }
+1734 dump bg21
+1738 c { extern void LoadMoveBg(u16); LoadMoveBg(22); }
+1748 dump bg22
+1752 c { extern void LoadMoveBg(u16); LoadMoveBg(23); }
+1762 dump bg23
+1766 c { extern void LoadMoveBg(u16); LoadMoveBg(24); }
+1776 dump bg24
+1780 c { extern void LoadMoveBg(u16); LoadMoveBg(25); }
+1790 dump bg25
+1794 c { extern void LoadMoveBg(u16); LoadMoveBg(27); }
+1804 dump bg27
+1808 c { extern void LoadMoveBg(u16); LoadMoveBg(28); }
+1818 dump bg28
+1822 c { extern void LoadMoveBg(u16); LoadMoveBg(29); }
+1832 dump bg29
+1836 c { extern void LoadMoveBg(u16); LoadMoveBg(31); }
+1846 dump bg31
+1850 c { extern void LoadMoveBg(u16); LoadMoveBg(32); }
+1860 dump bg32
+1864 c { extern void LoadMoveBg(u16); LoadMoveBg(33); }
+1874 dump bg33
+1878 c { extern void LoadMoveBg(u16); LoadMoveBg(34); }
+1888 dump bg34
+1892 c { extern void LoadMoveBg(u16); LoadMoveBg(35); }
+1902 dump bg35
+1906 c { extern void LoadMoveBg(u16); LoadMoveBg(36); }
+1916 dump bg36
+1920 c { extern void LoadMoveBg(u16); LoadMoveBg(37); }
+1930 dump bg37
+1934 c { extern void LoadMoveBg(u16); LoadMoveBg(38); }
+1944 dump bg38
+1948 c { extern void LoadMoveBg(u16); LoadMoveBg(39); }
+1958 dump bg39
+1962 c { extern void LoadMoveBg(u16); LoadMoveBg(40); }
+1972 dump bg40
+1976 c { extern void LoadMoveBg(u16); LoadMoveBg(41); }
+1986 dump bg41
+1990 c { extern void LoadMoveBg(u16); LoadMoveBg(42); }
+2000 dump bg42
+2004 c { extern void LoadMoveBg(u16); LoadMoveBg(43); }
+2014 dump bg43
+2018 c { extern void LoadMoveBg(u16); LoadMoveBg(44); }
+2028 dump bg44
+2032 c { extern void LoadMoveBg(u16); LoadMoveBg(45); }
+2042 dump bg45
+2046 c { extern void LoadMoveBg(u16); LoadMoveBg(46); }
+2056 dump bg46
+2060 c { extern void LoadMoveBg(u16); LoadMoveBg(47); }
+2070 dump bg47
+2074 c { extern void LoadMoveBg(u16); LoadMoveBg(48); }
+2084 dump bg48
+2088 c { extern void LoadMoveBg(u16); LoadMoveBg(49); }
+2098 dump bg49
+2102 c { extern void LoadMoveBg(u16); LoadMoveBg(50); }
+2112 dump bg50
+2116 c { extern void LoadMoveBg(u16); LoadMoveBg(51); }
+2126 dump bg51
+2130 c { extern void LoadMoveBg(u16); LoadMoveBg(52); }
+2140 dump bg52
+2144 c { extern void LoadMoveBg(u16); LoadMoveBg(53); }
+2154 dump bg53
+2158 c { extern void LoadMoveBg(u16); LoadMoveBg(54); }
+2168 dump bg54
+2172 c { extern void LoadMoveBg(u16); LoadMoveBg(55); }
+2182 dump bg55
+2186 c { extern void LoadMoveBg(u16); LoadMoveBg(56); }
+2196 dump bg56
+2200 c { extern void LoadMoveBg(u16); LoadMoveBg(57); }
+2210 dump bg57
+2214 c { extern void LoadMoveBg(u16); LoadMoveBg(58); }
+2224 dump bg58
+2228 c { extern void LoadMoveBg(u16); LoadMoveBg(59); }
+2238 dump bg59
+2242 c { extern void LoadMoveBg(u16); LoadMoveBg(60); }
+2252 dump bg60
+2256 c { extern void LoadMoveBg(u16); LoadMoveBg(61); }
+2266 dump bg61
+2270 c { extern void LoadMoveBg(u16); LoadMoveBg(62); }
+2280 dump bg62
+2284 c { extern void LoadMoveBg(u16); LoadMoveBg(63); }
+2294 dump bg63
+2298 c { extern void LoadMoveBg(u16); LoadMoveBg(64); }
+2308 dump bg64
+2312 c { extern void LoadMoveBg(u16); LoadMoveBg(65); }
+2322 dump bg65
+2326 c { extern void LoadMoveBg(u16); LoadMoveBg(66); }
+2336 dump bg66
+2340 c { extern void LoadMoveBg(u16); LoadMoveBg(67); }
+2350 dump bg67
+2354 c { extern void LoadMoveBg(u16); LoadMoveBg(68); }
+2364 dump bg68
+2368 c { extern void LoadMoveBg(u16); LoadMoveBg(69); }
+2378 dump bg69
+2382 c { extern void LoadMoveBg(u16); LoadMoveBg(70); }
+2392 dump bg70
+2396 c { extern void LoadMoveBg(u16); LoadMoveBg(71); }
+2406 dump bg71
+2410 c { extern void LoadMoveBg(u16); LoadMoveBg(72); }
+2420 dump bg72
+2424 c { extern void LoadMoveBg(u16); LoadMoveBg(73); }
+2434 dump bg73
+2438 c { extern void LoadMoveBg(u16); LoadMoveBg(74); }
+2448 dump bg74
+2452 c { extern void LoadMoveBg(u16); LoadMoveBg(75); }
+2462 dump bg75
+2466 c { extern void LoadMoveBg(u16); LoadMoveBg(76); }
+2476 dump bg76
+2480 c { extern void LoadMoveBg(u16); LoadMoveBg(77); }
+2490 dump bg77
+2494 c { extern void LoadMoveBg(u16); LoadMoveBg(78); }
+2504 dump bg78
+2508 c { extern void LoadMoveBg(u16); LoadMoveBg(79); }
+2518 dump bg79
+2522 c { extern void LoadMoveBg(u16); LoadMoveBg(80); }
+2532 dump bg80
+2536 c { extern void LoadMoveBg(u16); LoadMoveBg(81); }
+2546 dump bg81
+2550 c { extern void LoadMoveBg(u16); LoadMoveBg(82); }
+2560 dump bg82
+2564 c { extern void LoadMoveBg(u16); LoadMoveBg(83); }
+2574 dump bg83
+2578 exit

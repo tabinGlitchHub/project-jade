@@ -359,7 +359,7 @@ flowchart TD
     KIND -->|"a quest offered: not taken (or failed + redo), unlock holds"| Q["yellow bubble with !"]
     KIND -->|"else a gift flag still clear"| G["yellow bubble with a Poké Ball"]
     KIND -->|"else"| N["no bubble"]
-    Q --> FOLLOW["the bubble follows the person (above the head, bobbing),<br/>hides with them, goes when they do"]
+    Q --> FOLLOW["the bubble follows the person (its tail a pixel above the head, bobbing up to 2 px),<br/>hides with them, goes when they do"]
     G --> FOLLOW
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class GEN,HDR,FRAME,KIND,ENGINE,Q,G,N,FOLLOW done

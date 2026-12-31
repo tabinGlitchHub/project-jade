@@ -15,6 +15,7 @@
 #include "sound.h"
 #include "text.h"
 #include "window.h"
+#include "constants/battle_anim.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "jade_battle_ui.h"
@@ -41,27 +42,68 @@ const u32 *JadeBattleUi_GetTextboxTilemap(void)
 // tile and row 15 is row 13 flipped upside down (the platform's widest row, mirrored: the start of its lower half).
 // Rows 16-19, under the bar, get the plain ground of row 11: they show beside the bar, behind the command and move
 // stacks. Both 32x32 halves of the 64x32 map. Backgrounds drawn to the bottom (space) are left alone.
+static void LowerPlayerPlatformInHalf(vu16 *m)
+{
+    for (u32 col = 0; col < 32; col++)
+    {
+        u16 row13 = m[13 * 32 + col];
+        m[15 * 32 + col] = row13 ^ (1 << 11); // vertical flip
+        m[14 * 32 + col] = row13;
+        m[13 * 32 + col] = m[12 * 32 + col];
+        m[12 * 32 + col] = m[11 * 32 + col];
+        m[16 * 32 + col] = m[17 * 32 + col] = m[18 * 32 + col] = m[19 * 32 + col] = m[11 * 32 + col];
+    }
+}
+
 void JadeBattleUi_LowerPlayerPlatform(void)
 {
     vu16 *map = (vu16 *)BG_SCREEN_ADDR(26);
-    u32 half, col;
 
     if (!JadeBattleUi_IsOn())
         return;
-    for (half = 0; half < 2; half++)
+    for (u32 half = 0; half < 2; half++)
     {
         vu16 *m = map + half * 32 * 32;
         if (m[14 * 32] != 0 || m[15 * 32] != 0 || m[13 * 32] == m[11 * 32])
             continue;
-        for (col = 0; col < 32; col++)
-        {
-            u16 row13 = m[13 * 32 + col];
-            m[15 * 32 + col] = row13 ^ (1 << 11); // vertical flip
-            m[14 * 32 + col] = row13;
-            m[13 * 32 + col] = m[12 * 32 + col];
-            m[12 * 32 + col] = m[11 * 32 + col];
-            m[16 * 32 + col] = m[17 * 32 + col] = m[18 * 32 + col] = m[19 * 32 + col] = m[11 * 32 + col];
-        }
+        LowerPlayerPlatformInHalf(m);
+    }
+}
+
+// The terrain backgrounds (a terrain's background while it lasts, and its move's fadetobg; user 2026-12-31: "the
+// misty terrain seems to be cut off behind the old battle ui so now it only shows complete black"). They were drawn
+// for the old text box: rows 0-13, with rows 14-19 empty or stray tiles. The foe's whole platform (rows 4-9, cols
+// 14-29, over one plain tile) is copied under the player's Pokemon in place of its cut-off half (rows 12-13, cols
+// 0-15; the same spot as the foe's rows 6-7), one tile lower like the battle backgrounds' lowered platform: rows 11-16,
+// cols 0-15. The rest of rows 14-19 is plain ("repeat the opponent's platform under the player's pokemon matching the
+// position"). The other move backgrounds get their bottom rows drawn into their art (jade/tools/move_bg_kit.py).
+static bool32 IsTerrainBg(u32 bgId)
+{
+    return B_NEW_TERRAIN_BACKGROUNDS && (bgId == BG_ELECTRIC_TERRAIN || bgId == BG_GRASSY_TERRAIN || bgId == BG_MISTY_TERRAIN || bgId == BG_PSYCHIC_TERRAIN);
+}
+
+static void CopyFoePlatformToPlayer(vu16 *m)
+{
+    u16 plain = m[10 * 32];
+
+    for (u32 row = 14; row < 20; row++)
+        for (u32 col = 0; col < 32; col++)
+            m[row * 32 + col] = plain;
+    for (u32 row = 0; row < 6; row++)
+        for (u32 col = 0; col < 16; col++)
+            m[(11 + row) * 32 + col] = m[(4 + row) * 32 + 14 + col];
+}
+
+void JadeBattleUi_FillMoveBg(u32 bgId, u32 tilemapRows)
+{
+    vu16 *map = (vu16 *)BG_SCREEN_ADDR(26);
+
+    if (!JadeBattleUi_IsOn() || !IsTerrainBg(bgId))
+        return;
+    for (u32 half = 0; half < 2; half++)
+    {
+        if (tilemapRows >= half * 32 + 14) // the tilemap reaches this half
+            CopyFoePlatformToPlayer(map + half * 32 * 32);
     }
 }
 

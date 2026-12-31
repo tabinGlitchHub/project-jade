@@ -1444,7 +1444,7 @@ const u16 gBattleAnimBgPalette_MagmaStorm[] = INCGFX_U16("graphics/battle_anims/
 
 //new battle bgs
 
-const u32 gBattleAnimBgImage_Hurricane[] = INCGFX_U32("graphics/battle_anims/backgrounds/hurricane.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_Hurricane[] = INCGFX_U32("graphics/battle_anims/backgrounds/hurricane.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_Hurricane[] = INCGFX_U16("graphics/battle_anims/backgrounds/hurricane.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_Hurricane[] = INCGFX_U32("graphics/battle_anims/backgrounds/hurricane.bin", ".smolTM");
 
@@ -1453,12 +1453,20 @@ const u16 gBattleAnimBgPalette_RockWrecker[] = INCGFX_U16("graphics/battle_anims
 const u32 gBattleAnimBgTilemap_GigaImpactPlayer[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact_player.bin", ".smolTM");
 const u32 gBattleAnimBgTilemap_GigaImpactOpponent[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact_opponent.bin", ".smolTM");
 const u32 gBattleAnimBgTilemap_GigaImpactContest[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact_contest.bin", ".smolTM");
-const u32 gBattleAnimBgImage_GigaImpact[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact.png", ".4bpp.smol");
+// Project Jade: the move backgrounds whose bottom rows were filled (jade/tools/move_bg_kit.py) are LZ77, not smol:
+// smol allocates its symbol buffer on the heap, and Spacial Rend's 512 tiles needed ~14.7 KB, more than battle had free
+const u32 gBattleAnimBgImage_GigaImpact[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact.png", ".4bpp.lz");
 const u32 gBattleAnimBgImage_GigaImpactContest[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact_contest.png", ".4bpp.smol");
 const u16 gBattleAnimBgPalette_GigaImpact[] = INCGFX_U16("graphics/battle_anims/backgrounds/giga_impact.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_SpacialRend[] = INCGFX_U32("graphics/battle_anims/backgrounds/spacial_rend.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_SpacialRend[] = INCGFX_U32("graphics/battle_anims/backgrounds/spacial_rend.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_SpacialRend[] = INCGFX_U16("graphics/battle_anims/backgrounds/spacial_rend.pal", ".gbapal");
+// Project Jade: own copies of Giga Impact's tilemaps, and of both pictures for the player's side, so each picture and
+// tilemap pair gets its own rows 14-19 within 512 tiles (jade/tools/move_bg_kit.py)
+const u32 gBattleAnimBgImage_GigaImpactPlayer[] = INCGFX_U32("graphics/battle_anims/backgrounds/giga_impact_player.png", ".4bpp.lz");
+const u32 gBattleAnimBgImage_SpacialRendPlayer[] = INCGFX_U32("graphics/battle_anims/backgrounds/spacial_rend_player.png", ".4bpp.lz");
+const u32 gBattleAnimBgTilemap_SpacialRendOpponent[] = INCGFX_U32("graphics/battle_anims/backgrounds/spacial_rend_opponent.bin", ".smolTM");
+const u32 gBattleAnimBgTilemap_SpacialRendPlayer[] = INCGFX_U32("graphics/battle_anims/backgrounds/spacial_rend_player.bin", ".smolTM");
 
 const u16 gBattleAnimBgPalette_SludgeWave[] = INCGFX_U16("graphics/battle_anims/backgrounds/sludge_wave.pal", ".gbapal");
 
@@ -1468,15 +1476,15 @@ const u32 gBattleAnimBgTilemap_Aeroblast[] = INCGFX_U32("graphics/battle_anims/b
 
 const u16 gBattleAnimBgPalette_AuraSphere[] = INCGFX_U16("graphics/battle_anims/backgrounds/aura_sphere.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_BlackholeEclipse[] = INCGFX_U32("graphics/battle_anims/backgrounds/blackhole_eclipse.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_BlackholeEclipse[] = INCGFX_U32("graphics/battle_anims/backgrounds/blackhole_eclipse.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_BlackholeEclipse[] = INCGFX_U16("graphics/battle_anims/backgrounds/blackhole_eclipse.png", ".gbapal");
 const u32 gBattleAnimBgTilemap_BlackholeEclipse[] = INCGFX_U32("graphics/battle_anims/backgrounds/blackhole_eclipse.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_BloomDoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/bloom_doom.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_BloomDoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/bloom_doom.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_BloomDoom[] = INCGFX_U16("graphics/battle_anims/backgrounds/bloom_doom.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_BloomDoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/bloom_doom.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_BoltStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/bolt_strike.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_BoltStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/bolt_strike.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_BoltStrike[] = INCGFX_U16("graphics/battle_anims/backgrounds/bolt_strike.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_BoltStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/bolt_strike.bin", ".smolTM");
 
@@ -1492,7 +1500,7 @@ const u32 gBattleAnimBgTilemap_Fire1[] = INCGFX_U32("graphics/battle_anims/backg
 
 const u16 gBattleAnimBgPalette_Fire2[] = INCGFX_U16("graphics/battle_anims/backgrounds/fire2.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_FocusBlast[] = INCGFX_U32("graphics/battle_anims/backgrounds/focus_blast.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_FocusBlast[] = INCGFX_U32("graphics/battle_anims/backgrounds/focus_blast.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_FocusBlast[] = INCGFX_U16("graphics/battle_anims/backgrounds/focus_blast.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_FocusBlast[] = INCGFX_U32("graphics/battle_anims/backgrounds/focus_blast.bin", ".smolTM");
 
@@ -1500,12 +1508,12 @@ const u16 gBattleAnimBgPalette_GarbageFalls[] = INCGFX_U16("graphics/battle_anim
 
 const u16 gBattleAnimBgPalette_GunkShot[] = INCGFX_U16("graphics/battle_anims/backgrounds/gunk_shot.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_HydroCannon[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_cannon.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_HydroCannon[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_cannon.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_HydroCannon[] = INCGFX_U16("graphics/battle_anims/backgrounds/hydro_cannon.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_HydroCannon[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_cannon.bin", ".smolTM");
 const u16 gBattleAnimBgPalette_Chloroblast[] = INCGFX_U16("graphics/battle_anims/backgrounds/chloroblast.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_HydroPump[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_pump.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_HydroPump[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_pump.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_HydroPump[] = INCGFX_U16("graphics/battle_anims/backgrounds/hydro_pump.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_HydroPump[] = INCGFX_U32("graphics/battle_anims/backgrounds/hydro_pump.bin", ".smolTM");
 
@@ -1513,7 +1521,7 @@ const u16 gBattleAnimBgPalette_HyperBeam[] = INCGFX_U16("graphics/battle_anims/b
 
 const u16 gBattleAnimBgPalette_HyperspaceFury[] = INCGFX_U16("graphics/battle_anims/backgrounds/hyperspace_fury.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_InfernoOverdrive[] = INCGFX_U32("graphics/battle_anims/backgrounds/inferno_overdrive.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_InfernoOverdrive[] = INCGFX_U32("graphics/battle_anims/backgrounds/inferno_overdrive.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_InfernoOverdrive[] = INCGFX_U16("graphics/battle_anims/backgrounds/inferno_overdrive.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_InfernoOverdrive[] = INCGFX_U32("graphics/battle_anims/backgrounds/inferno_overdrive.bin", ".smolTM");
 
@@ -1529,7 +1537,7 @@ const u32 gBattleAnimBgImage_MaxLightning[] = INCGFX_U32("graphics/battle_anims/
 const u16 gBattleAnimBgPalette_MaxLightning[] = INCGFX_U16("graphics/battle_anims/backgrounds/max_lightning.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_MaxLightning[] = INCGFX_U32("graphics/battle_anims/backgrounds/max_lightning.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_NeverendingNightmare[] = INCGFX_U32("graphics/battle_anims/backgrounds/neverending_nightmare.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_NeverendingNightmare[] = INCGFX_U32("graphics/battle_anims/backgrounds/neverending_nightmare.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_NeverendingNightmare[] = INCGFX_U16("graphics/battle_anims/backgrounds/neverending_nightmare.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_NeverendingNightmare[] = INCGFX_U32("graphics/battle_anims/backgrounds/neverending_nightmare.bin", ".smolTM");
 
@@ -1575,11 +1583,11 @@ const u16 gBattleAnimBgPalette_PoisonFalls[] = INCGFX_U16("graphics/battle_anims
 
 const u16 gBattleAnimBgPalette_PsychicNew[] = INCGFX_U16("graphics/battle_anims/backgrounds/psychic_new.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_ShatteredPsyche[] = INCGFX_U32("graphics/battle_anims/backgrounds/shattered_psyche.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_ShatteredPsyche[] = INCGFX_U32("graphics/battle_anims/backgrounds/shattered_psyche.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_ShatteredPsyche[] = INCGFX_U16("graphics/battle_anims/backgrounds/shattered_psyche.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_ShatteredPsyche[] = INCGFX_U32("graphics/battle_anims/backgrounds/shattered_psyche.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_RockField[] = INCGFX_U32("graphics/battle_anims/backgrounds/rock_field.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_RockField[] = INCGFX_U32("graphics/battle_anims/backgrounds/rock_field.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_RockDay[] = INCGFX_U16("graphics/battle_anims/backgrounds/rock_day.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_RockField[] = INCGFX_U32("graphics/battle_anims/backgrounds/rock_field.bin", ".smolTM");
 
@@ -1591,13 +1599,13 @@ const u32 gBattleAnimBgImage_SnuggleForever[] = INCGFX_U32("graphics/battle_anim
 const u16 gBattleAnimBgPalette_SnuggleForever[] = INCGFX_U16("graphics/battle_anims/backgrounds/snuggle_forever.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_SnuggleForever[] = INCGFX_U32("graphics/battle_anims/backgrounds/snuggle_forever.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_SoulStealing7StarStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/soulstealing_7star_strike.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_SoulStealing7StarStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/soulstealing_7star_strike.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_SoulStealing7StarStrike[] = INCGFX_U16("graphics/battle_anims/backgrounds/soulstealing_7star_strike.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_SoulStealing7StarStrike[] = INCGFX_U32("graphics/battle_anims/backgrounds/soulstealing_7star_strike.bin", ".smolTM");
 
 const u16 gBattleAnimBgPalette_TectonicRage[] = INCGFX_U16("graphics/battle_anims/backgrounds/tectonic_rage.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_TrickRoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/trick_room.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_TrickRoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/trick_room.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_TrickRoom[] = INCGFX_U16("graphics/battle_anims/backgrounds/trick_room.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_TrickRoom[] = INCGFX_U32("graphics/battle_anims/backgrounds/trick_room.bin", ".smolTM");
 
@@ -1605,11 +1613,11 @@ const u16 gBattleAnimBgPalette_MagicRoom[] = INCGFX_U16("graphics/battle_anims/b
 
 const u16 gBattleAnimBgPalette_WonderRoom[] = INCGFX_U16("graphics/battle_anims/backgrounds/wonder_room.pal", ".gbapal");
 
-const u32 gBattleAnimBgImage_TwinkleTackle[] = INCGFX_U32("graphics/battle_anims/backgrounds/twinkle_tackle.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_TwinkleTackle[] = INCGFX_U32("graphics/battle_anims/backgrounds/twinkle_tackle.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_TwinkleTackle[] = INCGFX_U16("graphics/battle_anims/backgrounds/twinkle_tackle.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_TwinkleTackle[] = INCGFX_U32("graphics/battle_anims/backgrounds/twinkle_tackle.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_WaterPulse[] = INCGFX_U32("graphics/battle_anims/backgrounds/water_pulse.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_WaterPulse[] = INCGFX_U32("graphics/battle_anims/backgrounds/water_pulse.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_WaterPulse[] = INCGFX_U16("graphics/battle_anims/backgrounds/water_pulse.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_WaterPulse[] = INCGFX_U32("graphics/battle_anims/backgrounds/water_pulse.bin", ".smolTM");
 
@@ -1624,7 +1632,7 @@ const u32 gBattleAnimBgImage_ZMoveActivate[] = INCGFX_U32("graphics/battle_anims
 const u16 gBattleAnimBgPalette_ZMoveActivate[] = INCGFX_U16("graphics/battle_anims/backgrounds/zmove_activate.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_ZMoveActivate[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_activate.bin", ".smolTM");
 
-const u32 gBattleAnimBgImage_ZMoveMountain[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_mountain.png", ".4bpp.smol");
+const u32 gBattleAnimBgImage_ZMoveMountain[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_mountain.png", ".4bpp.lz");
 const u16 gBattleAnimBgPalette_ZMoveMountain[] = INCGFX_U16("graphics/battle_anims/backgrounds/zmove_mountain.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_ZMoveMountain[] = INCGFX_U32("graphics/battle_anims/backgrounds/zmove_mountain.bin", ".smolTM");
 

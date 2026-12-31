@@ -1,0 +1,69 @@
+# The move backgrounds whose bottom rows were backfilled (jade/tools/move_bg_kit.py, user 2026-12-31). Boot: holiday.
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 30 8 B
+1450 dump base
+1500 c { extern void LoadMoveBg(u16); LoadMoveBg(28); }
+1510 dump bg28
+1514 c { extern void LoadMoveBg(u16); LoadMoveBg(29); }
+1524 dump bg29
+1528 c { extern void LoadMoveBg(u16); LoadMoveBg(31); }
+1538 dump bg31
+1542 c { extern void LoadMoveBg(u16); LoadMoveBg(32); }
+1552 dump bg32
+1556 c { extern void LoadMoveBg(u16); LoadMoveBg(33); }
+1566 dump bg33
+1570 c { extern void LoadMoveBg(u16); LoadMoveBg(34); }
+1580 dump bg34
+1584 c { extern void LoadMoveBg(u16); LoadMoveBg(36); }
+1594 dump bg36
+1598 c { extern void LoadMoveBg(u16); LoadMoveBg(44); }
+1608 dump bg44
+1612 c { extern void LoadMoveBg(u16); LoadMoveBg(49); }
+1622 dump bg49
+1626 c { extern void LoadMoveBg(u16); LoadMoveBg(50); }
+1636 dump bg50
+1640 c { extern void LoadMoveBg(u16); LoadMoveBg(51); }
+1650 dump bg51
+1654 c { extern void LoadMoveBg(u16); LoadMoveBg(52); }
+1664 dump bg52
+1668 c { extern void LoadMoveBg(u16); LoadMoveBg(53); }
+1678 dump bg53
+1682 c { extern void LoadMoveBg(u16); LoadMoveBg(55); }
+1692 dump bg55
+1696 c { extern void LoadMoveBg(u16); LoadMoveBg(58); }
+1706 dump bg58
+1710 c { extern void LoadMoveBg(u16); LoadMoveBg(59); }
+1720 dump bg59
+1724 c { extern void LoadMoveBg(u16); LoadMoveBg(60); }
+1734 dump bg60
+1738 c { extern void LoadMoveBg(u16); LoadMoveBg(61); }
+1748 dump bg61
+1752 c { extern void LoadMoveBg(u16); LoadMoveBg(62); }
+1762 dump bg62
+1766 c { extern void LoadMoveBg(u16); LoadMoveBg(63); }
+1776 dump bg63
+1780 c { extern void LoadMoveBg(u16); LoadMoveBg(64); }
+1790 dump bg64
+1794 c { extern void LoadMoveBg(u16); LoadMoveBg(65); }
+1804 dump bg65
+1808 c { extern void LoadMoveBg(u16); LoadMoveBg(66); }
+1818 dump bg66
+1822 c { extern void LoadMoveBg(u16); LoadMoveBg(67); }
+1832 dump bg67
+1836 c { extern void LoadMoveBg(u16); LoadMoveBg(68); }
+1846 dump bg68
+1850 c { extern void LoadMoveBg(u16); LoadMoveBg(69); }
+1860 dump bg69
+1864 c { extern void LoadMoveBg(u16); LoadMoveBg(70); }
+1874 dump bg70
+1878 c { extern void LoadMoveBg(u16); LoadMoveBg(75); }
+1888 dump bg75
+1892 c { extern void LoadMoveBg(u16); LoadMoveBg(76); }
+1902 dump bg76
+1906 c { extern void LoadMoveBg(u16); LoadMoveBg(77); }
+1916 dump bg77
+1920 c { extern void LoadMoveBg(u16); LoadMoveBg(80); }
+1930 dump bg80
+1944 exit

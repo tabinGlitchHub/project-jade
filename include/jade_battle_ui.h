@@ -22,6 +22,7 @@ enum
 
 bool32 JadeBattleUi_IsOn(void);
 void JadeBattleUi_LowerPlayerPlatform(void); // after a battle background's tilemap is loaded to BG3
+void JadeBattleUi_FillMoveBg(u32 bgId, u32 tilemapRows); // after a move/terrain background's tilemap is loaded to BG3
 const u32 *JadeBattleUi_GetTextboxTilemap(void);
 
 // The command stack (B_WIN_ACTION_MENU): drawn instead of Emerald's 2x2 menu text, its cursor is the chosen button.

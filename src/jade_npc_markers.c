@@ -34,7 +34,9 @@ struct JadeNpcMarker
 
 #define TAG_JADE_NPC_MARKER 0x4A4E
 #define SLOTS_PER_FRAME     2
-#define HEAD_GAP            7   // the bubble's centre this far above the top of the person's sprite
+// The bubble's centre this far below the top of the person's 32-px frame (user, 2026-12-31: it floated too far up):
+// people's heads start about 11 px down their frame, so the tail ends a pixel above the head (the bob lifts it 2 more)
+#define BELOW_FRAME_TOP     5
 
 #define sObjectId  data[0]
 #define sLocalId   data[1]
@@ -111,7 +113,7 @@ static void PlaceBubble(struct Sprite *sprite, const struct ObjectEvent *obj)
     const struct Sprite *body = &gSprites[obj->spriteId];
 
     sprite->x = body->x + body->x2;
-    sprite->y = body->y + body->y2 + body->centerToCornerVecY - HEAD_GAP;
+    sprite->y = body->y + body->y2 + body->centerToCornerVecY + BELOW_FRAME_TOP * (-2 * body->centerToCornerVecY) / 32;
     sprite->y2 = sBob[(sprite->sTimer >> 2) & 15];
     sprite->invisible = obj->invisible || body->invisible;
     sprite->subpriority = 0;

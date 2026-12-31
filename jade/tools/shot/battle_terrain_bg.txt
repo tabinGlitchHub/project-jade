@@ -1,0 +1,15 @@
+# The four terrain backgrounds behind the battle UI: the foe's platform copied under the player (user 2026-12-31). Boot: holiday.
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 30); BattleSetup_StartWildBattle(); }
+1000 repeat 30 8 B
+1450 dump base
+1500 c { extern void LoadMoveBg(u16); LoadMoveBg(45); }
+1510 dump t45
+1514 c { extern void LoadMoveBg(u16); LoadMoveBg(46); }
+1524 dump t46
+1528 c { extern void LoadMoveBg(u16); LoadMoveBg(47); }
+1538 dump t47
+1542 c { extern void LoadMoveBg(u16); LoadMoveBg(48); }
+1552 dump t48
+1556 exit

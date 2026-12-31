@@ -4,6 +4,55 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.6.5 (2026-12-31)
+
+- Inferno Overdrive's background reaches the bottom of the screen: all 21 backfilled move backgrounds are in. The
+  returned fire was redrawn rather than continued and broke at the old line, so its first 16 rows are stitched from
+  the picture's own texture. (G29-l)
+
+## 0.6.4 (2026-12-31)
+
+- Shattered Psyche's background reaches the bottom of the screen too (the user's backfilled picture, watermark
+  removed). Inferno Overdrive is the last one still to come. (G29-l)
+
+## 0.6.3 (2026-12-31)
+
+- 31 move backgrounds no longer turn black below the old text box line: their bottoms are the user's backfilled
+  pictures (19 of 21; Inferno Overdrive and Shattered Psyche are still to come), watermark removed, fitted to the
+  original art and reduced to each picture's colours. Hydro Cannon / Hyper Beam's second screen continues its own
+  stripes. Spacial Rend and the player's side of Giga Impact got their own copies of the art so every fill fits in
+  the 512 tiles; Soulstealing 7-Star Strike's fill reuses its closest tiles for about a fifth of its pixels. The filled
+  pictures are stored LZ77-compressed: smol's heap buffer for Spacial Rend's 512 tiles (~14.7 KB) froze the battle. (G29-l)
+
+## 0.6.2 (2026-12-31)
+
+- Electric, Grassy, Misty and Psychic Terrain's backgrounds no longer turn black below the old text box line: the
+  player's Pokémon stands on a copy of the foe's platform, as low as on the normal backgrounds. (G29-l)
+- `jade/tools/move_bg_kit.py` packs the 21 other move backgrounds that end at the old line, for their bottoms to be
+  drawn. (G29-l)
+
+## 0.6.1 (2026-12-31)
+
+- No more crash when a route has many people in view (Route 116 by Rusturf Tunnel: "TOO MANY OBJECT EVENTS EXIST"):
+  a wild Pokémon only appears when an object slot is left over, and the DexNav's Pokémon makes room for itself.
+  People still take a wild Pokémon's place when they walk into view. (S-8)
+
+## 0.6.0 (2026-12-31)
+
+- In the move relearner (party menu > RELEARN), L and R move to the previous / next party member with a move to
+  relearn; back in the party menu the cursor is on the last one shown. Left/right still swap the battle and contest
+  details. (G21-l)
+
+## 0.5.3 (2026-12-31)
+
+- The simulation chamber candidates' battle picture keeps more of the user's art: the chest panel, suit folds and the
+  Poké Ball's band and button now show (the whole 64 px height, colours measured by exact area, small contrasting
+  details kept). (G34)
+
+## 0.5.2 (2026-12-31)
+
+- The quest and gift bubbles sit just above people's heads (they floated about 13 px too high). (G19-u)
+
 ## 0.5.1 (2026-12-31)
 
 - The title screen no longer has the debug shortcut (SELECT started a quick new game, with a small marker in the

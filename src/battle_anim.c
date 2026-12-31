@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "jade_battle_ui.h"
 #include "jade_size.h"
 #include "battle_anim_scripts.h"
 #include "battle_controllers.h"
@@ -1794,6 +1795,8 @@ void LoadMoveBg(u16 bgId)
     {
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
+        // Project Jade: rows 14-19 show under the shorter battle UI
+        JadeBattleUi_FillMoveBg(bgId, GetDecompressedDataSize(gBattleAnimBackgroundTable[bgId].tilemap) / (32 * 2));
         LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
     }
 }

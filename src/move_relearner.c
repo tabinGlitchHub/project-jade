@@ -565,6 +565,7 @@ static void Task_MoveRelearner_Quit(u8 taskId)
 
     if (gRelearnMode == RELEARN_MODE_PARTY_MENU)
     {
+        gPartyMenu.slotId = gTasks[taskId].tPartyIndex; // Project Jade (G21-l): the cursor on the last one shown
         SetMainCallback2(CB2_JadeReturnToPartyMenu); // Project Jade (G21-k)
     }
     else if (gInitialSummaryScreenCallback != NULL)
@@ -639,15 +640,68 @@ static bool32 UpdateMoveRelearnerState(void)
     return FALSE;
 }
 
+// Project Jade (G21-l): L and R move to the previous / next party member with a move to relearn, from the party menu's
+// RELEARN and the summary screen. Not for a script's relearner (it teaches the one Pokémon it was given). With the
+// L=A button mode, L stays A. Left/right still switch between the battle and contest details.
+static s32 JadeRelearner_GetLRDelta(void)
+{
+    if (gRelearnMode == RELEARN_MODE_SCRIPT || gSpecialVar_0x8004 >= PARTY_SIZE)
+        return 0;
+    if (JOY_NEW(R_BUTTON))
+        return 1;
+    if (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
+        return -1;
+    return 0;
+}
+
+static void JadeRelearner_SwitchMon(u8 taskId, s32 delta)
+{
+    s32 count = gPartiesCount[B_TRAINER_PLAYER];
+    s32 slot = gTasks[taskId].tPartyIndex;
+
+    for (s32 i = 1; i < count; i++)
+    {
+        s32 next = (slot + delta * i) % count;
+        if (next < 0)
+            next += count;
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][next];
+        enum MoveRelearnerStates state = JadeParty_GetRelearnState(mon);
+        if (state == MOVE_RELEARNER_COUNT)
+            continue;
+        if (CanBoxMonRelearnMoves(&mon->box, gMoveRelearnerState))
+            state = gMoveRelearnerState; // stay on the same list (level-up, egg, TM, tutor) when it has moves
+        PlaySE(SE_SELECT);
+        gMoveRelearnerState = state;
+        gTasks[taskId].tPartyIndex = next;
+        gSpecialVar_0x8004 = next;
+        sMoveRelearnerScrollState.listOffset = 0;
+        sMoveRelearnerScrollState.listRow = 0;
+        StoreMoveText();
+        RemoveScrollArrows();
+        RedrawMoveList();
+        MoveRelearnerShowHideHearts(GetCurrentSelectedMove());
+        if (B_SHOW_CATEGORY_ICON == TRUE)
+            MoveRelearnerShowHideCategoryIcon(GetCurrentSelectedMove());
+        AddScrollArrows();
+        return;
+    }
+    PlaySE(SE_FAILURE);
+}
+
 static void Task_MoveRelearner_HandleInput(u8 taskId)
 {
     s32 itemId = ListMenu_ProcessInput(sMoveRelearnerStruct->moveListMenuTask);
+    s32 delta;
     ListMenuGetScrollAndRow(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerScrollState.listOffset, &sMoveRelearnerScrollState.listRow);
 
     switch (itemId)
     {
     case LIST_NOTHING_CHOSEN:
-        if (JOY_NEW(SELECT_BUTTON) && gRelearnMode != RELEARN_MODE_SCRIPT)
+        if ((delta = JadeRelearner_GetLRDelta()) != 0)
+        {
+            JadeRelearner_SwitchMon(taskId, delta);
+        }
+        else if (JOY_NEW(SELECT_BUTTON) && gRelearnMode != RELEARN_MODE_SCRIPT)
         {
             if (UpdateMoveRelearnerState())
             {

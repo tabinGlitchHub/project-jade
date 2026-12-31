@@ -1,0 +1,49 @@
+# Surf used for real, dense frames (does the wave show under the shorter battle UI?). Boot: holiday.
+wait none
+150 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); gSaveBlock2Ptr->optionsDayTint = 2; gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; gSaveBlock2Ptr->jadeSeasonBase = 2; SetWarpDestination(MAP_GROUP(MAP_ROUTE102), MAP_NUM(MAP_ROUTE102), WARP_ID_NONE, 38, 12); DoWarp(); }
+600 c { u16 mv[4] = {57, 330, 114, 250}; u8 pp = 20; for (u32 i = 0; i < 4; i++) { SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1 + i, &mv[i]); SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_PP1 + i, &pp); } u16 spe = 999; SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPEED, &spe); }
+640 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_SKARMORY, 45); BattleSetup_StartWildBattle(); }
+1000 repeat 30 8 B
+1400 key A
+1460 key A
+1462 dump s000
+1465 dump s001
+1468 dump s002
+1471 dump s003
+1474 dump s004
+1477 dump s005
+1480 dump s006
+1483 dump s007
+1486 dump s008
+1489 dump s009
+1492 dump s010
+1495 dump s011
+1498 dump s012
+1501 dump s013
+1504 dump s014
+1507 dump s015
+1510 dump s016
+1513 dump s017
+1516 dump s018
+1519 dump s019
+1522 dump s020
+1525 dump s021
+1528 dump s022
+1531 dump s023
+1534 dump s024
+1537 dump s025
+1540 dump s026
+1543 dump s027
+1546 dump s028
+1549 dump s029
+1552 dump s030
+1555 dump s031
+1558 dump s032
+1561 dump s033
+1564 dump s034
+1567 dump s035
+1570 dump s036
+1573 dump s037
+1576 dump s038
+1579 dump s039
+1600 exit

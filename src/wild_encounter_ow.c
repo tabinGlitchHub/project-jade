@@ -251,6 +251,34 @@ const struct FieldEffectInfoOWE gOverworldWildEncounterFieldEffectInfo[] =
 };
 
 
+// Project Jade (user 2026-12-31: "COULD NOT SPAWN GENERATED OVERWORLD ENCOUNTER. TOO MANY OBJECT EVENTS EXIST" on
+// Route 116 by Rusturf Tunnel, 35 people and things on the map): a wild Pokémon spawns only when, after it, an object
+// slot is still free, so the people walking into view keep room. They also take a wild Pokémon's slot when they
+// need one (GetAvailableObjectEventId removes the oldest generated one): the wild ones are the lowest priority.
+#define JADE_OWE_FREE_OBJECTS_KEPT 1
+
+static u32 JadeOWE_CountFreeObjectEvents(void)
+{
+    u32 count = 0;
+
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (!gObjectEvents[i].active)
+            count++;
+    }
+    return count;
+}
+
+static bool32 JadeOWE_HasRoomToSpawn(u32 spawnSlot)
+{
+    u32 free = JadeOWE_CountFreeObjectEvents();
+    u32 objectEventId = GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(spawnSlot));
+
+    if (objectEventId < OBJECT_EVENTS_COUNT && ShouldDespawnGeneratedForNewOWE(&gObjectEvents[objectEventId]))
+        free++; // a replacement: the old Pokémon's slot is freed first
+    return free > JADE_OWE_FREE_OBJECTS_KEPT;
+}
+
 void UpdateOverworldWildEncounter(void)
 {
     //Check if possible to spawn.
@@ -306,6 +334,7 @@ void UpdateOverworldWildEncounter(void)
     u32 spawnSlot = GetNextOWESpawnSlot();
     s32 x, y;
     if (spawnSlot == OWE_INVALID_SPAWN_SLOT
+     || !JadeOWE_HasRoomToSpawn(spawnSlot) // Project Jade: never more objects than the 16 slots allow
      || (shouldSpawnWaterMons && AreLegendariesInSootopolisPreventingEncounters())
      || !TrySelectTileForOWE(&x, &y))
     {
@@ -349,7 +378,8 @@ void UpdateOverworldWildEncounter(void)
         RemoveObjectEvent(owe);
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
 
-    assertf(objectEventId < OBJECT_EVENTS_COUNT, "could not spawn generated overworld encounter. too many object events exist")
+    // Project Jade: JadeOWE_HasRoomToSpawn makes this rare; when it still happens, no spawn (this build shows asserts)
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
     {
         SetMinimumOWESpawnTimer();
         return;
@@ -2009,6 +2039,13 @@ u32 OWE_SpawnDexNavTarget(enum Species species, u32 level, bool32 isShiny, bool3
         .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
     };
 
+    // Project Jade: the searched Pokémon matters more than a generated one. Its spawn slot may still hold the oldest
+    // one (all four out): that one goes first; and with no free object slot, the oldest generated one makes way.
+    objectEventId = GetObjectEventIdByLocalId(info.localId);
+    if (objectEventId < OBJECT_EVENTS_COUNT)
+        RemoveObjectEvent(&gObjectEvents[objectEventId]);
+    else if (JadeOWE_CountFreeObjectEvents() == 0 && RemoveOldestGeneratedOWE() >= OBJECT_EVENTS_COUNT)
+        return LOCALID_NONE;
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
     if (objectEventId >= OBJECT_EVENTS_COUNT)
         return LOCALID_NONE;

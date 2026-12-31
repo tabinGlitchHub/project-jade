@@ -1,0 +1,24 @@
+# G21-l (user 2026-12-31): L/R in the relearner move to the previous / next party member with a move to relearn; giving
+# up returns to the party menu with the cursor on the last one shown. Boot: bag (a varied party at Lv30).
+wait none
+100 c { extern void CB2_PartyMenuFromStartMenu(void); gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; CleanupOverworldWindowsAndTilemaps(); SetMainCallback2(CB2_PartyMenuFromStartMenu); }
+200 key A
+240 dump l1_actions
+250 key DPAD_DOWN
+280 key A
+420 dump l2_first
+430 key R
+470 dump l3_r
+480 key R
+520 dump l4_rr
+530 key L
+570 dump l5_l
+580 key L
+620 dump l6_ll
+630 key L
+670 dump l7_wrap
+680 key B
+720 dump l8_giveup
+730 key A
+870 dump l9_party
+880 exit

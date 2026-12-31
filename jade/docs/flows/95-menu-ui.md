@@ -68,7 +68,7 @@ flowchart TD
     PM["party menu > a Pokémon"] --> EV{"can evolve now?"}
     EV -->|"yes"| OPT["EVOLVE under SUMMARY"] --> SCENE["evolution scene (B still cancels)"] --> BACK["back to the party menu"]
     PM --> RL{"a move to relearn? (G21-k)"}
-    RL -->|"yes"| RLO["RELEARN after SUMMARY / EVOLVE"] --> RLS["the relearner (SELECT: level-up, egg, TM, tutor)"] --> BACK
+    RL -->|"yes"| RLO["RELEARN after SUMMARY / EVOLVE"] --> RLS["the relearner (SELECT: level-up, egg, TM, tutor;<br/>L/R: previous/next party member with moves, G21-l)"] --> BACK
     RC["Rare Candy level-up"] --> MSG["'X can evolve!' in the party menu, no evolution"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class LV,END,Q,QUEUE,NONE,OW,BAN,DROP,PM,EV,OPT,SCENE,BACK,RC,MSG,RL,RLO,RLS done
@@ -88,6 +88,10 @@ flowchart TD
 - **RELEARN** (G21-k, 2026-12-31): moved here from the summary screen's START prompt (now off). `CursorCb_Relearn` sets
   `RELEARN_MODE_PARTY_MENU`; `Task_MoveRelearner_Quit` then goes to `CB2_JadeReturnToPartyMenu` (also EVOLVE's way back).
   Capture `party_relearn.txt` (boot `bag`).
+  **L/R** (G21-l, 2026-12-31) move to the previous / next party member with a move to relearn (`JadeRelearner_SwitchMon`,
+  skipping eggs and ones with none; same list if it has moves, else its first), and the party cursor returns on the last one
+  shown. Not for a script's relearner (one given Pokémon); with the L=A button mode only R works. Left/right still swap
+  the battle/contest details (they shared L/R before).
 
 ```mermaid
 flowchart LR
@@ -471,6 +475,17 @@ flowchart TD
   to each of the four rows, 136x56 each).
 - The player's side is 12 px lower (G29-c): `GetBattlerCoords` and the trainer's back sprite; BG3's rows 11-13 move down a tile,
   row 15 is row 13 flipped and rows 16-19 are ground (`JadeBattleUi_LowerPlayerPlatform`).
+- Move and terrain backgrounds (`LoadMoveBg`, G29-l) were drawn for the old box too: rows 0-13 only. The four terrains get
+  the foe's whole platform (rows 4-9, cols 14-29) copied under the player at rows 11-16, cols 0-15, and plain rows below
+  (`JadeBattleUi_FillMoveBg`). The 31 other affected backgrounds (21 pictures) got their bottom rows from the user's
+  AI-backfilled pictures: `jade/tools/move_bg_kit.py pack` (out/move_bg_kit.zip, the part to fill in magenta), `fix RAW_DIR`
+  (fits each returned picture to the original's top, removes the generator's sparkle, keeps the top's colours; writes
+  `jade/art/move_bg_fill/*.png`, the source to touch up), `apply` (new tiles into the art's unused slots and new rows,
+  rows 14-19 into the tilemap, at most 512 tiles: BG0's map starts at 0xC000). Spacial Rend has its own tilemaps and both
+  player sides their own art copies. The filled pictures are `.4bpp.lz` in `src/graphics.c`, not `.4bpp.smol`: smol allocates
+  its symbol buffer on the heap (Spacial Rend player's ~14.7 KB failed in battle: crash screen); LZ77 needs none. All 21 are in (v0.6.5). Inferno Overdrive is in `STITCH`: the returned fire was redrawn, not continued, so the strip's first
+  16 rows are rebuilt block by block from the picture's own texture (`stitch_seam`).
+  Captures: `battle_anim_bgs.txt` (all of them), `battle_anim_bgs_fill.txt` (the filled ones), `battle_terrain_bg.txt`.
 - The stacks are drawn into windows, so they show and hide with their pages: the command stack in `B_WIN_ACTION_MENU`
   (cols 21-29 of rows 33-39, BG palette 13), the moves in `B_WIN_JADE_MOVES` (cols 17-29 of rows 53-59, palette 14), the move page's
   bar in `B_WIN_JADE_MOVE_BAR` (cols 0-16, palette 0; "Super effective" uses palette 0's unused colour 8, yellow).
