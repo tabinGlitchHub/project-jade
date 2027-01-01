@@ -311,7 +311,7 @@
 #define B_VAR_NO_BAG_USE         VAR_JADE_NO_BAG_USE // Project Jade (G10-e): the Slateport pier Tentacool. If set to 1, the ability to use the Bag is disabled in Trainer battles. If set to 2, it is also disabled in wild battles.
 
 // Sky Battles
-#define B_FLAG_SKY_BATTLE                 0     // If this flag has a value, the player will be able to engage in scripted Sky Battles.
+#define B_FLAG_SKY_BATTLE                 0     // If this flag has a value, the player will be able to engage in scripted Sky Battles. Project Jade (G13-o): left 0; the battles started while soaring are Sky Battles by JadeSoar_IsSkyBattle, and Sky Trainers set their own party aside (src/jade_sky_trainers.c)
 #define B_VAR_SKY_BATTLE                  0     // If this var has a value, the game will remember the positions of Pokémon used in Sky Battles.
 #define B_SKY_BATTLE_STRICT_ELIGIBILITY   FALSE // If TRUE, Sky Battles will use the eligibility from X and Y. If FALSE, all Flying-types and Pokémon with Levitate are allowed.
 

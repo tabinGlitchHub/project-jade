@@ -69,6 +69,7 @@
 #include "jade_difficulty.h"
 #include "jade_park.h"
 #include "jade_soar.h"
+#include "jade_sky_trainers.h"
 #include "jade_theta.h"
 
 enum TransitionType
@@ -893,8 +894,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     if (JadeTheta_IsDeoxysBattle() || JadeSim_IsActive())
         return BATTLE_ENVIRONMENT_SPACE; // Project Jade (G10-k, T7): the Earth below; G34: the simulation chamber
-    if (JadeSoar_IsBirdBattle())
-        return BATTLE_ENVIRONMENT_RAYQUAZA; // Project Jade (G19-r): in the open sky (graphics/battle_environment/sky, as for Rayquaza)
+    if (JadeSoar_IsSkyBattle())
+        return BATTLE_ENVIRONMENT_RAYQUAZA; // Project Jade (G19-r, G13-o): in the open sky (graphics/battle_environment/sky, as for Rayquaza)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE120_GREAT_TREE)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE120_GREAT_TREE))
         return BATTLE_ENVIRONMENT_LONG_GRASS; // Project Jade (G19-b): inside the great tree, not a building
@@ -2471,6 +2472,11 @@ static void CreateNPCTrainerPartyInner(struct Pokemon *party, u16 trainerNum);
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    if (JadeSky_IsSkyTrainer(trainerNum)) // Project Jade (G13-o): a Sky Trainer's team follows the Badges
+    {
+        JadeSky_BuildParty(party, trainerNum, JadeSky_GetTier());
+        return;
+    }
     CreateNPCTrainerPartyInner(party, trainerNum);
     JadeSteven_SwapLati(party, trainerNum);
 }

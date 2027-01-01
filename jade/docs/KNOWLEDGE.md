@@ -1178,6 +1178,11 @@ Goal 5 uses the cap and the no-bag rule through `src/jade_difficulty.c`, per tie
 - `jade play --clouds` (mode 49, `out/project-jade-clouds.gba`, G13-j): the soar boot's save (Ever Grande, champion, the Eon Flute, every place
   visited) outside a Nuzlocke run with 30 Ultra Balls (`Debug_EventScript_JadeCloudsTest`). Use the Eon Flute: after the season's bird cry
   (if one is out), the first rustling cloud shows up 64 pixels to the right after a second and a half. Captures: `jade/tools/shot/soar_clouds.txt`.
+- `jade play --sky` (mode 54, `out/project-jade-sky.gba`, G13-o): the clouds boot's save; the boot asks whether to leave the Pokémon that fly in
+  the PC (YES: see a Sky Trainer turn you down). Use the Eon Flute: today's two Sky Trainers hover just ahead, 60 px right and 40 px left; fly
+  into one (`JadeSoar_DebugSkySoon`). Captures: `jade/tools/shot/sky_trainers.txt` (a win
+  and the rewards), `sky_refuse.txt` (no flyer), `sky_ride.txt` (the two turning round on their aces). Their rides are tuned in
+  `jade.py surfedit --sky` and baked by `jade/tools/sky_mounts.py --apply` (flow 60).
 - `jade play --mirage` (mode 51, `out/project-jade-mirage.gba`, G13-f): the clouds boot's save at Ever Grande; the boot asks which type's Mirage spot
   is out today (the one of each type nearest Ever Grande: the island east of Shoal Cave, the forest east of Mossdeep, the mountain or the cave
   south-east, `Debug_EventScript_JadeMirageTest`). Captures: `jade/tools/shot/mirage.txt` (the cave and the mountain flown to and landed on, then each map).

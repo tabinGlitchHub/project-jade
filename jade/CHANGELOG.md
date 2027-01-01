@@ -4,6 +4,23 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.8.0 (2027-01-01)
+
+- Sky Trainers while soaring (G13-o, user: "draft sky trainers as soaring encounters"). Two of the five Sky Trainers
+  are out each day, each hovering by a route's marker; fly into one to battle (they never come to you). Their battles are Sky Battles: only your Flying-type and Levitate Pokémon take part (the
+  rest wait and come back after, whatever happens), and a trainer won't battle you at all without one. Their teams grow
+  with your Badges (2 Pokémon at Lv30-32 up to 5 Badges, then 3, 3, 4, and 5 at Lv58-60 after the Hall of Fame), each
+  Pokémon evolved as far as its level allows. Each gives Feathers and a Gem once a day. In battle they use the user's
+  new male and female Sky Trainer sprites. On the soaring screen each stands on their ace (as it is at your Badge
+  count), flapping, in Emerald's Cooltrainer sprites recoloured to their battle outfits; facing down the ace is in
+  front of them, otherwise they are (as on the Surf mounts).
+- `jade.py surfedit --sky` (or the editor's /sky page): place each trainer on their ace per direction and touch up the
+  ace's pixels (two wing frames per direction); "Save and apply" writes the sprites, then build.
+- Every battle begun while soaring (the rustling clouds, the legendary birds, Ho-Oh, the Sky Trainers) follows the Sky
+  Battle move rules: moves that need the ground (Earthquake, Dig, Spikes...) fail, and terrains can't be set. Any
+  Pokémon may still battle in the wild ones.
+- `jade.py play --sky`: soaring with the day's two Sky Trainers just ahead.
+
 ## 0.7.1 (2026-12-31)
 
 - Smoother battles (S-12, user: "look for lag and performance improvements on battle screen both wild and

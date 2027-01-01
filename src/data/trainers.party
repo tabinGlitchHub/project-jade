@@ -77555,3 +77555,78 @@ Ability: Natural Cure
 - Psychic
 - Thunderbolt
 - Recover
+
+=== TRAINER_JADE_SKY_KAI ===
+Name: KAI
+Class: Sky Trainer
+Pic: Sky Trainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G13-o): a Sky Trainer met while soaring. This team is only a stand-in: src/jade_sky_trainers.c builds
+   the real one at battle time from src/data/jade_sky_trainers.h, by the Badges. */
+
+Starly
+Level: 32
+
+=== TRAINER_JADE_SKY_MIRA ===
+Name: MIRA
+Class: Sky Trainer
+Pic: Sky Trainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G13-o): a Sky Trainer met while soaring. This team is only a stand-in: src/jade_sky_trainers.c builds
+   the real one at battle time from src/data/jade_sky_trainers.h, by the Badges. */
+
+Swablu
+Level: 32
+
+=== TRAINER_JADE_SKY_ROOK ===
+Name: ROOK
+Class: Sky Trainer
+Pic: Sky Trainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G13-o): a Sky Trainer met while soaring. This team is only a stand-in: src/jade_sky_trainers.c builds
+   the real one at battle time from src/data/jade_sky_trainers.h, by the Badges. */
+
+Murkrow
+Level: 32
+
+=== TRAINER_JADE_SKY_MARINA ===
+Name: MARINA
+Class: Sky Trainer
+Pic: Sky Trainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G13-o): a Sky Trainer met while soaring. This team is only a stand-in: src/jade_sky_trainers.c builds
+   the real one at battle time from src/data/jade_sky_trainers.h, by the Badges. */
+
+Mantyke
+Level: 32
+
+=== TRAINER_JADE_SKY_ESME ===
+Name: ESME
+Class: Sky Trainer
+Pic: Sky Trainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G13-o): a Sky Trainer met while soaring. This team is only a stand-in: src/jade_sky_trainers.c builds
+   the real one at battle time from src/data/jade_sky_trainers.h, by the Badges. */
+
+Misdreavus
+Level: 32

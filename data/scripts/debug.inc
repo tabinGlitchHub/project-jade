@@ -1367,6 +1367,24 @@ Debug_EventScript_JadeCloudsTest::
 	release
 	end
 
+@ Project Jade (G13-o): `jade.py play --sky`. The clouds boot's save; soaring, today's two Sky Trainers are just
+@ ahead, one on the right and one on the left: fly into one. The boot asks
+@ whether to leave the flyers in the PC, to see a Sky Trainer turn the player down.
+Debug_EventScript_JadeSkyTest::
+	call Debug_EventScript_JadeChampionTest_Setup
+	call Debug_EventScript_JadeSoarTest_Setup
+	clearflag FLAG_JADE_NUZLOCKE
+	callnative JadeSoar_DebugSkySoon
+	msgbox Debug_Text_JadeSkyGrounded, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Debug_EventScript_JadeSkyDone
+	callnative JadeSky_DebugGroundParty
+Debug_EventScript_JadeSkyDone::
+	release
+	end
+
+Debug_Text_JadeSkyGrounded:
+	.string "Leave the POKéMON that fly\nin the PC?$"
+
 @ Project Jade (G13-f): `jade.py play --mirage`. The clouds boot's save; the boot asks which type's Mirage spot is out today
 @ (the one nearest Ever Grande of each type). Soar to it, land, and meet its Pokémon at the champion's levels.
 Debug_EventScript_JadeMirageTest::

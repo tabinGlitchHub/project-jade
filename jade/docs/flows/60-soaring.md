@@ -290,6 +290,39 @@ flowchart TD
     class FL,SP,GO,GU,BT,LV,NZ,AIR,WO,MV done
 ```
 
+**Sky Trainers** (G13-o): `src/jade_sky_trainers.c`, their draft `src/data/jade_sky_trainers.h`, `src/jade_soar.c`,
+`test/jade_sky_trainers.c`, `test/battle/jade_sky_battle.c`, `play --sky`, captures `jade/tools/shot/sky_trainers.txt`
+(a win) and `sky_refuse.txt` (no flyer).
+
+```mermaid
+flowchart TD
+    UP["Soaring screen opens"] --> DAY["Today's 2 of the 5 (the day and the Trainer ID):<br/>each by a route's marker, 36 px off, hovering;<br/>they never come to the rider; beaten today: not there"]
+    DAY --> W{"The rider flies into one"}
+    W --> TALK{"A Flying-type or Levitate Pokémon<br/>in the party, able to fight?"}
+    TALK -->|"no"| NO["'Come back with one that can fly.'<br/>not again until the rider has flown off"]
+    TALK -->|"yes"| LINE["Its line, fade, trainer battle on the sky background"]
+    LINE --> PARTY["Only the flyers go in (the rest kept in the save block's party copy)"]
+    PARTY --> BT["Sky Battle: ground moves fail.<br/>Team by Badges: 2 at Lv30-32 ... 5 at Lv58-60 after the Hall of Fame,<br/>each the stage its level reached, last 4 level-up moves that work in the sky"]
+    BT --> BACK["Everyone back to their own slot (by personality)"]
+    BACK -->|"won"| REW["Back in the air: Feathers (2-5) and its Gem (1-2);<br/>beaten for the day (FLAG_DAILY_JADE_SKY_n)"]
+    BACK -->|"lost"| WO["Whiteout"]
+    WILD["Birds, clouds, Ho-Oh"] --> SKY["Sky Battle move rules too, any Pokémon may fight"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class UP,DAY,W,TALK,NO,LINE,PARTY,BT,BACK,REW,WO,WILD,SKY done
+```
+
+In battle they use the user's two Sky Trainer sprites (`graphics/trainers/front_pics/sky_trainer_[mf].png`, made by
+`jade/art/drafts/sky/sky_trainer_pics.py`). On the soaring screen each stands on their ace (the stage the Badges' level
+reaches), in Emerald's Cooltrainer sprites (MAN_3, WOMAN_5) recoloured to their battle outfits:
+
+- the rides: `jade/tools/sky_mounts.py --apply` bakes `graphics/jade_soar/sky_mounts/<species>.png` (eight 32x32 frames: down,
+  up, left, right, two wing frames each, in the ace's overworld palette) and `src/data/jade_sky_mounts.h` (where the trainer's
+  16x32 frame stands in the ace's per direction, and the two recoloured palettes);
+- hand edits: `jade.py surfedit --sky` (the editor's /sky page) saves `jade/input/sky_edits.json`; "Save and apply" runs the bake,
+  then build;
+- layering as the Surf mounts: facing down the ace is in front of the trainer, otherwise the trainer is in front;
+- capture: `jade/tools/shot/sky_ride.txt` (boot `sky`: the day's two turning round on their aces).
+
 **The Guardian of the Seas** (G19-s, G19-k §7d): `src/jade_lugia.c`, `data/maps/Underwater_Route126/scripts.inc`, `test/jade_lugia.c`, `play --lugia`.
 
 ```mermaid

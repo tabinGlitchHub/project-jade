@@ -1,0 +1,29 @@
+# Sky Trainers' rides (G13-o): today's two on their aces, turning round over a few seconds (the Surf rule: the ace in
+# front facing down, the trainer in front otherwise). Boot: sky (answer NO).
+wait none
+60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+250 key A
+270 key B
+290 key B
+310 key A
+400 c { extern void JadeSoar_DebugPartnerInParty(void); extern void JadeSoar_StartFromField(void); JadeSoar_DebugPartnerInParty(); JadeSoar_StartFromField(); }
+760 key B
+800 key B
+840 dump r_840
+880 dump r_880
+920 dump r_920
+960 dump r_960
+1000 dump r_1000
+1040 dump r_1040
+1080 dump r_1080
+1120 dump r_1120
+1160 dump r_1160
+1200 dump r_1200
+1240 dump r_1240
+1280 dump r_1280
+1320 dump r_1320
+1360 dump r_1360
+1400 dump r_1400
+1440 dump r_1440
+1480 dump r_1480
+1510 exit

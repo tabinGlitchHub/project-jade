@@ -430,6 +430,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
     [TRAINER_CLASS_LOREKEEPER] =           { _("LOREKEEPER"), 50, BALL_ULTRA }, // Project Jade (G10-k)
     [TRAINER_CLASS_CANDIDATE] =            { _("CANDIDATE"), 25, BALL_PREMIER }, // Project Jade (G34)
+    [TRAINER_CLASS_SKY_TRAINER] =          { _("SKY TRAINER"), 15, BALL_ULTRA }, // Project Jade (G13-o)
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

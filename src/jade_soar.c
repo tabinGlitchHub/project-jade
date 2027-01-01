@@ -10,6 +10,7 @@
 #include "jade_journey.h"
 #include "battle.h"
 #include "battle_main.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -25,6 +26,7 @@
 #include "jade_lugia.h"
 #include "jade_mirage.h"
 #include "jade_season.h"
+#include "jade_sky_trainers.h"
 #include "jade_soar.h"
 #include "main.h"
 #include "malloc.h"
@@ -42,6 +44,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "trig.h"
@@ -51,8 +54,10 @@
 #include "constants/items.h"
 #include "constants/jade_soar.h"
 #include "constants/field_effects.h"
+#include "constants/event_objects.h"
 #include "constants/maps.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -226,6 +231,22 @@ extern const u16 gObjectEventPal_May[];
 #define TAG_CLOUD    0x7A16
 #define TAG_MIRAGE   0x7A17
 #define TAG_STREAK   0x7A18
+#define TAG_SKY_M    0x7A1A // G13-o: the Sky Trainers
+#define TAG_SKY_F    0x7A1B
+#define TAG_SKY_PAL  0x7A1C
+#define TAG_SKY_PAL_F 0x7A1E
+#define TAG_SKY_MOUNT 0x7A1F // + slot of the day: the trainer's ace under them (user, 2027-01-01)
+#define TAG_SKY_MOUNT_PAL 0x7A21 // + slot
+// G13-o: Sky Trainers. The day's two hover near a route's marker and wait to be flown into (user, 2027-01-01: "both
+// never approach themselves"). Distances in soaring-map pixels, from the trainer's middle to the rider's.
+#define SKY_HEIGHT         20   // above its shadow
+#define SKY_TOUCH_X        12
+#define SKY_TOUCH_Y        14
+#define SKY_CLEAR          40   // after a refusal: not again until the rider is this far away
+#define SKY_POST_DIST      36   // from the route's marker, so landing there doesn't fly into them
+#define SKY_FRAME_SIZE     (16 * 32 / 2)
+#define SKY_GFX_M          OBJ_EVENT_GFX_MAN_3    // Emerald's Cooltrainers, until the Sky Trainers' own sprites
+#define SKY_GFX_F          OBJ_EVENT_GFX_WOMAN_5
 #define MIRAGE_RADIUS 28 // pixels from the island's middle: over it (7 metatiles, soarmap.py MIRAGE_RADIUS)
 #define SKY_ISLE_SIZE (128 * 128 / 2) // bytes of one season's picture
 
@@ -244,6 +265,9 @@ enum {
     SOAR_BIRD_FADE,
     SOAR_CLOUD_TOUCH,  // G13-j: flew into a rustling cloud: a gust, then the fade to its battle
     SOAR_CLOUD_FADE,
+    SOAR_SKY_TALK,     // G13-o: flown into a Sky Trainer: its line, then the battle or its refusal
+    SOAR_SKY_FADE,
+    SOAR_SKY_REWARD,   // back from the battle: its Feathers and Gem
 };
 
 struct SoarState
@@ -285,6 +309,15 @@ struct SoarState
     u32 birdGfx[6 * 64 * 64 / 8];  // 6 frames: 32x32, or 64x64 for Ho-Oh
     u32 rainbowGfx[64 * 32 / 8];   // G13-m: the rainbow over Mt. Pyre, 64x32 4bpp
     u8 rainbowSpriteId;
+    // G13-o: today's Sky Trainers, by slot of the day
+    struct JadeSkyDay skyDay;
+    s16 skyX[JADE_SKY_PER_DAY], skyY[JADE_SKY_PER_DAY];         // where each hovers (its middle)
+    u8 skyDir[JADE_SKY_PER_DAY];
+    u8 skySpriteIds[JADE_SKY_PER_DAY], skyShadowIds[JADE_SKY_PER_DAY]; // MAX_SPRITES: beaten today
+    u8 skyMountIds[JADE_SKY_PER_DAY];    // their ace under them (MAX_SPRITES: no ride sprite for it)
+    const struct JadeSkyMount *skyMount[JADE_SKY_PER_DAY];
+    bool8 skyClear[JADE_SKY_PER_DAY];    // refused the rider: not again until they have flown off
+    s8 skySlot;                          // the one meeting the rider, or -1
 };
 
 // Where the rider was when a bird's battle began, to put them back in the air afterwards (G19-r).
@@ -294,11 +327,16 @@ static EWRAM_DATA struct {
     u8 dir;
     bool8 resume;
     s8 bird;               // the flyer out on that flight (Ho-Oh's rainbow was used up at take-off)
+    s8 skyReward;          // G13-o: the Sky Trainer just beaten, slot of the day + 1 (its rewards at the fade-in)
 } sSoarResume = {0};
 static EWRAM_DATA u8 sBirdBattle = 0; // the battle's bird + 1, SOAR_BATTLE_CLOUD for a cloud's (G13-j), 0 = none
 static EWRAM_DATA u16 sCloudMapsec = 0; // a cloud battle's Nuzlocke area: the place under the cloud
 static EWRAM_DATA bool8 sCloudSoon = FALSE; // play --clouds: the first cloud comes at once, just ahead
 #define SOAR_BATTLE_CLOUD 0xFF
+#define SOAR_BATTLE_TRAINER 0xFE // G13-o: a Sky Trainer's
+static EWRAM_DATA u8 sSkyBattleSlot = 0;   // its slot of the day
+static EWRAM_DATA u8 sSkyBattleIndex = 0;  // which Sky Trainer
+static EWRAM_DATA bool8 sSkySoon = FALSE;  // play --sky: today's two just ahead
 
 static EWRAM_DATA struct SoarState *sSoar = NULL;
 
@@ -433,6 +471,13 @@ static const struct SpriteTemplate sRiderTemplate =
     .callback = SpriteCallbackDummy,
 };
 
+static const struct OamData sOam16x32 = // G13-o: a Sky Trainer
+{
+    .shape = SPRITE_SHAPE(16x32),
+    .size = SPRITE_SIZE(16x32),
+    .priority = 1,
+};
+
 static const struct OamData sOam16x16 =
 {
     .shape = SPRITE_SHAPE(16x16),
@@ -547,6 +592,67 @@ static const u16 sCloudPalette[16] =
 {
     RGB(0, 0, 0), RGB(31, 31, 31), RGB(28, 29, 31), RGB(24, 26, 29), RGB(20, 22, 26), RGB(14, 16, 21),
 };
+
+// G13-o: the Sky Trainers, for now Emerald's Cooltrainers' overworld pictures (MAN_3, WOMAN_5) (frames: down, up, left;
+// right is left flipped).
+
+static const struct SpriteTemplate sSkyTrainerTemplateM =
+{
+    .tileTag = TAG_SKY_M,
+    .paletteTag = TAG_SKY_PAL,
+    .oam = &sOam16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sSkyTrainerTemplateF =
+{
+    .tileTag = TAG_SKY_F,
+    .paletteTag = TAG_SKY_PAL_F,
+    .oam = &sOam16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Their aces, one per slot of the day.
+static const struct SpriteTemplate sSkyMountTemplates[JADE_SKY_PER_DAY] =
+{
+    {.tileTag = TAG_SKY_MOUNT, .paletteTag = TAG_SKY_MOUNT_PAL, .oam = &sOam32x32, .anims = gDummySpriteAnimTable,
+     .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy},
+    {.tileTag = TAG_SKY_MOUNT + 1, .paletteTag = TAG_SKY_MOUNT_PAL + 1, .oam = &sOam32x32, .anims = gDummySpriteAnimTable,
+     .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy},
+};
+
+// The rides (jade/tools/sky_mounts.py, tuned in `jade.py surfedit`'s /sky page): each ace's eight frames, where its
+// trainer stands per direction, and the trainers' palettes recoloured to their battle sprites.
+struct JadeSkyMount
+{
+    u16 species;
+    const u32 *gfx;         // down, up, left, right; wings up, wings down (32x32 each)
+    const u16 *pal;
+    s8 riderDx[4], riderDy[4]; // the trainer's 16x32 frame's top left in the ace's 32x32 frame (down, up, left, right)
+};
+
+#include "data/jade_sky_mounts.h"
+
+static const struct JadeSkyMount *GetSkyMount(u16 species)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSkyMounts); i++)
+    {
+        if (sJadeSkyMounts[i].species == species)
+            return &sJadeSkyMounts[i];
+    }
+    return NULL;
+}
+
+bool32 JadeSoar_HasSkyMount(u16 species)
+{
+    return GetSkyMount(species) != NULL;
+}
 
 // The bird's shadow: a 14x6 oval in colour 1, two 8x8 tiles, blended with the map (BLDALPHA).
 static const u32 sBirdShadowGfx[2 * 8] =
@@ -1125,6 +1231,13 @@ static u32 GetBirdDir(u32 bird, u16 timer) // 0 down, 1 up, 2 left, 3 right
 
 bool32 JadeSoar_IsBirdBattle(void)
 {
+    return sBirdBattle != 0 && sBirdBattle != SOAR_BATTLE_TRAINER;
+}
+
+// G13-o: every battle begun while soaring is a Sky Battle (the moves that need the ground fail); only a Sky Trainer's
+// also sets the player's grounded Pokémon aside.
+bool32 JadeSoar_IsSkyBattle(void)
+{
     return sBirdBattle != 0;
 }
 
@@ -1132,6 +1245,8 @@ u32 JadeSoar_GetBattleBirdMapsec(void)
 {
     if (sBirdBattle == SOAR_BATTLE_CLOUD)
         return sCloudMapsec; // G13-j: the place under the cloud
+    if (sBirdBattle == SOAR_BATTLE_TRAINER)
+        return MAPSEC_NONE;
     return sBirdBattle != 0 ? sJadeSoarBirds[sBirdBattle - 1].mapsec : MAPSEC_NONE;
 }
 
@@ -1454,6 +1569,243 @@ static void FreeSoar(void);
 static void CreateMirage(void);
 static void CreateRainbow(void);
 
+// ------------------------------------------------------------------ Sky Trainers (G13-o)
+void JadeSoar_DebugSkySoon(void)
+{
+    sSkySoon = TRUE;
+}
+
+// Their posts are by the routes' markers (the hidden places' and towns' stay clear).
+static u32 CountSkyPosts(void)
+{
+    u32 n = 0;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSoarSpots); i++)
+        n += (sJadeSoarSpots[i].kind == JADE_SOAR_SPOT_ROUTE);
+    return n;
+}
+
+static s32 GetSkyPostSpot(u32 post)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJadeSoarSpots); i++)
+    {
+        if (sJadeSoarSpots[i].kind != JADE_SOAR_SPOT_ROUTE)
+            continue;
+        if (post-- == 0)
+            return i;
+    }
+    return -1;
+}
+
+static bool32 CanRiderReach(s32 x, s32 y)
+{
+    return JadeSoar_IsInsideBounds(x, y + 3); // the rider's middle is 3 px above where they are
+}
+
+static void PlaceSkyTrainers(void)
+{
+    static const s8 sOffsets[][2] = {{1, -1}, {-1, -1}, {1, 1}, {-1, 1}, {0, -1}, {0, 1}};
+    s32 rx = sSoar->x >> 4, ry = (sSoar->y >> 4) - 3;
+
+    JadeSky_GetToday(CountSkyPosts(), &sSoar->skyDay);
+    sSoar->skySlot = -1;
+    for (u32 slot = 0; slot < JADE_SKY_PER_DAY; slot++)
+    {
+        s32 spot = GetSkyPostSpot(sSoar->skyDay.post[slot]);
+        s32 x = rx, y = ry;
+
+        if (sSkySoon) // play --sky: one just ahead on the right, one on the left
+        {
+            x = rx + (slot == 0 ? 60 : -40);
+        }
+        else if (spot >= 0)
+        {
+            x = sJadeSoarSpots[spot].x;
+            y = sJadeSoarSpots[spot].y;
+            for (u32 i = 0; i < ARRAY_COUNT(sOffsets); i++)
+            {
+                u32 k = (i + slot) % ARRAY_COUNT(sOffsets);
+                s32 px = x + sOffsets[k][0] * SKY_POST_DIST, py = y + sOffsets[k][1] * SKY_POST_DIST * 2 / 3;
+
+                if (CanRiderReach(px, py))
+                {
+                    x = px;
+                    y = py;
+                    break;
+                }
+            }
+        }
+        sSoar->skyX[slot] = x;
+        sSoar->skyY[slot] = y;
+        sSoar->skyDir[slot] = slot & 3;
+        sSoar->skyClear[slot] = FALSE;
+    }
+    sSkySoon = FALSE;
+}
+
+static void CreateSkyTrainers(void)
+{
+    struct SpriteSheet sheet;
+    struct SpritePalette pal;
+
+    // their first three frames, one after another in ROM (overworld_ascending_frames)
+    sheet = (struct SpriteSheet){GetObjectEventGraphicsInfo(SKY_GFX_M)->images[0].data, 3 * SKY_FRAME_SIZE, TAG_SKY_M};
+    LoadSpriteSheet(&sheet);
+    sheet = (struct SpriteSheet){GetObjectEventGraphicsInfo(SKY_GFX_F)->images[0].data, 3 * SKY_FRAME_SIZE, TAG_SKY_F};
+    LoadSpriteSheet(&sheet);
+    pal = (struct SpritePalette){sSkyTrainerPalM, TAG_SKY_PAL};
+    LoadSpritePalette(&pal);
+    pal = (struct SpritePalette){sSkyTrainerPalF, TAG_SKY_PAL_F};
+    LoadSpritePalette(&pal);
+
+    for (u32 slot = 0; slot < JADE_SKY_PER_DAY; slot++)
+    {
+        u32 index = sSoar->skyDay.trainer[slot];
+
+        sSoar->skySpriteIds[slot] = sSoar->skyShadowIds[slot] = sSoar->skyMountIds[slot] = MAX_SPRITES;
+        if (JadeSky_IsBeaten(slot))
+            continue;
+        // the ace as it battles now (the stage the Badges' level reaches), its ride sprite
+        sSoar->skyMount[slot] = GetSkyMount(JadeSky_GetTeamSpecies(index, JADE_SKY_TEAM_SLOTS - 1, JadeSky_GetAceLevel(JadeSky_GetTier())));
+        if (sSoar->skyMount[slot] != NULL)
+        {
+            sheet = (struct SpriteSheet){sSoar->skyMount[slot]->gfx, 8 * 32 * 32 / 2, TAG_SKY_MOUNT + slot};
+            LoadSpriteSheet(&sheet);
+            pal = (struct SpritePalette){sSoar->skyMount[slot]->pal, TAG_SKY_MOUNT_PAL + slot};
+            LoadSpritePalette(&pal);
+            sSoar->skyMountIds[slot] = CreateSprite(&sSkyMountTemplates[slot], 0, 0, 1);
+        }
+        sSoar->skySpriteIds[slot] = CreateSprite(JadeSky_IsFemale(index) ? &sSkyTrainerTemplateF : &sSkyTrainerTemplateM, 0, 0, 1);
+        sSoar->skyShadowIds[slot] = CreateSprite(&sBirdShadowTemplate, 0, 0, 5);
+    }
+}
+
+static void UpdateSkyTrainers(void)
+{
+    static const u8 sFrameOfDir[] = {0, 1, 2, 2};
+    u32 bob = (sSoar->timer >> 4) & 1;
+
+    for (u32 slot = 0; slot < JADE_SKY_PER_DAY; slot++)
+    {
+        struct Sprite *trainer, *shadow;
+
+        if (sSoar->skySpriteIds[slot] == MAX_SPRITES)
+            continue;
+        trainer = &gSprites[sSoar->skySpriteIds[slot]];
+        shadow = &gSprites[sSoar->skyShadowIds[slot]];
+        trainer->oam.tileNum = GetSpriteTileStartByTag(trainer->template->tileTag) + sFrameOfDir[sSoar->skyDir[slot]] * 8;
+        trainer->oam.matrixNum = (sSoar->skyDir[slot] == 3) ? ST_OAM_HFLIP : 0;
+        trainer->x = sSoar->skyX[slot] - sSoar->camX;
+        trainer->y = sSoar->skyY[slot] - sSoar->camY - bob;
+        shadow->x = trainer->x;
+        shadow->y = sSoar->skyY[slot] + SKY_HEIGHT - sSoar->camY;
+        trainer->invisible = trainer->x < -32 || trainer->y < -48 || trainer->x > DISPLAY_WIDTH + 32 || trainer->y > DISPLAY_HEIGHT + 48;
+        shadow->invisible = trainer->invisible;
+        if (sSoar->skyMountIds[slot] != MAX_SPRITES) // riding their ace: it flaps, they stand where the ride table says
+        {
+            struct Sprite *mount = &gSprites[sSoar->skyMountIds[slot]];
+            const struct JadeSkyMount *ride = sSoar->skyMount[slot];
+            u32 d = sSoar->skyDir[slot];
+
+            mount->oam.tileNum = GetSpriteTileStartByTag(TAG_SKY_MOUNT + slot) + (d * 2 + ((sSoar->timer >> 3) & 1)) * 16;
+            mount->x = trainer->x;
+            mount->y = trainer->y;
+            mount->invisible = trainer->invisible;
+            // the 16x32 trainer's middle from its top left in the 32x32 ace frame (both sprites are placed by their middles)
+            trainer->x = mount->x - 16 + ride->riderDx[d] + 8;
+            trainer->y = mount->y - 16 + ride->riderDy[d] + 16;
+            // as the Surf mounts: facing down the ace is in front, otherwise the trainer
+            mount->subpriority = (d == 0) ? 0 : 2;
+        }
+    }
+}
+
+static u32 DirTowards(s32 dx, s32 dy)
+{
+    if (abs(dx) > abs(dy))
+        return dx < 0 ? 2 : 3;
+    return dy < 0 ? 1 : 0;
+}
+
+// While the rider flies: they look round now and then.
+static void StepSkyTrainers(void)
+{
+    for (u32 slot = 0; slot < JADE_SKY_PER_DAY; slot++)
+    {
+        if (sSoar->skySpriteIds[slot] != MAX_SPRITES && ((sSoar->timer + slot * 53) & 127) == 0)
+            sSoar->skyDir[slot] = (sSoar->skyDir[slot] + 1 + (sSoar->timer >> 7) % 3) & 3;
+    }
+}
+
+// The slot the rider has flown into, or -1.
+static s32 FindSkyMeeting(void)
+{
+    s32 rx = sSoar->x >> 4, ry = (sSoar->y >> 4) - 3;
+
+    for (u32 slot = 0; slot < JADE_SKY_PER_DAY; slot++)
+    {
+        s32 dx, dy;
+
+        if (sSoar->skySpriteIds[slot] == MAX_SPRITES)
+            continue;
+        dx = abs(rx - sSoar->skyX[slot]);
+        dy = abs(ry - sSoar->skyY[slot]);
+        if (sSoar->skyClear[slot]) // turned down: not again until the rider has flown away from it
+        {
+            if (dx > SKY_CLEAR || dy > SKY_CLEAR)
+                sSoar->skyClear[slot] = FALSE;
+            continue;
+        }
+        if (dx < SKY_TOUCH_X && dy < SKY_TOUCH_Y)
+            return slot;
+    }
+    return -1;
+}
+
+// The rider turns to face the trainer.
+static void FaceSkyTrainer(u32 slot)
+{
+    s32 dx = sSoar->skyX[slot] - (sSoar->x >> 4), dy = sSoar->skyY[slot] - ((sSoar->y >> 4) - 3);
+
+    sSoar->dir = DirTowards(dx, dy);
+    sSoar->skyDir[slot] = DirTowards(-dx, -dy);
+}
+
+static void StartSkyTrainerBattle(void)
+{
+    u32 slot = sSoar->skySlot, index = sSoar->skyDay.trainer[slot];
+    u16 trainerId = JadeSky_GetTrainerId(index);
+
+    sSoarResume.x = sSoar->x;
+    sSoarResume.y = sSoar->y;
+    sSoarResume.dir = sSoar->dir;
+    sSoarResume.timer = sSoar->timer;
+    sSoarResume.resume = TRUE;
+    sSoarResume.bird = sSoar->bird;
+    sSoarResume.skyReward = 0;
+    sBirdBattle = SOAR_BATTLE_TRAINER;
+    sSkyBattleSlot = slot;
+    sSkyBattleIndex = index;
+    FreeSoar();
+    JadeSky_BuildParty(&gParties[B_TRAINER_OPPONENT_A][0], trainerId, JadeSky_GetTier());
+    JadeSky_PreparePlayerParty();
+    gMain.savedCallback = CB2_EndBirdBattle;
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
+    SetMainCallback2(CB2_InitBattle);
+}
+
+// Set when the trainer's line ends: the battle's parameters (the battle music reads them).
+static void SetSkyTrainerBattleParams(u32 slot)
+{
+    u32 index = sSoar->skyDay.trainer[slot];
+
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.opponentA = JadeSky_GetTrainerId(index);
+    TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)JadeSky_GetDefeatText(index);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+}
+
 // A rustling cloud's wild Pokémon. The moves must say MOVE_DEFAULT: since 1.18 CreateMonFromTemplate leaves an empty
 // slot empty, and the first build's Pokémon had no moves at all (a Staraptor that could only Struggle; user, 2026-12-30).
 void JadeSoar_CreateCloudMon(struct Pokemon *mon, u32 species, u32 level)
@@ -1578,6 +1930,8 @@ static void CreateSprites(void)
         if (sSoar->bird == JADE_SOAR_BIRD_HO_OH)
             CreateRainbow();
     }
+
+    CreateSkyTrainers(); // G13-o
 
     sSoar->mirage = JadeMirage_GetTodaysSpot();
     CreateMirage();
@@ -1820,6 +2174,7 @@ static void UpdateSprites(void)
     UpdateMirage();
     UpdateBird();
     UpdateCloud();
+    UpdateSkyTrainers();
     mount->oam.tileNum = GetSpriteTileStartByTag(TAG_MOUNT) + (frame + flap) * 16;
     rider->oam.tileNum = GetSpriteTileStartByTag(TAG_RIDER) + frame * 16;
     mount->oam.matrixNum = rider->oam.matrixNum = (sSoar->dir == 3) ? ST_OAM_HFLIP : 0;
@@ -2030,8 +2385,11 @@ static void CB2_EndBirdBattle(void)
 {
     u32 bird = sBirdBattle - 1;
     bool32 cloud = (sBirdBattle == SOAR_BATTLE_CLOUD);
+    bool32 trainer = (sBirdBattle == SOAR_BATTLE_TRAINER);
 
     sBirdBattle = 0;
+    if (trainer) // G13-o: the Pokémon that couldn't fly come back, whatever the outcome
+        JadeSky_RestorePlayerParty();
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
     if (gBattleOutcome == B_OUTCOME_LOST || gBattleOutcome == B_OUTCOME_DREW || gBattleOutcome == B_OUTCOME_FORFEITED)
@@ -2041,8 +2399,15 @@ static void CB2_EndBirdBattle(void)
         SetMainCallback2(CB2_WhiteOut);
         return;
     }
-    if (!cloud)
+    if (trainer)
+    {
+        JadeSky_SetBeaten(sSkyBattleSlot);
+        sSoarResume.skyReward = sSkyBattleSlot + 1;
+    }
+    else if (!cloud)
+    {
         JadeSoar_OnBirdBattleEnd(bird, gBattleOutcome);
+    }
     if (B_TOXIC_REVERSAL >= GEN_5) // as after any wild battle
     {
         u32 poison = STATUS1_POISON;
@@ -2065,8 +2430,19 @@ static void Task_JadeSoar(u8 taskId)
         if (gPaletteFade.active)
             break;
         sSoar->state = SOAR_FLY;
+        // G13-o: back from beating a Sky Trainer: its Feathers and Gem.
+        if (sSoarResume.skyReward > 0)
+        {
+            u32 slot = sSoarResume.skyReward - 1;
+
+            sSoarResume.skyReward = 0;
+            JadeSky_GiveRewards(sSoar->skyDay.trainer[slot], JadeSky_GetTier(), gStringVar4);
+            PlayFanfare(MUS_OBTAIN_ITEM);
+            ShowBirdCryText(gStringVar4, 4);
+            sSoar->state = SOAR_SKY_REWARD;
+        }
         // G19-s: the last of the three birds is done; Lugia answers from the deep (once).
-        if (JadeLugia_HasAwoken() && !FlagGet(FLAG_JADE_LUGIA_STIRRED))
+        else if (JadeLugia_HasAwoken() && !FlagGet(FLAG_JADE_LUGIA_STIRRED))
         {
             FlagSet(FLAG_JADE_LUGIA_STIRRED);
             PlayCry_ByMode(SPECIES_LUGIA, 0, CRY_MODE_WEAK);
@@ -2133,11 +2509,66 @@ static void Task_JadeSoar(u8 taskId)
             return;
         }
         break;
+    case SOAR_SKY_REWARD:
+        if (!IsTextPrinterActiveOnWindow(WIN_MSG) && IsFanfareTaskInactive() && JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            HideBirdCryText();
+            sSoar->state = SOAR_FLY;
+        }
+        break;
+    case SOAR_SKY_TALK:
+    {
+        u32 slot = sSoar->skySlot, index = sSoar->skyDay.trainer[slot];
+        bool32 canBattle = JadeSky_PlayerCanBattle();
+
+        if (++sSoar->landTimer == 8)
+            ShowBirdCryText(canBattle ? JadeSky_GetIntroText(index) : JadeSky_GetRefuseText(index), 4);
+        if (sSoar->landTimer > 8 && !IsTextPrinterActiveOnWindow(WIN_MSG) && JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            HideBirdCryText();
+            if (canBattle)
+            {
+                SetSkyTrainerBattleParams(slot);
+                PlayMapChosenOrBattleBGM(0);
+                BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 16, RGB_BLACK);
+                sSoar->state = SOAR_SKY_FADE;
+            }
+            else // no one to battle with: it won't stop the rider again until they fly off
+            {
+                sSoar->skyClear[slot] = TRUE;
+                sSoar->skySlot = -1;
+                PlayNewMapMusic(SOAR_MUSIC);
+                sSoar->state = SOAR_FLY;
+            }
+        }
+        break;
+    }
+    case SOAR_SKY_FADE:
+        if (!gPaletteFade.active)
+        {
+            DestroyTask(taskId);
+            StartSkyTrainerBattle();
+            return;
+        }
+        break;
     case SOAR_FLY:
+    {
+        s32 skySlot;
+
         Fly();
         UpdateWindows();
         StepCloud();
-        if (IsTouchingCloud())
+        StepSkyTrainers();
+        skySlot = FindSkyMeeting();
+        if (skySlot >= 0) // G13-o: flown into a Sky Trainer
+        {
+            sSoar->skySlot = skySlot;
+            sSoar->landTimer = 0;
+            PlayNewMapMusic(MUS_ENCOUNTER_COOL);
+            FaceSkyTrainer(skySlot);
+            sSoar->state = SOAR_SKY_TALK;
+        }
+        else if (IsTouchingCloud())
         {
             PlaySE(SE_M_GUST);
             sSoar->cloudLife = CLOUD_LIFE - 120; // it blinks away
@@ -2158,6 +2589,7 @@ static void Task_JadeSoar(u8 taskId)
             sSoar->state = SOAR_LAND_FADE;
         }
         break;
+    }
     case SOAR_LAND_FADE:
         if (!gPaletteFade.active)
         {
@@ -2251,6 +2683,7 @@ static void CB2_JadeSoar(void)
             FlagClear(FLAG_JADE_SOAR_AFTER_RAIN); // G13-m: this flight uses the rain up
         sSoar->cloudWait = sCloudSoon ? 90 : NextCloudWait();
         sSoar->spotUnder = -1;
+        PlaceSkyTrainers(); // G13-o
         UpdateCamera();
         LoadVisibleCells();
         gMain.state++;

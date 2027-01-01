@@ -9,6 +9,10 @@ Edits are saved to jade/input/surf_edits.json (schema: see surf_mounts.load_edit
 
 The same server has a battle sprite editor at /battle (G6-f, battle_sprites.py): front, back and icon pixels of the
 species listed in battle_sprites.SPRITES, in their own palettes, saved straight into the PNGs under graphics/.
+
+And at /sky the Sky Trainers' rides on the soaring map (G13-o, sky_mounts.py): where each trainer stands on their ace per
+direction and the ace's pixels (two wing frames per direction), saved to jade/input/sky_edits.json; "apply" writes
+graphics/jade_soar/sky_mounts/ and src/data/jade_sky_mounts.h.
 """
 
 from __future__ import annotations
@@ -25,10 +29,12 @@ from pathlib import Path
 from PIL import Image
 
 import battle_sprites as bs
+import sky_mounts as skm
 import surf_mounts as sm
 
 PAGE = Path(__file__).resolve().parent / "surfedit" / "index.html"
 BATTLE_PAGE = Path(__file__).resolve().parent / "surfedit" / "battle.html"
+SKY_PAGE = Path(__file__).resolve().parent / "surfedit" / "sky.html"
 TOOL = Path(__file__).resolve().parent / "surf_mounts.py"
 
 
@@ -114,6 +120,24 @@ def make_handler(lock: threading.Lock):
                 self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             elif path in ("/battle", "/battle.html"):
                 self.send(200, BATTLE_PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif path in ("/sky", "/sky.html"):
+                self.send(200, SKY_PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif path == "/api/sky/list":
+                with lock:
+                    self.send_json(skm.aces())
+            elif path == "/api/sky/riders":
+                self.send_json({"m": skm.rider_frames(False), "f": skm.rider_frames(True)})
+            elif path == "/api/sky/edits":
+                with lock:
+                    self.send_json(skm.load_edits())
+            elif path == "/api/sky/sprite":
+                key = query.removeprefix("key=")
+                with lock:
+                    if key not in skm.aces():
+                        self.send(404, b"no such ace", "text/plain")
+                        return
+                    fr, colors = skm.frames(key)
+                self.send_json({"frames": fr, "palette": [list(c) for c in colors], "rider_default": skm.DEFAULT_RIDER})
             elif path == "/api/battle/list":
                 with lock:
                     self.send_json(bs.listing())
@@ -159,6 +183,18 @@ def make_handler(lock: threading.Lock):
                     sm.EDITS.parent.mkdir(parents=True, exist_ok=True)
                     sm.EDITS.write_text(json.dumps(body, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
                 self.send_json({"ok": True})
+            elif self.path == "/api/sky/edits":
+                if not isinstance(body, dict):
+                    self.send(400, b"bad body", "text/plain")
+                    return
+                with lock:
+                    skm.EDITS.parent.mkdir(parents=True, exist_ok=True)
+                    skm.EDITS.write_text(json.dumps(body, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+                self.send_json({"ok": True})
+            elif self.path == "/api/sky/apply":
+                with lock:
+                    log = skm.apply_to_game()
+                self.send_json({"ok": True, "log": "\n".join(log) or "nothing changed"})
             elif self.path in ("/api/battle/save", "/api/battle/revert"):
                 key, part = body.get("key"), body.get("part")
                 if key not in bs.SPRITES or part not in bs.PARTS:
@@ -183,12 +219,16 @@ def make_handler(lock: threading.Lock):
 
 def serve(port: int = 8771, open_browser: bool = True, page: str = ""):
     lock = threading.Lock()
-    meta()
+    try:
+        meta()
+    except (OSError, ValueError) as e:  # the Surf mounts need jade/data/gamedata.json (`jade.py dump`, the WSL build)
+        print(f"Surf mounts unavailable here ({e}); the /battle and /sky pages still work.", flush=True)
     bs.ensure_files()
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(lock))
     url = f"http://127.0.0.1:{port}/"
     print(f"Surf mount editor at {url}  (saves to {sm.EDITS}; Ctrl+C to stop)", flush=True)
     print(f"Battle sprite editor at {url}battle  (saves into graphics/; then build)", flush=True)
+    print(f"Sky Trainer rides at {url}sky  (saves to {skm.EDITS}; apply, then build)", flush=True)
     if open_browser:
         webbrowser.open(url + page)
     try:

@@ -1578,8 +1578,8 @@
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
 #define FLAG_DAILY_JADE_SKETCH                      (DAILY_FLAGS_START + 0x3)  // Project Jade (G25-d): the Route 102 artist drew today's page (The pond sketchbook)
 #define FLAG_DAILY_JADE_PARK_PLAY                   (DAILY_FLAGS_START + 0x4)  // Project Jade (N-12): today's +10 friendship for the party out in the park was given
-#define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
-#define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
+#define FLAG_DAILY_JADE_SKY_0                       (DAILY_FLAGS_START + 0x5)  // Project Jade (G13-o): today's Sky Trainer 0 is beaten
+#define FLAG_DAILY_JADE_SKY_1                       (DAILY_FLAGS_START + 0x6)  // Project Jade (G13-o): today's Sky Trainer 1 is beaten
 #define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
 #define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
 #define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag

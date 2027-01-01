@@ -189,6 +189,7 @@ extern const u8 Debug_EventScript_JadeBirdsTest[];
 extern const u8 Debug_EventScript_JadeHoOhTest[];
 extern const u8 Debug_EventScript_JadeLugiaTest[];
 extern const u8 Debug_EventScript_JadeCloudsTest[];
+extern const u8 Debug_EventScript_JadeSkyTest[];
 extern const u8 Debug_EventScript_JadeMirageTest[];
 extern const u8 Debug_EventScript_JadeMegaStonesTest[];
 extern const u8 Debug_EventScript_JadeTripleTest[];
@@ -470,6 +471,13 @@ static void FieldCB_BootClouds(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootSky(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeSkyTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootMirage(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeMirageTest);
@@ -700,6 +708,13 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootClouds;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_SKY)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY), MAP_NUM(MAP_EVER_GRANDE_CITY), WARP_ID_NONE, BOOT_CHAMPION_X, BOOT_CHAMPION_Y);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootSky;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_MIRAGE)

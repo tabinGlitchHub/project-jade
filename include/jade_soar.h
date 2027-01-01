@@ -52,6 +52,8 @@ u16 JadeSoar_GetBirdSpecies(u32 bird);
 u32 JadeSoar_GetBirdMapsec(u32 bird);
 void JadeSoar_GetBirdPos(u32 bird, u16 timer, s32 *x, s32 *y); // in the air, soaring-map pixels, at that frame count
 bool32 JadeSoar_IsBirdBattle(void);                   // in one of their battles, or a cloud's (G13-j)
+bool32 JadeSoar_HasSkyMount(u16 species);              // G13-o: a Sky Trainer's ace has its ride sprite (jade/tools/sky_mounts.py)
+bool32 JadeSoar_IsSkyBattle(void);                    // G13-o: any battle started while soaring (a bird's, a cloud's or a Sky Trainer's)
 u32 JadeSoar_GetBattleBirdMapsec(void);               // that battle's Nuzlocke area (a cloud's: the place under it)
 void JadeSoar_SetBirdBattle(s32 bird);                // for tests: -1 = none
 void JadeSoar_OnBirdBattleEnd(u32 bird, u32 outcome); // B_OUTCOME_*
@@ -78,6 +80,7 @@ u32 JadeSoar_MapsecAt(s32 px, s32 py);                // the region map section 
 bool32 JadeSoar_IsCloudBattle(void);
 void JadeSoar_SetCloudBattle(u32 mapsec);             // for tests: MAPSEC_NONE = none
 void JadeSoar_DebugCloudSoon(void);                   // play --clouds: the first cloud at once, just ahead
+void JadeSoar_DebugSkySoon(void);                     // play --sky (G13-o): today's two Sky Trainers just ahead
 
 // G13-f: the Mirage spots' places on the soaring map (src/data/jade_soar_spots.h); include/jade_mirage.h has the rest.
 u32 JadeSoar_CountMirages(void);

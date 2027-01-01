@@ -898,6 +898,12 @@
 #define TRAINER_JADE_SIM_VEGA               874
 #define TRAINER_JADE_SIM_RIGEL              875
 #define TRAINER_JADE_SIM_NOVA               876
+// Project Jade (G13-o): the Sky Trainers met while soaring, two of the five out each day (src/jade_sky_trainers.c)
+#define TRAINER_JADE_SKY_KAI                877
+#define TRAINER_JADE_SKY_MIRA               878
+#define TRAINER_JADE_SKY_ROOK               879
+#define TRAINER_JADE_SKY_MARINA             880
+#define TRAINER_JADE_SKY_ESME               881
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

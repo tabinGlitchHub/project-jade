@@ -1,0 +1,35 @@
+# Sky Trainers (G13-o) turn the player down: the boot's flyers go to the PC (answer YES). Fly right into one: it says
+# to come back with a flyer; then fly left into the other. Boot: sky.
+wait none
+60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+250 key A
+270 key A
+290 key A
+310 key A
+330 dump a0_field
+335 c { DebugPrintf("JSKY grounded party %d", CalculatePlayerPartyCount()); }
+400 c { extern void JadeSoar_StartFromField(void); JadeSoar_StartFromField(); }
+760 key B
+800 key B
+840 dump s0_both
+850 holdto 880 DPAD_RIGHT
+900 dump g1_900
+920 dump g1_920
+940 dump g1_940
+960 dump g1_960
+980 dump g1_980
+1010 dump g2_refuse
+1020 key A
+1040 dump g3_back
+1100 dump g4_back
+1110 holdto 1200 DPAD_LEFT
+1130 dump g5_1130
+1150 dump g5_1150
+1170 dump g5_1170
+1190 dump g5_1190
+1210 dump g5_1210
+1230 dump g5_1230
+1250 dump g5_1250
+1270 key A
+1290 dump g6_after
+1300 exit

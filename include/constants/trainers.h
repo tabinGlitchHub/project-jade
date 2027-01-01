@@ -184,6 +184,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_BRENDAN_SPACE, // Project Jade (G10-k): Brendan's back pic in the space suit, battles in space (jade/art/drafts/space/suit_back.py)
     TRAINER_PIC_MAY_SPACE, // Project Jade (G10-k): May's back pic in the space suit (same script)
     TRAINER_PIC_SPACE_CANDIDATE, // Project Jade (G34): the simulation chamber's candidates, the user's astronaut (jade/art/drafts/space/candidate_pic.py)
+    TRAINER_PIC_SKY_TRAINER_M, // Project Jade (G13-o): the Sky Trainers, the user's sprites (jade/art/drafts/sky/sky_trainer_pics.py)
+    TRAINER_PIC_SKY_TRAINER_F,
     TRAINER_PIC_COUNT,
 };
 
@@ -530,6 +532,7 @@ enum TrainerClassID
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_LOREKEEPER, // Project Jade (G10-k): Zinnia of the Draconids
     TRAINER_CLASS_CANDIDATE, // Project Jade (G34): the Space Center's simulation chamber
+    TRAINER_CLASS_SKY_TRAINER, // Project Jade (G13-o): met while soaring
 
     TRAINER_CLASS_COUNT,
 };

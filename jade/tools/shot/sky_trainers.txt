@@ -1,0 +1,70 @@
+# Sky Trainers (G13-o): today's two just ahead. Fly right into one: its line; the battle
+# in the sky; the win, then its Feathers and Gem back in the air. Boot: sky (answer NO: the flyers stay in the party).
+wait none
+60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+250 key A
+270 key B
+290 key B
+310 key A
+330 dump a0_field
+400 c { extern void JadeSoar_DebugPartnerInParty(void); extern void JadeSoar_StartFromField(void); JadeSoar_DebugPartnerInParty(); JadeSoar_StartFromField(); }
+760 key B
+800 key B
+840 dump s0_both
+850 holdto 880 DPAD_RIGHT
+860 dump s1_860
+866 dump s1_866
+872 dump s1_872
+878 dump s1_878
+884 dump s1_884
+890 dump s1_890
+896 dump s1_896
+902 dump s1_902
+908 dump s1_908
+914 dump s1_914
+920 dump s1_920
+926 dump s1_926
+932 dump s1_932
+938 dump s1_938
+944 dump s1_944
+950 dump s1_950
+956 dump s1_956
+962 dump s1_962
+968 dump s1_968
+974 dump s1_974
+980 dump s1_980
+986 dump s1_986
+992 dump s1_992
+998 dump s1_998
+1010 dump s2_talk
+1020 key A
+1040 dump b_1040
+1080 dump b_1080
+1150 dump b_1150
+1250 dump b_1250
+1350 dump b_1350
+1360 c { for (int i = 0; i < PARTY_SIZE; i++) { u16 hp = 1; if (GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP)) SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP, &hp); } gBattleMons[1].hp = 1; gBattleMons[0].moves[0] = MOVE_DRAGON_PULSE; gBattleMons[0].pp[0] = 20; gBattleMons[0].maxHP = gBattleMons[0].hp = 999; }
+1362 c { DebugPrintf("JSKY opp %d %d %d %d %d lv %d %d", GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][2], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][3], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][4], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL), GetMonData(&gParties[B_TRAINER_OPPONENT_A][4], MON_DATA_LEVEL)); DebugPrintf("JSKY sky %d party %d: %d %d", gBattleStruct->isSkyBattle, gPartiesCount[B_TRAINER_PLAYER], GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES)); for (int i = 0; i < 6; i++) DebugPrintf("JSKY saved %d", GetMonData(GetSavedPlayerPartyMon(i), MON_DATA_SPECIES)); }
+1370 repeat 20 260 A
+4500 dump w_4500
+4620 dump w_4620
+4740 dump w_4740
+4860 dump w_4860
+4980 dump w_4980
+5100 dump w_5100
+5220 dump w_5220
+5340 dump w_5340
+5460 dump w_5460
+5580 dump w_5580
+5700 dump w_5700
+5820 dump w_5820
+5940 dump w_5940
+6060 dump w_6060
+6180 dump w_6180
+6300 dump w_6300
+6420 dump w_6420
+6540 dump w_6540
+6660 dump w_6660
+6780 dump w_6780
+6900 c { DebugPrintf("JSKY after party %d beaten0 %d", CalculatePlayerPartyCount(), FlagGet(FLAG_DAILY_JADE_SKY_0)); }
+6910 exit

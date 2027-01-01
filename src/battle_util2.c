@@ -14,6 +14,7 @@
 #include "random.h"
 #include "battle_scripts.h"
 #include "window.h"
+#include "jade_soar.h"
 #include "constants/battle_string_ids.h"
 
 void AllocateBattleGfxResources(void)
@@ -52,6 +53,8 @@ void AllocateBattleResources(void)
 #if B_FLAG_SKY_BATTLE
     gBattleStruct->isSkyBattle = FlagGet(B_FLAG_SKY_BATTLE);
 #endif
+    if (JadeSoar_IsSkyBattle())
+        gBattleStruct->isSkyBattle = TRUE; // Project Jade (G13-o): every battle started while soaring
 
     gBattleResources = AllocZeroed(sizeof(*gBattleResources));
     gBattleResources->secretBase = AllocZeroed(sizeof(*gBattleResources->secretBase));

@@ -26,7 +26,8 @@ Commands
     flows      Render the Mermaid flowcharts in jade/docs/flows/ to out/flows.html.
     quests     Local page to write quests (main, side, requests) and world encounters; `quests apply` puts them in the game.
     surfedit   Local page to fine-tune each Surf mount sprite (player position, erase/draw pixels, preview);
-               --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette).
+               --battle opens its battle sprite editor (front/back/icon pixels in the sprite's palette);
+               --sky the Sky Trainers' rides on the soaring map (G13-o).
     play       Launch the built ROM in mGBA (--build, --battle, --rogue, --dexnav, --riki, --granite, --net, --meteor, --shelly, --hideout, --pillar, --sooto, --lisia, --soar, --lati, --deoxys, --bag, --evolve, --cozmo, --spacecenter, --briefing, --zinnia, --roar, --meteorrun, --ride, --space, --theta, --home, --fresh, --state FILE).
     shot       Headless screen captures: a boot ROM follows a steps file and each dump becomes a PNG in
                out/shots/<name>/ (e.g. `shot bag jade/tools/shot/bag_tm.txt`).
@@ -1071,7 +1072,7 @@ def cmd_quests(a):
 def cmd_surfedit(a):
     sys.path.insert(0, str(JADE / "tools"))
     import surfedit
-    surfedit.serve(a.port, not a.no_open, "battle" if a.battle else "")
+    surfedit.serve(a.port, not a.no_open, "battle" if a.battle else "sky" if a.sky else "")
 
 
 def cmd_movepools(a):
@@ -1270,7 +1271,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "birds": 47, "lugia": 48, "clouds": 49, "mirage": 51, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "givers": 44, "rainbow": 50, "surfrace": 52, "hooh": 53, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "birds": 47, "lugia": 48, "clouds": 49, "sky": 54, "mirage": 51, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "givers": 44, "rainbow": 50, "surfrace": 52, "hooh": 53, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1287,6 +1288,7 @@ def make_boot_rom(rom: Path, mode: str) -> Path:
     hideout: the Magma Hideout 4F a few steps from Tabitha, rogue Zorua meeting 6 ahead (G10-h).
     pillar: Sky Pillar's summit one step below Rayquaza, rogue Zorua meeting 7 ahead (G10-i).
     clouds: Ever Grande as champion with the Eon Flute; soaring, the first rustling cloud comes at once, just ahead (G13-j).
+    sky: Ever Grande as champion with the Eon Flute; soaring, the day's two Sky Trainers just ahead; the boot asks whether to leave the flyers in the PC (G13-o).
     mirage: Ever Grande as champion with the Eon Flute; the boot asks which type's Mirage spot is out today (G13-f).
     lugia: underwater on Route 126 with the three soaring birds caught: Lugia's shadow, then the trench north of Sootopolis (G19-s).
     birds: Route 125 in winter as champion with the Eon Flute; the boot asks for Articuno, Zapdos or Moltres, each soaring in its season (G19-r).
@@ -1484,10 +1486,11 @@ def main():
     p.add_argument("--port", type=int, default=8772)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.set_defaults(fn=cmd_quests)
-    p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json); /battle edits battle sprites")
+    p = sub.add_parser("surfedit", help="goal 16: local web page to move the player and touch up pixels on each Surf mount sprite (jade/input/surf_edits.json); /battle edits battle sprites; /sky the Sky Trainers' rides (G13-o)")
     p.add_argument("--port", type=int, default=8771)
     p.add_argument("--no-open", action="store_true", help="don't open a browser")
     p.add_argument("--battle", action="store_true", help="open the battle sprite editor (front/back/icon pixels, G6-f: Theta Deoxys)")
+    p.add_argument("--sky", action="store_true", help="open the Sky Trainer rides editor (G13-o: the trainer on their ace, per direction)")
     p.set_defaults(fn=cmd_surfedit)
     p = sub.add_parser("tutor", help="goal 15: local web page to choose the move tutor's extra moves (jade/input/tutor.json)")
     p.add_argument("--port", type=int, default=8769)
@@ -1545,6 +1548,8 @@ def main():
                    help="new game in the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)")
     p.add_argument("--clouds", action="store_true",
                    help="new game as champion with the Eon Flute; soaring, the first rustling cloud comes at once, just ahead (G13-j)")
+    p.add_argument("--sky", action="store_true",
+                   help="new game as champion with the Eon Flute; soaring, the day's two Sky Trainers just ahead (G13-o)")
     p.add_argument("--mirage", action="store_true",
                    help="new game as champion with the Eon Flute; the boot asks which type's Mirage spot is out today (G13-f)")
     p.add_argument("--lugia", action="store_true",

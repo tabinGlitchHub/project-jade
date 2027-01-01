@@ -1,0 +1,43 @@
+# Sky Trainers' battle picture (G13-o): the start of sky_trainers.txt up to the challenge. Boot: sky.
+wait none
+60 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; }
+250 key A
+270 key B
+290 key B
+310 key A
+330 dump a0_field
+400 c { extern void JadeSoar_DebugPartnerInParty(void); extern void JadeSoar_StartFromField(void); JadeSoar_DebugPartnerInParty(); JadeSoar_StartFromField(); }
+760 key B
+800 key B
+840 dump s0_both
+850 holdto 880 DPAD_RIGHT
+860 dump s1_860
+866 dump s1_866
+872 dump s1_872
+878 dump s1_878
+884 dump s1_884
+890 dump s1_890
+896 dump s1_896
+902 dump s1_902
+908 dump s1_908
+914 dump s1_914
+920 dump s1_920
+926 dump s1_926
+932 dump s1_932
+938 dump s1_938
+944 dump s1_944
+950 dump s1_950
+956 dump s1_956
+962 dump s1_962
+968 dump s1_968
+974 dump s1_974
+980 dump s1_980
+986 dump s1_986
+992 dump s1_992
+998 dump s1_998
+1010 dump s2_talk
+1020 key A
+1040 dump b_1040
+1080 dump b_1080
+1150 dump b_1150
+1170 exit
