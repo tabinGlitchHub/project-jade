@@ -1,0 +1,7 @@
+# S-12 check: the command stack after its slide, and the move stack. Boot: givers.
+150 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_ZIGZAGOON, 4); BattleSetup_StartWildBattle(); }
+170 repeat 20 38 A
+936 dump commands_sliding
+990 dump commands
+1000 key A
+1060 dump moves

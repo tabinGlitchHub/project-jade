@@ -1,0 +1,5 @@
+# the return from a wild battle to the overworld (fade-in): only its hitch frames sampled. Boot: givers.
+150 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_ZIGZAGOON, 4); BattleSetup_StartWildBattle(); }
+170 repeat 20 85 A
+1780 hitch 1900 battle_end
+1950 dump end

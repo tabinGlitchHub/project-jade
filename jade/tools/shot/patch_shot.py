@@ -202,7 +202,7 @@ static void JadeShot_Load(const char *label, bool32 first, bool32 last)
     if (last)
         DebugPrintf("JLOAD %s %d %d %d %d %d", label, sSum / (sN ? sN : 1), sMax, sOver90, sOver100, sN);
 }
-#define HITCH_MAX 600
+#define HITCH_MAX 400
 static EWRAM_DATA u32 sHitchBuf[HITCH_MAX][2] = {0};
 static EWRAM_DATA u32 sHitchCount = 0;
 void JadeShot_HitchSampleC(u32 lr)

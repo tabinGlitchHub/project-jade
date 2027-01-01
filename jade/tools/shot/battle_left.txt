@@ -1,0 +1,8 @@
+# battle hitches left after S-12: the layer clears and the 14-frame stall near the trainer battle's end
+150 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_ZIGZAGOON, 4); BattleSetup_StartWildBattle(); }
+170 repeat 20 85 A
+1050 hitch 1210 clear
+2000 c { gNoOfApproachingTrainers = 0; memset(&TRAINER_BATTLE_PARAM, 0, sizeof(TRAINER_BATTLE_PARAM)); TRAINER_BATTLE_PARAM.opponentA = TRAINER_ROXANNE_1; BattleSetup_StartTrainerBattle(); }
+2020 repeat 20 200 A
+4240 hitch 4340 stall
+4400 dump end

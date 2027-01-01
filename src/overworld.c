@@ -1906,7 +1906,8 @@ void UpdatePalettesWithTime(u32 palettes)
     if (palettes >= (1 << 16))
         for (i = 0; i < 16; i++, mask <<= 1)
         {
-            if (IS_BLEND_IMMUNE_TAG(GetSpritePaletteTagByPaletteNum(i)))
+            // Project Jade (S-12): only the palettes asked for (weather fades ask for one at a time)
+            if ((palettes & mask) && IS_BLEND_IMMUNE_TAG(GetSpritePaletteTagByPaletteNum(i)))
                 palettes &= ~(mask);
         }
 

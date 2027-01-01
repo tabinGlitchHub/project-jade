@@ -1028,12 +1028,49 @@ void WriteSequenceToBgTilemapBuffer(u32 bg, u16 firstTileNum, u8 x, u8 y, u8 wid
         switch (GetBgType(bg))
         {
         case BG_TYPE_NORMAL:
-            for (u32 j = y; j < (y + height); j++)
+            // Project Jade (S-12): GetTileMapIndexFromCoords and CopyTileMapEntry worked out in place, the same
+            // entries written. Through the two calls a tile cost about 100 cycles: a battle animation's layer clears
+            // (two 32x64 fills, ClearBattleAnimBg) dropped 3 frames before a move.
             {
-                for (u32 i = x; i < (x + width); i++)
+                u16 *tilemap = (u16 *)sGpuBgConfigs2[bg].tilemap;
+                u32 wMask = mode - 1;
+
+                for (u32 j = y; j < (y + height); j++)
                 {
-                    CopyTileMapEntry(&firstTileNum, &((u16 *)sGpuBgConfigs2[bg].tilemap)[(u16)GetTileMapIndexFromCoords(i, j, attribute, mode, mode2)], paletteSlot, 0, 0);
-                    firstTileNum = (firstTileNum & 0xFC00) + ((firstTileNum + tileNumDelta) & 0x3FF);
+                    // the entry for column c of this row: base0 + c below column 32, base1 + c - 32 from it on
+                    // (screen sizes 1 and 3 put the right half after the left one)
+                    u32 r = j & (mode2 - 1), base0, base1;
+
+                    if (attribute == 3 && r >= 0x20)
+                        r += 0x20;
+                    base0 = r * 0x20;
+                    base1 = (attribute == 1 || attribute == 3) ? base0 + 0x400 : base0;
+
+                    if (tileNumDelta == 0 && paletteSlot != 16)
+                    {
+                        // one entry for the whole rectangle (a fill)
+                        u16 entry = (paletteSlot < 16) ? (firstTileNum & 0xFFF) + (paletteSlot << 12) : firstTileNum;
+
+                        for (u32 i = x; i < (x + width); i++)
+                        {
+                            u32 col = i & wMask;
+                            tilemap[(u16)(col < 0x20 ? base0 + col : base1 + col - 0x20)] = entry;
+                        }
+                        continue;
+                    }
+                    for (u32 i = x; i < (x + width); i++)
+                    {
+                        u32 col = i & wMask;
+                        u16 *dest = &tilemap[(u16)(col < 0x20 ? base0 + col : base1 + col - 0x20)];
+
+                        if (paletteSlot < 16)
+                            *dest = (firstTileNum & 0xFFF) + (paletteSlot << 12);
+                        else if (paletteSlot == 16)
+                            *dest = (*dest & 0xFC00) | (firstTileNum & 0x3FF);
+                        else
+                            *dest = firstTileNum;
+                        firstTileNum = (firstTileNum & 0xFC00) + ((firstTileNum + tileNumDelta) & 0x3FF);
+                    }
                 }
             }
             break;

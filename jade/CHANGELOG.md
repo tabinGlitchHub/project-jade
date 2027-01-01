@@ -4,6 +4,16 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.7.1 (2026-12-31)
+
+- Smoother battles (S-12, user: "look for lag and performance improvements on battle screen both wild and
+  trainer"). The battle menu's buttons slide in at full speed (the slide redrew them pixel by pixel and ran at a third
+  of its speed, about 25 frames of stutter each time a menu appeared), and the buttons are drawn 8 pixels at a time.
+  The screen clears before a move animation write their tilemaps without two calls per tile (3 dropped frames before
+  a move, now 1-2), which also speeds up every window and menu. The fade back to the field after a battle (and after
+  a door) no longer runs at half speed at night in the rain: each palette's time-of-day mix is remembered while its
+  colours stay the same. A test wild battle drops 27 frames instead of 79.
+
 ## 0.7.0 (2026-12-31)
 
 - Multiplayer is switched off (user: "We do not need union room, or anything multiplayer related"): the Pokémon

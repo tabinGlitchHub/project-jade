@@ -202,6 +202,30 @@ static void SetStackBaseColors(u16 *pal)
 }
 
 // One button in a window: x, y its top-left inside the window, running to the window's right edge.
+// Project Jade (S-12): one pixel row of a window filled 8 pixels (a 4bpp word) at a time, clipped like
+// FillWindowPixelRect. The buttons are drawn a row at a time; through FillWindowPixelRect each pixel cost ~40 cycles
+// and drawing a stack dropped several frames.
+static void FillPixelRow(u32 windowId, s32 x, s32 y, s32 width, u32 color)
+{
+    u32 widthTiles = gWindows[windowId].window.width;
+    s32 x1 = x + width, maxX = widthTiles * 8;
+    u32 *row, fill = (color & 0xF) * 0x11111111;
+
+    if (x < 0)
+        x = 0;
+    if (x1 > maxX)
+        x1 = maxX;
+    if (x >= x1 || y < 0 || y >= gWindows[windowId].window.height * 8)
+        return;
+    row = (u32 *)gWindows[windowId].tileData + (y / 8) * widthTiles * 8 + (y % 8);
+    for (s32 c = x / 8; c * 8 < x1; c++)
+    {
+        s32 from = c * 8 > x ? 0 : x - c * 8, to = (c + 1) * 8 < x1 ? 8 : x1 - c * 8;
+        u32 mask = (to - from == 8) ? 0xFFFFFFFF : (((1u << ((to - from) * 4)) - 1) << (from * 4));
+        row[c * 8] = (row[c * 8] & ~mask) | (fill & mask);
+    }
+}
+
 static void DrawPill(u32 windowId, u32 winWidth, s32 x, s32 y, u32 pill, bool32 chosen)
 {
     s32 r;
@@ -213,14 +237,14 @@ static void DrawPill(u32 windowId, u32 winWidth, s32 x, s32 y, u32 pill, bool32 
 
         if (r == 0 || r == PILL_H - 1)
         {
-            FillWindowPixelRect(windowId, COL_INK, left, y + r, winWidth - left, 1);
+            FillPixelRow(windowId, left, y + r, winWidth - left, COL_INK);
             continue;
         }
         col = r == 1 ? COL_PILL(pill, 0) : r >= PILL_H - 3 ? COL_PILL(pill, 2) : COL_PILL(pill, 1);
-        FillWindowPixelRect(windowId, COL_INK, left, y + r, 1, 1);
-        FillWindowPixelRect(windowId, col, left + 1, y + r, winWidth - left - 1, 1);
+        FillPixelRow(windowId, left, y + r, 1, COL_INK);
+        FillPixelRow(windowId, left + 1, y + r, winWidth - left - 1, col);
         if (chosen)
-            FillWindowPixelRect(windowId, COL_WHITE, left + 1, y + r, r == 1 ? winWidth - left - 1 : 1, 1);
+            FillPixelRow(windowId, left + 1, y + r, r == 1 ? winWidth - left - 1 : 1, COL_WHITE);
     }
 }
 
@@ -236,17 +260,17 @@ static void DrawCommandPill(u32 windowId, u32 winWidth, s32 x, s32 y, u32 tab, b
 
         if (r == 0 || r == PILL_H - 1)
         {
-            FillWindowPixelRect(windowId, CMDCOL_INK, left, y + r, winWidth - left, 1);
+            FillPixelRow(windowId, left, y + r, winWidth - left, CMDCOL_INK);
             continue;
         }
         col = r == 1 ? CMDCOL_LIGHT : r >= PILL_H - 3 ? CMDCOL_CREAM_DARK : CMDCOL_CREAM;
         if (chosen && (r == 1 || r == PILL_H - 2))
             col = CMDCOL_RIM;
-        FillWindowPixelRect(windowId, CMDCOL_INK, left, y + r, 1, 1);
-        FillWindowPixelRect(windowId, col, left + 1, y + r, winWidth - left - 1, 1);
-        FillWindowPixelRect(windowId, CMDCOL_TAB + tab, left + 1, y + r, CMD_TAB_W, 1);
+        FillPixelRow(windowId, left, y + r, 1, CMDCOL_INK);
+        FillPixelRow(windowId, left + 1, y + r, winWidth - left - 1, col);
+        FillPixelRow(windowId, left + 1, y + r, CMD_TAB_W, CMDCOL_TAB + tab);
         if (chosen)
-            FillWindowPixelRect(windowId, CMDCOL_RIM, left + 1, y + r, 1, 1);
+            FillPixelRow(windowId, left + 1, y + r, 1, CMDCOL_RIM);
     }
 }
 
@@ -279,6 +303,30 @@ static u32 WindowBytes(u32 windowId)
     return gWindows[windowId].window.width * gWindows[windowId].window.height * TILE_SIZE_4BPP;
 }
 
+// Project Jade (S-12): pixel rows [y0, y1) of the cached stack moved right by off pixels into the window (the pixels
+// left of off stay as cleared), a word at a time. The per-pixel blit took 2-3 frames a frame: the 14-frame slide ran
+// at a third of the speed.
+static void ShiftRowsRight(u32 y0, u32 y1, u32 off)
+{
+    u32 widthTiles = gWindows[sSlideWindow].window.width;
+    u32 q = off / 8, s = (off % 8) * 4;
+
+    for (u32 y = y0; y < y1; y++)
+    {
+        u32 base = (y / 8) * widthTiles * 8 + (y % 8);
+        const u32 *src = (const u32 *)sSlideCache + base;
+        u32 *dst = (u32 *)gWindows[sSlideWindow].tileData + base;
+
+        for (u32 c = q; c < widthTiles; c++)
+        {
+            u32 word = src[(c - q) * 8] << s;
+            if (s != 0 && c > q)
+                word |= src[(c - q - 1) * 8] >> (32 - s);
+            dst[c * 8] = word;
+        }
+    }
+}
+
 static void ComposeSlide(void)
 {
     u32 w = gWindows[sSlideWindow].window.width * 8, h = gWindows[sSlideWindow].window.height * 8;
@@ -294,7 +342,7 @@ static void ComposeSlide(void)
         left = SLIDE_FRAMES - t;
         off = SLIDE_DIST * left * left / (SLIDE_FRAMES * SLIDE_FRAMES); // eases to a stop
         if (off < w)
-            BlitBitmapRectToWindow(sSlideWindow, sSlideCache, 0, y, w, h, off, y, w - off, PILL_H);
+            ShiftRowsRight(y, y + PILL_H > h ? h : y + PILL_H, off);
     }
     CopyWindowToVram(sSlideWindow, COPYWIN_GFX);
 }

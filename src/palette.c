@@ -905,7 +905,66 @@ void BlendPalettes(u32 selectedPalettes, u8 coeff, u32 color)
 
 // Blends a weighted average of two blend parameters
 // Parameters can be either blended (as in BlendPalettes) or tinted (as in TintPaletteRGB_Copy)
+static void TimeMixPalettesInternal(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *blend0, struct BlendSettings *blend1, u16 weight0);
+
+// Project Jade (S-12): the time-of-day mix of a palette, remembered. A mix depends only on the palette's 16 colours
+// and the blend settings, yet weather fades and palette fades mixed every palette again on every frame (at night in
+// the rain, about 60k cycles a frame: the fade-in after a door or a battle ran at half speed). For the whole buffers
+// (unfaded into faded), a palette whose colours (by a 32-bit FNV-1a hash of its 16 colours: a changed palette is taken
+// for the old one about once in 4 billion changes) and settings are as last time gets its last result back.
+static EWRAM_DATA u32 sTimeMixSrcHash[PLTT_BUFFER_SIZE / 16] = {0};
+static EWRAM_DATA u16 ALIGNED(4) sTimeMixDst[PLTT_BUFFER_SIZE / 16][16] = {0};
+static EWRAM_DATA u32 sTimeMixValid = 0;
+static EWRAM_DATA u32 sTimeMixKey[4] = {0};
+
+static inline void CopyPalette32(u32 *dst, const u32 *src)
+{
+    for (u32 k = 0; k < 8; k++)
+        dst[k] = src[k];
+}
+
 void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *blend0, struct BlendSettings *blend1, u16 weight0)
+{
+    u32 key[4], i;
+
+    if (src != gPlttBufferUnfaded || dst != gPlttBufferFaded)
+    {
+        TimeMixPalettesInternal(palettes, src, dst, blend0, blend1, weight0);
+        return;
+    }
+    key[0] = blend0->blendColor;
+    key[1] = blend1->blendColor;
+    key[2] = blend0->coeff | (blend0->isTint << 8) | (blend1->coeff << 16) | (blend1->isTint << 24);
+    key[3] = weight0;
+    if (key[0] != sTimeMixKey[0] || key[1] != sTimeMixKey[1] || key[2] != sTimeMixKey[2] || key[3] != sTimeMixKey[3])
+    {
+        for (i = 0; i < 4; i++)
+            sTimeMixKey[i] = key[i];
+        sTimeMixValid = 0;
+    }
+    for (i = 0; palettes != 0; i++, palettes >>= 1)
+    {
+        const u32 *s;
+        u32 hash = 2166136261u;
+
+        if (!(palettes & 1))
+            continue;
+        s = (const u32 *)&src[i * 16];
+        for (u32 k = 0; k < 8; k++)
+            hash = (hash ^ s[k]) * 16777619u;
+        if ((sTimeMixValid & (1u << i)) && sTimeMixSrcHash[i] == hash)
+        {
+            CopyPalette32((u32 *)&dst[i * 16], (const u32 *)sTimeMixDst[i]);
+            continue;
+        }
+        TimeMixPalettesInternal(1, &src[i * 16], &dst[i * 16], blend0, blend1, weight0);
+        sTimeMixSrcHash[i] = hash;
+        CopyPalette32((u32 *)sTimeMixDst[i], (const u32 *)&dst[i * 16]);
+        sTimeMixValid |= 1u << i;
+    }
+}
+
+static void TimeMixPalettesInternal(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *blend0, struct BlendSettings *blend1, u16 weight0)
 {
     s32 r0, g0, b0, r1, g1, b1, defR, defG, defB, altR, altG, altB;
     u32 color0, coeff0, color1, coeff1;

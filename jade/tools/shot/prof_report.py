@@ -12,7 +12,7 @@ for line in open(nm, errors="replace"):
 def func(pc):
     i = bisect.bisect_right(addrs, pc & ~1) - 1
     return names[i] if i >= 0 else hex(pc)
-LEAVES = {"memcpy", "memset", "CpuSet", "CpuFastSet", "LZ77UnCompVram", "LZ77UnCompWram", "Div", "Mod", "Random", "Random32"}
+LEAVES = {"BlitBitmapRect4Bit", "FillBitmapRect4Bit", "WriteSequenceToBgTilemapBuffer", "CopyTileMapEntry", "FillWindowPixelRect", "DrawBar", "Fill.isra.0", "memcpy", "memset", "CpuSet", "CpuFastSet", "LZ77UnCompVram", "LZ77UnCompWram", "Div", "Mod", "Random", "Random32"}
 runs = collections.OrderedDict(); cur = None
 for line in open(log, errors="replace"):
     m = re.search(r"\b(JPROF|JPROFEND|JS) (\S+)(?: (\S+))?", line)

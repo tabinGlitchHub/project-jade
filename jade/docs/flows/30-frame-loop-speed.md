@@ -95,3 +95,11 @@ ten map crossings), dropped frames:
 A normal route keeps the CPU 32–56% busy per frame (`lag_load.txt`); a hitch is a spike on top. Left: the fade-in
 after a door at night (time-of-day mix of all palettes each frame, ~15 frames at half speed), walking spawns (about
 one frame each), the Start menu's text.
+
+### Battles (S-12)
+
+`battle_lag.txt` / `battle_hitch.txt` (boot `givers`: a wild Zigzagoon, then Roxanne, A every 20 frames): the wild
+battle dropped 79 frames before, 27 after (v0.7.1). Fixed: the menu stacks' slide-in and button drawing
+(`jade_battle_ui.c`, word at a time), `WriteSequenceToBgTilemapBuffer` (the layer clears before a move animation),
+`TimeMixPalettes` remembering unchanged palettes (the fade back to the field at night in rain ran at half speed). Left:
+the battle's load on the transition's last frame (5-6, mostly the save-block move), the menus' text (2-4).

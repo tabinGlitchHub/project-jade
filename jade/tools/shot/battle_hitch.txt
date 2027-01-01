@@ -1,0 +1,8 @@
+# battle lag survey (hitch): a wild battle, then Roxanne; A every 20 frames. Boot: givers.
+150 c { extern void CreateWildMon(enum Species, u8); extern void BattleSetup_StartWildBattle(void); CreateWildMon(SPECIES_ZIGZAGOON, 4); BattleSetup_StartWildBattle(); }
+170 repeat 20 85 A
+150 hitch 1900 wild
+2000 c { gNoOfApproachingTrainers = 0; memset(&TRAINER_BATTLE_PARAM, 0, sizeof(TRAINER_BATTLE_PARAM)); TRAINER_BATTLE_PARAM.opponentA = TRAINER_ROXANNE_1; BattleSetup_StartTrainerBattle(); }
+2020 repeat 20 200 A
+2000 hitch 6050 trainer
+6100 dump end
