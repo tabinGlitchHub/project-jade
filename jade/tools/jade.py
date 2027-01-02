@@ -1271,7 +1271,7 @@ def find_mgba() -> Path:
 BOOT_MODE_SYMBOL = "gJadeDevBootMode"
 BOOT_MODES = {"battle": 1, "rogue": 2, "dexnav": 3, "riki": 4, "soar": 5, "lati": 6, "surf": 7, "surf-blob": 9, "lisia": 10,
               "granite": 11, "net": 12, "meteor": 13, "shelly": 14,
-              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "birds": 47, "lugia": 48, "clouds": 49, "sky": 54, "mirage": 51, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "givers": 44, "rainbow": 50, "surfrace": 52, "hooh": 53, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
+              "hideout": 15, "pillar": 16, "lair": 45, "storm": 46, "birds": 47, "lugia": 48, "clouds": 49, "sky": 54, "mirage": 51, "deoxys": 17, "sooto": 8, "bag": 18, "evolve": 19, "cozmo": 20, "spacecenter": 21, "briefing": 22, "zinnia": 23, "roar": 24, "meteorrun": 25, "ride": 26, "space": 27, "theta": 28, "home": 29, "mail": 30, "holiday": 31, "sizes": 32, "newgame": 33, "quests": 34, "karp": 35, "daycare": 36, "megastones": 37, "rogues": 38, "woods": 39, "tree": 40, "omen": 41, "weathertail": 43, "givers": 44, "rainbow": 50, "surfrace": 52, "bushes": 55, "hooh": 53, "triple": 42}  # include/jade_dev.h JADE_DEV_BOOT_*
 GBA_ROM_BASE = 0x08000000
 
 
@@ -1586,6 +1586,8 @@ def main():
                    help="new game on Route 101 by the hiding boy, 6 badges, Fly to every town: the quest givers' quests (G25-d/e)")
     p.add_argument("--surfrace", action="store_true",
                    help="Route 109's beach above the surf race organiser, 5 badges, money, Starmie/Sharpedo/Lapras to ride (G30)")
+    p.add_argument("--bushes", action="store_true",
+                   help="Route 117 below the thicket hollow's Secret Power bush, 2 badges, a Linoone for Secret Power (G3-p)")
     p.add_argument("--hooh", action="store_true",
                    help="Route 120 in the rain as champion with the Eon Flute and the Rainbow Wing: step, soar, Ho-Oh over Mt. Pyre (G13-m)")
     p.add_argument("--rainbow", action="store_true",

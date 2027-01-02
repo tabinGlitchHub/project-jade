@@ -1478,7 +1478,7 @@
     {
       "id": "LAYOUT_PETALBURG_WOODS",
       "name": "PetalburgWoods_Layout",
-      "width": 48,
+      "width": 64,
       "height": 44,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustboro",
@@ -9718,6 +9718,171 @@
       "secondary_tileset": "gTileset_Lavaridge",
       "border_filepath": "data/layouts/MtChimney_Summit/border.bin",
       "blockdata_filepath": "data/layouts/MtChimney_Summit/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE111_DIG_SITE",
+      "name": "Route111DigSite_Layout",
+      "width": 17,
+      "height": 51,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Route111DigSite/border.bin",
+      "blockdata_filepath": "data/layouts/Route111DigSite/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE117_THICKET_HOLLOW",
+      "name": "Route117ThicketHollow_Layout",
+      "width": 26,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Route117ThicketHollow/border.bin",
+      "blockdata_filepath": "data/layouts/Route117ThicketHollow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE117_BUSH_ROOM",
+      "name": "Route117BushRoom_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route117BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route117BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE114_BUSH_ROOM",
+      "name": "Route114BushRoom_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route114BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route114BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE119_SUN_GLADE",
+      "name": "Route119SunGlade_Layout",
+      "width": 26,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Route119SunGlade/border.bin",
+      "blockdata_filepath": "data/layouts/Route119SunGlade/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE119_BUSH_ROOM",
+      "name": "Route119BushRoom_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route119BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route119BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE120_BUSH_ROOM",
+      "name": "Route120BushRoom_Layout",
+      "width": 14,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route120BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route120BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE123_OLD_ORCHARD",
+      "name": "Route123OldOrchard_Layout",
+      "width": 26,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/Route123OldOrchard/border.bin",
+      "blockdata_filepath": "data/layouts/Route123OldOrchard/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE123_BUSH_ROOM",
+      "name": "Route123BushRoom_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route123BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route123BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE110_BUSH_ROOM",
+      "name": "Route110BushRoom_Layout",
+      "width": 14,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route110BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route110BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE115_PADDOCK_DEN",
+      "name": "Route115PaddockDen_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/Route115PaddockDen/border.bin",
+      "blockdata_filepath": "data/layouts/Route115PaddockDen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE118_HONEY_CLEARING",
+      "name": "Route118HoneyClearing_Layout",
+      "width": 26,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Route118HoneyClearing/border.bin",
+      "blockdata_filepath": "data/layouts/Route118HoneyClearing/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE121_BUSH_ROOM",
+      "name": "Route121BushRoom_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_SecretBaseShrub",
+      "border_filepath": "data/layouts/Route121BushRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Route121BushRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE121_WET_HOLLOW",
+      "name": "Route121WetHollow_Layout",
+      "width": 24,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/Route121WetHollow/border.bin",
+      "blockdata_filepath": "data/layouts/Route121WetHollow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SHOAL_CAVE_FROZEN_VAULT",
+      "name": "ShoalCaveFrozenVault_Layout",
+      "width": 19,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/ShoalCaveFrozenVault/border.bin",
+      "blockdata_filepath": "data/layouts/ShoalCaveFrozenVault/map.bin",
       "layout_version": "emerald"
     }
   ]

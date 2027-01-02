@@ -389,6 +389,13 @@
       "elevation": 0,
       "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115_PADDOCK_DEN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -493,6 +500,14 @@
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_G5"
     }
   ]
 }

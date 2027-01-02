@@ -47,6 +47,7 @@
 #include "constants/mass_outbreak.h"
 #include "constants/mauville_old_man.h"
 #include "constants/metatile_labels.h"
+#include "constants/jade_bush_metatiles.h"
 #include "constants/move_relearner.h"
 #include "constants/moves.h"
 #include "constants/mystery_gift.h"
@@ -198,6 +199,21 @@ gStdScripts_End::
 	.include "data/maps/Underwater_Route125/scripts.inc"
 	.include "data/maps/LittlerootPark/scripts.inc"
 	.include "data/maps/LittlerootParkEntrance/scripts.inc"
+	.include "data/maps/ShoalCaveFrozenVault/scripts.inc"
+	.include "data/maps/Route121WetHollow/scripts.inc"
+	.include "data/maps/Route121BushRoom/scripts.inc"
+	.include "data/maps/Route118HoneyClearing/scripts.inc"
+	.include "data/maps/Route115PaddockDen/scripts.inc"
+	.include "data/maps/Route110BushRoom/scripts.inc"
+	.include "data/maps/Route123BushRoom/scripts.inc"
+	.include "data/maps/Route123OldOrchard/scripts.inc"
+	.include "data/maps/Route120BushRoom/scripts.inc"
+	.include "data/maps/Route119BushRoom/scripts.inc"
+	.include "data/maps/Route119SunGlade/scripts.inc"
+	.include "data/maps/Route114BushRoom/scripts.inc"
+	.include "data/maps/Route117BushRoom/scripts.inc"
+	.include "data/maps/Route117ThicketHollow/scripts.inc"
+	.include "data/maps/Route111DigSite/scripts.inc"
 	.include "data/maps/AtlasLair/scripts.inc"
 	.include "data/maps/SlateportPacifidlogCave/scripts.inc"
 	.include "data/maps/MirageIsland/scripts.inc"
@@ -1847,6 +1863,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/jade_folk.inc" @ Project Jade (G31-a): townsfolk on Jade's additions
 	.include "data/scripts/jade_mewtwo.inc" @ Project Jade (G13-n): Mewtwo's retreat on a Mirage island
 	.include "data/scripts/jade_surf_race.inc" @ Project Jade (G30): the surf race off Slateport's beach
+	.include "data/scripts/jade_bushes.inc" @ Project Jade (G3-p): the Secret Power bushes and the Kecleon rooms
 	.include "data/scripts/jade_legend_hints.inc" @ Project Jade (G19-t): Voice of the Forest, The Wishing Star
 	.include "data/scripts/jade_weather_tail.inc" @ Project Jade (G25-j): Treecko Village's story
 	.include "data/scripts/jade_sky_isle.inc" @ Project Jade (G25-k): the shadow of the floating island

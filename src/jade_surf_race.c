@@ -11,6 +11,7 @@
 #include "item.h"
 #include "jade_difficulty.h"
 #include "jade_hm.h"
+#include "jade_quests.h"
 #include "jade_surf.h"
 #include "jade_surf_race.h"
 #include "main.h"
@@ -30,6 +31,7 @@
 #include "constants/event_objects.h"
 #include "constants/field_move.h"
 #include "constants/items.h"
+#include "constants/jade_quests.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -1191,6 +1193,14 @@ void JadeSurfRace_RecordFinish(void)
 
     sResult.place = gSpecialVar_Result;
     sResult.item = JadeSurfRace_GetPlaceReward(gSpecialVar_Result, Random());
+    // A7 (user, 2027-01-01): the 1st-place item (PP Up, Rare Candy or Exp. Candy XL) once a day; later wins that day: money
+    if (gSpecialVar_Result == 1)
+    {
+        if (FlagGet(FLAG_DAILY_JADE_SURF_RACE_PRIZE))
+            sResult.item = ITEM_NONE;
+        else
+            FlagSet(FLAG_DAILY_JADE_SURF_RACE_PRIZE);
+    }
     sResult.frames = sRace != NULL ? sRace->playerFinishFrame : 0;
     if (gSpecialVar_Result == 1 && wins < 9999)
     {
@@ -1201,6 +1211,27 @@ void JadeSurfRace_RecordFinish(void)
     FlagSet(FLAG_JADE_SURF_RACE_TRIED);
     JadeSurfRace_RecordResult(sResult.place, sResult.frames);
     BufferResult();
+}
+
+// The milestone prizes (user, 2027-01-01, A7): the Choice Scarf is won at 3 wins and the 3 Lucky Eggs at 10, but the organiser
+// hands them over only from 6 and 8 Badges. A quest already done (an older save that got the prize) gives nothing again.
+u32 JadeSurfRace_GetMilestone(void)
+{
+    u32 wins = VarGet(VAR_JADE_SURF_RACE_WINS), badges = 0, i;
+
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
+        badges += FlagGet(i) ? 1 : 0;
+    if (wins >= 3 && JadeQuests_GetStatus(QUEST_SURF_RACE_3) != JQS_DONE && JadeQuests_GetStatus(QUEST_SURF_RACE_3) != JQS_DONE_UNLOGGED)
+        return badges >= 6 ? SURF_RACE_MILESTONE_SCARF : SURF_RACE_MILESTONE_SCARF_WAITS;
+    if (wins >= 10 && JadeQuests_GetStatus(QUEST_SURF_RACE_10) != JQS_DONE && JadeQuests_GetStatus(QUEST_SURF_RACE_10) != JQS_DONE_UNLOGGED)
+        return badges >= 8 ? SURF_RACE_MILESTONE_EGGS : SURF_RACE_MILESTONE_EGGS_WAITS;
+    return SURF_RACE_MILESTONE_NONE;
+}
+
+// For the organiser's script: VAR_RESULT = JadeSurfRace_GetMilestone().
+void JadeSurfRace_CheckMilestone(void)
+{
+    gSpecialVar_Result = JadeSurfRace_GetMilestone();
 }
 
 // On the beach, for the prize script: the same as JadeSurfRace_RecordFinish gave.

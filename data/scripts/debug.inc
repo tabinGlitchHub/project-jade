@@ -1574,6 +1574,36 @@ Debug_EventScript_JadeGiversTest::
 @ Project Jade (G30): `jade.py play --surfrace`, set up in src/jade_dev.c (JADE_DEV_BOOT_SURFRACE). The surf race organiser
 @ stands right below the player. Starmie (fast, about 1.6x), Sharpedo (about 1.14x) and Lapras (slow, about 0.89x) can ride;
 @ Swellow can't Surf.
+@ Project Jade (G3-p): `jade.py play --bushes`, Route 117 below the thicket hollow's bush with 2 badges (the Kecleon's
+@ level is then 24, Wattson's cap). Linoone can use Secret Power; the rest are there to fight the Kecleon.
+Debug_EventScript_JadeBushesTest::
+	call EventScript_JadeSkipIntro_SetState
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	setflag FLAG_JADE_TYPE_ANALYSIS
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	givemon SPECIES_LINOONE, 24, move1=MOVE_HEADBUTT, move2=MOVE_SECRET_POWER, move3=MOVE_PIN_MISSILE, move4=MOVE_BELLY_DRUM
+	givemon SPECIES_COMBUSKEN, 24, move1=MOVE_DOUBLE_KICK, move2=MOVE_FLAME_CHARGE, move3=MOVE_QUICK_ATTACK, move4=MOVE_BULK_UP
+	givemon SPECIES_BRELOOM, 24, move1=MOVE_MACH_PUNCH, move2=MOVE_MEGA_DRAIN, move3=MOVE_SPORE, move4=MOVE_HEADBUTT
+	givemon SPECIES_MAGNETON, 24, move1=MOVE_SPARK, move2=MOVE_THUNDER_WAVE, move3=MOVE_SONIC_BOOM, move4=MOVE_METAL_SOUND
+	additem ITEM_ULTRA_BALL, 20
+	callnative Debug_JadeSetFastOptions
+	special JadeQuest_DebugCatchUp
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	release
+	end
+
 Debug_EventScript_JadeSurfRaceTest::
 	call EventScript_JadeSkipIntro_SetState
 	setflag FLAG_SYS_POKEMON_GET

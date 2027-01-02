@@ -54,4 +54,6 @@ extern const u8 JadeTheta_EventScript_CozmoCall[];
 extern const u8 JadeTheta_EventScript_DistantRoar[];
 extern const u8 JadeTheta_EventScript_SpaceCenterCall[];
 
+void JadeTheta_QueueDeoxysAura(void); // +1 to its five stats, the totem aura (G10-l)
+
 #endif // GUARD_JADE_THETA_H

@@ -388,6 +388,21 @@ void JadeTheta_CreateDeoxys(void)
     CalculateMonStats(mon);
 }
 
+// The totem aura (user, 2027-01-01, G10-l; kept by the user's 2027-01-02 rule, G3-r): Theta-Deoxys starts the battle
+// with +1 in Attack, Defense, Speed, Sp. Atk and Sp. Def, as SM's strongest totems. Queued before the battle, shown at its
+// first turn.
+void JadeTheta_QueueDeoxysAura(void)
+{
+    u32 battler = B_POSITION_OPPONENT_LEFT;
+
+    gQueuedStatBoosts[battler].stats = 0;
+    for (u32 stat = STAT_ATK; stat <= STAT_SPDEF; stat++)
+    {
+        gQueuedStatBoosts[battler].stats |= 1 << stat;
+        gQueuedStatBoosts[battler].statChanges[stat] = 1;
+    }
+}
+
 // The lent Rayquaza (found by its mark, whichever form it is in) as SPECIES_RAYQUAZA_MEGA or back.
 void JadeTheta_SetRayquazaForm(u32 species)
 {
@@ -421,6 +436,7 @@ static void CB2_StartDeoxysBattle(void)
         sRunResultsKept = TRUE;
     }
     JadeTheta_CreateDeoxys();
+    JadeTheta_QueueDeoxysAura();
     JadeTheta_SetRayquazaForm(SPECIES_RAYQUAZA_MEGA);
     JadeMeteorRun_ApplyDamage();    // Radical: the run's damage (once: it clears what it applied)
     JadeTheta_TopUpBalls();

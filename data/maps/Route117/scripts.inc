@@ -3,7 +3,12 @@
 
 Route117_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route117_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route117_OnLoad @ Project Jade (G3-p)
 	.byte 0
+
+Route117_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
+	end
 
 Route117_OnTransition:
 	call Route117_EventScript_TryMoveDayCareMan

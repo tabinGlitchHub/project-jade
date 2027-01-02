@@ -1,11 +1,13 @@
 #include "global.h"
 #include "test/test.h"
 #include "jade_surf_race.h"
+#include "jade_quests.h"
 #include "event_data.h"
 #include "fieldmap.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/jade_quests.h"
 
 // Project Jade G30: the surf race off Slateport's beach (src/jade_surf_race.c, flows/100-surf-race.md).
 
@@ -207,4 +209,40 @@ TEST("Surf race: a wall at Route 108's west edge keeps racers on the course past
     EXPECT(!JadeSurfRace_IsWall(turn->buoyX - 1, turn->buoyY));
     // not during an ordinary swim
     EXPECT(!JadeSurfRace_BlocksPlayerAt(MAP_OFFSET - 1, MAP_OFFSET + 8));
+}
+
+static void SetBadges(u32 n)
+{
+    for (u32 i = 0; i < 8; i++)
+    {
+        if (i < n)
+            FlagSet(FLAG_BADGE01_GET + i);
+        else
+            FlagClear(FLAG_BADGE01_GET + i);
+    }
+}
+
+TEST("Surf race: the Choice Scarf and the Lucky Eggs wait for 6 and 8 Badges (A7)")
+{
+    JadeQuests_OnNewGame();
+    VarSet(VAR_JADE_SURF_RACE_WINS, 2);
+    SetBadges(8);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_NONE);
+    VarSet(VAR_JADE_SURF_RACE_WINS, 3);
+    SetBadges(5);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_SCARF_WAITS);
+    SetBadges(6);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_SCARF);
+    JadeQuests_Complete(QUEST_SURF_RACE_3);                  // the organiser gave it (or an older save had it already)
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_NONE);
+    VarSet(VAR_JADE_SURF_RACE_WINS, 10);
+    SetBadges(7);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_EGGS_WAITS);
+    SetBadges(8);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_EGGS);
+    JadeQuests_Complete(QUEST_SURF_RACE_10);
+    EXPECT_EQ(JadeSurfRace_GetMilestone(), SURF_RACE_MILESTONE_NONE);
+    VarSet(VAR_JADE_SURF_RACE_WINS, 0);
+    SetBadges(0);
+    JadeQuests_OnNewGame();
 }

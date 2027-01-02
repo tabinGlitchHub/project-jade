@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "battle.h"
 #include "jade_riki.h"
 #include "pokemon.h"
 #include "constants/opponents.h"
@@ -25,6 +26,20 @@ bool32 JadeRiki_IsTrialActive(void)
 {
     return sTrialActive;
 }
+
+// Riki's Ditto, once Imposter has made it a copy of the fighter, gets +1 Speed with the totem aura, so the copy
+// moves first (user, 2027-01-01, G12-b). After the Transform, since Transform copies the foe's stat stages.
+bool32 JadeRiki_ShouldBoostImposter(u32 battler)
+{
+    return sTrialActive && !IsOnPlayerSide(battler) && (gBattleTypeFlags & BATTLE_TYPE_TRAINER);
+}
+
+#if TESTING
+void JadeRiki_SetTrialActiveForTest(bool32 active)
+{
+    sTrialActive = active;
+}
+#endif
 
 void JadeRiki_StartTrial(void)
 {

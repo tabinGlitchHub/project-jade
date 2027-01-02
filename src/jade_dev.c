@@ -201,6 +201,7 @@ extern const u8 Debug_EventScript_JadeWeatherTailTest[];
 extern const u8 Debug_EventScript_JadeGiversTest[];
 extern const u8 Debug_EventScript_JadeRainbowTest[];
 extern const u8 Debug_EventScript_JadeSurfRaceTest[];
+extern const u8 Debug_EventScript_JadeBushesTest[];
 extern const u8 Debug_EventScript_JadeSizesTest[];
 extern const u8 Debug_EventScript_JadeMeteorRunTest[];
 extern const u8 Debug_EventScript_JadeSpaceTest[];
@@ -610,6 +611,13 @@ static void FieldCB_BootSurfRace(void)
     FieldCB_ContinueScriptHandleMusic();
 }
 
+static void FieldCB_BootBushes(void)
+{
+    ScriptContext_SetupScript(Debug_EventScript_JadeBushesTest);
+    ScriptContext_Stop();
+    FieldCB_ContinueScriptHandleMusic();
+}
+
 static void FieldCB_BootRainbow(void)
 {
     ScriptContext_SetupScript(Debug_EventScript_JadeRainbowTest);
@@ -851,6 +859,14 @@ void JadeDev_OnNewGame(void)
         SetWarpDestination(MAP_GROUP(MAP_ROUTE109), MAP_NUM(MAP_ROUTE109), WARP_ID_NONE, 18, 22);
         WarpIntoMap();
         gFieldCallback = FieldCB_BootSurfRace;
+        return;
+    }
+    if (gJadeDevBootMode == JADE_DEV_BOOT_BUSHES)
+    {
+        // one tile below the thicket hollow's bush (61,7), facing it (G3-p)
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE117), MAP_NUM(MAP_ROUTE117), WARP_ID_NONE, 61, 8);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_BootBushes;
         return;
     }
     if (gJadeDevBootMode == JADE_DEV_BOOT_RAINBOW)

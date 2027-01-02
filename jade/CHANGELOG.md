@@ -4,6 +4,82 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.14.0 (2027-01-02)
+
+- The frozen vault (G3-s, user: "Yes I approve, build it in"). In the corner of Shoal Cave's low-tide ice room, at the
+  end of the lower ice field, a new ladder leads down into a field of ice with rocks and patches of rough ice. You slide
+  until a rock stops you or you reach rough ice. An Amaura (Lv38) waits in the far corner, seven slides from the
+  ladder, and a Never-Melt Ice lies three slides in. You can't get stuck: every place a slide ends leads back to the
+  ladder. It replaces the Sableye's den (H2), which was dropped.
+- Amaura and Aurorus, and Goomy, Sliggoo and Goodra, are now in the game (they were switched off with the rest of their
+  generation).
+
+## 0.13.0 (2027-01-02)
+
+- Secret Power bushes (G3-p, user: "I like the bush spots", then "approve all five new spots"). Thirteen bushes like the
+  ones on the way to Fortree stand on Routes 110, 114, 115, 117, 118, 119, 120, 121 and 123, with the usual "If this
+  clump of grass can be moved..." prompt. Secret Power opens one for good (no base can be made in them). Six lead into
+  a small grove, each with one Pokémon and an item:
+  - Route 115, in the fenced paddock: the paddock den, Riolu (Lv20) and a Black Belt.
+  - Route 117, between the two houses: the thicket hollow, Eevee (Lv20) and a Soothe Bell.
+  - Route 118's east bank, below the pines: the honey clearing, Heracross (Lv31) and Silver Powder.
+  - Route 119, at the top of the west stairs: the sun glade, Larvesta (Lv30) and TM Gunk Shot (it left Route 109's
+    beach).
+  - Route 121, in the grass below the fences: the wet hollow, Goomy (Lv38) and a Damp Rock.
+  - Route 123, the west end: the old orchard, Sneasel (Lv40), the Razor Fang that lay on Route 112, and a Razor Claw.
+- The other seven open into an empty room, and two steps in a Kecleon fades into view. It can't be fled. It is at the
+  next gym's level cap, thinks like a trainer's Pokémon, and always knows Fling, holding the item it throws: Mental Herb
+  (Route 110), Poison Barb (117), Light Ball (114), King's Rock (119), Flame Orb (120), Razor Fang (121) and Toxic Orb
+  (123). Its other moves back up what the item does. Beaten or caught, it leaves the item where it stood. The groves
+  and rooms count as their route, so under the Nuzlocke rules the bet costs the route's encounter.
+- A grove shares its route's weather.
+- Only rogues, Riki's Ditto and Theta-Deoxys start a battle with an aura (G3-r, user). The Woodcutter's Hollow's
+  Kleavor no longer gets +1 Attack.
+- `jade.py play --bushes` starts below Route 117's grove bush.
+
+## 0.12.0 (2027-01-01)
+
+- Three hidden areas, so strong early items are earned (G3-n, user: "approve H1, H3, H4"):
+  - The Woodcutter's Hollow: Petalburg Woods is 16 columns wider on its east side. Two Cut trees open a path into a
+    clearing where the Kleavor (Lv22, now with the totem aura: +1 Attack) guards a gap in a log fence; behind it the
+    Black Augurite and a Big Mushroom.
+  - The buried dig site: a second ruin mound beside the Mirage Tower on Route 111, its door behind a Rock Smash rock.
+    Three rooms in the Desert Ruins' tiles: two Sandslash (Lv29, a double battle) guard the first room's inner door, a
+    Strength boulder the second's (TM Stone Edge, the Razor Fang that lay on Route 111), and the third holds TM High
+    Horsepower (from Route 113) and the fossil you didn't take at the Mirage Tower. Route 111's TM Body Press moved a
+    few steps east, off the new door.
+  - Fiery Path: TM Scald lies beside the Fire Stone, behind the Strength boulders.
+- Placed statics can have the totem aura (placements.json "aura").
+
+## 0.11.0 (2027-01-01)
+
+- The surf race's prizes are earned later (A7, user: "gate by badges"). The Choice Scarf (3 wins) and the 3 Lucky Eggs
+  (10 wins) still count from your wins, but the organiser hands them over only once you hold 6 and 8 Badges; he tells
+  you so on the win that earns them, and gives them the next time you talk to him with the Badges. Their quests get a
+  second stage for it. The 1st-place item (PP Up, Rare Candy or Exp. Candy XL) comes once a day; later wins that day
+  pay ¥5,000.
+- The Kleavor in Petalburg Woods is Lv22 (A4, user). It stays where it is until the Woodcutter's Hollow is approved.
+
+## 0.10.0 (2027-01-01)
+
+- Strong evolution items come after Surf (G3-m, user: "move them after Surf"). The Linking Cord moved from Granite
+  Cave B1F to New Mauville, the Dusk Stone from Granite Cave B2F to the Abandoned Ship (B1F, the second room). The
+  Rustboro engineer's quest ("The ball that wouldn't close") still starts after the 1st Badge, but the stones the
+  Nosepass left are rough: he polishes one and gives it from the 5th Badge on (a fourth stage in the log).
+- Quest and gift bubbles (G19-v, user: Mr. Stone and his assistant showed theirs all through the scene that brings
+  you in). Every bubble hides while a scene plays, someone talks or you can't move. A person shows a bubble only
+  when their script would give the quest or gift now: Mr. Stone's Exp. Share waits for Steven's letter, Mom's Amulet
+  Coin for the 5th Badge, the engineer's quest for the 1st Badge.
+- On the Mac: `jade-docker.sh dump` refreshes jade/data/gamedata.json (the image now has gdb-multiarch).
+
+## 0.9.0 (2027-01-01)
+
+- Riki's trial is harder (G12-b, user: "increase the difficulty of the imposter ditto ... give it a speed bonus at the
+  start of the fight"). Once his Ditto has transformed into your Pokémon, its totem aura flares and its Speed rises
+  by one stage, so the copy moves first. Only in Riki's trial; other Imposter Pokémon are unchanged.
+- Theta-Deoxys is harder (G10-l, user: "give it all stats single stage bonus like a totem"). It starts the battle
+  with the totem aura: +1 Attack, Defense, Speed, Sp. Atk and Sp. Def, on every tier.
+
 ## 0.8.0 (2027-01-01)
 
 - Sky Trainers while soaring (G13-o, user: "draft sky trainers as soaring encounters"). Two of the five Sky Trainers

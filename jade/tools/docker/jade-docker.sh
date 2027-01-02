@@ -6,6 +6,7 @@
 #   jade/tools/docker/jade-docker.sh build [make args]  # incremental build -> out/project-jade.gba/.elf/.map
 #   jade/tools/docker/jade-docker.sh check [-j N]       # full test suite (test ROM built in Docker, run natively)
 #   jade/tools/docker/jade-docker.sh shot BOOT STEPS    # as `jade.py shot`: out/shots/<steps name>/*.png
+#   jade/tools/docker/jade-docker.sh dump               # as `jade.py dump`: jade/data/gamedata.json from the built ELF
 #
 # Needs Docker Desktop running. `check` and `shot` build small host tools into out/docker/ (hydra, patchelf) and a Python
 # venv with Pillow for render_shot.py. The objcopy here is a stand-in for hydra (ELF -> GBA binary, ROM segments only).
@@ -35,5 +36,7 @@ shot)
     grep -a JSHOT "$OUT/shot.log" | tail -1
     [ -x "$WORK/venv/bin/python" ] || { python3 -m venv "$WORK/venv" && "$WORK/venv/bin/pip" install -q pillow; }
     "$WORK/venv/bin/python" "$ROOT/jade/tools/shot/render_shot.py" "$OUT/shot.log" "$OUT" 2 ;;
-*) sed -n 2,13p "$0"; exit 1 ;;
+dump) mkdir -p "$ROOT/jade/data"; docker run --rm -v "$ROOT":/src:ro -v "$ROOT/out":/out -v "$ROOT/jade/data":/data \
+        -v jade-build:/build -v "$HERE":/tools:ro jade-build /tools/dump.sh ;;
+*) sed -n 2,14p "$0"; exit 1 ;;
 esac

@@ -1,0 +1,58 @@
+{
+  "id": "MAP_ROUTE115_PADDOCK_DEN",
+  "name": "Route115PaddockDen",
+  "layout": "LAYOUT_ROUTE115_PADDOCK_DEN",
+  "music": "MUS_ROUTE104",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_ROUTE_115",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_JADE_STATIC_26",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RIOLU)",
+      "x": 17,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_26",
+      "flag": "FLAG_JADE_STATIC_26_HIDE"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_182",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BLACK_BELT",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_182"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

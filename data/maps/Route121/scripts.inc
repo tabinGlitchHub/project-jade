@@ -1,5 +1,10 @@
 Route121_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Route121_OnLoad @ Project Jade (G3-p)
 	.byte 0
+
+Route121_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
+	end
 
 Route121_EventScript_Woman::
 	msgbox Route121_Text_AheadLoomsMtPyre, MSGBOX_NPC

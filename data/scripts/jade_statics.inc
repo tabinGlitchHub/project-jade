@@ -94,6 +94,13 @@ JadeStatics_EventScript_OnHallOfFame::
 	call_if_unset FLAG_JADE_STATIC_20_CAUGHT, JadeStatic_EventScript_20_Show
 	call_if_unset FLAG_JADE_STATIC_21_CAUGHT, JadeStatic_EventScript_21_Show
 	call_if_unset FLAG_JADE_STATIC_22_CAUGHT, JadeStatic_EventScript_22_Show
+	call_if_unset FLAG_JADE_STATIC_23_CAUGHT, JadeStatic_EventScript_23_Show
+	call_if_unset FLAG_JADE_STATIC_24_CAUGHT, JadeStatic_EventScript_24_Show
+	call_if_unset FLAG_JADE_STATIC_25_CAUGHT, JadeStatic_EventScript_25_Show
+	call_if_unset FLAG_JADE_STATIC_26_CAUGHT, JadeStatic_EventScript_26_Show
+	call_if_unset FLAG_JADE_STATIC_27_CAUGHT, JadeStatic_EventScript_27_Show
+	call_if_unset FLAG_JADE_STATIC_28_CAUGHT, JadeStatic_EventScript_28_Show
+	call_if_unset FLAG_JADE_STATIC_29_CAUGHT, JadeStatic_EventScript_29_Show
 	return
 
 @ Snorlax Lv30, Route 115 tile 13,9: battle, from the start.
@@ -563,7 +570,7 @@ JadeStatic_EventScript_19_Gone::
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 
-@ Kleavor Lv20, Petalburg Woods tile 44,12: battle, from the start.
+@ Kleavor Lv22, Petalburg Woods tile 54,12: battle, from the start.
 JadeStatic_EventScript_20_Show::
 	clearflag FLAG_JADE_STATIC_20_HIDE
 	return
@@ -575,8 +582,8 @@ JadeStatic_EventScript_20::
 	playmoncry SPECIES_KLEAVOR, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_KLEAVOR, 20
-	createmon 1, 0, SPECIES_KLEAVOR, 20, move1=MOVE_AERIAL_ACE, move2=MOVE_DOUBLE_HIT, move3=MOVE_STEALTH_ROCK, move4=MOVE_AIR_SLASH
+	setwildbattle SPECIES_KLEAVOR, 22
+	createmon 1, 0, SPECIES_KLEAVOR, 22, move1=MOVE_AERIAL_ACE, move2=MOVE_DOUBLE_HIT, move3=MOVE_STEALTH_ROCK, move4=MOVE_AIR_SLASH
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_20_Caught
@@ -644,6 +651,202 @@ JadeStatic_EventScript_22_Caught::
 	setflag FLAG_JADE_STATIC_22_CAUGHT
 JadeStatic_EventScript_22_Gone::
 	setflag FLAG_JADE_STATIC_22_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Eevee Lv20, Route 117 Thicket Hollow tile 7,5: battle, from the start.
+JadeStatic_EventScript_23_Show::
+	clearflag FLAG_JADE_STATIC_23_HIDE
+	return
+
+JadeStatic_EventScript_23::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_EEVEE, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_EEVEE, 20
+	createmon 1, 0, SPECIES_EEVEE, 20, move1=MOVE_QUICK_ATTACK, move2=MOVE_BABY_DOLL_EYES, move3=MOVE_SWIFT, move4=MOVE_COVET
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_23_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_23_Gone
+	release
+	end
+
+JadeStatic_EventScript_23_Caught::
+	setflag FLAG_JADE_STATIC_23_CAUGHT
+JadeStatic_EventScript_23_Gone::
+	setflag FLAG_JADE_STATIC_23_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Larvesta Lv30, Route 119 Sun Glade tile 19,4: battle, from the start.
+JadeStatic_EventScript_24_Show::
+	clearflag FLAG_JADE_STATIC_24_HIDE
+	return
+
+JadeStatic_EventScript_24::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_LARVESTA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_LARVESTA, 30
+	createmon 1, 0, SPECIES_LARVESTA, 30, move1=MOVE_STRING_SHOT, move2=MOVE_LEECH_LIFE, move3=MOVE_TAKE_DOWN, move4=MOVE_FLAME_CHARGE
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_24_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_24_Gone
+	release
+	end
+
+JadeStatic_EventScript_24_Caught::
+	setflag FLAG_JADE_STATIC_24_CAUGHT
+JadeStatic_EventScript_24_Gone::
+	setflag FLAG_JADE_STATIC_24_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Sneasel Lv40, Route 123 Old Orchard tile 4,2: battle, from the start.
+JadeStatic_EventScript_25_Show::
+	clearflag FLAG_JADE_STATIC_25_HIDE
+	return
+
+JadeStatic_EventScript_25::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_SNEASEL, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_SNEASEL, 40
+	createmon 1, 0, SPECIES_SNEASEL, 40, move1=MOVE_BEAT_UP, move2=MOVE_SCREECH, move3=MOVE_SLASH, move4=MOVE_SNATCH
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_25_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_25_Gone
+	release
+	end
+
+JadeStatic_EventScript_25_Caught::
+	setflag FLAG_JADE_STATIC_25_CAUGHT
+JadeStatic_EventScript_25_Gone::
+	setflag FLAG_JADE_STATIC_25_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Riolu Lv20, Route 115 Paddock Den tile 17,4: battle, from the start.
+JadeStatic_EventScript_26_Show::
+	clearflag FLAG_JADE_STATIC_26_HIDE
+	return
+
+JadeStatic_EventScript_26::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_RIOLU, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_RIOLU, 20
+	createmon 1, 0, SPECIES_RIOLU, 20, move1=MOVE_COUNTER, move2=MOVE_FEINT, move3=MOVE_FORCE_PALM, move4=MOVE_COPYCAT
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_26_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_26_Gone
+	release
+	end
+
+JadeStatic_EventScript_26_Caught::
+	setflag FLAG_JADE_STATIC_26_CAUGHT
+JadeStatic_EventScript_26_Gone::
+	setflag FLAG_JADE_STATIC_26_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Heracross Lv31, Route 118 Honey Clearing tile 20,4: battle, from the start.
+JadeStatic_EventScript_27_Show::
+	clearflag FLAG_JADE_STATIC_27_HIDE
+	return
+
+JadeStatic_EventScript_27::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_HERACROSS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_HERACROSS, 31
+	createmon 1, 0, SPECIES_HERACROSS, 31, move1=MOVE_COUNTER, move2=MOVE_FURY_ATTACK, move3=MOVE_BRICK_BREAK, move4=MOVE_PIN_MISSILE
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_27_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_27_Gone
+	release
+	end
+
+JadeStatic_EventScript_27_Caught::
+	setflag FLAG_JADE_STATIC_27_CAUGHT
+JadeStatic_EventScript_27_Gone::
+	setflag FLAG_JADE_STATIC_27_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Goomy Lv38, Route 121 Wet Hollow tile 11,2: battle, from the start.
+JadeStatic_EventScript_28_Show::
+	clearflag FLAG_JADE_STATIC_28_HIDE
+	return
+
+JadeStatic_EventScript_28::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_GOOMY, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_GOOMY, 38
+	createmon 1, 0, SPECIES_GOOMY, 38, move1=MOVE_RAIN_DANCE, move2=MOVE_FLAIL, move3=MOVE_BODY_SLAM, move4=MOVE_MUDDY_WATER
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_28_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_28_Gone
+	release
+	end
+
+JadeStatic_EventScript_28_Caught::
+	setflag FLAG_JADE_STATIC_28_CAUGHT
+JadeStatic_EventScript_28_Gone::
+	setflag FLAG_JADE_STATIC_28_HIDE
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+@ Amaura Lv38, Shoal Cave Frozen Vault tile 14,2: battle, from the start.
+JadeStatic_EventScript_29_Show::
+	clearflag FLAG_JADE_STATIC_29_HIDE
+	return
+
+JadeStatic_EventScript_29::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_AMAURA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_AMAURA, 38
+	createmon 1, 0, SPECIES_AMAURA, 38, move1=MOVE_ANCIENT_POWER, move2=MOVE_ROUND, move3=MOVE_AVALANCHE, move4=MOVE_HAIL
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, JadeStatic_EventScript_29_Caught
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JadeStatic_EventScript_29_Gone
+	release
+	end
+
+JadeStatic_EventScript_29_Caught::
+	setflag FLAG_JADE_STATIC_29_CAUGHT
+JadeStatic_EventScript_29_Gone::
+	setflag FLAG_JADE_STATIC_29_HIDE
 	goto Common_EventScript_RemoveStaticPokemon
 	end
 

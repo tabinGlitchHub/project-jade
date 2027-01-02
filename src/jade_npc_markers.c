@@ -5,6 +5,7 @@
 #include "field_weather.h"
 #include "jade_npc_markers.h"
 #include "jade_quests.h"
+#include "script.h"
 #include "sprite.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
@@ -28,6 +29,8 @@ struct JadeNpcMarker
     u8 localId;
     u8 kind;
     u16 what; // the quest, or the flag
+    u16 needSet[2];   // flags the script's path to it needs set (0 = none), user 2027-01-01
+    u16 needClear[2]; // and clear
 };
 
 #include "data/jade_npc_markers.h"
@@ -114,6 +117,26 @@ static void CacheMap(u16 map)
     }
 }
 
+// The row's person would reach its quest or gift now: Mr. Stone's Exp. Share waits for Steven's letter.
+static bool32 PathOpen(const struct JadeNpcMarker *m)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(m->needSet); i++)
+    {
+        if (m->needSet[i] != 0 && !FlagGet(m->needSet[i]))
+            return FALSE;
+        if (m->needClear[i] != 0 && FlagGet(m->needClear[i]))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// No bubbles while a scene plays, a person talks or the player can't move (user 2027-01-01: Mr. Stone and his
+// assistant showed theirs all through the scene that brings the player in; it drew the eye to a gift to come).
+static bool32 IsSceneRunning(void)
+{
+    return ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled();
+}
+
 enum JadeNpcMarkerKind JadeNpcMarkers_GetKind(u16 map, u8 localId)
 {
     bool32 gift = FALSE;
@@ -127,7 +150,7 @@ enum JadeNpcMarkerKind JadeNpcMarkers_GetKind(u16 map, u8 localId)
     {
         const struct JadeNpcMarker *m = &sJadeNpcMarkers[(sMapRowCount == MAP_ROWS_ALL) ? i : sMapRows[i]];
 
-        if (m->map != map || m->localId != localId)
+        if (m->map != map || m->localId != localId || !PathOpen(m))
             continue;
         if (m->kind == JADE_MARKER_QUEST && JadeQuests_IsOffered(m->what))
             return JADE_MARKER_QUEST;
@@ -150,7 +173,7 @@ static void PlaceBubble(struct Sprite *sprite, const struct ObjectEvent *obj)
     sprite->x = body->x + body->x2;
     sprite->y = body->y + body->y2 + body->centerToCornerVecY + BELOW_FRAME_TOP * (-2 * body->centerToCornerVecY) / 32;
     sprite->y2 = sBob[(sprite->sTimer >> 2) & 15];
-    sprite->invisible = obj->invisible || body->invisible;
+    sprite->invisible = obj->invisible || body->invisible || IsSceneRunning();
     sprite->subpriority = 0;
 }
 

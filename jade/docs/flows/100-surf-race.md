@@ -32,12 +32,14 @@ flowchart TD
     RUN -->|"gives up, or leaves Routes 108/109"| OUT["out: no place"]
     FIN & OUT --> REC2["JadeSurfRace_RecordFinish on the water: the place and time<br/>said, records saved, win count, prize picked"]
     REC2 --> END["JadeSurfRace_ReturnToBeach: sprites and HUD gone,<br/>the old surf mount put back; warp to the beach (18,22)"]
-    END --> PRIZE["on the beach, facing the organiser (G30-i):<br/>1st random PP Up, Rare Candy or Exp. Candy XL;<br/>2nd Big Pearl; 3rd Pearl (G30-e)"]
-    PRIZE -->|"1st"| WINS["VAR_JADE_SURF_RACE_WINS + 1;<br/>at 1, 3 and 10 wins: Mystic Water, Choice Scarf, 3 Lucky Eggs"]
-    PRIZE & WINS --> Q["quests (hidden until the first race, FLAG_JADE_SURF_RACE_TRIED):<br/>Riding the waves 1 win, Making waves 3, Master of the waves 10"]
+    END --> PRIZE["on the beach, facing the organiser (G30-i):<br/>1st random PP Up, Rare Candy or Exp. Candy XL, once a day<br/>(FLAG_DAILY_JADE_SURF_RACE_PRIZE; later wins that day ¥5,000, A7);<br/>2nd Big Pearl; 3rd Pearl (G30-e)"]
+    PRIZE -->|"1st"| WINS["VAR_JADE_SURF_RACE_WINS + 1;<br/>at 1 win: Mystic Water"]
+    WINS --> MILE["JadeSurfRace_CheckMilestone (A7, G3-n): 3 wins: the Choice Scarf<br/>from 6 Badges; 10 wins: 3 Lucky Eggs from 8 Badges.<br/>Without the Badges: said on that win, given on a later talk"]
+    HI --> MILE
+    PRIZE & WINS --> Q["quests (hidden until the first race, FLAG_JADE_SURF_RACE_TRIED):<br/>Riding the waves 1 win, Making waves 3, Master of the waves 10;<br/>the last two: a second stage, collect the prize with the Badges"]
 
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
-    class ORG,CAN,NO1,NO2,FIRST,RULES1,HI,MENU,RULES,REC,FEE,PICK,SLOT,PREP,CB,CD,RUN,CLEAR,FIN,OUT,REC2,END,PRIZE,WINS,Q done
+    class ORG,CAN,NO1,NO2,FIRST,RULES1,HI,MENU,RULES,REC,FEE,PICK,SLOT,PREP,CB,CD,RUN,CLEAR,FIN,OUT,REC2,END,PRIZE,WINS,MILE,Q done
 ```
 
 ## The course (G30-a)

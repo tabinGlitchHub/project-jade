@@ -215,10 +215,10 @@ static const struct JadeSoarSpot sJadeSoarSpots[] =
         .name = COMPOUND_STRING("ROUTE 114"),
     },
     {
-        .x = 270, .y = 538,
+        .x = 294, .y = 522,
         .kind = JADE_SOAR_SPOT_ROUTE,
         .flag = FLAG_JADE_VISITED_ROUTE115,
-        .landMap = MAP_ROUTE115, .landX = 19, .landY = 44,
+        .landMap = MAP_ROUTE115, .landX = 25, .landY = 40,
         .name = COMPOUND_STRING("ROUTE 115"),
     },
     {
@@ -623,6 +623,20 @@ static const struct JadeSoarStretch sJadeSoarStretches[] =
 // Maps made in the map editor aren't drawn here: take-off starts where they are entered.
 static const struct JadeSoarMapPos sJadeSoarHiddenPos[] =
 {
+    {MAP_ROUTE110_BUSH_ROOM, 272, 250},
+    {MAP_ROUTE111_DIG_SITE, 274, 111},
+    {MAP_ROUTE114_BUSH_ROOM, 112, 98},
+    {MAP_ROUTE115_PADDOCK_DEN, 66, 134},
+    {MAP_ROUTE117_BUSH_ROOM, 207, 192},
+    {MAP_ROUTE117_THICKET_HOLLOW, 242, 197},
+    {MAP_ROUTE118_HONEY_CLEARING, 340, 196},
+    {MAP_ROUTE119_BUSH_ROOM, 355, 142},
+    {MAP_ROUTE119_SUN_GLADE, 334, 103},
+    {MAP_ROUTE120_BUSH_ROOM, 420, 107},
+    {MAP_ROUTE121_BUSH_ROOM, 452, 137},
+    {MAP_ROUTE121_WET_HOLLOW, 496, 143},
+    {MAP_ROUTE123_BUSH_ROOM, 432, 201},
+    {MAP_ROUTE123_OLD_ORCHARD, 375, 198},
     {MAP_UNDEFINED},
 };
 

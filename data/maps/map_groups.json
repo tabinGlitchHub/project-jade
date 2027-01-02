@@ -165,7 +165,22 @@
     "PacifidlogLilycoveSandbanks",
     "AtlasLair",
     "SlateportPacifidlogCave",
-    "MtChimney_Summit"
+    "MtChimney_Summit",
+    "Route111DigSite",
+    "Route117ThicketHollow",
+    "Route117BushRoom",
+    "Route114BushRoom",
+    "Route119SunGlade",
+    "Route119BushRoom",
+    "Route120BushRoom",
+    "Route123OldOrchard",
+    "Route123BushRoom",
+    "Route110BushRoom",
+    "Route115PaddockDen",
+    "Route118HoneyClearing",
+    "Route121BushRoom",
+    "Route121WetHollow",
+    "ShoalCaveFrozenVault"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

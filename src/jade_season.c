@@ -995,6 +995,19 @@ static u32 GetCurrentMapId(void)
     // change over the entrance's edge (user's report, 2026-12-30)
     if (mapId == MAP_LITTLEROOT_PARK_ENTRANCE || mapId == MAP_LITTLEROOT_PARK)
         return MAP_LITTLEROOT_TOWN;
+    // The groves behind the Secret Power bushes have their route's weather (G3-p)
+    if (mapId == MAP_ROUTE117_THICKET_HOLLOW)
+        return MAP_ROUTE117;
+    if (mapId == MAP_ROUTE119_SUN_GLADE)
+        return MAP_ROUTE119;
+    if (mapId == MAP_ROUTE123_OLD_ORCHARD)
+        return MAP_ROUTE123;
+    if (mapId == MAP_ROUTE115_PADDOCK_DEN)
+        return MAP_ROUTE115;
+    if (mapId == MAP_ROUTE118_HONEY_CLEARING)
+        return MAP_ROUTE118;
+    if (mapId == MAP_ROUTE121_WET_HOLLOW)
+        return MAP_ROUTE121;
     return mapId;
 }
 

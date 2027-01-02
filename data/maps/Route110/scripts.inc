@@ -1,8 +1,13 @@
 Route110_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route110_OnLoad @ Project Jade (G3-p)
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route110_OnFrame
 	.byte 0
+
+Route110_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
+	end
 
 Route110_OnResume:
 	special UpdateCyclingRoadState

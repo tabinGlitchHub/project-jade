@@ -32,6 +32,7 @@ Route120_OnLoad:
 	call_if_set FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeClearMetatiles
 	call_if_unset FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeKecleonMovement
 	call JadeRogueStory_EventScript_GreatTreeBush @ Project Jade (G19-b)
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
 	end
 
 Route120_EventScript_CloseAncientTomb::

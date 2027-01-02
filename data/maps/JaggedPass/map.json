@@ -108,6 +108,19 @@
       "flag": "0"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARCANINE)",
+      "x": 15,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueReport_EventScript_Rogue",
+      "flag": "FLAG_TEMP_1D"
+    },
+    {
       "local_id": "LOCALID_JADE_ITEM_10",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 22,
@@ -148,19 +161,6 @@
       "trainer_sight_or_berry_tree_id": "ITEM_CAMERUPTITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_117"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARCANINE)",
-      "x": 15,
-      "y": 21,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "JadeRogueReport_EventScript_Rogue",
-      "flag": "FLAG_TEMP_1D"
     }
   ],
   "warp_events": [

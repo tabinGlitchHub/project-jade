@@ -259,6 +259,20 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MOSSDEEP_WALLY",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 25,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
       "local_id": "LOCALID_JADE_ITEM_110",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 67,
@@ -285,20 +299,6 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM_ROCK_POLISH",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_76"
-    },
-    {
-      "local_id": "LOCALID_MOSSDEEP_WALLY",
-      "graphics_id": "OBJ_EVENT_GFX_WALLY",
-      "x": 25,
-      "y": 30,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

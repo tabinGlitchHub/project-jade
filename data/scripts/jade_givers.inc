@@ -366,6 +366,7 @@ JadeGivers_EventScript_Engineer::
 JadeGivers_EventScript_EngineerActive::
 	quest_getstage QUEST_OPEN_BALL
 	goto_if_eq VAR_RESULT, 2, JadeGivers_EventScript_EngineerTold
+	goto_if_eq VAR_RESULT, 3, JadeGivers_EventScript_EngineerPolishing
 	msgbox JadeGivers_Text_EngineerWaiting, MSGBOX_DEFAULT
 	release
 	end
@@ -373,10 +374,27 @@ JadeGivers_EventScript_EngineerActive::
 JadeGivers_EventScript_EngineerTold::
 	goto_if_set FLAG_JADE_OPEN_BALL_NOSEPASS_HOME, JadeGivers_EventScript_EngineerCameHome
 	msgbox JadeGivers_Text_EngineerItChoseYou, MSGBOX_DEFAULT
-	goto JadeGivers_EventScript_EngineerStones
+	goto JadeGivers_EventScript_EngineerRough
 
 JadeGivers_EventScript_EngineerCameHome::
 	msgbox JadeGivers_Text_EngineerCameHome, MSGBOX_DEFAULT
+@ The stone comes after Surf (user, 2027-01-01): the stones it left are rough yet; he polishes one by the 5th Badge.
+JadeGivers_EventScript_EngineerRough::
+	msgbox JadeGivers_Text_EngineerRough, MSGBOX_DEFAULT
+	quest_advance QUEST_OPEN_BALL
+	goto_if_set FLAG_BADGE05_GET, JadeGivers_EventScript_EngineerStones
+	msgbox JadeGivers_Text_EngineerComeBack, MSGBOX_DEFAULT
+	release
+	end
+
+JadeGivers_EventScript_EngineerPolishing::
+	goto_if_set FLAG_BADGE05_GET, JadeGivers_EventScript_EngineerPolished
+	msgbox JadeGivers_Text_EngineerStillPolishing, MSGBOX_DEFAULT
+	release
+	end
+
+JadeGivers_EventScript_EngineerPolished::
+	msgbox JadeGivers_Text_EngineerPolished, MSGBOX_DEFAULT
 JadeGivers_EventScript_EngineerStones::
 	msgbox JadeGivers_Text_EngineerPickStone, MSGBOX_DEFAULT
 	dynmultichoice 0, 0, TRUE, 0xFF, 0, DYN_MULTICHOICE_CB_NONE, JadeGivers_Text_FireStone, JadeGivers_Text_WaterStone, JadeGivers_Text_ThunderStone
@@ -547,9 +565,29 @@ JadeGivers_Text_EngineerCameHome:
 
 JadeGivers_Text_EngineerItChoseYou:
 	.string "It chose you? Ha!\n"
-	.string "Then my ball finally did its job.\p"
-	.string "Here, the stones it left me.\n"
-	.string "Its trainer should have one.$"
+	.string "Then my ball finally did its job.$"
+
+JadeGivers_Text_EngineerRough:
+	.string "The stones it left me, though…\n"
+	.string "They're still rough. Raw rock.\p"
+	.string "Give me time and I'll polish one\n"
+	.string "up properly. Its trainer should\l"
+	.string "have one.$"
+
+JadeGivers_Text_EngineerComeBack:
+	.string "Go see the world a while. By the\n"
+	.string "time you can cross the sea, it'll\l"
+	.string "be ready.$"
+
+JadeGivers_Text_EngineerStillPolishing:
+	.string "Still polishing. Stone takes its\n"
+	.string "time, same as people.\p"
+	.string "Come back once you can cross\n"
+	.string "the sea.$"
+
+JadeGivers_Text_EngineerPolished:
+	.string "There you are! Polished and ready.\n"
+	.string "Took me long enough.$"
 
 JadeGivers_Text_EngineerPickStone:
 	.string "Which one would you like?$"

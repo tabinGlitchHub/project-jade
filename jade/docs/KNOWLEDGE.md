@@ -1008,6 +1008,27 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
     Objects only spawn within about 7 tiles above the player, so the arrival pans the camera up the room
     (`SpawnCameraObject`) before the gang reacts. Battles in the den use `BATTLE_ENVIRONMENT_LONG_GRASS`
     (`BattleSetup_GetEnvironmentId`).
+- **Secret Power bushes and the Kecleon rooms** (G3-p, 0.13.0). Fortree's 3x2 shrub copied into the Mauville, Fallarbor
+  and Lilycove tilesets, plus non-base variants in Fortree's, by `jade/art/drafts/bush/export_bush.py` (`alloc.json`
+  keeps the slots; writes `include/constants/jade_bush_metatiles.h`). Eight metatiles a tileset: leaves over plain grass
+  (drawn over the player), the solid row (the middle is a plain wall: no secret base), `Open` (`MB_NON_ANIMATED_DOOR`,
+  the route side: arriving there the player steps out south) and `Exit` (`MB_SOUTH_ARROW_WARP`, a grove's way back on
+  its bottom edge; a door there would walk the player off the map). Each bush is a north-facing sign on its middle tile
+  (`data/scripts/jade_bushes.inc`: the vanilla shrub texts, `FLDEFF_USE_SECRET_POWER_SHRUB`), its flag
+  `FLAG_JADE_BUSH_x`; `ToggleSecretBaseEntranceMetatile` calls `JadeBush_OpenInFront`, and the routes' ON_LOAD run
+  `special JadeBush_OpenOnLoad`. Thirteen bushes (six groves, seven rooms). The rooms are new maps made from shrub layouts 1, 3 and 4
+  without the PC (`Route1xxBushRoom`, indoor, the route's map section). Object 1 is the invisible Kecleon, object 2 its item ball;
+  a row of coord events on `VAR_TEMP_1` starts `JadeBush_EventScript_KecleonAmbush`. `JadeKecleon_SetupBattle` makes it
+  at `JadeTier_GetNextBadgeCap()` with its item and moves; `FLAG_JADE_SMART_WILD` (`WE_SMART_WILD_AI_FLAG`) and
+  `FLAG_JADE_NO_RUNNING` are set only around its battle. Caught before it threw, `JadeKecleon_TakeCaughtItem` takes the
+  item off it. Test: `test/jade_bushes.c`; boot: `jade.py play --bushes`.
+- **The frozen vault** (G3-s, 0.14.0): `MAP_SHOAL_CAVE_FROZEN_VAULT` (19x18, Shoal Cave's tiles), its ladder (2,15) to the
+  low-tide ice room's new ladder (2,24) (ladder top `0x377` above each). Ice `0x38D` is `MB_ICE` (the player slides until
+  blocked), rough ice `0x28F` and floor `0x385` stop a slide, rocks `0x37D`/`0x37E` block. The Amaura static (14,2) and the
+  Never-Melt Ice ball (6,9) are placements, and both block slides: the room was generated and checked with them in place
+  (solver in `out/mocks/hidden_areas/src/`, `gen.py`/`gen2.py`). A new species above #980 (the Pokédex's end, set by
+  `P_PALDEAN_FORMS`) would need a bigger Pokédex, which changes the save layout: pick one at or below #980. Capture:
+  `jade/tools/shot/vault_run.txt` (the `bushes` boot; a key must be held, `holdto`, as a tap only turns the player).
   - Omen: the couple's objects are on Fortree (13,14)/(14,14), Route 120 (1,26)/(2,26) and FortreeCity_House5. While it
     storms, `JadeAbsolStorm_IsStormHere` stops `DoCoordEventWeather` from changing the weather. The bolt, the ground
     flash and the scorch are sprites (`graphics/jade/absol_storm/`, from `jade/art/drafts/absol_storm/export_storm_gfx.py`),

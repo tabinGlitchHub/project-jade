@@ -340,20 +340,6 @@
       "flag": "FLAG_HIDE_JADE_LATIS"
     },
     {
-      "local_id": "LOCALID_JADE_ITEM_31",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 77,
-      "y": 15,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_THUNDER_STONE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_31"
-    },
-    {
       "local_id": "LOCALID_ROUTE118_WAILORD",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(WAILORD)",
       "x": 49,
@@ -394,6 +380,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JadeGivers_EventScript_BigPearl",
       "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_31",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 77,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_THUNDER_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_31"
     }
   ],
   "warp_events": [
@@ -409,6 +409,13 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 82,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE118_HONEY_CLEARING",
       "dest_warp_id": "0"
     }
   ],
@@ -535,6 +542,14 @@
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_118_HEART_SCALE"
+    },
+    {
+      "type": "sign",
+      "x": 82,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_G6"
     }
   ]
 }

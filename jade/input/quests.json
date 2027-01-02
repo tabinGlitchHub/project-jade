@@ -10991,6 +10991,35 @@
      "cutscenes": [],
      "encounters": [],
      "note": "a script finishes it"
+    },
+    {
+     "objective": "Collect the polished stone after the 5th Badge",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_HOUSE4",
+       "tiles": [
+        [
+         7,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "Collect the polished stone after the 5th Badge"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "user 2027-01-01: the stone comes after Surf. The script finishes it (badge 5, or at once when the player already has it)."
     }
    ],
    "rewards": {
@@ -10998,7 +11027,7 @@
     "money": 0,
     "mons": [],
     "unlockQuests": [],
-    "note": "a FIRE, WATER or THUNDER STONE"
+    "note": "a FIRE, WATER or THUNDER STONE, after the 5th Badge"
    },
    "notes": "QUEST_DRAFTS.md §6 (G25-d/e). Scripts: data/scripts/jade_givers.inc; triggers src/jade_givers.c.",
    "origin": "jade"
@@ -12304,7 +12333,36 @@
      },
      "cutscenes": [],
      "encounters": [],
-     "note": "the finish script gives the reward on that win"
+     "note": "the quest moves on by itself at that many wins"
+    },
+    {
+     "objective": "Collect the CHOICE SCARF with 6 Badges",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         18,
+         23
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The organiser hands it over from 6 Badges"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "user 2027-01-01 (A7): the prize waits at the organiser until the player holds 6 Badges. The script finishes it (JadeSurfRace_EventScript_Milestones)."
     }
    ],
    "rewards": {
@@ -12319,7 +12377,7 @@
     "unlockQuests": [],
     "note": ""
    },
-   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
+   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100. A7 (user, 2027-01-01): the prize is handed over from 6 Badges (a second stage).",
    "origin": "jade"
   },
   {
@@ -12393,7 +12451,36 @@
      },
      "cutscenes": [],
      "encounters": [],
-     "note": "the finish script gives the reward on that win"
+     "note": "the quest moves on by itself at that many wins"
+    },
+    {
+     "objective": "Collect the 3 LUCKY EGGS with 8 Badges",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE109",
+       "tiles": [
+        [
+         18,
+         23
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The organiser hands it over from 8 Badges"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "user 2027-01-01 (A7): the prize waits at the organiser until the player holds 8 Badges. The script finishes it (JadeSurfRace_EventScript_Milestones)."
     }
    ],
    "rewards": {
@@ -12408,7 +12495,7 @@
     "unlockQuests": [],
     "note": ""
    },
-   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100.",
+   "notes": "G30 (user, 2026-12-29): the surf race off Slateport's beach, data/scripts/jade_surf_race.inc; flow 100. A7 (user, 2027-01-01): the prize is handed over from 8 Badges (a second stage).",
    "origin": "jade"
   },
   {

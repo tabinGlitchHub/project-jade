@@ -1,0 +1,10 @@
+# `play --bushes` boot, used for G3-s: Shoal Cave's low-tide ice room at (4,24); sliding left ends on the new ladder
+# (2,24), which leads down into the frozen vault.
+10 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250); }
+60 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM), MAP_NUM(MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM), WARP_ID_NONE, 4, 24); DoWarp(); }
+175 dump l0175
+185 holdto 193 DPAD_LEFT
+205 dump l0205
+235 dump l0235
+300 dump l0300
+380 dump l0380

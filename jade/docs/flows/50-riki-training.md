@@ -38,7 +38,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["JadeRiki_StartTrial<br/>party saved in EWRAM, fighter alone in slot 0, healed"] --> NW["FLAG_JADE_NO_WHITEOUT<br/>(= B_FLAG_NO_WHITEOUT)"]
-    NW --> B["trainerbattle_no_intro TRAINER_JADE_RIKI (id 853)<br/>Ditto: Imposter, Shell Bell, IVs 31, 252 HP EVs<br/>own Easy/Hard/Radical blocks, so no tier boost<br/>(Transform animation on Ditto: upstream fix #11194)"]
+    NW --> B["trainerbattle_no_intro TRAINER_JADE_RIKI (id 853)<br/>Ditto: Imposter, Shell Bell, IVs 31, 252 HP EVs<br/>own Easy/Hard/Radical blocks, so no tier boost<br/>(Transform animation on Ditto: upstream fix #11194)<br/>after the Transform: totem aura, +1 Speed (G12-b)"]
     B --> LV["battle_setup.c: CreateNPCTrainerParty<br/>+ JadeRiki_GetLevelShift: Ditto Lv1 → fighter's level"]
     LV --> END["JadeRiki_EndTrial<br/>fighter healed, back in its slot with what it gained;<br/>party whole again"]
     END --> R{"Outcome"}

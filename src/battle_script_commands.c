@@ -23,6 +23,7 @@
 #include "jade_nuzlocke.h"
 #include "jade_rogue.h"
 #include "jade_theta.h"
+#include "jade_riki.h"
 #include "jade_park.h"
 #include "util.h"
 #include "pokemon.h"
@@ -7133,6 +7134,23 @@ void BS_TryCosmicReversionRevert(void)
         }
     }
     gBattlescriptCurrInstr = cmd->noneLeftInstr;
+}
+
+// Project Jade (G12-b): Riki's Ditto has just transformed with Imposter. It becomes the attacker for the aura's
+// text and gets +1 Speed queued for trystatchanges; any other Imposter jumps to the end.
+void BS_JadeTryImposterAura(void)
+{
+    NATIVE_ARGS(const u8 *noAuraInstr);
+
+    if (!JadeRiki_ShouldBoostImposter(gEffectBattler) || !IsBattlerAlive(gEffectBattler)
+     || !CompareStat(gEffectBattler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_NONE))
+    {
+        gBattlescriptCurrInstr = cmd->noAuraInstr;
+        return;
+    }
+    gBattlerAttacker = gEffectBattler;
+    SetStatChange(gEffectBattler, STAT_SPEED, 1);
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_JumpIfMoreThanHalfHP(void)

@@ -1,7 +1,12 @@
 Route119_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route119_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route119_OnLoad @ Project Jade (G3-p)
 	.byte 0
+
+Route119_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
+	end
 
 Route119_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route119_EventScript_TryRemoveKecleon

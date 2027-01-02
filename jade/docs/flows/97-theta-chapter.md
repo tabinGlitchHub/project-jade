@@ -25,7 +25,7 @@ flowchart TD
     KEY --> JOIN["Rayquaza joins as the lead (Lv70: Dragon Ascent,<br/>Dragon Dance, Dragon Rush, Extreme Speed)<br/>full party: one Pokémon to the PC, where it stays<br/>the ride up"]
     JOIN --> RUN["the meteor run (the same on every tier):<br/>fly north, dodge meteors or boost through with A<br/>until the great meteor; HP 200 Normal / 150 Hard / 130 Radical<br/>(10/20/30 a hit); 0 HP: start over, Nuggets lost;<br/>rush-broken meteors may drop Nuggets (5% gold: 10 Big Nuggets)<br/>Radical: the HP lost carries to Theta-Deoxys"]
     RUN --> SPACE["space: camera pans to the meteor; the player floats in the suit<br/>Rayquaza alone: Dragon Ascent through it, it shatters<br/>Rayquaza comes back as MEGA RAYQUAZA; Theta-Deoxys emerges"]
-    SPACE --> TB{"Theta-Deoxys Lv70 (Normal): Psycho Boost, Cosmic Power,<br/>Recover, Giga Impact; HP floor 1%, no running<br/>any ball catches at 1%; no balls -> a Cherish Ball"}
+    SPACE --> TB{"Theta-Deoxys Lv70 (Normal): Psycho Boost, Cosmic Power,<br/>Recover, Giga Impact; totem aura: +1 Atk/Def/Spe/SpA/SpD (G10-l)<br/>HP floor 1%, no running<br/>any ball catches at 1%; no balls -> a Cherish Ball"}
     TB -->|"lost"| PROVEN["no white-out: the party is healed,<br/>back to the start of the space scene"]
     PROVEN --> SPACE
     TB -->|"caught"| HOME["black flash, back on the summit<br/>Zinnia's happy tears; 'challenge it someday'<br/>Rayquaza flies off to clear the debris; Rayquaza leaves the party<br/>the Space Center calls to thank you<br/>a MASTER BALL with a wink; Zinnia leaves (O14)"]

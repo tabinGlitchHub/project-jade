@@ -118,34 +118,6 @@
       "flag": "FLAG_HIDE_FORTREE_CITY_KECLEON"
     },
     {
-      "local_id": "LOCALID_JADE_STATIC_4",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
-      "x": 17,
-      "y": 4,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "JadeStatic_EventScript_4",
-      "flag": "FLAG_JADE_STATIC_4_HIDE"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_132",
-      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
-      "x": 18,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_PIDGEOTITE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_132"
-    },
-    {
       "local_id": "LOCALID_FORTREE_OMEN_WOMAN",
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
       "x": 10,
@@ -172,6 +144,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JadeOmen_EventScript_Couple",
       "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_JADE_STATIC_4",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLAKOTH)",
+      "x": 17,
+      "y": 4,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_4",
+      "flag": "FLAG_JADE_STATIC_4_HIDE"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_132",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 18,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PIDGEOTITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_132"
     }
   ],
   "warp_events": [

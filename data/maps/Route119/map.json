@@ -589,6 +589,19 @@
       "flag": "FLAG_HIDE_ROUTE_119_SCOTT"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KLEAVOR)",
+      "x": 13,
+      "y": 67,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeRogueReport_EventScript_Rogue",
+      "flag": "FLAG_TEMP_1D"
+    },
+    {
       "local_id": "LOCALID_JADE_ITEM_1",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 6,
@@ -699,19 +712,6 @@
       "trainer_sight_or_berry_tree_id": "ITEM_SKARMORITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_116"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KLEAVOR)",
-      "x": 13,
-      "y": 67,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "JadeRogueReport_EventScript_Rogue",
-      "flag": "FLAG_TEMP_1D"
     }
   ],
   "warp_events": [
@@ -727,6 +727,20 @@
       "y": 109,
       "elevation": 0,
       "dest_map": "MAP_ROUTE119_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE119_SUN_GLADE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 92,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE119_BUSH_ROOM",
       "dest_warp_id": "0"
     }
   ],
@@ -1044,6 +1058,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route119_EventScript_TrainerTipsDecoration"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 53,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_G3"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 92,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_K3"
     }
   ]
 }

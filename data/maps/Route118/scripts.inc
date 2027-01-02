@@ -14,6 +14,7 @@ Route118_OnTransition:
 	end
 
 Route118_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_EAST, AbnormalWeather_EventScript_PlaceTilesRoute118East
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_WEST, AbnormalWeather_EventScript_PlaceTilesRoute118West
 	end

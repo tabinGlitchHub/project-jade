@@ -263,7 +263,7 @@ flowchart TD
     O1 --> O2{"the old Nosepass by its ball"}
     O2 -->|"take it home"| O3["it waits in the engineer's house"]
     O2 -->|"let it choose"| O4["Nosepass Lv18 joins, Hard Stone<br/>(a gift: Nuzlocke rule P-2)"]
-    O3 --> O5["engineer: Fire, Water or Thunder Stone"]
+    O3 --> O5["engineer: the stones are rough;<br/>from the 5th Badge a polished Fire, Water or Thunder Stone (G3-m)"]
     O4 --> O5
     B0["Letters in bottles: old woman, Slateport"] --> B1["bottles on Dewford, Route 109, Route 104 (Letters No. 1-3)"]
     B1 --> B2["read in order: Mystic Water; her brother in Pacifidlog"]
@@ -359,7 +359,7 @@ flowchart TD
     KIND -->|"a quest offered: not taken (or failed + redo), unlock holds"| Q["yellow bubble with !"]
     KIND -->|"else a gift flag still clear"| G["yellow bubble with a Poké Ball"]
     KIND -->|"else"| N["no bubble"]
-    Q --> FOLLOW["the bubble follows the person (its tail a pixel above the head, bobbing up to 2 px),<br/>hides with them, goes when they do"]
+    Q --> FOLLOW["the bubble follows the person (hidden while a scene plays, a talk runs or the player can't move, G19-v) (its tail a pixel above the head, bobbing up to 2 px),<br/>hides with them, goes when they do"]
     G --> FOLLOW
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
     class GEN,HDR,FRAME,KIND,ENGINE,Q,G,N,FOLLOW done
@@ -370,6 +370,9 @@ flowchart TD
   checks and sets elsewhere: Rydel's bike, Castform). A person can hold several gifts (the Trick Master's 7): the bubble
   stays while any is left. Left out: trainers (trainerbattle), objects whose graphics are stones, balls or rocks, the
   Mystery Gift man, and event tickets (they would never go).
+- A row also stores the flags the script's path needs set or clear to reach that gift or `quest_start` (G19-v,
+  2027-01-01): the script is walked path by path (`goto_if_set`/`goto_if_unset`, flags the path sets itself taken into
+  account); of several paths the one needing fewest flags is kept. Var conditions are not read.
 - Re-run `npc_markers.py` after adding people, gifts or `quest_start`s; `--check` says whether the header is current.
   Art: `jade/tools/npc_markers_gfx.py` writes `graphics/jade/npc_markers/bubbles.png` (two 16x16 frames).
 - Sprite palette tag 0x4A4E; no bubble when no sprite palette is free. Test `test/jade_npc_markers.c`. Captures:

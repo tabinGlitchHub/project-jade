@@ -824,6 +824,7 @@ static const struct JadeQuestStage sQ88_Stages[] =
     {COMPOUND_STRING("Follow the trail of stones on ROUTE 116"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_116},
     {COMPOUND_STRING("Find what leaves the stones"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_116},
     {COMPOUND_STRING("Tell the engineer in RUSTBORO"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
+    {COMPOUND_STRING("Collect the polished stone after the 5th Badge"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_RUSTBORO_CITY},
 };
 
 static const struct JadeQuestStage sQ89_Stages[] =
@@ -915,6 +916,7 @@ static const struct JadeQuestCond sQ99_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_SURF_RAC
 static const struct JadeQuestStage sQ99_Stages[] =
 {
     {COMPOUND_STRING("Win the SURF RACE 3 times"), {sQ99_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+    {COMPOUND_STRING("Collect the CHOICE SCARF with 6 Badges"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
 };
 static const struct JadeQuestReward sQ99_Items[] = {{ITEM_CHOICE_SCARF, 1}};
 
@@ -923,6 +925,7 @@ static const struct JadeQuestCond sQ100_S0_Ok[] = {{JQC_VAR, 1, VAR_JADE_SURF_RA
 static const struct JadeQuestStage sQ100_Stages[] =
 {
     {COMPOUND_STRING("Win the SURF RACE 10 times"), {sQ100_S0_Ok, 1, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
+    {COMPOUND_STRING("Collect the 3 LUCKY EGGS with 8 Badges"), {NULL, 0, FALSE}, {NULL, 0, FALSE}, MAPSEC_ROUTE_109},
 };
 static const struct JadeQuestReward sQ100_Items[] = {{ITEM_LUCKY_EGG, 3}};
 
@@ -2624,11 +2627,11 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .title = COMPOUND_STRING("The ball that wouldn't close"),
         .summary = COMPOUND_STRING("Where do the stones on the old engineer's doorstep come from?"),
         .description = COMPOUND_STRING("A retired DEVON engineer in RUSTBORO built his first POKé BALL thirty-one years ago. It never shut, and the POKéMON he tested it on wandered off. Yet pretty stones keep turning up on his doorstep."),
-        .rewardNote = COMPOUND_STRING("a FIRE, WATER or THUNDER STONE"),
+        .rewardNote = COMPOUND_STRING("a FIRE, WATER or THUNDER STONE, after the 5th Badge"),
         .stages = sQ88_Stages,
         .unlock = {NULL, 0, FALSE},
         .pause = {NULL, 0, FALSE},
-        .numStages = 3,
+        .numStages = 4,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_SCRIPT,
         .repeat = JADE_REPEAT_NONE,
@@ -2829,7 +2832,7 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .pause = {NULL, 0, FALSE},
         .rewardItems = sQ99_Items,
         .numRewardItems = 1,
-        .numStages = 1,
+        .numStages = 2,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,
@@ -2848,7 +2851,7 @@ static const struct JadeQuestInfo sJadeQuests[JADE_QUEST_COUNT] =
         .pause = {NULL, 0, FALSE},
         .rewardItems = sQ100_Items,
         .numRewardItems = 1,
-        .numStages = 1,
+        .numStages = 2,
         .category = JADE_QUEST_SIDE,
         .giver = JADE_GIVER_NONE,
         .repeat = JADE_REPEAT_NONE,

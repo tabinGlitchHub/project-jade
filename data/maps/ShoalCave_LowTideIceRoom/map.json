@@ -91,6 +91,13 @@
       "elevation": 3,
       "dest_map": "MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 2,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_SHOAL_CAVE_FROZEN_VAULT",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

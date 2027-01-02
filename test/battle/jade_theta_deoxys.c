@@ -138,3 +138,27 @@ WILD_BATTLE_TEST("Theta-Deoxys battle: once it is down to the floor, each turn's
         MESSAGE("The wild Wobbuffet can barely move!\nNow's the chance: throw a Poké Ball!");
     }
 }
+
+// Project Jade (G10-l, user 2027-01-01): Theta-Deoxys starts with the totem aura, +1 to its five stats. The game
+// queues it when it makes the battle (JadeTheta_QueueDeoxysAura in CB2_StartDeoxysBattle); here the test queues it.
+WILD_BATTLE_TEST("Theta-Deoxys battle: Deoxys starts with +1 to its five stats and the totem aura")
+{
+    GIVEN {
+        FlagSet(FLAG_JADE_THETA_BATTLE);
+        JadeTheta_QueueDeoxysAura();
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_DEOXYS_THETA) { Item(ITEM_COSMIC_RUNE); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        MESSAGE("The wild Deoxys's aura flared to life!");
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_ACC], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+    }
+}

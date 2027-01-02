@@ -1580,7 +1580,7 @@
 #define FLAG_DAILY_JADE_PARK_PLAY                   (DAILY_FLAGS_START + 0x4)  // Project Jade (N-12): today's +10 friendship for the party out in the park was given
 #define FLAG_DAILY_JADE_SKY_0                       (DAILY_FLAGS_START + 0x5)  // Project Jade (G13-o): today's Sky Trainer 0 is beaten
 #define FLAG_DAILY_JADE_SKY_1                       (DAILY_FLAGS_START + 0x6)  // Project Jade (G13-o): today's Sky Trainer 1 is beaten
-#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
+#define FLAG_DAILY_JADE_SURF_RACE_PRIZE             (DAILY_FLAGS_START + 0x7)  // Project Jade (A7): today's 1st-place item prize of the surf race was given (later wins: money)
 #define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
 #define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)
@@ -1714,6 +1714,34 @@
 #define FLAG_JADE_ITEM_169 0x99C // Project Jade (G3-i, placements apply): Flame Orb on Pacifidlog Lilycove Rock, found
 #define FLAG_JADE_ITEM_170 0x99D // Project Jade (G3-i, placements apply): Safety Goggles on Pacifidlog Lilycove Sandbanks, found
 #define FLAG_JADE_ITEM_171 0x99E // Project Jade (G3-i, placements apply): Assault Vest on Pacifidlog Lilycove Sandbanks, found
+#define FLAG_JADE_ITEM_172 0x99F // Project Jade (G3-i, placements apply): Dusk Stone on Abandoned Ship Rooms 2 B 1F, found
+#define FLAG_JADE_ITEM_173 0x9A0 // Project Jade (G3-i, placements apply): Linking Cord on New Mauville Inside, found
+#define FLAG_JADE_ITEM_174 0x9A1 // Project Jade (G3-i, placements apply): Razor Fang on Route 111 Dig Site, found
+#define FLAG_JADE_ITEM_175 0x9A2 // Project Jade (G3-i, placements apply): TM129 High Horsepower on Route 111 Dig Site, found
+#define FLAG_JADE_ITEM_176 0x9A3 // Project Jade (G3-i, placements apply): TM132 Stone Edge on Route 111 Dig Site, found
+#define FLAG_JADE_ITEM_177 0x9A4 // Project Jade (G3-i, placements apply): Big Mushroom on Petalburg Woods, found
+#define FLAG_JADE_STATIC_23_HIDE 0x9A5 // Project Jade (G3-h, placements apply): Eevee on Route 117 Thicket Hollow, hidden
+#define FLAG_JADE_STATIC_23_CAUGHT 0x9A6 // Project Jade (G3-h, placements apply): Eevee on Route 117 Thicket Hollow, caught
+#define FLAG_JADE_STATIC_24_HIDE 0x9A7 // Project Jade (G3-h, placements apply): Larvesta on Route 119 Sun Glade, hidden
+#define FLAG_JADE_STATIC_24_CAUGHT 0x9A8 // Project Jade (G3-h, placements apply): Larvesta on Route 119 Sun Glade, caught
+#define FLAG_JADE_STATIC_25_HIDE 0x9A9 // Project Jade (G3-h, placements apply): Sneasel on Route 123 Old Orchard, hidden
+#define FLAG_JADE_STATIC_25_CAUGHT 0x9AA // Project Jade (G3-h, placements apply): Sneasel on Route 123 Old Orchard, caught
+#define FLAG_JADE_ITEM_178 0x9AB // Project Jade (G3-i, placements apply): Razor Fang on Route 123 Old Orchard, found
+#define FLAG_JADE_ITEM_179 0x9AC // Project Jade (G3-i, placements apply): TM094 Gunk Shot on Route 119 Sun Glade, found
+#define FLAG_JADE_ITEM_180 0x9AD // Project Jade (G3-i, placements apply): Soothe Bell on Route 117 Thicket Hollow, found
+#define FLAG_JADE_ITEM_181 0x9AE // Project Jade (G3-i, placements apply): Razor Claw on Route 123 Old Orchard, found
+#define FLAG_JADE_STATIC_26_HIDE 0x9AF // Project Jade (G3-h, placements apply): Riolu on Route 115 Paddock Den, hidden
+#define FLAG_JADE_STATIC_26_CAUGHT 0x9B0 // Project Jade (G3-h, placements apply): Riolu on Route 115 Paddock Den, caught
+#define FLAG_JADE_STATIC_27_HIDE 0x9B1 // Project Jade (G3-h, placements apply): Heracross on Route 118 Honey Clearing, hidden
+#define FLAG_JADE_STATIC_27_CAUGHT 0x9B2 // Project Jade (G3-h, placements apply): Heracross on Route 118 Honey Clearing, caught
+#define FLAG_JADE_ITEM_182 0x9B3 // Project Jade (G3-i, placements apply): Black Belt on Route 115 Paddock Den, found
+#define FLAG_JADE_ITEM_183 0x9B4 // Project Jade (G3-i, placements apply): Silver Powder on Route 118 Honey Clearing, found
+#define FLAG_JADE_ITEM_184 0x9B5 // Project Jade (G3-i, placements apply): Damp Rock on Route 121 Wet Hollow, found
+#define FLAG_JADE_ITEM_185 0x9B6 // Project Jade (G3-i, placements apply): Never-Melt Ice on Shoal Cave Frozen Vault, found
+#define FLAG_JADE_STATIC_28_HIDE 0x9B7 // Project Jade (G3-h, placements apply): Goomy on Route 121 Wet Hollow, hidden
+#define FLAG_JADE_STATIC_28_CAUGHT 0x9B8 // Project Jade (G3-h, placements apply): Goomy on Route 121 Wet Hollow, caught
+#define FLAG_JADE_STATIC_29_HIDE 0x9B9 // Project Jade (G3-h, placements apply): Amaura on Shoal Cave Frozen Vault, hidden
+#define FLAG_JADE_STATIC_29_CAUGHT 0x9BA // Project Jade (G3-h, placements apply): Amaura on Shoal Cave Frozen Vault, caught
 // placements apply: extra flags end
 // Hand-given extra flags, from the top of the range down (placements apply leaves any number defined here alone).
 #define FLAG_JADE_KARP_TRADED                       0xB5F // Project Jade (G19-i): the Dewford fisherman traded his shiny Feebas for a shiny XL Magikarp and retired
@@ -1765,7 +1793,37 @@
 #define FLAG_JADE_SOAR_AFTER_RAIN                   0xB28 // Project Jade (G13-m): the player has walked in rain since the last flight; the next flight brings Ho-Oh's rainbow
 #define FLAG_JADE_MIRAGE_MEWTWO_MET                 0xB27 // Project Jade (G13-n): Mewtwo has appeared on its Mirage island once (caught, beaten or fled: never again)
 #define FLAG_JADE_WALLY_MOSSDEEP                    0xB26 // Project Jade (G5-s): Wally has battled the player at Mossdeep's beach stairs
-#define FLAG_JADE_SIM_THANKED                       0xB25 // Project Jade (G34): the Space Center has thanked the player and told of the simulation chamber (next free going down: 0xB24)
+#define FLAG_JADE_SIM_THANKED                       0xB25 // Project Jade (G34): the Space Center has thanked the player and told of the simulation chamber
+#define FLAG_JADE_DIG_SITE_GUARDS                   0xB24 // Project Jade (G3-n, H3): the buried dig site's two Sandslash were beaten or caught
+#define FLAG_JADE_DIG_SITE_FOSSIL                   0xB23 // Project Jade (G3-n, H3): the other fossil was dug out of the dig site
+#define FLAG_JADE_SMART_WILD                        0xB22 // Project Jade (G3-p): WE_SMART_WILD_AI_FLAG: set by a script around a wild battle whose Pokémon should think like a trainer's
+#define FLAG_JADE_BUSH_G2                           0xB21 // Project Jade (G3-p): Secret Power opened the bush to Route 117's thicket hollow
+#define FLAG_JADE_BUSH_G3                           0xB20 // Project Jade (G3-p): Secret Power opened the bush to Route 119's sun glade
+#define FLAG_JADE_BUSH_G4                           0xB1F // Project Jade (G3-p): Secret Power opened the bush to Route 123's old orchard
+#define FLAG_JADE_BUSH_K1                           0xB1E // Project Jade (G3-p): Secret Power opened the bush to Route 117's Kecleon room
+#define FLAG_JADE_BUSH_K2                           0xB1D // Project Jade (G3-p): Secret Power opened the bush to Route 114's Kecleon room
+#define FLAG_JADE_BUSH_K3                           0xB1C // Project Jade (G3-p): Secret Power opened the bush to Route 119's Kecleon room
+#define FLAG_JADE_BUSH_K4                           0xB1B // Project Jade (G3-p): Secret Power opened the bush to Route 120's Kecleon room
+#define FLAG_JADE_BUSH_K5                           0xB1A // Project Jade (G3-p): Secret Power opened the bush to Route 123's Kecleon room
+#define FLAG_JADE_KECLEON_K1_DONE                   0xB19 // Project Jade (G3-p): Route 117's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K2_DONE                   0xB18 // Project Jade (G3-p): Route 114's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K3_DONE                   0xB17 // Project Jade (G3-p): Route 119's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K4_DONE                   0xB16 // Project Jade (G3-p): Route 120's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K5_DONE                   0xB15 // Project Jade (G3-p): Route 123's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K1_ITEM                   0xB14 // Project Jade (G3-p): Route 117's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_KECLEON_K2_ITEM                   0xB13 // Project Jade (G3-p): Route 114's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_KECLEON_K3_ITEM                   0xB12 // Project Jade (G3-p): Route 119's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_KECLEON_K4_ITEM                   0xB11 // Project Jade (G3-p): Route 120's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_KECLEON_K5_ITEM                   0xB10 // Project Jade (G3-p): Route 123's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_BUSH_G5                           0xB0F // Project Jade (G3-p): Secret Power opened the bush to Route 115's paddock den
+#define FLAG_JADE_BUSH_G6                           0xB0E // Project Jade (G3-p): Secret Power opened the bush to Route 118's honey clearing
+#define FLAG_JADE_BUSH_G7                           0xB0D // Project Jade (G3-p): Secret Power opened the bush to Route 121's wet hollow
+#define FLAG_JADE_BUSH_K6                           0xB0C // Project Jade (G3-p): Secret Power opened the bush to Route 110's Kecleon room
+#define FLAG_JADE_BUSH_K7                           0xB0B // Project Jade (G3-p): Secret Power opened the bush to Route 121's Kecleon room
+#define FLAG_JADE_KECLEON_K6_DONE                   0xB0A // Project Jade (G3-p): Route 110's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K7_DONE                   0xB09 // Project Jade (G3-p): Route 121's Kecleon room: its Kecleon was beaten or caught (hides it)
+#define FLAG_JADE_KECLEON_K6_ITEM                   0xB08 // Project Jade (G3-p): Route 110's Kecleon room: the thrown item is hidden (before the battle) or picked up
+#define FLAG_JADE_KECLEON_K7_ITEM                   0xB07 // Project Jade (G3-p): Route 121's Kecleon room: the thrown item is hidden (before the battle) or picked up (next free going down: 0xB06)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 #define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
 #define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone

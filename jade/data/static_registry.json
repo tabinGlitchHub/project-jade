@@ -109,6 +109,41 @@
       "id": 22,
       "hide": 2400,
       "caught": 2401
+    },
+    "MAP_ROUTE117_THICKET_HOLLOW|SPECIES_EEVEE": {
+      "id": 23,
+      "hide": 2469,
+      "caught": 2470
+    },
+    "MAP_ROUTE119_SUN_GLADE|SPECIES_LARVESTA": {
+      "id": 24,
+      "hide": 2471,
+      "caught": 2472
+    },
+    "MAP_ROUTE123_OLD_ORCHARD|SPECIES_SNEASEL": {
+      "id": 25,
+      "hide": 2473,
+      "caught": 2474
+    },
+    "MAP_ROUTE115_PADDOCK_DEN|SPECIES_RIOLU": {
+      "id": 26,
+      "hide": 2479,
+      "caught": 2480
+    },
+    "MAP_ROUTE118_HONEY_CLEARING|SPECIES_HERACROSS": {
+      "id": 27,
+      "hide": 2481,
+      "caught": 2482
+    },
+    "MAP_ROUTE121_WET_HOLLOW|SPECIES_GOOMY": {
+      "id": 28,
+      "hide": 2487,
+      "caught": 2488
+    },
+    "MAP_SHOAL_CAVE_FROZEN_VAULT|SPECIES_AMAURA": {
+      "id": 29,
+      "hide": 2489,
+      "caught": 2490
     }
   },
   "items": {
@@ -795,6 +830,62 @@
     "MAP_PACIFIDLOG_LILYCOVE_SANDBANKS|ITEM_ASSAULT_VEST": {
       "id": 171,
       "flag": 2462
+    },
+    "MAP_ABANDONED_SHIP_ROOMS2_B1F|ITEM_DUSK_STONE": {
+      "id": 172,
+      "flag": 2463
+    },
+    "MAP_NEW_MAUVILLE_INSIDE|ITEM_LINKING_CORD": {
+      "id": 173,
+      "flag": 2464
+    },
+    "MAP_ROUTE111_DIG_SITE|ITEM_RAZOR_FANG": {
+      "id": 174,
+      "flag": 2465
+    },
+    "MAP_ROUTE111_DIG_SITE|ITEM_TM_HIGH_HORSEPOWER": {
+      "id": 175,
+      "flag": 2466
+    },
+    "MAP_ROUTE111_DIG_SITE|ITEM_TM_STONE_EDGE": {
+      "id": 176,
+      "flag": 2467
+    },
+    "MAP_PETALBURG_WOODS|ITEM_BIG_MUSHROOM": {
+      "id": 177,
+      "flag": 2468
+    },
+    "MAP_ROUTE123_OLD_ORCHARD|ITEM_RAZOR_FANG": {
+      "id": 178,
+      "flag": 2475
+    },
+    "MAP_ROUTE119_SUN_GLADE|ITEM_TM_GUNK_SHOT": {
+      "id": 179,
+      "flag": 2476
+    },
+    "MAP_ROUTE117_THICKET_HOLLOW|ITEM_SOOTHE_BELL": {
+      "id": 180,
+      "flag": 2477
+    },
+    "MAP_ROUTE123_OLD_ORCHARD|ITEM_RAZOR_CLAW": {
+      "id": 181,
+      "flag": 2478
+    },
+    "MAP_ROUTE115_PADDOCK_DEN|ITEM_BLACK_BELT": {
+      "id": 182,
+      "flag": 2483
+    },
+    "MAP_ROUTE118_HONEY_CLEARING|ITEM_SILVER_POWDER": {
+      "id": 183,
+      "flag": 2484
+    },
+    "MAP_ROUTE121_WET_HOLLOW|ITEM_DAMP_ROCK": {
+      "id": 184,
+      "flag": 2485
+    },
+    "MAP_SHOAL_CAVE_FROZEN_VAULT|ITEM_NEVER_MELT_ICE": {
+      "id": 185,
+      "flag": 2486
     }
   }
 }

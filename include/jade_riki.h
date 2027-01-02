@@ -23,6 +23,10 @@ enum JadeRikiStat
 
 s32 JadeRiki_GetLevelShift(u32 trainerId);
 bool32 JadeRiki_IsTrialActive(void);
+bool32 JadeRiki_ShouldBoostImposter(u32 battler); // the trial's Ditto, after Imposter: +1 Speed (G12-b)
+#if TESTING
+void JadeRiki_SetTrialActiveForTest(bool32 active);
+#endif
 void JadeRiki_SetIv(struct Pokemon *mon, enum JadeRikiStat stat, bool32 max);
 void JadeRiki_ResetEvs(struct Pokemon *mon);
 

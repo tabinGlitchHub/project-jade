@@ -3,6 +3,8 @@
 @ back on the beach (G30-i). Fee 500; prizes: 1st a PP Up, Rare Candy or Exp. Candy XL,
 @ 2nd a Big Pearl, 3rd a Pearl. Wins (VAR_JADE_SURF_RACE_WINS) 1, 3 and 10 give a Mystic Water, a Choice Scarf and 3 Lucky Eggs
 @ (the quests QUEST_SURF_RACE_1/3/10, shown once a race has been run: FLAG_JADE_SURF_RACE_TRIED).
+@ A7 (user, 2027-01-01): the 1st-place item once a day (FLAG_DAILY_JADE_SURF_RACE_PRIZE; later wins that day ¥5,000), and the
+@ Scarf and the Lucky Eggs wait at the organiser until the player holds 6 and 8 Badges (JadeSurfRace_CheckMilestone).
 
 	.set JADE_SURF_RACE_FEE, 500
 
@@ -21,6 +23,8 @@ JadeSurfRace_EventScript_Organiser::
 
 JadeSurfRace_EventScript_Welcome:
 	msgbox JadeSurfRace_Text_Welcome, MSGBOX_DEFAULT
+	setvar VAR_0x8006, FALSE
+	call JadeSurfRace_EventScript_Milestones
 JadeSurfRace_EventScript_Menu:
 	message JadeSurfRace_Text_WhatWillItBe
 	waitmessage
@@ -148,11 +152,21 @@ JadeSurfRace_EventScript_Prize::
 	goto JadeSurfRace_EventScript_PrizeDone
 
 JadeSurfRace_EventScript_PrizeWon:
+	goto_if_eq VAR_0x8004, ITEM_NONE, JadeSurfRace_EventScript_WonMoney
 	msgbox JadeSurfRace_Text_Won, MSGBOX_DEFAULT
 	giveitem VAR_0x8004
+	goto JadeSurfRace_EventScript_AfterWin
+
+@ A7: today's item prize is gone, money instead
+JadeSurfRace_EventScript_WonMoney:
+	msgbox JadeSurfRace_Text_WonMoney, MSGBOX_DEFAULT
+	addmoney 5000
+	playse SE_SHOP
+	waitse
+JadeSurfRace_EventScript_AfterWin:
 	goto_if_eq VAR_0x8005, 1, JadeSurfRace_EventScript_FirstWin
-	goto_if_eq VAR_0x8005, 3, JadeSurfRace_EventScript_ThirdWin
-	goto_if_eq VAR_0x8005, 10, JadeSurfRace_EventScript_TenthWin
+	setvar VAR_0x8006, TRUE
+	call JadeSurfRace_EventScript_Milestones
 	goto JadeSurfRace_EventScript_PrizeDone
 
 JadeSurfRace_EventScript_FirstWin:
@@ -160,15 +174,43 @@ JadeSurfRace_EventScript_FirstWin:
 	giveitem ITEM_MYSTIC_WATER
 	goto JadeSurfRace_EventScript_PrizeDone
 
-JadeSurfRace_EventScript_ThirdWin:
+@ A7: the milestone prizes, handed over once the Badges are there. VAR_0x8006 TRUE (right after a win): a prize still waiting
+@ for Badges is announced on the win that earns it (the 3rd or 10th, VAR_0x8005), not on every talk.
+JadeSurfRace_EventScript_Milestones:
+	special JadeSurfRace_CheckMilestone
+	switch VAR_RESULT
+	case 1, JadeSurfRace_EventScript_GiveScarf
+	case 2, JadeSurfRace_EventScript_GiveEggs
+	case 3, JadeSurfRace_EventScript_ScarfWaits
+	case 4, JadeSurfRace_EventScript_EggsWaits
+	return
+
+JadeSurfRace_EventScript_GiveScarf:
 	msgbox JadeSurfRace_Text_ThirdWin, MSGBOX_DEFAULT
 	giveitem ITEM_CHOICE_SCARF
-	goto JadeSurfRace_EventScript_PrizeDone
+	goto_if_eq VAR_RESULT, FALSE, JadeSurfRace_EventScript_MilestonesEnd
+	quest_complete QUEST_SURF_RACE_3
+	goto JadeSurfRace_EventScript_Milestones
 
-JadeSurfRace_EventScript_TenthWin:
+JadeSurfRace_EventScript_GiveEggs:
 	msgbox JadeSurfRace_Text_TenthWin, MSGBOX_DEFAULT
 	giveitem ITEM_LUCKY_EGG, 3
-	goto JadeSurfRace_EventScript_PrizeDone
+	goto_if_eq VAR_RESULT, FALSE, JadeSurfRace_EventScript_MilestonesEnd
+	quest_complete QUEST_SURF_RACE_10
+	return
+
+JadeSurfRace_EventScript_ScarfWaits:
+	goto_if_eq VAR_0x8006, FALSE, JadeSurfRace_EventScript_MilestonesEnd
+	goto_if_ne VAR_0x8005, 3, JadeSurfRace_EventScript_MilestonesEnd
+	msgbox JadeSurfRace_Text_ScarfWaits, MSGBOX_DEFAULT
+	return
+
+JadeSurfRace_EventScript_EggsWaits:
+	goto_if_eq VAR_0x8006, FALSE, JadeSurfRace_EventScript_MilestonesEnd
+	goto_if_ne VAR_0x8005, 10, JadeSurfRace_EventScript_MilestonesEnd
+	msgbox JadeSurfRace_Text_EggsWaits, MSGBOX_DEFAULT
+JadeSurfRace_EventScript_MilestonesEnd:
+	return
 
 JadeSurfRace_EventScript_NoPrize:
 	msgbox JadeSurfRace_Text_NoPrize, MSGBOX_DEFAULT
@@ -300,9 +342,28 @@ JadeSurfRace_Text_FirstWin:
 	.string "Your first win! Take this too.$"
 
 JadeSurfRace_Text_ThirdWin:
-	.string "That's three wins! You've earned\n"
-	.string "this.$"
+	.string "Three wins, and the BADGES to go\n"
+	.string "with them! You've earned this.$"
 
 JadeSurfRace_Text_TenthWin:
-	.string "Ten wins! You're the champion of\n"
-	.string "these waters. These are yours!$"
+	.string "Ten wins, and all eight BADGES!\n"
+	.string "You're the champion of these waters.\p"
+	.string "These are yours!$"
+
+JadeSurfRace_Text_WonMoney:
+	.string "1st again, in {STR_VAR_2}! Today's\n"
+	.string "big prize is already gone, so here's\l"
+	.string "¥5,000 instead. Come back tomorrow!$"
+
+JadeSurfRace_Text_ScarfWaits:
+	.string "That's three wins! I've a CHOICE\n"
+	.string "SCARF for you, but it's a prize for\l"
+	.string "a seasoned TRAINER.\p"
+	.string "Come back when you hold six GYM\n"
+	.string "BADGES, and it's yours.$"
+
+JadeSurfRace_Text_EggsWaits:
+	.string "Ten wins! The champion's prize is\n"
+	.string "waiting for you: three LUCKY EGGS.\p"
+	.string "I hand them only to a TRAINER with\n"
+	.string "all eight BADGES. Come back then!$"

@@ -1,5 +1,8 @@
 # Quest drafts, ready to type into the quest page
 
+More drafts (2027-01-01): 19 side quests spread over the badges, 12 requests, and the early items' fixes with new
+hidden areas: [QUEST_PLAN_2.md](QUEST_PLAN_2.md). Not decided.
+
 Written 2026-12-21 for `py jade/tools/jade.py quests`, in the QUEST_HANDOFF.md block format. The user
 picks exact tiles and paths on the page; places here are described in words. Dialogue is cut into boxes
 of two lines (at most 36 characters each; `{PLAYER}` counted as 7). A blank line separates boxes.
@@ -1336,7 +1339,7 @@ the game. The user's words are in ROADMAP G19-k. Lines marked *Claude* are sugge
 | Needs | For | State 2026-12-27 |
 |---|---|---|
 | **B1. Soaring encounters:** a Pokémon that flies a loop on the soaring map in its season; flying into it starts a wild battle, and after the battle the player is back in the air | 7c, then 7d | built for the birds (G19-r) and Lugia (G19-s), 2026-12-29 |
-| **B2. Area F of the hidden map:** a small island there, made with `mapedit`, with a landing spot (G25-g, G25-h) | 7a, then 7b | not built (the map session does B first, then A, D, E, C, F) |
+| **B2. Area F of the hidden map:** a small island there, made with `mapedit`, with a landing spot (G25-g, G25-h) | 7a, then 7b | built 2026-12-28 (`PacifidlogLilycoveRock`, `AtlasLair`; G25-l) |
 | Regigigas, Regieleki and Regidrago families switched on (`P_FAMILY_*` in `include/config/species_enabled.h`; Gen 4 and Gen 8 are off) | 7a, 7b | small, done when building |
 | A special that checks the party for the puzzle (7a, stage 3) | 7a | small, done when building |
 | A cave on Route 134 whose door opens only in a thunderstorm, plus the cave map (`mapedit`) | 7b | small, needs nothing new: the seasons' storms are built (G27-f) |

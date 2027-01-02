@@ -9797,12 +9797,13 @@
     {
       "map": "MAP_PETALBURG_WOODS",
       "species": "SPECIES_KLEAVOR",
-      "level": 20,
+      "level": 22,
       "kind": "static",
-      "note": "",
-      "x": 44,
+      "note": "Lv22, no aura (user 2027-01-02), the Woodcutter's Hollow's guardian (user 2027-01-01, G3-n; was 44,12)",
+      "x": 54,
       "y": 12,
-      "elevation": 3
+      "elevation": 3,
+      "noteDone": true
     },
     {
       "map": "MAP_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM",
@@ -9834,6 +9835,83 @@
       "x": 27,
       "y": 13,
       "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE117_THICKET_HOLLOW",
+      "species": "SPECIES_EEVEE",
+      "level": 20,
+      "kind": "static",
+      "note": "the thicket hollow behind Route 117's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_ROUTE119_SUN_GLADE",
+      "species": "SPECIES_LARVESTA",
+      "level": 30,
+      "kind": "static",
+      "note": "the sun glade behind Route 119's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_ROUTE123_OLD_ORCHARD",
+      "species": "SPECIES_SNEASEL",
+      "level": 40,
+      "kind": "static",
+      "note": "the old orchard behind Route 123's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 4,
+      "y": 2,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_ROUTE115_PADDOCK_DEN",
+      "species": "SPECIES_RIOLU",
+      "level": 20,
+      "kind": "static",
+      "note": "the paddock den behind Route 115's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 17,
+      "y": 4,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_ROUTE118_HONEY_CLEARING",
+      "species": "SPECIES_HERACROSS",
+      "level": 31,
+      "kind": "static",
+      "note": "the honey clearing behind Route 118's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 20,
+      "y": 4,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_ROUTE121_WET_HOLLOW",
+      "species": "SPECIES_GOOMY",
+      "level": 38,
+      "kind": "static",
+      "note": "the wet hollow behind Route 121's Secret Power bush (user 2027-01-02, G3-p)",
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "noteDone": true
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_FROZEN_VAULT",
+      "species": "SPECIES_AMAURA",
+      "level": 38,
+      "kind": "static",
+      "note": "the frozen vault's prize, at the end of the ice-sliding puzzle, no aura (user 2027-01-02, G3-s: Amaura instead of Frigibax, #996 is past the build's Pokédex)",
+      "x": 14,
+      "y": 2,
+      "elevation": 3,
+      "noteDone": true
     }
   ],
   "wild_times": {
@@ -10622,9 +10700,9 @@
       "item": "ITEM_BLACK_AUGURITE",
       "kind": "ball",
       "quantity": 1,
-      "note": "evolution item",
-      "x": 45,
-      "y": 11,
+      "note": "evolution item; in the Woodcutter's Hollow behind Kleavor (user 2027-01-01, G3-n; was 45,11)",
+      "x": 56,
+      "y": 9,
       "elevation": 3
     },
     {
@@ -10708,23 +10786,23 @@
       "elevation": 3
     },
     {
-      "map": "MAP_ROUTE111",
+      "map": "MAP_ROUTE111_DIG_SITE",
       "item": "ITEM_RAZOR_FANG",
       "kind": "ball",
       "quantity": 1,
-      "note": "evolution item",
-      "x": 35,
-      "y": 32,
+      "note": "evolution item; in the buried dig site (user 2027-01-01, G3-n; was Route 111 35,32)",
+      "x": 12,
+      "y": 21,
       "elevation": 3
     },
     {
-      "map": "MAP_ROUTE112",
+      "map": "MAP_ROUTE123_OLD_ORCHARD",
       "item": "ITEM_RAZOR_FANG",
       "kind": "ball",
       "quantity": 1,
-      "note": "evolution item",
-      "x": 18,
-      "y": 44,
+      "note": "evolution item; in the old orchard (user 2027-01-02, G3-p); was Route 112 18,44 (A5)",
+      "x": 23,
+      "y": 2,
       "elevation": 3
     },
     {
@@ -10758,13 +10836,13 @@
       "elevation": 3
     },
     {
-      "map": "MAP_GRANITE_CAVE_B2F",
+      "map": "MAP_ABANDONED_SHIP_ROOMS2_B1F",
       "item": "ITEM_DUSK_STONE",
       "kind": "ball",
       "quantity": 1,
-      "note": "evolution item",
-      "x": 2,
-      "y": 18,
+      "note": "evolution item; after Surf (user 2027-01-01, was Granite Cave B2F)",
+      "x": 11,
+      "y": 5,
       "elevation": 3
     },
     {
@@ -10778,13 +10856,13 @@
       "elevation": 3
     },
     {
-      "map": "MAP_GRANITE_CAVE_B1F",
+      "map": "MAP_NEW_MAUVILLE_INSIDE",
       "item": "ITEM_LINKING_CORD",
       "kind": "ball",
       "quantity": 1,
-      "note": "evolution item",
-      "x": 12,
-      "y": 20,
+      "note": "evolution item; after Surf (user 2027-01-01, was Granite Cave B1F)",
+      "x": 4,
+      "y": 16,
       "elevation": 3
     },
     {
@@ -11128,13 +11206,13 @@
       "elevation": 3
     },
     {
-      "map": "MAP_ROUTE113",
+      "map": "MAP_ROUTE111_DIG_SITE",
       "item": "ITEM_TM_HIGH_HORSEPOWER",
       "kind": "ball",
       "quantity": 1,
-      "note": "",
-      "x": 42,
-      "y": 2,
+      "note": "in the buried dig site (user 2027-01-01, G3-n; was Route 113 42,2)",
+      "x": 12,
+      "y": 8,
       "elevation": 3
     },
     {
@@ -11148,13 +11226,13 @@
       "elevation": 3
     },
     {
-      "map": "MAP_ROUTE111",
+      "map": "MAP_ROUTE111_DIG_SITE",
       "item": "ITEM_TM_STONE_EDGE",
       "kind": "ball",
       "quantity": 1,
-      "note": "",
-      "x": 30,
-      "y": 102,
+      "note": "in the buried dig site (user 2027-01-01, G3-n; was Route 111 30,102)",
+      "x": 4,
+      "y": 21,
       "elevation": 3
     },
     {
@@ -11172,9 +11250,9 @@
       "item": "ITEM_TM_SCALD",
       "kind": "ball",
       "quantity": 1,
-      "note": "",
-      "x": 19,
-      "y": 2,
+      "note": "behind the Strength boulders by the Fire Stone (user 2027-01-01, G3-n; was 19,2)",
+      "x": 9,
+      "y": 33,
       "elevation": 3
     },
     {
@@ -11428,13 +11506,13 @@
       "elevation": 3
     },
     {
-      "map": "MAP_ROUTE109",
+      "map": "MAP_ROUTE119_SUN_GLADE",
       "item": "ITEM_TM_GUNK_SHOT",
       "kind": "ball",
       "quantity": 1,
-      "note": "",
-      "x": 33,
-      "y": 8,
+      "note": "in the sun glade (user 2027-01-02, G3-p); was Route 109 33,8 (A6a)",
+      "x": 1,
+      "y": 9,
       "elevation": 3
     },
     {
@@ -11652,9 +11730,9 @@
       "item": "ITEM_TM_BODY_PRESS",
       "kind": "ball",
       "quantity": 1,
-      "note": "",
-      "x": 26,
-      "y": 60,
+      "note": "moved off the dig site's new door (2027-01-01; was 26,60)",
+      "x": 31,
+      "y": 63,
       "elevation": 3
     },
     {
@@ -12295,6 +12373,76 @@
       "note": "hidden place reward (G25-n)",
       "x": 53,
       "y": 14,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_PETALBURG_WOODS",
+      "item": "ITEM_BIG_MUSHROOM",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the Woodcutter's Hollow (user 2027-01-01, G3-n)",
+      "x": 51,
+      "y": 10,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE117_THICKET_HOLLOW",
+      "item": "ITEM_SOOTHE_BELL",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the thicket hollow (user 2027-01-02, G3-p)",
+      "x": 20,
+      "y": 6,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE123_OLD_ORCHARD",
+      "item": "ITEM_RAZOR_CLAW",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "evolution item; in the old orchard (user 2027-01-02, G3-p)",
+      "x": 2,
+      "y": 12,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE115_PADDOCK_DEN",
+      "item": "ITEM_BLACK_BELT",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the paddock den (user 2027-01-02, G3-p)",
+      "x": 6,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE118_HONEY_CLEARING",
+      "item": "ITEM_SILVER_POWDER",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the honey clearing (user 2027-01-02, G3-p)",
+      "x": 4,
+      "y": 6,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_ROUTE121_WET_HOLLOW",
+      "item": "ITEM_DAMP_ROCK",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the wet hollow (user 2027-01-02, G3-p)",
+      "x": 20,
+      "y": 5,
+      "elevation": 3
+    },
+    {
+      "map": "MAP_SHOAL_CAVE_FROZEN_VAULT",
+      "item": "ITEM_NEVER_MELT_ICE",
+      "kind": "ball",
+      "quantity": 1,
+      "note": "in the frozen vault, on a rough patch 3 slides in (user 2027-01-02, G3-s)",
+      "x": 6,
+      "y": 9,
       "elevation": 3
     }
   ],

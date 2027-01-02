@@ -767,6 +767,8 @@ gSpecials::
 	def_special JadeSurfRace_ReturnToBeach
 	def_special JadeSurfRace_BufferStartSlot
 	def_special JadeSurfRace_ShowRecords
+	def_special JadeSurfRace_CheckMilestone
+	def_special JadeStatics_QueueAura
 	def_special JadeRainbowWing_SilenceNextMap
 	def_special JadeRainbowWing_MusicBack
 	def_special JadeStormCave_IsMouthOpen
@@ -779,3 +781,6 @@ gSpecials::
 	def_special JadeSim_PickCandidates
 	def_special JadeSim_GetRoundCandidate
 	def_special JadeSim_PickReward
+	def_special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes
+	def_special JadeKecleon_SetupBattle
+	def_special JadeKecleon_TakeCaughtItem

@@ -1,0 +1,58 @@
+{
+  "id": "MAP_ROUTE119_SUN_GLADE",
+  "name": "Route119SunGlade",
+  "layout": "LAYOUT_ROUTE119_SUN_GLADE",
+  "music": "MUS_ROUTE119",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_ROUTE_119",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_JADE_STATIC_24",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LARVESTA)",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_24",
+      "flag": "FLAG_JADE_STATIC_24_HIDE"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_179",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_GUNK_SHOT",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_179"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE119",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

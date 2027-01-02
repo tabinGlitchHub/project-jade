@@ -15,6 +15,7 @@
 #define JADE_DEV_BOOT_GRANITE 11 // `jade.py play --granite`: Route 106 below Granite Cave's door, rogue Zorua meeting 2 ahead (G10-d)
 #define JADE_DEV_BOOT_METEOR 13 // `jade.py play --meteor`: Meteor Falls 1F two steps east of the Magma scene, rogue Zorua meeting 4 after it (G10-f)
 #define JADE_DEV_BOOT_HIDEOUT 15 // `jade.py play --hideout`: the Magma Hideout 4F near Tabitha, rogue Zorua meeting 6 ahead (G10-h)
+#define JADE_DEV_BOOT_BUSHES 55 // `jade.py play --bushes`: Route 117 below the thicket hollow's Secret Power bush, 2 badges, a Linoone for Secret Power (G3-p)
 #define JADE_DEV_BOOT_SKY    54 // `jade.py play --sky`: champion with the Eon Flute; soaring, the day's two Sky Trainers just ahead (G13-o)
 #define JADE_DEV_BOOT_CLOUDS 49 // `jade.py play --clouds`: champion with the Eon Flute; the first rustling cloud comes at once (G13-j)
 #define JADE_DEV_BOOT_MIRAGE 51 // `jade.py play --mirage`: champion with the Eon Flute; the boot picks the Mirage spot out today (G13-f)

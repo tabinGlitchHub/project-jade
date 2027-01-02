@@ -606,104 +606,6 @@
       "flag": "FLAG_ITEM_ROUTE_120_REVIVE"
     },
     {
-      "local_id": "LOCALID_JADE_STATIC_14",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAIKOU)",
-      "x": 27,
-      "y": 63,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "JadeStatic_EventScript_14",
-      "flag": "FLAG_JADE_STATIC_14_HIDE"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_8",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 3,
-      "y": 49,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_PEAT_BLOCK",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_8"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_9",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 17,
-      "y": 74,
-      "elevation": 5,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_RAZOR_CLAW",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_9"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_66",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 35,
-      "y": 9,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_SWORDS_DANCE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_66"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_67",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 35,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_IRON_DEFENSE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_67"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_68",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 2,
-      "y": 79,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_SOLAR_BLADE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_68"
-    },
-    {
-      "local_id": "LOCALID_JADE_ITEM_114",
-      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
-      "x": 38,
-      "y": 62,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ABSOLITE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_JADE_ITEM_114"
-    },
-    {
       "local_id": "LOCALID_ROUTE120_TREE_SENTRY_1",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(NUZLEAF)",
       "x": 10,
@@ -800,6 +702,104 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JadeOmen_EventScript_Absol",
       "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_JADE_STATIC_14",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAIKOU)",
+      "x": 27,
+      "y": 63,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeStatic_EventScript_14",
+      "flag": "FLAG_JADE_STATIC_14_HIDE"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_8",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 49,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PEAT_BLOCK",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_8"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_9",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 74,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_RAZOR_CLAW",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_9"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_66",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 35,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_SWORDS_DANCE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_66"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_67",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 35,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_IRON_DEFENSE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_67"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_68",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 2,
+      "y": 79,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_SOLAR_BLADE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_68"
+    },
+    {
+      "local_id": "LOCALID_JADE_ITEM_114",
+      "graphics_id": "OBJ_EVENT_GFX_JADE_MEGA_TWINKLE",
+      "x": 38,
+      "y": 62,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ABSOLITE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_JADE_ITEM_114"
     }
   ],
   "warp_events": [
@@ -822,6 +822,13 @@
       "y": 76,
       "elevation": 3,
       "dest_map": "MAP_ROUTE120_GREAT_TREE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 57,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE120_BUSH_ROOM",
       "dest_warp_id": "0"
     }
   ],
@@ -1064,6 +1071,14 @@
       "y": 76,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_SHRUB1_4"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 57,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_K4"
     }
   ]
 }

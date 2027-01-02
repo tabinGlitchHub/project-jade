@@ -1,6 +1,11 @@
 Route123_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route123_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route123_OnLoad @ Project Jade (G3-p)
 	.byte 0
+
+Route123_OnLoad:
+	special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes opened before
+	end
 
 Route123_OnTransition:
 	special SetRoute123Weather

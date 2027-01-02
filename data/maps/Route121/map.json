@@ -461,6 +461,20 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE121_SAFARI_ZONE_ENTRANCE",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE121_BUSH_ROOM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 48,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE121_WET_HOLLOW",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -577,6 +591,22 @@
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_K7"
+    },
+    {
+      "type": "sign",
+      "x": 48,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_G7"
     }
   ]
 }

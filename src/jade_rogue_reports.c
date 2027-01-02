@@ -616,6 +616,14 @@ static void QueueBoosts(u32 stats)
     }
 }
 
+// The placed statics' totem aura (placements.json "aura"; unused since the user's 2027-01-02 rule, G3-r: only rogues, Riki's
+// Ditto and Theta-Deoxys have an aura. The Woodcutter's Hollow's Kleavor had one). VAR_0x8004 holds
+// 1 << STAT_x for each stat raised by one stage at the battle's start, as the rogues' boosts.
+void JadeStatics_QueueAura(void)
+{
+    QueueBoosts(gSpecialVar_0x8004);
+}
+
 void JadeRogueReports_SetupBattle(void)
 {
     u32 spot, rogue, species, tier;

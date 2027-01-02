@@ -407,11 +407,11 @@
 #define P_FAMILY_CLAUNCHER               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_HELIOPTILE              P_GEN_6_POKEMON
 #define P_FAMILY_TYRUNT                  P_GEN_6_POKEMON
-#define P_FAMILY_AMAURA                  P_GEN_6_POKEMON
+#define P_FAMILY_AMAURA                  TRUE // Project Jade (G3-s): the frozen vault's prize, below Shoal Cave
 #define P_FAMILY_HAWLUCHA                TRUE // Project Jade (G13-j): the soaring screen's rustling clouds
 #define P_FAMILY_DEDENNE                 P_GEN_6_POKEMON
 #define P_FAMILY_CARBINK                 TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
-#define P_FAMILY_GOOMY                   P_GEN_6_POKEMON
+#define P_FAMILY_GOOMY                   TRUE // Project Jade (G3-p): the wet hollow behind Route 121's Secret Power bush
 #define P_FAMILY_KLEFKI                  P_GEN_6_POKEMON
 #define P_FAMILY_PHANTUMP                TRUE // Project Jade (G13-f): a Mirage spot's Pokémon
 #define P_FAMILY_PUMPKABOO               TRUE // Project Jade (G13-f): a Mirage spot's Pokémon

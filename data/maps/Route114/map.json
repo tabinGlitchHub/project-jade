@@ -483,6 +483,13 @@
       "elevation": 0,
       "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE114_BUSH_ROOM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -575,6 +582,14 @@
       "elevation": 3,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 48,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_K2"
     }
   ]
 }

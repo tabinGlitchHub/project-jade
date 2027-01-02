@@ -3883,6 +3883,14 @@ BattleScript_ImposterActivates::
 	waitanimation
 	printstring STRINGID_IMPOSTERTRANSFORM
 	waitmessage B_WAIT_TIME_LONG
+	@ Project Jade (G12-b): Riki's trial Ditto, now the copy, gets +1 Speed with the totem aura
+	callnative BS_JadeTryImposterAura
+	.4byte BattleScript_ImposterActivatesEnd
+	playanimation BS_EFFECT_BATTLER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_AURAFLAREDTOLIFE
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+BattleScript_ImposterActivatesEnd:
 	return
 
 BattleScript_HurtAttacker:

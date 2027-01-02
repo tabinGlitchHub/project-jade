@@ -366,6 +366,32 @@
       "flag": "FLAG_TEMP_2"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "x": 66,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Route117_EventScript_JadeTobias",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 80,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Route117_EventScript_JadeRosa",
+      "flag": "0"
+    },
+    {
       "local_id": "LOCALID_JADE_ITEM_5",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 36,
@@ -392,32 +418,6 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM_ELECTROWEB",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_JADE_ITEM_102"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 66,
-      "y": 12,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
-      "script": "Route117_EventScript_JadeTobias",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 80,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "Route117_EventScript_JadeRosa",
-      "flag": "0"
     }
   ],
   "warp_events": [
@@ -433,6 +433,20 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_ROUTE117_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 61,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE117_THICKET_HOLLOW",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE117_BUSH_ROOM",
       "dest_warp_id": "0"
     }
   ],
@@ -469,6 +483,22 @@
       "elevation": 3,
       "item": "ITEM_REPEL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_117_REPEL"
+    },
+    {
+      "type": "sign",
+      "x": 61,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_G2"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "JadeBush_EventScript_K1"
     }
   ]
 }

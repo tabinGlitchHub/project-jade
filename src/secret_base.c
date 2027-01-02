@@ -41,6 +41,7 @@
 #include "constants/items.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_labels.h"
+#include "jade_bush.h"
 #include "constants/moves.h"
 #include "constants/secret_bases.h"
 #include "constants/songs.h"
@@ -324,6 +325,8 @@ void ToggleSecretBaseEntranceMetatile(void)
     s16 metatileId;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (JadeBush_OpenInFront(x, y)) // Project Jade (G3-p): a bush that is no secret base opens for good
+        return;
     metatileId = MapGridGetMetatileIdAt(x, y);
 
     // Look for entrance metatiles to open

@@ -75,6 +75,16 @@ u32 JadeSurfRace_GetRivalFramesPerTile(u32 i, u32 level);
 // The level the rivals' Pokémon are at: the next badge's cap (Hard: the leader's ace), whether caps are on or not.
 u32 JadeSurfRace_GetRivalLevel(void);
 u32 JadeSurfRace_GetPlaceReward(u32 place, u32 roll);
+// The milestone prizes (A7): what the organiser hands over now. The numbers are used as they are in data/scripts/jade_surf_race.inc.
+enum
+{
+    SURF_RACE_MILESTONE_NONE,
+    SURF_RACE_MILESTONE_SCARF,        // 3 wins and 6 Badges: the Choice Scarf
+    SURF_RACE_MILESTONE_EGGS,         // 10 wins and 8 Badges: 3 Lucky Eggs
+    SURF_RACE_MILESTONE_SCARF_WAITS,  // 3 wins, fewer than 6 Badges
+    SURF_RACE_MILESTONE_EGGS_WAITS,   // 10 wins, fewer than 8 Badges
+};
+u32 JadeSurfRace_GetMilestone(void);
 bool32 JadeSurfRace_CourseToMap(s32 cx, s32 cy, u32 mapGroup, u32 mapNum, s32 *mx, s32 *my);
 bool32 JadeSurfRace_MapToCourse(s32 mx, s32 my, u32 mapGroup, u32 mapNum, s32 *cx, s32 *cy);
 

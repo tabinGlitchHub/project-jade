@@ -1,0 +1,45 @@
+# `play --bushes` boot, used for G3-s: into the frozen vault on its ladder (2,15), then its 7-slide route (R R on the floor,
+# then U R U R U R U) to the Amaura, face it, A. Each move holds its key 8 frames (a tap only turns). The vault has no
+# wild Pokémon; the ice room's new ladder is checked by vault_ladder.txt.
+10 c { gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT; VarSet(VAR_REPEL_STEP_COUNT, 250); }
+60 c { extern void DoWarp(void); extern void SetWarpDestination(s8, s8, s8, s8, s8); SetWarpDestination(MAP_GROUP(MAP_SHOAL_CAVE_FROZEN_VAULT), MAP_NUM(MAP_SHOAL_CAVE_FROZEN_VAULT), WARP_ID_NONE, 2, 15); DoWarp(); }
+200 dump v0200
+260 holdto 268 DPAD_RIGHT
+275 dump v0275
+350 dump v0350
+410 holdto 418 DPAD_RIGHT
+425 dump v0425
+500 dump v0500
+560 holdto 568 DPAD_UP
+575 dump v0575
+650 dump v0650
+710 holdto 718 DPAD_RIGHT
+725 dump v0725
+800 dump v0800
+860 holdto 868 DPAD_UP
+875 dump v0875
+950 dump v0950
+1010 holdto 1018 DPAD_RIGHT
+1025 dump v1025
+1100 dump v1100
+1160 holdto 1168 DPAD_UP
+1175 dump v1175
+1250 dump v1250
+1310 holdto 1318 DPAD_RIGHT
+1325 dump v1325
+1400 dump v1400
+1460 holdto 1468 DPAD_UP
+1475 dump v1475
+1550 dump v1550
+1610 dump v1610
+1610 holdto 1614 DPAD_LEFT
+1650 dump v1650
+1650 key A
+1690 dump v1690
+1710 key A
+1730 dump v1730
+1770 dump v1770
+1770 key A
+1810 dump v1810
+1850 dump v1850
+1890 dump v1890
