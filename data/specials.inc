@@ -784,3 +784,16 @@ gSpecials::
 	def_special JadeBush_OpenOnLoad @ Project Jade (G3-p): the Secret Power bushes
 	def_special JadeKecleon_SetupBattle
 	def_special JadeKecleon_TakeCaughtItem
+	def_special JadeP2_RequestTask
+	def_special JadeP2_RequestCheck
+	def_special JadeP2_RequestPay
+	def_special JadeP2_WeeklyDone
+	def_special JadeP2_StampWeek
+	def_special JadeP2_HasFamily
+	def_special JadeP2_HasSpecies
+	def_special JadeP2_HasAdoringMon
+	def_special JadeP2_HasXLCorphish
+	def_special JadeP2_IsNight
+	def_special JadeP2_GetHerSpinda
+	def_special JadeP2_IsHerSpinda
+	def_special JadeP2_CountSeen

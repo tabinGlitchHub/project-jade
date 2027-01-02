@@ -4,6 +4,7 @@ VerdanturfTown_Mart_MapScripts::
 VerdanturfTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	call JadeP2_EventScript_ParcelVerdanturf @ Project Jade (G19-w): may end the talk itself
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart VerdanturfTown_Mart_Pokemart

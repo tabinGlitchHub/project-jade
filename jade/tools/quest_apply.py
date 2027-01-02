@@ -67,6 +67,9 @@ CUSTOM = [
     ("ARTICUNO, ZAPDOS and MOLTRES of the skies done", ("JQC_CHECK", 0, "JQCHECK_THREE_BIRDS", 0)),
     ("Pokédex caught ENTEI, RAIKOU and SUICUNE", ("JQC_CHECK", 0, "JQCHECK_THREE_BEASTS", 0)),
     ("HO-OH of the skies done", ("JQC_CHECK", 0, "JQCHECK_HO_OH", 0)),
+    ("seen 6 of the Field notes I species", ("JQC_CHECK", 0, "JQCHECK_FIELD_NOTES_1", 0)),   # G19-w, src/jade_plan2.c
+    ("seen 4 of the Field notes II species", ("JQC_CHECK", 0, "JQCHECK_FIELD_NOTES_2", 0)),
+    ("seen 5 of the Field notes III species", ("JQC_CHECK", 0, "JQCHECK_FIELD_NOTES_3", 0)),
 ]
 
 # "the static CELEBI caught or beaten": a placed static's HIDE flag. `placements apply` numbers the statics, so the flag

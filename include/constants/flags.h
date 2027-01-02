@@ -1595,13 +1595,13 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
+#define FLAG_DAILY_JADE_BERRY_CART                  (DAILY_FLAGS_START + 0x15) // Project Jade (G19-w): R1 Berries for the cart: today's berry was brought
+#define FLAG_DAILY_JADE_APPRENTICE                  (DAILY_FLAGS_START + 0x16) // Project Jade (G19-w): R2 The apprentice's spar: today's spar is done
+#define FLAG_DAILY_JADE_GYM_SPAR                    (DAILY_FLAGS_START + 0x17) // Project Jade (G19-w): R7 Gym sparring: today's spar is done
+#define FLAG_DAILY_JADE_WEATHER                     (DAILY_FLAGS_START + 0x18) // Project Jade (G19-w): R8 Weather watch: today's watch is done
+#define FLAG_DAILY_JADE_SALVAGE                     (DAILY_FLAGS_START + 0x19) // Project Jade (G19-w): R11 Deep-sea salvage: today's crate was found
+#define FLAG_DAILY_JADE_COURIER                     (DAILY_FLAGS_START + 0x1A) // Project Jade (G19-w): R12 Sky courier: today's parcel was delivered
+#define FLAG_DAILY_JADE_COURIER_OUT                 (DAILY_FLAGS_START + 0x1B) // Project Jade (G19-w): R12 Sky courier: today's parcel was picked up (a parcel from another day is late)
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
@@ -1823,7 +1823,40 @@
 #define FLAG_JADE_KECLEON_K6_DONE                   0xB0A // Project Jade (G3-p): Route 110's Kecleon room: its Kecleon was beaten or caught (hides it)
 #define FLAG_JADE_KECLEON_K7_DONE                   0xB09 // Project Jade (G3-p): Route 121's Kecleon room: its Kecleon was beaten or caught (hides it)
 #define FLAG_JADE_KECLEON_K6_ITEM                   0xB08 // Project Jade (G3-p): Route 110's Kecleon room: the thrown item is hidden (before the battle) or picked up
-#define FLAG_JADE_KECLEON_K7_ITEM                   0xB07 // Project Jade (G3-p): Route 121's Kecleon room: the thrown item is hidden (before the battle) or picked up (next free going down: 0xB06)
+#define FLAG_JADE_KECLEON_K7_ITEM                   0xB07 // Project Jade (G3-p): Route 121's Kecleon room: the thrown item is hidden (before the battle) or picked up (next Jade flags below)
+#define FLAG_JADE_P2_MUSHROOM_1                   0xB06 // Project Jade (G19-w): Spores in the woods: the first Tiny Mushroom was picked in Petalburg Woods
+#define FLAG_JADE_P2_MUSHROOM_2                   0xB05 // Project Jade (G19-w): Spores in the woods: the second Tiny Mushroom
+#define FLAG_JADE_P2_MUSHROOM_3                   0xB04 // Project Jade (G19-w): Spores in the woods: the third Tiny Mushroom
+#define FLAG_JADE_P2_PAGE_2                       0xB03 // Project Jade (G19-w): The wind took my homework: the page in the Cutters' house was found
+#define FLAG_JADE_P2_PAGE_3                       0xB02 // Project Jade (G19-w): The wind took my homework: the Wingull on Route 104 dropped its page
+#define FLAG_JADE_P2_SHOWN_BEAUTIFLY              0xB01 // Project Jade (G19-w): Which way will it grow?: a Beautifly was shown to the Route 104 boys
+#define FLAG_JADE_P2_SHOWN_DUSTOX                 0xB00 // Project Jade (G19-w): Which way will it grow?: a Dustox was shown to the Route 104 boys
+#define FLAG_JADE_P2_GLINT_1                      0xAFF // Project Jade (G19-w): The Sableye's stash: the first glint on Granite Cave B1F was found
+#define FLAG_JADE_P2_GLINT_2                      0xAFE // Project Jade (G19-w): The Sableye's stash: the second glint
+#define FLAG_JADE_P2_GLINT_3                      0xAFD // Project Jade (G19-w): The Sableye's stash: the third glint
+#define FLAG_JADE_P2_SABLEYE                      0xAFC // Project Jade (G19-w): The Sableye's stash: the Sableye was beaten or caught
+#define FLAG_JADE_P2_PARCEL_DAYCARE               0xAFB // Project Jade (G19-w): Rydel's rush: the Route 117 Day-Care's parcel was delivered
+#define FLAG_JADE_P2_PARCEL_VERDANTURF            0xAFA // Project Jade (G19-w): Rydel's rush: Verdanturf Mart's parcel was delivered
+#define FLAG_JADE_P2_PARCEL_SLATEPORT             0xAF9 // Project Jade (G19-w): Rydel's rush: Slateport market's parcel was delivered
+#define FLAG_JADE_P2_PARCEL_FORTREE               0xAF8 // Project Jade (G19-w): Rydel's rush II: Fortree Mart's parcel was delivered
+#define FLAG_JADE_P2_SPINDA_FOUND                 0xAF7 // Project Jade (G19-w): Lost in the ash: her Spinda was found
+#define FLAG_JADE_P2_EMBER                        0xAF6 // Project Jade (G19-w): The Torkoal's smoke: the ember behind Fiery Path's boulders was taken
+#define FLAG_JADE_P2_PHOTO                        0xAF5 // Project Jade (G19-w): The summit photo: the Numel's photo at Mt. Chimney's crater was taken
+#define FLAG_JADE_P2_TRAPINCH                     0xAF4 // Project Jade (G19-w): Lost in the sandstorm: the Trapinch by the dig site was beaten or caught
+#define FLAG_JADE_P2_LOUDRED                      0xAF3 // Project Jade (G19-w): Noise after dark: Rusturf Tunnel's Loudred was beaten or caught
+#define FLAG_JADE_P2_LOG_2                        0xAF2 // Project Jade (G19-w): The ship's log: the second page was found
+#define FLAG_JADE_P2_LOG_3                        0xAF1 // Project Jade (G19-w): The ship's log: the third page
+#define FLAG_JADE_P2_LOG_4                        0xAF0 // Project Jade (G19-w): The ship's log: the fourth page
+#define FLAG_JADE_P2_BANETTE                      0xAEF // Project Jade (G19-w): The ship's log: the Banette in the flooded cabin was beaten or caught
+#define FLAG_JADE_P2_ROCK_DAMP                    0xAEE // Project Jade (G19-w): Weather watch: the Damp Rock was given
+#define FLAG_JADE_P2_ROCK_HEAT                    0xAED // Project Jade (G19-w): Weather watch: the Heat Rock was given
+#define FLAG_JADE_P2_ROCK_ICY                     0xAEC // Project Jade (G19-w): Weather watch: the Icy Rock was given
+#define FLAG_JADE_P2_ROCK_SMOOTH                  0xAEB // Project Jade (G19-w): Weather watch: the Smooth Rock was given
+// Project Jade (G19-w): the weekly requests' week stamps, 5 flags each (src/jade_plan2.c): 0xACD-0xAEA
+#define FLAG_JADE_P2_WEEK_STAMPS                  0xACD
+#define FLAG_JADE_P2_WEEK_STAMPS_COUNT            30
+#define FLAG_JADE_P2_LOG_1                        0xACC // Project Jade (G19-w): The ship's log: the first page was found (the quest starts)
+// (Project Jade G19-w: next free going down: 0xACB)
 #define FLAG_JADE_ABSOL_MESSENGER_CAUGHT            0xB40 // Project Jade (G19-e): the Bad Omen's Absol was caught on Route 120
 #define FLAG_JADE_OPEN_BALL_STONE_1                 0xB3F // Project Jade (G25-d): The ball that wouldn't close: Route 116's first stone was examined
 #define FLAG_JADE_OPEN_BALL_STONE_2                 0xB3E // Project Jade (G25-d): ... the second stone

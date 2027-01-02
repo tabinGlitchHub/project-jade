@@ -3,6 +3,7 @@ VerdanturfTown_MapScripts::
 	.byte 0
 
 VerdanturfTown_OnTransition:
+	call JadeP2_EventScript_SetupVerdanturfTown @ Project Jade (G19-w)
 	setflag FLAG_VISITED_VERDANTURF_TOWN
 	setvar VAR_CONTEST_HALL_STATE, 0
 	end
@@ -30,6 +31,7 @@ VerdanturfTown_EventScript_Man::
 	end
 
 VerdanturfTown_EventScript_Camper::
+	call JadeP2_EventScript_CamperNoise @ Project Jade (G19-w): may end the talk itself
 	call JadeFolk_EventScript_VerdanturfCamper @ Project Jade (G31-b)
 	msgbox VerdanturfTown_Text_MakeBattleTentDebut, MSGBOX_NPC
 	end

@@ -1,5 +1,10 @@
 Route133_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route133_OnTransition
 	.byte 0
+
+Route133_OnTransition:
+	call JadeP2_EventScript_SetupRoute133 @ Project Jade (G19-w)
+	end
 
 Route133_EventScript_Franklin::
 	trainerbattle_single TRAINER_FRANKLIN, Route133_Text_FranklinIntro, Route133_Text_FranklinDefeat

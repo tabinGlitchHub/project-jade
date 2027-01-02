@@ -9,6 +9,7 @@
 #include "jade_absol_storm.h"
 #include "jade_champion.h"
 #include "jade_givers.h"
+#include "jade_plan2.h"
 #include "jade_quests.h"
 #include "jade_rogue_reports.h"
 #include "money.h"
@@ -482,6 +483,8 @@ const u8 *JadeRogueReports_GetStepScript(void)
         script = JadeAbsolStorm_GetStepScript(); // The Bad Omen (G19-e), any time
     if (script == NULL)
         script = JadeGivers_GetStepScript(); // the quest givers' scenes (G25-d/e), any time
+    if (script == NULL)
+        script = JadePlan2_GetStepScript(); // Quest plan 2's scenes and calls (G19-w), any time
     if (script != NULL)
         return script;
     if (!JadeChampion_IsChampion())

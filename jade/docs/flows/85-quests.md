@@ -401,3 +401,38 @@ flowchart LR
   (Pokémon sizes).
 - Wally's extra battle (G5-s): at the foot of Mossdeep's beach stairs from Badge 6, once; he travels alone now and
   surfed there, his Ralts is a Gallade (`MossdeepCity_EventScript_JadeWally`).
+
+## Quest plan 2 (G19-w): built 2027-01-02, not playtested
+
+19 side quests and 12 requests ([design/QUEST_PLAN_2.md](../design/QUEST_PLAN_2.md) §6). Code `src/jade_plan2.c`, scripts
+`data/scripts/jade_plan2.inc`. Tests `test/jade_plan2.c`.
+
+```mermaid
+flowchart TD
+    subgraph start["How they start"]
+        T1["a person's talk: quest_start (bubble while offered)"]
+        T2["a walk-by scene: JadePlan2_GetStepScript<br/>(Rustboro's page, Route 104's boys, Holt at Petalburg Gym's door,<br/>Route 133's raft, Verdanturf's camper at night)"]
+        T3["a found thing: the glint, a log page, the derby poster<br/>(quest_setstage 0: no bubble)"]
+        T4["a PokéNav call on the next outdoor step once the chapter's unlock holds<br/>(Field notes II/III, Fan mail II, Rydel II, Holt II)"]
+    end
+    T1 --> Q["stage by stage: flags (FLAG_JADE_P2_*), items, the Pokédex's seen marks,<br/>steps since the stage (Rydel's 600/900)"]
+    T2 --> Q
+    T3 --> Q
+    T4 --> Q
+    Q --> R["the person's talk gives the reward, quest_complete"]
+    subgraph req["Requests"]
+        D["the day's task = (days + trainer id + request) mod tasks<br/>weekly: days / 7"] --> K{"done today / this week?<br/>daily flag / 5-flag week stamp"}
+        K -->|"no"| S["quest_start again: NEW REQUEST<br/>(bubble only the first time: IsOffered is false once done)"]
+        S --> C["JadeP2_RequestCheck: berry, lead's type, item, hatched species,<br/>move, size, party rule, route + weather, Pokéblock, crate, landing"]
+        C --> P["JadeP2_RequestPay: takes the item, pays, names the rewards"]
+    end
+    TR["Holt, Roland, Koji, Derek: JadePlan2_GetLevelShift<br/>puts their ace at the next Gym's cap"]
+
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    class T1,T2,T3,T4,Q,R,D,K,S,C,P,TR done
+```
+
+- People that come and go are shown by their map's OnTransition (`JadeP2_EventScript_Setup<Map>`, temp flags).
+- Bubbles: `npc_markers.py` reads only `quest_start`; found things use `quest_setstage QUEST, 0`, which takes the quest
+  the same way. A person can carry a quest row and gift rows (Rydel, Victoria). A body's trailing comment lines no longer
+  count as falling through into the next label (that had put bubbles on the wrong person).

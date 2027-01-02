@@ -220,6 +220,7 @@ LavaridgeTown_EventScript_Twin::
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman1::
+	call JadeP2_EventScript_TorkoalWoman @ Project Jade (G19-w): may end the talk itself
 	msgbox LavaridgeTown_Text_IfPokemonInHotSprings, MSGBOX_NPC
 	end
 

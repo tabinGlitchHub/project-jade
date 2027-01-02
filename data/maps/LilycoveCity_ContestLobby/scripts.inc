@@ -6,6 +6,7 @@ LilycoveCity_ContestLobby_MapScripts::
 @ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
 
 LilycoveCity_ContestLobby_OnTransition:
+	call JadeP2_EventScript_SetupLilycoveCityContestLobby @ Project Jade (G19-w)
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
 	end

@@ -14,10 +14,15 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_DEWFORD_TOWN_HALL, 9, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_SLUDGE_BOMB, {0, 0}, {0, 0}}, // DewfordTown_Hall_EventScript_SludgeBombMan
     {MAP_DEWFORD_TOWN_HOUSE2, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_SILK_SCARF, {0, 0}, {0, 0}}, // DewfordTown_House2_EventScript_Man
     {MAP_FALLARBOR_TOWN_COZMOS_HOUSE, 1, JADE_MARKER_QUEST, QUEST_JIRACHI, {FLAG_SYS_GAME_CLEAR, 0}, {0, 0}}, // FallarborTown_CozmosHouse_EventScript_ProfCozmo
+    {MAP_FALLARBOR_TOWN_COZMOS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_POWER_GEM, {0, 0}, {0, 0}}, // FallarborTown_CozmosHouse_EventScript_ProfCozmo
+    {MAP_FALLARBOR_TOWN_COZMOS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_RETURN, {0, 0}, {0, 0}}, // FallarborTown_CozmosHouse_EventScript_ProfCozmo
+    {MAP_FALLARBOR_TOWN_COZMOS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_MOON_STONE, {0, 0}, {FLAG_RECEIVED_TM_RETURN, 0}}, // FallarborTown_CozmosHouse_EventScript_ProfCozmo
+    {MAP_FALLARBOR_TOWN_MOVE_RELEARNERS_HOUSE, 2, JADE_MARKER_QUEST, QUEST_REQ_SHOW_MOVE, {0, 0}, {0, 0}}, // JadeP2_EventScript_Granddaughter
     {MAP_FIVE_ISLAND_MEMORIAL_PILLAR, 1, JADE_MARKER_GIFT, FLAG_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR, {0, 0}, {0, 0}}, // FiveIsland_MemorialPillar_EventScript_MemorialMan
     {MAP_FIVE_ISLAND_WATER_LABYRINTH, 1, JADE_MARKER_GIFT, FLAG_GOT_TOGEPI_EGG, {0, 0}, {FLAG_NO_ROOM_FOR_TOGEPI_EGG, 0}}, // FiveIsland_WaterLabyrinth_EventScript_EggGentleman
-    {MAP_FORTREE_CITY, 10, JADE_MARKER_QUEST, QUEST_ABSOL_OMEN, {0, 0}, {0, 0}}, // JadeOmen_EventScript_Couple
-    {MAP_FORTREE_CITY, 11, JADE_MARKER_QUEST, QUEST_ABSOL_OMEN, {0, 0}, {0, 0}}, // JadeOmen_EventScript_Couple
+    {MAP_FORTREE_CITY, 8, JADE_MARKER_QUEST, QUEST_ABSOL_OMEN, {0, 0}, {0, 0}}, // JadeOmen_EventScript_Couple
+    {MAP_FORTREE_CITY, 9, JADE_MARKER_QUEST, QUEST_ABSOL_OMEN, {0, 0}, {0, 0}}, // JadeOmen_EventScript_Couple
+    {MAP_FORTREE_CITY, 12, JADE_MARKER_QUEST, QUEST_REQ_TREEHOUSE, {0, 0}, {0, 0}}, // JadeP2_EventScript_Carpenter
     {MAP_FORTREE_CITY_HOUSE2, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_HIDDEN_POWER, {0, 0}, {0, 0}}, // FortreeCity_House2_EventScript_HiddenPowerGiver
     {MAP_FORTREE_CITY_HOUSE4, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_AMNESIA, {0, 0}, {0, 0}}, // FortreeCity_House4_EventScript_Woman
     {MAP_FORTREE_CITY_HOUSE4, 2, JADE_MARKER_GIFT, FLAG_RECEIVED_MENTAL_HERB, {FLAG_WINGULL_DELIVERED_MAIL, 0}, {0, 0}}, // FortreeCity_House4_EventScript_Boy
@@ -26,12 +31,16 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_FUCHSIA_CITY_WARDENS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_GOT_HM04, {FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH, 0}, {0, 0}}, // FuchsiaCity_WardensHouse_EventScript_Warden
     {MAP_GRANITE_CAVE_1F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_HM_FLASH, {0, 0}, {0, 0}}, // GraniteCave_1F_EventScript_Hiker
     {MAP_GRANITE_CAVE_STEVENS_ROOM, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_METAL_COAT, {0, 0}, {0, 0}}, // GraniteCave_StevensRoom_EventScript_Steven
+    {MAP_JAGGED_PASS, 12, JADE_MARKER_QUEST, QUEST_SUMMIT_PHOTO, {0, 0}, {0, 0}}, // JadeP2_EventScript_Photographer
+    {MAP_LAVARIDGE_TOWN, 5, JADE_MARKER_QUEST, QUEST_TORKOAL_SMOKE, {0, 0}, {0, 0}}, // LavaridgeTown_EventScript_HotSpringsOldWoman1
     {MAP_LAVARIDGE_TOWN, 9, JADE_MARKER_GIFT, FLAG_RECEIVED_LAVARIDGE_EGG, {0, 0}, {0, 0}}, // LavaridgeTown_EventScript_EggWoman
     {MAP_LAVARIDGE_TOWN, 10, JADE_MARKER_QUEST, QUEST_HO_OH, {0, 0}, {0, 0}}, // JadeRainbowWing_EventScript_LavaridgeFan
     {MAP_LAVARIDGE_TOWN_HERB_SHOP, 2, JADE_MARKER_GIFT, FLAG_RECEIVED_CHARCOAL, {0, 0}, {0, 0}}, // LavaridgeTown_HerbShop_EventScript_OldMan
     {MAP_LAVARIDGE_TOWN_HERB_SHOP, 2, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_INCINERATE, {0, 0}, {0, 0}}, // LavaridgeTown_HerbShop_EventScript_OldMan
     {MAP_LAVENDER_TOWN_VOLUNTEER_POKEMON_HOUSE, 1, JADE_MARKER_GIFT, FLAG_GOT_POKE_FLUTE, {0, 0}, {0, 0}}, // LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji
     {MAP_LILYCOVE_CITY_CONTEST_LOBBY, 16, JADE_MARKER_GIFT, FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, {0, 0}, {0, 0}}, // BerryBlender_EventScript_Blender1ExpertM
+    {MAP_LILYCOVE_CITY_CONTEST_LOBBY, 26, JADE_MARKER_QUEST, QUEST_FIRST_RIBBON_2, {0, 0}, {0, 0}}, // JadeP2_EventScript_ShyGirlLilycove
+    {MAP_LILYCOVE_CITY_CONTEST_LOBBY, 27, JADE_MARKER_QUEST, QUEST_REQ_POKEBLOCK_TASTING, {FLAG_RECEIVED_POKEBLOCK_CASE, 0}, {0, 0}}, // JadeP2_EventScript_BlockAssistant
     {MAP_LILYCOVE_CITY_HARBOR, 3, JADE_MARKER_QUEST, QUEST_MEWTWO, {FLAG_CAUGHT_MEW, 0}, {FLAG_JADE_MIRAGE_MEWTWO_MET, 0}}, // LilycoveCity_Harbor_EventScript_Sailor
     {MAP_LILYCOVE_CITY_HOUSE2, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_REST, {0, 0}, {0, 0}}, // LilycoveCity_House2_EventScript_FatMan
     {MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_GLASS_ORNAMENT, {0, 0}, {0, 0}}, // LilycoveCity_LilycoveMuseum_2F_EventScript_Curator
@@ -40,9 +49,11 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_AMULET_COIN, {FLAG_ENABLE_MOM_MATCH_CALL, FLAG_BADGE05_GET}, {0, 0}}, // PlayersHouse_1F_EventScript_Mom
     {MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 1, JADE_MARKER_GIFT, FLAG_JADE_MAIL_BOX, {0, 0}, {0, 0}}, // PlayersHouse_1F_EventScript_Mom
     {MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_AMULET_COIN, {FLAG_ENABLE_MOM_MATCH_CALL, FLAG_BADGE05_GET}, {0, 0}}, // PlayersHouse_1F_EventScript_Mom
+    {MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 1, JADE_MARKER_QUEST, QUEST_FIELD_NOTES, {FLAG_SYS_POKEDEX_GET, 0}, {0, 0}}, // LittlerootTown_ProfessorBirchsLab_EventScript_Aide
     {MAP_MAUVILLE_CITY, 8, JADE_MARKER_GIFT, FLAG_GOT_BASEMENT_KEY_FROM_WATTSON, {0, 0}, {FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, 0}}, // MauvilleCity_EventScript_Wattson
     {MAP_MAUVILLE_CITY, 8, JADE_MARKER_GIFT, FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, {0, 0}, {0, 0}}, // MauvilleCity_EventScript_Wattson
     {MAP_MAUVILLE_CITY, 8, JADE_MARKER_GIFT, FLAG_JADE_GIFT_ELECTIRIZER, {0, 0}, {FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, 0}}, // MauvilleCity_EventScript_Wattson
+    {MAP_MAUVILLE_CITY_BIKE_SHOP, 1, JADE_MARKER_QUEST, QUEST_RYDEL_RUSH, {FLAG_RECEIVED_BIKE, 0}, {0, 0}}, // MauvilleCity_BikeShop_EventScript_Rydel
     {MAP_MAUVILLE_CITY_BIKE_SHOP, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_U_TURN, {0, 0}, {0, 0}}, // MauvilleCity_BikeShop_EventScript_Rydel
     {MAP_MAUVILLE_CITY_BIKE_SHOP, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_BIKE, {0, 0}, {0, 0}}, // MauvilleCity_BikeShop_EventScript_Rydel
     {MAP_MAUVILLE_CITY_GAME_CORNER, 5, JADE_MARKER_GIFT, FLAG_RECEIVED_STARTER_DOLL, {0, 0}, {0, 0}}, // MauvilleCity_GameCorner_EventScript_Girl
@@ -57,10 +68,13 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_MT_PYRE_1F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_CLEANSE_TAG, {0, 0}, {0, 0}}, // MtPyre_1F_EventScript_CleanseTagWoman
     {MAP_MT_PYRE_1F, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_CURSE, {0, 0}, {0, 0}}, // MtPyre_1F_EventScript_CleanseTagWoman
     {MAP_OLDALE_TOWN, 2, JADE_MARKER_GIFT, FLAG_RECEIVED_POTION_OLDALE, {0, 0}, {0, 0}}, // OldaleTown_EventScript_MartEmployee
+    {MAP_OLDALE_TOWN, 6, JADE_MARKER_QUEST, QUEST_REQ_BERRY_CART, {0, 0}, {FLAG_DAILY_JADE_BERRY_CART, 0}}, // JadeP2_EventScript_BerryCart
     {MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA, 5, JADE_MARKER_GIFT, FLAG_GOT_HM06, {0, 0}, {0, 0}}, // OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan
+    {MAP_PACIFIDLOG_TOWN, 6, JADE_MARKER_QUEST, QUEST_REQ_SALVAGE, {0, 0}, {FLAG_DAILY_JADE_SALVAGE, 0}}, // JadeP2_EventScript_Salvager
     {MAP_PACIFIDLOG_TOWN_HOUSE2, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK, {0, 0}, {0, 0}}, // PacifidlogTown_House2_EventScript_FanClubYoungerBrother
     {MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, JADE_MARKER_GIFT, FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, {0, 0}, {FLAG_SYS_GAME_CLEAR, FLAG_OAK_SKIP_22_RIVAL_CHECK}}, // PalletTown_ProfessorOaksLab_EventScript_ProfOak
     {MAP_PETALBURG_WOODS, 13, JADE_MARKER_GIFT, FLAG_RECEIVED_MIRACLE_SEED, {0, 0}, {0, 0}}, // PetalburgWoods_EventScript_Girl
+    {MAP_PETALBURG_WOODS, 25, JADE_MARKER_QUEST, QUEST_SPORES, {0, 0}, {0, 0}}, // JadeP2_EventScript_Mycologist
     {MAP_PEWTER_CITY_MUSEUM_1F, 3, JADE_MARKER_GIFT, FLAG_GOT_OLD_AMBER, {0, 0}, {0, 0}}, // PewterCity_Museum_1F_EventScript_OldAmberScientist
     {MAP_ROUTE101, 7, JADE_MARKER_QUEST, QUEST_STILL_HIDING, {FLAG_SYS_POKEMON_GET, 0}, {0, 0}}, // Route101_EventScript_HidingBoy
     {MAP_ROUTE102, 11, JADE_MARKER_QUEST, QUEST_POND_SKETCHBOOK, {0, 0}, {0, 0}}, // Route102_EventScript_SketchGirl
@@ -68,8 +82,6 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_ROUTE104, 22, JADE_MARKER_GIFT, FLAG_RECEIVED_WHITE_HERB, {0, 0}, {0, 0}}, // Route104_EventScript_WhiteHerbFlorist
     {MAP_ROUTE104, 32, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_BULLET_SEED, {0, 0}, {0, 0}}, // Route104_EventScript_Boy2
     {MAP_ROUTE104_MR_BRINEYS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_BRINE, {0, 0}, {0, 0}}, // Route104_MrBrineysHouse_EventScript_Briney
-    {MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_SUN_STONE, {0, 0}, {0, 0}}, // Route104_PrettyPetalFlowerShop_EventScript_ShopOwner
-    {MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP, 2, JADE_MARKER_GIFT, FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY, {0, 0}, {FLAG_RECEIVED_WAILMER_PAIL, 0}}, // Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl
     {MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP, 2, JADE_MARKER_GIFT, FLAG_JADE_GIFT_SUN_STONE, {FLAG_RECEIVED_WAILMER_PAIL, 0}, {0, 0}}, // Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl
     {MAP_ROUTE109, 15, JADE_MARKER_GIFT, FLAG_RECEIVED_SOFT_SAND, {0, 0}, {0, 0}}, // Route109_EventScript_SoftSandGirl
     {MAP_ROUTE109_SEASHORE_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_CHILLING_WATER, {0, 0}, {0, 0}}, // Route109_SeashoreHouse_EventScript_Owner
@@ -81,10 +93,13 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_NASTY_PLOT, {0, 0}, {0, 0}}, // Route110_TrickHouseEntrance_EventScript_TrickMaster
     {MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_FLING, {0, 0}, {0, 0}}, // Route110_TrickHouseEntrance_EventScript_TrickMaster
     {MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_PAYBACK, {0, 0}, {0, 0}}, // Route110_TrickHouseEntrance_EventScript_TrickMaster
-    {MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_UPGRADE, {0, 0}, {0, 0}}, // Route110_TrickHouseEntrance_EventScript_TrickMaster
     {MAP_ROUTE111, 17, JADE_MARKER_GIFT, FLAG_DAILY_ROUTE_111_RECEIVED_BERRY, {0, 0}, {0, 0}}, // Route111_EventScript_Girl
+    {MAP_ROUTE111, 56, JADE_MARKER_QUEST, QUEST_OTHER_FOSSIL, {0, 0}, {0, 0}}, // JadeP2_EventScript_Palaeontologist
+    {MAP_ROUTE111_OLD_LADYS_REST_STOP, 2, JADE_MARKER_QUEST, QUEST_REQ_BIGGER_SMALLER, {0, 0}, {0, 0}}, // JadeP2_EventScript_SizeCollector
     {MAP_ROUTE111_WINSTRATE_FAMILYS_HOUSE, 2, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_LOW_KICK, {0, 0}, {0, 0}}, // Route111_WinstrateFamilysHouse_EventScript_Victor
+    {MAP_ROUTE111_WINSTRATE_FAMILYS_HOUSE, 3, JADE_MARKER_QUEST, QUEST_SANDSTORM, {FLAG_RECEIVED_GO_GOGGLES, 0}, {0, 0}}, // Route111_WinstrateFamilysHouse_EventScript_Victoria
     {MAP_ROUTE111_WINSTRATE_FAMILYS_HOUSE, 3, JADE_MARKER_GIFT, FLAG_RECEIVED_MACHO_BRACE, {0, 0}, {0, 0}}, // Route111_WinstrateFamilysHouse_EventScript_Victoria
+    {MAP_ROUTE113, 19, JADE_MARKER_QUEST, QUEST_LOST_IN_ASH, {0, 0}, {0, 0}}, // JadeP2_EventScript_SpindaGirl
     {MAP_ROUTE113_GLASS_WORKSHOP, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_SCORCHING_SANDS, {0, 0}, {0, 0}}, // Route113_GlassWorkshop_EventScript_GlassWorker
     {MAP_ROUTE114, 12, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_ROAR, {0, 0}, {0, 0}}, // Route114_EventScript_RoarGentleman
     {MAP_ROUTE114_FOSSIL_MANIACS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_DIG, {0, 0}, {0, 0}}, // Route114_FossilManiacsHouse_EventScript_FossilManiacsBrother
@@ -92,9 +107,11 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_ROUTE114_LANETTES_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_VOLT_SWITCH, {0, 0}, {0, 0}}, // Route114_LanettesHouse_EventScript_Lanette
     {MAP_ROUTE116, 19, JADE_MARKER_GIFT, FLAG_MET_DEVON_EMPLOYEE, {0, 0}, {0, 0}}, // Route116_EventScript_DevonEmployee
     {MAP_ROUTE116_TUNNELERS_REST_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_BULLDOZE, {0, 0}, {0, 0}}, // Route116_TunnelersRestHouse_EventScript_Tunneler1
+    {MAP_ROUTE116_TUNNELERS_REST_HOUSE, 4, JADE_MARKER_QUEST, QUEST_TUNNEL_ECHO, {0, 0}, {0, 0}}, // JadeP2_EventScript_Musician
     {MAP_ROUTE117, 3, JADE_MARKER_GIFT, FLAG_JADE_GIFT_OVAL_STONE, {0, 0}, {0, 0}}, // Route117_EventScript_DaycareMan
     {MAP_ROUTE117_POKEMON_DAY_CARE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_PLAY_ROUGH, {0, 0}, {0, 0}}, // Route117_PokemonDayCare_EventScript_DaycareWoman
     {MAP_ROUTE118, 13, JADE_MARKER_GIFT, FLAG_RECEIVED_GOOD_ROD, {0, 0}, {0, 0}}, // Route118_EventScript_GoodRodFisherman
+    {MAP_ROUTE119_WEATHER_INSTITUTE_1F, 6, JADE_MARKER_QUEST, QUEST_REQ_WEATHER_WATCH, {0, 0}, {FLAG_DAILY_JADE_WEATHER, 0}}, // JadeP2_EventScript_WeatherWatcher
     {MAP_ROUTE119_WEATHER_INSTITUTE_2F, 5, JADE_MARKER_GIFT, FLAG_RECEIVED_CASTFORM, {0, 0}, {0, 0}}, // Route119_WeatherInstitute_2F_EventScript_WeatherScientist
     {MAP_ROUTE119_WEATHER_INSTITUTE_2F, 5, JADE_MARKER_GIFT, FLAG_JADE_GIFT_ICE_STONE, {0, 0}, {FLAG_RECEIVED_CASTFORM, 0}}, // Route119_WeatherInstitute_2F_EventScript_WeatherScientist
     {MAP_ROUTE11_EAST_ENTRANCE_2F, 2, JADE_MARKER_GIFT, FLAG_GOT_ITEMFINDER, {0, 0}, {0, 0}}, // Route11_EastEntrance_2F_EventScript_Aide
@@ -113,6 +130,7 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_ROUTE16_NORTH_ENTRANCE_2F, 3, JADE_MARKER_GIFT, FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE, {0, 0}, {0, 0}}, // Route16_NorthEntrance_2F_EventScript_Aide
     {MAP_ROUTE2_EAST_BUILDING, 1, JADE_MARKER_GIFT, FLAG_GOT_HM05, {0, 0}, {0, 0}}, // Route2_EastBuilding_EventScript_Aide
     {MAP_RUSTBORO_CITY_CUTTERS_HOUSE, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_HM_CUT, {0, 0}, {0, 0}}, // RustboroCity_CuttersHouse_EventScript_Cutter
+    {MAP_RUSTBORO_CITY_DEVON_CORP_1F, 3, JADE_MARKER_QUEST, QUEST_FAN_MAIL, {0, 0}, {0, 0}}, // RustboroCity_DevonCorp_1F_EventScript_Greeter
     {MAP_RUSTBORO_CITY_DEVON_CORP_3F, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_EXP_SHARE, {FLAG_DELIVERED_STEVEN_LETTER, 0}, {0, 0}}, // RustboroCity_DevonCorp_3F_EventScript_MrStone
     {MAP_RUSTBORO_CITY_DEVON_CORP_3F, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_UPGRADE, {FLAG_RECEIVED_EXP_SHARE, 0}, {0, 0}}, // RustboroCity_DevonCorp_3F_EventScript_MrStone
     {MAP_RUSTBORO_CITY_DEVON_CORP_3F, 2, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_FLASH_CANNON, {0, 0}, {0, 0}}, // RustboroCity_DevonCorp_3F_EventScript_Employee
@@ -130,18 +148,21 @@ static const struct JadeNpcMarker sJadeNpcMarkers[] =
     {MAP_SILPH_CO_11F, 1, JADE_MARKER_GIFT, FLAG_GOT_MASTER_BALL_FROM_SILPH, {0, 0}, {0, 0}}, // SilphCo_11F_EventScript_President
     {MAP_SILPH_CO_7F, 2, JADE_MARKER_GIFT, FLAG_GOT_LAPRAS_FROM_SILPH, {0, 0}, {0, 0}}, // SilphCo_7F_EventScript_LaprasGuy
     {MAP_SLATEPORT_CITY, 34, JADE_MARKER_GIFT, FLAG_RECEIVED_POWDER_JAR, {0, 0}, {0, 0}}, // SlateportCity_EventScript_BerryPowderClerk
-    {MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_TORMENT, {0, 0}, {0, 0}}, // SlateportCity_BattleTentLobby_EventScript_Attendant
+    {MAP_SLATEPORT_CITY, 51, JADE_MARKER_QUEST, QUEST_REQ_WEEKS_WANTED, {0, 0}, {0, 0}}, // JadeP2_EventScript_StallKeeper
     {MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY, 2, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_TORMENT, {0, 0}, {0, 0}}, // SlateportCity_BattleTentLobby_EventScript_TormentGiver
     {MAP_SLATEPORT_CITY_HOUSE2, 1, JADE_MARKER_QUEST, QUEST_BOTTLE_LETTERS, {0, 0}, {0, 0}}, // SlateportCity_House2_EventScript_OldWoman
     {MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB, 4, JADE_MARKER_GIFT, FLAG_RECEIVED_SOOTHE_BELL, {0, 0}, {0, 0}}, // SlateportCity_PokemonFanClub_EventScript_SootheBellWoman
     {MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB, 5, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_BABY_DOLL_EYES, {0, 0}, {0, 0}}, // SlateportCity_PokemonFanClub_EventScript_Chairman
+    {MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F, 5, JADE_MARKER_QUEST, QUEST_REQ_SKY_COURIER, {FLAG_SYS_GAME_CLEAR, 0}, {FLAG_DAILY_JADE_COURIER, 0}}, // JadeP2_EventScript_Intern
     {MAP_SOOTOPOLIS_CITY, 3, JADE_MARKER_GIFT, FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY, {0, 0}, {0, 0}}, // SootopolisCity_EventScript_Kiri
     {MAP_SOOTOPOLIS_CITY, 18, JADE_MARKER_GIFT, FLAG_RECEIVED_HM_WATERFALL, {FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, 0}, {0, 0}}, // SootopolisCity_EventScript_Wallace
     {MAP_SOOTOPOLIS_CITY_HOUSE1, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_BRICK_BREAK, {0, 0}, {0, 0}}, // SootopolisCity_House1_EventScript_BrickBreakBlackBelt
     {MAP_SOOTOPOLIS_CITY_HOUSE6, 1, JADE_MARKER_GIFT, FLAG_RECEIVED_WAILMER_DOLL, {0, 0}, {0, 0}}, // SootopolisCity_House6_EventScript_Woman
     {MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE, 1, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_MEGA_DRAIN, {0, 0}, {0, 0}}, // SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother
     {MAP_THREE_ISLAND_DUNSPARCE_TUNNEL, 1, JADE_MARKER_GIFT, FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL, {0, 0}, {0, 0}}, // ThreeIsland_DunsparceTunnel_EventScript_Prospector
+    {MAP_VERDANTURF_TOWN, 5, JADE_MARKER_QUEST, QUEST_FIRST_RIBBON, {0, 0}, {0, 0}}, // JadeP2_EventScript_ShyGirl
     {MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY, 2, JADE_MARKER_GIFT, FLAG_RECEIVED_TM_ATTRACT, {0, 0}, {0, 0}}, // VerdanturfTown_BattleTentLobby_EventScript_AttractGiver
+    {MAP_VERDANTURF_TOWN_HOUSE, 3, JADE_MARKER_QUEST, QUEST_REQ_EGGS_ON_ORDER, {0, 0}, {0, 0}}, // JadeP2_EventScript_Breeder
     {MAP_VERDANTURF_TOWN_WANDAS_HOUSE, 2, JADE_MARKER_GIFT, FLAG_JADE_GIFT_TM_DRAINING_KISS, {0, 0}, {0, 0}}, // VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend
     {MAP_VERDANTURF_TOWN_WANDAS_HOUSE, 4, JADE_MARKER_GIFT, FLAG_JADE_GIFT_DAWN_STONE, {0, 0}, {0, 0}}, // VerdanturfTown_WandasHouse_EventScript_WallysAunt
     {MAP_VERMILION_CITY_POKEMON_CENTER_1F, 5, JADE_MARKER_GIFT, FLAG_GOT_VS_SEEKER, {0, 0}, {0, 0}}, // VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman

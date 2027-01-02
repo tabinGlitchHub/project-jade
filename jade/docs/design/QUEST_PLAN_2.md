@@ -4,9 +4,9 @@ Claude's drafts from the user's asks of 2027-01-01: "suggest fix for other items
 areas where these items can be added if they are added early on so at least players have earned them", "draft a list
 of 12 more requests spread evenly through the game", "side quests (short to long and spanning 1 to 3 sub chapters),
 at least 7 per badge", "heavily consider adding new NPCs and spacing them enough such that not all NPCs end up having
-the yellow box". **Nothing here is decided**: titles, places, rewards and levels are suggestions. Once the user picks,
-each quest gets a full draft in the QUEST_HANDOFF block format (stages, cutscene beats, dialogue) in
-[QUEST_DRAFTS.md](QUEST_DRAFTS.md).
+the yellow box". **§2-§4 are built (0.15.0, G19-w)**: the user, 2027-01-02: "Go ahead with the quests and requests, if
+there needs to be a new map or npc, get them approved by me"; the new people and spots were approved from a page of map
+pictures the same day. What was built, and where it differs from the drafts below, is in §6.
 
 Already built the same day (v0.10.0): the Linking Cord moved to New Mauville, the Dusk Stone to the Abandoned Ship,
 the Rustboro engineer's stone to the 5th Badge, and the bubble fixes (hidden during scenes, shown only when the gift
@@ -400,3 +400,32 @@ poster; Fortree's carpenter waits for The Bad Omen).
 2. ~~A7: gate or lower~~: **gate by Badges** (user, 2027-01-01).
 3. A8: keep the Sleepless Woods' Leftovers as is, or give the Vigoroth +1 Speed too?
 4. Which of the 19 side quests and 12 requests to write in full first?
+
+## 6. Built (0.15.0, G19-w)
+
+Code `src/jade_plan2.c`, scripts `data/scripts/jade_plan2.inc` (texts in `jade_plan2_text.inc`), quests 103-139 in
+`jade/input/quests.json`, trainers 882-887, flags `FLAG_JADE_P2_*` (0xB06 down to 0xACC) and seven daily flags. No vars,
+no save-layout change. Flow 85 has the chart. Tests `test/jade_plan2.c`.
+
+**People and spots** (approved 2027-01-02): Petalburg Woods' mycologist (9,24); Rustboro's student (26,36); Route 104's
+two boys (31,61)/(32,61) and the page Wingull (22,8); Dewford's gem collector (6,4); the glints on Granite Cave 1F
+(20,7) and B1F (15,2), (23,5), (9,12), its Sableye (12,13); the Tunneler's Rest House musician (5,3); Verdanturf's shy
+girl (5,9), later in Lilycove's Contest Lobby (11,6); Route 113's Spinda girl (15,10) and three Spinda; Fiery Path's
+ember (8,33); Jagged Pass' photographer (11,5), the photo spot on Mt. Chimney (12,11); Route 111's Vivi (24,62),
+Trapinch (25,64) and palaeontologist (12,64); Petalburg's derby organiser (10,21), its Pokémon Center's poster (1,1) and
+Holt (15,12), later Sootopolis (32,34); Rusturf Tunnel's Loudred (29,8, at night); the Abandoned Ship's four log pages
+and the cabin's Banette (Underwater 2, 17,4); Route 133's fisherman (26,6), home in Pacifidlog (9,17). Requests: Oldale
+(11,6), Route 106 (69,16), Slateport market (11,51), Verdanturf's house (1,5), Fallarbor's relearner's house (8,4), Route
+111's rest house (2,4), Petalburg Gym (6,108), the Weather Institute (17,11), Fortree (26,14), the Contest Lobby (21,4),
+Pacifidlog (14,26), the shipyard (5,8); salvage crates under Routes 124 (two), 126, 127 and 128.
+
+**Changes from the drafts** (Claude's, shown on the approval page): six quests use existing people (Birch's lab aide,
+Devon's greeter, the hot-springs woman, Victoria and Vivi, Rydel, Verdanturf's camper); The Sableye's stash is one
+chapter (H2 was dropped); A first ribbon I asks for a Pokémon with friendship 200 or more (no contest hall in
+Verdanturf); The ship's log has no key item; the photo quest's giver is a cameraman; the breeder is in Verdanturf's house;
+The Torkoal's smoke is one quest with three stages. Claude's details, open to change: the chapters that come "by call"
+ring on the next outdoor step once their unlock holds; Rydel's first rush fails after 600 steps and is taken again from
+him, the Fortree run restarts at the pickup; Weather watch names one of ten sunny routes and the season's weather
+(rain, harsh sun in summer, snow in winter), which the season rolls one half hour in three, then a report; the weekly
+requests remember the week in five flags each (the same week 16 weeks later reads as done); the Sky courier's "in
+time" is the same day; the quests' trainers (Holt, Roland, Koji, Derek) fight with their ace at the next Gym's cap.

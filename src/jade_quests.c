@@ -1,6 +1,7 @@
 #include "global.h"
 #include "jade_rogue_reports.h"
 #include "jade_quests.h"
+#include "jade_plan2.h"
 #include "jade_atlas_lair.h"
 #include "jade_storm_cave.h"
 #include "jade_soar.h"
@@ -319,6 +320,10 @@ static bool32 RunCheck(u32 check)
         return JadeRainbowWing_HasCaughtBeasts();
     case JQCHECK_HO_OH:
         return JadeSoar_IsBirdDone(SPECIES_HO_OH);
+    case JQCHECK_FIELD_NOTES_1:
+    case JQCHECK_FIELD_NOTES_2:
+    case JQCHECK_FIELD_NOTES_3:
+        return JadePlan2_FieldNotesDone(check - JQCHECK_FIELD_NOTES_1);
     }
     return FALSE;
 }

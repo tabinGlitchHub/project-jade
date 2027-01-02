@@ -12647,6 +12647,3856 @@
    },
    "notes": "G13-n (Claude's title and lines, open to change): Mewtwo's retreat on the Route 114 Mirage island, 1% in its grass; running keeps it there, beaten or caught it is gone. While open, the island is out one day in three. src/jade_mirage.c, data/scripts/jade_mewtwo.inc, flow 60.",
    "origin": "jade"
+  },
+  {
+   "id": "QUEST_FIELD_NOTES",
+   "category": "side",
+   "title": "Field notes",
+   "summary": "PROF. BIRCH's aide is filling the professor's notebook.",
+   "description": "PROF. BIRCH's aide wants the notebook's first pages filled: which POKéMON live on the first routes out of LITTLEROOT. Seeing them is enough.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's aide in the lab"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_SYS_POKEDEX_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "See 6 kinds of POKéMON on ROUTES 101-103",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE102",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "Routes 101-103"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "seen 6 of the Field notes I species"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the POKéDEX's seen marks"
+    },
+    {
+     "objective": "Report to PROF. BIRCH's aide",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [
+        [
+         9,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The aide"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_POKE_BALL",
+      "qty": 5
+     },
+     {
+      "item": "ITEM_REPEL",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FIELD_NOTES_2",
+   "category": "side",
+   "title": "Field notes II",
+   "summary": "The aide wants notes on the desert and the ash.",
+   "description": "PROF. BIRCH's aide called: the notebook needs the POKéMON of ROUTE 111's desert and ROUTE 113's ash grass.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's aide (a POKéNAV call)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_FIELD_NOTES",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 3
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "See 4 kinds of POKéMON in the desert or the ash grass",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "The desert"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "seen 4 of the Field notes II species"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the POKéDEX's seen marks"
+    },
+    {
+     "objective": "Report to PROF. BIRCH's aide",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [
+        [
+         9,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The aide"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_M",
+      "qty": 2
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FIELD_NOTES_3",
+   "category": "side",
+   "title": "Field notes III",
+   "summary": "The aide wants notes on the SAFARI ZONE.",
+   "description": "PROF. BIRCH's aide called again: the last pages are for the SAFARI ZONE's POKéMON.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "PROF. BIRCH's aide (a POKéNAV call)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_FIELD_NOTES_2",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 6
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "See 5 kinds of POKéMON in the SAFARI ZONE",
+     "pointers": [
+      {
+       "map": "MAP_SAFARI_ZONE_SOUTH",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "The SAFARI ZONE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "custom",
+        "text": "seen 5 of the Field notes III species"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the POKéDEX's seen marks"
+    },
+    {
+     "objective": "Report to PROF. BIRCH's aide",
+     "pointers": [
+      {
+       "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+       "tiles": [
+        [
+         9,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The aide"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_L",
+      "qty": 2
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SPORES",
+   "category": "side",
+   "title": "Spores in the woods",
+   "summary": "A mycologist in PETALBURG WOODS is short of mushrooms.",
+   "description": "A mycologist on PETALBURG WOODS' west path studies the spores of the woods. She needs three TINY MUSHROOMS from around her path, and to see a SHROOMISH up close.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the mycologist in PETALBURG WOODS"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find 3 TINY MUSHROOMS on the woods' west side",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [
+        [
+         5,
+         11
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The west path"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "hasItem",
+        "item": "ITEM_TINY_MUSHROOM",
+        "qty": 3
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the bag holds 3"
+    },
+    {
+     "objective": "Bring them and a SHROOMISH to the mycologist",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_WOODS",
+       "tiles": [
+        [
+         9,
+         24
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The mycologist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_BIG_MUSHROOM",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_CHESTO_BERRY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_HOMEWORK",
+   "category": "side",
+   "title": "The wind took my homework",
+   "summary": "Homework pages are blowing around RUSTBORO.",
+   "description": "A page of homework blew to your feet in RUSTBORO. Its owner must be missing the rest.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "a page blowing in RUSTBORO (no one)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_SYS_POKEDEX_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the other two pages",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_CUTTERS_HOUSE",
+       "tiles": [
+        [
+         7,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The CUTTERS' house"
+      },
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         22,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": ""
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PAGE_2",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PAGE_3",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "one in the Cutters' house, one with a Wingull by Route 104's north pond"
+    },
+    {
+     "objective": "Bring the pages to the student outside the POKéMON SCHOOL",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY",
+       "tiles": [
+        [
+         26,
+         36
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The student"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_S",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_WHICH_WAY",
+   "category": "side",
+   "title": "Which way will it grow?",
+   "summary": "Two boys on ROUTE 104 argue about WURMPLE.",
+   "description": "Two boys on ROUTE 104's south shore can't agree: does a WURMPLE grow into BEAUTIFLY or DUSTOX? One of each would settle it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the two boys on ROUTE 104 (no bubble)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show the boys a BEAUTIFLY or a DUSTOX",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         31,
+         61
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The boys"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Show them the other one too",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE104",
+       "tiles": [
+        [
+         31,
+         61
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The boys"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SILVER_POWDER",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_HONEY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "SILVER POWDER for the first; 3 HONEY for both"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SABLEYE_STASH",
+   "category": "side",
+   "title": "The Sableye's stash",
+   "summary": "A SABLEYE snatched a gem in GRANITE CAVE.",
+   "description": "A glint in GRANITE CAVE turned out to be a gem, and a SABLEYE snatched it from under your nose. Its trail of dropped gems leads deeper.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "a glint in GRANITE CAVE (no one)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "badge",
+      "count": 1
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Follow the glints on GRANITE CAVE B1F",
+     "pointers": [
+      {
+       "map": "MAP_GRANITE_CAVE_B1F",
+       "tiles": [
+        [
+         15,
+         2
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The glints"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_GLINT_1",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_GLINT_2",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_GLINT_3",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Catch or beat the SABLEYE",
+     "pointers": [
+      {
+       "map": "MAP_GRANITE_CAVE_B1F",
+       "tiles": [
+        [
+         12,
+         13
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The SABLEYE"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_SABLEYE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell the gem collector in DEWFORD",
+     "pointers": [
+      {
+       "map": "MAP_DEWFORD_TOWN",
+       "tiles": [
+        [
+         6,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The gem collector"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_STAR_PIECE",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_NUGGET",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_TUNNEL_ECHO",
+   "category": "side",
+   "title": "The tunnel's echo",
+   "summary": "A musician records echoes in RUSTURF TUNNEL's rest house.",
+   "description": "A young musician in ROUTE 116's TUNNELER'S REST HOUSE is making a song from the tunnel's echoes. He needs three voices: a WHISMUR's, a WINGULL's and a ZUBAT's.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the musician in the TUNNELER'S REST HOUSE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring a WHISMUR, a WINGULL and a ZUBAT",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE116_TUNNELERS_REST_HOUSE",
+       "tiles": [
+        [
+         5,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The musician"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "any of their families, in the party"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_S",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FAN_MAIL",
+   "category": "side",
+   "title": "Fan mail for STEVEN",
+   "summary": "DEVON's receptionist wrote STEVEN a fan letter.",
+   "description": "DEVON's receptionist heard you're taking MR. STONE's LETTER to STEVEN. Her own fan letter could go along with it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "DEVON's receptionist"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "hasItem",
+      "item": "ITEM_LETTER",
+      "qty": 1
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Give STEVEN the fan letter with the LETTER",
+     "pointers": [
+      {
+       "map": "MAP_GRANITE_CAVE_STEVENS_ROOM",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "STEVEN"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_DELIVERED_STEVEN_LETTER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell DEVON's receptionist",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
+       "tiles": [
+        [
+         5,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The receptionist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_GREAT_BALL",
+      "qty": 5
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FAN_MAIL_2",
+   "category": "side",
+   "title": "Fan mail for STEVEN II",
+   "summary": "STEVEN came by DEVON.",
+   "description": "DEVON's receptionist called: STEVEN came by DEVON, and she has something for you.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "DEVON's receptionist (a POKéNAV call)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_FAN_MAIL",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 7
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Visit DEVON's receptionist",
+     "pointers": [
+      {
+       "map": "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
+       "tiles": [
+        [
+         5,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The receptionist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_RARE_CANDY",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_HARD_STONE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_RYDEL_RUSH",
+   "category": "side",
+   "title": "Rydel's rush",
+   "summary": "RYDEL has three parcels that must go out fast.",
+   "description": "RYDEL of MAUVILLE's bike shop has three parcels that must be delivered within 600 steps. A new bike's the perfect test.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "RYDEL in MAUVILLE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_RECEIVED_BIKE",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": true,
+   "onFail": "end_failed",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Deliver the 3 parcels within 600 steps",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE117",
+       "tiles": [
+        [
+         47,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The DAY-CARE"
+      },
+      {
+       "map": "MAP_VERDANTURF_TOWN_MART",
+       "tiles": [
+        [
+         1,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": ""
+      },
+      {
+       "map": "MAP_SLATEPORT_CITY",
+       "tiles": [
+        [
+         6,
+         38
+        ]
+       ],
+       "mode": "tiles",
+       "label": ""
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PARCEL_DAYCARE",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PARCEL_VERDANTURF",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PARCEL_SLATEPORT",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "steps",
+        "op": "≥",
+        "steps": 600
+       }
+      ],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the Route 117 Day-Care man, Verdanturf's Mart clerk, Slateport market's decoration stall"
+    },
+    {
+     "objective": "Report to RYDEL",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_BIKE_SHOP",
+       "tiles": [
+        [
+         2,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "RYDEL"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_M",
+      "qty": 2
+     }
+    ],
+    "money": 3000,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. Fails after 600 steps; RYDEL gives the parcels again.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_RYDEL_RUSH_2",
+   "category": "side",
+   "title": "Rydel's rush II",
+   "summary": "RYDEL has a parcel for FORTREE.",
+   "description": "RYDEL called: a parcel has to reach FORTREE's MART within 900 steps of leaving the shop.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "RYDEL (a POKéNAV call)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_RYDEL_RUSH",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 5
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": true,
+   "onFail": "restart_quest",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Pick up the parcel at RYDEL's",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_BIKE_SHOP",
+       "tiles": [
+        [
+         2,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "RYDEL"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Deliver it to FORTREE's MART within 900 steps",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY_MART",
+       "tiles": [
+        [
+         1,
+         3
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The clerk"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PARCEL_FORTREE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [
+       {
+        "type": "steps",
+        "op": "≥",
+        "steps": 900
+       }
+      ],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Report to RYDEL",
+     "pointers": [
+      {
+       "map": "MAP_MAUVILLE_CITY_BIKE_SHOP",
+       "tiles": [
+        [
+         2,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "RYDEL"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_QUICK_CLAW",
+      "qty": 1
+     }
+    ],
+    "money": 6000,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. Fails after 900 steps; back to picking up the parcel.",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FIRST_RIBBON",
+   "category": "side",
+   "title": "A first ribbon",
+   "summary": "A shy girl in VERDANTURF dreams of contests.",
+   "description": "A shy girl outside VERDANTURF's BATTLE TENT dreams of entering a POKéMON CONTEST one day. First she wants to see how a POKéMON that truly loves its trainer looks.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the shy girl in VERDANTURF"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show her a POKéMON that adores you",
+     "pointers": [
+      {
+       "map": "MAP_VERDANTURF_TOWN",
+       "tiles": [
+        [
+         5,
+         9
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The shy girl"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "friendship 200 or more, in the party"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_PECHA_BERRY",
+      "qty": 5
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a CUTE POSTER"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_FIRST_RIBBON_2",
+   "category": "side",
+   "title": "A first ribbon II",
+   "summary": "The shy girl is in LILYCOVE for her first contest.",
+   "description": "The girl from VERDANTURF made it to LILYCOVE's CONTEST HALL. Her first contest is today.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the shy girl in LILYCOVE's CONTEST HALL"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_FIRST_RIBBON",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 6
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Watch her first contest",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_LOBBY",
+       "tiles": [
+        [
+         11,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The girl"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_HEART_SCALE",
+      "qty": 2
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a GLITTER MAT"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_LOST_IN_ASH",
+   "category": "side",
+   "title": "Lost in the ash",
+   "summary": "A girl lost her SPINDA in ROUTE 113's ash.",
+   "description": "A girl on ROUTE 113 lost her SPINDA in the ash grass. Every SPINDA's spots are different, and she knows hers by heart.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the girl on ROUTE 113"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the SPINDA with her spots",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE113",
+       "tiles": [
+        [
+         23,
+         11
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The ash grass"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_SPINDA_FOUND",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell her",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE113",
+       "tiles": [
+        [
+         15,
+         10
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The girl"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_M",
+      "qty": 2
+     },
+     {
+      "item": "ITEM_PERSIM_BERRY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_TORKOAL_SMOKE",
+   "category": "side",
+   "title": "The Torkoal's smoke",
+   "summary": "An old woman's TORKOAL has lost its smoke.",
+   "description": "The old woman by LAVARIDGE's hot springs says her old TORKOAL can't puff smoke any more. It needs a spark.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the old woman by LAVARIDGE's hot springs"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring her a CHARCOAL",
+     "pointers": [
+      {
+       "map": "MAP_LAVARIDGE_TOWN",
+       "tiles": [
+        [
+         4,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The old woman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "she takes it on a talk"
+    },
+    {
+     "objective": "Find an ember behind FIERY PATH's boulders (STRENGTH)",
+     "pointers": [
+      {
+       "map": "MAP_FIERY_PATH",
+       "tiles": [
+        [
+         8,
+         33
+        ]
+       ],
+       "mode": "tiles",
+       "label": "Behind the boulders"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_EMBER",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Bring the ember to the old woman",
+     "pointers": [
+      {
+       "map": "MAP_LAVARIDGE_TOWN",
+       "tiles": [
+        [
+         4,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The old woman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_LAVA_COOKIE",
+      "qty": 3
+     },
+     {
+      "item": "ITEM_HEAT_ROCK",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "3 LAVA COOKIES for the CHARCOAL; a HEAT ROCK and a TORKOAL EGG for the ember"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SUMMIT_PHOTO",
+   "category": "side",
+   "title": "The summit photo",
+   "summary": "A photographer wants a NUMEL at MT. CHIMNEY's crater.",
+   "description": "A photographer on JAGGED PASS dreams of one picture: a NUMEL at MT. CHIMNEY's crater edge, with the lava behind it.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the photographer on JAGGED PASS"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Stand at the crater's edge with a NUMEL",
+     "pointers": [
+      {
+       "map": "MAP_MT_CHIMNEY",
+       "tiles": [
+        [
+         12,
+         11
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The crater's edge"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_PHOTO",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a NUMEL or CAMERUPT in the party"
+    },
+    {
+     "objective": "Bring the photo to the photographer",
+     "pointers": [
+      {
+       "map": "MAP_JAGGED_PASS",
+       "tiles": [
+        [
+         11,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The photographer"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXP_CANDY_M",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SANDSTORM",
+   "category": "side",
+   "title": "Lost in the sandstorm",
+   "summary": "VIVI WINSTRATE ran into the desert.",
+   "description": "VICTORIA WINSTRATE says her youngest, VIVI, ran into ROUTE 111's desert after a TRAPINCH and hasn't come back.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "VICTORIA WINSTRATE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_RECEIVED_GO_GOGGLES",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find VIVI in the desert",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [
+        [
+         24,
+         62
+        ]
+       ],
+       "mode": "tiles",
+       "label": "By a buried doorway"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_TRAPINCH",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "the Trapinch by her, then her"
+    },
+    {
+     "objective": "Talk to VIVI",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [
+        [
+         24,
+         62
+        ]
+       ],
+       "mode": "tiles",
+       "label": "VIVI"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell VICTORIA",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111_WINSTRATE_FAMILYS_HOUSE",
+       "tiles": [
+        [
+         7,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "VICTORIA"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SOFT_SAND",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_CHERI_BERRY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_OTHER_FOSSIL",
+   "category": "side",
+   "title": "The other fossil",
+   "summary": "A palaeontologist camps by the desert.",
+   "description": "A palaeontologist camping at the desert's edge says the buried dig site by MIRAGE TOWER holds a second FOSSIL, the one you didn't take.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the palaeontologist on ROUTE 111"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_SANDSTORM",
+      "state": "done"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the FOSSIL at the back of the dig site",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111_DIG_SITE",
+       "tiles": [
+        [
+         8,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The back room"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_DIG_SITE_FOSSIL",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Show it to the palaeontologist",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111",
+       "tiles": [
+        [
+         12,
+         64
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The palaeontologist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_STAR_PIECE",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "and the FOSSIL"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_POND_DERBY",
+   "category": "side",
+   "title": "The pond derby",
+   "summary": "A poster: PETALBURG's pond derby wants an XL CORPHISH.",
+   "description": "A poster in PETALBURG's POKéMON CENTER: the pond derby is looking for a CORPHISH of record size. Show it to the organiser by the pond.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "a poster in PETALBURG's POKéMON CENTER (no bubble)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show the organiser an XL CORPHISH",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY",
+       "tiles": [
+        [
+         10,
+         21
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The organiser"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "XL, a CORPHISH or CRAWDAUNT in the party"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_BIG_PEARL",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_DIVE_BALL",
+      "qty": 5
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_NOISE_AFTER_DARK",
+   "category": "side",
+   "title": "Noise after dark",
+   "summary": "Something roars in RUSTURF TUNNEL at night.",
+   "description": "A camper in VERDANTURF can't sleep: every night a roar comes out of RUSTURF TUNNEL.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the camper in VERDANTURF (no bubble)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the roar in RUSTURF TUNNEL at night",
+     "pointers": [
+      {
+       "map": "MAP_RUSTURF_TUNNEL",
+       "tiles": [
+        [
+         29,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "Near the VERDANTURF side"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_LOUDRED",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Tell the camper in VERDANTURF",
+     "pointers": [
+      {
+       "map": "MAP_VERDANTURF_TOWN",
+       "tiles": [
+        [
+         7,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The camper"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SILK_SCARF",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_CHESTO_BERRY",
+      "qty": 3
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_OLD_RIVAL",
+   "category": "side",
+   "title": "Dad's old rival",
+   "summary": "An old trainer stopped you outside PETALBURG GYM.",
+   "description": "An old trainer named HOLT lost to your father years ago. He wants to see what NORMAN's child is made of.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "HOLT, outside PETALBURG GYM (no bubble)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_BADGE05_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat HOLT outside PETALBURG GYM",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY",
+       "tiles": [
+        [
+         15,
+         12
+        ]
+       ],
+       "mode": "tiles",
+       "label": "HOLT"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_BLACK_BELT",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_OLD_RIVAL_2",
+   "category": "side",
+   "title": "Dad's old rival II",
+   "summary": "HOLT wants a rematch in SOOTOPOLIS.",
+   "description": "HOLT called: he's waiting outside SOOTOPOLIS GYM for a rematch.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "HOLT (a POKéNAV call)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_OLD_RIVAL",
+      "state": "done"
+     },
+     {
+      "type": "badge",
+      "count": 7
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat HOLT outside SOOTOPOLIS GYM",
+     "pointers": [
+      {
+       "map": "MAP_SOOTOPOLIS_CITY",
+       "tiles": [
+        [
+         32,
+         34
+        ]
+       ],
+       "mode": "tiles",
+       "label": "HOLT"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_EXPERT_BELT",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_SHIPS_LOG",
+   "category": "side",
+   "title": "The ship's log",
+   "summary": "A torn page of the ABANDONED SHIP's log.",
+   "description": "A torn logbook page on the ABANDONED SHIP. The captain's last entries are scattered through the ship.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "a torn page on the ABANDONED SHIP (no one)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Find the log's other pages on the ship",
+     "pointers": [
+      {
+       "map": "MAP_ABANDONED_SHIP_ROOMS_1F",
+       "tiles": [],
+       "mode": "tiles",
+       "label": "The ship's rooms"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_LOG_1",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_LOG_2",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_LOG_3",
+        "set": "set"
+       },
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_LOG_4",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Dive to the captain's flooded cabin",
+     "pointers": [
+      {
+       "map": "MAP_ABANDONED_SHIP_UNDERWATER2",
+       "tiles": [
+        [
+         17,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The cabin"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [
+       {
+        "type": "flag",
+        "flag": "FLAG_JADE_P2_BANETTE",
+        "set": "set"
+       }
+      ],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "DIVE; the BANETTE there"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_SPELL_TAG",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_RARE_CANDY",
+      "qty": 2
+     },
+     {
+      "item": "ITEM_CLEANSE_TAG",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a SPELL TAG with the last page; 2 RARE CANDIES and a CLEANSE TAG in the cabin"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_RAFT",
+   "category": "side",
+   "title": "The raft that drifted",
+   "summary": "A fisherman is stranded on ROUTE 133.",
+   "description": "A PACIFIDLOG fisherman's raft drifted off in the currents of ROUTE 133. He's stuck on a shoal, calling for help.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the fisherman on ROUTE 133 (no bubble)"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Reach the stranded fisherman",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE133",
+       "tiles": [
+        [
+         26,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The shoal"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    },
+    {
+     "objective": "Talk to him in PACIFIDLOG",
+     "pointers": [
+      {
+       "map": "MAP_PACIFIDLOG_TOWN",
+       "tiles": [
+        [
+         9,
+         17
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The fisherman"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_DAMP_ROCK",
+      "qty": 1
+     },
+     {
+      "item": "ITEM_BIG_PEARL",
+      "qty": 1
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_BERRY_CART",
+   "category": "request",
+   "title": "Berries for the cart",
+   "summary": "A berry cart in OLDALE wants one kind a day.",
+   "description": "The old man with the berry cart by OLDALE's MART wants one BERRY of a different kind each day.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the berry-cart man in OLDALE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring him today's BERRY",
+     "pointers": [
+      {
+       "map": "MAP_OLDALE_TOWN",
+       "tiles": [
+        [
+         11,
+         6
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The berry cart"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "2 POKé BALLS or 2 POTIONS"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_APPRENTICE_SPAR",
+   "category": "request",
+   "title": "The apprentice's spar",
+   "summary": "RIKI's apprentice spars once a day.",
+   "description": "RIKI's apprentice outside the coast house on ROUTE 106 names a type each day. Beat his POKéMON with one of that type leading.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "RIKI's apprentice on ROUTE 106"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat him with today's type leading",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE106",
+       "tiles": [
+        [
+         69,
+         16
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The apprentice"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "3 FEATHERS of the day's stat"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_WEEKS_WANTED",
+   "category": "request",
+   "title": "This week's wanted",
+   "summary": "A SLATEPORT stall wants one item a week.",
+   "description": "A stall keeper at SLATEPORT's market wants one item each week, and pays twice its price.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the stall keeper in SLATEPORT's market"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring this week's item",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY",
+       "tiles": [
+        [
+         11,
+         51
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The stall"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "twice the item's price"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_EGGS_ON_ORDER",
+   "category": "request",
+   "title": "Eggs on order",
+   "summary": "A breeder in VERDANTURF wants hatched POKéMON.",
+   "description": "A breeder in VERDANTURF's house wants to see a POKéMON hatched from an EGG, of a different kind each week.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the breeder in VERDANTURF"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show her a POKéMON hatched from an EGG",
+     "pointers": [
+      {
+       "map": "MAP_VERDANTURF_TOWN_HOUSE",
+       "tiles": [
+        [
+         1,
+         5
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The breeder"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "EXP. CANDIES; now and then an EVERSTONE"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_SHOW_MOVE",
+   "category": "request",
+   "title": "Show me that move",
+   "summary": "The move relearner's granddaughter wants to see a move.",
+   "description": "The move relearner's granddaughter in FALLARBOR wants to see a POKéMON that knows a certain move, a new one each week.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the move relearner's granddaughter in FALLARBOR"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show her a POKéMON that knows this week's move",
+     "pointers": [
+      {
+       "map": "MAP_FALLARBOR_TOWN_MOVE_RELEARNERS_HOUSE",
+       "tiles": [
+        [
+         8,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The granddaughter"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [
+     {
+      "item": "ITEM_HEART_SCALE",
+      "qty": 2
+     }
+    ],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": ""
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_BIGGER_SMALLER",
+   "category": "request",
+   "title": "Bigger and smaller",
+   "summary": "A size collector in ROUTE 111's rest house.",
+   "description": "A collector in ROUTE 111's rest house records POKéMON of unusual size. Each week he wants a small or a huge one of a named kind.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the size collector in ROUTE 111's rest house"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Show him this week's small or huge POKéMON",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE111_OLD_LADYS_REST_STOP",
+       "tiles": [
+        [
+         2,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The collector"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a BIG PEARL, STARDUST or a STAR PIECE"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_GYM_SPARRING",
+   "category": "request",
+   "title": "Gym sparring",
+   "summary": "A PETALBURG GYM trainee spars under a rule.",
+   "description": "A trainee at PETALBURG GYM's entrance spars once a day under the day's rule: one POKéMON, one type, or a level limit.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the trainee at PETALBURG GYM"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_BADGE05_GET",
+      "set": "set"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Beat the trainee under today's rule",
+     "pointers": [
+      {
+       "map": "MAP_PETALBURG_CITY_GYM",
+       "tiles": [
+        [
+         6,
+         108
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The trainee"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 2000,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "sometimes an EXP. CANDY M"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_WEATHER_WATCH",
+   "category": "request",
+   "title": "Weather watch",
+   "summary": "The WEATHER INSTITUTE wants a weather report.",
+   "description": "A scientist at the WEATHER INSTITUTE names a route and the season's weather each day. Be there while that weather holds.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the scientist at the WEATHER INSTITUTE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Be on the named route in the named weather",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119_WEATHER_INSTITUTE_1F",
+       "tiles": [
+        [
+         17,
+         11
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The scientist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    },
+    {
+     "objective": "Report to the WEATHER INSTITUTE",
+     "pointers": [
+      {
+       "map": "MAP_ROUTE119_WEATHER_INSTITUTE_1F",
+       "tiles": [
+        [
+         17,
+         11
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The scientist"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a weather ROCK, then HONEY"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_TREEHOUSE",
+   "category": "request",
+   "title": "Treehouse supplies",
+   "summary": "FORTREE's carpenter needs materials.",
+   "description": "FORTREE's carpenter needs materials for the treehouses, something new each week.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the carpenter in FORTREE"
+    }
+   },
+   "unlock": {
+    "mode": "any",
+    "items": [
+     {
+      "type": "quest",
+      "quest": "QUEST_ABSOL_OMEN",
+      "state": "active"
+     },
+     {
+      "type": "quest",
+      "quest": "QUEST_ABSOL_OMEN",
+      "state": "done"
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring this week's materials",
+     "pointers": [
+      {
+       "map": "MAP_FORTREE_CITY",
+       "tiles": [
+        [
+         26,
+         14
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The carpenter"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 1500,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a FORTREE-made chair"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_POKEBLOCK_TASTING",
+   "category": "request",
+   "title": "Pokéblock tasting",
+   "summary": "The CONTEST HALL's assistant tastes POKéBLOCKS.",
+   "description": "The judges' assistant in LILYCOVE's CONTEST HALL wants a POKéBLOCK of a certain colour and level each week.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the judges' assistant in LILYCOVE"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Bring this week's POKéBLOCK",
+     "pointers": [
+      {
+       "map": "MAP_LILYCOVE_CITY_CONTEST_LOBBY",
+       "tiles": [
+        [
+         21,
+         4
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The assistant"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each week"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "a HEART SCALE and a scarf"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_SALVAGE",
+   "category": "request",
+   "title": "Deep-sea salvage",
+   "summary": "A PACIFIDLOG salvager marks a crate each day.",
+   "description": "A salvager on PACIFIDLOG's rafts marks one of five spots on the sea floor each day. Dive for the crate.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "the salvager in PACIFIDLOG"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Dive for the crate at the marked spot",
+     "pointers": [
+      {
+       "map": "MAP_PACIFIDLOG_TOWN",
+       "tiles": [
+        [
+         14,
+         26
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The salvager"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "PEARLS, a HEART SCALE or a NUGGET; rarely a DEEP SEA TOOTH or SCALE"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
+  },
+  {
+   "id": "QUEST_REQ_SKY_COURIER",
+   "category": "request",
+   "title": "Sky courier",
+   "summary": "STERN's intern needs a parcel flown.",
+   "description": "CAPT. STERN's intern in SLATEPORT's shipyard has a parcel each day for a hidden place. Soar there before the day is out.",
+   "visibility": "hidden",
+   "giver": {
+    "kind": "existing",
+    "npc": {
+     "name": "CAPT. STERN's intern"
+    }
+   },
+   "unlock": {
+    "mode": "all",
+    "items": [
+     {
+      "type": "flag",
+      "flag": "FLAG_SYS_GAME_CLEAR",
+      "set": "set"
+     },
+     {
+      "type": "hasItem",
+      "item": "ITEM_EON_FLUTE",
+      "qty": 1
+     }
+    ],
+    "note": ""
+   },
+   "pause": {
+    "mode": "all",
+    "items": [],
+    "note": ""
+   },
+   "pausable": false,
+   "failable": false,
+   "onFail": "restart_stage",
+   "redoAfterFail": true,
+   "repeat": {
+    "mode": "none",
+    "cooldownDays": 0
+   },
+   "fetch": null,
+   "stages": [
+    {
+     "objective": "Soar the parcel to the hidden place today",
+     "pointers": [
+      {
+       "map": "MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
+       "tiles": [
+        [
+         5,
+         8
+        ]
+       ],
+       "mode": "tiles",
+       "label": "The intern"
+      }
+     ],
+     "success": {
+      "mode": "all",
+      "items": [],
+      "note": ""
+     },
+     "fail": {
+      "mode": "any",
+      "items": [],
+      "note": ""
+     },
+     "cutscenes": [],
+     "encounters": [],
+     "note": "a script finishes it; a new one each day"
+    }
+   ],
+   "rewards": {
+    "items": [],
+    "money": 0,
+    "mons": [],
+    "unlockQuests": [],
+    "note": "FEATHERS and a GEM; rarely a BOTTLE CAP or ABILITY PATCH"
+   },
+   "notes": "QUEST_PLAN_2.md (G19-w). Scripts: data/scripts/jade_plan2.inc; code src/jade_plan2.c. ",
+   "origin": "jade"
   }
  ],
  "encounters": []

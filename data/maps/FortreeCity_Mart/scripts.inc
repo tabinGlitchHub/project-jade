@@ -4,6 +4,7 @@ FortreeCity_Mart_MapScripts::
 FortreeCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	call JadeP2_EventScript_ParcelFortree @ Project Jade (G19-w): may end the talk itself
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart FortreeCity_Mart_Pokemart

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jade_plan2.h"
 #include "jade_sim_chamber.h"
 #include "jade_mirage.h"
 #include "jade_rogue_reports.h"
@@ -2486,6 +2487,7 @@ static void CreateNPCTrainerPartyInner(struct Pokemon *party, u16 trainerNum)
     u32 jadeBoost = JadeTier_GetTrainerBoost(trainerNum);
     s32 jadeLevelShift = JadeChampion_GetStandInLevelShift(trainerNum); // Project Jade, goal 11
     jadeLevelShift += JadeRiki_GetLevelShift(trainerNum); // Project Jade, goal 12: Ditto at the fighter's level
+    jadeLevelShift += JadePlan2_GetLevelShift(trainerNum); // Project Jade (G19-w): the quests' trainers at the next cap
 
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {

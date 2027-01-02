@@ -162,6 +162,14 @@
       "elevation": 3,
       "item": "ITEM_BLUE_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 42,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JadeP2_EventScript_Crate2"
     }
   ]
 }

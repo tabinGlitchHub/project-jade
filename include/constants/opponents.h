@@ -904,6 +904,14 @@
 #define TRAINER_JADE_SKY_ROOK               879
 #define TRAINER_JADE_SKY_MARINA             880
 #define TRAINER_JADE_SKY_ESME               881
+// Project Jade (G19-w, Quest plan 2): the new side quests' and requests' trainers. src/jade_plan2.c moves each team's
+// levels to the next Gym's level cap at battle time (JadePlan2_GetLevelShift), so the party file's levels are relative.
+#define TRAINER_JADE_OLD_RIVAL_1            882 // Dad's old rival, outside Petalburg's Gym (5th Badge)
+#define TRAINER_JADE_OLD_RIVAL_2            883 // Dad's old rival, the rematch at Sootopolis' Gym
+#define TRAINER_JADE_FISHERMAN_ROLAND       884 // The raft that drifted, Route 133
+#define TRAINER_JADE_APPRENTICE_KOJI        885 // R2 The apprentice's spar, Route 106
+#define TRAINER_JADE_TRAINEE_SOLO           886 // R7 Gym sparring, one Pokémon
+#define TRAINER_JADE_TRAINEE_TEAM           887 // R7 Gym sparring, a team
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

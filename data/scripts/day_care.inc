@@ -1,6 +1,7 @@
 Route117_EventScript_DaycareMan::
 	lock
 	faceplayer
+	call JadeP2_EventScript_ParcelDaycare @ Project Jade (G19-w): may end the talk itself
 	call JadeGifts_EventScript_DaycareManOvalStone @ Project Jade (G3-j)
 	call Route117_EventScript_JadeHotDelivery @ Project Jade (G19-i): may end the talk itself
 	special GetDaycareMonNicknames

@@ -91,6 +91,9 @@ enum JadeQuestCheck
     JQCHECK_THREE_BIRDS,     // the soaring Articuno, Zapdos and Moltres all done for good (G19-k §7c; Galarian forms don't count)
     JQCHECK_THREE_BEASTS,    // Entei, Raikou and Suicune caught (Pokédex), for The Rainbow Wing (G19-t)
     JQCHECK_HO_OH,           // the soaring Ho-Oh over Mt. Pyre done for good (G13-m)
+    JQCHECK_FIELD_NOTES_1,   // Field notes: seen 6 of the species of Routes 101-103 (G19-w, src/jade_plan2.c)
+    JQCHECK_FIELD_NOTES_2,   // Field notes II: 4 of the desert and the ash grass
+    JQCHECK_FIELD_NOTES_3,   // Field notes III: 5 of the Safari Zone
 };
 
 enum JadeQuestOp

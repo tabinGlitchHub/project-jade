@@ -106,8 +106,45 @@
 #define QUEST_SURF_RACE_10                    100
 #define QUEST_HO_OH_SKY                       101
 #define QUEST_MEWTWO                          102
+#define QUEST_FIELD_NOTES                     103
+#define QUEST_FIELD_NOTES_2                   104
+#define QUEST_FIELD_NOTES_3                   105
+#define QUEST_SPORES                          106
+#define QUEST_HOMEWORK                        107
+#define QUEST_WHICH_WAY                       108
+#define QUEST_SABLEYE_STASH                   109
+#define QUEST_TUNNEL_ECHO                     110
+#define QUEST_FAN_MAIL                        111
+#define QUEST_FAN_MAIL_2                      112
+#define QUEST_RYDEL_RUSH                      113
+#define QUEST_RYDEL_RUSH_2                    114
+#define QUEST_FIRST_RIBBON                    115
+#define QUEST_FIRST_RIBBON_2                  116
+#define QUEST_LOST_IN_ASH                     117
+#define QUEST_TORKOAL_SMOKE                   118
+#define QUEST_SUMMIT_PHOTO                    119
+#define QUEST_SANDSTORM                       120
+#define QUEST_OTHER_FOSSIL                    121
+#define QUEST_POND_DERBY                      122
+#define QUEST_NOISE_AFTER_DARK                123
+#define QUEST_OLD_RIVAL                       124
+#define QUEST_OLD_RIVAL_2                     125
+#define QUEST_SHIPS_LOG                       126
+#define QUEST_RAFT                            127
+#define QUEST_REQ_BERRY_CART                  128
+#define QUEST_REQ_APPRENTICE_SPAR             129
+#define QUEST_REQ_WEEKS_WANTED                130
+#define QUEST_REQ_EGGS_ON_ORDER               131
+#define QUEST_REQ_SHOW_MOVE                   132
+#define QUEST_REQ_BIGGER_SMALLER              133
+#define QUEST_REQ_GYM_SPARRING                134
+#define QUEST_REQ_WEATHER_WATCH               135
+#define QUEST_REQ_TREEHOUSE                   136
+#define QUEST_REQ_POKEBLOCK_TASTING           137
+#define QUEST_REQ_SALVAGE                     138
+#define QUEST_REQ_SKY_COURIER                 139
 
-#define JADE_QUEST_COUNT 103
+#define JADE_QUEST_COUNT 140
 
 // quest_getstate's answers in VAR_RESULT
 #define QUEST_STATE_NONE   0 // not taken

@@ -3,6 +3,7 @@ FieryPath_MapScripts::
 	.byte 0
 
 FieryPath_OnTransition:
+	call JadeP2_EventScript_SetupFieryPath @ Project Jade (G19-w)
 	call_if_unset FLAG_LANDMARK_FIERY_PATH, FieryPath_EventScript_MoveScottToFallarbor
 	setflag FLAG_LANDMARK_FIERY_PATH
 	end

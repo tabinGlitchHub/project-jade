@@ -4,6 +4,37 @@ Project Jade's versions (`include/jade_version.h`, shown in the main menu's bott
 Semantic versioning (ROADMAP V-a): PATCH for a fix, MINOR for a new feature or gameplay change, MAJOR 0 until the first
 full release. Every change raises the version and gets a line here.
 
+## 0.15.0 (2027-01-02)
+
+- Quest plan 2 (G19-w, user: "Go ahead with the quests and requests"; the new people approved from a page of map
+  pictures). 19 side quests (25 log entries, their later chapters counted) and 12 requests, spread so each Badge has
+  at least seven side stories:
+  - Before Roxanne: Field notes (Birch's aide, three chapters up to the Safari Zone), Spores in the woods (a
+    mycologist in Petalburg Woods), The wind took my homework (a page blows to your feet in Rustboro), Which way will
+    it grow? (two boys on Route 104 argue about Wurmple).
+  - Before Brawly: The Sableye's stash (a glint in Granite Cave), The tunnel's echo (a musician in the Tunneler's Rest
+    House), Fan mail for STEVEN (Devon's receptionist; a second chapter near the end).
+  - Before Wattson: Rydel's rush (three parcels in 600 steps; a Fortree run later), A first ribbon (a shy girl in
+    Verdanturf; her first contest in Lilycove later).
+  - Before Flannery: Lost in the ash (a Spinda with the right spots), The Torkoal's smoke (Lavaridge's hot-springs
+    woman; an ember behind Fiery Path's boulders, a Torkoal Egg), The summit photo (a Numel at Mt. Chimney's crater),
+    Lost in the sandstorm (Vivi Winstrate by the dig site's door).
+  - Before Norman: The other fossil (a palaeontologist at the desert's edge), The pond derby (a poster in Petalburg's
+    Pokémon Center), Noise after dark (a roar in Rusturf Tunnel at night), Dad's old rival (Holt stops you leaving
+    Petalburg's Gym; a rematch at Sootopolis).
+  - Before Winona: The ship's log (four pages on the Abandoned Ship, then the flooded cabin).
+  - Before Juan: The raft that drifted (a fisherman stranded on Route 133).
+  - Requests: Berries for the cart (Oldale), The apprentice's spar (Route 106), This week's wanted (Slateport market),
+    Eggs on order (Verdanturf), Show me that move (Fallarbor), Bigger and smaller (Route 111's rest house), Gym sparring
+    (Petalburg Gym), Weather watch (the Weather Institute), Treehouse supplies (Fortree), Pokéblock tasting (Lilycove),
+    Deep-sea salvage (Pacifidlog) and Sky courier (Slateport's shipyard, after the League). Daily ones give a new task
+    each day, weekly ones each week; their person shows a bubble only for the first offer.
+- About half the new side quests start without a bubble: by a scene as you walk by, a found page or glint, a poster, or
+  a PokéNav call for a later chapter.
+- Quest bubbles: a person who gives both a quest and gifts (Rydel, Victoria) shows the gift's bubble again once the quest
+  isn't on offer, and a few bubbles that sat on the wrong person (the flower shop's owner, the Trick Master's Upgrade)
+  are gone.
+
 ## 0.14.0 (2027-01-02)
 
 - The frozen vault (G3-s, user: "Yes I approve, build it in"). In the corner of Shoal Cave's low-tide ice room, at the

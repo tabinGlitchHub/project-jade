@@ -5,6 +5,7 @@ GraniteCave_B1F_MapScripts::
 	.byte 0
 
 GraniteCave_B1F_OnTransition:
+	call JadeP2_EventScript_SetupGraniteCaveB1F @ Project Jade (G19-w)
 	call JadeRogue_EventScript_GraniteSetup @ Project Jade (G10-d): rogue Zorua, meeting 2
 	goto CaveHole_FixCrackedGround
 

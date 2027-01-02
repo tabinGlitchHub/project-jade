@@ -1,5 +1,10 @@
 Route111_WinstrateFamilysHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route111_WinstrateFamilysHouse_OnTransition
 	.byte 0
+
+Route111_WinstrateFamilysHouse_OnTransition:
+	call JadeP2_EventScript_SetupRoute111WinstrateFamilysHouse @ Project Jade (G19-w)
+	end
 
 Route111_WinstrateFamilysHouse_EventScript_Victor::
 	lock
@@ -13,6 +18,7 @@ Route111_WinstrateFamilysHouse_EventScript_Victor::
 Route111_WinstrateFamilysHouse_EventScript_Victoria::
 	lock
 	faceplayer
+	call JadeP2_EventScript_VictoriaSandstorm @ Project Jade (G19-w): may end the talk itself
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTORIA
 	goto_if_set FLAG_RECEIVED_MACHO_BRACE, Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace
 	msgbox Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace, MSGBOX_DEFAULT

@@ -4,6 +4,7 @@ PetalburgCity_MapScripts::
 	.byte 0
 
 PetalburgCity_OnTransition:
+	call JadeP2_EventScript_SetupPetalburgCity @ Project Jade (G19-w)
 	setflag FLAG_VISITED_PETALBURG_CITY
 	call JadeRogue_EventScript_PetalburgSetup @ Project Jade (G10-a)
 	call_if_eq VAR_PETALBURG_CITY_STATE, 0, PetalburgCity_EventScript_MoveGymBoyToWestEntrance

@@ -1022,6 +1022,14 @@ L in the FIGHT menu opens `src/jade_move_info.c` (flow 95 §7) instead of the ex
   at `JadeTier_GetNextBadgeCap()` with its item and moves; `FLAG_JADE_SMART_WILD` (`WE_SMART_WILD_AI_FLAG`) and
   `FLAG_JADE_NO_RUNNING` are set only around its battle. Caught before it threw, `JadeKecleon_TakeCaughtItem` takes the
   item off it. Test: `test/jade_bushes.c`; boot: `jade.py play --bushes`.
+- **Quest plan 2** (G19-w, 0.15.0, flow 85): `src/jade_plan2.c`, `data/scripts/jade_plan2.inc` (texts in `_text.inc`, written by `jade/tools/plan2_texts.py`, wrapped at
+  34 characters). Reused people call `JadeP2_EventScript_*` at the top of their script (after `lock`/`faceplayer`); the
+  call `return`s when it has nothing to say, else ends the talk. Walk-by scenes and PokéNav calls come from
+  `JadePlan2_GetStepScript`, chained after the givers' in `JadeRogueReports_GetStepScript`. Requests: `JadeP2_RequestTask`
+  / `RequestCheck` / `RequestPay` with the request in VAR_0x8004 (`include/constants/jade_plan2.h`); the task follows the
+  clock and the trainer id, so no var is saved. A script flag can't go through a var (`setflag VAR_x` reads flag 0x800x):
+  write one branch per flag. To start a quest without a bubble from an object's script, use `quest_setstage QUEST, 0`.
+  The quests' trainers' levels: `JadePlan2_GetLevelShift` in `CreateNPCTrainerPartyInner`.
 - **The frozen vault** (G3-s, 0.14.0): `MAP_SHOAL_CAVE_FROZEN_VAULT` (19x18, Shoal Cave's tiles), its ladder (2,15) to the
   low-tide ice room's new ladder (2,24) (ladder top `0x377` above each). Ice `0x38D` is `MB_ICE` (the player slides until
   blocked), rough ice `0x28F` and floor `0x385` stop a slide, rocks `0x37D`/`0x37E` block. The Amaura static (14,2) and the

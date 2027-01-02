@@ -52,6 +52,14 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL"
+    },
+    {
+      "type": "sign",
+      "x": 72,
+      "y": 19,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "JadeP2_EventScript_Crate4"
     }
   ]
 }

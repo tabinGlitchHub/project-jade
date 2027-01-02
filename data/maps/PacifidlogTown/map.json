@@ -78,6 +78,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JadeGivers_EventScript_Brother",
       "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_PACIFIDLOG_ROLAND",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 9,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeP2_EventScript_RolandHome",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_PACIFIDLOG_SALVAGER",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 14,
+      "y": 26,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JadeP2_EventScript_Salvager",
+      "flag": "0"
     }
   ],
   "warp_events": [

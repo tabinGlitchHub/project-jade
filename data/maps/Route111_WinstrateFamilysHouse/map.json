@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_WinstrateFamilysHouse_EventScript_Vivi",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "local_id": "LOCALID_WINSTRATE_HOUSE_VICTOR",

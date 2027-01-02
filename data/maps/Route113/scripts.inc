@@ -8,6 +8,7 @@ Route113_OnResume:
 	end
 
 Route113_OnTransition:
+	call JadeP2_EventScript_SetupRoute113 @ Project Jade (G19-w)
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	call Route113_EventScript_CheckSetAshWeather
 	end

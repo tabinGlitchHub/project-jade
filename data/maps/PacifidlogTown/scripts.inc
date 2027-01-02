@@ -4,6 +4,7 @@ PacifidlogTown_MapScripts::
 	.byte 0
 
 PacifidlogTown_OnTransition:
+	call JadeP2_EventScript_SetupPacifidlogTown @ Project Jade (G19-w)
 	setflag FLAG_VISITED_PACIFIDLOG_TOWN
 	call JadeGivers_EventScript_PacifidlogSetup @ Project Jade (G25-d): Letters in bottles
 	end

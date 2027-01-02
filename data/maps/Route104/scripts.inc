@@ -13,6 +13,7 @@ Route104_EventScript_StartSailToDewford::
 	end
 
 Route104_OnTransition:
+	call JadeP2_EventScript_SetupRoute104 @ Project Jade (G19-w)
 	call JadeRogueStory_EventScript_Route104Setup @ Project Jade (G19-f): The Sleepless Woods
 	call JadeGivers_EventScript_Route104Setup @ Project Jade (G25-d): Letters in bottles
 	call Common_EventScript_SetupRivalGfxId

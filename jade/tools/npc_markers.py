@@ -97,7 +97,8 @@ def reach(labels, order, start):
             if m:
                 todo.append((m.group(1), depth + 1))
         # a body that doesn't end falls through into the next label
-        ends = bool(body) and any(re.match(r"^\s*(end|return|goto\s)", l) for l in body[-2:])
+        code = [l for l in body if l.split("@")[0].strip()]  # blank and comment lines after the last command don't count
+        ends = bool(code) and any(re.match(r"^\s*(end|return|goto\s)", l) for l in code[-2:])
         if not ends and name in order.get(f, []):
             names = order[f]
             i = names.index(name)
@@ -199,17 +200,17 @@ def usable(flag):
 
 
 def classify(lines, labels=None, paths=None):
-    """[(kind, quest or flag, (need set, need clear))]: the quests it starts, else every gift it guards with a flag."""
+    """[(kind, quest or flag, (need set, need clear))]: the quests it starts, and every gift it guards with a flag."""
     if any(re.match(r"^\s*trainerbattle", l) for l in lines):
         return []
     paths = paths or {}
     quests = list(dict.fromkeys(m.group(1) for l in lines if (m := QUEST_RE.match(l))))
-    if quests:
-        out = []
-        for q in quests:
-            found = [n for (lab, i), n in paths.items() if (m := QUEST_RE.match(labels[lab][1][i])) and m.group(1) == q]
-            out.append(("JADE_MARKER_QUEST", q, needs_of(min(found, key=len)) if found else needs_of(())))
-        return out
+    quest_rows = []
+    for q in quests:
+        found = [n for (lab, i), n in paths.items() if (m := QUEST_RE.match(labels[lab][1][i])) and m.group(1) == q]
+        quest_rows.append(("JADE_MARKER_QUEST", q, needs_of(min(found, key=len)) if found else needs_of(())))
+    # A person can give a quest and gifts (Rydel: the bike, then his rush): the game shows the quest while it's
+    # offered, else a gift still left (JadeNpcMarkers_GetKind), so both kinds of rows are kept (G19-w).
     # for each gift, the flag set just after it (or just before), which the script also checks
     checked = {m.group(1) for l in lines if (m := CHECK_RE.match(l))}
     setflags = [m.group(1) for l in lines if (m := SET_RE.match(l))]
@@ -241,7 +242,7 @@ def classify(lines, labels=None, paths=None):
         if not cands and flag == fallback:  # its flag set elsewhere (Rydel, Castform): any give it reaches
             cands = [n for (lab, i), n in paths.items() if GIVE_RE.match(labels[lab][1][i])]
         out.append(("JADE_MARKER_GIFT", flag, needs_of(min(cands, key=len), flag) if cands else needs_of(())))
-    return out
+    return quest_rows + out
 
 
 def build():

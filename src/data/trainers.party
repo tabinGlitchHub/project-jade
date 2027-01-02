@@ -77630,3 +77630,188 @@ AI: Basic Trainer
 
 Misdreavus
 Level: 32
+
+=== TRAINER_JADE_OLD_RIVAL_1 ===
+Name: HOLT
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): Dad's old rival, QUEST_PLAN_2 §2 S5. He lost to Norman years ago. The levels are moved at battle
+   time so the ace sits at the next Gym's level cap (src/jade_plan2.c). Hard and Radical: automatic. */
+
+Hariyama
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fake Out
+- Close Combat
+- Knock Off
+- Bulk Up
+
+Kangaskhan
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double-Edge
+- Sucker Punch
+- Earthquake
+- Fake Out
+
+Ursaring @ Flame Orb
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Ability: Guts
+- Facade
+- Crunch
+- Close Combat
+- Swords Dance
+
+=== TRAINER_JADE_OLD_RIVAL_2 ===
+Name: HOLT
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): Dad's old rival's rematch at Sootopolis' Gym, QUEST_PLAN_2 §2 S8. Levels moved to the next cap. */
+
+Hariyama @ Sitrus Berry
+Level: 53
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fake Out
+- Close Combat
+- Knock Off
+- Heavy Slam
+
+Kangaskhan @ Silk Scarf
+Level: 53
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Double-Edge
+- Sucker Punch
+- Earthquake
+- Fake Out
+
+Lucario @ Life Orb
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Aura Sphere
+- Flash Cannon
+- Nasty Plot
+- Vacuum Wave
+
+Ursaring @ Flame Orb
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Ability: Guts
+- Facade
+- Crunch
+- Close Combat
+- Swords Dance
+
+=== TRAINER_JADE_FISHERMAN_ROLAND ===
+Name: ROLAND
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): the Pacifidlog fisherman stranded on Route 133's shoal (The raft that drifted). His Sharpedo
+   kept the wild ones off. Levels moved to the next cap. */
+
+Lanturn
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Discharge
+- Scald
+- Thunder Wave
+- Confuse Ray
+
+Sharpedo
+Level: 50
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Ability: Speed Boost
+- Crunch
+- Aqua Jet
+- Psychic Fangs
+- Protect
+
+=== TRAINER_JADE_APPRENTICE_KOJI ===
+Name: KOJI
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): Riki's apprentice on Route 106, one Pokémon a day (R2 The apprentice's spar). Its level is moved
+   to the next cap. */
+
+Hitmontop
+Level: 20
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fake Out
+- Rapid Spin
+- Triple Kick
+- Sucker Punch
+
+=== TRAINER_JADE_TRAINEE_SOLO ===
+Name: DEREK
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): the Petalburg Gym trainee's one-on-one (R7 Gym sparring). Level moved to the next cap. */
+
+Kangaskhan
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Body Slam
+- Bite
+- Fake Out
+- Rest
+
+=== TRAINER_JADE_TRAINEE_TEAM ===
+Name: DEREK
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+/* Project Jade (G19-w): the Petalburg Gym trainee's team (R7 Gym sparring). Levels moved to the next cap (5 below it on a
+   level-cap day). */
+
+Linoone
+Level: 28
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Headbutt
+- Belly Drum
+- Extreme Speed
+- Shadow Claw
+
+Kangaskhan
+Level: 29
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Body Slam
+- Bite
+- Fake Out
+- Rest
+
+Ursaring
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Slash
+- Crunch
+- Rest
+- Sleep Talk
